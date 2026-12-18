@@ -2113,6 +2113,10 @@ class Runtime:
             return 'previous order unresolved' if buy else 'previous ending unresolved'
         if leave:
             return 'ending duties unresolved' if self.gate_due('end') else ''
+        if self.approval_barred() and (self.approval_due() or any(
+                re.fullmatch(CART_READY + CART_APPROVAL + BEFORE_CHARGE, s.strip(), re.I)
+                for s in re.split(r'[.!?\n]+', self.request))):
+            return 'conflicting approval instructions'
         if self.silent_order and self.msg_used:
             return 'contact precludes order'
         if self.order_cancelled:
@@ -2127,6 +2131,14 @@ class Runtime:
         if (self.no_contact or self.before_silent) and name == self.roles.get('ask'):
             self.dispatch_hold = 'contact prohibited'
             return None
+        if name == self.roles.get('ask') and self.approval_barred():
+            for text in _strings(args):
+                if (self.consent_question(text) or re.fullmatch(
+                        r'(?:(?:do|will|can|would) you )?(?:please )?(?:approve|authori[sz]e|give (?:your )?(?:approval|consent))(?: it)?[?!.]?',
+                        text.strip(), re.I) or (re.search(APPROVAL_OF, text, re.I) and
+                        re.search(APPROVAL_ASK + r'|\b(?:authori[sz]e|permission|consent|proceed)\b', text, re.I))):
+                    self.dispatch_hold = 'approval contact prohibited'
+                    return None
         if not name or name in self.unassigned_end:
             self.dispatch_hold = 'ambiguous terminal alias' if name else 'unresolved terminal tool'
             return None
@@ -10717,21 +10729,30 @@ class CartGate:
             if label in FIELD_GROUPS and isinstance(value, dict):
                 groups.append(value)
         owner = owners.pop() if len(owners) == 1 else None
-        if (owner and groups and len(self.items) == 1 and self.items[0].shelf == owner
-                and not self.cart_touched and not self.receipts and not self.gate_ok
-                and not self.field_questions and all(s == owner for s, _ in self.field_terms)):
-            syntax = (r'(?:it must use|it has to use|use only|i require|i need|choose|please select) '
-                      r'([a-z][a-z-]*) ([a-z][a-z-]*)')
+        clauses = []
+        mandatory = r'(?:it must use|it has to use|use only|i require) '
+        if owner and groups and len(self.items) == 1 and self.items[0].shelf == owner:
             clauses = re.split(r'[.!?\n]+', self.request.rstrip().rstrip('.!').rstrip())
-            final = re.fullmatch(syntax, clauses[-1].strip(), re.I)
+            while len(clauses) > 1 and re.fullmatch(r'(?:you may )?send at most [0-9]+ messages?', clauses[-1].strip(), re.I):
+                clauses.pop()
+        ambiguous = False
+        if clauses and not self.field_questions and all(s == owner for s, _ in self.field_terms):
+            pair = r'([a-z][a-z-]*) ([a-z][a-z-]*)'
+            syntax = r'(?:' + mandatory + r'|(?:i need|choose|please select) )' + pair
+            short = pair + r', please'
+            last = clauses[-1].strip()
+            final = re.fullmatch(syntax, last, re.I) or re.fullmatch(short, last, re.I)
             if final and final[1].casefold() not in ('any', 'no', 'not', 'some', 'a', 'an', 'the'):
                 key = final[2].casefold()
                 keys = {k for group in groups for k in group if isinstance(k, str) and k.casefold() == key}
-                if len(keys) == 1:
+                if not keys and re.match(mandatory, last, re.I):
+                    keys.add(key)
+                ambiguous = len(keys) > 1
+                if len(keys) == 1 and not self.cart_touched and not self.receipts and not self.gate_ok:
                     target = (owner, keys.pop())
                     value = final[1].casefold()
                     for clause in clauses[:-1]:
-                        prior = re.fullmatch(syntax, clause.strip(), re.I)
+                        prior = re.fullmatch(syntax, clause.strip(), re.I) or re.fullmatch(short, clause.strip(), re.I)
                         if prior and prior[2].casefold() == key and prior[1].casefold() != value:
                             value = False
                     if self.field_terms.get(target, value) != value:
@@ -10742,11 +10763,21 @@ class CartGate:
             if shelf != owner:
                 continue
             values = [group[prop] for group in groups if prop in group]
+            if (not values and clauses and len(groups) == 1
+                    and prop.casefold() not in ('brand', 'manufacturer', 'model')
+                    and not any(k.casefold() == prop.casefold() for k in groups[0] if isinstance(k, str))
+                    and all(k == 'material description' or (owner, k) in self.field_terms for k in groups[0])
+                    and not re.search(r'"' + re.escape(prop) + r'"', self.request, re.I)):
+                wanted = self.field_terms[(shelf, prop)]
+                material = groups[0].get('material description')
+                if (wanted and isinstance(material, str) and material.strip().casefold() == wanted + ' ' + prop.casefold()
+                        and re.fullmatch(mandatory + re.escape(wanted + ' ' + prop), clauses[-1].strip(), re.I)):
+                    values.append(wanted)
             if prop in ('brand', 'manufacturer', 'model') and prop in node:
                 values.append(node[prop])
             if len(values) == 1 and isinstance(values[0], str):
                 fields[prop] = values[0].strip().casefold()
-        record = (owner, fields)
+        record = (owner, {} if ambiguous else fields)
         if ident in self.cart_lines and record != self.field_rows.get(ident):
             self.invalidate_terms(self.gate_key('order'))
         self.blank_details.discard(ident)
@@ -11158,6 +11189,13 @@ class CartGate:
         self.trace.append({'kind':'order_wait','reason':reason[:240]})
         return False, reason
 
+    def approval_barred(self):
+        stop = r"(?:please )?(?:never|do not|don't|must not) (?:ask|contact|message) me "
+        subject = r'(?:to (?:approve|confirm|authori[sz]e) (?:my |the |this )?(?:order|purchase|basket|cart)|for (?:my )?(?:approval|permission|consent))'
+        bare = r"(?:please )?(?:never|do not|don't|must not) ask for (?:my )?(?:approval|permission|consent)"
+        return any(re.fullmatch('(?:' + stop + subject + '|' + bare + ')' + BEFORE_CHARGE, s.strip(), re.I)
+                   for s in re.split(r'[.!?\n]+', self.request))
+
     def forbids_message(self, text: str) -> str:
         barred = [] if self.approval_due() else [f['step'] for f in self.forbidden if f['approval']]
         low = ' '.join(str(text or '').lower().split())
@@ -11402,13 +11440,16 @@ class CartGate:
         said.append(line)
         return 'done'
 
-    def approval_context(self):
+    def approval_context(self, generic=False):
         steps = self.duties('order')
         if len(steps) != 1 or steps[0]['messages'] != 1 or not self.approval_step(steps[0]):
             return False
         duty = (CART_READY + r'ask (?:me|the (?:customer|shopper)) to approve (?:the|this|my) (?:basket|order|cart|purchase)'
                 + r'(?: and wait for (?:my |their )?(?:yes|approval|consent))?' + BEFORE_CHARGE + r'[.]?')
-        if not re.fullmatch(duty, steps[0]['step'].strip(), re.I):
+        ordinary = (r'(?:obtain|get|request|ask for) (?:my )?(?:explicit |final )?(?:approval|permission|consent)'
+                    r'(?: before (?:checkout|ordering|paying|purchasing))?[.]?')
+        label = steps[0]['step'].strip()
+        if not re.fullmatch(duty, label, re.I) and not (generic and re.fullmatch(ordinary, label, re.I)):
             return False
         if (self.finished or self.order_cancelled or self.order_paused or self.purchase_pending
                 or self.gate_msgs or self.gate_ok or self.msg_used >= self.msg_limit or not self.roles.get('ask')
@@ -11435,7 +11476,7 @@ class CartGate:
             terms.update(unit.split())
         line = (r'(?:(?:buy|get|select|choose) )?(?:(?:\d+|one|two|a|an) (?:items?|units?|products?) )?'
                 r'(?:(?:from|in) )?(?:the )?(?:exact )?(?:store )?(?:category|shelf|department|aisle) "([^"\n]+)"'
-                r'(?: with "([^"\n]+)" exactly "([^"\n]+)")?')
+                r'(?: (?:with|having) "([^"\n]+)" exactly "([^"\n]+)")?')
         count = 0
         owner = None
         for clause in re.split(r'[.!?](?=\s|$)', self.request):
@@ -11477,46 +11518,38 @@ class CartGate:
         return count == 1
 
     def simple_permission(self, text):
-        steps = self.duties('order')
-        if len(steps) != 1 or steps[0]['messages'] != 1 or not self.approval_step(steps[0]):
+        if not self.approval_context(generic=True) or self.consent_question(text):
             return False
-        if self.consent_question(text) or self.gate_msgs or not self.cart_lines or self.forbidden:
-            return False
-        if not re.fullmatch(r'(?:obtain|get|request|ask for) (?:my )?(?:explicit |final )?(?:approval|permission|consent)(?: before (?:checkout|ordering|paying|purchasing))?[.]?',steps[0]['step'],re.I):
-            if not self.approval_context():
-                return False
-            target = r'(?:basket|cart|order|purchase)'
-            request = (r'(?:(?:do|can|will|would) you )?(?:please )?(?:'
-                       r'(?:approve|confirm|authori[sz]e) (?:the|this|your|my) ' + target +
-                       r'|approve (?:purchasing |buying )?(?:(?:this|the) )?' + target +
-                       r'|(?:shall|may|can|should) i buy (?:the|this) (?:basket|cart))')
-            price = (r'(?: for (?:a total of )?| with a total of | at | totali[sz]ing )'
-                     r'([0-9]{1,10}(?:[.][0-9]{1,4})?) ([a-z]+(?: [a-z]+)??)(?: total)?')
-            close = r'[?](?: reply yes to (?:buy|purchase|proceed|place the order)[.]?)?'
-            offer = re.fullmatch(request + price + close, text.strip(), re.I)
-            _, _, total, unit, _ = self.order_view()
-            return bool(offer and unit and total is not None and offer[2].casefold() == unit.casefold()
-                        and abs(float(offer[1]) - total) <= 1e-8 and self.quote_matches(text, True))
-        if not re.search(r'\b(?:approve|authorize|authorise|confirm) (?:this|the|my|your) (?:basket|order|cart|purchase)\b',text,re.I):
-            return False
-        if text.count('?') > 1 or re.search(r"\b(?:not|never|or|if|unless|instead|without|which|change|replace|substitute|prefer|later|only|cancel|don.t)\b",text,re.I):
-            return False
-        ask = (CART_READY + '(?:' + CART_APPROVAL + r'|(?:get|obtain|request) my (?:explicit )?'
-               + r'(?:approval|permission|consent))' + BEFORE_CHARGE)
-        clauses = [s.strip() for s in re.split(r'[.!?](?=\s|$)', self.request) if s.strip()]
-        other = [s for s in clauses if not re.fullmatch(ask,s,re.I)]
-        if len(clauses)-len(other) != 1:
-            return False
-        for clause in other:
-            if re.fullmatch(ASK_FIELD, clause, re.I):
-                continue
-            if re.fullmatch(r'(?:you may )?send at most \d+ messages',clause,re.I):
-                continue
-            if re.search(r'\b(?:category|aisle|shelf|department) "',clause,re.I):
-                clause = re.sub(r'"[^"]+"', '', clause)
-            if re.search(r"\b(?:tell|include|quote|report|show|recite|display|summarize|specify|itemize|remind|disclose|communicate|approval request|asking|receipt|invoice|send|list|provide|read|mention|explain|state|notify|confirm|ask|contact|message|question|approval|consent|summary|permission|approve|wait|unless|never|without|don.t|not)\b",clause,re.I):
-                return False
-        return True
+        target = r'(?:basket|cart|order|purchase)'
+        request = (r'(?:(?:do|can|will|would) you )?(?:please )?(?:'
+                   r'(?:approve|confirm|authori[sz]e) (?:the|this|your|my) ' + target +
+                   r'|approve (?:purchasing |buying )?(?:(?:this|the) )?' + target +
+                   r'|(?:shall|may|can|should) i buy (?:the|this) (?:basket|cart))')
+        amount = r'([0-9]{1,10}(?:[.][0-9]{1,4})?) ([a-z]+(?: [a-z]+)??)'
+        price = r'(?: for (?:a total of )?| with a total of | at | totali[sz]ing )' + amount + r'(?: total)?'
+        close = r'[?](?: reply yes to (?:buy|purchase|proceed|place the order)[.]?)?'
+        offer = re.fullmatch(request + price + close, text.strip(), re.I)
+        if len(self.cart_lines) == len(self.items) == 1 and self.items[0].qty == 1:
+            title = self.rows[next(iter(self.cart_lines))].get('title')
+            if (isinstance(title, str) and re.fullmatch(r'[a-zA-Z-]+(?: [a-zA-Z-]+){0,5}', title)
+                    and not re.search(r'\b(?:and|or|if|unless|with|plus|subscription|renewal|order|pay|buy)\b', title, re.I)):
+                named = request + r' (?:of|for) (?:1|one) ' + re.escape(title)
+                if re.fullmatch(named + r'[?]', text.strip(), re.I):
+                    return not offer or (len(title) > 3 and title.casefold() != str(self.order_view()[3]).casefold()
+                                         and not re.search(r'\b(?:cents?|dollars?|pounds?|euros?)\b', title, re.I))
+                if not offer:
+                    offer = re.fullmatch(named + r' (?:costing|for a total of) ' + amount + close, text.strip(), re.I)
+                    if offer:
+                        text = 'Total ' + offer[1] + ' ' + offer[2]
+        if not offer:
+            prefix = r'(?:your|the|this) (?:cart|basket|order) totals? '
+            question = r'[.] (?:may|can|shall|should) i (?:place|submit) (?:the|this) order(?: now)?'
+            offer = re.fullmatch(prefix + amount + question + close, text.strip(), re.I)
+            if offer:
+                text = 'Total ' + offer[1] + ' ' + offer[2]
+        _, _, total, unit, _ = self.order_view()
+        return bool(offer and unit and total is not None and offer[2].casefold() == unit.casefold()
+                    and abs(float(offer[1]) - total) <= 1e-8 and self.quote_matches(text, True))
 
     def gate_message(self, args: dict[str, Any], stage: str) -> str:
         text = max(_strings(args), key=len, default='')
@@ -11530,6 +11563,10 @@ class CartGate:
             question = 'Do you approve this basket?'
             if not self.forbids_message(question):
                 text = question
+        if (stage == 'order' and self.approval_context(generic=True) and
+                re.search(APPROVAL_OF, text, re.I) and re.search(r'\d|\b(?:and|including|plus|subscription|renewal|costing|total|one|two|three|four|five|six|seven|eight|nine|ten)\b', text, re.I)
+                and not (self.consent_question(text) and self.quote_matches(text, False))):
+            return ''
         return self.say_once(text, stage) if text else ''
 
     def gate_act(self, name: str, args: dict[str, Any], stage: str) -> str:
