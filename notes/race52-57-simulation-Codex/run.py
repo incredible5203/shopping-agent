@@ -57,8 +57,18 @@ def schedule():
             for n in range(52, 58):
                 keys = sorted(k for k in groups if k[0] == n)
                 pool = groups[keys[(i+j+n) % 3]]
-                result.append(sorted(pool, key=lambda c: rank("panel", c["task"]))[i])
+                item = sorted(pool, key=lambda c: rank("panel", c["task"]))[i]
+                result.append(dict(item))
     assert len({c["task"] for c in result}) == 540
+    # Retain all six pilot assignments. Within each family and mode use a 2:3 or
+    # 3:2 split. Reverse the larger share across families and successive races.
+    modes = sorted({c["mode"] for c in result})
+    for j, key in enumerate(sorted(groups)):
+        for i, mode in enumerate(modes):
+            part = [c for c in result if (c["race"], c["family"]) == key and c["mode"] == mode]
+            assert len(part) == 5
+            for h, case in enumerate(part):
+                case["wording"] = "observed" if h in (0, 4) or (h == 2 and (j+i)%2) else "plain"
     return result
 
 
@@ -91,14 +101,17 @@ def run_one(label, code, case, directory, budget, key):
         module._llm_short.clear()
         error = None
         try:
-            module.agent_main(world.episode())
+            events = module.agent_main(world.episode())
+            crashes = sum(e.get("kind") == "crash" for e in events if isinstance(e, dict))
         except Exception as exc:
+            crashes = 1
             error = type(exc).__name__ + " " + str(exc)[:160]
             assert not pe.KEY_PATTERN.search(error)
     finally:
         sys.modules.pop(module.__name__, None)
     verdict = "agent_exception" if error else world.verdict()
     row = dict(episode=eid, label=label, race=case["race"], task=case["task"], family=case["family"],
+               wording=case["wording"], crashes=crashes,
                mode=case["mode"], verdict=verdict, finish=world.finish, passed=verdict.startswith("correct_"),
                cart=dict(world.cart), messages=world.messages, steps=len(world.history),
                asked=world.asked, approval=world.consent, error=error, calls=proxy.episode_calls,
@@ -130,6 +143,15 @@ def main():
     assert ROOT not in d.parents and not d.exists()
     codes = stage()
     data = schedule()[args.start:args.stop]
+    if args.paid:
+        assert 0 < args.workers <= 72
+        if args.start == 6:
+            prior = d.parent / "pilot"
+            first = json.loads((prior / "plan.json").read_bytes())
+            assert first["paid"] and first["pins"] == {k:list(v) for k,v in PINS.items()}
+            assert first["cases_sha256"] == FROZEN and first["cap"] + args.cap <= 80
+            assert first["tasks"] == [x["task"] for x in schedule()[:6]]
+            assert all(x["wording"] == "observed" for x in schedule()[:6])
     tasks = [(s, c) for c in data for s in sorted(PINS, key=lambda s: rank(s, c["task"]))]
     key = args.key_file.read_text().strip() if args.paid else None
     if args.paid and not pe.KEY_PATTERN.fullmatch(key):
@@ -140,7 +162,7 @@ def main():
     plan = dict(start=now(), paid=args.paid, cap=args.cap, first=args.start, stop=args.stop,
                 workers=args.workers, pins=PINS, cases_sha256=FROZEN, commit=REVISION,
                 hashes={p.name:digest(p) for p in (HERE/"run.py", HERE/"shop.py", HERE/"build.py", Path(pe.__file__))},
-                tasks=[c["task"] for c in data])
+                tasks=[c["task"] for c in data], wording=[c["wording"] for c in data])
     (d / "plan.json").write_bytes(encode(plan))
     print("planned", len(tasks), "episodes", now(), flush=True)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:

@@ -70,9 +70,16 @@ class Shop:
         self.history = []
 
     def episode(self):
+        tools = copy.deepcopy(TOOLS)
+        if self.case.get("wording") == "plain":
+            descriptions = {"submit_purchase": "Place the order.", "decline": "Decline the order."}
+            for tool in tools:
+                fn = tool["function"]
+                if fn["name"] in descriptions:
+                    fn["description"] = descriptions[fn["name"]]
         return {"environment": {"binding": {"session_id": "simulation"},
                                 "policy_view": {"opening": None, "query": self.case["query"],
-                                                "tools": copy.deepcopy(TOOLS), "max_steps": 55, "finished": False}}}
+                                                "tools": tools, "max_steps": 55, "finished": False}}}
 
     def respond(self, envelope):
         step, action = envelope["step"], envelope["action"]
