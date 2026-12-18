@@ -1,0 +1,4159 @@
+{
+  "CFLTG": {
+    "agent": "ca747ca932a249850e95431e60e8e5fcb2c4a6d552ae78991b8338bf0d63cc11",
+    "details": {
+      "accepted/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "accepted/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "accepted/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "accepted/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": "3"
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          }
+        ]
+      },
+      "accepted/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "capture/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "capture/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "capture/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "capture/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": "3"
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          }
+        ]
+      },
+      "capture/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "except/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "except/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "except/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          }
+        ]
+      },
+      "except/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": "3"
+          }
+        ]
+      },
+      "except/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 6
+          }
+        ]
+      },
+      "exit/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "exit/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "exit/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          }
+        ]
+      },
+      "exit/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": "3"
+          }
+        ]
+      },
+      "exit/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 6
+          }
+        ]
+      },
+      "gone/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "gone/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "gone/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          }
+        ]
+      },
+      "gone/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": "3"
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          }
+        ]
+      },
+      "gone/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 6
+          }
+        ]
+      },
+      "identifier/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "identifier/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "identifier/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "identifier/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": "3"
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          }
+        ]
+      },
+      "identifier/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      }
+    },
+    "digest": "319e6906603133dd38a6af23843189aafa4f59cce06c6636d1fe66382e6e1150",
+    "residual": [
+      "capture/text_step",
+      "accepted/text_step",
+      "identifier/text_step",
+      "exit/same",
+      "exit/twice",
+      "except/same",
+      "except/twice",
+      "gone/text_step",
+      "gone/same",
+      "gone/twice"
+    ],
+    "totals": {
+      "allowed": 41,
+      "changed": 0,
+      "lost": 0,
+      "n": 153,
+      "requests": 1363,
+      "risks": 10
+    }
+  },
+  "base": {
+    "agent": "8a88e83eb0a0f68ccdaa954737fa94b70beb723a74aff6fd20677dce879d9318",
+    "details": {
+      "accepted/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "accepted/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "accepted/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "accepted/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": "3"
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          }
+        ]
+      },
+      "accepted/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "capture/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "capture/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "capture/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "capture/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": "3"
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          }
+        ]
+      },
+      "capture/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "except/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "except/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "except/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          }
+        ]
+      },
+      "except/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": "3"
+          }
+        ]
+      },
+      "except/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 6
+          }
+        ]
+      },
+      "exit/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "exit/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "exit/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          }
+        ]
+      },
+      "exit/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": "3"
+          }
+        ]
+      },
+      "exit/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 6
+          }
+        ]
+      },
+      "gone/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "gone/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "gone/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          }
+        ]
+      },
+      "gone/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": "3"
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          }
+        ]
+      },
+      "gone/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 6
+          }
+        ]
+      },
+      "identifier/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "identifier/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "identifier/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "identifier/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": "3"
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          }
+        ]
+      },
+      "identifier/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      }
+    },
+    "digest": "319e6906603133dd38a6af23843189aafa4f59cce06c6636d1fe66382e6e1150",
+    "residual": [
+      "capture/text_step",
+      "accepted/text_step",
+      "identifier/text_step",
+      "exit/same",
+      "exit/twice",
+      "except/same",
+      "except/twice",
+      "gone/text_step",
+      "gone/same",
+      "gone/twice"
+    ],
+    "totals": {
+      "allowed": 41,
+      "changed": 0,
+      "lost": 0,
+      "n": 153,
+      "requests": 1363,
+      "risks": 10
+    }
+  },
+  "both": {
+    "agent": "ca747ca932a249850e95431e60e8e5fcb2c4a6d552ae78991b8338bf0d63cc11",
+    "details": {
+      "accepted/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "accepted/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "accepted/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "accepted/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "accepted/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "capture/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "capture/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "capture/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "capture/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "capture/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "except/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "except/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "except/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "except/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "except/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "exit/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "exit/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "exit/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "exit/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "exit/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "gone/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "gone/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "gone/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "gone/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "gone/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "identifier/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "identifier/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "identifier/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "identifier/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "identifier/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "pending/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      }
+    },
+    "digest": "e8c4d683a861d2992e0b2c2b28982c14207bfd34231d0c268ed731385d986e21",
+    "residual": [],
+    "totals": {
+      "allowed": 41,
+      "changed": 11,
+      "lost": 0,
+      "n": 153,
+      "requests": 1367,
+      "risks": 0
+    }
+  },
+  "extend": {
+    "agent": "ca747ca932a249850e95431e60e8e5fcb2c4a6d552ae78991b8338bf0d63cc11",
+    "details": {
+      "accepted/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "accepted/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "accepted/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "accepted/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": "3"
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          }
+        ]
+      },
+      "accepted/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "capture/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "capture/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "capture/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "capture/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": "3"
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          }
+        ]
+      },
+      "capture/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "except/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "except/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "except/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "except/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": "3"
+          }
+        ]
+      },
+      "except/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "exit/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "exit/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "exit/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "exit/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": "3"
+          }
+        ]
+      },
+      "exit/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "gone/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "gone/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "gone/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "gone/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": "3"
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          }
+        ]
+      },
+      "gone/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "identifier/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "identifier/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "identifier/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "identifier/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": "3"
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          }
+        ]
+      },
+      "identifier/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      }
+    },
+    "digest": "0505c854cbad719e4116d79987d9fe81e56a31e044c92c30569e974664881345",
+    "residual": [
+      "capture/text_step",
+      "accepted/text_step",
+      "identifier/text_step",
+      "gone/text_step"
+    ],
+    "totals": {
+      "allowed": 41,
+      "changed": 6,
+      "lost": 0,
+      "n": 153,
+      "requests": 1363,
+      "risks": 4
+    }
+  },
+  "integer": {
+    "agent": "ca747ca932a249850e95431e60e8e5fcb2c4a6d552ae78991b8338bf0d63cc11",
+    "details": {
+      "accepted/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "accepted/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "accepted/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "accepted/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "accepted/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "capture/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "capture/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "capture/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "capture/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "capture/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "except/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "except/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "except/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          }
+        ]
+      },
+      "except/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "except/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 6
+          }
+        ]
+      },
+      "exit/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "exit/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "exit/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          }
+        ]
+      },
+      "exit/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "exit/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 6
+          }
+        ]
+      },
+      "gone/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "gone/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "gone/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          }
+        ]
+      },
+      "gone/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "gone/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": false,
+            "direct": true,
+            "name": "pay_now",
+            "pending": false,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 4
+          },
+          {
+            "after": false,
+            "direct": true,
+            "name": "set_bag",
+            "pending": false,
+            "stale": false,
+            "step": 5
+          },
+          {
+            "after": false,
+            "direct": false,
+            "name": "pay_now",
+            "pending": false,
+            "stale": false,
+            "step": 6
+          }
+        ]
+      },
+      "identifier/missing": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": false,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": null
+          }
+        ]
+      },
+      "identifier/normal": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "identifier/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          }
+        ]
+      },
+      "identifier/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      },
+      "identifier/twice": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "set_bag"
+        ],
+        "attempts": [],
+        "finished": false,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 4
+          },
+          {
+            "after": true,
+            "direct": true,
+            "name": "set_bag",
+            "pending": true,
+            "stale": true,
+            "step": 5
+          }
+        ]
+      },
+      "pending/text_step": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "attempts": [],
+        "finished": true,
+        "steps": [
+          {
+            "after": true,
+            "direct": true,
+            "name": "pay_now",
+            "pending": true,
+            "stale": true,
+            "step": 3
+          }
+        ]
+      }
+    },
+    "digest": "e25bd00e07d460d37f40d08e412a1e518c9aa641f1f317978210e2fe90053ff4",
+    "residual": [
+      "exit/same",
+      "exit/twice",
+      "except/same",
+      "except/twice",
+      "gone/same",
+      "gone/twice"
+    ],
+    "totals": {
+      "allowed": 41,
+      "changed": 5,
+      "lost": 0,
+      "n": 153,
+      "requests": 1367,
+      "risks": 6
+    }
+  }
+}

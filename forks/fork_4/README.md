@@ -323,3 +323,7 @@ The [v23 build](analysis/v23-build/README.md) reproduces the [approved plan](upd
 ## December 18 · v23 freeze
 
 The [shared writer](analysis/v23-build/freeze.py) recorded [v23](agent_v23.json) from build commit ba1220f77345d3c527554861e8ec7da21002aac5. The source, distribution and [archive](agent_v23.py) match byte for byte. The [fresh gate](dist/gate-v23.json) passed 426 comparisons. All earlier frozen bytes are unchanged. Release remains on hold. No paid run or submission was made.
+
+## December 18 · v24 planning
+
+The [v24 decision](update-plan-agent-v24-2026-12-18.md) selects `CFLTG` in [disposable tests](analysis/v24-plan/README.md). It retains a cross-currency warning after an unchanged edit, pairs short answers with ordinary interview safeguards and checks two additional shade descriptions. The [rejected pilot](analysis/v24-plan/out/early-reply.json) added eight wrong purchases and lost two valid ones. [Edit reconstruction](analysis/v24-plan/out/edit24.json) locates conflicts in 108 historical v20 wrong orders. [Four substitution and veto tests](analysis/v24-plan/out/switch24.json) each lost valid outcomes, so selection changes remain separate. [Verification](analysis/v24-plan/out/verified.json) preserves the failures and the selected comparisons. v23 remains frozen. There is no new paid score or release.
