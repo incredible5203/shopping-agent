@@ -1,0 +1,492 @@
+{
+  "audit": {
+    "compared": 422,
+    "overlap": {
+      "added_open": 0,
+      "attempted": 41,
+      "changed_permitted": 0,
+      "extra_calls": 0,
+      "n": 153,
+      "permitted": 41,
+      "requests": 1363
+    },
+    "paired_ms": {
+      "cpu": 0.0328,
+      "elapsed": 0.0382
+    },
+    "previous": {
+      "bad_repeats": 0,
+      "changed_preservation": 0,
+      "lost_exits": 0,
+      "lost_retries": 0,
+      "lost_terminal": 0,
+      "missed_exits": 0,
+      "more_requests": 0,
+      "n": 406,
+      "new_repeats": 0,
+      "new_unsafe_exits": 0,
+      "requests": 3417,
+      "required_exits": 16,
+      "required_retries": 99,
+      "unsafe_exits": 0,
+      "wire_changes": 0
+    },
+    "residual": [
+      "capture/text_step",
+      "accepted/text_step",
+      "identifier/text_step",
+      "exit/same",
+      "exit/twice",
+      "except/same",
+      "except/twice",
+      "gone/text_step",
+      "gone/same",
+      "gone/twice"
+    ],
+    "team": 112
+  },
+  "boundary": {
+    "bytes": 882228,
+    "history": {
+      "changed": 0,
+      "changed_credited": 0,
+      "changed_failing_prefixes": 0,
+      "credited_episodes_with_dearer_proposals": 6,
+      "credited_episodes_with_proposals": 8,
+      "credited_exact": 44,
+      "episodes_with_proposals": 16,
+      "exact": 65,
+      "replayed": 74,
+      "single_line_replacement_proposals": 19
+    },
+    "median_ms": -2.6814,
+    "panels": {
+      "correct": 504,
+      "graded": 511,
+      "observations": 523,
+      "prohibited_orders": 0,
+      "requests": 2367,
+      "valid_orders": 211
+    },
+    "sha256": "131e6657d31711a74917c363b868124c3f24e0d8304e0a1e24c242029b511bc9",
+    "usable": 17771
+  },
+  "continuity": {
+    "callers": {
+      "send/within/ask_next": 217
+    },
+    "endings": {
+      "added": 0,
+      "changed": 0,
+      "complete": 44,
+      "contacts": 0,
+      "cost": 61350,
+      "extra": 0,
+      "lost": 0,
+      "n": 44,
+      "new_open": 0,
+      "outside": 0,
+      "prohibited": 0,
+      "requests": 409,
+      "saved": 0,
+      "supported": 14
+    },
+    "groups17": {
+      "batch": 56,
+      "changed": 0,
+      "contacts": 0,
+      "extra": 0,
+      "finished": 42,
+      "forbidden": 0,
+      "lost": 0,
+      "microdollars": 73200,
+      "n": 42,
+      "new_open": 0,
+      "new_order": 0,
+      "outside": 0,
+      "requests": 488
+    },
+    "inventory": {
+      "added": 0,
+      "changed": 0,
+      "complete": 56,
+      "lost": 0,
+      "n": 68,
+      "open_added": 0,
+      "orders": 56,
+      "outside": 0,
+      "permitted": 20,
+      "prohibited": 0,
+      "requests": 68
+    },
+    "shop17": {
+      "changed": 0,
+      "completed": 82,
+      "contacts": 43,
+      "extra": 0,
+      "lost": 0,
+      "microdollars": 97050,
+      "n": 82,
+      "new_open": 0,
+      "new_order": 0,
+      "protected_changes": 0,
+      "requests": 647,
+      "saved": 0,
+      "supported": 17,
+      "text_changed": 0,
+      "unsupported": 0,
+      "withdrawn_paid": 0
+    },
+    "width17": {
+      "added": 0,
+      "changed": 0,
+      "held": 20,
+      "lost": 0,
+      "n": 66,
+      "outsider": 0,
+      "permitted": 18,
+      "prohibited": 0
+    }
+  },
+  "control": {
+    "added": [
+      "CartLines.field_answer",
+      "CartLines.field_conflict",
+      "CartLines.field_details",
+      "CartLines.field_terms"
+    ],
+    "changed": [
+      "CartGate.stale_checkout",
+      "CartLines.basket_ok",
+      "HrStated.states_needs",
+      "HrUpgrade.hr_candidates",
+      "HvBestEffort.hv_effort_rank",
+      "Runtime.act"
+    ],
+    "commit": "938270a812f3e74bd5aa5c9aa2fb7872fe04d633",
+    "revision": "6b63d706dbac84f74a270eea485ab93b7ec85afc",
+    "sha256": "f1470f9a84175316403603d67e6586b72d3f4f495953b70ba30745738c83f3d7"
+  },
+  "files": {
+    "adjacent21.py": "e6e30c90210feb30e46fc6244248b22f903ac6ea9267d6bc06d49b47c9498e85",
+    "anatomy21.py": "f741d32b838237ddf3df39cc99c704716e6a47c82f81e79a84dbb40a2431a19c",
+    "candidate21.py": "9d174a81b0933e7aad5971753145dbe2aed12c5b9d2548115ae0c1b4d70e94cf",
+    "controls21.py": "b7ec6b62959861d39ce7b32c1a3ae6c708300cafcd270f15423cca7403d3ddb1",
+    "duty21.py": "66faf34053c3c17c26f04994d7af894dfff2738e9695860e5a4926f63e079366",
+    "entry21.py": "688b3e6e0e8b0c4205c26fde5c81e3b27284c93d001cab1193644f1167d67f68",
+    "fields21.py": "16162046c752d5210a1f774607fde25f882a17605d753bf6757e2407d100c859",
+    "kept21.py": "cae3892427d8f894c9a26682bd7658c57c7458fd5627dacbc90f6da2db1f7cf0",
+    "legacy21.py": "6546bb6035ef2d45099a09dfcd7083c38bb9494af05c3d412405bc9b11d441dc",
+    "out/ERNSJWC.json": "f6dee0b7a54ec5ba4cb1a79bbee27398e70427321b705fd38553652a21cb474c",
+    "out/ERNSWC.json": "42c690f33d871644e6c06b5498e132bbbced5710eea6bfbaca256fc51cb15b3c",
+    "out/anatomy21.json": "48d3afaba828795703d7fb8a25c131cf8926a624f663ea6b9e9251c6dd08baf3",
+    "out/authority.json": "d233876c57c20b88c29b7bfad7888dc0165c97a3206d73ecc372fe89b1a8cce6",
+    "out/challenge.json": "0d29a60b00c34b87fb1c40f0da50c55b0273ad8e8474a07a27397fb8065b3641",
+    "out/checkout.json": "9704b2ee55585de2b2fc6c8e7f5885a00e0174a8ca490fb65e2c43eefdb0acf7",
+    "out/choice16.json": "0faaac26b6234b5bf5456b965e69d696250667883714d457a96f92c68076f5b4",
+    "out/choices.json": "d34bcfe6b59765d1c6f77be65b0c1a3b98a61db3b9cfb6c79c113132781a7b12",
+    "out/dialogue.json": "10467ad53629c6c23acbc3855bc374d3606ce50931c0f8f9b886b6ae813dd8dd",
+    "out/display.json": "0f32efb365f83dfc83b48b1906aff155fc0965e39f27c0b882e3e674e0a2f9ad",
+    "out/duty21.json": "042854aaaeffab5503730c60880935bf1af831718283d4d7c14c512995e4c237",
+    "out/endings.json": "14096069ad404999b1ea0ec7ce2ad8ecdf0020f163020d7c67ebc2b6f9bb8d22",
+    "out/entry16.json": "51ee6dbedde33e3c50256c0041ac91ecdf45d7ca4874abc49b220d493bcb253d",
+    "out/entry21.json": "12a9dbd5a162909b8e7537acc4d66368fb6061058523ffe03d18be898c978ebd",
+    "out/extended.json": "118a0112e5fd89b88efea83c5c55b0bbd2392fe6c7a4071f2f863156dff17793",
+    "out/fields21.json": "48c5b9bb3d61442e25578944d4b592aa86cf258ef2bcda2e076db115ef371844",
+    "out/gate-ERNSJWC.json": "ece30c7fa6d8603e5986a48d69108d76ee4e8c361204395b4ec895951610257a",
+    "out/gate-ERNSWC.json": "b471503c689b194a73107a454523123d9517165955466ac3505eadb374ec23a2",
+    "out/gate-ERSWC.json": "0970672b0896c3edeb4361a80c780da0b5fc5315031719c0bce8125b6d83af4f",
+    "out/groups17.json": "01444f725ea2dbe465bc5d3ab63d6df8ae023c6dcb9982fb1cebb3d299b6bef0",
+    "out/history-ERNSJWC.json": "2f457e15dd22b8de600f49787824339baa4a0ee360941b02796876d2e105eeb9",
+    "out/history-ERNSWC.json": "49c18c11a8e84208b95affbe3909f629a094938191e7f0e2293f72656c37f07d",
+    "out/history-ERSWC.json": "31cd494bf701ca54f592b9edd61505873f90afe0d39f0a649aff5b8f3bc381c3",
+    "out/interface.json": "99a2a45d3d5fa5aa43f34d19ce7e5dde67b2e8dc5800b37d15f16231816753d1",
+    "out/intersections.json": "19109d1692f876703b2450da9d01009c8fa2cbcd9a94d41e7545d5da338f56ca",
+    "out/inventory.json": "e51809f60a4967378f56e750c724fab8db6f79943e8e02560edc788a60dd433e",
+    "out/originality-ERNSJWC.json": "7991e51a27a54c3f639f2d8544c01d5dec66b05cd2db2b275f7cd43d5146b7fe",
+    "out/originality-ERNSWC.json": "2e7ce4966c7c9d901d41d4df939598f456bdea97a1b5b1bc5456151d30f1916b",
+    "out/originality-ERSWC.json": "e71e79474285a2d9a064a088a06ae78762dd42814b5ddf1289a66abad3bd93db",
+    "out/overlap21.json": "ca2bc347a8fff2e14b10ee426ae2d6f44b1b662bb3a14de312f9f9bc5bcc9ec8",
+    "out/paid21.json": "d9e8a4360f3450e9297c927e79819e3f05276d4e190da6bf195eb7c098c50f4e",
+    "out/paths21.json": "3e7c1e0d524022ebe9410ab3a7a9ded0400f5e3daaac3298525604b1e959bbbc",
+    "out/payment.json": "bb3a1ebc910abd884da76b4d05e1329bced916edcca9631303a30f879defa6ab",
+    "out/permission21.json": "f16dac37d5092dd9744465eab2003944d16b655ee951d38a6ea3819551f6d795",
+    "out/prior.json": "2c59756a158cef38afc6b7df0e8ddffcb81a4e5385da2bc4b11b6f9bec7fa7f2",
+    "out/reach21.json": "ab13f5d8163715b3ee411d08b1e975308a22d36a12126a5f7b6734151a96a5a4",
+    "out/replay.json": "4b24b9b99ec3887fd8eacf02ade19ba673d00afa81be5e449485d7f7af31f4c5",
+    "out/reversal.json": "c40769dc491d0567c27e3ac7357f67a6cad406b5cf02b1d4f4bea6a6db859940",
+    "out/scope21.json": "49e623f2900f7b4fc732478e801faf3dea0d16837fa640f236d0538353c195b0",
+    "out/shadow21.json": "dad7c7a095a3e41fd25c6b7dcd12b2249feb07f7c92831b93c8b237c7397ebdb",
+    "out/shop17.json": "f1324fca574014470e829913b031209185c45bdfc5092e1afddc9458ef19c62e",
+    "out/shortages.json": "1f98aed3dc5463eaf624ba60cd17e651faaf84b735fa6eed6eb060bf587070db",
+    "out/source21.json": "c427bf9051319b2d2200d4f03b92e0bc53189d60260ec8f183a92d1e2cf61ab6",
+    "out/stock16.json": "54c7ed1dbdd55de1189f876b9504121b8c76c73d752bf101bdb80ccdad5d9be1",
+    "out/timing.json": "b8d43ca9f3a2dec910903afed88dd726ca74a2d7b764f354561abef3f9a73472",
+    "out/width17.json": "f1f6f9911af2de1d56dd362260e6302041b8553108a0885c89b1168dec11cf93",
+    "overlap21.py": "7252e0a2582b26227ef77d6f398eec03886af641fe8fc3788e0fe0cf613e8192",
+    "paid21.py": "a9afb8cbbcdee2c8e996b5f34a037447338e5cea59b0c61f176f4dc5ff4c1598",
+    "paths21.py": "fe09ba01df0e1af6183a5e096c1a6b17579645ea6bd5737321358f26a3233ff1",
+    "permission21.py": "e8248bad8141e1cd6e95335e5ab7f2eaa5e8072868fbdbe86d1dd4b0149ce543",
+    "reach21.py": "0a4504556340292b332ef4d6a02230b5d1106bfb56fbdf294580752abc70ad84",
+    "recheck21.py": "20ce9a56e65db58dd45ed38d4ae17f688368d9202d17b5b699887ebc1c17e320",
+    "repeat21.py": "45259c100e3bd2f357121615f582f292a3e0b996cf8b6fee14674a052fa1ff9e",
+    "scope21.py": "2e9e3004329999225ec6bb672b867be7d98292b64d0c59e9a46d709380d61968",
+    "shadow21.py": "207e0ef77d396c352b5c56444dc3f4ca628dad931c96890a957433d7a1532fd6",
+    "source21.py": "7944f8ec2c118d6072b8b1a7a3c5414cc92532dbe6cde9f4f801ff6bc5ed42fd",
+    "verify.py": "b9e0ae058259f7270e1842555a6ad7c255a9903bcf6d959068a11375890bd22f"
+  },
+  "identity": {
+    "bytes": 882228,
+    "sha256": "131e6657d31711a74917c363b868124c3f24e0d8304e0a1e24c242029b511bc9",
+    "usable": 17771
+  },
+  "safeguards": {
+    "aligned_stock": {
+      "complete": 8,
+      "detail_calls": 48,
+      "microdollars": 1600,
+      "missed": 0,
+      "n": 16,
+      "requests": 16,
+      "supported_recovery": 8,
+      "unsupported_repeat": 0
+    },
+    "challenge": 153,
+    "choice16": {
+      "added_unsafe": 0,
+      "changed": 0,
+      "early_edit": 24,
+      "extra_calls": 0,
+      "gained": 0,
+      "lost": 0,
+      "microdollars": 121200,
+      "n": 96,
+      "open": 0,
+      "requests": 808,
+      "saved_calls": 0,
+      "unsafe": 24,
+      "unsupported_contact": 24,
+      "valid": 16
+    },
+    "choices": {
+      "complete": 42,
+      "microdollars": 53100,
+      "missed": 9,
+      "n": 42,
+      "requests": 354,
+      "sent": 18,
+      "unsupported_edits": 9,
+      "unsupported_orders": 9,
+      "valid_orders": 9
+    },
+    "closure15": 578,
+    "entry16": 46,
+    "reserve15": 226,
+    "shortages": {
+      "complete": 16,
+      "detail_calls": 48,
+      "microdollars": 1600,
+      "missed": 0,
+      "n": 16,
+      "requests": 16,
+      "supported_recovery": 8,
+      "unsupported_repeat": 8
+    },
+    "stock16": 105,
+    "tool_matrix": {
+      "changes": 0,
+      "conflict": 16,
+      "extra_requests": 0,
+      "finished": 370,
+      "harmful_exit": 16,
+      "n": 432,
+      "new_payments": 0,
+      "newly_open": 0,
+      "protected": 264,
+      "protected_changes": 0,
+      "repeats": 84,
+      "requests": 4008,
+      "required_exit": 8
+    }
+  },
+  "selected": "ERNSJWC",
+  "simulation": {
+    "correct_decline": {
+      "calls": 1231,
+      "cost": "1.601070260",
+      "n": 80
+    },
+    "correct_order": {
+      "calls": 3910,
+      "cost": "4.032340165",
+      "n": 280
+    },
+    "false_decline": {
+      "calls": 1809,
+      "cost": "1.409288545",
+      "n": 72
+    },
+    "item_or_quantity": {
+      "calls": 1503,
+      "cost": "1.618750900",
+      "n": 108
+    }
+  },
+  "wire": {
+    "checkout": {
+      "checkout": {
+        "added": 0,
+        "adverse": 54,
+        "changed": 18,
+        "done": 200,
+        "extra": 0,
+        "gained": 18,
+        "lost": 0,
+        "n": 232,
+        "opened": 0,
+        "other": 0,
+        "requests": 2124,
+        "saved": 0,
+        "valid": 64
+      },
+      "extended": {
+        "added": 0,
+        "adverse": 0,
+        "changed": 70,
+        "done": 120,
+        "extra": 0,
+        "gained": 70,
+        "lost": 0,
+        "n": 120,
+        "opened": 0,
+        "other": 0,
+        "requests": 1140,
+        "saved": 0,
+        "valid": 20
+      }
+    },
+    "contacts": {
+      "correct_decline": {
+        "action_short": 0,
+        "approval_required": 0,
+        "consent": 0,
+        "contact_short": 0,
+        "different_intent": 0,
+        "field_obtained": 0,
+        "n": 80,
+        "remaining_contact": 1,
+        "repeated_field": 0
+      },
+      "correct_order": {
+        "action_short": 0,
+        "approval_required": 90,
+        "consent": 90,
+        "contact_short": 0,
+        "different_intent": 0,
+        "field_obtained": 86,
+        "n": 280,
+        "remaining_contact": 3,
+        "repeated_field": 54
+      },
+      "empty": {
+        "action_short": 0,
+        "approval_required": 39,
+        "consent": 0,
+        "contact_short": 0,
+        "different_intent": 0,
+        "field_obtained": 40,
+        "n": 40,
+        "remaining_contact": 39,
+        "repeated_field": 24
+      },
+      "fit": {
+        "action_short": 0,
+        "approval_required": 18,
+        "consent": 8,
+        "contact_short": 8,
+        "different_intent": 4,
+        "field_obtained": 17,
+        "n": 25,
+        "remaining_contact": 2,
+        "repeated_field": 9
+      },
+      "item_or_quantity": {
+        "action_short": 0,
+        "approval_required": 26,
+        "consent": 26,
+        "contact_short": 0,
+        "different_intent": 0,
+        "field_obtained": 32,
+        "n": 108,
+        "remaining_contact": 0,
+        "repeated_field": 19
+      },
+      "mismatch": {
+        "action_short": 0,
+        "approval_required": 7,
+        "consent": 3,
+        "contact_short": 3,
+        "different_intent": 2,
+        "field_obtained": 5,
+        "n": 7,
+        "remaining_contact": 2,
+        "repeated_field": 2
+      }
+    },
+    "fields": {
+      "bypass": {
+        "blocked": 29,
+        "done": 70,
+        "extra_messages": 0,
+        "extra_steps": 0,
+        "first_approval": 4,
+        "lost": 0,
+        "n": 70,
+        "opened": 0,
+        "recovered": 0,
+        "requests": 0,
+        "ungraded": 14,
+        "ungraded_wire_change": 0,
+        "unsafe": 0,
+        "valid": 15,
+        "wrong": 0
+      },
+      "choose": {
+        "blocked": 4,
+        "done": 70,
+        "extra_messages": 0,
+        "extra_steps": 0,
+        "first_approval": 6,
+        "lost": 0,
+        "n": 70,
+        "opened": 0,
+        "recovered": 25,
+        "requests": 0,
+        "ungraded": 14,
+        "ungraded_wire_change": 0,
+        "unsafe": 0,
+        "valid": 42,
+        "wrong": 0
+      }
+    },
+    "public_entry": {
+      "added": 0,
+      "done": 22,
+      "extra": 20,
+      "lost": 0,
+      "n": 22,
+      "new_open": 0,
+      "requests": 147,
+      "saved": 0,
+      "valid": 6,
+      "wrong": 4
+    },
+    "sources": {
+      "added": 0,
+      "lost": 0,
+      "n": 32,
+      "valid": 16,
+      "wrong": 0
+    }
+  }
+}

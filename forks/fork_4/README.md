@@ -278,3 +278,9 @@ The [v20 build](analysis/v20-build/README.md) implements `ACMFDTXBR` from the [a
 ## December 18 · v20 freeze
 
 The [shared writer](analysis/v20-build/freeze.py) froze [v20](agent_v20.py) from build commit `5a9ca4da5bb430dd848a476a14ae35bb4e934163` at 877,672 bytes with SHA-256 `f1470f9a84175316403603d67e6586b72d3f4f495953b70ba30745738c83f3d7`. Source, distribution and archive match byte for byte. The [421-comparison gate](dist/gate-v20.json) is identical to the [build report](analysis/v20-build/out/build.json). The [version record](agent_v20.json) has no paid evaluation or submission. V19 remains intact. The [documented limitations](analysis/v20-build/README.md) keep release on hold.
+
+## December 18 · v20 paid evidence and v21 decision
+
+The subsequent [paid local simulation](../../notes/race52-57-simulation-Codex/results-Codex.md) ran the frozen v20 bytes on 540 matched shopping tasks. It recorded 280 valid orders, 80 justified declines, 108 orders with incorrect product fields and 72 false declines. These results postdate the freeze record. The original race prompts and grader were unavailable.
+
+The [v21 plan](update-plan-agent-v21-2026-12-18.md) selects `ERNSJWC` in [disposable trials](analysis/v21-plan/README.md). It couples exact product evidence to selection and final verification, with independent checks for repeated payments. [Verification](analysis/v21-plan/out/verified.json) includes the rejected search-summary reader, the measured cost of blocking unsupported orders and separate consent experiments. Implementation and release remain pending.
