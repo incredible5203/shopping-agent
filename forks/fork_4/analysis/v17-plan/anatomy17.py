@@ -1,0 +1,63 @@
+"""Pin the current selection and index all affected methods and mutable state."""
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import candidate17 as v
+ARM='BDNQU'
+PIN='434661872a8388a73974fbcbed2c7cee798a0fcd6b25e7db61c22cf8eeef919c'
+
+
+def nested_environment(tree):
+    """The inherited index covers self.x. Index the separate self.env.x receiver too."""
+    import ast
+    result={}
+    for cls in tree.body:
+        if not isinstance(cls,ast.ClassDef):
+            continue
+        for fn in cls.body:
+            if not isinstance(fn,ast.FunctionDef):
+                continue
+            for node in ast.walk(fn):
+                if isinstance(node,ast.Attribute):
+                    value,field,kind=node.value,node.attr,'write' if isinstance(node.ctx,ast.Store) else 'read'
+                elif (isinstance(node,ast.Call) and isinstance(node.func,ast.Name)
+                      and node.func.id=='getattr' and len(node.args)>=2 and isinstance(node.args[1],ast.Constant)):
+                    value,field,kind=node.args[0],node.args[1].value,'read'
+                else:
+                    continue
+                if isinstance(value,ast.Attribute) and value.attr=='env' and ast.unparse(value)=='self.env':
+                    result.setdefault(field,{}).setdefault(kind,{}).setdefault(cls.name+'.'+fn.name,set()).add(node.lineno)
+    return result
+
+
+def graph(arm=ARM):
+    import anatomy as original
+    from unittest.mock import patch
+    import ast
+    previous=v.c.read(v.HERE.parent/'v16-plan/out/anatomy16.json')['after']
+    fields=sorted(set(previous['fields']) | set('''supply_extra offer_deferred step count grouped kept ahead unused safe_read last_message bad proved env finished step_rows last_bad_gate seen notes proven'''.split()))
+    methods=sorted(set(previous['methods']) | set('''deferred_offer keep_group foresee call drop open_groups keep_gap as_if message_evidence note_reply order_question direct_result send_allowed display_row verify_lines gate due current_supply_reply check_duties evidence_line read_shape same_listing replacement_required basket_effect act observe mark_gone withdrawn'''.split()))
+    graph={}
+    before,after=v.base(),v.variant(arm)
+    assert v.c.info(after)['sha256']==PIN
+    for key,text in [('before',before),('after',after)]:
+        with patch.multiple(original.indexer,FIELDS=fields,METHODS=methods):
+            idx=original.indexer.index(text)
+        idx['fields']={k:x for k,x in idx['fields'].items() if x}
+        idx['methods']={k:x for k,x in idx['methods'].items() if x['definitions']}
+        tree=ast.parse(text)
+        classes={x.name:[ast.unparse(b) for b in x.bases] for x in tree.body if isinstance(x,ast.ClassDef)}
+        graph[key]=dict(**v.c.info(text),classes=classes,env=nested_environment(tree),methods=idx['methods'],fields=idx['fields'])
+    old,new=map(original.members,(before,after))
+    assert old.keys()<=new.keys()
+    graph['changed']=sorted(k for k in old if old[k]!=new[k])
+    graph['added']=sorted(new.keys()-old.keys())
+    graph['unchanged']=len(old)-len(graph['changed'])
+    graph['introduced_state']=sorted(graph['after']['fields'].keys()-graph['before']['fields'].keys())
+    assert graph['before']['classes']==graph['after']['classes']
+    return graph
+
+
+if __name__=='__main__':
+    import json
+    print(json.dumps(graph(),sort_keys=True,default=sorted,indent=2))

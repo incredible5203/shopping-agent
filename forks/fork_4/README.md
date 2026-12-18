@@ -228,3 +228,9 @@ The [v16 build](analysis/v16-build/README.md) implements the approved PAVE exper
 ## V16 freeze · December 18, 2026
 
 At the user's request the [shared writer](analysis/v16-build/freeze.py) froze [v16](agent_v16.py) from the verified build `cfafcb0e27c47b56774828addc09337c3c2dd942`. The [version record](agent_v16.json), [415 comparisons](dist/gate-v16.json), source and distribution agree on the artifact. V14 and v15 remain historical working builds. This freeze preserves the grouped-read limitation and the release hold.
+
+## V17 planning decision · December 18, 2026
+
+The [v17 plan](update-plan-agent-v17-2026-12-18.md) selects BDNQU after [offline comparisons](analysis/v17-plan/README.md). It checks the latest choice reply and counts verified results of grouped stock reads separately from transport requests. On 98 new replies, unsupported orders fell from 29 to eight with 37 permitted purchases retained. The [full v16 shops](analysis/v17-plan/out/shop17.json) retained 17 supported orders and avoided three objection cases and three prohibited stock repeats. Two earlier variants lost valid purchases after corrections. Reserving a final contact [still caused new violations](analysis/v17-plan/out/schedule17.json).
+
+The [verified selection](analysis/v17-plan/out/verified.json) preserves 65 exact results and nine existing boundaries across 74 historical inputs. No historical credit gain was demonstrated. V16 remains frozen and release remains on hold.
