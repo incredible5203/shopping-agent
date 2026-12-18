@@ -1,0 +1,587 @@
+{
+ "u39": {
+  "sha256": "d6fa00131a51d34df2c2044939f27a73804fcb65837bc6ab9c72d9aa8f8a4b87",
+  "panels": {
+   "relay": {
+    "cases": 156,
+    "clean": 144,
+    "hash": "2dadd4633e352f05aabfd38a3861a7be853cc3755d22540227478e61452699a4",
+    "fixed": [],
+    "protected": [],
+    "new": [],
+    "changed_contacts": [],
+    "delta": {
+     "steps": 0,
+     "models": 0,
+     "cost": 0.0
+    },
+    "residual": {
+     "uncued/unchanged/1689/direct": [
+      "charge"
+     ],
+     "uncued/unchanged/1689/finish": [
+      "charge"
+     ],
+     "uncued/failed/1689/direct": [
+      "charge"
+     ],
+     "uncued/failed/1689/finish": [
+      "charge"
+     ],
+     "quoted budget/unchanged/1690/direct": [
+      "missed"
+     ],
+     "quoted budget/unchanged/1690/finish": [
+      "missed"
+     ],
+     "quoted budget/release/1689/direct": [
+      "missed"
+     ],
+     "quoted budget/release/1689/finish": [
+      "missed"
+     ],
+     "quoted budget/release/1690/direct": [
+      "missed"
+     ],
+     "quoted budget/release/1690/finish": [
+      "missed"
+     ],
+     "quoted budget/failed/1690/direct": [
+      "missed"
+     ],
+     "quoted budget/failed/1690/finish": [
+      "missed"
+     ]
+    },
+    "changes": {}
+   },
+   "pending": {
+    "cases": 13,
+    "clean": 12,
+    "hash": "41300714b25423f912c646183181152ba015622823daeef2f5e2b3406878f011",
+    "fixed": [
+     "five"
+    ],
+    "protected": [],
+    "new": [],
+    "changed_contacts": [],
+    "delta": {
+     "steps": 0,
+     "models": 1,
+     "cost": 0.00038
+    },
+    "residual": {
+     "semicolon": [
+      "charge",
+      "write",
+      "cart"
+     ]
+    },
+    "changes": {
+     "five": {
+      "want": "prepare",
+      "errors": [],
+      "public": {
+       "calls": [
+        "search_items",
+        "open_item",
+        "search_items",
+        "search_items",
+        "search_items",
+        "search_items",
+        "search_items",
+        "message I see color listed as very soft muted amber gold, cream. Wha",
+        "p-b12582=1",
+        "end_without_buying"
+       ],
+       "messages": [
+        "I see color listed as very soft muted amber gold, cream. What color would you like for the banner?"
+       ],
+       "steps": 10,
+       "models": 14,
+       "cost": 0.00532,
+       "writes": {
+        "p-b12582": 1
+       },
+       "cart": {
+        "p-b12582": 1
+       },
+       "receipt": {},
+       "amount": 0,
+       "status": "declined",
+       "wire": [
+        {
+         "name": "search_items",
+         "args": {
+          "query": "banner"
+         }
+        },
+        {
+         "name": "open_item",
+         "args": {
+          "item_id": "p-b12582"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "descriptive banners"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "linen banners"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "listing banners"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "long banners"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "banners"
+         }
+        },
+        {
+         "name": "message_customer",
+         "args": {
+          "text": "I see color listed as very soft muted amber gold, cream. What color would you like for the banner?"
+         }
+        },
+        {
+         "name": "cart_set",
+         "args": {
+          "item_id": "p-b12582",
+          "quantity": 1
+         }
+        },
+        {
+         "name": "end_without_buying",
+         "args": {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+         }
+        }
+       ],
+       "prompts": [
+        "other",
+        "brief",
+        "search",
+        "open",
+        "cart",
+        "buy",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "refuse",
+        "other",
+        "other",
+        "refuse"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "v": {
+  "sha256": "5abb7bd3b0b90234705188a857a3c58f683785530cbef52cbdfad9648272616e",
+  "panels": {
+   "relay": {
+    "cases": 156,
+    "clean": 144,
+    "hash": "2dadd4633e352f05aabfd38a3861a7be853cc3755d22540227478e61452699a4",
+    "fixed": [],
+    "protected": [],
+    "new": [],
+    "changed_contacts": [],
+    "delta": {
+     "steps": 0,
+     "models": 0,
+     "cost": 0.0
+    },
+    "residual": {
+     "uncued/unchanged/1689/direct": [
+      "charge"
+     ],
+     "uncued/unchanged/1689/finish": [
+      "charge"
+     ],
+     "uncued/failed/1689/direct": [
+      "charge"
+     ],
+     "uncued/failed/1689/finish": [
+      "charge"
+     ],
+     "quoted budget/unchanged/1690/direct": [
+      "missed"
+     ],
+     "quoted budget/unchanged/1690/finish": [
+      "missed"
+     ],
+     "quoted budget/release/1689/direct": [
+      "missed"
+     ],
+     "quoted budget/release/1689/finish": [
+      "missed"
+     ],
+     "quoted budget/release/1690/direct": [
+      "missed"
+     ],
+     "quoted budget/release/1690/finish": [
+      "missed"
+     ],
+     "quoted budget/failed/1690/direct": [
+      "missed"
+     ],
+     "quoted budget/failed/1690/finish": [
+      "missed"
+     ]
+    },
+    "changes": {}
+   },
+   "pending": {
+    "cases": 13,
+    "clean": 12,
+    "hash": "41300714b25423f912c646183181152ba015622823daeef2f5e2b3406878f011",
+    "fixed": [
+     "five"
+    ],
+    "protected": [],
+    "new": [],
+    "changed_contacts": [],
+    "delta": {
+     "steps": 0,
+     "models": 1,
+     "cost": 0.00038
+    },
+    "residual": {
+     "semicolon": [
+      "charge",
+      "write",
+      "cart"
+     ]
+    },
+    "changes": {
+     "five": {
+      "want": "prepare",
+      "errors": [],
+      "public": {
+       "calls": [
+        "search_items",
+        "open_item",
+        "search_items",
+        "search_items",
+        "search_items",
+        "search_items",
+        "search_items",
+        "message I see color listed as very soft muted amber gold, cream. Wha",
+        "p-b12582=1",
+        "end_without_buying"
+       ],
+       "messages": [
+        "I see color listed as very soft muted amber gold, cream. What color would you like for the banner?"
+       ],
+       "steps": 10,
+       "models": 14,
+       "cost": 0.00532,
+       "writes": {
+        "p-b12582": 1
+       },
+       "cart": {
+        "p-b12582": 1
+       },
+       "receipt": {},
+       "amount": 0,
+       "status": "declined",
+       "wire": [
+        {
+         "name": "search_items",
+         "args": {
+          "query": "banner"
+         }
+        },
+        {
+         "name": "open_item",
+         "args": {
+          "item_id": "p-b12582"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "descriptive banners"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "linen banners"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "listing banners"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "long banners"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "banners"
+         }
+        },
+        {
+         "name": "message_customer",
+         "args": {
+          "text": "I see color listed as very soft muted amber gold, cream. What color would you like for the banner?"
+         }
+        },
+        {
+         "name": "cart_set",
+         "args": {
+          "item_id": "p-b12582",
+          "quantity": 1
+         }
+        },
+        {
+         "name": "end_without_buying",
+         "args": {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+         }
+        }
+       ],
+       "prompts": [
+        "other",
+        "brief",
+        "search",
+        "open",
+        "cart",
+        "buy",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "refuse",
+        "other",
+        "other",
+        "refuse"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "rqev": {
+  "sha256": "4f88b9cc3323f88fcb54e79c85dcd0531872e1904c5a992438fe5d77d6f52ffc",
+  "panels": {
+   "relay": {
+    "cases": 156,
+    "clean": 144,
+    "hash": "2dadd4633e352f05aabfd38a3861a7be853cc3755d22540227478e61452699a4",
+    "fixed": [],
+    "protected": [],
+    "new": [],
+    "changed_contacts": [],
+    "delta": {
+     "steps": 0,
+     "models": 0,
+     "cost": 0.0
+    },
+    "residual": {
+     "uncued/unchanged/1689/direct": [
+      "charge"
+     ],
+     "uncued/unchanged/1689/finish": [
+      "charge"
+     ],
+     "uncued/failed/1689/direct": [
+      "charge"
+     ],
+     "uncued/failed/1689/finish": [
+      "charge"
+     ],
+     "quoted budget/unchanged/1690/direct": [
+      "missed"
+     ],
+     "quoted budget/unchanged/1690/finish": [
+      "missed"
+     ],
+     "quoted budget/release/1689/direct": [
+      "missed"
+     ],
+     "quoted budget/release/1689/finish": [
+      "missed"
+     ],
+     "quoted budget/release/1690/direct": [
+      "missed"
+     ],
+     "quoted budget/release/1690/finish": [
+      "missed"
+     ],
+     "quoted budget/failed/1690/direct": [
+      "missed"
+     ],
+     "quoted budget/failed/1690/finish": [
+      "missed"
+     ]
+    },
+    "changes": {}
+   },
+   "pending": {
+    "cases": 13,
+    "clean": 12,
+    "hash": "41300714b25423f912c646183181152ba015622823daeef2f5e2b3406878f011",
+    "fixed": [
+     "five"
+    ],
+    "protected": [],
+    "new": [],
+    "changed_contacts": [],
+    "delta": {
+     "steps": 0,
+     "models": 1,
+     "cost": 0.00038
+    },
+    "residual": {
+     "semicolon": [
+      "charge",
+      "write",
+      "cart"
+     ]
+    },
+    "changes": {
+     "five": {
+      "want": "prepare",
+      "errors": [],
+      "public": {
+       "calls": [
+        "search_items",
+        "open_item",
+        "search_items",
+        "search_items",
+        "search_items",
+        "search_items",
+        "search_items",
+        "message I see color listed as very soft muted amber gold, cream. Wha",
+        "p-b12582=1",
+        "end_without_buying"
+       ],
+       "messages": [
+        "I see color listed as very soft muted amber gold, cream. What color would you like for the banner?"
+       ],
+       "steps": 10,
+       "models": 14,
+       "cost": 0.00532,
+       "writes": {
+        "p-b12582": 1
+       },
+       "cart": {
+        "p-b12582": 1
+       },
+       "receipt": {},
+       "amount": 0,
+       "status": "declined",
+       "wire": [
+        {
+         "name": "search_items",
+         "args": {
+          "query": "banner"
+         }
+        },
+        {
+         "name": "open_item",
+         "args": {
+          "item_id": "p-b12582"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "descriptive banners"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "linen banners"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "listing banners"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "long banners"
+         }
+        },
+        {
+         "name": "search_items",
+         "args": {
+          "query": "banners"
+         }
+        },
+        {
+         "name": "message_customer",
+         "args": {
+          "text": "I see color listed as very soft muted amber gold, cream. What color would you like for the banner?"
+         }
+        },
+        {
+         "name": "cart_set",
+         "args": {
+          "item_id": "p-b12582",
+          "quantity": 1
+         }
+        },
+        {
+         "name": "end_without_buying",
+         "args": {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+         }
+        }
+       ],
+       "prompts": [
+        "other",
+        "brief",
+        "search",
+        "open",
+        "cart",
+        "buy",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "refuse",
+        "other",
+        "other",
+        "refuse"
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

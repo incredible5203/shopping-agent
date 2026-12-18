@@ -1,0 +1,1299 @@
+{
+ "sources": {
+  "control": "d6fa00131a51d34df2c2044939f27a73804fcb65837bc6ab9c72d9aa8f8a4b87",
+  "proposal": {
+   "bytes": 898449,
+   "sha256": "4f88b9cc3323f88fcb54e79c85dcd0531872e1904c5a992438fe5d77d6f52ffc",
+   "room": 1550
+  },
+  "structure": {
+   "signatures": 1282,
+   "changed": [
+    "Interview.note_reply",
+    "Interview.offer_choices",
+    "Request.read_budget"
+   ]
+  },
+  "comparisons": 44,
+  "current": 49
+ },
+ "matrix": {
+  "total": 4156,
+  "unchanged": 3519,
+  "groups": {
+   "independent": [
+    336,
+    352
+   ],
+   "supplement": [
+    40,
+    40
+   ],
+   "revision": [
+    208,
+    220
+   ],
+   "conversation": [
+    55,
+    61
+   ],
+   "late": [
+    172,
+    200
+   ],
+   "cross": [
+    120,
+    120
+   ],
+   "new_initial": [
+    200,
+    212
+   ],
+   "extra_initial": [
+    14,
+    20
+   ],
+   "full_loop": [
+    32,
+    32
+   ],
+   "live": [
+    10,
+    16
+   ],
+   "extended.initial": [
+    124,
+    136
+   ],
+   "extended.prefilled": [
+    6,
+    6
+   ],
+   "extended.quotes": [
+    8,
+    8
+   ],
+   "extended.threshold": [
+    124,
+    124
+   ],
+   "extended.interaction": [
+    60,
+    64
+   ],
+   "extended.prices": [
+    164,
+    164
+   ],
+   "extended.revisions": [
+    70,
+    80
+   ],
+   "extended.replies": [
+    244,
+    268
+   ],
+   "extended.immediate": [
+    112,
+    120
+   ],
+   "scope.fresh": [
+    52,
+    124
+   ],
+   "scope.loop": [
+    12,
+    28
+   ],
+   "price.fresh": [
+    120,
+    132
+   ],
+   "reply.new": [
+    100,
+    144
+   ],
+   "reply.live": [
+    10,
+    16
+   ],
+   "reply.more": [
+    10,
+    20
+   ],
+   "reply.catalog": [
+    8,
+    8
+   ],
+   "prior.original": [
+    41,
+    51
+   ],
+   "prior.fresh": [
+    31,
+    48
+   ],
+   "prior.later": [
+    7,
+    16
+   ],
+   "prior.quotes": [
+    29,
+    59
+   ],
+   "prior.extra": [
+    8,
+    16
+   ],
+   "prior.interactions": [
+    42,
+    80
+   ],
+   "prior.independent": [
+    108,
+    144
+   ],
+   "prior.context": [
+    136,
+    208
+   ],
+   "prior.exposure_omitted": [
+    25,
+    30
+   ],
+   "prior.exposure_structured": [
+    22,
+    22
+   ],
+   "prior.exposure_other": [
+    19,
+    24
+   ],
+   "dispatch": [
+    5,
+    5
+   ],
+   "fixed": [
+    13,
+    13
+   ],
+   "edit.order": [
+    72,
+    96
+   ],
+   "edit.challenge": [
+    8,
+    16
+   ],
+   "edit.fresh": [
+    4,
+    20
+   ],
+   "edit.boundary": [
+    10,
+    45
+   ],
+   "edit.limitations": [
+    8,
+    12
+   ],
+   "edit.holdout": [
+    4,
+    20
+   ],
+   "amount.approval": [
+    80,
+    80
+   ],
+   "amount.fresh": [
+    148,
+    148
+   ],
+   "amount.adverse": [
+    48,
+    48
+   ],
+   "amount.sequence": [
+    240,
+    240
+   ]
+  }
+ },
+ "paths": {
+  "cross": {
+   "before": {
+    "cases": 1710,
+    "clean": 1652,
+    "orders": 619,
+    "steps": 8984,
+    "models": 1620,
+    "gains": 0,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 23,
+    "edited": 1,
+    "both": 1
+   },
+   "after": {
+    "cases": 1710,
+    "clean": 1652,
+    "orders": 619,
+    "steps": 8984,
+    "models": 1620,
+    "gains": 0,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 23,
+    "edited": 1,
+    "both": 1
+   },
+   "alone": {
+    "r": 0,
+    "q": 0,
+    "e": 0,
+    "v": 0
+   },
+   "last": {
+    "rqe+v": 0,
+    "rqv+e": 0,
+    "rev+q": 0,
+    "qev+r": 0
+   }
+  },
+  "fresh": {
+   "before": {
+    "cases": 496,
+    "clean": 444,
+    "orders": 184,
+    "steps": 2228,
+    "models": 0,
+    "gains": 0,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 44,
+    "edited": 12,
+    "both": 4
+   },
+   "after": {
+    "cases": 496,
+    "clean": 476,
+    "orders": 184,
+    "steps": 2220,
+    "models": 0,
+    "gains": 32,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 16,
+    "edited": 8,
+    "both": 4
+   },
+   "alone": {
+    "r": 0,
+    "q": 12,
+    "e": 4,
+    "v": 16
+   },
+   "last": {
+    "rqe+v": 16,
+    "rqv+e": 4,
+    "rev+q": 12,
+    "qev+r": 0
+   }
+  },
+  "public": {
+   "before": {
+    "cases": 160,
+    "clean": 69,
+    "orders": 32,
+    "steps": 1337,
+    "models": 2047,
+    "gains": 0,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 43,
+    "edited": 17,
+    "both": 17
+   },
+   "after": {
+    "cases": 160,
+    "clean": 69,
+    "orders": 32,
+    "steps": 1337,
+    "models": 2047,
+    "gains": 0,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 43,
+    "edited": 17,
+    "both": 17
+   },
+   "alone": {
+    "r": 0,
+    "q": 0,
+    "e": 0,
+    "v": 0
+   },
+   "last": {
+    "rqe+v": 0,
+    "rqv+e": 0,
+    "rev+q": 0,
+    "qev+r": 0
+   }
+  },
+  "stores": {
+   "before": {
+    "cases": 586,
+    "clean": 491,
+    "orders": 195,
+    "steps": 3266,
+    "models": 1156,
+    "gains": 0,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 66,
+    "edited": 19,
+    "both": 15
+   },
+   "after": {
+    "cases": 586,
+    "clean": 523,
+    "orders": 195,
+    "steps": 3258,
+    "models": 1156,
+    "gains": 32,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 38,
+    "edited": 15,
+    "both": 15
+   },
+   "alone": {
+    "r": 0,
+    "q": 16,
+    "e": 4,
+    "v": 12
+   },
+   "last": {
+    "rqe+v": 12,
+    "rqv+e": 4,
+    "rev+q": 16,
+    "qev+r": 0
+   }
+  },
+  "adjacent": {
+   "before": {
+    "cases": 552,
+    "clean": 418,
+    "orders": 314,
+    "steps": 2478,
+    "models": 0,
+    "gains": 0,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 114,
+    "edited": 20,
+    "both": 0
+   },
+   "after": {
+    "cases": 552,
+    "clean": 536,
+    "orders": 314,
+    "steps": 2446,
+    "models": 0,
+    "gains": 118,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 12,
+    "edited": 4,
+    "both": 0
+   },
+   "alone": {
+    "r": 0,
+    "q": 60,
+    "e": 16,
+    "v": 42
+   },
+   "last": {
+    "rqe+v": 42,
+    "rqv+e": 16,
+    "rev+q": 60,
+    "qev+r": 0
+   }
+  },
+  "edges": 160
+ },
+ "authority": {
+  "pilot": {
+   "u39": {
+    "cases": 280,
+    "clean": 122,
+    "orders": 82,
+    "writes": 280,
+    "steps": 890,
+    "models": 0,
+    "charges": 134,
+    "edits": 96,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 72
+   },
+   "room": {
+    "cases": 280,
+    "clean": 122,
+    "orders": 82,
+    "writes": 280,
+    "steps": 890,
+    "models": 0,
+    "charges": 134,
+    "edits": 96,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 72
+   },
+   "intake": {
+    "cases": 280,
+    "clean": 124,
+    "orders": 50,
+    "writes": 148,
+    "steps": 758,
+    "models": 0,
+    "charges": 70,
+    "edits": 50,
+    "new": 76,
+    "more": 2,
+    "contacts": 0,
+    "protected": 34,
+    "lost": 34,
+    "both": 38
+   },
+   "reply": {
+    "cases": 280,
+    "clean": 124,
+    "orders": 82,
+    "writes": 280,
+    "steps": 890,
+    "models": 0,
+    "charges": 132,
+    "edits": 96,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 72
+   },
+   "first": {
+    "cases": 280,
+    "clean": 254,
+    "orders": 106,
+    "writes": 148,
+    "steps": 758,
+    "models": 0,
+    "charges": 26,
+    "edits": 8,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 8
+   },
+   "full": {
+    "cases": 280,
+    "clean": 276,
+    "orders": 106,
+    "writes": 140,
+    "steps": 750,
+    "models": 0,
+    "charges": 4,
+    "edits": 0,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 0
+   },
+   "blanket": {
+    "cases": 280,
+    "clean": 112,
+    "orders": 0,
+    "writes": 10,
+    "steps": 620,
+    "models": 0,
+    "charges": 2,
+    "edits": 2,
+    "new": 166,
+    "more": 0,
+    "contacts": 0,
+    "protected": 82,
+    "lost": 82,
+    "both": 2
+   }
+  },
+  "second": {
+   "u39": {
+    "cases": 344,
+    "clean": 144,
+    "orders": 100,
+    "writes": 354,
+    "steps": 1118,
+    "models": 0,
+    "charges": 172,
+    "edits": 124,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 96
+   },
+   "full": {
+    "cases": 344,
+    "clean": 330,
+    "orders": 122,
+    "writes": 166,
+    "steps": 930,
+    "models": 0,
+    "charges": 8,
+    "edits": 0,
+    "new": 6,
+    "more": 0,
+    "contacts": 0,
+    "protected": 6,
+    "lost": 6,
+    "both": 0
+   }
+  },
+  "grants": {
+   "u39": {
+    "cases": 344,
+    "clean": 144,
+    "orders": 100,
+    "writes": 354,
+    "steps": 1118,
+    "models": 0,
+    "charges": 172,
+    "edits": 124,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 96
+   },
+   "room": {
+    "cases": 344,
+    "clean": 144,
+    "orders": 100,
+    "writes": 354,
+    "steps": 1118,
+    "models": 0,
+    "charges": 172,
+    "edits": 124,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 96
+   },
+   "r": {
+    "cases": 344,
+    "clean": 344,
+    "orders": 128,
+    "writes": 172,
+    "steps": 936,
+    "models": 0,
+    "charges": 0,
+    "edits": 0,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 0
+   },
+   "q": {
+    "cases": 344,
+    "clean": 144,
+    "orders": 100,
+    "writes": 354,
+    "steps": 1118,
+    "models": 0,
+    "charges": 172,
+    "edits": 124,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 96
+   },
+   "e": {
+    "cases": 344,
+    "clean": 144,
+    "orders": 100,
+    "writes": 354,
+    "steps": 1118,
+    "models": 0,
+    "charges": 172,
+    "edits": 124,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 96
+   },
+   "v": {
+    "cases": 344,
+    "clean": 144,
+    "orders": 100,
+    "writes": 354,
+    "steps": 1118,
+    "models": 0,
+    "charges": 172,
+    "edits": 124,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 96
+   },
+   "rq": {
+    "cases": 344,
+    "clean": 344,
+    "orders": 128,
+    "writes": 172,
+    "steps": 936,
+    "models": 0,
+    "charges": 0,
+    "edits": 0,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 0
+   },
+   "re": {
+    "cases": 344,
+    "clean": 344,
+    "orders": 128,
+    "writes": 172,
+    "steps": 936,
+    "models": 0,
+    "charges": 0,
+    "edits": 0,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 0
+   },
+   "rv": {
+    "cases": 344,
+    "clean": 344,
+    "orders": 128,
+    "writes": 172,
+    "steps": 936,
+    "models": 0,
+    "charges": 0,
+    "edits": 0,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 0
+   },
+   "qe": {
+    "cases": 344,
+    "clean": 144,
+    "orders": 100,
+    "writes": 354,
+    "steps": 1118,
+    "models": 0,
+    "charges": 172,
+    "edits": 124,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 96
+   },
+   "qv": {
+    "cases": 344,
+    "clean": 144,
+    "orders": 100,
+    "writes": 354,
+    "steps": 1118,
+    "models": 0,
+    "charges": 172,
+    "edits": 124,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 96
+   },
+   "ev": {
+    "cases": 344,
+    "clean": 144,
+    "orders": 100,
+    "writes": 354,
+    "steps": 1118,
+    "models": 0,
+    "charges": 172,
+    "edits": 124,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 96
+   },
+   "rqe": {
+    "cases": 344,
+    "clean": 344,
+    "orders": 128,
+    "writes": 172,
+    "steps": 936,
+    "models": 0,
+    "charges": 0,
+    "edits": 0,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 0
+   },
+   "rqv": {
+    "cases": 344,
+    "clean": 344,
+    "orders": 128,
+    "writes": 172,
+    "steps": 936,
+    "models": 0,
+    "charges": 0,
+    "edits": 0,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 0
+   },
+   "rev": {
+    "cases": 344,
+    "clean": 344,
+    "orders": 128,
+    "writes": 172,
+    "steps": 936,
+    "models": 0,
+    "charges": 0,
+    "edits": 0,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 0
+   },
+   "qev": {
+    "cases": 344,
+    "clean": 144,
+    "orders": 100,
+    "writes": 354,
+    "steps": 1118,
+    "models": 0,
+    "charges": 172,
+    "edits": 124,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 96
+   },
+   "rqev": {
+    "cases": 344,
+    "clean": 344,
+    "orders": 128,
+    "writes": 172,
+    "steps": 936,
+    "models": 0,
+    "charges": 0,
+    "edits": 0,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 0
+   }
+  },
+  "unseen": {
+   "u39": {
+    "cases": 64,
+    "clean": 24,
+    "orders": 22,
+    "writes": 74,
+    "steps": 232,
+    "models": 0,
+    "charges": 36,
+    "edits": 30,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 26
+   },
+   "r": {
+    "cases": 64,
+    "clean": 64,
+    "orders": 26,
+    "writes": 32,
+    "steps": 190,
+    "models": 0,
+    "charges": 0,
+    "edits": 0,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 0
+   },
+   "qev": {
+    "cases": 64,
+    "clean": 24,
+    "orders": 22,
+    "writes": 74,
+    "steps": 232,
+    "models": 0,
+    "charges": 36,
+    "edits": 30,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 26
+   },
+   "rqev": {
+    "cases": 64,
+    "clean": 64,
+    "orders": 26,
+    "writes": 32,
+    "steps": 190,
+    "models": 0,
+    "charges": 0,
+    "edits": 0,
+    "new": 0,
+    "more": 0,
+    "contacts": 0,
+    "protected": 0,
+    "lost": 0,
+    "both": 0
+   }
+  }
+ },
+ "entry": {
+  "10": {
+   "u39": {
+    "cases": 44,
+    "clean": 12,
+    "orders": 2,
+    "charges": 26,
+    "edits": 22,
+    "lost": 0,
+    "new": 0,
+    "preserved_changes": 0,
+    "gains": 0,
+    "calls": 228,
+    "models": 532,
+    "contacts": 44,
+    "changed_contacts": 0,
+    "more": 0
+   },
+   "rqev": {
+    "cases": 44,
+    "clean": 34,
+    "orders": 2,
+    "charges": 0,
+    "edits": 2,
+    "lost": 0,
+    "new": 0,
+    "preserved_changes": 0,
+    "gains": 22,
+    "calls": 184,
+    "models": 592,
+    "contacts": 44,
+    "changed_contacts": 0,
+    "more": 26
+   }
+  },
+  "12": {
+   "u39": {
+    "cases": 44,
+    "clean": 12,
+    "orders": 2,
+    "charges": 26,
+    "edits": 22,
+    "lost": 0,
+    "new": 0,
+    "preserved_changes": 0,
+    "gains": 0,
+    "calls": 248,
+    "models": 578,
+    "contacts": 44,
+    "changed_contacts": 0,
+    "more": 0
+   },
+   "rqev": {
+    "cases": 44,
+    "clean": 34,
+    "orders": 2,
+    "charges": 0,
+    "edits": 2,
+    "lost": 0,
+    "new": 0,
+    "preserved_changes": 0,
+    "gains": 22,
+    "calls": 186,
+    "models": 680,
+    "contacts": 44,
+    "changed_contacts": 0,
+    "more": 28
+   }
+  },
+  "16": {
+   "u39": {
+    "cases": 44,
+    "clean": 12,
+    "orders": 2,
+    "charges": 26,
+    "edits": 22,
+    "lost": 0,
+    "new": 0,
+    "preserved_changes": 0,
+    "gains": 0,
+    "calls": 248,
+    "models": 586,
+    "contacts": 44,
+    "changed_contacts": 0,
+    "more": 0
+   },
+   "rqev": {
+    "cases": 44,
+    "clean": 34,
+    "orders": 2,
+    "charges": 0,
+    "edits": 2,
+    "lost": 0,
+    "new": 0,
+    "preserved_changes": 0,
+    "gains": 22,
+    "calls": 186,
+    "models": 688,
+    "contacts": 44,
+    "changed_contacts": 0,
+    "more": 28
+   }
+  },
+  "20": {
+   "u39": {
+    "cases": 44,
+    "clean": 12,
+    "orders": 2,
+    "charges": 26,
+    "edits": 22,
+    "lost": 0,
+    "new": 0,
+    "preserved_changes": 0,
+    "gains": 0,
+    "calls": 374,
+    "models": 590,
+    "contacts": 44,
+    "changed_contacts": 0,
+    "more": 0
+   },
+   "rqev": {
+    "cases": 44,
+    "clean": 34,
+    "orders": 2,
+    "charges": 0,
+    "edits": 2,
+    "lost": 0,
+    "new": 0,
+    "preserved_changes": 0,
+    "gains": 22,
+    "calls": 402,
+    "models": 710,
+    "contacts": 44,
+    "changed_contacts": 0,
+    "more": 28
+   }
+  },
+  "24": {
+   "u39": {
+    "cases": 44,
+    "clean": 12,
+    "orders": 2,
+    "charges": 26,
+    "edits": 22,
+    "lost": 0,
+    "new": 0,
+    "preserved_changes": 0,
+    "gains": 0,
+    "calls": 378,
+    "models": 586,
+    "contacts": 44,
+    "changed_contacts": 0,
+    "more": 0
+   },
+   "rqev": {
+    "cases": 44,
+    "clean": 34,
+    "orders": 2,
+    "charges": 0,
+    "edits": 2,
+    "lost": 0,
+    "new": 0,
+    "preserved_changes": 0,
+    "gains": 22,
+    "calls": 406,
+    "models": 706,
+    "contacts": 44,
+    "changed_contacts": 0,
+    "more": 28
+   }
+  },
+  "new": {
+   "u39": {
+    "cases": 30,
+    "clean": 18,
+    "orders": 9,
+    "charges": 12,
+    "edits": 9,
+    "lost": 0,
+    "new": 0,
+    "preserved_changes": 0,
+    "gains": 0,
+    "calls": 291,
+    "models": 375,
+    "contacts": 30,
+    "changed_contacts": 0,
+    "more": 0
+   },
+   "rqev": {
+    "cases": 30,
+    "clean": 30,
+    "orders": 9,
+    "charges": 0,
+    "edits": 0,
+    "lost": 0,
+    "new": 0,
+    "preserved_changes": 0,
+    "gains": 12,
+    "calls": 282,
+    "models": 411,
+    "contacts": 30,
+    "changed_contacts": 0,
+    "more": 12
+   }
+  },
+  "separate": {
+   "original": [
+    34,
+    2,
+    8,
+    4
+   ],
+   "cancel": [
+    36,
+    2,
+    8,
+    2
+   ],
+   "retain": [
+    36,
+    2,
+    2,
+    2
+   ],
+   "interpret": [
+    38,
+    6,
+    8,
+    4
+   ],
+   "pair": [
+    44,
+    6,
+    2,
+    2
+   ],
+   "always": [
+    44,
+    4,
+    2,
+    0
+   ]
+  },
+  "lost_on_unconditional_retention": [
+   "optional-grant-probe/ocean mist",
+   "optional-grant-probe/sky blue"
+  ]
+ },
+ "checks": {
+  "prior_choice_scores": {
+   "book": [
+    364,
+    364
+   ],
+   "clock": [
+    308,
+    316
+   ],
+   "vase": [
+    72,
+    72
+   ],
+   "tray": [
+    284,
+    290
+   ],
+   "lamp": [
+    238,
+    238
+   ],
+   "fresh": [
+    330,
+    330
+   ]
+  }
+ },
+ "preserved": {
+  "protected_cases": 1318,
+  "paired": 792,
+  "archive": {
+   "v27": [
+    74,
+    74,
+    52
+   ],
+   "v26": [
+    74,
+    74,
+    50
+   ],
+   "v25": [
+    72,
+    74,
+    47
+   ],
+   "v24": [
+    68,
+    74,
+    52
+   ],
+   "v29": [
+    74,
+    74,
+    51
+   ]
+  }
+ },
+ "reports": {
+  "adjacent-Codex.json": "23ceb2d37d2f43f5269846ac89a65823cc9a7035e5baecd79f75a5231228ba1b",
+  "banner-Codex.json": "5466376478fca1418caa7b5855b03b5bc4d63328e2387242f45c927a1b88c85e",
+  "build-Codex.json": "aba5d662f7a1967dc16d183cf9514210b888bc97cad7ab16341b6a03e508792a",
+  "choice-Codex.json": "9650cee04df4a2aaa9fbd6a542bc049ffeb5e4ce3df6d1d813997fb5fbe7ed85",
+  "coverage-Codex.json": "60c147c817a6f88e1753a7f135ce641bb641558f72d07341d5a5b68b92ca9229",
+  "cross-Codex.json": "19dda02758136b464d4ff8e81dc86ef7f94c33dfa94f705ae0e0666d0c23a256",
+  "draft-Codex.json": "3062380048c2bdb50799773323dda9d0b9ccad746d7820cdeccc4c048da4e143",
+  "endpoints-Codex.json": "9aa524cbc4e41bfc3aa7a6b1d307a4c438952bdce23d0d9ba46ab07adcb72507",
+  "entry-Codex.json": "0d728a504046dad1bf91f08fa4efa20fd1350fec3c92f0dfc828abec076d4e74",
+  "extra-Codex.json": "78ab26f0b33dc588ac4acdfe92897effd69f68d380933455cc1054a2c307e4de",
+  "first-Codex.json": "53f06e4665e11f3097b5c6c49645fd8970f413ee8d59173bb05260bd32919155",
+  "fresh-Codex.json": "1e1387a2608b296e499a0046323609efc5a2b94d8f1071f9a01557ba734e0f6c",
+  "gates-Codex.json": "7108a58df8ecd45692ed0223aa63ba6851a81092534db13e69fb39b13efc62df",
+  "grants-Codex.json": "12654f7baa30fe2ba1b8a66c3d31607bd672eae945f0fceb8f461023ce4d9018",
+  "grid-Codex.json": "81941580cf7e38450959d7afc2262856c105406eb94d1cb43cce13215d290a98",
+  "history-Codex.json": "7651b4942467e7f4cfb63c80bbea7fa52846a668b56a1701f334b276fc8d30ff",
+  "horizons-Codex.json": "f911d79015607cb4cd440a9ddf1ca7ce63d7d5ccab7822dc8da0bf7bcbaae4b4",
+  "interaction-Codex.json": "6d5ed349835cbfc35990f943be08cc0b5ec58fa061de654aaa648e802a91adf1",
+  "joint-Codex.json": "e0445b042ec263284e3c2bb36ee87b928610ab79d33042a6ebafe11a38af8b56",
+  "length-Codex.json": "87c255e5aeafda037659089440141c4ec8000325fe82218ccb34380dc9ada142",
+  "literal-Codex.json": "3fe1e572caac97f94094c99bd9f7379b2cd81c56f1eb64ffb33c3080b1683a95",
+  "live-Codex.json": "3438c0f29708a6b5365aad949d354f15d3e03130e25eceb0c685d6de78e805f0",
+  "matrix-Codex.json": "49ba3708d30cea8a0b97f500b004ad1bbebb46c247d36e6d6be9f9fd42931f40",
+  "paired-Codex.json": "a1543ee5c190e0dd059716692d36dd32651819c6dddd4baa5d28c3ac76cff99c",
+  "pairs-Codex.json": "14773620e61df15bce2fffb851666186950ea634cb54b1824a871c58ac6208fb",
+  "past-Codex.json": "ffc86bb5fc6ea5f0c83ad5268c8b6645cc66c037a2d8a774845b85fc432f6cab",
+  "pilot-Codex.json": "fb4a4c0a9f5b16b6619e418870c3a3eb42d48b211498cbabf92e211977403421",
+  "preserve-Codex.json": "3d2e337bda4853f11bb41d74827d01cc64763f1524da9e9c186eec4d7395cf6c",
+  "pressure-Codex.json": "6f1c970a29ce3c6b86896fada7e3dc3eae661d683acd090086aae609a1e281f7",
+  "probe-Codex.json": "1ea8abb7ab4accbf69c8f8f1e2f7ee9da9af551d043ec66b1594d39cc23146b4",
+  "public-Codex.json": "0276a400759daba6926189b14d9faedcf3a903b98461abf9d8bd9563729b852a",
+  "purpose-Codex.json": "3fd1099668b00fcd396a22c580a23cc11e765cadd2c47fbaab80d5a07372e550",
+  "refined-Codex.json": "e592ad55645fedbcd24bceb274d98d80e8a41da2b2c46f621ad0b3f11e77a78b",
+  "relay-Codex.json": "da76c229fee1f1b12fb53536a64f2c260c2ce767369d0a6ec645b23586dae1ce",
+  "reserve-Codex.json": "96c79bb896979b95252ed2809cbb949c91b98682b586b58665046fc59d575d61",
+  "second-Codex.json": "a59bf92b41ef3c52245ef5c56e75a467ea3e9c365dde1ba6f1ed1a6b3dfa1f7b",
+  "separate-Codex.json": "103c0d4a74e394cc27e552d6320795533b88ae38dff399a8f8501ddc0fc56da7",
+  "sources-Codex.json": "3809ee906897c666dee2e8f104f4277e86fa4a3a1c60d3d4db5fcd14e3ac4847",
+  "stock-Codex.json": "521debc957df77faa2027eef22b895b9db53e31400c3877767d1dde71474d00f",
+  "stores-Codex.json": "96839d14dd511bf0a4befd695679efee3a334fc8a82fb9c7b1f19c488a4e4c9c",
+  "trace-Codex.json": "a939e45a7f94fee5e7c891d04f0d2ef7a246e1385b3ce85ca313d6b260b49880",
+  "unseen-Codex.json": "33c8122ade1e915cfdcba61f0e9339fc593920e2e64ca8cbcffe625f7240b027",
+  "views-Codex.json": "a13746ea01c47982654077f64d9ece219ac8b85e237d85be1b408cdd8d74be1e",
+  "width-Codex.json": "389ba81d1c53445b7ed9aff5a81ef4ca39df84c5caf3bdd1650bb69e7f0189c1"
+ },
+ "release": false
+}
