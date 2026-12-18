@@ -74,3 +74,14 @@ The 36 paired simulations changed 21 action sequences and raised inference reque
 The working source and distribution match v2. Recovery uses the same step and payload. The last dispatch checks the current basket, approval and required notices. Explicit product categories can resolve a currency column mistaken for a shelf during multi-item checkout. Speculative grouped requests were removed. The model allowance and general search and ranking policies are unchanged.
 
 Across 68 paired simulations, model requests fell from 454 to 361. Nine cases stayed open or became open because the store acknowledged a pending purchase, the ending lacked an unambiguous mapping or a required notice lacked evidence. Separate tests cover 19 further EUR and GBP scenarios. The archived receipt checks matched 1,276 of 1,276 identifiable snapshots. These are offline results. No paid run or submission was made.
+
+## v3 planning decision · 2026-12-18
+
+[Scope, evidence and rollback](update-plan-agent-v3-Codex-2026-12-18.md) · [protocol](analysis/v3-plan/protocol.md) · [callers and state](analysis/v3-plan/dependencies.json) · [archive](analysis/v3-plan/archive.json) · [paired tasks](analysis/v3-plan/paired.csv) · [alternatives](analysis/v3-plan/matrix.json) · [decision and traces](analysis/v3-plan/decision.json) · [final challenges](analysis/v3-plan/limits.json) · [verify](analysis/v3-plan/verify.py)
+
+| Decision | Evidence and limits |
+| --- | --- |
+| Resolve supported terminal roles and protect the final dispatch together. | A reversed pair and an unassigned alias can transmit an over-budget purchase through a different path. Independent support for one purchase survives duplicated decline descriptions. Opaque pairs still require separate evidence. |
+| Check receipt origin, delivery, question scope and changed terms. Add one narrowly supported decline notice recovery. | The trial restores two of nine previously open endings. The remaining 66 records match. In 103 new adverse and positive cases, open outcomes rise from 23 to 26 as the agent refuses ambiguous actions. General dialogue retains all 1,839 archived replies. Mixed payloads require separate interpretation before authorization. |
+| Extend the assignment correction at checkout. | Four valid baskets recover in 40 comparisons. A global category override admits five contradictory baskets. |
+| Defer automatic offer refresh, universal contact reserves, cheaper approval shortcuts and broad search or ranking changes. | The alternatives lose valid choices, omit required content or need additional evidence. Keep release on hold. The working files and frozen version remain v2. No v3 artifact, paid run or submission was created. |
