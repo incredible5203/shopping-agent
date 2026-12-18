@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v3](agent_v3.py) on 2026-12-18.** Development stopped at this version. Release remains on hold. [Checks and limitations](analysis/v3/README.md) · [Version record](agent_v3.json)
+**Frozen at [v4](agent_v4.py) on 2026-12-18.** Development stopped at this version. Release remains on hold. [Checks and limitations](analysis/v4/README.md) · [Version record](agent_v4.json)
 
 | Provenance | Record |
 | --- | --- |
@@ -20,7 +20,8 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v0](agent_v0.py) · 2026-12-18 | `3042c6294bc71e916d6287e01e99a5e42e8f8905` · no added identity | 822,023 · `ef21166ac98cdd9c8e69317156940a14f0170ae1789848bb7cdfb3f1b8fafa49` | [Record](agent_v0.json) · [gate](analysis/v0/build-gate.json) · [offline checks](analysis/v0/probes.json) · no paid evaluation | **Reference only. Release held.** No submission. |
 | [v1](agent_v1.py) · 2026-12-18 | `e7017b013fce12a541e369f910e72869707167cd` · no added identity | 800,611 · `e17087d9f872773a113ff46ec925a962b1a40cc89c88e861b2bf11406c2f3fe0` | [Record](agent_v1.json) · [build](analysis/v1/build.json) · [comparison](analysis/v1/audit.json) · [offline checks](analysis/v1/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v2](agent_v2.py) · 2026-12-18 | `60082c11745c28e7dfd720ed92e41b79b2caca0f` · no added identity | 799,014 · `151deba5337e901925e7fb6acca8da8378e86c47916743b73f397b3f440034b8` | [Record](agent_v2.json) · [build](analysis/v2/build.json) · [comparison](analysis/v2/audit.json) · [offline checks](analysis/v2/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
-| [v3](agent_v3.py) · 2026-12-18 | `a1212fe6986d64edcad2985b17145cd68c1b0b07` · no added identity | 805,703 · `e1879c8584caa3252d60d4ad1203a82032ed2cb5ecdbadc7970f52684ea45972` | [Record](agent_v3.json) · [build](analysis/v3/build.json) · [comparison](analysis/v3/audit.json) · [offline checks](analysis/v3/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v3](agent_v3.py) · 2026-12-18 | `a1212fe6986d64edcad2985b17145cd68c1b0b07` · no added identity | 805,703 · `e1879c8584caa3252d60d4ad1203a82032ed2cb5ecdbadc7970f52684ea45972` | [Record](agent_v3.json) · [build](analysis/v3/build.json) · [comparison](analysis/v3/audit.json) · [offline checks](analysis/v3/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v4](agent_v4.py) · 2026-12-18 | `6202a7bd5a2733ea32cb86e6c119d5d99eb710b7` · no added identity | 817,058 · `165d7baed5da53d2a1d6aa52505abf5404c690a675d65f081f6edd473fe8fce2` | [Record](agent_v4.json) · [build](analysis/v4/build.json) · [comparison](analysis/v4/audit.json) · [offline checks](analysis/v4/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -91,7 +92,7 @@ Across 68 paired simulations, model requests fell from 454 to 361. Nine cases st
 
 [Implementation, outcomes and remaining risks](analysis/v3/README.md) · [independent cases](analysis/v3/controls.py) · [archive and client checks](analysis/v3/raw.json) · [verify the frozen candidate](analysis/v3/verify.py)
 
-The working source and distribution match v3. The final dispatch blocks unassigned terminal aliases. Order consent requires a direct question, a consistent quote and a supported response. A missing simple decline notice can be recovered once with delivery evidence. Explicit shelf assignment at checkout now also handles misleading seller, vendor, brand and availability columns. All 12 changed methods ran through the entrypoint.
+At the v3 freeze, source and distribution matched v3. The final dispatch blocks unassigned terminal aliases. Order consent requires a direct question, a consistent quote and a supported response. A missing simple decline notice can be recovered once with delivery evidence. Explicit shelf assignment at checkout now also handles misleading seller, vendor, brand and availability columns. All 12 changed methods ran through the entrypoint.
 
 Across the earlier 68 simulations, one valid purchase and one decline recovered, reducing open cases from nine to seven. The other 66 records match v2. In 103 additional cases, 33 outcomes changed and open cases rose from 23 to 26. The five valid multi-item baskets succeeded and the 35 other controls declined. These are offline checks. The opaque terminal pair and stale stock or price counterexamples can still lead to an unintended purchase. Release remains on hold. No paid run or submission was made.
 
@@ -105,4 +106,10 @@ Across the earlier 68 simulations, one valid purchase and one decline recovered,
 | Combine missing approval recovery, contact restrictions, receipt checks and notice obligations. | An omitted duty avoids the receipt check entirely. Preserve waivers and supported contacts. Hold contradictory shopper responses, partial inspections and unsupported explanations. |
 | Verify current offers where a precise read and sufficient room exist. Invalidate the affected approval, receipt and grade together. | The earlier 68 records match v3. In 103 additional controls five purchases become declines, and one valid purchase gains a read. Prescribed replacement succeeds only with a fresh valid basket and approval. Automatic discovery, insufficient time and hidden stock changes remain unresolved. |
 
-The decision compares 38 distinct in-memory sources including v3. The working and distribution files remain identical to v3. No v4 artifact, paid run or submission was created. Release remains on hold.
+The decision compares 38 distinct in-memory sources including v3. At the planning commit, source and distribution matched v3. The implementation is recorded below. Release remains on hold.
+
+## v4 freeze · 2026-12-18
+
+[Implementation and limits](analysis/v4/README.md) · [entrypoint and direct checks](analysis/v4/checks.json) · [client and public evidence](analysis/v4/raw.json) · [verify](analysis/v4/verify.py)
+
+The source and distribution match v4. Terminal effects, conflicting payment responses, omitted shopper instructions, delivery evidence and current offers now have separate checks. Invalidation removes the affected approval, receipt, quoted total and grade together. All 20 changed methods ran through the entrypoint. The 68 earlier records match v3. Five of 103 additional cases change from purchase to decline. In the 222 adverse and positive cases, repeated terminal attempts fall from 27 cases to seven and open episodes rise from 23 to 64. Tight or missing offer checks can still permit stale purchases. Release remains on hold. No paid evaluation or submission occurred.
