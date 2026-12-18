@@ -262,3 +262,7 @@ The [v19 decision](update-plan-agent-v19-2026-12-18.md) selects `AMRLDUVIT` in [
 ## December 18 · v19 build
 
 The [v19 implementation](analysis/v19-build/README.md) matches the [decision](update-plan-agent-v19-2026-12-18.md). Both actual files reproduced 43 [comparison panels](analysis/v19-build/out/verified.json) and the nine retained suites. [83 independent shopping episodes](analysis/v19-build/out/fresh19.json) preserve 29 valid purchases and reduce unsupported purchases from 49 to 12 at a net cost of 52 more scripted calls. [136 separate payment cases](analysis/v19-build/out/settlement19.json) retain 40 necessary retries and 56 adverse repeats. Release remains on hold.
+
+## December 18 · v19 freeze
+
+The [version writer](analysis/v19-build/freeze.py) froze [v19](agent_v19.py) at 874,869 bytes with SHA-256 `4dfeccec1ac20c071d126467583774f31313f812012e6c0519651565387a9ee7`. Source, distribution and archive are identical. The [419-comparison report](dist/gate-v19.json) matches the [original build report](analysis/v19-build/out/build.json) byte for byte. The build commit is `f0802cae9ba92effae399fa035dde0c6d3c52e19`. A concurrent fork_5 commit moved HEAD to `6202a7bd5a2733ea32cb86e6c119d5d99eb710b7` before the writer captured the [version record](agent_v19.json). Both contain the same fork_4 tree `d21629347f7b0286748b08790d04d53fc42c0417`. V18 remains intact. No paid evaluation or submission was performed. Release remains on hold.
