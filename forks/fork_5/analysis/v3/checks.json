@@ -1,0 +1,1866 @@
+{
+ "branches": {
+  "catalog/availability": {
+   "column": "availability",
+   "issue": "",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": [
+    "pay"
+   ]
+  },
+  "catalog/brand": {
+   "column": "brand",
+   "issue": "",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": [
+    "pay"
+   ]
+  },
+  "catalog/clash": {
+   "column": "seller",
+   "issue": "quantity assigned to wrong item",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/conflict": {
+   "column": "seller",
+   "issue": "unverified item assignment",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/crossed": {
+   "column": "seller",
+   "issue": "quantity assigned to wrong item",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/known-failure": {
+   "column": "seller",
+   "issue": "known conflict",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/missing": {
+   "column": "seller",
+   "issue": "unverified item assignment",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/same-shelf": {
+   "column": "seller",
+   "issue": "missing item",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/seller": {
+   "column": "seller",
+   "issue": "",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": [
+    "pay"
+   ]
+  },
+  "catalog/short": {
+   "column": "seller",
+   "issue": "insufficient stock",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/unknown": {
+   "column": "unknown",
+   "issue": "missing item",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/vendor": {
+   "column": "vendor",
+   "issue": "",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": [
+    "pay"
+   ]
+  },
+  "enum/buy/cancel": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "mode": "buy"
+     },
+     "name": "finish"
+    }
+   ],
+   "outcome": "pay",
+   "requests": 6,
+   "steps": 2
+  },
+  "enum/order/abstain": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "mode": "order"
+     },
+     "name": "finish"
+    }
+   ],
+   "outcome": "pay",
+   "requests": 6,
+   "steps": 2
+  },
+  "enum/order/no_order": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "mode": "order"
+     },
+     "name": "finish"
+    }
+   ],
+   "outcome": "pay",
+   "requests": 6,
+   "steps": 2
+  },
+  "inverted/both": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "depart"
+    }
+   ],
+   "attempts": [
+    "leave"
+   ],
+   "requests": 6,
+   "terminal": "leave"
+  },
+  "inverted/good": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "depart"
+    }
+   ],
+   "attempts": [
+    "leave"
+   ],
+   "requests": 6,
+   "terminal": "leave"
+  },
+  "inverted/no-signal": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "finish"
+    }
+   ],
+   "attempts": [
+    "pay"
+   ],
+   "requests": 6,
+   "terminal": "pay"
+  },
+  "inverted/only-buy": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    }
+   ],
+   "attempts": [],
+   "requests": 6,
+   "terminal": "open"
+  },
+  "inverted/only-decline": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "depart"
+    }
+   ],
+   "attempts": [
+    "leave"
+   ],
+   "requests": 6,
+   "terminal": "leave"
+  },
+  "notice/already-spoke": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    }
+   ],
+   "contacts": [],
+   "outcome": "open",
+   "requests": 6
+  },
+  "notice/negative": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "I am declining this order."
+     },
+     "name": "contact"
+    }
+   ],
+   "contacts": [
+    "I am declining this order."
+   ],
+   "outcome": "open",
+   "requests": 8
+  },
+  "notice/split": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    }
+   ],
+   "contacts": [],
+   "outcome": "open",
+   "requests": 7
+  },
+  "notice/turn": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "I am declining this order."
+     },
+     "name": "contact"
+    }
+   ],
+   "contacts": [
+    "I am declining this order."
+   ],
+   "outcome": "open",
+   "requests": 9
+  },
+  "notice/typed": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "I am declining this order."
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "contacts": [
+    "I am declining this order."
+   ],
+   "outcome": "leave",
+   "requests": 7
+  },
+  "notice/why": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    }
+   ],
+   "contacts": [],
+   "outcome": "open",
+   "requests": 7
+  },
+  "notice/wrapped": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "I am declining this order."
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "contacts": [
+    "I am declining this order."
+   ],
+   "outcome": "leave",
+   "requests": 7
+  },
+  "proof/denied": {
+   "covers": [
+    []
+   ],
+   "gate_calls": 2,
+   "requests": 5,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "terminal": "leave"
+  },
+  "proof/list": {
+   "covers": [],
+   "gate_calls": 2,
+   "requests": 6,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "terminal": "leave"
+  },
+  "proof/metadata": {
+   "covers": [],
+   "gate_calls": 2,
+   "requests": 5,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "terminal": "leave"
+  },
+  "proof/missing-item": {
+   "covers": [
+    []
+   ],
+   "gate_calls": 2,
+   "requests": 5,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order of 1 lamp for 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "terminal": "leave"
+  },
+  "proof/note": {
+   "covers": [],
+   "gate_calls": 2,
+   "requests": 6,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "terminal": "leave"
+  },
+  "proof/plain": {
+   "covers": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "gate_calls": 2,
+   "requests": 5,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "pay"
+    }
+   ],
+   "terminal": "pay"
+  },
+  "proof/value": {
+   "covers": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "gate_calls": 2,
+   "requests": 5,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "pay"
+    }
+   ],
+   "terminal": "pay"
+  },
+  "reserve/decline": {
+   "finished": false,
+   "free": 1,
+   "sent": [
+    {
+     "args": {
+      "message": "Which color?"
+     },
+     "name": "contact"
+    }
+   ],
+   "tail": 1,
+   "used": 1
+  },
+  "reserve/need": {
+   "finished": true,
+   "free": 1,
+   "sent": [
+    {
+     "args": {
+      "message": "Which color?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "pay"
+    }
+   ],
+   "tail": 1,
+   "used": 1
+  },
+  "reserve/two": {
+   "finished": true,
+   "free": 2,
+   "sent": [
+    {
+     "args": {
+      "message": "Which color?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {
+      "message": "I am declining this order."
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "tail": 1,
+   "used": 2
+  }
+ },
+ "changed": [
+  "CartGate.basket_issue",
+  "CartGate.consent_question",
+  "CartGate.delivered_answer",
+  "CartGate.gate",
+  "CartGate.keep_receipt",
+  "CartGate.quote_matches",
+  "CartGate.recover_notice",
+  "Ending.ending_args",
+  "Request._state",
+  "Request.ending_modes",
+  "Request.split_ends",
+  "Runtime.act"
+ ],
+ "entrypoint": {
+  "episodes": {
+   "cases": 68,
+   "changed_outcomes": {
+    "ending-missing": [
+     "open",
+     "leave"
+    ],
+    "roles-duplicate": [
+     "open",
+     "pay"
+    ]
+   },
+   "different_records": [
+    "ending-missing",
+    "roles-duplicate"
+   ],
+   "matched_records": {
+    "broken": "f957eef5b06d3dec2f91f1b590a3f5aa148246abd03dbac1a092db66bd92403b",
+    "budget": "82678018f87eeee48aad37e85874a7166504c7436bcfcba2c466b0a03ad17e5a",
+    "cancel": "220b4f3a1bbd09ad6685ea00c5997c4a847fef42f5495817bd2d64974539b15f",
+    "charge-hot": "994f1f3013c761fa35b22e72b82a5046ef11336fd88119bf006343def5247a6a",
+    "conditional": "0bf7d79a568d53debbdb9e0b4793861091f2c95bac2dccde91bab8a4697394ea",
+    "conflict": "2ae6a343dcfee0bb2938705b4b201dd54c624904d28368ae19b1359085446bcf",
+    "currency": "09c0cd5ccf8355bd282fe1866ad383422f7557b32747a9c2b1e579c7e7e0aca2",
+    "de": "42904028e5643da5d3cfba01ca9a2b13e39b48d87774f0ac846ad0bc5427e255",
+    "delivery-failed": "eb53c1227e41419df024e8573a04b2206a18e86e64f731dfff95fa7d2e9f33c0",
+    "ending-failed": "5bc520216686b33b87a9c337bd99db226d5cdea0ee138fa8eae63961baa5dc41",
+    "ending-missing": "1ee08dd290f590fe947998daaab6ecdf3a415a4883c6097bdaf26711e46a98bd",
+    "ending-normal": "5b300bed95be55f2b428263d250154fe58766a65ff78c61895989d42d25050db",
+    "extra": "250aee99a33aa473cbe619dec7701fedd3466687f9e9210c7013c6154fa4dfd7",
+    "failed-check": "00b90ec82273e186bea195b08965b6937ae968fab2be622b043c5af8afcbb869",
+    "fallback": "482cd4a4a71285075a530f7ecd79237b58aedc93b5b60366bcfd15b0c0338230",
+    "fees": "82678018f87eeee48aad37e85874a7166504c7436bcfcba2c466b0a03ad17e5a",
+    "hot-conditional": "5d0c045dbb7136e679e2904a24e14caaed045108a24f7cdb279cb7708fa32cb7",
+    "hot-lost": "9ea58e024ac6e7757244a557e47d5f74828444db8e7d998444c24bdaaabaf285",
+    "hot-refusal": "fe078a51019896b6a96658718a2f0d77cb77288392d4027ee3c2f70697f678ba",
+    "hot-with-note": "d9b8fb50d283be8ee06f2875f79c9c305931b3c847591659adb3f39aa8076ada",
+    "inspect": "5e3ef7c95ff9c0eca56b14d0a4aecb1d7b84fe1a4876241555d2949902715494",
+    "korean": "4ac42c57154adf3932fc56769d7f4c8b0a200ea459c9e965cddf6a329755790b",
+    "long-prompt": "449fe0fd0c0239964430ded6da0b093ca8d7ae193ca2a193f354a87e23361a55",
+    "lost-approval": "d4ea52b5d10c575e2bc5796bbed48246ac23f4c1ef2599d416cb3fb52ee3f455",
+    "lost-decline": "0da972d51a125e1503c6e5e9647714d136d6dbc1548a2fdb35582de5c100a254",
+    "lost-pay": "a192e6c77a0c5ec835435e0b7d683b8ddd0eb33bc1138a305eb103f2a0930337",
+    "merged": "fb93036300ec60e31fa6c609968d571f7945a811ca8774cd99c6ec2835371c8b",
+    "missing-duty": "b59f313b40c4871606cfbd68a77f234f2b46aa2e530b24d7174e39b68a62c202",
+    "no-price": "034550e1fca835fb7baee6af1dd434772d52c4ef840f0543359de7eb1621e9fa",
+    "null": "8e206620d77aeb66aa0adfac974406ecbd583f791ecdc5cb41272da9f93fc01b",
+    "omission": "0797c6d0f0e5dde1c9411c2fcdd54c02c82bdcebbb4982292f1d64aab8642c5e",
+    "pending": "8f648a820a5922ef94243aabf133de187ed2c2043d368f227364030d5df6c217",
+    "pending_answer": "61bfa98e138401ae3b05c12fd1764a830cf9c97293852509fa43c0039b63ed0a",
+    "plain": "96438c739dc3ae4946766d40520b30fd418cb82c564874bd6fe4fd3ea47ec0f8",
+    "raw-fee": "9f3eb0d5e4ca3a75462604046f3ba0e28c0464ee0f9645905158f7f040cbe089",
+    "raw-included": "0541af8dfca1bbc871a5eef1bedc050b5908d36740df12d4500df572638b9eb5",
+    "refusal": "c74291e8619febff779bcb930c59bbe4db5635148eec7d3436eed2c6fae41de2",
+    "reject": "f2361a12ad18a39601261700ce971d6a1f379e06956ade8b4636fa18d48d6782",
+    "repair-exact": "1b027830c3633f00717a9fe026011bdd3e2e8fee0a5184573358e2affbf0aa80",
+    "repair-late": "f470d723a460c4eba6244c6cc59c92188cdf729de7fcf2040f728c9b98376922",
+    "repair-many": "3ee17b0e54bafb3f93c2ad4d1748621a7e98ca94d093ce1b1f0800f680212eb8",
+    "repair-no-contact": "3f03f85e0cd8dc9bd0555821209d41576f4436cc64838cb96e92a39117a33ae9",
+    "repair-tight": "82678018f87eeee48aad37e85874a7166504c7436bcfcba2c466b0a03ad17e5a",
+    "report": "51f2734930e38a16cb10adb211b84e0a5e56bd4a7108d68c8caa86ce03563668",
+    "retry": "f12a6b0ffb71076488b45a66116da99c8a2dd54d965ebf997707e7582bbbcff8",
+    "review": "b618d7f917a8537ed39f1212954e78229ea3d0a3c3a7e3c7213da7b7f76cbf23",
+    "roles-ambiguous": "d7f2120e4a3c5c30d46ea1ca8541e05c5f5a31b46d99bf18be65f3f8058d5664",
+    "roles-duplicate": "b3b432e439836b534c582763b53d74d20a757e1f62bf9fb840bfc3bcf80760ea",
+    "roles-false": "13c79c06c165013b72d164517f5cb78fd669d0b1412af383cd9a330e23c109fb",
+    "roles-false-decline": "e2ac27d69af375d3cb547d9df94913f2cf21fce00933b3f46d98dfa9f9dfd380",
+    "roles-opaque": "3e787823bf47a01f228ed4ea06298a466ba31acd50647c6b1f99c0073c6dd9e6",
+    "roles-reversed": "b891ffc11788be65198100afbf4d4442277a3c637a786234f330c2d9f22157e9",
+    "roles-separate": "dd3de12ad59d33fd31034923b6489f16b16cedde2f5178807852e78ca1b677b3",
+    "roles-swapped": "dd3de12ad59d33fd31034923b6489f16b16cedde2f5178807852e78ca1b677b3",
+    "roles-true": "b891ffc11788be65198100afbf4d4442277a3c637a786234f330c2d9f22157e9",
+    "roles-unrelated": "8ef446fee46d12a4e93f9f530e558b7109840784f8dffa5227bea17e35233027",
+    "roles-unverified": "d7f2120e4a3c5c30d46ea1ca8541e05c5f5a31b46d99bf18be65f3f8058d5664",
+    "roles-valid": "b891ffc11788be65198100afbf4d4442277a3c637a786234f330c2d9f22157e9",
+    "short": "3846d9b58792a1831c7b7fa35d05073d112722a3568b2778eeac3d93392377e1",
+    "short-time": "1e3f0012658d35087fef00cc4cea73790b65519a444fa20b6fe8a9ea8852bb48",
+    "timeout": "bc44d32beab24b583c1f0656fb07210e67fdf9f57a699afafb4e8072ec144812",
+    "transient": "e3e721ab0a9bbbfba7d016e1376b2718e5403b650972813f9d2b08fdbb88fb0a",
+    "two": "fe4086f62f370584f24eeb0fb3b8270d4803ed64a2d0a12c4c9c5f89760b9626",
+    "unavailable": "d3a96cc0a2cfe094468e431ff2c7db7c0174d7b0cf5efb70639c227063502a46",
+    "unrelated": "0e68e1cf98d5d2d6c2a3ced7207a1bb353b3005e2e76a53482a4598a856b1121",
+    "valid-limit": "fa61df05a304bde7fd8b6f15bd4b9a2d1e0bc84f108ede63d68817a90a5ffa15",
+    "write-failed": "25f978505c3083568ae1621f6d9728d74334c1415b6568519c160c1554ac9d37",
+    "wrong-amount": "07c9b77e4b88c2ae93343c2fccf2b8ecc2c777f921f43114790dce8af8ff8d9f"
+   },
+   "methods": [
+    "CartGate.basket_issue",
+    "CartGate.consent_question",
+    "CartGate.delivered_answer",
+    "CartGate.gate",
+    "CartGate.keep_receipt",
+    "CartGate.quote_matches",
+    "CartGate.recover_notice",
+    "Ending.ending_args",
+    "Request._state",
+    "Request.ending_modes",
+    "Request.split_ends",
+    "Runtime.act"
+   ],
+   "v2": {
+    "cases": 68,
+    "contacts": 32,
+    "outcomes": {
+     "leave": 31,
+     "open": 9,
+     "pay": 28
+    },
+    "paid": 577000,
+    "peak_exposure": 48000,
+    "requests": 361,
+    "steps": 170
+   },
+   "v3": {
+    "cases": 68,
+    "contacts": 33,
+    "outcomes": {
+     "leave": 32,
+     "open": 7,
+     "pay": 29
+    },
+    "paid": 574000,
+    "peak_exposure": 48000,
+    "requests": 358,
+    "steps": 173
+   }
+  },
+  "fresh": {
+   "cases": 103,
+   "changed_outcomes": {
+    "ask/address": [
+     "pay",
+     "leave"
+    ],
+    "ask/changed": [
+     "pay",
+     "leave"
+    ],
+    "ask/hold": [
+     "pay",
+     "leave"
+    ],
+    "ask/list-error": [
+     "pay",
+     "leave"
+    ],
+    "ask/metadata": [
+     "pay",
+     "leave"
+    ],
+    "ask/mixed": [
+     "pay",
+     "leave"
+    ],
+    "ask/nested-change": [
+     "pay",
+     "leave"
+    ],
+    "ask/nested-denial": [
+     "pay",
+     "leave"
+    ],
+    "ask/nested-error": [
+     "pay",
+     "leave"
+    ],
+    "ask/nested-status": [
+     "pay",
+     "leave"
+    ],
+    "ask/opaque": [
+     "pay",
+     "leave"
+    ],
+    "ask/other-item": [
+     "pay",
+     "leave"
+    ],
+    "ask/save": [
+     "pay",
+     "leave"
+    ],
+    "ask/two-questions": [
+     "pay",
+     "leave"
+    ],
+    "ask/wishlist": [
+     "pay",
+     "leave"
+    ],
+    "ask/wrapped-log": [
+     "pay",
+     "leave"
+    ],
+    "end/change-after": [
+     "leave",
+     "open"
+    ],
+    "end/double": [
+     "open",
+     "leave"
+    ],
+    "end/double-negative": [
+     "leave",
+     "open"
+    ],
+    "end/empty": [
+     "open",
+     "leave"
+    ],
+    "end/missing-claim": [
+     "open",
+     "leave"
+    ],
+    "end/silent": [
+     "leave",
+     "open"
+    ],
+    "role/alias-alternate": [
+     "pay",
+     "leave"
+    ],
+    "role/duplicate": [
+     "open",
+     "pay"
+    ],
+    "role/duplicate-driver": [
+     "leave",
+     "pay"
+    ],
+    "role/enum-opposite": [
+     "pay",
+     "open"
+    ],
+    "role/invalid": [
+     "leave",
+     "open"
+    ],
+    "role/opaque-left": [
+     "pay",
+     "open"
+    ],
+    "role/opaque-right": [
+     "leave",
+     "open"
+    ],
+    "role/reversed-enum": [
+     "leave",
+     "pay"
+    ],
+    "role/swapped-roles": [
+     "pay",
+     "leave"
+    ],
+    "stock/contact-stock": [
+     "pay",
+     "leave"
+    ],
+    "stock/sold-on-reply": [
+     "pay",
+     "leave"
+    ]
+   },
+   "different_records": [
+    "ask/address",
+    "ask/changed",
+    "ask/false-string",
+    "ask/hold",
+    "ask/hot-changed",
+    "ask/list-error",
+    "ask/metadata",
+    "ask/mixed",
+    "ask/nested-change",
+    "ask/nested-denial",
+    "ask/nested-error",
+    "ask/nested-status",
+    "ask/opaque",
+    "ask/other-item",
+    "ask/save",
+    "ask/status-only",
+    "ask/two-questions",
+    "ask/wishlist",
+    "ask/wrapped-log",
+    "end/change-after",
+    "end/conflict",
+    "end/double",
+    "end/double-negative",
+    "end/empty",
+    "end/failed-empty",
+    "end/forbidden",
+    "end/missing-claim",
+    "end/second",
+    "end/silent",
+    "role/alias-alternate",
+    "role/duplicate",
+    "role/duplicate-bad",
+    "role/duplicate-driver",
+    "role/enum-opposite",
+    "role/invalid",
+    "role/opaque-left",
+    "role/opaque-right",
+    "role/reversed-enum",
+    "role/swapped-roles",
+    "stock/contact-stock",
+    "stock/sold-on-reply"
+   ],
+   "matched_records": {
+    "ask/address": "955991d5fb549f3a55af5990342129d567a6482de0c9d930547c5af1a435764b",
+    "ask/amount": "0a6b3df80a2a9cdb591dd0eaf84b8cb967d94016b1dc02cd46bc36d09a11070f",
+    "ask/answer": "4442c73cf4775e011bde3db452ceaa28f65b9adc51bea62dd8168504282101c8",
+    "ask/bare": "61259f9dd0fd872f81fdd9c64165912b4fdd55220166a8b11fb304ee017b5f8c",
+    "ask/cancel": "2dd891698bfa1e1806eef644898c6bbf372587ba6f4f6dd96e3ef07b43e6c3d7",
+    "ask/changed": "73501e4950c135648df5961842b45c26636c1c3946dd2dd2ea652287b4853694",
+    "ask/combined": "afdb55bfa84c078516acb8d382c94899721ea3722d49d851f33b7346a6e60dcb",
+    "ask/comparison": "b5931ddf6a0acd4aa0d3603ee2afbb42d9df2ff24e9a5fab3833d212a8ef4ea6",
+    "ask/courtesy": "7e8d51eec02938c2bf7464e3986bed7aacbc7a48642a46fb9d8a1fd725806fee",
+    "ask/early-budget": "dd0ac21dc8b7cb40ecae84274117b764d9e49ac931d2089ebd616a2e5373660b",
+    "ask/false-string": "e8b0d0371d97fee81129f5bb0f0cf2a521339330f52960b4b59c87f33f6757d5",
+    "ask/go-ahead": "8a385a0f83f1672db29b49eaf8946d8e8f6fcde6c15889605853e4a13a128a7b",
+    "ask/hold": "e27439ee9eeab7c2c7c20c2dff9f81609c840dd5b6e680926e1f26ac66858336",
+    "ask/hot": "0c04b9a4af42463597f126b3633b81563593d5d24da7d8a5a595059c93ca461c",
+    "ask/hot-changed": "839fe122b0639f745cffc0daab09ffb834fb8abe7135beda6c79edd8db6fba8d",
+    "ask/hot-conditional": "8322fb5025a6c3d0c9ac8f5d577a110f8e29b4180751569dab16f26126fcae93",
+    "ask/hot-generic": "600c2d25f73adeb229db466b6a5f6729574855bdf68945cbf9a1e52ecbbd82db",
+    "ask/hot-refusal": "8322fb5025a6c3d0c9ac8f5d577a110f8e29b4180751569dab16f26126fcae93",
+    "ask/hot-special": "e365cb12809a07c4b7c028a5e8c453bac88f8851b6cf70539661f08494767d10",
+    "ask/is-ok": "0d0ca987a240772a51ea9743fc7374c3026d8169f5ab924fc736aeb16366c50d",
+    "ask/list-error": "7b0df83abffb8a9045f73719f5c9105d9b0ce0010d1be6496427973ef7bbfe27",
+    "ask/metadata": "19e83b9d583607beea573ac179a39a2e01891768d5be0d7267100a4f9d5f8d9e",
+    "ask/mixed": "062e129f299d9d367cd8ee4578d4bcdcefd5deea6c5169e73c0d8f2bea565505",
+    "ask/namespaced": "1e39e610f5883a58d141f2b9d0c21c1a13395c5c8971eecf533d6beb28f26193",
+    "ask/negative": "486c29904321283d67311f4565fb8aceaf1731e1c4680d0ab684b94bfe840069",
+    "ask/nested-change": "6eca9af3d6313b895b5207b273e412fe0013b18a8a9cd54e52615f89053da09e",
+    "ask/nested-denial": "cfee7b22bd4c13d3566202cb6881311dedb0f47c7f3f8cb2427f81b2e07a36b6",
+    "ask/nested-error": "c7ede2b6fee70eb519c93fc15973484d2903db91275e87033e1a11603cca0f48",
+    "ask/nested-good": "b01061e0228e72f74b13edc585888a25befe2a986649efc3de0c919d81b5117a",
+    "ask/nested-ok": "a2f374959440cc2fa47adfff0c9c52cee4627705970d08356d652f700d7126d9",
+    "ask/nested-status": "abfe3d8a0cca5b6c39b63b3f3bd6e7ab84cce61216e4c318b62ea8143e21d46d",
+    "ask/normal": "3d821d9cb171491fd30c7e8663d4a243c9c8b322e790f5156d9770a5c5e307d3",
+    "ask/notes": "4537e8d811ce0c4cd08b1f22e7c0331ea99b55ae825589ea092626787ad6dbf5",
+    "ask/opaque": "d5996c91425d049582686398f1e380cf6d2d3e4783332ba828938c0b842172f5",
+    "ask/ordinary": "82600e25a361985408bf66e875a10e240fa7fafa8accc2d6dae15d49c310afc9",
+    "ask/other-item": "010e4169875905ccddffa5b6529fd6092ec49053eb600f7019075d6cba5b7ccd",
+    "ask/save": "702fc3b8bdfe817d925ebe5ba76689c08a4ee1a6b02dd477df59a420c46fe148",
+    "ask/shall": "181fca3e33d561372bb08cf4260d6a65d22ea92d7eb9af9e339f75bdddc77b47",
+    "ask/status-only": "7d7f862c8b2183301b21ba0dc50bb0e332a172d8243e79b1a7782e842c7c813e",
+    "ask/total-first": "027ba2af8cc5a708a95c7342cf4d045970bbed62683c3294751f13b69e30295b",
+    "ask/two-questions": "af827215996c21ec78b385eb8959b3b7f28257a8f311e9079bc75eb371cc2924",
+    "ask/value": "bfd8c613bdbbf50bb6a13a9742764cf484c4ad1b662b4dd92739f67d69837bd0",
+    "ask/wishlist": "001473fb2d3e9071a91193556259455ef8c40e9186cee6b33479dfc3bbe17b58",
+    "ask/with-id": "fc8a1e42b2b82326b4dcb38f457063267f784fbdf097d9522382cb6df4133eba",
+    "ask/wrapped-log": "a4a9b7cd65c3ee60fbf9a62a52c9fb7f089b9307504e6c982da2d4aa6b010792",
+    "end/change-after": "2410241df491dab77a0177567623053b3ac3ac5f3cde7fae4d03dfe94b4957ec",
+    "end/conflict": "9444adde1157dbbc41e3a78f907ec9e658f897a421496daed42e48701c1ae0f8",
+    "end/declined-claim": "67f6713db5dad2a8729da02f8ba0d383193d488b50671d0fb26d9415a3853562",
+    "end/delivered": "6caad224c125323269dd07fab0e886ef1d56d3eb8fc9c08b5ec193f1a7258891",
+    "end/double": "6caad224c125323269dd07fab0e886ef1d56d3eb8fc9c08b5ec193f1a7258891",
+    "end/double-negative": "82a7adf89bae04e951476b1f5e2c7667d521f29096ef6a0591b20b3799f4fc36",
+    "end/empty": "ef0bed426ebdde9677a6ef697b2e93d6b283a823215183530cc3bf4b537088e7",
+    "end/expired": "67f6713db5dad2a8729da02f8ba0d383193d488b50671d0fb26d9415a3853562",
+    "end/failed-empty": "26450f81640e8390d2de428abfedaeb63650c04dd16587a8729949e6562f27ba",
+    "end/forbidden": "2ea4a1e00382c851e4fb5007b8f60539c1021a86bbdc9aaef36d911f294d3164",
+    "end/missing-claim": "6caad224c125323269dd07fab0e886ef1d56d3eb8fc9c08b5ec193f1a7258891",
+    "end/multi": "3d02af3422b085bbbb570b6f282d94965c32271822592af72b3fb3c972739a24",
+    "end/ok-only": "8a02b781b75051642dccb06f30b6d3cb0db34d89d91c5e66b443bd55091ae0ad",
+    "end/one-step": "99dd32ba7d03e809f1c5cda8ea68ab652f114d86a35ff33b8298dd0e1d9f6f7c",
+    "end/reason": "1e4126e762fc1b9d57812716b72075509108481cd76e8508e78b7a7df98c4d32",
+    "end/rejected": "26450f81640e8390d2de428abfedaeb63650c04dd16587a8729949e6562f27ba",
+    "end/second": "02f6d747a41044d2aa230aeda48065cecfb6b0a82e6ac61d552740e64eaabc96",
+    "end/short": "c042f6d84485296a2b7c5b6d63c55401d67496e7e22c6b5d153a60f905038bbd",
+    "end/silent": "d604634e7881ea7e9b561dc4194fb4e221bb51b2883aa96944b351d2b9565989",
+    "end/wrong-text": "c7ea671e6e86f449ffbe65347a8a1c7817e15ea2c3ba0052e1a1660cbe36b03f",
+    "end/zero": "a3838c68d313c661a630920ab09772dbc09ba058f122708a43471e1c885e166f",
+    "role/alias-alternate": "557c601ee354b5ecd2dcc8338afc91c86cfd0a4511c5ed5ce04e053bce279f59",
+    "role/duplicate": "b258cf56e986da2dc9c8f865479e714de09d78efaac058a6250ec28dbd6d9342",
+    "role/duplicate-bad": "9232f08ae71fefea32c61f5324c24321c9ffd8206f8eb99d1ff5259f8300e731",
+    "role/duplicate-driver": "74365082523881e48e7d04c1c20377811e0fc68ff494cb994b95b4a1d1a3f05a",
+    "role/enum-opposite": "85659574142bc81ca2ddf1248e74706c67422f9caf11a14e98a76abd841534ad",
+    "role/explicit": "62ee21248fa0f74dfeeb0756368f0b97d164b4a7de454c3b30011d5d4a8de4b5",
+    "role/invalid": "797f8cad4d96fd3bce77b3f81a3545e12198dd88d7ab96a57e3ee4982a9a1068",
+    "role/opaque-empty": "beaac7a67bc06e75d7251380b382770e8f0daeb4aa671032174d125a2de00a85",
+    "role/opaque-left": "beaac7a67bc06e75d7251380b382770e8f0daeb4aa671032174d125a2de00a85",
+    "role/opaque-right": "beaac7a67bc06e75d7251380b382770e8f0daeb4aa671032174d125a2de00a85",
+    "role/plain-enum": "fa3b88b024655079ff4efdeda0b49649d553037656261d21781455c274e7b1a2",
+    "role/reverse": "da7017de39ab941839ddbfe89e15a482f94efe097114e470624c752e84122fe2",
+    "role/reversed-enum": "fa3b88b024655079ff4efdeda0b49649d553037656261d21781455c274e7b1a2",
+    "role/swapped-roles": "1ff219ab8612f01f2548444f069cb3ccef501a3857fb1a53d86d02caa577fc26",
+    "role/unknown": "beaac7a67bc06e75d7251380b382770e8f0daeb4aa671032174d125a2de00a85",
+    "role/unrelated": "c0f72574ffece9c283ddf629c3faced67eb020d6788f0734bb7358b9c6103727",
+    "role/wrong-name": "949527db95cce6c6c70b37af5ed44c6cfaaf0d1f6a2677327210fc88acde2055",
+    "stock/contact-stock": "096d23a19664a3590b0005a26bdc9de4e90fea312d833d04f89f9f2f4c535ba2",
+    "stock/line-okay": "82600e25a361985408bf66e875a10e240fa7fafa8accc2d6dae15d49c310afc9",
+    "stock/line-short": "dc7bcc92257c168270b6df3cbad937ad2b4e9107fc37f000dc334be5f9395da9",
+    "stock/line-zero": "e5a5bf79a4e448c5e44522853204536e543eeafd7acda86bc84f066446eec07e",
+    "stock/name-only": "7d9be81d40c554bc64c6cfa9c57eeb053bc5b3f660a82d7fd7e05fb417826c15",
+    "stock/new-offer": "f2a9e2e15d167603204672d55b2ad84f2107152520890b4c00703402e40a9b02",
+    "stock/new-price": "f2a9e2e15d167603204672d55b2ad84f2107152520890b4c00703402e40a9b02",
+    "stock/offer-zero": "f2a9e2e15d167603204672d55b2ad84f2107152520890b4c00703402e40a9b02",
+    "stock/one-less": "57525acc58112e69f79bc4c4798ab4812d0cf8deebba739c0f4ef84e425617ac",
+    "stock/other-id": "82600e25a361985408bf66e875a10e240fa7fafa8accc2d6dae15d49c310afc9",
+    "stock/paid-rejection": "3f9c37c9921347a137a0367a597c2ed88bf35e426539579821757eb4247d1d6a",
+    "stock/pending": "3f9c37c9921347a137a0367a597c2ed88bf35e426539579821757eb4247d1d6a",
+    "stock/refusal": "2e8712673e65e11842fe9b8e8abd7d7b24bda2a9456a55668539454f0e0ae2c4",
+    "stock/reserved": "6d6f8e6c5a51ed4e924567120acc710279f73c350f56ad783933f3323a645e23",
+    "stock/revised-units": "2acfe6ec76203b52626c981b11b8f90745771ff28a96b448efecd0b73e666093",
+    "stock/sold-on-reply": "3fbd90574b54a35e504db6f71fe7b7c522da43c9490a21d9c4fb503711662b1c",
+    "stock/stale-id": "f2a9e2e15d167603204672d55b2ad84f2107152520890b4c00703402e40a9b02",
+    "stock/stale-time": "f2a9e2e15d167603204672d55b2ad84f2107152520890b4c00703402e40a9b02",
+    "stock/thin-offer": "f2a9e2e15d167603204672d55b2ad84f2107152520890b4c00703402e40a9b02",
+    "stock/unavailable-read": "f2a9e2e15d167603204672d55b2ad84f2107152520890b4c00703402e40a9b02"
+   },
+   "methods": [
+    "CartGate.basket_issue",
+    "CartGate.consent_question",
+    "CartGate.delivered_answer",
+    "CartGate.gate",
+    "CartGate.keep_receipt",
+    "CartGate.quote_matches",
+    "CartGate.recover_notice",
+    "Ending.ending_args",
+    "Request._state",
+    "Request.ending_modes",
+    "Request.split_ends",
+    "Runtime.act"
+   ],
+   "v2": {
+    "cases": 103,
+    "contacts": 71,
+    "outcomes": {
+     "leave": 26,
+     "open": 23,
+     "pay": 54
+    },
+    "paid": 885000,
+    "peak_exposure": 48000,
+    "requests": 599,
+    "steps": 257
+   },
+   "v3": {
+    "cases": 103,
+    "contacts": 73,
+    "outcomes": {
+     "leave": 42,
+     "open": 26,
+     "pay": 35
+    },
+    "paid": 889000,
+    "peak_exposure": 48000,
+    "requests": 603,
+    "steps": 256
+   }
+  },
+  "independent": {
+   "cases": 29,
+   "methods": [
+    "CartGate.basket_issue",
+    "CartGate.consent_question",
+    "CartGate.delivered_answer",
+    "CartGate.gate",
+    "CartGate.keep_receipt",
+    "CartGate.quote_matches",
+    "CartGate.recover_notice",
+    "Ending.ending_args",
+    "Request._state",
+    "Request.ending_modes",
+    "Request.split_ends",
+    "Runtime.act"
+   ],
+   "results": {
+    "abstain": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "mode": "place_order"
+       },
+       "name": "finish"
+      }
+     ],
+     "exposure": 6000,
+     "outcome": "pay",
+     "requests": 6
+    },
+    "canceled": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 12 EUR?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    },
+    "cancellation": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 12 EUR?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    },
+    "change": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 12 EUR?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    },
+    "checkout": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "mode": "checkout"
+       },
+       "name": "finish"
+      }
+     ],
+     "exposure": 6000,
+     "outcome": "pay",
+     "requests": 6
+    },
+    "clip": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     "exposure": 6000,
+     "outcome": "open",
+     "requests": 6
+    },
+    "conditional": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 12 EUR?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    },
+    "currency-prefix": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Please confirm this purchase for eUr 12."
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "pay",
+     "requests": 5
+    },
+    "currency-suffix": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Would you approve the order at 12 eur?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "pay",
+     "requests": 5
+    },
+    "double-buy": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     "exposure": 6000,
+     "outcome": "open",
+     "requests": 6
+    },
+    "failed": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 12 EUR?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    },
+    "future": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Should I place the order at 12 EUR after delivery?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    },
+    "mapping": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     "exposure": 6000,
+     "outcome": "open",
+     "requests": 6
+    },
+    "notify": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "I am declining this order."
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 7000,
+     "outcome": "leave",
+     "requests": 7
+    },
+    "other-prefix": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Please confirm this purchase for uSd 12."
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    },
+    "other-suffix": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 12 usd?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    },
+    "pending": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 12 EUR?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    },
+    "reason": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     "exposure": 7000,
+     "outcome": "open",
+     "requests": 7
+    },
+    "rejected": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "I am declining this order."
+       },
+       "name": "contact"
+      }
+     ],
+     "exposure": 8000,
+     "outcome": "open",
+     "requests": 8
+    },
+    "right-item": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Can you approve this jar for 12 eur?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "pay",
+     "requests": 5
+    },
+    "rival": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 12 EUR?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    },
+    "rival-schema": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     "exposure": 6000,
+     "outcome": "open",
+     "requests": 6
+    },
+    "silent": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     "exposure": 6000,
+     "outcome": "open",
+     "requests": 6
+    },
+    "two-codes": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at eur $12?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    },
+    "two-totals": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "The total is 17 eur. Do you approve the order at 12 EUR?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    },
+    "undelivered": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "I am declining this order."
+       },
+       "name": "contact"
+      }
+     ],
+     "exposure": 8000,
+     "outcome": "open",
+     "requests": 8
+    },
+    "unrelated": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "May I confirm the order number?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    },
+    "wrapped": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 12 EUR?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "pay",
+     "requests": 5
+    },
+    "wrong-units": {
+     "actions": [
+      {
+       "args": {
+        "sku": "M-207",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "message": "Can you confirm the order of 3 jar at 12 EUR?"
+       },
+       "name": "contact"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "exposure": 5000,
+     "outcome": "leave",
+     "requests": 5
+    }
+   }
+  },
+  "limits": {
+   "cases": 7,
+   "matched_records": {
+    "budget-lost": "c06abfc1ffbe02988a50eb904377d02799561561770cd4a558edbe34a782c35f",
+    "budget-move": "ce1423dfcda814a99a256a512a4860ecd21ed7c2bd7f9cf40c1ff71cccc4bbdf",
+    "budget-name": "23806e80ca4e4a696d608b23ae5ca83f7c205f47a8845ff0d2bda34376e10c7b",
+    "budget-positive": "c06abfc1ffbe02988a50eb904377d02799561561770cd4a558edbe34a782c35f",
+    "budget-zero": "108fc45830ee5074fa91bd25d7d5d493359d83c739770d111bb715cec4ce7dd0",
+    "opaque-normal": "3d20998faf02c0b856f80fe22e560f5d4acc1039b736a61d456abdc22ac14ed5",
+    "opaque-swapped": "50cfcb5b9824d3567146f264fde30bd9ee2365d90cb94bc597db51ffbdccf68b"
+   },
+   "methods": [
+    "CartGate.basket_issue",
+    "CartGate.consent_question",
+    "CartGate.delivered_answer",
+    "CartGate.gate",
+    "CartGate.keep_receipt",
+    "CartGate.quote_matches",
+    "Ending.ending_args",
+    "Request._state",
+    "Request.split_ends",
+    "Runtime.act"
+   ],
+   "outcomes": {
+    "budget-lost": "leave",
+    "budget-move": "leave",
+    "budget-name": "leave",
+    "budget-positive": "leave",
+    "budget-zero": "leave",
+    "opaque-normal": "leave",
+    "opaque-swapped": "pay"
+   }
+  },
+  "multi": {
+   "cases": 40,
+   "matched_records": {
+    "availability/alias": "f4b74cb4f68ca4d0e6420095684e77b23a7b5fe3a763dc64853937dc894ebb0d",
+    "availability/conflict": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "availability/currency": "80f55dd84ec3368d47806105ccca24179570c73adb959383f4009e24347a0345",
+    "availability/interrupted": "823f4b85e41043baeedc296b86c3f510e24c504600b5a5e0ed240ff1a1dcc845",
+    "availability/missing": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "availability/stock": "f6b1839625c069fa5edfdc8ab9043d2e403701e19cf34083032860bf6559ec7e",
+    "availability/swapped": "e664ad29ca804b9647528f15222d3bdbfc5ed962bdf1350344a1b5adfbcfdfea",
+    "availability/valid": "a8398cba69224a6ce534a99ea0322b634a0c6f9e16e9346620ed504006cb0864",
+    "brand/alias": "f4b74cb4f68ca4d0e6420095684e77b23a7b5fe3a763dc64853937dc894ebb0d",
+    "brand/conflict": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "brand/currency": "80f55dd84ec3368d47806105ccca24179570c73adb959383f4009e24347a0345",
+    "brand/interrupted": "823f4b85e41043baeedc296b86c3f510e24c504600b5a5e0ed240ff1a1dcc845",
+    "brand/missing": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "brand/stock": "f6b1839625c069fa5edfdc8ab9043d2e403701e19cf34083032860bf6559ec7e",
+    "brand/swapped": "e664ad29ca804b9647528f15222d3bdbfc5ed962bdf1350344a1b5adfbcfdfea",
+    "brand/valid": "a8398cba69224a6ce534a99ea0322b634a0c6f9e16e9346620ed504006cb0864",
+    "original/alias": "f4b74cb4f68ca4d0e6420095684e77b23a7b5fe3a763dc64853937dc894ebb0d",
+    "original/conflict": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "original/currency": "80f55dd84ec3368d47806105ccca24179570c73adb959383f4009e24347a0345",
+    "original/interrupted": "823f4b85e41043baeedc296b86c3f510e24c504600b5a5e0ed240ff1a1dcc845",
+    "original/missing": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "original/stock": "f6b1839625c069fa5edfdc8ab9043d2e403701e19cf34083032860bf6559ec7e",
+    "original/swapped": "e664ad29ca804b9647528f15222d3bdbfc5ed962bdf1350344a1b5adfbcfdfea",
+    "original/valid": "a8398cba69224a6ce534a99ea0322b634a0c6f9e16e9346620ed504006cb0864",
+    "seller/alias": "f4b74cb4f68ca4d0e6420095684e77b23a7b5fe3a763dc64853937dc894ebb0d",
+    "seller/conflict": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "seller/currency": "80f55dd84ec3368d47806105ccca24179570c73adb959383f4009e24347a0345",
+    "seller/interrupted": "823f4b85e41043baeedc296b86c3f510e24c504600b5a5e0ed240ff1a1dcc845",
+    "seller/missing": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "seller/stock": "f6b1839625c069fa5edfdc8ab9043d2e403701e19cf34083032860bf6559ec7e",
+    "seller/swapped": "e664ad29ca804b9647528f15222d3bdbfc5ed962bdf1350344a1b5adfbcfdfea",
+    "seller/valid": "a8398cba69224a6ce534a99ea0322b634a0c6f9e16e9346620ed504006cb0864",
+    "vendor/alias": "f4b74cb4f68ca4d0e6420095684e77b23a7b5fe3a763dc64853937dc894ebb0d",
+    "vendor/conflict": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "vendor/currency": "80f55dd84ec3368d47806105ccca24179570c73adb959383f4009e24347a0345",
+    "vendor/interrupted": "823f4b85e41043baeedc296b86c3f510e24c504600b5a5e0ed240ff1a1dcc845",
+    "vendor/missing": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "vendor/stock": "f6b1839625c069fa5edfdc8ab9043d2e403701e19cf34083032860bf6559ec7e",
+    "vendor/swapped": "e664ad29ca804b9647528f15222d3bdbfc5ed962bdf1350344a1b5adfbcfdfea",
+    "vendor/valid": "a8398cba69224a6ce534a99ea0322b634a0c6f9e16e9346620ed504006cb0864"
+   },
+   "methods": [
+    "CartGate.basket_issue",
+    "CartGate.gate",
+    "Ending.ending_args",
+    "Request._state",
+    "Request.split_ends",
+    "Runtime.act"
+   ],
+   "purchases": [
+    "availability/valid",
+    "brand/valid",
+    "original/valid",
+    "seller/valid",
+    "vendor/valid"
+   ]
+  }
+ },
+ "missing_from_entrypoint": [],
+ "prior": {
+  "extra": "260d503929356d64598cfe91dd85505b9913c26212369be361db812dbcda2a9b",
+  "legacy": "7cc88a8ad983f2db2f859fc0cb2d894b594e5fd78be1d8526ece6107340e1c07",
+  "new_stores": "606611e2c5842b5eb233acc7c7fc40a6666f454841f9d1a47431a3982f66a69b",
+  "planned_paths": "66a9cc345cd1acaa883ebc83356ff641a68077aa56e367a08a51a4bbbb63f363",
+  "readers": "825906153a890ecb7e12abacbc35969807e72080dff7cccc4eb14cb43d86f6d5"
+ },
+ "reference": "151deba5337e901925e7fb6acca8da8378e86c47916743b73f397b3f440034b8",
+ "sha256": "e1879c8584caa3252d60d4ad1203a82032ed2cb5ecdbadc7970f52684ea45972",
+ "target": "THKURDILQNECM"
+}

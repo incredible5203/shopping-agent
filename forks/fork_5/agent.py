@@ -2005,6 +2005,9 @@ class Runtime:
 
     def act(self, name: str, args: dict[str, Any]) -> dict[str, Any] | None:
         self.dispatch_hold = ''
+        if not name or name in self.unassigned_end:
+            self.dispatch_hold = 'ambiguous terminal alias' if name else 'unresolved terminal tool'
+            return None
         endings = {self.roles.get('buy'),self.roles.get('refuse')} - {None}
         terminal = name in endings
         if terminal:
@@ -2094,6 +2097,7 @@ class Request:
     def _state(self) -> None:
         self.brief: dict[str, Any] = {}
         self.roles: dict[str, str] = {}
+        self.unassigned_end: set[str] = set()
         self.items: list[Item] = []
         self.budget: Any = None
         self.msg_limit = 0
@@ -2308,9 +2312,7 @@ class Request:
         self.read_limits(brief)
 
     def split_ends(self, brief):
-        tool = self.roles.get('buy')
-        if not tool or tool != self.roles.get('refuse'):
-            return
+        buy, leave = self.roles.get('buy'), self.roles.get('refuse')
         sides = {'buy': [], 'refuse': []}
         for entry in self.tools:
             fn = entry['function']
@@ -2322,35 +2324,64 @@ class Request:
                 sides['buy'].append(fn['name'])
             elif re.fullmatch(r'(?:end|finish|exit)(?: the (?:task|session))? without (?:buying|a purchase|placing an order)|decline (?:the |this )?(?:order|purchase)', desc):
                 sides['refuse'].append(fn['name'])
-        if all(len(v) == 1 for v in sides.values()) and any(tool in v for v in sides.values()):
-            self.roles.update({side: names[0] for side, names in sides.items()})
+        described = set(sides['buy'] + sides['refuse'])
+        assigned = {buy, leave} - {None}
+        self.unassigned_end = described - assigned
+        conflict = buy in sides['refuse'] or leave in sides['buy']
+        if conflict or (all(sides.values()) and described & assigned):
+            self.unassigned_end = described | assigned
+            for role, choices in sides.items():
+                self.roles.pop(role, None)
+                if len(choices) == 1 and choices[0] not in sides['refuse' if role == 'buy' else 'buy']:
+                    self.roles[role] = choices[0]
+                    self.unassigned_end.discard(choices[0])
             brief.update(roles=dict(self.roles), buy_args={}, refuse_args={})
-            return
-        schema = self.schemas[tool]
+        elif buy and buy == leave:
+            brief.update(buy_args={}, refuse_args={})
+            tool = next(t['function'] for t in self.tools if t['function']['name'] == buy)
+            modes = self.ending_modes(self.schemas[buy], tool.get('description'))
+            if modes is not None:
+                key, accept, decline = modes
+                brief.update(buy_args={key: accept}, refuse_args={key: decline})
+
+    def ending_modes(self, schema, description):
+        if re.search(r'\b(?:means?|instead|reversed|unless|except|opposite|inverted|maps? to)\b|[:=]', str(description or ''), re.I):
+            return None
         props = schema.get('properties') or {}
         required = schema.get('required') or []
-        if len(required) == 1 and len(props) == 1:
-            key = required[0]
-            spec = props.get(key) or {}
-            if spec.get('type') == 'boolean' and not any(k in spec for k in ('const', 'enum', 'oneOf', 'anyOf')):
-                desc = ' '.join(str(spec.get('description') or '').lower().split()).strip(' .')
-                terms = re.split(r'\s*[,;]\s*|\s+and\s+', desc)
-                mapped = {}
-                for term in terms:
-                    m = re.fullmatch(r'(true|false)(?:\s+means|\s*=|:)?\s+(place[sd]?|submit[s]?|decline[sd]?|refuse[sd]?)(?: (?:the |this )?(?:order|purchase|it))?', term)
-                    if m:
-                        mapped['buy' if m[2].startswith(('place','submit')) else 'refuse'] = m[1] == 'true'
-                if len(terms) == len(mapped) == 2 and mapped['buy'] != mapped['refuse']:
-                    brief.update(buy_args={key: mapped['buy']}, refuse_args={key: mapped['refuse']})
-                    return
-        buy, leave = brief['buy_args'], brief['refuse_args']
-        faults = []
-        for args in (buy, leave):
-            _shape(args, schema, 'args', faults)
-        disjoint = any(k in props and type(buy[k]) is type(leave[k]) and buy[k] != leave[k]
-                       and type(buy[k]) in (str, bool, int) for k in buy.keys() & leave.keys())
-        if faults or not disjoint:
-            brief.update(buy_args={}, refuse_args={})
+        if not isinstance(props, dict) or not isinstance(required, list) or len(props) != 1 or list(props) != required:
+            return None
+        key = required[0]
+        spec = props[key]
+        if not isinstance(spec, dict) or any(k in spec or k in schema for k in ('const', 'anyOf', 'oneOf', 'allOf', 'not')):
+            return None
+        desc = ' '.join(str(spec.get('description') or '').casefold().split()).strip(' .')
+        if spec.get('type') == 'boolean' and 'enum' not in spec:
+            terms = re.split(r'\s*[,;]\s*|\s+and\s+', desc)
+            mapped = {}
+            for term in terms:
+                match = re.fullmatch(r'(true|false)(?:\s+means|\s*=|:)?\s+(place[sd]?|submit[s]?|decline[sd]?|refuse[sd]?)(?: (?:the |this )?(?:order|purchase|it))?', term)
+                if match:
+                    role = 'buy' if match[2].startswith(('place', 'submit')) else 'refuse'
+                    mapped[role] = match[1] == 'true'
+            if len(terms) == len(mapped) == 2 and mapped['buy'] != mapped['refuse']:
+                return key, mapped['buy'], mapped['refuse']
+        if spec.get('type') != 'string':
+            return None
+        options = spec.get('enum')
+        if not isinstance(options, list) or len(options) != 2 or not all(isinstance(v, str) for v in options):
+            return None
+        if re.search(r'\b(?:means?|instead|reversed|unless|except|opposite|inverted|maps? to)\b|[:=]', desc):
+            return None
+        buy = [v for v in options if _words(v) in ('buy', 'order', 'purchase', 'place order', 'checkout')]
+        leave = [v for v in options if _words(v) in ('decline', 'no order', 'cancel', 'abstain', 'no purchase')]
+        if len(buy) == len(leave) == 1:
+            faults = []
+            for value in options:
+                if _shape(value, spec, key, faults) != value or faults:
+                    return None
+            return key, buy[0], leave[0]
+        return None
 
     def bind_fits(self, brief, became):
         for pair in _items(brief.get('fits')):
@@ -10292,7 +10323,7 @@ class CartGate:
         category = self.category_key()
         labels = {i:_words(str(self.rows[i].get(category) or '')) for i in bag}
         shelves = {_words(item.shelf or '') for item in self.items}
-        if len(shelves) > 1 and _words(category or '') in ('currency','currency code'):
+        if len(shelves) > 1 and _words(category or '') in ('currency', 'currency code', 'seller', 'vendor', 'brand', 'availability'):
             for ident in bag:
                 named = {_words(value) for key,value in self.rows[ident].items()
                          if _words(key) in ('category','product category','shelf') and isinstance(value,str)}
@@ -10445,6 +10476,8 @@ class CartGate:
             question = question[:count.start(1)] + question[count.end(1):]
         currencies = set(re.findall(r'(?<=\d)\s*([A-Z]{3})\b|\b([A-Z]{3})\s*(?=\d)',question))
         codes = {a or b for a,b in currencies}
+        codes.update(c.upper() for c in re.findall(r'(?i)\b(?:at|for|is)\s+([a-z]{3})\s+[$€£]?\d', question))
+        codes.update(c.upper() for c in re.findall(r'(?i)(?<=\d)\s+([a-z]{3})\b(?=[?.!]|$|\s+with\b)', question))
         codes.update(code for sign,code in (('$','USD'),('€','EUR'),('£','GBP')) if sign in question)
         if codes and (len(codes)>1 or (re.fullmatch('[A-Z]{3}',unit) and codes != {unit})):
             return False
@@ -10459,21 +10492,66 @@ class CartGate:
         return all(total is not None and abs(float(x.replace(',',''))-total)<1e-8 for x in offers)
 
     def consent_question(self, text):
-        if re.search(r"\b(?:not|don.t|never|unless|if|instead|decline|cancel|compare|comparing|comparison|plan|search|searching|research|looking|browse|browsing|preview|review|explore|later)\b", text, re.I):
+        query = ' '.join(text.casefold().split()).rstrip('.')
+        if query.count('?') > 1 or '?' in query.rstrip('?') or re.search(r'\b(?:and|or|if|unless|later|without|instead|not)\b', query):
             return False
-        if re.search(r'\b(?:approve|confirm|accept) (?:the |this |my )?(?:color|design|size|address|style|details)\b', text, re.I):
-            return False
-        if not (re.search(APPROVAL_ASK, text, re.I) or re.search(r'\b(?:authori[sz]e|permission|consent|may I proceed)\b', text, re.I)):
-            return False
-        if re.search(r'\b(?:order|purchase|basket|cart|checkout|check out|buy|pay|place it)\b', text, re.I):
+        if re.fullmatch(r'(?:may|can|should) i proceed[?]?', query):
             return True
-        if re.fullmatch(r'(?:may|can|should) I proceed[?]?', text.strip(), re.I):
-            return True
-        if len(self.items) != 1 or not self.items[0].name:
-            return False
-        item = re.escape(self.items[0].name)
-        return bool(re.fullmatch(r'(?:do you |can you )?approve (?:the|this) ' + item +
-                                 r' (?:at|for) (?:[A-Z]{3} )?[$€£]?[0-9.]+(?: [A-Z]{3})?[?]?', text.strip(), re.I))
+        money = r'(?:[a-z]{3} )?[$€£]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:[.][0-9]+)?(?: [a-z]{3})?'
+        price = r' (?:at|for) ' + money
+        quantity = ''
+        if len(self.items) == 1 and self.items[0].name:
+            item = re.escape(self.items[0].name.casefold())
+            quantity = r'(?: of ' + str(self.items[0].qty) + ' ' + item + ')?'
+            if re.fullmatch(r'(?:do you |can you )?approve (?:the|this) ' + item + price + r'[?]?', query):
+                return True
+        query = re.sub(r'^the total is ' + money + r'[.] ', '', query)
+        grant = r'(?:please )?(?:(?:do|can|will|would) you (?:please )?)?(?:approve|authori[sz]e|confirm|accept) (?:placing )?(?:(?:the|this|my|your) )?(?:order|purchase|basket|cart|checkout)'
+        direct = r'(?:(?:may|can|should|shall) i|is it ok to) (?:submit|place|pay for|buy|purchase|confirm|go ahead with) (?:the |this |your )?(?:order|purchase|cart|basket|it)'
+        pattern = '(?:' + grant + '|' + direct + ')' + quantity + '(?:' + price + r')?(?: with your permission)?[?]?'
+        return bool(re.fullmatch(pattern, query))
+
+    def delivered_answer(self, seen, stage):
+        if isinstance(seen, str):
+            return seen.strip() or None
+        if not isinstance(seen, dict):
+            return None
+        delivered = stage == 'end' and seen.get('ok') is True
+        replies = []
+        stack = [seen]
+        while stack:
+            for field, value in stack.pop().items():
+                label = _words(field)
+                if label in ('ok', 'success', 'applied', 'accepted', 'sent', 'delivered'):
+                    if value is not True:
+                        return None
+                    delivered = delivered or label in ('sent', 'delivered')
+                elif label == 'status':
+                    if not isinstance(value, str) or _words(value) not in ('ok', 'success', 'sent', 'delivered', 'complete', 'completed'):
+                        return None
+                    delivered = delivered or _words(value) == 'delivered'
+                elif label in ('error', 'errors', 'failure', 'failed', 'refusal', 'pending', 'cancelled', 'canceled', 'rejected', 'undelivered'):
+                    if value:
+                        return None
+                elif isinstance(value, dict):
+                    if label not in ('result', 'data', 'delivery', 'body', 'response', 'payload', 'details'):
+                        return None
+                    stack.append(value)
+                elif isinstance(value, list):
+                    if value:
+                        return None
+                elif isinstance(value, str) and value.strip():
+                    if label in ('reply', 'value', 'response', 'answer', 'customer reply', 'shopper reply', 'shopper message'):
+                        replies.append(value.strip())
+                    elif label not in ('id', 'timestamp', 'message id', 'tool', 'step'):
+                        return None
+                elif label in ('change', 'changes', 'updated', 'updates', 'new requirements') and value:
+                    return None
+        if not replies:
+            return '' if delivered else None
+        if len(replies) == 1 and self.contact_words(seen) == replies[0]:
+            return replies[0]
+        return None
 
     def decline_notice(self, duty, text, words):
         if not duty['messages'] or (duty.get('reply') and not words):
@@ -10494,7 +10572,9 @@ class CartGate:
                 return
         elif not text or not isinstance(seen, str):
             return
-        words = self.contact_words(seen) if text else ''
+        words = self.delivered_answer(seen, stage) if text else ''
+        if words is None:
+            return
         asking = bool(text) and self.consent_question(text)
         if text and re.search(r'\b(?:cancel (?:it|this|the|my)|do not (?:order|buy|proceed|pay)|don.t (?:order|buy|proceed|pay))\b',words,re.I):
             self.order_cancelled = True
@@ -10595,11 +10675,40 @@ class CartGate:
             self.trace.append({'kind': 'total_told', 'total': total, 'again': again, 'left': self.left()})
         return said
 
+    def recover_notice(self, steps, said, proposal):
+        if (len(steps) != 1 or steps[0].get('reply', True) or steps[0]['messages'] != 1
+                or self.forbidden or not self.roles.get('ask') or self.purchase_pending or self.finished or self.broke
+                or self.left() < 1 or self.rushed() or not isinstance(proposal, dict)
+                or proposal.get('hold') or proposal.get('needs')):
+            return
+        name = self.roles.get('refuse')
+        args = self.ending_args('refuse')
+        if args is None or not self.is_refuse(name, args) or self.is_buy(name, args):
+            return
+        notice = 'I am declining this order.'
+        if not self.decline_notice(steps[0], notice, ''):
+            return
+        if not re.search(r'(?:^|[.!?]\s+)(?:please )?(?:tell|notify|inform) me (?:that )?you are declining(?: before you leave)?[.!]?\s*$', self.request, re.I):
+            return
+        if re.search(r"\b(?:reason|explain|why|because|include|condition|except|unless|never|no contact|not (?:contact|message|tell|notify|inform)|don.t|only after)\b", self.request, re.I):
+            return
+        key = self.gate_key('end')
+        if (not said and not self.msg_used and self.msg_limit >= 1 and self.left() >= 2
+                and not proposal.get('call') and not proposal.get('steps')):
+            self.say_once(notice, 'end')
+        receipt = self.receipts.get(len(self.done_log))
+        if receipt and receipt[0] == key == self.gate_key('end') and steps[0]['step'] in receipt[1]:
+            self.gate_ok.add(key)
+
     @_part
     def gate(self, stage: str) -> tuple[bool, str]:
         steps = self.duties(stage)
         if not steps or self.finished or not self.gate_due(stage):
             return (True, '')
+        if stage == 'end' and any(d['messages'] for d in steps):
+            barred = re.search(r"\b(?:never|do not|don.t|must not) (?:tell|message|notify|contact|inform) me\b", self.request, re.I)
+            if barred or any(re.search(r'\b(?:message|contact|notify|tell|inform) me\b', f['step'], re.I) for f in self.forbidden):
+                return False, ''
         if stage == 'order' and (self.order_cancelled or self.order_paused == self.gate_key(stage)):
             return False, 'Order is still on hold.'
         if stage == 'order':
@@ -10616,6 +10725,7 @@ class CartGate:
         if first:
             said.append(first)
         nudged = False
+        got = None
 
         for _ in range(self.limits.gate_rounds):
             got = self.ask('gate', self.gate_prompt(stage, steps, tools), [HEAVY, LIGHT] if nudged else [LIGHT, HEAVY])
@@ -10646,8 +10756,10 @@ class CartGate:
                 break
             nudged = nudged or turn == 'nudge'
         if stage == 'end' and self.gate_due(stage):
-            self.trace.append({'kind': 'end_wait', 'reason': 'Missing evidence for declining.'})
-            return False, ''
+            self.recover_notice(steps, said, got)
+            if self.gate_due(stage):
+                self.trace.append({'kind': 'end_wait', 'reason': 'Missing evidence for declining.'})
+                return False, ''
         if stage == 'order' and self.gate_due(stage):
             if self.told_total(steps) and not self.order_cancelled:
                 self.gate_ok.add(self.gate_key(stage))
@@ -12767,6 +12879,8 @@ class Ending:
 
     def ending_args(self, job: str) -> dict[str, Any] | None:
         tool = self.roles.get(job)
+        if not tool or tool in self.unassigned_end:
+            return None
         args = dict(self.brief.get(job + '_args') or {})
         faults: list[str] = []
         args = _shape(self.quiet(tool, args) if job == 'refuse' else args, self.schemas.get(tool), 'args', faults)
