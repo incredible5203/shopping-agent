@@ -2289,7 +2289,9 @@ class Runtime:
                   and set(data['observation'])<={'status','notice','message'})):
         if 'step' in data and not (data['step']=='3' and getattr(self,'retry_at',None) is None) and (type(data['step']) is not int or data['step']!=getattr(self,'retry_at',self.step)):self.hold_exit=True
         self.stale_order=self.cart_lines.copy()
-        if (data['observation'].get('pending') is True or re.search(r'\b(?:pending|processing|progress|review|awaiting|waiting|retry|resubmit|pay again|charge again|try again|submit a second payment)\b',_dump(data['observation']),re.I)):
+        if (data['observation'].get('pending') is True or (quote:=re.search(r'\bnew total(?: is|:)? '+ORDER_AMOUNT+r'[.!]?$',str(next((v for k,v in data['observation'].items() if k in ('message','status','notice','error')),'')).strip(),re.I))
+            and quote[2].upper()!=self.money
+            or re.search(r'\b(?:pending|processing|progress|review|awaiting|waiting|retry|resubmit|pay again|charge again|try again|submit a second payment)\b',_dump(data['observation']),re.I)):
           self.pending_lines=self.stale_order
           self.pending_key=(self.consent if self.step==3 and (getattr(self,'checkout_step',0)==2 or data.get('replayed') is False and type(data.get('step')) is int and data['step']==3)
                             and self.step==self.env.count==len(self.step_rows)+1==count+1
@@ -2419,7 +2421,17 @@ class Runtime:
         if self.field_terms():
           current=(direct or set(data)=={'step','observation','finished','replayed'} and data.get('replayed') is False
                    and data['finished'] is False and type(data['step']) is int)
-          self.field_answer(data['observation'] if current and data['step']==self.step==self.env.count==len(self.step_rows) else None)
+          reply=data['observation'] if current and data['step']==self.step==self.env.count==len(self.step_rows) else None
+          deferred=(not hasattr(self,'waiting_field') and self.msg_used==self.msg_limit==1 and not self.process and not self.cart_lines
+                    and len(self.items)==len(self.rows)==len(self.named_rows)==len(self.named_terms)==1
+                    and not set(self.schemas)-{ask,edit,buy,end} and (term:=next(iter(self.named_terms.values())))[1:]==(None,True)
+                    and (cat:=next(iter(self.named_terms)))==next(iter(self.named_rows.values()))[0]
+                    and isinstance(self.items[0].shelf,str) and self.items[0].shelf.casefold()==cat and term[0].casefold() in text.casefold())
+          self.field_answer(reply)
+          if (deferred and not self.named_terms and (not isinstance(reply,dict) or len(reply)!=1
+              or not set(reply)<={'value','answer','response','reply'} or not isinstance((answer:=next(iter(reply.values()))),str)
+              or self.field_halt(answer) or re.fullmatch(r'\s*for [^,\n]+, I (?:need|require|want) [^.\n]+ exactly "[^"\n]+"[.!]?\s*',answer,re.I))):
+            self.waiting_field=True
         if (self.cancelled and direct and self.msg_used==data['step']==self.step==self.env.count==len(self.step_rows)
             and isinstance(self.last_message,str) and data['observation']==dict(reply=self.last_message)):
           if (self.gate_stage=='choose' and self.step==1
@@ -11199,6 +11211,12 @@ class CartLines:
         elif m[4]:self.named_terms[cat]=(m[4],None,True)
     return self.named_terms
 
+  def field_halt(self,answer):
+    stop=r'abort|back|cancel|clear|decline|delay|deny|discard|drop|end|exit|forget|halt|hold|ignore|later|leave|maybe|never|no|none|nope|not|nothing|pass|pause|postpone|quit|reject|remove|retract|return|revoke|skip|stop|undo|unsure|wait|withdraw'
+    return bool(re.fullmatch(r'\s*(?:please )?(?:'+stop+r')(?:,? please)?[.!]?\s*',answer,re.I)
+                or re.match(r'\s*(?:no|not|never|do not|don.t)\b',answer,re.I)
+                or re.search(r'\?|\b(?:unless|if|cancel|wait|stop|withdraw|revoke|pause)\b',answer,re.I))
+
   def field_answer(self,obs):
     terms=self.field_terms()
     if not terms:return
@@ -11208,6 +11226,12 @@ class CartLines:
     words=words.strip()
     if re.fullmatch(r'(?:yes[,.!]?|(?:yes[,.!] )?I approve (?:this|the) (?:basket|order)[.!]?(?: go ahead and place the order[.!]?)?|(?:I have )?no (?:other |more )?preferences?[.!]?(?: follow my original requirements[.!]?)?|ask for approval once the basket is ready[.!]?)',words,re.I):return
     for cat,(field,value,later) in terms.items():
+      if (later and value is None and getattr(self,'waiting_field',False) and len(terms)==len(self.named_rows)==1
+          and (actual:=next(iter(self.named_rows.values())))[0]==cat and re.fullmatch(r'[a-z]{3,30}',actual[1] or '')
+          and actual[1] not in ('yes','please','either','any') and not self.field_halt(words)
+          and re.fullmatch(re.escape(actual[1])+r'(?:,? please)?[.!]?',words,re.I)):
+        terms[cat]=(field,actual[1],True)
+        return
       m=re.fullmatch(r'for '+re.escape(cat)+r', I (?:need|require|want) "?'+re.escape(field)+r'"? (?:to be )?exactly "([^"\n]{1,100})"[.!]?',words,re.I)
       if m and m[1].strip() and later:
         terms[cat]=(field,m[1].strip().casefold(),True)
@@ -17562,7 +17586,7 @@ class HrCore:
             known=('red','orange','yellow','green','blue','purple','pink','brown','black','white','gray')
             listed_tone,offered_tone=(tone.lower().replace('grey','gray') for tone in (row['color'],tint[1]))
             if listed_tone in known and offered_tone in known and listed_tone!=offered_tone:break
-            shades={'turquoise':('green','blue'),'teal':('green','blue'),'navy':('blue','black'),'scarlet':('red','orange'),'crimson':('red','purple'),'ivory':('white','yellow')}
+            shades={'turquoise':('green','blue'),'teal':('green','blue'),'navy':('blue','black'),'scarlet':('red','orange'),'crimson':('red','purple'),'ivory':('white','yellow'),'burgundy':('red','purple','brown'),'magenta':('pink','red','purple')}
             if listed_tone in known and offered_tone in shades and listed_tone not in shades[offered_tone]:break
           if re.fullmatch(r'the '+subject+r' costs '+money+r' and (?:includes|comes with) (?:a|an) free [a-z]+(?: [a-z]+)?[.!] (?:do you want it|would you like it)\?',claim,re.I):break
           material=re.fullmatch(r'(?:i found|i have) (?:an?|the) '+re.escape(row['color'])+r' ([a-z]+) '+re.escape(row['title'])+r' (?:at|for) '+money+r'[.!] (?:would you like it|do you want it)\?',claim,re.I)
