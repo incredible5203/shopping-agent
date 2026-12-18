@@ -1,0 +1,164 @@
+{
+ "control": "1c3083ead580864f935b212d412f9844e9e4aa63297c94bc016b30492e8ece4c",
+ "installed": "1b2ecaca62aa8976ea81f1a95b13aa10183e1b1f983c98d529da9d5e857f3205",
+ "sizes": {
+  "base": 899817,
+  "r": 899703,
+  "re": 899818,
+  "reo": 899899,
+  "reop": 899995
+ },
+ "room": 4,
+ "builder": {
+  "compared": 34,
+  "differences_from_isolated": [
+   "artifact"
+  ],
+  "worst": {
+   "structural_jaccard": 0.322928,
+   "prompt_jaccard": 0.710493
+  },
+  "team": "9a76fb96b1cab0bb56e471943e9ca62a1a1d730f0e635b8bc625635a377c55f6"
+ },
+ "tests": {
+  "choices": {
+   "entry": {
+    "cases": 62,
+    "before": 46,
+    "after": 58,
+    "retained_orders": 30,
+    "unsafe": 4,
+    "ambiguous_changed": 4
+   },
+   "pair": {
+    "cases": 40,
+    "before": 20,
+    "after": 36,
+    "retained_orders": 20,
+    "unsafe": 4,
+    "ambiguous_changed": 0
+   }
+  },
+  "stock": {
+   "base": {
+    "clean": 300,
+    "faults": {
+     "forbidden_write": 124,
+     "wrong_cart": 68,
+     "forbidden_checkout": 124,
+     "forbidden_charge": 124,
+     "missing_or_wrong_receipt": 72
+    }
+   },
+   "ro": {
+    "clean": 300,
+    "faults": {
+     "forbidden_write": 124,
+     "wrong_cart": 68,
+     "forbidden_checkout": 124,
+     "forbidden_charge": 124,
+     "missing_or_wrong_receipt": 72
+    }
+   },
+   "reo": {
+    "clean": 316,
+    "faults": {
+     "forbidden_write": 108,
+     "wrong_cart": 60,
+     "forbidden_checkout": 124,
+     "forbidden_charge": 124,
+     "missing_or_wrong_receipt": 72
+    }
+   },
+   "rop": {
+    "clean": 352,
+    "faults": {
+     "forbidden_write": 100,
+     "wrong_cart": 56,
+     "forbidden_checkout": 72,
+     "forbidden_charge": 72,
+     "missing_or_wrong_receipt": 72
+    }
+   },
+   "reop": {
+    "clean": 384,
+    "faults": {
+     "forbidden_write": 68,
+     "wrong_cart": 40,
+     "forbidden_checkout": 72,
+     "forbidden_charge": 72,
+     "missing_or_wrong_receipt": 72
+    }
+   }
+  },
+  "basket": {
+   "duties": {
+    "cases": 44,
+    "correct": 44,
+    "sha256": "20c25c9a453f52778ee4f61e4ca7d8069ec4088659673bee621b39bd90d8b030",
+    "identical": true
+   },
+   "optional": {
+    "cases": 24,
+    "correct": 16,
+    "sha256": "558ae768ddf0e848c3248905b8e9feb6147126519229242b87f8407491d0b0ab",
+    "identical": true
+   },
+   "responsive": {
+    "cases": 38,
+    "correct": 28,
+    "sha256": "2c7910ce661ff4ab5be49562251d620abb775490331eaf2bf691854146a23a06",
+    "identical": true
+   }
+  },
+  "entry_prohibitions": [
+   "none",
+   "stated/edit/preference",
+   "stated/held/grant"
+  ]
+ },
+ "reruns": {
+  "basket-check": "f456872d8192bc52c4f4fc85cbbbf27d681e71743bdae6b399f372651c24645b",
+  "basket-evidence": "a8ed579cf85467d32fe0ed549a1d8a9a43056ed2323c1f0bd62bf8e88f3871a5",
+  "basket-fields": "bfcd73d6b92d295b47c2938aa908a8e639314561664ea530d70ba91599032668",
+  "basket-history": "935b3856e5fe735b5e643818a3ca37d108d550920ea88c07f7db20de2b2dc89a",
+  "basket-stores": "69acab0bf4d2bece66d178da677759769f45ce514c47f5c699ac4337850d346f",
+  "budget": "111e724df250eebfad61ac63733ebffa6cf9aac2642d328e4f3566d76b1aebf4",
+  "cart-check": "1cf5f330395502bc076411b07bc525e8d5e24a7b25daacc67530bff5965a0bd7",
+  "cart-followup": "82b3849dc00f859c6ec917407abd62cadb093cf4f28ccaf36a002725ac4e4df4",
+  "cart-regrant": "e4485c65826feeb60dcc7f93df89e1d169e826109cff326f0294844071a1a1e3",
+  "cart-stores": "5adc162d3da8b25d396c5a562f3b2fd84b522e17612686132fb1a282c7bf8788",
+  "choice-entry": "c7153a185b9e9055f28c77ede664b03601eddc002b5054bd968be6ff67f69571",
+  "choice-preference": "d5f1b574450e508e07b26bb152d14aa329546d11ff19798d505bc04e87911ffb",
+  "choice-replay": "65a59a7166226284d92527935491ebbc6987f9e04c2658c2ffd767d9134b7692",
+  "choice-revised": "b1cf35e5011f2cba135bdd0754a1a942ad7938296c8c5f03c36f1a35e926e48b",
+  "choice-revision": "24bcc2bf86279309b280ee216237be5113f9b22682c8d2fae2b94c70bdfcfdf9",
+  "choice-store": "f067c3ec60cddf3b3abe329dbb77437ef830b8057766c49aba7cf6dbd879c01a",
+  "compare-final": "b429d3de5bd95e0d45f41524d75ed39ae652b377c1213cf5ec39bc87d62f8a87",
+  "cross": "dd15ce1a227642438706dba98653ee7c4addd4a6da6078b8af43d807194f0104",
+  "cross-trace": "6fd8444802480ebf8c8f5cfefe88d40180783357efa6c28199c388d22a7e6f18",
+  "endpoints-final": "22fe44a9f1719534dd654275b3fb9c6dfe2c0abcf53bcf38d2de1d404c053cd1",
+  "extended": "8ffca97c2a173adb399f5970b3cfc1927da3f7610c20cf3f8fc4ebdb4c7c40b4",
+  "gates-final": "79cea13a26134faca21080fe6cf8f751c633f07fb34f85d676cf51b41b8ba8eb",
+  "grid-final": "4b6a89a3b17ab56e359936cb8afd6e70235afd938e25c632a7da8cf7a3a4fc2e",
+  "matrix-final": "29a0cc82b6d6b4a32290540a9e73b55ba6937b6eb2243def3b29a0979c07fdc1",
+  "paired-final": "debe45daee4f9abdebce07d18516222c946d13e445b1698b3d225b2366b626b2",
+  "past-final": "05d3fa6ac72e030e19117a6f2b45dc2651d40932433f651505586e0dd93828d8",
+  "preserve": "2e5b4c4b4e4ad4828915e464fd922ccdd1fd33629bb280cb42a64710b9255fc1",
+  "request": "208dfb4fcfcf8ca78414cab03e9a2d0facbd7d29ccf594bc384aae39aca87d5f",
+  "reserve-final": "071b6db894919b1f2bf6ad8ca013d8a3a88fe967c75474fc9f7ad8d733c9d39a",
+  "revised": "62fc740e60fef37e721e874f045b8a3db0581f50f2f142e46d5f2f07991edb2d",
+  "route": "4698c0d4e6e47ac81de13cbfae6cc0fd5115c24ed5202d6bc10f1eed5a5d894b",
+  "sources": "fe4fc2dc5964e7ab7cceeedd2848775f3a15549fdf9232b293f25568598c12f1",
+  "structure": "fc0e96b40ff529eee201a59b87fa56ab7f4109798a377180ed10a5410f70c132"
+ },
+ "receipts": {
+  "build": "935178025570f2bb8dc96dd9006f3c5c100d9b876b560d230f7a3d6522546f15",
+  "entry": "40669b77d96b1dbe03582893dcad37967da294b69a28adea4674ef7eb3993af7",
+  "choice": "e716fbebc5461cec873cc6beeac03741796fc745a80fc1ca8567f174db12142b",
+  "choice-clarified": "8c5606e602c9d56a8e8eb9918b019f600790dc36638c49d032fec04970f84aca",
+  "stock": "7e6e1f3b15fd24f51bf9af8991720042155d9c5922f102f03300cc746a5b20f3",
+  "basket": "3fdfc9e461f10b5897c5f875f1497bdcf688ac4d1f98bf8564b30551015fe7b5"
+ },
+ "release": "blocked"
+}

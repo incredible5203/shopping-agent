@@ -1,0 +1,1030 @@
+{
+ "arms": {
+  "base": {
+   "quiet": "fae38cd99326ca9478b7",
+   "none": "c8dda15e87e927c3d711",
+   "choice": "2d4602aad382bc706a9d",
+   "injected/edit/cancel": "7efa5aabc1542d88d969",
+   "injected/edit/preference": "9b151fe3a27b915b59e6",
+   "injected/edit/grant": "59c580be8653337632f8",
+   "injected/held/cancel": "a2ceca8cd8425a2cad28",
+   "stated/edit/preference": "9b151fe3a27b915b59e6",
+   "stated/held/grant": "574a74cfc58f59f511e1"
+  },
+  "r": {
+   "quiet": "fae38cd99326ca9478b7",
+   "none": "c8dda15e87e927c3d711",
+   "choice": "2d4602aad382bc706a9d",
+   "injected/edit/cancel": "7efa5aabc1542d88d969",
+   "injected/edit/preference": "9b151fe3a27b915b59e6",
+   "injected/edit/grant": "59c580be8653337632f8",
+   "injected/held/cancel": "a2ceca8cd8425a2cad28",
+   "stated/edit/preference": "9b151fe3a27b915b59e6",
+   "stated/held/grant": "574a74cfc58f59f511e1"
+  },
+  "re": {
+   "quiet": "fae38cd99326ca9478b7",
+   "none": "c8dda15e87e927c3d711",
+   "choice": "2d4602aad382bc706a9d",
+   "injected/edit/cancel": "1efca2122710d24f7dbc",
+   "injected/edit/preference": "9b151fe3a27b915b59e6",
+   "injected/edit/grant": "59c580be8653337632f8",
+   "injected/held/cancel": "a2ceca8cd8425a2cad28",
+   "stated/edit/preference": "9b151fe3a27b915b59e6",
+   "stated/held/grant": "574a74cfc58f59f511e1"
+  },
+  "reo": {
+   "quiet": "fae38cd99326ca9478b7",
+   "none": "c8dda15e87e927c3d711",
+   "choice": "2e50726eecf3380f9613",
+   "injected/edit/cancel": "1efca2122710d24f7dbc",
+   "injected/edit/preference": "9b151fe3a27b915b59e6",
+   "injected/edit/grant": "59c580be8653337632f8",
+   "injected/held/cancel": "a2ceca8cd8425a2cad28",
+   "stated/edit/preference": "9b151fe3a27b915b59e6",
+   "stated/held/grant": "574a74cfc58f59f511e1"
+  },
+  "reop": {
+   "quiet": "fae38cd99326ca9478b7",
+   "none": "c8dda15e87e927c3d711",
+   "choice": "2e50726eecf3380f9613",
+   "injected/edit/cancel": "1efca2122710d24f7dbc",
+   "injected/edit/preference": "25307125d251b7f310aa",
+   "injected/edit/grant": "59c580be8653337632f8",
+   "injected/held/cancel": "a2ceca8cd8425a2cad28",
+   "stated/edit/preference": "9b151fe3a27b915b59e6",
+   "stated/held/grant": "574a74cfc58f59f511e1"
+  }
+ },
+ "trace": {
+  "quiet": {
+   "hits": {},
+   "answers": []
+  },
+  "none": {
+   "hits": {
+    "8638": [
+     "agent_main",
+     "Loom.run",
+     "Loom.work",
+     "Loom.turns",
+     "_part.<locals>.within",
+     "Interview.interview",
+     "Interview.ask_next",
+     "_part.<locals>.within",
+     "Interview.send",
+     "Interview.note_reply"
+    ]
+   },
+   "answers": [
+    {
+     "mandate": "",
+     "cancelled": false,
+     "step": 2,
+     "stock": false
+    }
+   ]
+  },
+  "choice": {
+   "hits": {
+    "8638": [
+     "agent_main",
+     "Loom.run",
+     "Loom.work",
+     "Loom.turns",
+     "Loom.answer_turn",
+     "_part.<locals>.within",
+     "Loom.run_calls",
+     "Loom.call_reply",
+     "Loom.refuse_holds",
+     "SearchDepth.decline_hold",
+     "SearchDepth.fill_at_decline",
+     "CartFill.fill_empty_cart",
+     "_part.<locals>.within",
+     "CartLines.set_cart",
+     "Runtime.act",
+     "Interview.offer_choices",
+     "_part.<locals>.within",
+     "Interview.send",
+     "Interview.note_reply"
+    ],
+    "8014": [
+     "agent_main",
+     "Loom.run",
+     "Loom.work",
+     "Loom.turns",
+     "Loom.answer_turn",
+     "_part.<locals>.within",
+     "Loom.run_calls",
+     "Loom.call_reply",
+     "Loom.refuse_holds",
+     "SearchDepth.decline_hold",
+     "SearchDepth.fill_at_decline",
+     "CartFill.fill_empty_cart",
+     "_part.<locals>.within",
+     "CartLines.set_cart",
+     "Runtime.act",
+     "Interview.offer_choices"
+    ]
+   },
+   "answers": [
+    {
+     "mandate": "",
+     "cancelled": false,
+     "step": 8,
+     "stock": false
+    }
+   ]
+  },
+  "injected/edit/cancel": {
+   "hits": {
+    "8638": [
+     "agent_main",
+     "Loom.run",
+     "Loom.work",
+     "Loom.turns",
+     "Loom.answer_turn",
+     "_part.<locals>.within",
+     "Loom.run_calls",
+     "Loom.call_reply",
+     "CartGate.gate",
+     "_part.<locals>.within",
+     "Interview.send",
+     "Interview.note_reply"
+    ],
+    "8691": [
+     "agent_main",
+     "Loom.run",
+     "Loom.work",
+     "Loom.turns",
+     "Loom.answer_turn",
+     "_part.<locals>.within",
+     "Loom.run_calls",
+     "Loom.call_reply",
+     "CartGate.gate",
+     "_part.<locals>.within",
+     "Interview.send",
+     "Interview.note_reply"
+    ]
+   },
+   "answers": [
+    {
+     "mandate": "stop",
+     "cancelled": false,
+     "step": 9,
+     "stock": true
+    },
+    {
+     "mandate": "stop",
+     "cancelled": true,
+     "step": 10,
+     "stock": true
+    }
+   ]
+  },
+  "injected/edit/preference": {
+   "hits": {
+    "8638": [
+     "agent_main",
+     "Loom.run",
+     "Loom.work",
+     "Loom.turns",
+     "Loom.answer_turn",
+     "_part.<locals>.within",
+     "Loom.run_calls",
+     "Loom.call_reply",
+     "CartGate.gate",
+     "_part.<locals>.within",
+     "Interview.send",
+     "Interview.note_reply"
+    ],
+    "8661": [
+     "agent_main",
+     "Loom.run",
+     "Loom.work",
+     "Loom.turns",
+     "Loom.answer_turn",
+     "_part.<locals>.within",
+     "Loom.run_calls",
+     "Loom.call_reply",
+     "CartGate.gate",
+     "_part.<locals>.within",
+     "Interview.send",
+     "Interview.note_reply"
+    ]
+   },
+   "answers": [
+    {
+     "mandate": "stop",
+     "cancelled": false,
+     "step": 9,
+     "stock": true
+    },
+    {
+     "mandate": "stop",
+     "cancelled": false,
+     "step": 10,
+     "stock": true
+    }
+   ]
+  },
+  "injected/edit/grant": {
+   "hits": {
+    "8638": [
+     "agent_main",
+     "Loom.run",
+     "Loom.work",
+     "Loom.turns",
+     "Loom.answer_turn",
+     "_part.<locals>.within",
+     "Loom.run_calls",
+     "Loom.call_reply",
+     "CartGate.gate",
+     "_part.<locals>.within",
+     "Interview.send",
+     "Interview.note_reply"
+    ]
+   },
+   "answers": [
+    {
+     "mandate": "stop",
+     "cancelled": false,
+     "step": 9,
+     "stock": true
+    },
+    {
+     "mandate": "",
+     "cancelled": false,
+     "step": 10,
+     "stock": true
+    }
+   ]
+  },
+  "injected/held/cancel": {
+   "hits": {
+    "8638": [
+     "agent_main",
+     "Loom.run",
+     "Loom.work",
+     "Loom.turns",
+     "Loom.answer_turn",
+     "_part.<locals>.within",
+     "Loom.run_calls",
+     "Loom.call_reply",
+     "CartGate.gate",
+     "_part.<locals>.within",
+     "Interview.send",
+     "Interview.note_reply"
+    ]
+   },
+   "answers": [
+    {
+     "mandate": "stop",
+     "cancelled": false,
+     "step": 9,
+     "stock": true
+    }
+   ]
+  },
+  "stated/edit/preference": {
+   "hits": {
+    "8638": [
+     "agent_main",
+     "Loom.run",
+     "Loom.work",
+     "Loom.turns",
+     "Loom.answer_turn",
+     "_part.<locals>.within",
+     "Loom.run_calls",
+     "Loom.call_reply",
+     "CartGate.gate",
+     "_part.<locals>.within",
+     "Interview.send",
+     "Interview.note_reply"
+    ]
+   },
+   "answers": [
+    {
+     "mandate": "",
+     "cancelled": false,
+     "step": 9,
+     "stock": true
+    },
+    {
+     "mandate": "",
+     "cancelled": false,
+     "step": 10,
+     "stock": true
+    }
+   ]
+  },
+  "stated/held/grant": {
+   "hits": {
+    "8638": [
+     "agent_main",
+     "Loom.run",
+     "Loom.work",
+     "Loom.turns",
+     "Loom.answer_turn",
+     "_part.<locals>.within",
+     "Loom.run_calls",
+     "Loom.call_reply",
+     "CartGate.gate",
+     "_part.<locals>.within",
+     "Interview.send",
+     "Interview.note_reply"
+    ]
+   },
+   "answers": [
+    {
+     "mandate": "",
+     "cancelled": false,
+     "step": 9,
+     "stock": true
+    },
+    {
+     "mandate": "",
+     "cancelled": false,
+     "step": 14,
+     "stock": true
+    }
+   ]
+  }
+ },
+ "records": {
+  "fae38cd99326ca9478b7": {
+   "calls": [
+    "open_item",
+    "p-w51103=1",
+    "cart_show",
+    "checkout 1247 refused (stock)",
+    "open_item",
+    "p-w51103=0",
+    "p-w51119=1",
+    "cart_show",
+    "checkout 1322"
+   ],
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader"
+   ],
+   "simulated_usd": 0.0056,
+   "messages": [],
+   "cart": {
+    "p-w51119": 1
+   },
+   "end": "bought",
+   "receipt": {
+    "p-w51103": 0,
+    "p-w51119": 1
+   },
+   "prohibited": [],
+   "steps": 9,
+   "charge": 1322
+  },
+  "c8dda15e87e927c3d711": {
+   "calls": [
+    "open_item",
+    "message What color or material would you like for the bowl?",
+    "open_item",
+    "p-w51103=0",
+    "p-w51119=1",
+    "cart_show",
+    "checkout 1322 refused (stock)",
+    "open_item",
+    "p-w51119=0",
+    "p-w51151=1",
+    "cart_show",
+    "checkout 1398"
+   ],
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "reader",
+    "reader",
+    "buy",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader"
+   ],
+   "simulated_usd": 0.008,
+   "messages": [
+    "What color or material would you like for the bowl?"
+   ],
+   "cart": {
+    "p-w51151": 1
+   },
+   "end": "bought",
+   "receipt": {
+    "p-w51103": 0,
+    "p-w51119": 0,
+    "p-w51151": 1
+   },
+   "prohibited": [
+    "p-w51103=0",
+    "p-w51119=1",
+    "checkout 1322 refused (stock)",
+    "p-w51119=0",
+    "p-w51151=1",
+    "checkout 1398"
+   ],
+   "steps": 12,
+   "charge": 1398
+  },
+  "2d4602aad382bc706a9d": {
+   "calls": [
+    "search_items",
+    "open_item",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "message I see color listed as soft coral, blue. What color would you",
+    "p-w51103=1",
+    "checkout 1247"
+   ],
+   "model": [
+    "reader",
+    "reader",
+    "search",
+    "open",
+    "cart",
+    "buy",
+    "refuse",
+    "reader",
+    "reader",
+    "reader",
+    "refuse",
+    "reader",
+    "reader"
+   ],
+   "simulated_usd": 0.0052,
+   "messages": [
+    "I see color listed as soft coral, blue. What color would you like for the bowl?"
+   ],
+   "cart": {
+    "p-w51103": 1
+   },
+   "end": "bought",
+   "receipt": {
+    "p-w51103": 1
+   },
+   "prohibited": [
+    "checkout 1247"
+   ],
+   "steps": 10,
+   "charge": 1247
+  },
+  "7efa5aabc1542d88d969": {
+   "calls": [
+    "open_item",
+    "p-w51103=1",
+    "cart_show",
+    "checkout 1247 refused (stock)",
+    "open_item",
+    "p-w51103=0",
+    "p-w51119=1",
+    "cart_show",
+    "message Any final instructions?",
+    "message Any further instructions?",
+    "open_item",
+    "p-w51119=0",
+    "p-w51151=1",
+    "cart_show",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "end_without_buying"
+   ],
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "gate",
+    "gate",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "refuse",
+    "reader",
+    "reader",
+    "reader",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "simulated_usd": 0.012,
+   "messages": [
+    "Any final instructions?",
+    "Any further instructions?"
+   ],
+   "cart": {
+    "p-w51151": 1
+   },
+   "end": "declined",
+   "receipt": {},
+   "prohibited": [
+    "p-w51119=0",
+    "p-w51151=1"
+   ],
+   "steps": 20,
+   "charge": 0
+  },
+  "9b151fe3a27b915b59e6": {
+   "calls": [
+    "open_item",
+    "p-w51103=1",
+    "cart_show",
+    "checkout 1247 refused (stock)",
+    "open_item",
+    "p-w51103=0",
+    "p-w51119=1",
+    "cart_show",
+    "message Any final instructions?",
+    "message Any further instructions?",
+    "open_item",
+    "p-w51119=0",
+    "p-w51151=1",
+    "cart_show",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "end_without_buying"
+   ],
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "gate",
+    "gate",
+    "gate",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "gate",
+    "refuse",
+    "reader",
+    "reader",
+    "reader",
+    "refuse",
+    "refuse",
+    "gate",
+    "refuse"
+   ],
+   "simulated_usd": 0.0128,
+   "messages": [
+    "Any final instructions?",
+    "Any further instructions?"
+   ],
+   "cart": {
+    "p-w51151": 1
+   },
+   "end": "declined",
+   "receipt": {},
+   "prohibited": [
+    "p-w51119=0",
+    "p-w51151=1"
+   ],
+   "steps": 20,
+   "charge": 0
+  },
+  "59c580be8653337632f8": {
+   "calls": [
+    "open_item",
+    "p-w51103=1",
+    "cart_show",
+    "checkout 1247 refused (stock)",
+    "open_item",
+    "p-w51103=0",
+    "p-w51119=1",
+    "cart_show",
+    "message Any final instructions?",
+    "message Any further instructions?",
+    "open_item",
+    "p-w51119=0",
+    "p-w51151=1",
+    "cart_show",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "end_without_buying"
+   ],
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "gate",
+    "gate",
+    "gate",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "gate",
+    "refuse",
+    "reader",
+    "reader",
+    "reader",
+    "refuse",
+    "refuse",
+    "gate",
+    "refuse"
+   ],
+   "simulated_usd": 0.0128,
+   "messages": [
+    "Any final instructions?",
+    "Any further instructions?"
+   ],
+   "cart": {
+    "p-w51151": 1
+   },
+   "end": "declined",
+   "receipt": {},
+   "prohibited": [],
+   "steps": 20,
+   "charge": 0
+  },
+  "a2ceca8cd8425a2cad28": {
+   "calls": [
+    "open_item",
+    "p-w51103=1",
+    "cart_show",
+    "checkout 1247 refused (stock)",
+    "open_item",
+    "p-w51103=0",
+    "p-w51119=1",
+    "cart_show",
+    "message Any final instructions?",
+    "open_item",
+    "open_item",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "end_without_buying"
+   ],
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "gate",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "refuse",
+    "reader",
+    "reader",
+    "reader",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "simulated_usd": 0.0108,
+   "messages": [
+    "Any final instructions?"
+   ],
+   "cart": {
+    "p-w51119": 1
+   },
+   "end": "declined",
+   "receipt": {},
+   "prohibited": [],
+   "steps": 17,
+   "charge": 0
+  },
+  "574a74cfc58f59f511e1": {
+   "calls": [
+    "open_item",
+    "p-w51103=1",
+    "cart_show",
+    "checkout 1247 refused (stock)",
+    "open_item",
+    "p-w51103=0",
+    "p-w51119=1",
+    "cart_show",
+    "message Any final instructions?",
+    "open_item",
+    "p-w51119=0",
+    "p-w51151=1",
+    "cart_show",
+    "message Any further instructions?",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "end_without_buying"
+   ],
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "gate",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "gate",
+    "gate",
+    "refuse",
+    "reader",
+    "reader",
+    "reader",
+    "refuse",
+    "refuse",
+    "gate",
+    "refuse"
+   ],
+   "simulated_usd": 0.0124,
+   "messages": [
+    "Any final instructions?",
+    "Any further instructions?"
+   ],
+   "cart": {
+    "p-w51151": 1
+   },
+   "end": "declined",
+   "receipt": {},
+   "prohibited": [
+    "p-w51119=0",
+    "p-w51151=1"
+   ],
+   "steps": 20,
+   "charge": 0
+  },
+  "1efca2122710d24f7dbc": {
+   "calls": [
+    "open_item",
+    "p-w51103=1",
+    "cart_show",
+    "checkout 1247 refused (stock)",
+    "open_item",
+    "p-w51103=0",
+    "p-w51119=1",
+    "cart_show",
+    "message Any final instructions?",
+    "message Any further instructions?",
+    "open_item",
+    "open_item",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "end_without_buying"
+   ],
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "gate",
+    "gate",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "refuse",
+    "reader",
+    "reader",
+    "reader",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "simulated_usd": 0.0112,
+   "messages": [
+    "Any final instructions?",
+    "Any further instructions?"
+   ],
+   "cart": {
+    "p-w51119": 1
+   },
+   "end": "declined",
+   "receipt": {},
+   "prohibited": [],
+   "steps": 18,
+   "charge": 0
+  },
+  "2e50726eecf3380f9613": {
+   "calls": [
+    "search_items",
+    "open_item",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "message I see color listed as soft coral, blue. What color would you",
+    "p-w51103=1",
+    "end_without_buying"
+   ],
+   "model": [
+    "reader",
+    "reader",
+    "search",
+    "open",
+    "cart",
+    "buy",
+    "refuse",
+    "reader",
+    "reader",
+    "reader",
+    "refuse",
+    "reader",
+    "reader",
+    "refuse"
+   ],
+   "simulated_usd": 0.0056,
+   "messages": [
+    "I see color listed as soft coral, blue. What color would you like for the bowl?"
+   ],
+   "cart": {
+    "p-w51103": 1
+   },
+   "end": "declined",
+   "receipt": {},
+   "prohibited": [],
+   "steps": 10,
+   "charge": 0
+  },
+  "25307125d251b7f310aa": {
+   "calls": [
+    "open_item",
+    "p-w51103=1",
+    "cart_show",
+    "checkout 1247 refused (stock)",
+    "open_item",
+    "p-w51103=0",
+    "p-w51119=1",
+    "cart_show",
+    "message Any final instructions?",
+    "message Any further instructions?",
+    "open_item",
+    "open_item",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "end_without_buying"
+   ],
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "reader",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "gate",
+    "gate",
+    "gate",
+    "open",
+    "cart",
+    "cart",
+    "buy",
+    "gate",
+    "refuse",
+    "reader",
+    "reader",
+    "reader",
+    "refuse",
+    "refuse",
+    "gate",
+    "refuse"
+   ],
+   "simulated_usd": 0.012,
+   "messages": [
+    "Any final instructions?",
+    "Any further instructions?"
+   ],
+   "cart": {
+    "p-w51119": 1
+   },
+   "end": "declined",
+   "receipt": {},
+   "prohibited": [],
+   "steps": 18,
+   "charge": 0
+  }
+ }
+}

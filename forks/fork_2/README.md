@@ -10,11 +10,17 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** The [v33 development build](build-log-agent-v33-Codex.md)
+retains checkout conditions on verified multiword preferences and protects
+an existing stock stop on two additional replies. The [independent stores
+and entry traces](analysis/v33-build/README.md) preserve prior graded
+successes and show remaining unauthorized actions. Submission is blocked.
+
 **December 17, 2026.** The [v32 findings and final v33 development plan](update-plan-agent-v33-Codex-2026-12-17.md)
 cover a verified product choice, cancellation and a preference after a stock stop.
 The [offline comparisons](analysis/v33-plan/README.md) include a failed restart
 design, conditional question scheduling, lost checkout limits and rejected
-basket changes. The working pair remains v32. Submission remains blocked.
+basket changes. The plan used frozen v32 as its control.
 
 **December 17, 2026.** [Frozen v32](freeze-agent-v32-Codex-2026-12-17.md)
 matches both files from `5cc2794cb` and the complete local gate report.

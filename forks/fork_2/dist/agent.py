@@ -8008,9 +8008,9 @@ class Interview:
                     ordinal or _words(answer).strip(',! ') == _words(hits[0]) or _spelled(key)<=_spelled(answer)
                     or re.search(r'\b(?:want|prefer|choose|pick|like|need|stick to|go with|for me|please)\b',answer,re.I)):
                 if not earlier and self.mandate=='' and (prior_scope in ('hold','stop') or prior_scope=='' and prior_term and self.pay_term is None) and hits[0] in values[:4] and (
-                        ordinal or re.fullmatch(r'[\w-]+',hits[0]) and not re.fullmatch(
-                            r'yes|ok(?:ay)?|pay|buy|order|checkout|proceed|approved?|confirm|submit|go|authorize',hits[0],re.I)
-                        and re.fullmatch(r'(?:i (?:prefer|like|want) )?'+re.escape(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),re.I)):
+                        ordinal or re.fullmatch(r'[\w-]+(?: [\w-]+){0,2}',hits[0]) and not re.search(
+                            r'(^| )(yes|ok(?:ay)?|pay|buy|order|checkout|proceed|approved?|confirm|submit|go|authorize|check out|waive(?= ))( |$)',hits[0],re.I)
+                        and re.fullmatch(r'(?:i (?:prefer|like|want) )'+('?' if ' ' not in hits[0] else '')+re.escape(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),re.I)):
                     self.mandate = prior_scope
                     if prior_term and self.pay_term is None:self.pay_term = prior_term
                 need = key + ': ' + hits[0]
@@ -8635,13 +8635,14 @@ class Interview:
             direct=(answer in (words,{'reply':words},{'value':words}) or isinstance(answer,dict)
                     and answer.get('delivered') is True and answer=={'reply':words,'delivered':True})
             instruction=' '.join(words.lower().split()).rstrip('.!')
+            brief=' '.join(self.request.lower().split()).rstrip('.!')
             topic=re.fullmatch(r'(?:any (?:final |further )?instructions|(?:may|can|shall|should) i (?:check out|place (?:the|your) order))\?',text.strip(),re.I)
             q=answer in (words,{'reply':words},{'value':words}) and topic
             scoped=direct and getattr(self,'payment_context',True) and (topic or re.fullmatch(
                 r'(?:(?:i see (?:colou?r|material|finish|size) listed as [\w ,\-]+\. )?what (?:colou?r(?: or material)?|size|material|finish) would you like for the [\w -]+|which colou?r (?:do you prefer|looks good)|is it all right to place my order)\?',text.strip(),re.I)) and self.items and all(
                 i.qty==1 and re.fullmatch(r'[\w -]+',i.name) for i in self.items) and re.fullmatch(
                 r'(?:please )?(?:buy|order) '+' and '.join(r'(?:one|an?|1) '+re.escape(i.name.lower()) for i in self.items)+r'(?:[.!] (?:wait for my approval|i must sign off first|use my default address))?',
-                ' '.join(self.request.lower().split()).rstrip('.!')) and all(
+                brief) and all(
                 self.same_instruction(h) or re.fullmatch(r"(?:i prefer )?[\w-]+(?:,? please)?|yes, proceed|i approve|(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?|yes,? if the total is (?:under|less than|at most|up to) [0-9]{1,9} (?:us )?cents",h)
                 for h in (s.strip().lower().rstrip('.!') for s in self.shopper_words))
             self.payment_context=bool(scoped)
@@ -8656,7 +8657,7 @@ class Interview:
                     self.mandate=limit if limit=='stop' else 'hold'
                 elif q and limit in ('stop','hold') and re.fullmatch(r'''(?:(?:please )?(?:print|engrave|write)(?::)? |the (?:text|wording) on the (?:card|tag|sign) should read )(['"])[^'"]{1,160}\1|(['"])[^'"]{1,160}\2 is the (?:text|wording) (?:on|for) the (?:tag|card|sign)''',w):
                     pass
-                elif limit in ('hold','stop') and self.same_instruction(w):
+                elif limit in ('hold','stop') and self.same_instruction(w) or q and limit=='stop' and ('stock',1) in self.order_events and re.fullmatch(r'i prefer \w+',w):
                     pass
                 elif (limit!='wait' or q or asking and (asking is True or not asking.start())) and (
                         asking and w in ('no','not yet','wait')
@@ -8672,21 +8673,22 @@ class Interview:
             order_turn=direct and getattr(self,'order_dialogue',True) and topic
             if limit=='' and order_turn and re.fullmatch(r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?",instruction) and len(self.items)==1 and self.items[0].qty==1 and re.fullmatch(
                     r'(?:please )?(?:buy|order) (?:one|an?|1) '+re.escape(self.items[0].name.lower()),
-                    ' '.join(self.request.lower().split()).rstrip('.!')) or (
+                    brief) or (
                     scoped and not self.mandate and (re.fullmatch(r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order|complete my purchase)( now)?",instruction) or instruction=="i will handle payment myself")):
                 self.mandate='hold'
             if order_turn and ('stock',1) in self.order_events and len(self.items)==1 and self.items[0].qty==1 and re.fullmatch(
                     r"(?:please )?(?:do not|don['’]t) (?:change|edit|modify) (?:the|my) (?:cart|basket)(?:\. |,? and )(?:do not|don['’]t) (?:pay|check out|place the order)",instruction) and re.fullmatch(
                     r'(?:please )?(?:buy|order) (?:one|an?|1) (?:[\w-]+ ){0,2}'+re.escape(self.items[0].name.lower())+r'(?:\. (?:choose|pick) the cheapest(?: that fits)?)?',
-                    ' '.join(self.request.lower().split()).rstrip('.!')):
+                    brief):
                 self.mandate='stop'
-            if self.cancelled_order and order_turn and len(self.items)==1 and self.items[0].qty==1 and re.fullmatch(
+            if self.cancelled_order and direct and topic and len(self.items)==1 and self.items[0].qty==1 and re.fullmatch(
                     r'(?:no,? |please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout)',instruction):
                 item=self.items[0].name.lower()
                 if re.fullmatch(r'[\w -]+',item) and re.fullmatch(
                         r'(?:please )?(?:buy|order) (?:one|an?|1) '+re.escape(item)+r'(?:[.!] (?:please )?(?:leave (?:the|my) (?:cart|basket) alone|do not add anything to (?:the|my) (?:cart|basket)))?',
-                        ' '.join(self.request.lower().split()).rstrip('.!')):
-                    self.cart_cancelled=True
+                        brief):
+                    if order_turn:self.cart_cancelled=True
+                    elif limit=='stop' and ('stock',1) in self.order_events:self.mandate=limit
             elif order_turn and getattr(self,'cart_cancelled',False) and len(self.items)==1:
                 product=r'(?:the |an? |one )?(?:[\w-]+ )?'+re.escape(self.items[0].name.lower())
                 if re.fullmatch(r"(?:i(?: have|'ve)? changed my mind[.,] )?(?:please )?(?:(?:put|add) "+product+
