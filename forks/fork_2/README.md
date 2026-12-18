@@ -10,6 +10,11 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** The [v37 development plan](update-plan-agent-v37-Codex-2026-12-18.md)
+links initial payment restrictions to later answers and separates stock and product
+choices. [Offline comparisons](analysis/v36-residual/README.md) support four bounded
+changes. The working agent remains at frozen v36. Submission is still blocked.
+
 **December 18, 2026.** [Frozen v36](freeze-agent-v36-Codex-2026-12-18.md)
 contains the [five approved changes](build-log-agent-v36-Codex.md) after the v35
 development commit. [Offline checks](analysis/v36-build/README.md) preserved all

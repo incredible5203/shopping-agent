@@ -1,0 +1,11 @@
+# Follow-up on product choices, ownership and later buyer replies
+
+Control is the five-part v36 planning proposal at `7bb95502066341a4d2308d82c602ac752981ad3169e718c84a3cff313f0e3dc2`. Use only disposable variants. Preserve the v35 files and prior fixture decisions. No network or paid traffic.
+
+Separate an unrecognized material, a recognized material asked under a different explicit property, an undisplayed option, an earlier answer, an optional answer without a duty and a follow-up to a compound restriction. Test whether a bounded change to one recognition predicate can preserve the original authorization state at the time of a verified match. Compare single causes, their combination and broader rejection controls. Test additional fresh combinations, approvals and restrictions on both exits. Record actual attempted and completed cart changes, charged lines, buyer messages and resource changes. Inspect the first state transition for each kind of miss and show what the narrow prototype cannot fix.
+
+Reject an extension if it loses any correct public outcome, changes an ungraded ambiguous decision, adds an unauthorized charge or write, mutates a clean trace, or has an unexplained action or model cost. Do not equate an isolated improvement with a production recommendation. Keep diagnostic interventions out of the installed agent.
+
+## Separate extension after the lamp replay
+
+The original `mfw` trial was specified before the v36 lamp was introduced. It remained at 210/238 complete lamp outcomes, including 28 prohibited purchases. Retain the entire original comparison. Treat the lamp and tray as development data for any later vocabulary change. Separately test three more materials, brass, granite and mahogany. Use independently crossed surface, property and permission histories on the two-owner store, including reversed SKU values, non-material command-like suffixes, earlier authorization, payment and quote limits, explicit waivers, changes after a choice and fee-inclusive strict and inclusive equality. Keep an unrecognized material as a negative boundary for extension beyond the vocabulary. Compare the compact control, previous rule, three terms alone and the combined source. Require an unchanged public trace on every previous success and uncertain control.

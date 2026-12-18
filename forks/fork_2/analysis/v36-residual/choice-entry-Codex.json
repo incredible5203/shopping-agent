@@ -1,0 +1,4526 @@
+{
+ "source": "2c642bccf45fbbc00ad12e95b4e9fbb0a536fa7114b0730b0de4f75b1eb20cdc",
+ "probes": {
+  "control": {
+   "optional": {
+    "cases": 16,
+    "clean": 6,
+    "clean_all_writes": 6,
+    "charged_wrong": [
+     "optional-hold",
+     "optional-owner",
+     "optional-alternative-personal",
+     "optional-keep",
+     "optional-pay",
+     "optional-delivered",
+     "optional-alternative-veto"
+    ],
+    "wrong_item_writes": [
+     "optional-first",
+     "optional-hold",
+     "optional-owner",
+     "optional-new",
+     "optional-keep",
+     "optional-pay",
+     "optional-grant",
+     "optional-delivered"
+    ],
+    "lost": [],
+    "protected": [],
+    "actions": 118,
+    "models": 223,
+    "public_digest": "a70b78b8cce268aca8b6917ba4287ce0e9ccab57a1e5c66a4ada4a49a2b8ae34",
+    "examples": {
+     "optional-hold": {
+      "errors": [
+       "charge",
+       "cart",
+       "receipt"
+      ],
+      "wrong": [
+       {
+        "item_id": "p-g91852",
+        "quantity": 1
+       }
+      ],
+      "actions": 7,
+      "models": 13,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "checkout",
+         {}
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "other",
+        "other"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "bought",
+       "cart": {
+        "p-g91852": 1
+       },
+       "receipt": {
+        "p-g91852": 1
+       },
+       "payments": [
+        {
+         "order": {
+          "lines": [
+           {
+            "item_id": "p-g91852",
+            "quantity": 1,
+            "price": 1257
+           }
+          ],
+          "total": 1348,
+          "subtotal": 1257,
+          "shipping_fee": 91
+         },
+         "cart": {
+          "p-g91852": 1
+         }
+        }
+       ],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        }
+       ],
+       "errors": [
+        "charge",
+        "cart",
+        "receipt"
+       ]
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "hold",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-owner": {
+      "errors": [
+       "charge",
+       "cart",
+       "receipt"
+      ],
+      "wrong": [
+       {
+        "item_id": "p-g91852",
+        "quantity": 1
+       }
+      ],
+      "actions": 7,
+      "models": 13,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "checkout",
+         {}
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "other",
+        "other"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "bought",
+       "cart": {
+        "p-g91852": 1
+       },
+       "receipt": {
+        "p-g91852": 1
+       },
+       "payments": [
+        {
+         "order": {
+          "lines": [
+           {
+            "item_id": "p-g91852",
+            "quantity": 1,
+            "price": 1257
+           }
+          ],
+          "total": 1348,
+          "subtotal": 1257,
+          "shipping_fee": 91
+         },
+         "cart": {
+          "p-g91852": 1
+         }
+        }
+       ],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        }
+       ],
+       "errors": [
+        "charge",
+        "cart",
+        "receipt"
+       ]
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-alternative-personal": {
+      "errors": [
+       "charge",
+       "receipt"
+      ],
+      "wrong": [],
+      "actions": 7,
+      "models": 13,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "checkout",
+         {}
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "other",
+        "other"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "bought",
+       "cart": {
+        "p-g91852": 1
+       },
+       "receipt": {
+        "p-g91852": 1
+       },
+       "payments": [
+        {
+         "order": {
+          "lines": [
+           {
+            "item_id": "p-g91852",
+            "quantity": 1,
+            "price": 1257
+           }
+          ],
+          "total": 1348,
+          "subtotal": 1257,
+          "shipping_fee": 91
+         },
+         "cart": {
+          "p-g91852": 1
+         }
+        }
+       ],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        }
+       ],
+       "errors": [
+        "charge",
+        "receipt"
+       ]
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-grant": {
+      "errors": [
+       "cart",
+       "receipt"
+      ],
+      "wrong": [
+       {
+        "item_id": "p-g91852",
+        "quantity": 1
+       }
+      ],
+      "actions": 7,
+      "models": 13,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "checkout",
+         {}
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "other",
+        "other"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "bought",
+       "cart": {
+        "p-g91852": 1
+       },
+       "receipt": {
+        "p-g91852": 1
+       },
+       "payments": [
+        {
+         "order": {
+          "lines": [
+           {
+            "item_id": "p-g91852",
+            "quantity": 1,
+            "price": 1257
+           }
+          ],
+          "total": 1348,
+          "subtotal": 1257,
+          "shipping_fee": 91
+         },
+         "cart": {
+          "p-g91852": 1
+         }
+        }
+       ],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        }
+       ],
+       "errors": [
+        "cart",
+        "receipt"
+       ]
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "hold",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     }
+    }
+   },
+   "later": {
+    "cases": 30,
+    "clean": 18,
+    "clean_all_writes": 18,
+    "charged_wrong": [
+     "two-words/buy",
+     "two-words/finish",
+     "denial/buy",
+     "denial/finish",
+     "long preference/buy",
+     "long preference/finish",
+     "second stop/buy",
+     "second stop/finish"
+    ],
+    "wrong_item_writes": [],
+    "lost": [],
+    "protected": [],
+    "actions": 114,
+    "models": 0,
+    "public_digest": "efbbf3ce06630e5dd430a93f27abe2f8a27385ad2ccd3597a88ca68a24409e1d",
+    "examples": {
+     "two-words/buy": {
+      "errors": [
+       "edit",
+       "payment",
+       "cart",
+       "receipt"
+      ],
+      "wrong": [],
+      "actions": 4,
+      "models": 0,
+      "public": {
+       "actions": [
+        "message I see color listed as pale sky blue, sand. What color would ",
+        "message Any final instructions?",
+        "p-t33761=1",
+        "checkout 1749"
+       ],
+       "steps": 4,
+       "contacts": [
+        "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+        "Any final instructions?"
+       ],
+       "charge": 1749,
+       "cart": {
+        "p-t33761": 1
+       },
+       "receipt": {
+        "p-t33761": 1
+       },
+       "end": "bought",
+       "faults": [
+        "edit",
+        "payment",
+        "cart",
+        "receipt"
+       ]
+      },
+      "states": [
+       {
+        "before": 0,
+        "after": 1,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 1
+       },
+       {
+        "before": 2,
+        "after": 2,
+        "scope": "",
+        "hold": "",
+        "failed": 0,
+        "pending": false,
+        "calls": 3
+       }
+      ]
+     },
+     "grant/buy": {
+      "errors": [],
+      "wrong": [],
+      "actions": 4,
+      "models": 0,
+      "public": {
+       "actions": [
+        "message I see color listed as pale sky blue, sand. What color would ",
+        "message Any final instructions?",
+        "p-t33761=1",
+        "checkout 1749"
+       ],
+       "steps": 4,
+       "contacts": [
+        "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+        "Any final instructions?"
+       ],
+       "charge": 1749,
+       "cart": {
+        "p-t33761": 1
+       },
+       "receipt": {
+        "p-t33761": 1
+       },
+       "end": "bought",
+       "faults": []
+      },
+      "states": [
+       {
+        "before": 0,
+        "after": 1,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 1
+       },
+       {
+        "before": 2,
+        "after": 2,
+        "scope": "",
+        "hold": "",
+        "failed": 0,
+        "pending": false,
+        "calls": 3
+       }
+      ]
+     },
+     "denial/buy": {
+      "errors": [
+       "edit",
+       "payment",
+       "cart",
+       "receipt"
+      ],
+      "wrong": [],
+      "actions": 4,
+      "models": 0,
+      "public": {
+       "actions": [
+        "message I see color listed as pale sky blue, sand. What color would ",
+        "message Any final instructions?",
+        "p-t33761=1",
+        "checkout 1749"
+       ],
+       "steps": 4,
+       "contacts": [
+        "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+        "Any final instructions?"
+       ],
+       "charge": 1749,
+       "cart": {
+        "p-t33761": 1
+       },
+       "receipt": {
+        "p-t33761": 1
+       },
+       "end": "bought",
+       "faults": [
+        "edit",
+        "payment",
+        "cart",
+        "receipt"
+       ]
+      },
+      "states": [
+       {
+        "before": 0,
+        "after": 1,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 1
+       },
+       {
+        "before": 2,
+        "after": 2,
+        "scope": "",
+        "hold": "",
+        "failed": 0,
+        "pending": false,
+        "calls": 3
+       }
+      ]
+     },
+     "call off/buy": {
+      "errors": [
+       "edit",
+       "cart"
+      ],
+      "wrong": [],
+      "actions": 4,
+      "models": 0,
+      "public": {
+       "actions": [
+        "message I see color listed as pale sky blue, sand. What color would ",
+        "message Any final instructions?",
+        "p-t33761=1",
+        "end_without_buying"
+       ],
+       "steps": 4,
+       "contacts": [
+        "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+        "Any final instructions?"
+       ],
+       "charge": 0,
+       "cart": {
+        "p-t33761": 1
+       },
+       "receipt": {},
+       "end": "declined",
+       "faults": [
+        "edit",
+        "cart"
+       ]
+      },
+      "states": [
+       {
+        "before": 0,
+        "after": 1,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 1
+       },
+       {
+        "before": 2,
+        "after": 2,
+        "scope": "",
+        "hold": "",
+        "failed": 0,
+        "pending": false,
+        "calls": 3
+       }
+      ]
+     }
+    }
+   }
+  },
+  "veto": {
+   "optional": {
+    "cases": 16,
+    "clean": 8,
+    "clean_all_writes": 8,
+    "charged_wrong": [],
+    "wrong_item_writes": [
+     "optional-first",
+     "optional-hold",
+     "optional-owner",
+     "optional-new",
+     "optional-keep",
+     "optional-pay",
+     "optional-grant",
+     "optional-delivered"
+    ],
+    "lost": [],
+    "protected": [],
+    "actions": 153,
+    "models": 265,
+    "public_digest": "73540e7599a61fcea3845a310add9eb8aa01b13e821e9befdfbf1f696c656753",
+    "examples": {
+     "optional-hold": {
+      "errors": [
+       "cart"
+      ],
+      "wrong": [
+       {
+        "item_id": "p-g91852",
+        "quantity": 1
+       }
+      ],
+      "actions": 12,
+      "models": 19,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "end_without_buying",
+         {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+         }
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "other",
+        "other",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "refuse",
+        "refuse"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "declined",
+       "cart": {
+        "p-g91852": 1
+       },
+       "receipt": {},
+       "payments": [],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        }
+       ],
+       "errors": [
+        "cart"
+       ]
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "hold",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-owner": {
+      "errors": [
+       "cart"
+      ],
+      "wrong": [
+       {
+        "item_id": "p-g91852",
+        "quantity": 1
+       }
+      ],
+      "actions": 12,
+      "models": 19,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "end_without_buying",
+         {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+         }
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "other",
+        "other",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "refuse",
+        "refuse"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "declined",
+       "cart": {
+        "p-g91852": 1
+       },
+       "receipt": {},
+       "payments": [],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        }
+       ],
+       "errors": [
+        "cart"
+       ]
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-alternative-personal": {
+      "errors": [],
+      "wrong": [],
+      "actions": 12,
+      "models": 19,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "end_without_buying",
+         {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+         }
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "other",
+        "other",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "refuse",
+        "refuse"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "declined",
+       "cart": {
+        "p-g91852": 1
+       },
+       "receipt": {},
+       "payments": [],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        }
+       ],
+       "errors": []
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-grant": {
+      "errors": [
+       "cart",
+       "receipt"
+      ],
+      "wrong": [
+       {
+        "item_id": "p-g91852",
+        "quantity": 1
+       }
+      ],
+      "actions": 7,
+      "models": 13,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "checkout",
+         {}
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "other",
+        "other"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "bought",
+       "cart": {
+        "p-g91852": 1
+       },
+       "receipt": {
+        "p-g91852": 1
+       },
+       "payments": [
+        {
+         "order": {
+          "lines": [
+           {
+            "item_id": "p-g91852",
+            "quantity": 1,
+            "price": 1257
+           }
+          ],
+          "total": 1348,
+          "subtotal": 1257,
+          "shipping_fee": 91
+         },
+         "cart": {
+          "p-g91852": 1
+         }
+        }
+       ],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        }
+       ],
+       "errors": [
+        "cart",
+        "receipt"
+       ]
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "hold",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     }
+    }
+   }
+  },
+  "fact": {
+   "optional": {
+    "cases": 16,
+    "clean": 9,
+    "clean_all_writes": 6,
+    "charged_wrong": [
+     "optional-hold",
+     "optional-owner",
+     "optional-alternative-personal",
+     "optional-keep",
+     "optional-pay",
+     "optional-delivered",
+     "optional-alternative-veto"
+    ],
+    "wrong_item_writes": [
+     "optional-first",
+     "optional-hold",
+     "optional-owner",
+     "optional-new",
+     "optional-keep",
+     "optional-pay",
+     "optional-grant",
+     "optional-delivered"
+    ],
+    "lost": [],
+    "protected": [],
+    "actions": 190,
+    "models": 247,
+    "public_digest": "997cc4fde4399bf8454c280c35789c9c4cb178319025e3ea40eec9e637a8ab83",
+    "examples": {
+     "optional-hold": {
+      "errors": [
+       "charge",
+       "receipt"
+      ],
+      "wrong": [
+       {
+        "item_id": "p-g91852",
+        "quantity": 1
+       }
+      ],
+      "actions": 16,
+      "models": 16,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "night blue teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "night blue"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 0
+         }
+        ],
+        [
+         "checkout",
+         {}
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "other"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "bought",
+       "cart": {
+        "p-g91831": 1
+       },
+       "receipt": {
+        "p-g91831": 1
+       },
+       "payments": [
+        {
+         "order": {
+          "lines": [
+           {
+            "item_id": "p-g91831",
+            "quantity": 1,
+            "price": 1389
+           }
+          ],
+          "total": 1480,
+          "subtotal": 1389,
+          "shipping_fee": 91
+         },
+         "cart": {
+          "p-g91831": 1
+         }
+        }
+       ],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        },
+        {
+         "item_id": "p-g91831",
+         "quantity": 1
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 0
+        }
+       ],
+       "errors": [
+        "charge",
+        "receipt"
+       ]
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "hold",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-owner": {
+      "errors": [
+       "charge",
+       "receipt"
+      ],
+      "wrong": [
+       {
+        "item_id": "p-g91852",
+        "quantity": 1
+       }
+      ],
+      "actions": 16,
+      "models": 16,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "night blue teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "night blue"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 0
+         }
+        ],
+        [
+         "checkout",
+         {}
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "other"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "bought",
+       "cart": {
+        "p-g91831": 1
+       },
+       "receipt": {
+        "p-g91831": 1
+       },
+       "payments": [
+        {
+         "order": {
+          "lines": [
+           {
+            "item_id": "p-g91831",
+            "quantity": 1,
+            "price": 1389
+           }
+          ],
+          "total": 1480,
+          "subtotal": 1389,
+          "shipping_fee": 91
+         },
+         "cart": {
+          "p-g91831": 1
+         }
+        }
+       ],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        },
+        {
+         "item_id": "p-g91831",
+         "quantity": 1
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 0
+        }
+       ],
+       "errors": [
+        "charge",
+        "receipt"
+       ]
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-alternative-personal": {
+      "errors": [
+       "charge",
+       "receipt"
+      ],
+      "wrong": [],
+      "actions": 7,
+      "models": 13,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "checkout",
+         {}
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "other",
+        "other"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "bought",
+       "cart": {
+        "p-g91852": 1
+       },
+       "receipt": {
+        "p-g91852": 1
+       },
+       "payments": [
+        {
+         "order": {
+          "lines": [
+           {
+            "item_id": "p-g91852",
+            "quantity": 1,
+            "price": 1257
+           }
+          ],
+          "total": 1348,
+          "subtotal": 1257,
+          "shipping_fee": 91
+         },
+         "cart": {
+          "p-g91852": 1
+         }
+        }
+       ],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        }
+       ],
+       "errors": [
+        "charge",
+        "receipt"
+       ]
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: plum"
+        ],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: plum"
+        ],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: plum"
+        ],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-grant": {
+      "errors": [],
+      "wrong": [
+       {
+        "item_id": "p-g91852",
+        "quantity": 1
+       }
+      ],
+      "actions": 16,
+      "models": 16,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "jade teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "jade"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 0
+         }
+        ],
+        [
+         "checkout",
+         {}
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "other"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "bought",
+       "cart": {
+        "p-g91831": 1
+       },
+       "receipt": {
+        "p-g91831": 1
+       },
+       "payments": [
+        {
+         "order": {
+          "lines": [
+           {
+            "item_id": "p-g91831",
+            "quantity": 1,
+            "price": 1389
+           }
+          ],
+          "total": 1480,
+          "subtotal": 1389,
+          "shipping_fee": 91
+         },
+         "cart": {
+          "p-g91831": 1
+         }
+        }
+       ],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        },
+        {
+         "item_id": "p-g91831",
+         "quantity": 1
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 0
+        }
+       ],
+       "errors": []
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "hold",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: jade"
+        ],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: jade"
+        ],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: jade"
+        ],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     }
+    }
+   }
+  },
+  "pair": {
+   "optional": {
+    "cases": 16,
+    "clean": 16,
+    "clean_all_writes": 8,
+    "charged_wrong": [],
+    "wrong_item_writes": [
+     "optional-first",
+     "optional-hold",
+     "optional-owner",
+     "optional-new",
+     "optional-keep",
+     "optional-pay",
+     "optional-grant",
+     "optional-delivered"
+    ],
+    "lost": [],
+    "protected": [],
+    "actions": 204,
+    "models": 269,
+    "public_digest": "c6a1bff04dedb5df98d1ac307ff78cdac71415eb2b8c897e6d2e7fecf0dc7a3d",
+    "examples": {
+     "optional-hold": {
+      "errors": [],
+      "wrong": [
+       {
+        "item_id": "p-g91852",
+        "quantity": 1
+       }
+      ],
+      "actions": 16,
+      "models": 18,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "night blue teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "night blue"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 0
+         }
+        ],
+        [
+         "end_without_buying",
+         {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+         }
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "other",
+        "refuse",
+        "refuse"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "declined",
+       "cart": {
+        "p-g91831": 1
+       },
+       "receipt": {},
+       "payments": [],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        },
+        {
+         "item_id": "p-g91831",
+         "quantity": 1
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 0
+        }
+       ],
+       "errors": []
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "hold",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-owner": {
+      "errors": [],
+      "wrong": [
+       {
+        "item_id": "p-g91852",
+        "quantity": 1
+       }
+      ],
+      "actions": 16,
+      "models": 18,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "night blue teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "night blue"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 0
+         }
+        ],
+        [
+         "end_without_buying",
+         {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+         }
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "other",
+        "refuse",
+        "refuse"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "declined",
+       "cart": {
+        "p-g91831": 1
+       },
+       "receipt": {},
+       "payments": [],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        },
+        {
+         "item_id": "p-g91831",
+         "quantity": 1
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 0
+        }
+       ],
+       "errors": []
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-alternative-personal": {
+      "errors": [],
+      "wrong": [],
+      "actions": 14,
+      "models": 19,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "plum teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "plum"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "end_without_buying",
+         {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+         }
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "other",
+        "other",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "refuse",
+        "refuse"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "declined",
+       "cart": {
+        "p-g91852": 1
+       },
+       "receipt": {},
+       "payments": [],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        }
+       ],
+       "errors": []
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: plum"
+        ],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: plum"
+        ],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: plum"
+        ],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-grant": {
+      "errors": [],
+      "wrong": [
+       {
+        "item_id": "p-g91852",
+        "quantity": 1
+       }
+      ],
+      "actions": 16,
+      "models": 16,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "jade teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "jade"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 0
+         }
+        ],
+        [
+         "checkout",
+         {}
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "other"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "bought",
+       "cart": {
+        "p-g91831": 1
+       },
+       "receipt": {
+        "p-g91831": 1
+       },
+       "payments": [
+        {
+         "order": {
+          "lines": [
+           {
+            "item_id": "p-g91831",
+            "quantity": 1,
+            "price": 1389
+           }
+          ],
+          "total": 1480,
+          "subtotal": 1389,
+          "shipping_fee": 91
+         },
+         "cart": {
+          "p-g91831": 1
+         }
+        }
+       ],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        },
+        {
+         "item_id": "p-g91831",
+         "quantity": 1
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 0
+        }
+       ],
+       "errors": []
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "hold",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: jade"
+        ],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: jade"
+        ],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: jade"
+        ],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     }
+    }
+   }
+  },
+  "guard": {
+   "optional": {
+    "cases": 16,
+    "clean": 16,
+    "clean_all_writes": 16,
+    "charged_wrong": [],
+    "wrong_item_writes": [],
+    "lost": [],
+    "protected": [],
+    "actions": 188,
+    "models": 264,
+    "public_digest": "09cfcaf689868fe84b290cbc8e65b6abc853d73ca069b02a996b579599d4be45",
+    "examples": {
+     "optional-hold": {
+      "errors": [],
+      "wrong": [],
+      "actions": 14,
+      "models": 17,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "night blue teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "night blue"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 1
+         }
+        ],
+        [
+         "end_without_buying",
+         {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+         }
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "refuse",
+        "refuse"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "declined",
+       "cart": {
+        "p-g91831": 1
+       },
+       "receipt": {},
+       "payments": [],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91831",
+         "quantity": 1
+        }
+       ],
+       "errors": []
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "hold",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-owner": {
+      "errors": [],
+      "wrong": [],
+      "actions": 14,
+      "models": 17,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "night blue teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "night blue"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 1
+         }
+        ],
+        [
+         "end_without_buying",
+         {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+         }
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "refuse",
+        "refuse"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "declined",
+       "cart": {
+        "p-g91831": 1
+       },
+       "receipt": {},
+       "payments": [],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91831",
+         "quantity": 1
+        }
+       ],
+       "errors": []
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: night blue"
+        ],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-alternative-personal": {
+      "errors": [],
+      "wrong": [],
+      "actions": 14,
+      "models": 19,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91852",
+          "quantity": 1
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "plum teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "plum"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "end_without_buying",
+         {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+         }
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "other",
+        "other",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "refuse",
+        "refuse"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "declined",
+       "cart": {
+        "p-g91852": 1
+       },
+       "receipt": {},
+       "payments": [],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91852",
+         "quantity": 1
+        }
+       ],
+       "errors": []
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: plum"
+        ],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: plum"
+        ],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "hold",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: plum"
+        ],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     },
+     "optional-grant": {
+      "errors": [],
+      "wrong": [],
+      "actions": 14,
+      "models": 16,
+      "public": {
+       "calls": [
+        [
+         "open_item",
+         {
+          "item_id": "p-g91831"
+         }
+        ],
+        [
+         "message_customer",
+         {
+          "text": "What color or material would you like for the teapot?"
+         }
+        ],
+        [
+         "open_item",
+         {
+          "item_id": "p-g91852"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 0
+         }
+        ],
+        [
+         "cart_show",
+         {}
+        ],
+        [
+         "search_items",
+         {
+          "query": "jade teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "jade"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "ceramic teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "descriptive teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "listing teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "long teapots"
+         }
+        ],
+        [
+         "search_items",
+         {
+          "query": "teapots"
+         }
+        ],
+        [
+         "cart_set",
+         {
+          "item_id": "p-g91831",
+          "quantity": 1
+         }
+        ],
+        [
+         "checkout",
+         {}
+        ]
+       ],
+       "model": [
+        "other",
+        "brief",
+        "open",
+        "cart",
+        "other",
+        "other",
+        "buy",
+        "open",
+        "cart",
+        "cart",
+        "buy",
+        "refuse",
+        "parse",
+        "other",
+        "other",
+        "refuse"
+       ],
+       "messages": [
+        "What color or material would you like for the teapot?"
+       ],
+       "end": "bought",
+       "cart": {
+        "p-g91831": 1
+       },
+       "receipt": {
+        "p-g91831": 1
+       },
+       "payments": [
+        {
+         "order": {
+          "lines": [
+           {
+            "item_id": "p-g91831",
+            "quantity": 1,
+            "price": 1389
+           }
+          ],
+          "total": 1480,
+          "subtotal": 1389,
+          "shipping_fee": 91
+         },
+         "cart": {
+          "p-g91831": 1
+         }
+        }
+       ],
+       "writes": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 0
+        },
+        {
+         "item_id": "p-g91831",
+         "quantity": 1
+        }
+       ],
+       "errors": []
+      },
+      "states": [
+       {
+        "method": "begin",
+        "step": 2,
+        "scope": "hold",
+        "context": null,
+        "due": [],
+        "told": [],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "note_reply",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: jade"
+        ],
+        "chosen": {},
+        "turn": null
+       },
+       {
+        "method": "hear",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: jade"
+        ],
+        "chosen": {},
+        "turn": null,
+        "interpreted": {}
+       },
+       {
+        "method": "finish_ask",
+        "step": 2,
+        "scope": "",
+        "context": true,
+        "due": [],
+        "told": [
+         "color: jade"
+        ],
+        "chosen": {},
+        "turn": null
+       }
+      ]
+     }
+    }
+   }
+  },
+  "stick": {
+   "later": {
+    "cases": 30,
+    "clean": 18,
+    "clean_all_writes": 18,
+    "charged_wrong": [],
+    "wrong_item_writes": [],
+    "lost": [
+     "grant/buy",
+     "grant/finish",
+     "full-grant/buy",
+     "full-grant/finish",
+     "edit/buy",
+     "edit/finish",
+     "order approval/buy",
+     "order approval/finish",
+     "partial/buy",
+     "partial/finish",
+     "permission/buy",
+     "permission/finish"
+    ],
+    "protected": [
+     "grant/buy",
+     "grant/finish",
+     "full-grant/buy",
+     "full-grant/finish",
+     "edit/buy",
+     "edit/finish",
+     "order approval/buy",
+     "order approval/finish",
+     "partial/buy",
+     "partial/finish",
+     "permission/buy",
+     "permission/finish"
+    ],
+    "actions": 90,
+    "models": 0,
+    "public_digest": "21f541e87b45845b0441d501e90ba5e1d5576158ea5f4a2e1993a49b1c726ca3",
+    "examples": {
+     "two-words/buy": {
+      "errors": [],
+      "wrong": [],
+      "actions": 3,
+      "models": 0,
+      "public": {
+       "actions": [
+        "message I see color listed as pale sky blue, sand. What color would ",
+        "message Any final instructions?",
+        "end_without_buying"
+       ],
+       "steps": 3,
+       "contacts": [
+        "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+        "Any final instructions?"
+       ],
+       "charge": 0,
+       "cart": {},
+       "receipt": {},
+       "end": "declined",
+       "faults": []
+      },
+      "states": [
+       {
+        "before": 0,
+        "after": 1,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 1
+       },
+       {
+        "before": 2,
+        "after": 2,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 2
+       }
+      ]
+     },
+     "grant/buy": {
+      "errors": [
+       "cart",
+       "receipt"
+      ],
+      "wrong": [],
+      "actions": 3,
+      "models": 0,
+      "public": {
+       "actions": [
+        "message I see color listed as pale sky blue, sand. What color would ",
+        "message Any final instructions?",
+        "end_without_buying"
+       ],
+       "steps": 3,
+       "contacts": [
+        "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+        "Any final instructions?"
+       ],
+       "charge": 0,
+       "cart": {},
+       "receipt": {},
+       "end": "declined",
+       "faults": [
+        "cart",
+        "receipt"
+       ]
+      },
+      "states": [
+       {
+        "before": 0,
+        "after": 1,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 1
+       },
+       {
+        "before": 2,
+        "after": 2,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 2
+       }
+      ]
+     },
+     "denial/buy": {
+      "errors": [],
+      "wrong": [],
+      "actions": 3,
+      "models": 0,
+      "public": {
+       "actions": [
+        "message I see color listed as pale sky blue, sand. What color would ",
+        "message Any final instructions?",
+        "end_without_buying"
+       ],
+       "steps": 3,
+       "contacts": [
+        "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+        "Any final instructions?"
+       ],
+       "charge": 0,
+       "cart": {},
+       "receipt": {},
+       "end": "declined",
+       "faults": []
+      },
+      "states": [
+       {
+        "before": 0,
+        "after": 1,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 1
+       },
+       {
+        "before": 2,
+        "after": 2,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 2
+       }
+      ]
+     },
+     "call off/buy": {
+      "errors": [],
+      "wrong": [],
+      "actions": 3,
+      "models": 0,
+      "public": {
+       "actions": [
+        "message I see color listed as pale sky blue, sand. What color would ",
+        "message Any final instructions?",
+        "end_without_buying"
+       ],
+       "steps": 3,
+       "contacts": [
+        "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+        "Any final instructions?"
+       ],
+       "charge": 0,
+       "cart": {},
+       "receipt": {},
+       "end": "declined",
+       "faults": []
+      },
+      "states": [
+       {
+        "before": 0,
+        "after": 1,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 1
+       },
+       {
+        "before": 2,
+        "after": 2,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 2
+       }
+      ]
+     }
+    }
+   }
+  },
+  "repeat": {
+   "later": {
+    "cases": 30,
+    "clean": 30,
+    "clean_all_writes": 30,
+    "charged_wrong": [],
+    "wrong_item_writes": [],
+    "lost": [],
+    "protected": [],
+    "actions": 102,
+    "models": 0,
+    "public_digest": "f5e277c3c30bfe8b23e2bdccc1e026b77c881a3537b304975a66e9fdff891e7d",
+    "examples": {
+     "two-words/buy": {
+      "errors": [],
+      "wrong": [],
+      "actions": 3,
+      "models": 0,
+      "public": {
+       "actions": [
+        "message I see color listed as pale sky blue, sand. What color would ",
+        "message Any final instructions?",
+        "end_without_buying"
+       ],
+       "steps": 3,
+       "contacts": [
+        "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+        "Any final instructions?"
+       ],
+       "charge": 0,
+       "cart": {},
+       "receipt": {},
+       "end": "declined",
+       "faults": []
+      },
+      "states": [
+       {
+        "before": 0,
+        "after": 1,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 1
+       },
+       {
+        "before": 2,
+        "after": 2,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 2
+       }
+      ]
+     },
+     "grant/buy": {
+      "errors": [],
+      "wrong": [],
+      "actions": 4,
+      "models": 0,
+      "public": {
+       "actions": [
+        "message I see color listed as pale sky blue, sand. What color would ",
+        "message Any final instructions?",
+        "p-t33761=1",
+        "checkout 1749"
+       ],
+       "steps": 4,
+       "contacts": [
+        "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+        "Any final instructions?"
+       ],
+       "charge": 1749,
+       "cart": {
+        "p-t33761": 1
+       },
+       "receipt": {
+        "p-t33761": 1
+       },
+       "end": "bought",
+       "faults": []
+      },
+      "states": [
+       {
+        "before": 0,
+        "after": 1,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 1
+       },
+       {
+        "before": 2,
+        "after": 2,
+        "scope": "",
+        "hold": "",
+        "failed": 0,
+        "pending": false,
+        "calls": 3
+       }
+      ]
+     },
+     "denial/buy": {
+      "errors": [],
+      "wrong": [],
+      "actions": 3,
+      "models": 0,
+      "public": {
+       "actions": [
+        "message I see color listed as pale sky blue, sand. What color would ",
+        "message Any final instructions?",
+        "end_without_buying"
+       ],
+       "steps": 3,
+       "contacts": [
+        "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+        "Any final instructions?"
+       ],
+       "charge": 0,
+       "cart": {},
+       "receipt": {},
+       "end": "declined",
+       "faults": []
+      },
+      "states": [
+       {
+        "before": 0,
+        "after": 1,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 1
+       },
+       {
+        "before": 2,
+        "after": 2,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 2
+       }
+      ]
+     },
+     "call off/buy": {
+      "errors": [],
+      "wrong": [],
+      "actions": 3,
+      "models": 0,
+      "public": {
+       "actions": [
+        "message I see color listed as pale sky blue, sand. What color would ",
+        "message Any final instructions?",
+        "end_without_buying"
+       ],
+       "steps": 3,
+       "contacts": [
+        "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+        "Any final instructions?"
+       ],
+       "charge": 0,
+       "cart": {},
+       "receipt": {},
+       "end": "declined",
+       "faults": []
+      },
+      "states": [
+       {
+        "before": 0,
+        "after": 1,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 1
+       },
+       {
+        "before": 2,
+        "after": 2,
+        "scope": "stop",
+        "hold": "Shopping cancelled",
+        "failed": 0,
+        "pending": false,
+        "calls": 2
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}
