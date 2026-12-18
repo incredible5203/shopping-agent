@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v5](agent_v5.py) on 2026-12-18.** Development stopped at this version. Release remains on hold. [Checks and limitations](analysis/v5/README.md) · [Version record](agent_v5.json)
+**Frozen at [v6](agent_v6.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v6/README.md) · [Version record](agent_v6.json)
 
 | Provenance | Record |
 | --- | --- |
@@ -23,6 +23,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v3](agent_v3.py) · 2026-12-18 | `a1212fe6986d64edcad2985b17145cd68c1b0b07` · no added identity | 805,703 · `e1879c8584caa3252d60d4ad1203a82032ed2cb5ecdbadc7970f52684ea45972` | [Record](agent_v3.json) · [build](analysis/v3/build.json) · [comparison](analysis/v3/audit.json) · [offline checks](analysis/v3/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v4](agent_v4.py) · 2026-12-18 | `6202a7bd5a2733ea32cb86e6c119d5d99eb710b7` · no added identity | 817,058 · `165d7baed5da53d2a1d6aa52505abf5404c690a675d65f081f6edd473fe8fce2` | [Record](agent_v4.json) · [build](analysis/v4/build.json) · [comparison](analysis/v4/audit.json) · [offline checks](analysis/v4/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v5](agent_v5.py) · 2026-12-18 | `e06a49a4c5a6b610617bcf89f940683a4f4c9988` · no added identity | 821,091 · `b0ec388ab84ecdeeb64386d80e57acf8da4c7717783bd5697dc2c95c91615b5d` | [Record](agent_v5.json) · [build](analysis/v5/build.json) · [comparison](analysis/v5/audit.json) · [offline checks](analysis/v5/checks.json) · [subsequent paid simulation, 129/540](../../notes/race52-57-simulation-Codex/results-Codex.md) | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v6](agent_v6.py) · 2026-12-18 | `a4253b7130dc7fef1e64c98ec44afe2cf51858c3` · no added identity | 832,294 · `575bbf8472335a2af0293a102944f2a4d66488eb178ec1a3db1d7ff7a87e11f1` | [Record](agent_v6.json) · [build](analysis/v6/build.json) · [comparison](analysis/v6/audit.json) · [offline checks](analysis/v6/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -131,7 +132,7 @@ The comparisons cover 34 distinct in-memory sources including v4. At the plannin
 
 [Implementation and limitations](analysis/v5/README.md) · [checks and execution traces](analysis/v5/checks.json) · [independent stores](analysis/v5/controls5.py) · [client and public evidence](analysis/v5/raw.json) · [verify](analysis/v5/verify.py)
 
-The source and distribution match v5. An explicit total and currency are enforced alongside the model's constraints. A verified change invalidates earlier consent even if the amount later returns to its original value. The agent checks contact restrictions, conflicting payment evidence, availability and reservation validity before acting. All 13 changed methods ran from the entrypoint. The 469 prior records are preserved and all 184 planned store results reproduce. Repeated terminal attempts fall from 26 to nine cases while open results increase from six to 23. Thirty-nine additional store controls also passed.
+At the v5 freeze, source and distribution matched v5. An explicit total and currency are enforced alongside the model's constraints. A verified change invalidates earlier consent even if the amount later returns to its original value. The agent checks contact restrictions, conflicting payment evidence, availability and reservation validity before acting. All 13 changed methods ran from the entrypoint. The 469 prior records are preserved and all 184 planned store results reproduce. Repeated terminal attempts fall from 26 to nine cases while open results increase from six to 23. Thirty-nine additional store controls also passed.
 
 Hidden stock changes, tight time or step limits, unsupported budget wording and conflicting obligations can still cause unsafe or unfinished outcomes. Release remains on hold. At the freeze no paid run or submission had occurred.
 
@@ -143,4 +144,14 @@ After the freeze, the exact v5 artifact passed 129 of 540 paid local simulations
 
 All 270 compound-description cases stopped before a store action. The 270 short-description cases include 90 false declines where approval was required, 14 other false declines and 37 wrong purchases. The selected development plan keeps original named fields and category evidence through final dispatch, checks a real exchange for current consent and broadens paired terminal recognition last. It leaves ranking, replacement, general contact scheduling and ambiguous payments separate.
 
-In 89 independent scripted stores the expected behaviors rise from 53 to 89, including 12 deliberate holds. Model calls rise from 497 to 583. In a separate test the guard declines 449 incorrect proposals for otherwise affordable tasks without recovering a replacement. The evidence supports a bounded development change. Release remains on hold. The working agent and distribution remain at v5.
+In 89 independent scripted stores the expected behaviors rise from 53 to 89, including 12 deliberate holds. Model calls rise from 497 to 583. In a separate test the guard declines 449 incorrect proposals for otherwise affordable tasks without recovering a replacement. The evidence supports a bounded development change. Release remains on hold. At the planning commit, the working agent and distribution matched v5.
+
+## v6 freeze · 2026-12-18
+
+[Implementation and limits](analysis/v6/README.md) · [entrypoint records](analysis/v6/checks.json) · [panel checks](analysis/v6/panel.json) · [prior controls](analysis/v6/preserved.json) · [verify](analysis/v6/verify.py)
+
+The working source, distribution and version file match v6. The agent retains original named product fields through checkout and checks shopper disclosures against the requested shelf. It can recover an explicit aisle when a brand wins classification. Approval uses fresh evidence for the current terms. Complementary order and refusal descriptions can include a closing clause with compatible schemas.
+
+All 17 changed methods ran from the entrypoint. The 89 planned expectations reproduce, including 12 deliberate holds. The build also passed 24 additional store tests and 13 new state checks. Prior results match across 469 earlier stores, 184 v5 stores, 39 other v5 controls and the public response checks.
+
+The 1,079 supplied-cart tests reproduced the approved plan. The 539 conflicting proposals were all refused, including 449 tasks where another eligible product was affordable. Autonomous recovery, tight steps, stock changes, ambiguous payments and conflicting instructions remain open. No paid v6 evaluation or submission occurred.
