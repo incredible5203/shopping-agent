@@ -48,6 +48,9 @@ LINES = {
     "fork_4": {"describe": "fork_4 (fork of Hero v1)",
                "control": "winners/research/hero-2026-12-17/sources/06b1d486-c5b2-70e7-8000-2336ebb6c310/agent.py",
                "control_slot": "hero_v1", "ancestor": None, "ancestor_slot": None},
+    "fork_5": {"describe": "fork_5 (fork of MAGIC v3)",
+               "control": "winners/research/magic-2026-12-18/sources/06b1ecfd-1371-786f-8000-5b873eb45357/agent.py",
+               "control_slot": "magic_v3", "ancestor": None, "ancestor_slot": None},
 }
 LINE = "fork_1"
 FORK = ROOT / "forks" / LINE
