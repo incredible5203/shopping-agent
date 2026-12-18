@@ -16,6 +16,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | Version and date | Build and identity | Bytes and SHA-256 | Checks and paid evaluations | Submission and status |
 | --- | --- | --- | --- | --- |
 | [v0](agent_v0.py) · 2026-12-18 | `3042c6294bc71e916d6287e01e99a5e42e8f8905` · no added identity | 822,023 · `ef21166ac98cdd9c8e69317156940a14f0170ae1789848bb7cdfb3f1b8fafa49` | [Record](agent_v0.json) · [gate](analysis/v0/build-gate.json) · [offline checks](analysis/v0/probes.json) · no paid evaluation | **Reference only. Release held.** No submission. |
+| [v1](agent_v1.py) · 2026-12-18 | `e7017b013fce12a541e369f910e72869707167cd` · no added identity | 800,611 · `e17087d9f872773a113ff46ec925a962b1a40cc89c88e861b2bf11406c2f3fe0` | [Record](agent_v1.json) · [build](analysis/v1/build.json) · [comparison](analysis/v1/audit.json) · [offline checks](analysis/v1/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
 
 All four copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -42,4 +43,12 @@ These are findings about the reference. No repair, plan approval, new release or
 | Join order evidence, current basket and every dispatch path. | The proof change alone left the forced purchase path open. The dispatch check alone accepted cached false approvals. Price movement, conflicting currency, misallocated units and ambiguous shared tools need separate evidence at the same decision. |
 | Isolate request accounting and retry classification. Integrate both before testing checkout. | Startup competes with the brief. The guard affects whether an approval request can run. Both an unaffordable approval and an uncertain checkout must prevent a new purchase. |
 | Separate question scheduling, search, fit and replacement work. | Earlier questions can displace an untouched product. Discovery and losing a known candidate have different causes. Blanket proof, locking the first line and repeated checkout bans lose positive controls. |
-| Keep release on hold. | The trials use simulated stores, restricted language and synthetic charge bounds. A pending transaction can stay unresolved. No v1 artifact, paid result or submission exists. |
+| Keep release on hold. | The trials use simulated stores, restricted language and synthetic charge bounds. A pending transaction can stay unresolved. The historical planning verifier expects the working files at `2eceb6eaee7e7bd653d03347d854cb28da754e73`. |
+
+## v1 implementation · 2026-12-18
+
+[Decisions, evidence and reproduction](analysis/v1/README.md) · [receipt checks](analysis/v1/observations.json) · [verify the frozen candidate](analysis/v1/verify.py)
+
+The working source and distribution now match v1. The original v0 remains byte-identical to MAGIC v3. The update binds required approval and reporting to the current order, checks quantities, competing item assignments, stock, price and currency before payment, and separates a rejected checkout from one whose result is unknown. Every inference attempt shares a per-episode reservation ledger. Search, interview scheduling and ranking remain separate work.
+
+The 36 paired simulations changed 21 action sequences and raised inference requests from 198 to 224. Two uncertain payments and one ambiguous ending stayed open. No duplicate payment or conflicting decline followed either uncertain payment. These unresolved outcomes and the effect of shorter model outputs on task quality remain release concerns. No live score or run cost was measured.
