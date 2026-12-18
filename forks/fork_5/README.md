@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v14](agent_v14.py) on 2026-12-18.** ORO qualified [`jasmine` v1 on `ridge/hot1`](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with **0.8667**. [Live evaluation](https://api.oroagents.com/v1/public/agent-versions/06b25812-331d-7e61-8000-3d6eb3179e6f/status) · [Checks and limitations](analysis/v14/README.md) · [Version record](agent_v14.json)
+**Frozen at [v15](agent_v15.py) on 2026-12-18.** [Record](agent_v15.json) · [Verification](analysis/v15/README.md) · No paid evaluation or submission for v15. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
 | Provenance | Record |
 | --- | --- |
@@ -32,6 +32,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v12](agent_v12.py) · 2026-12-18 | `f93c9d528317a0f95f532a5eca620677fe00c9f6` · no added identity | 861,743 · `c6fb1f4a1736df9ee4b3a1426c406647f1aa4fbc087bdd6b945bf1de2fc57901` | [Record](agent_v12.json) · [build](analysis/v12/gates.json) · [comparison](analysis/v12/audit.json) · [offline checks](analysis/v12/README.md) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v13](agent_v13.py) · 2026-12-18 | `b72915e8882952d0207e3f675082a6d06b11347c` · no added identity | 866,701 · `10e8446d2eab65b2ac18cd942e949a9884d69b1f73780951f25c14532809b5a4` | [Record](agent_v13.json) · [build](analysis/v13/gates.json) · [comparison](analysis/v13/audit.json) · [offline checks](analysis/v13/README.md) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v14](agent_v14.py) · 2026-12-18 | `43a9d4d0da8f6eaba48608d8bc8a9d48083c37c2` · no added identity | 877,172 · `a945c3f4791db0a8d8bf80d3ef832bf71f0a7e320ebdf0b0c65e882e229daf90` | [Record](agent_v14.json) · [build](analysis/v14/gates.json) · [comparison](analysis/v14/audit.json) · [offline checks](analysis/v14/README.md) · no paid evaluation | **ACCEPTED · ELIGIBLE (0.8667)** · `ridge/hot1` · [`jasmine` v1](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) · [`06b25812-331d-7e61-8000-3d6eb3179e6f`](https://api.oroagents.com/v1/public/agent-versions/06b25812-331d-7e61-8000-3d6eb3179e6f/status) |
+| [v15](agent_v15.py) · 2026-12-18 | `2280fe73b26fb060f2a5769245864216833fc85b` · no added identity | 878,410 · `97d84634846298d8eb197ba12f30d07fcbb30609515cc523d92fe3705ea10d9f` | [Record](agent_v15.json) · [build](analysis/v15/gates.json) · [comparison](analysis/v15/audit.json) · [offline checks](analysis/v15/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -309,3 +310,11 @@ The operator submitted [v14](agent_v14.py) as [`jasmine` v1 on `ridge/hot1`](../
 Jasmine passed 52 of 60 qualifying executions. Of 30 tasks, 23 passed twice, six split and one failed twice. Five failures ended with a purchase and three with a refusal. Public feedback omits the original request. The recorded runs contained no main-race score.
 
 Select two changes for v15. Preserve the meaning of later answers together with a check for conflicting category evidence. Independently keep search tokens and query results distinct even when first pages coincide. In 47 targeted purchase histories the combined experiment preserves 19 correct endings and recovers 26, with two avoidable refusals remaining. In seven additional stores it recovers three purchases only with a detail read. It retains all 2,612 existing stress outcomes. Reject broader price exceptions, unconditional repetition bans and changes to approval or settlement authority. The four-method experiment runs in memory. V14 remains frozen and submitted. No new paid run or submission was made.
+
+## V15 freeze · 18 December 2026
+
+[Build and reproduction](analysis/v15/README.md) · [Decision](update-plan-agent-v15-Codex-2026-12-18.md) · [Frozen source](agent_v15.py) · [Results](analysis/v15/behavior.json)
+
+V15 preserves qualifiers in later answers, rejects explicit category conflicts when using them, keeps distinct search arguments separate and avoids treating similar first pages as proof of the next page. In the 47 scripted purchase histories, correct endings increase from 19 to 45. Ten wrong orders become correct purchases, 16 become necessary refusals and two become unnecessary refusals. With a detail read, seven pagination histories improve from four to seven successes at a cost of 16 more store steps. The summary-only schedule still has four successes.
+
+The distribution matches the selected source and all 2,612 stress decisions. The three historical strict differences remain recorded. All 18 new interface checks pass. The [archive count exception](analysis/v15/README.md#comparison-and-reproduction) predates the build. Every archived source on disk was included. No model or spending settings changed. V14 remains the submitted version.
