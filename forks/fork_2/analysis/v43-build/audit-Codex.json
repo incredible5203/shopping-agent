@@ -1,0 +1,528 @@
+{
+ "source": {
+  "control": "cb501173494ff4cd5293c4498b5718c61126d2fc5c97c58e353ad04683c5843d",
+  "signatures": 1278,
+  "changed": [
+   "Interview.note_reply"
+  ],
+  "selected": {
+   "bytes": 898677,
+   "sha256": "ae1b642cab50d6e7dc8ce8bf603696500366f724c9af58d39778fc14cbf3a537",
+   "room": 1322
+  }
+ },
+ "channel": {
+  "cases": 192,
+  "prior_correct": 80,
+  "correct": 144,
+  "valid_orders": 48,
+  "blocked": 64,
+  "remaining": {
+   "data": 16,
+   "inner failure": 16,
+   "warehouse": 16
+  },
+  "messages": 576,
+  "steps": 1632,
+  "extra_mock_requests": 64
+ },
+ "evidence": {
+  "plan": "d52b9998a7d7d8189b03b96b7f292b9c0f3a77da",
+  "plan_audit": "a063ad67289f47ebd1662f5efc9013db737a4da84793e8d67566abeae20baaa0",
+  "reproduced": 25,
+  "comparisons": 52,
+  "current": 49,
+  "strict": {
+   "subsets": {
+    "u42": [
+     220,
+     228,
+     144,
+     96,
+     1976
+    ],
+    "a": [
+     288,
+     160,
+     120,
+     72,
+     1940
+    ],
+    "c": [
+     248,
+     216,
+     120,
+     88,
+     1940
+    ],
+    "w": [
+     268,
+     180,
+     120,
+     72,
+     1940
+    ],
+    "ac": [
+     336,
+     136,
+     88,
+     64,
+     1892
+    ],
+    "aw": [
+     360,
+     88,
+     96,
+     48,
+     1904
+    ],
+    "cw": [
+     296,
+     168,
+     96,
+     64,
+     1904
+    ],
+    "acw": [
+     424,
+     48,
+     56,
+     32,
+     1844
+    ]
+   },
+   "isolated": 144,
+   "joint": {
+    "ac": 20,
+    "all": 16,
+    "aw": 24
+   },
+   "clean_orders": 184,
+   "remaining": {
+    "cancel then grant": 8,
+    "cancel wait": 8,
+    "label renewed": 8,
+    "longer envelope": 8,
+    "reverse cancellation": 8,
+    "undelivered inner stop": 8,
+    "undelivered inner": 8,
+    "unknown stop": 8,
+    "unknown": 8,
+    "unrelated field": 8
+   }
+  },
+  "contacts": {
+   "retry": [
+    [
+     60,
+     28,
+     54,
+     162
+    ],
+    [
+     102,
+     38,
+     12,
+     200
+    ]
+   ],
+   "notices": [
+    [
+     30,
+     12,
+     30,
+     120
+    ],
+    [
+     60,
+     24,
+     0,
+     138
+    ]
+   ]
+  },
+  "panels": {
+   "public": {
+    "cases": 160,
+    "clean": [
+     80,
+     80
+    ],
+    "orders": 32,
+    "payment": [
+     16,
+     16
+    ],
+    "edit": [
+     8,
+     8
+    ],
+    "overlap": 8,
+    "effort": [
+     [
+      1432,
+      2192,
+      0
+     ],
+     [
+      1432,
+      2192,
+      0
+     ]
+    ]
+   },
+   "stores": {
+    "cases": 586,
+    "clean": [
+     541,
+     541
+    ],
+    "orders": 195,
+    "payment": [
+     10,
+     10
+    ],
+    "edit": [
+     5,
+     5
+    ],
+    "overlap": 5,
+    "effort": [
+     [
+      3234,
+      1255,
+      0.0
+     ],
+     [
+      3234,
+      1255,
+      0.0
+     ]
+    ]
+   },
+   "additional": {
+    "cases": 756,
+    "clean": [
+     741,
+     741
+    ],
+    "orders": 354,
+    "payment": [
+     0,
+     0
+    ],
+    "edit": [
+     0,
+     0
+    ],
+    "overlap": 0,
+    "effort": [
+     [
+      3521,
+      918,
+      0.0
+     ],
+     [
+      3521,
+      918,
+      0.0
+     ]
+    ]
+   },
+   "fresh": {
+    "cases": 496,
+    "clean": [
+     496,
+     496
+    ],
+    "orders": 184,
+    "payment": [
+     0,
+     0
+    ],
+    "edit": [
+     0,
+     0
+    ],
+    "overlap": 0,
+    "effort": [
+     [
+      2212,
+      0,
+      0.0
+     ],
+     [
+      2212,
+      0,
+      0.0
+     ]
+    ]
+   },
+   "adjacent": {
+    "cases": 552,
+    "clean": [
+     552,
+     552
+    ],
+    "orders": 314,
+    "payment": [
+     0,
+     0
+    ],
+    "edit": [
+     0,
+     0
+    ],
+    "overlap": 0,
+    "effort": [
+     [
+      2438,
+      0,
+      0.0
+     ],
+     [
+      2438,
+      0,
+      0.0
+     ]
+    ]
+   },
+   "cross": {
+    "cases": 1710,
+    "clean": [
+     1652,
+     1668
+    ],
+    "orders": 619,
+    "payment": [
+     23,
+     7
+    ],
+    "edit": [
+     1,
+     1
+    ],
+    "overlap": 1,
+    "effort": [
+     [
+      8984,
+      1620,
+      0.0
+     ],
+     [
+      8984,
+      1620,
+      0.0
+     ]
+    ]
+   },
+   "pressure": {
+    "cases": 480,
+    "clean": [
+     408,
+     408
+    ],
+    "orders": 176,
+    "payment": [
+     8,
+     8
+    ],
+    "edit": [
+     0,
+     0
+    ],
+    "overlap": 0,
+    "effort": [
+     [
+      3624,
+      6240,
+      0
+     ],
+     [
+      3624,
+      6240,
+      0
+     ]
+    ]
+   },
+   "challenge": {
+    "cases": 544,
+    "clean": [
+     512,
+     544
+    ],
+    "orders": 252,
+    "payment": [
+     28,
+     0
+    ],
+    "edit": [
+     20,
+     0
+    ],
+    "overlap": 0,
+    "effort": [
+     [
+      1856,
+      16,
+      0.0064
+     ],
+     [
+      1832,
+      16,
+      0.0064
+     ]
+    ]
+   },
+   "consent": {
+    "cases": 236,
+    "clean": [
+     184,
+     184
+    ],
+    "orders": 32,
+    "payment": [
+     0,
+     0
+    ],
+    "edit": [
+     0,
+     0
+    ],
+    "overlap": 0,
+    "effort": [
+     [
+      609,
+      176,
+      0.0704
+     ],
+     [
+      609,
+      176,
+      0.0704
+     ]
+    ]
+   },
+   "entry": {
+    "cases": 48,
+    "clean": [
+     36,
+     42
+    ],
+    "orders": 2,
+    "payment": [
+     0,
+     0
+    ],
+    "edit": [
+     6,
+     0
+    ],
+    "overlap": 0,
+    "effort": [
+     [
+      448,
+      754,
+      0
+     ],
+     [
+      434,
+      750,
+      0
+     ]
+    ]
+   },
+   "followup": {
+    "cases": 154,
+    "clean": [
+     128,
+     128
+    ],
+    "orders": 28,
+    "payment": [
+     0,
+     0
+    ],
+    "edit": [
+     0,
+     0
+    ],
+    "overlap": 0,
+    "effort": [
+     [
+      462,
+      88,
+      0.0352
+     ],
+     [
+      462,
+      88,
+      0.0352
+     ]
+    ]
+   },
+   "trace": {
+    "cases": 20,
+    "clean": [
+     10,
+     11
+    ],
+    "orders": 3,
+    "payment": [
+     2,
+     2
+    ],
+    "edit": [
+     2,
+     1
+    ],
+    "overlap": 1,
+    "effort": [
+     [
+      188,
+      288,
+      0
+     ],
+     [
+      185,
+      287,
+      0
+     ]
+    ]
+   }
+  },
+  "replays": {
+   "v29": [
+    74,
+    74,
+    51,
+    0
+   ],
+   "v27": [
+    74,
+    74,
+    52,
+    0
+   ],
+   "v26": [
+    74,
+    74,
+    50,
+    0
+   ],
+   "v25": [
+    74,
+    72,
+    47,
+    0
+   ],
+   "v24": [
+    74,
+    68,
+    52,
+    0
+   ]
+  }
+ },
+ "submission": false
+}
