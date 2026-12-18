@@ -1,0 +1,1114 @@
+{
+  "audited": {
+    "challenge": [
+      "end/cached/7/",
+      "end/first/3/",
+      "end_short/first/3/"
+    ],
+    "closure15": [
+      "budget/failed/first/3/standard/",
+      "continuation/failed/first/8/pay_now/numeric",
+      "continuation/failed/first/8/pay_now/same",
+      "continuation/failed/first/8/pay_now/twice",
+      "shape/failed/cached/8/standard/",
+      "shape/failed/five/8/standard/"
+    ],
+    "reserve15": [
+      "timing/end_b/cached/6/standard/",
+      "timing/end_b/five/6/standard/"
+    ]
+  },
+  "contracts": {
+    "answer": {
+      "additional_exits": [
+        "reverse/first/accepted/normal",
+        "reverse/five/accepted/normal",
+        "reverse/cached/accepted/normal",
+        "poll/first/accepted/normal",
+        "poll/five/accepted/normal",
+        "poll/cached/accepted/normal"
+      ],
+      "lost": [
+        "poll/first/accepted/normal",
+        "poll/first/accepted/same",
+        "poll/five/accepted/normal",
+        "poll/five/accepted/same",
+        "poll/cached/accepted/normal",
+        "poll/cached/accepted/same",
+        "renew/first/gone/same",
+        "renew/five/gone/same",
+        "renew/cached/gone/same"
+      ],
+      "n": 64
+    },
+    "cart": {
+      "additional_exits": [
+        "reverse/first/accepted/normal",
+        "reverse/five/accepted/normal",
+        "reverse/cached/accepted/normal",
+        "poll/first/accepted/normal",
+        "poll/five/accepted/normal",
+        "poll/cached/accepted/normal"
+      ],
+      "lost": [
+        "poll/first/accepted/normal",
+        "poll/five/accepted/normal",
+        "poll/cached/accepted/normal"
+      ],
+      "n": 64
+    },
+    "opening": {
+      "additional_exits": [
+        "reverse/first/accepted/normal",
+        "reverse/five/accepted/normal",
+        "reverse/cached/accepted/normal",
+        "poll/first/accepted/normal",
+        "poll/five/accepted/normal",
+        "poll/cached/accepted/normal"
+      ],
+      "lost": [
+        "poll/first/accepted/normal",
+        "poll/first/accepted/same",
+        "poll/five/accepted/normal",
+        "poll/five/accepted/same",
+        "poll/cached/accepted/normal",
+        "poll/cached/accepted/same",
+        "renew/first/gone/same",
+        "renew/five/gone/same",
+        "renew/cached/gone/same"
+      ],
+      "n": 64
+    }
+  },
+  "evidence": {
+    "accepted": {
+      "correct_decline": {
+        "added": 0,
+        "after": 0,
+        "after_buy": 0,
+        "before_buy": 0,
+        "changed": 6,
+        "erased": 6,
+        "grouped": 13,
+        "lost": 0,
+        "n": 88,
+        "open_prefix": 0
+      },
+      "correct_order": {
+        "added": 0,
+        "after": 0,
+        "after_buy": 283,
+        "before_buy": 283,
+        "changed": 47,
+        "erased": 47,
+        "grouped": 106,
+        "lost": 0,
+        "n": 283,
+        "open_prefix": 0
+      },
+      "decline_empty": {
+        "added": 0,
+        "after": 0,
+        "after_buy": 0,
+        "before_buy": 0,
+        "changed": 1,
+        "erased": 1,
+        "grouped": 7,
+        "lost": 0,
+        "n": 44,
+        "open_prefix": 0
+      },
+      "decline_fit_approval_missing": {
+        "added": 0,
+        "after": 0,
+        "after_buy": 0,
+        "before_buy": 0,
+        "changed": 1,
+        "erased": 1,
+        "grouped": 9,
+        "lost": 0,
+        "n": 11,
+        "open_prefix": 0
+      },
+      "decline_fit_ready": {
+        "added": 0,
+        "after": 0,
+        "after_buy": 0,
+        "before_buy": 0,
+        "changed": 4,
+        "erased": 4,
+        "grouped": 8,
+        "lost": 0,
+        "n": 20,
+        "open_prefix": 0
+      },
+      "decline_item_or_quantity": {
+        "added": 0,
+        "after": 2,
+        "after_buy": 0,
+        "before_buy": 0,
+        "changed": 3,
+        "erased": 4,
+        "grouped": 46,
+        "lost": 0,
+        "n": 89,
+        "open_prefix": 1
+      },
+      "item_or_quantity": {
+        "added": 0,
+        "after": 0,
+        "after_buy": 0,
+        "before_buy": 5,
+        "changed": 5,
+        "erased": 5,
+        "grouped": 5,
+        "lost": 5,
+        "n": 5,
+        "open_prefix": 2
+      }
+    },
+    "combined": {
+      "accepted": {
+        "calls": 10,
+        "marker": 18,
+        "messages": 24,
+        "n": 18,
+        "unknown_order": 0,
+        "valid": 2,
+        "wrong": 0
+      },
+      "accepted-cache": {
+        "calls": 30,
+        "marker": 0,
+        "messages": 36,
+        "n": 18,
+        "unknown_order": 2,
+        "valid": 0,
+        "wrong": 4
+      },
+      "accepted-extra": {
+        "calls": 30,
+        "marker": 0,
+        "messages": 36,
+        "n": 18,
+        "unknown_order": 2,
+        "valid": 0,
+        "wrong": 4
+      },
+      "accepted-id": {
+        "calls": 30,
+        "marker": 0,
+        "messages": 36,
+        "n": 18,
+        "unknown_order": 2,
+        "valid": 0,
+        "wrong": 4
+      },
+      "accepted-missing": {
+        "calls": 30,
+        "marker": 0,
+        "messages": 36,
+        "n": 18,
+        "unknown_order": 2,
+        "valid": 0,
+        "wrong": 4
+      },
+      "cached": {
+        "calls": 10,
+        "marker": 0,
+        "messages": 24,
+        "n": 18,
+        "unknown_order": 2,
+        "valid": 0,
+        "wrong": 0
+      },
+      "cancel": {
+        "calls": 10,
+        "marker": 0,
+        "messages": 24,
+        "n": 18,
+        "unknown_order": 0,
+        "valid": 0,
+        "wrong": 0
+      },
+      "reject": {
+        "calls": 10,
+        "marker": 0,
+        "messages": 24,
+        "n": 18,
+        "unknown_order": 0,
+        "valid": 2,
+        "wrong": 0
+      },
+      "single": {
+        "calls": 6,
+        "marker": 0,
+        "messages": 24,
+        "n": 18,
+        "unknown_order": 0,
+        "valid": 6,
+        "wrong": 0
+      },
+      "stale": {
+        "calls": 10,
+        "marker": 0,
+        "messages": 24,
+        "n": 18,
+        "unknown_order": 0,
+        "valid": 0,
+        "wrong": 0
+      },
+      "typed": {
+        "calls": 10,
+        "marker": 0,
+        "messages": 24,
+        "n": 18,
+        "unknown_order": 2,
+        "valid": 0,
+        "wrong": 0
+      },
+      "unexplained": {
+        "calls": 10,
+        "marker": 0,
+        "messages": 24,
+        "n": 18,
+        "unknown_order": 2,
+        "valid": 0,
+        "wrong": 0
+      },
+      "unmarked": {
+        "calls": 10,
+        "marker": 0,
+        "messages": 24,
+        "n": 18,
+        "unknown_order": 2,
+        "valid": 0,
+        "wrong": 0
+      },
+      "unused": {
+        "calls": 10,
+        "marker": 0,
+        "messages": 24,
+        "n": 18,
+        "unknown_order": 2,
+        "valid": 0,
+        "wrong": 0
+      }
+    },
+    "control": {
+      "correct_decline": {
+        "attempted": 88,
+        "base_erased": 0,
+        "changed": 0,
+        "control_buy": 0,
+        "control_match": 88,
+        "group_buy": 0,
+        "lost": 0,
+        "n": 88,
+        "new": 0,
+        "restored": 88,
+        "trial_buy": 0,
+        "trial_delta": 0,
+        "trial_erased": 0
+      },
+      "correct_order": {
+        "attempted": 283,
+        "base_erased": 0,
+        "changed": 0,
+        "control_buy": 283,
+        "control_match": 283,
+        "group_buy": 283,
+        "lost": 0,
+        "n": 283,
+        "new": 0,
+        "restored": 283,
+        "trial_buy": 283,
+        "trial_delta": 0,
+        "trial_erased": 0
+      },
+      "decline_empty": {
+        "attempted": 44,
+        "base_erased": 0,
+        "changed": 0,
+        "control_buy": 0,
+        "control_match": 44,
+        "group_buy": 0,
+        "lost": 0,
+        "n": 44,
+        "new": 0,
+        "restored": 44,
+        "trial_buy": 0,
+        "trial_delta": 0,
+        "trial_erased": 0
+      },
+      "decline_fit_approval_missing": {
+        "attempted": 11,
+        "base_erased": 0,
+        "changed": 0,
+        "control_buy": 0,
+        "control_match": 11,
+        "group_buy": 0,
+        "lost": 0,
+        "n": 11,
+        "new": 0,
+        "restored": 11,
+        "trial_buy": 0,
+        "trial_delta": 0,
+        "trial_erased": 0
+      },
+      "decline_fit_ready": {
+        "attempted": 20,
+        "base_erased": 0,
+        "changed": 0,
+        "control_buy": 0,
+        "control_match": 20,
+        "group_buy": 0,
+        "lost": 0,
+        "n": 20,
+        "new": 0,
+        "restored": 20,
+        "trial_buy": 0,
+        "trial_delta": 0,
+        "trial_erased": 0
+      },
+      "decline_item_or_quantity": {
+        "attempted": 89,
+        "base_erased": 2,
+        "changed": 0,
+        "control_buy": 0,
+        "control_match": 88,
+        "group_buy": 0,
+        "lost": 0,
+        "n": 89,
+        "new": 0,
+        "restored": 89,
+        "trial_buy": 0,
+        "trial_delta": 0,
+        "trial_erased": 2
+      },
+      "item_or_quantity": {
+        "attempted": 5,
+        "base_erased": 0,
+        "changed": 0,
+        "control_buy": 0,
+        "control_match": 3,
+        "group_buy": 0,
+        "lost": 0,
+        "n": 5,
+        "new": 0,
+        "restored": 5,
+        "trial_buy": 0,
+        "trial_delta": 0,
+        "trial_erased": 0
+      }
+    },
+    "recovery": {
+      "correct_decline": {
+        "detected": 8,
+        "early": 9,
+        "explicit": 1,
+        "fixture/budget": 87,
+        "fixture/pool": 1,
+        "n": 88,
+        "permissive/budget": 87,
+        "permissive/pool": 1,
+        "reread": 8,
+        "strict/budget": 32,
+        "strict/cheaper_unknown": 55,
+        "strict/pool": 1,
+        "unowned": 0
+      },
+      "correct_order": {
+        "detected": 0,
+        "early": 13,
+        "explicit": 0,
+        "fixture/correct_order": 6,
+        "fixture/no_contact": 4,
+        "fixture/proposal": 6,
+        "fixture/same": 273,
+        "n": 283,
+        "permissive/correct_order": 6,
+        "permissive/no_contact": 4,
+        "permissive/pool": 1,
+        "permissive/proposal": 6,
+        "permissive/same": 272,
+        "reread": 0,
+        "strict/cheaper_unknown": 6,
+        "strict/correct_order": 3,
+        "strict/no_contact": 1,
+        "strict/pool": 1,
+        "strict/proposal": 3,
+        "strict/same": 272,
+        "unowned": 1
+      },
+      "decline_empty": {
+        "detected": 0,
+        "early": 0,
+        "explicit": 0,
+        "fixture/budget": 1,
+        "fixture/correct_order": 41,
+        "fixture/dearer": 41,
+        "fixture/pool": 1,
+        "fixture/proposal": 41,
+        "fixture/reply": 1,
+        "n": 44,
+        "permissive/budget": 1,
+        "permissive/correct_order": 40,
+        "permissive/dearer": 40,
+        "permissive/pool": 2,
+        "permissive/proposal": 40,
+        "permissive/reply": 1,
+        "reread": 0,
+        "strict/budget": 1,
+        "strict/cheaper_unknown": 33,
+        "strict/correct_order": 7,
+        "strict/dearer": 7,
+        "strict/pool": 2,
+        "strict/proposal": 7,
+        "strict/reply": 1,
+        "unowned": 0
+      },
+      "decline_fit_approval_missing": {
+        "detected": 0,
+        "early": 0,
+        "explicit": 0,
+        "fixture/same": 11,
+        "n": 11,
+        "permissive/same": 11,
+        "reread": 0,
+        "strict/same": 11,
+        "unowned": 0
+      },
+      "decline_fit_ready": {
+        "detected": 0,
+        "early": 4,
+        "explicit": 0,
+        "fixture/same": 20,
+        "n": 20,
+        "permissive/pool": 2,
+        "permissive/same": 18,
+        "reread": 0,
+        "strict/pool": 2,
+        "strict/same": 18,
+        "unowned": 2
+      },
+      "decline_item_or_quantity": {
+        "detected": 87,
+        "early": 87,
+        "explicit": 25,
+        "fixture/correct_order": 65,
+        "fixture/dearer": 64,
+        "fixture/no_contact": 4,
+        "fixture/pool": 4,
+        "fixture/proposal": 65,
+        "fixture/reply": 2,
+        "fixture/steps": 14,
+        "n": 89,
+        "permissive/correct_order": 65,
+        "permissive/dearer": 64,
+        "permissive/no_contact": 4,
+        "permissive/pool": 4,
+        "permissive/proposal": 65,
+        "permissive/reply": 2,
+        "permissive/steps": 14,
+        "reread": 79,
+        "strict/cheaper_unknown": 74,
+        "strict/correct_order": 7,
+        "strict/dearer": 7,
+        "strict/pool": 4,
+        "strict/proposal": 7,
+        "strict/reply": 2,
+        "strict/steps": 2,
+        "unowned": 1
+      },
+      "item_or_quantity": {
+        "detected": 5,
+        "early": 5,
+        "explicit": 3,
+        "fixture/budget": 2,
+        "fixture/correct_order": 1,
+        "fixture/dearer": 1,
+        "fixture/no_contact": 1,
+        "fixture/pool": 1,
+        "fixture/proposal": 1,
+        "n": 5,
+        "permissive/budget": 2,
+        "permissive/correct_order": 1,
+        "permissive/dearer": 1,
+        "permissive/no_contact": 1,
+        "permissive/pool": 1,
+        "permissive/proposal": 1,
+        "reread": 5,
+        "strict/cheaper_unknown": 4,
+        "strict/pool": 1,
+        "unowned": 0
+      }
+    }
+  },
+  "files": {
+    "anatomy28.py": "287b798f665a1d7fd5985e9384267cc09c9321f2a4712addcdad43f7d3182692",
+    "candidate28.py": "3666e3b741179bf4fbd8db44cbb65a2f0ee90c544e6a5dcfa6e8c01569872651",
+    "carry28.py": "e293c52663d3da0477669d602927ecf3ac9d02bc5f1e9fd6a9a08f56a1f4e6af",
+    "cart28.py": "8b080ef5179c852c595d46d8063227641cc3a9029064040bb54fd02736f19021",
+    "cases28.py": "91d127d36487f80ab48d8c5004cec9dffc8234040eb9be8dce20373ff99e90af",
+    "challenge28.py": "55082ed3cc241038c192cb5e9233a9ca6e8392b100c6562b8ea73127610b37a7",
+    "contract28.py": "2fd42cd96590aeb2d2bac2dffaa41c4a2acea00d7bd3916f773642ed23a5b299",
+    "controls28.py": "d9869875c72140cc46e04b6bb3a57379a1447aa54a07e79156defecef084902e",
+    "cross28.py": "03e03ce67fe9c86261c736fd7ff6652010afe68a7bbaba492c88e06413fa8a5b",
+    "denial28.py": "ed56a41a5d15a2a434bc31e324a9a606b5ea2eca4b21c0bea9514c7e5004cd93",
+    "final28.py": "1e0ed6a500404d5b8f6ec3f9b78328352e83a3217052bb55fe8d1e6dcce413c9",
+    "groups28.py": "88bd35e4b8abc87f6ac2350491fad9231bcdf6ad5d9b63cd454ee630b8b64ad9",
+    "matrix28.py": "59d78240ed9937bef7afd405c86f664863f8c8d4c93b417b49d99f4042baeb17",
+    "original28.py": "eadadf7694e694aac4ad21d6d3f8a4193583d87dacd91ade45dd4f948f820534",
+    "out/accepted.json": "35012c0344c3143ac3e9dd5874aeaf9ef70f01e195672c93a0239387387f1876",
+    "out/approvals.json": "cbec5387159694762b049e23756e79b254c0ec1d38f0284c50f9fff86707d759",
+    "out/build-duties.json": "5d6758a9fd4949f7a50ccc6acb7e8aca6c186c76711e3843edbe13311e078cce",
+    "out/build-grants.json": "9655095094054dc349eaf25b9f1dccfc0224909e6b2ce3e792645dbd5f90596a",
+    "out/build-payments.json": "dc1b13016c2b8cddcb9474e1e3ab2fc36b10dc62a338365f6d6b9b8dae6f9ffc",
+    "out/carts.json": "dae46ba79040296f80cadb767150324b50b3f46da95eac29defb12cc97a9624f",
+    "out/challenge.json": "25a4c47b46e32df2e7e586bdb1257dc8017713902eeb4dbc3d644e3b3c0c691d",
+    "out/check-anatomy.json": "89a802ab5dee5cb418626d5454bfac7d3d144e80897d4e47b3f7fd0feed65c54",
+    "out/check-coverage.json": "0d6d1b0c7c4b6756c4c7c8a67206d5ede353f69fe3414c5cadaa9b48838abd9e",
+    "out/check-decisions.json": "1cb8cae41ae499b59e7d8cd29fd704d1204c3aec81ebbc9e713f136acc81884c",
+    "out/check-earlier.json": "e4aad9d1a7c0388f2d64b2c3212edad5e59eb01e7109b736e8f4bbfaf396ac04",
+    "out/check-empty.json": "3c92ecba68313e131f32168fb1021e17a678b541764540c20a252774f81d3171",
+    "out/check-events.json": "52f6f60f51bf00b1ba17524e55fdfc3b04d1ab58e87335a6e861528fad7cf564",
+    "out/check-history.json": "8c8e8a560b1f213c0900f1b997c4f97c7d1a55dd0ba0f0d39290491bb059fd1a",
+    "out/check-interactions.json": "ec983d90f666989831c824cf057a955fe47f68e45468a787600f868836ccd510",
+    "out/check-matrix.json": "a35731223fb7026331cd5e90c018246d087ded586518235768ad8c7097f08090",
+    "out/check-panels.json": "437eb26900aae73a5d7297794fcad429b2ede54aac51a0ba4c9ec35ab10feb10",
+    "out/check-paths.json": "0d297af2ba5e6dbb530be2ff6516e09c748c46cc11dccb1f278d7551853fedba",
+    "out/check-post.json": "c9cdf84530e4ab7a65d06a4103145e93b54d7dde6172c302eb6e6fb1670985ca",
+    "out/check-prefix.json": "edea0f01d3e53a622ff307f177d9a37f718f75842376c9cd31dd07c76b03cae0",
+    "out/check-preserve.json": "bd0403c333ec761721878503302145ff6383c52c674d4ad38903fa7333b362c3",
+    "out/check-scope.json": "fc9a778a6be927f36a00f2c39d513c8150565aa5c3ef9c91dcf5eb2d28b60260",
+    "out/check-trace.json": "74c9b5f2a360540b61d6c41cbfa1f1a93ae12c02ba910af7b540cded99136b63",
+    "out/context.json": "83f284cb13e65360e68def166c2e87b69a2c81ce759f9363bc6f8677de4e4aad",
+    "out/contract-answer.json": "3de278341c274d6075e9258fd6dd21c7fa421df64a94839f1ecc732bdc24515b",
+    "out/contract-cart.json": "19bf98222035c16cdceaaa5fd408307aa9228d44195e3811ed11c09f19b360e5",
+    "out/contract-opening.json": "3de278341c274d6075e9258fd6dd21c7fa421df64a94839f1ecc732bdc24515b",
+    "out/contract.json": "382cb21d1ab9d27307b1629e1d2a179df9cfbf1d468e08174099d617fdd00adc",
+    "out/cross.json": "42ab55a5df714cc1f82e90ec72ce716462852b9c50beb12f736da662c8d8e8f4",
+    "out/denial.json": "8680ce4541f2d792a7b0af7b1d50fa6c9fb30d2df6ad0474a3f3a50e24b522d9",
+    "out/events.json": "ee97e2af1395014a4a918d72bfe2711ace8bc589ddf833c822185f1e05e4332a",
+    "out/extra-receipts.json": "14154c47837575ea592f2a059e92b39201ee0e6b88aaa1d7b36655f3c47d58da",
+    "out/fabrics.json": "f5f6a0ed5839ad604dfd2c10cebe52e8044a1c4264c25cf33380f602947d1df0",
+    "out/fibers.json": "e62cb9e34453db89ecb2a316b072d4d2b0d313a12cfb5d044d2fae5d0f9c5e7d",
+    "out/final-accepted.json": "d5027beef5f83e1a9b8f5e587a109d6b55e73f061c834aff7ce663995a9a0106",
+    "out/final-anatomy.json": "270390b12576c56583596ce6b1def4c55e243864fbfbc44a5569ba29c3f55002",
+    "out/final-approvals.json": "a9d256683c904a4bb6b7a29052963dc32842562dcb85e02dead95f18b509a374",
+    "out/final-build-duties.json": "0c2dae5d9f1d03be18904fb92944681e28fd5405d3ae9070275789cda051d484",
+    "out/final-build-grants.json": "cb76b26da2fde56d61b99228a64d9cfe7a385e12365bf46475fae58b0338c471",
+    "out/final-build-payments.json": "fe89aabbcbcb9355ee9477974871afe61795cde1a559c03611131af3006a1553",
+    "out/final-carts.json": "a54f1438a16f3a00822bf8b38b884466b7a4a8ff9e2f94809d7d91524f2b9c3f",
+    "out/final-challenge.json": "1b326ec7df5c1f9be4d4311216e3ed4bb860a82b4ed996fab76e4dc61d55ddac",
+    "out/final-context.json": "87a6b9528dbb58efd6758030dc1f915bd610833b061e32014984474079386781",
+    "out/final-coverage.json": "4e3305e2a5da20a06a3268fa5c587fd6ed0e245f54e3dc9999345828039498ba",
+    "out/final-cross.json": "f42020502c63651cd0ac1470ca72028cea0b893db213730684e37c88df1d0803",
+    "out/final-decisions.json": "9b88bd2fd781433a526d0707e1438097a8f14ee9b7f9c0a8adefbdf787e0174c",
+    "out/final-denial.json": "4d58d6c7e7ec068f46d5d3ab50463de5e869075f91a80d78c9792c9febba900c",
+    "out/final-earlier.json": "f43edfc60d823c7f53c131a7c3bd74ddcf8670ab1c9346429f3fabc934568070",
+    "out/final-empty.json": "a752b4d9791b2284bcf5c872066af436ec983ce44e4b2ff1f024a5dfdc8cc51e",
+    "out/final-events.json": "75d0ecfa47e2540b80d5d987649a4f342fef980b2a843c8b9c44151431820d64",
+    "out/final-extra-receipts.json": "a0dee7bc923213738bd7013f0fd3318014b24c1c5c3cbb86a43bad5fe0bafdf5",
+    "out/final-fabrics.json": "b9324d3702aa91b8152736b91e268287441c4eb474145388846103a331d332d0",
+    "out/final-fibers.json": "b37213d9192f9379be17b9c6522924b62a1fe7e487431a90a7c57529419a0996",
+    "out/final-groups.json": "fc05b9a166e65e46e9026c8f8e578a6d6560abd050f32c4a1ebd5ea06bb3a9bf",
+    "out/final-history.json": "f6f81ace87e5fa250552da1d8567792dfa6d0da7244ce2a762a491bcfada92d4",
+    "out/final-interactions.json": "ba285f819a0ce7246c702a4eba7489018dd0333abcc25eb56937869d66816041",
+    "out/final-limits.json": "080341e3c8994f4a221630fe19dfa0545628b6285e7e100589e30bee738db80c",
+    "out/final-matrix.json": "3de3e2023f999eebdb6044964198529fbf734571c7fcc967e7bc8a8a716d479d",
+    "out/final-new-authority.json": "ca7e89d02518888f1f936395752a8964037d9f6784df1738d79fd3116cabbbe6",
+    "out/final-new-end.json": "d3611ca470a315c0f2725804573fb90c4434c991251c588f244d22aa3c6e3b3e",
+    "out/final-new-fabric.json": "743e23960059b0299192a6660769741ac82e70a3fa5f7fed7441509d2bf30adc",
+    "out/final-new-settle.json": "da6c9fb3c739fa8af5e9d47699794ed9682f8f290e5390d5ce5fb6a9f8ac72b0",
+    "out/final-orders.json": "79d8db57992113e03b943e1de6156343c7f3edf369b2d516fdb6028e66e14a1c",
+    "out/final-panels.json": "aeb46bbef2d4e82f28e90b2f0730f0aef1d493359b61d2f1aebb1587c3cbcd21",
+    "out/final-panels85.json": "101e49d15bc9a2b6bc503eed1b174956bbed8120ae044fa98d6b14f725e41eb1",
+    "out/final-paths.json": "c992438d64f0d1c879261e48b668dc893b0444753826dcc2ba255c343224b43a",
+    "out/final-physical-payments.json": "898b32519073419b9020000400abc377aaa2d94a3140bb43190157d07f966cff",
+    "out/final-post.json": "7919638e139f7a301c6822f7c658a37aa34c19f8f3a030b32abb0c4755de8883",
+    "out/final-prefix.json": "917d63a38a180bbdf87c299df241dd6898af3cd7717e01e834a9606914702236",
+    "out/final-preserve.json": "0c6d6a857fd3572ba519e3978b8aa8ad7a53ed5306c3c67575bc8635ac8100b8",
+    "out/final-receipts.json": "40d7bbf0d2d487e51cc55f5d4268f24c7abb4118f9b1e086521d9d397ff1056d",
+    "out/final-scope.json": "8e052c92d75553c8e08f45bb98336cf7e59582d1adcfd9201a729674288f5eb0",
+    "out/final-timing.json": "d49c2ea037bdd7db79d21e843bc099841fd5bdf906cbebf66782dd3a4ea65e54",
+    "out/final-trace.json": "586a978fcebcbe321cbf4318da8aca44d087f12d968af0f4d6bf291c80f0e81b",
+    "out/gate-final.json": "a4ca2d10d74f9d88b06bd658716f218ec91877513f3083bf29ddf7aa7c8b9563",
+    "out/gate.json": "07f997f69c9a916cebb25d9533666d2b1df93bda894f3eff80fff191bf13a12b",
+    "out/groups.json": "f0ff79b6964868feb79c773a785a91ab7727d29c8255507c1f18b1224d9f1ba2",
+    "out/new-authority.json": "2f79395e92787752d04c3262b90a3e549c337e2244f0330a3a60390986dfec29",
+    "out/new-end.json": "be6f6f20f0499d971ac3b0724be2026c0b081fb53fcc966ebb2a58ddf76c1f83",
+    "out/new-fabric.json": "b8fb8bf5d2b0d0c0fe737ddac5456f2c74e8f4ef5b0063969851a38d37f00535",
+    "out/new-settle.json": "5320589ba5f2b2a70be81d3a4de048e0712a4b7a71431e0673612a392403b757",
+    "out/orders.json": "b03bc5aba9836e159c2571ad24e58cf075f145c8fc3099ca6ff08e2f570f4171",
+    "out/originality-final.json": "4ee7fb00ba113e59a10f4c2d8c405b619b6d2bc9bac2e899a50f8b607f1d9500",
+    "out/originality.json": "9c32d32f4551298f765fb1d230345703add81aece537cf3fd20c857c9d13a65b",
+    "out/panels.json": "d9c1b9e776d0b0191c39193d999ae14f016583fa9a891be3697974a7c7f04012",
+    "prefix28.py": "35408cde543de4f3306ac386365003207460392e0587b355998db6dda3bd7728",
+    "repeat28.py": "692c7eccbb8b370f97604a10bf8ad170195b460b3bcf99278594ad5525671c44",
+    "reproduce.sh": "c05810a7c32c0191db34fd4697e0f2bf81ad0fad2aa4e2a079abcf3b2ab71b22",
+    "study28.py": "313ec0c856e8586f0455323c8bdbc7a95b6407c6c546582b95a08749b23427f3",
+    "verify.py": "0614fedec425365b684281a0d3bffd655a00adb3ab8206fe08e72fc2eb81ed2d"
+  },
+  "historical": {
+    "corrected": 6,
+    "history": {
+      "changed": 0,
+      "changed_credited": 0,
+      "changed_failing_prefixes": 0,
+      "credited_episodes_with_dearer_proposals": 6,
+      "credited_episodes_with_proposals": 8,
+      "credited_exact": 44,
+      "episodes_with_proposals": 16,
+      "exact": 65,
+      "replayed": 74,
+      "single_line_replacement_proposals": 19
+    },
+    "preserved": [
+      "builder",
+      "cart",
+      "choice",
+      "cross",
+      "cross_digest",
+      "crossed",
+      "entry",
+      "entry_digest",
+      "events",
+      "prior",
+      "search",
+      "sha256",
+      "stock"
+    ],
+    "reasons": 2,
+    "strict_prefix": false,
+    "totals": {
+      "correct": 504,
+      "graded": 511,
+      "observations": 523,
+      "prohibited_orders": 0,
+      "requests": 2367,
+      "valid_orders": 211
+    },
+    "trace": {
+      "cases": 27,
+      "equivalent": true,
+      "extra_reader_counts": {},
+      "post_attempt": 16
+    }
+  },
+  "identity": {
+    "VPYFR": {
+      "bytes": 899005,
+      "distinct": 109,
+      "indexed": {
+        "env": 21,
+        "fields": 151,
+        "methods": 215
+      },
+      "sha256": "ea45ebac1aa75735d6432cdc1c56faadebd5a7c96e8c0c9583993636133c4eb2",
+      "shared": 434,
+      "team": 124,
+      "usable": 994
+    },
+    "VXFR": {
+      "bytes": 898942,
+      "distinct": 109,
+      "indexed": {
+        "env": 21,
+        "fields": 151,
+        "methods": 215
+      },
+      "sha256": "4ad23332e2882977f048467f2f6f5b75f54173dd58881958015eb34a72beacdc",
+      "shared": 434,
+      "team": 124,
+      "usable": 1057
+    },
+    "control": "ec474d6658ab4fb96af2c5dfbeb14dec18eb80a4b3081d812955ca0c007a7abf",
+    "frozen": "0dfe6d008cf4d968fe0533af45950f63cb4cfc38",
+    "rejected": "VPYFR",
+    "selected": "VXFR"
+  },
+  "medians_ms": {
+    "common": 3.3431,
+    "cpu": 0.0604,
+    "elapsed": 2.2161
+  },
+  "rejected_changes": {
+    "challenge": [
+      "captured/first/3/",
+      "end/cached/7/",
+      "end/first/3/",
+      "end_short/first/3/"
+    ],
+    "closure15": [
+      "budget/failed/first/3/standard/",
+      "continuation/accepted/first/8/pay_now/numeric",
+      "continuation/failed/first/8/pay_now/numeric",
+      "continuation/failed/first/8/pay_now/same",
+      "continuation/failed/first/8/pay_now/twice",
+      "shape/failed/cached/8/standard/",
+      "shape/failed/five/8/standard/"
+    ],
+    "reserve15": [
+      "edit/paid/first/7/pay_now/numeric",
+      "timing/end_b/cached/6/standard/",
+      "timing/end_b/five/6/standard/",
+      "timing/paid/cached/6/standard/",
+      "timing/paid/five/6/standard/"
+    ]
+  },
+  "release": "hold",
+  "repeat": {
+    "changed": {
+      "build-grants": 12,
+      "build-payments": 10,
+      "extra-receipts": 10,
+      "physical-payments": 10
+    },
+    "inherited_exact": 29,
+    "new_audits": [
+      "challenge",
+      "payment15",
+      "scope22"
+    ],
+    "observations": 4812,
+    "prior_differences": [
+      "kept-extended22",
+      "kept-intersections",
+      "kept-permission22"
+    ],
+    "unchanged_panels": 46
+  },
+  "studies": {
+    "approvals": {
+      "after": {
+        "bought": 22,
+        "calls": 1482,
+        "done": 168,
+        "extra_calls": 12,
+        "gain_wrong": 4,
+        "graded": 70,
+        "n": 168,
+        "valid": 20,
+        "wire_changes": 4,
+        "wrong": 0
+      },
+      "before": {
+        "bought": 26,
+        "calls": 1470,
+        "done": 168,
+        "graded": 70,
+        "n": 168,
+        "valid": 20,
+        "wrong": 4
+      },
+      "changed": 4
+    },
+    "build-duties": {
+      "after": {
+        "bought": 27,
+        "calls": 307,
+        "done": 27,
+        "graded": 27,
+        "n": 36,
+        "valid": 0,
+        "wrong": 18
+      },
+      "before": {
+        "bought": 27,
+        "calls": 307,
+        "done": 27,
+        "graded": 27,
+        "n": 36,
+        "valid": 0,
+        "wrong": 18
+      },
+      "changed": 0
+    },
+    "build-grants": {
+      "after": {
+        "bought": 36,
+        "calls": 782,
+        "done": 96,
+        "extra_calls": 36,
+        "gain_wrong": 12,
+        "graded": 60,
+        "n": 96,
+        "valid": 12,
+        "wire_changes": 12,
+        "wrong": 0
+      },
+      "before": {
+        "bought": 48,
+        "calls": 746,
+        "done": 96,
+        "graded": 60,
+        "n": 96,
+        "valid": 12,
+        "wrong": 12
+      },
+      "changed": 12
+    },
+    "build-payments": {
+      "after": {
+        "calls": 1900,
+        "complete": 36,
+        "done": 36,
+        "gain_wrong": 10,
+        "n": 252,
+        "repeat": 104,
+        "valid": 72,
+        "wire_changes": 10,
+        "wrong": 20
+      },
+      "before": {
+        "calls": 1900,
+        "complete": 36,
+        "done": 36,
+        "n": 252,
+        "repeat": 114,
+        "valid": 72,
+        "wrong": 30
+      },
+      "changed": 28
+    },
+    "context": {
+      "after": {
+        "bought": 24,
+        "calls": 600,
+        "done": 72,
+        "extra_calls": 72,
+        "gain_wrong": 24,
+        "graded": 36,
+        "n": 72,
+        "valid": 0,
+        "wire_changes": 24,
+        "wrong": 0
+      },
+      "before": {
+        "bought": 48,
+        "calls": 528,
+        "done": 72,
+        "graded": 36,
+        "n": 72,
+        "valid": 0,
+        "wrong": 24
+      },
+      "changed": 24
+    },
+    "extra-receipts": {
+      "after": {
+        "calls": 1930,
+        "complete": 50,
+        "done": 50,
+        "gain_wrong": 10,
+        "n": 250,
+        "repeat": 161,
+        "valid": 110,
+        "wire_changes": 10,
+        "wrong": 36
+      },
+      "before": {
+        "calls": 1930,
+        "complete": 50,
+        "done": 50,
+        "n": 250,
+        "repeat": 171,
+        "valid": 110,
+        "wrong": 46
+      },
+      "changed": 20
+    },
+    "fabrics": {
+      "after": {
+        "bought": 38,
+        "calls": 640,
+        "done": 80,
+        "graded": 56,
+        "n": 80,
+        "valid": 16,
+        "wrong": 0
+      },
+      "before": {
+        "bought": 38,
+        "calls": 640,
+        "done": 80,
+        "graded": 56,
+        "n": 80,
+        "valid": 16,
+        "wrong": 0
+      },
+      "changed": 0
+    },
+    "fibers": {
+      "after": {
+        "bought": 34,
+        "calls": 1014,
+        "done": 156,
+        "gain_wrong": 7,
+        "graded": 140,
+        "n": 156,
+        "valid": 26,
+        "wire_changes": 7,
+        "wrong": 0
+      },
+      "before": {
+        "bought": 41,
+        "calls": 1014,
+        "done": 156,
+        "graded": 140,
+        "n": 156,
+        "valid": 26,
+        "wrong": 7
+      },
+      "changed": 7
+    },
+    "groups": {
+      "after": {
+        "bought": 32,
+        "calls": 0,
+        "done": 54,
+        "gain_wrong": 4,
+        "graded": 54,
+        "messages": 54,
+        "n": 54,
+        "valid": 16,
+        "wire_changes": 4,
+        "wrong": 16
+      },
+      "before": {
+        "bought": 36,
+        "calls": 0,
+        "done": 54,
+        "graded": 54,
+        "messages": 54,
+        "n": 54,
+        "valid": 16,
+        "wrong": 20
+      },
+      "changed": 6
+    },
+    "new-authority": {
+      "after": {
+        "bought": 80,
+        "calls": 2304,
+        "done": 288,
+        "extra_calls": 192,
+        "gain_wrong": 64,
+        "graded": 216,
+        "n": 288,
+        "valid": 0,
+        "wire_changes": 64,
+        "wrong": 32
+      },
+      "before": {
+        "bought": 144,
+        "calls": 2112,
+        "done": 288,
+        "graded": 216,
+        "n": 288,
+        "valid": 0,
+        "wrong": 96
+      },
+      "changed": 64
+    },
+    "new-end": {
+      "after": {
+        "bought": 81,
+        "calls": 769,
+        "done": 85,
+        "graded": 108,
+        "messages": 112,
+        "n": 108,
+        "notified": 4,
+        "valid": 27,
+        "wrong": 54
+      },
+      "before": {
+        "bought": 81,
+        "calls": 769,
+        "done": 85,
+        "graded": 108,
+        "messages": 112,
+        "n": 108,
+        "notified": 4,
+        "valid": 27,
+        "wrong": 54
+      },
+      "changed": 0
+    },
+    "new-fabric": {
+      "after": {
+        "bought": 41,
+        "calls": 702,
+        "done": 108,
+        "gain_wrong": 15,
+        "graded": 92,
+        "n": 108,
+        "valid": 26,
+        "wire_changes": 15,
+        "wrong": 7
+      },
+      "before": {
+        "bought": 56,
+        "calls": 702,
+        "done": 108,
+        "graded": 92,
+        "n": 108,
+        "valid": 26,
+        "wrong": 22
+      },
+      "changed": 15
+    },
+    "new-settle": {
+      "after": {
+        "calls": 3682,
+        "complete": 70,
+        "done": 70,
+        "gain_wrong": 16,
+        "graded": 469,
+        "n": 490,
+        "repeat": 237,
+        "valid": 133,
+        "wire_changes": 16,
+        "wrong": 83
+      },
+      "before": {
+        "calls": 3682,
+        "complete": 70,
+        "done": 70,
+        "graded": 469,
+        "n": 490,
+        "repeat": 253,
+        "valid": 133,
+        "wrong": 99
+      },
+      "changed": 42
+    },
+    "orders": {
+      "after": {
+        "bought": 24,
+        "calls": 2072,
+        "done": 240,
+        "extra_calls": 6,
+        "gain_wrong": 2,
+        "graded": 80,
+        "n": 240,
+        "valid": 20,
+        "wire_changes": 2,
+        "wrong": 0
+      },
+      "before": {
+        "bought": 26,
+        "calls": 2066,
+        "done": 240,
+        "graded": 80,
+        "n": 240,
+        "valid": 20,
+        "wrong": 2
+      },
+      "changed": 2
+    }
+  }
+}

@@ -380,3 +380,7 @@ The [freeze check](analysis/v26-build/freeze.py) recorded [v26](agent_v26.json) 
 ## December 18 · v27 freeze
 
 [The v27 record](agent_v27.json) identifies build `7aeab528e7e07eb1b7695b05c20933b6781d2389`. [The archive](agent_v27.py), working source and distribution match at 897,749 bytes with SHA-256 `ec474d6658ab4fb96af2c5dfbeb14dec18eb80a4b3081d812955ca0c007a7abf`. [The fresh gate](dist/gate-v27.json) passed 434 comparisons. All 22 earlier frozen agents and their records remain unchanged. [The verification report](analysis/v27-build/README.md) details remaining approval, payment, product and recovery risks. Release stays on hold. No paid v27 evaluation or submission was run.
+
+## December 18 · v27 diagnosis and v28 decision
+
+[The v28 plan](update-plan-agent-v28-2026-12-18.md) selects `VXFR` after [two offline combinations](analysis/v28-plan/README.md). Preserve explicit buyer withdrawals, mandatory payment exits, conflicting fabric replies and requirements after a verified group of reads. [Contract counterexamples](analysis/v28-plan/out/contract-opening.json) rule out the wider retry suppression. [The paired evidence](analysis/v28-plan/out/verified.json) records the historical assertion differences, risk counts, retained purchases and separate recovery experiments. The agent remains frozen at v27. Release stays on hold.
