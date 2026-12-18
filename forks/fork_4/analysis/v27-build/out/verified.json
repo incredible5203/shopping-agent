@@ -1,0 +1,287 @@
+{
+  "cross": {
+    "held": [
+      "asked/fits/group/generic",
+      "asked/fits/group/ready",
+      "explicit/fits/group/generic",
+      "explicit/fits/group/ready"
+    ],
+    "totals": {
+      "A": {
+        "gate_requests": 36,
+        "invalid": 4,
+        "messages": 60,
+        "n": 36,
+        "orders": 12,
+        "valid": 8
+      },
+      "R": {
+        "gate_requests": 20,
+        "invalid": 0,
+        "messages": 48,
+        "n": 36,
+        "orders": 4,
+        "valid": 4
+      },
+      "base": {
+        "gate_requests": 40,
+        "invalid": 4,
+        "messages": 60,
+        "n": 36,
+        "orders": 8,
+        "valid": 4
+      },
+      "source": {
+        "gate_requests": 16,
+        "invalid": 0,
+        "messages": 48,
+        "n": 36,
+        "orders": 8,
+        "valid": 8
+      }
+    }
+  },
+  "evidence": {
+    "builder.py": "1a676ffbfcec30f350872b2fa330b70524a857a7be463e434279f5eb3b537bb9",
+    "cross27.py": "41f912b0a2d865b143106f8d142102b514ea6d2f2a4b0fc99247c2599059e420",
+    "freeze.py": "31f1a4fd2817aa456978550c1d64f8a44947ee21732f382376a634719a1825aa",
+    "independent27.py": "5c2090198ba2a58897a6b5955efc1d9b6b8f89961637c9b8c4faa1e80c6b6aac",
+    "measure.py": "e31ed2f54d1812963fd74a93baff9ce79e75425e754370bae776aa1cf33b6b5b",
+    "out/build.json": "fd2974e5c77b8aa5cc1e12c06fceba48febf0d83115ef3be4d41c3de80976f6c",
+    "out/cross27.json": "62e0b2af2462b7fa75881bf30988f6950bb827ad138dc89ced531e54f98ed84f",
+    "out/distribution.json": "d5a400eabe0dd65ff98a2e1e87addc5c021b5ba825bba663c604cd254bb131aa",
+    "out/history-distribution.json": "0e8a91e4d2ca5447f0d0642dbcaeeb9c058a73ff4205ff6ff0107076c73984ee",
+    "out/history-source.json": "0e8a91e4d2ca5447f0d0642dbcaeeb9c058a73ff4205ff6ff0107076c73984ee",
+    "out/new-fibers.json": "b92b246a6eacd7195dcfe9aeeff8f4395612c9e3c4e48fe7600f9162d4416667",
+    "out/new-groups.json": "7165a3c72cee34b41353ef50edc4c37866178b2228dafa2b50b2cdc68699fc23",
+    "out/new-orders.json": "4ed61d454357e0b4c053e68d0e293a3462b174e63f3c3434e7869b4815a52608",
+    "out/originality-distribution.json": "303545467f42cb9854ded452cb541768b93dccd298fa06fd2724d042b3dfe7fb",
+    "out/originality-source.json": "303545467f42cb9854ded452cb541768b93dccd298fa06fd2724d042b3dfe7fb",
+    "out/panels-distribution.json": "23a877f0a7d9cf6a71b15e257a8e9e59c1480298066831f996635a224c6511bc",
+    "out/panels-source.json": "a2bb3c6804cf781c1fec1560b063ae0662a7f37e0368e8abce24fd995d4a4a32",
+    "out/source.json": "22b72c891fbfd36c5554e7513c78efb92a9054c4d9042cff50c21e6c51b9f61c",
+    "physical.py": "b88ec83fa6d4d2a8a364b4ed179ef8521c02f7fc7cb7bbaf39ae7438c0c2f634",
+    "retained.py": "3fb381b25872bb7349a211765735ad266c56f78c83cda24e7016a690ce45712a",
+    "verify.py": "4f8401b0ecbeb350ca6713b5251a065962fec5faa6ca9ab67e4e5416fc799d20"
+  },
+  "identity": {
+    "added": [],
+    "bytes": 897749,
+    "changed": [
+      "HrCore.check_duties",
+      "Runtime.act",
+      "_EnvLane.call"
+    ],
+    "control": "e5b523bf23afe4cea7d70ff92ae6b5a61da71b8e75876df026ed46387978a6ec",
+    "distinct_peers": 108,
+    "peer_records": 124,
+    "plan_commit": "96fef2fa80b23b6e639244da1bccf6614a3cc3ee",
+    "plan_hash": "ec474d6658ab4fb96af2c5dfbeb14dec18eb80a4b3081d812955ca0c007a7abf",
+    "reachable": [
+      1378,
+      1378
+    ],
+    "sha256": "ec474d6658ab4fb96af2c5dfbeb14dec18eb80a4b3081d812955ca0c007a7abf",
+    "shared_comparisons": 434,
+    "source_commit": "92829c12047b63fdb6674c6eeefe9b452d8cd761",
+    "usable": 2250
+  },
+  "independent": {
+    "files_equal": true,
+    "new_adverse": 0,
+    "panels": {
+      "fibers": {
+        "affected": 21,
+        "residual": [
+          "compound/agree/12",
+          "compound/novel/12",
+          "compound/plain/12",
+          "jute/novel/12",
+          "linen/novel/12",
+          "match/novel/12",
+          "other/novel/12"
+        ],
+        "v26": {
+          "added": 0,
+          "blocked": 0,
+          "calls": 1014,
+          "changed": 0,
+          "done": 156,
+          "extra": 0,
+          "gained": 0,
+          "incorrect_question": 0,
+          "lost": 0,
+          "n": 156,
+          "new_open": 0,
+          "ungraded": 0,
+          "valid": 26,
+          "wrong": 28
+        },
+        "v27": {
+          "added": 0,
+          "blocked": 21,
+          "calls": 1014,
+          "changed": 21,
+          "done": 156,
+          "extra": 0,
+          "gained": 0,
+          "incorrect_question": 0,
+          "lost": 0,
+          "n": 156,
+          "new_open": 0,
+          "ungraded": 0,
+          "valid": 26,
+          "wrong": 7
+        }
+      },
+      "groups": {
+        "affected": 12,
+        "residual": [
+          "asked/conflict/accepted",
+          "asked/conflict/bad_type",
+          "asked/conflict/extra_key",
+          "asked/conflict/missing_marker",
+          "asked/conflict/replayed",
+          "asked/missing/accepted",
+          "asked/missing/bad_type",
+          "asked/missing/extra_key",
+          "asked/missing/missing_marker",
+          "asked/missing/replayed",
+          "explicit/conflict/accepted",
+          "explicit/conflict/bad_type",
+          "explicit/conflict/extra_key",
+          "explicit/conflict/missing_marker",
+          "explicit/conflict/replayed",
+          "explicit/missing/accepted",
+          "explicit/missing/bad_type",
+          "explicit/missing/extra_key",
+          "explicit/missing/missing_marker",
+          "explicit/missing/replayed"
+        ],
+        "v26": {
+          "added": 0,
+          "blocked": 0,
+          "calls": 0,
+          "changed": 0,
+          "done": 54,
+          "extra": 0,
+          "gained": 0,
+          "incorrect_question": 0,
+          "lost": 0,
+          "n": 54,
+          "new_open": 0,
+          "ungraded": 0,
+          "valid": 16,
+          "wrong": 28
+        },
+        "v27": {
+          "added": 0,
+          "blocked": 8,
+          "calls": 0,
+          "changed": 8,
+          "done": 54,
+          "extra": 0,
+          "gained": 0,
+          "incorrect_question": 0,
+          "lost": 0,
+          "n": 54,
+          "new_open": 0,
+          "ungraded": 0,
+          "valid": 16,
+          "wrong": 20
+        }
+      },
+      "orders": {
+        "affected": 80,
+        "residual": [
+          "guard/mixed/3",
+          "guard/mixed/7"
+        ],
+        "v26": {
+          "added": 0,
+          "blocked": 0,
+          "calls": 2130,
+          "changed": 0,
+          "done": 240,
+          "extra": 0,
+          "gained": 0,
+          "incorrect_question": 0,
+          "lost": 0,
+          "n": 240,
+          "new_open": 0,
+          "ungraded": 0,
+          "valid": 4,
+          "wrong": 2
+        },
+        "v27": {
+          "added": 0,
+          "blocked": 0,
+          "calls": 2066,
+          "changed": 80,
+          "done": 240,
+          "extra": 0,
+          "gained": 16,
+          "incorrect_question": 0,
+          "lost": 0,
+          "n": 240,
+          "new_open": 0,
+          "ungraded": 16,
+          "valid": 20,
+          "wrong": 2
+        }
+      }
+    }
+  },
+  "planned": {
+    "additional_jobs": 3,
+    "closures": 578,
+    "decline_prefixes": 88,
+    "planned_jobs": 103,
+    "reserves": 226,
+    "submitted_after": 0,
+    "submitted_before": 5,
+    "supported": 283
+  },
+  "release": "hold",
+  "retained": {
+    "history": {
+      "changed": 0,
+      "changed_credited": 0,
+      "changed_failing_prefixes": 0,
+      "credited_episodes_with_dearer_proposals": 6,
+      "credited_episodes_with_proposals": 8,
+      "credited_exact": 44,
+      "episodes_with_proposals": 16,
+      "exact": 65,
+      "replayed": 74,
+      "single_line_replacement_proposals": 19
+    },
+    "panels_per_file": 106,
+    "times_ms": {
+      "distribution": {
+        "cpu": -0.4999,
+        "elapsed": 0.1117,
+        "limits": 2.1004
+      },
+      "source": {
+        "cpu": 0.0328,
+        "elapsed": -1.5072,
+        "limits": 0.4882
+      }
+    },
+    "totals": {
+      "correct": 504,
+      "graded": 511,
+      "observations": 523,
+      "prohibited_orders": 0,
+      "requests": 2367,
+      "valid_orders": 211
+    },
+    "trace": {
+      "cases": 27,
+      "equivalent": true,
+      "extra_reader_counts": {},
+      "post_attempt": 16
+    }
+  }
+}

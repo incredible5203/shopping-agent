@@ -372,3 +372,7 @@ The [freeze check](analysis/v26-build/freeze.py) recorded [v26](agent_v26.json) 
 ## December 18 · v26 failure analysis and v27 decision
 
 [The v27 plan](update-plan-agent-v27-2026-12-18.md) selects `RAF` for implementation after [103 offline comparisons](analysis/v27-plan/out/verified.json). It isolates rejected read groups, purchase questions and single-contact fabric replies. [The paid task breakdown](analysis/v27-plan/out/summary27.json) and [reproduction guide](analysis/v27-plan/README.md) distinguish observed failures from controlled branches. Keep expanded withdrawal handling separate after [two historical digest differences](analysis/v27-plan/out/prefix27.json). Automatic substitution and filling remain deferred. v26 stays frozen and release remains on hold.
+
+## December 18 · v27 implementation
+
+[The physical v27 build](analysis/v27-build/README.md) implements the [RAF decision](update-plan-agent-v27-2026-12-18.md) at 897,749 bytes. It preserves product requirements after one rejected group of reads, clarifies selected approval questions and checks conflicting fabric replies. [The audit](analysis/v27-build/out/verified.json) compares both physical files, 106 checks per file and 486 further scripted observations. Accepted groups, combined approval and ending duties, some interview answers, repeat payment and recovery after blocked orders remain open. Release stays on hold. No new paid run or submission.
