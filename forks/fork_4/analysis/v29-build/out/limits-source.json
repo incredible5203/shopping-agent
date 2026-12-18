@@ -1,0 +1,105 @@
+{
+  "file": "source",
+  "result": {
+    "median_ms": 3.9926,
+    "needs_review": false,
+    "paired_mean_delta_ms_per_case": [
+      -9.6072,
+      17.6285,
+      10.2958,
+      7.8369,
+      3.9926,
+      0.3638,
+      -9.2354
+    ],
+    "results": {
+      "disabled": {
+        "arms": {
+          "TAKLBNR": {
+            "contacts": 24,
+            "episodes": 24,
+            "paid": 12,
+            "peak_micros": 1050,
+            "post_answer_calls": 0,
+            "requests": 168
+          },
+          "v6": {
+            "contacts": 24,
+            "episodes": 24,
+            "paid": 6,
+            "peak_micros": 1050,
+            "post_answer_calls": 0,
+            "requests": 168
+          }
+        },
+        "changed": [
+          "cheaper_than_ceiling/4",
+          "only_one/4",
+          "receipt_waived/4",
+          "cheaper_than_ceiling/8",
+          "only_one/8",
+          "receipt_waived/8"
+        ]
+      },
+      "normal": {
+        "arms": {
+          "TAKLBNR": {
+            "contacts": 24,
+            "episodes": 24,
+            "paid": 12,
+            "peak_micros": 1200,
+            "post_answer_calls": 8,
+            "requests": 176
+          },
+          "v6": {
+            "contacts": 24,
+            "episodes": 24,
+            "paid": 6,
+            "peak_micros": 1200,
+            "post_answer_calls": 12,
+            "requests": 180
+          }
+        },
+        "changed": [
+          "cheaper_than_ceiling/4",
+          "only_one/4",
+          "receipt_waived/4",
+          "cheaper_than_ceiling/8",
+          "only_one/8",
+          "receipt_waived/8"
+        ]
+      },
+      "spent": {
+        "arms": {
+          "TAKLBNR": {
+            "contacts": 24,
+            "episodes": 24,
+            "paid": 12,
+            "peak_micros": 48855,
+            "post_answer_calls": 0,
+            "requests": 168
+          },
+          "v6": {
+            "contacts": 24,
+            "episodes": 24,
+            "paid": 6,
+            "peak_micros": 48855,
+            "post_answer_calls": 0,
+            "requests": 168
+          }
+        },
+        "changed": [
+          "cheaper_than_ceiling/4",
+          "only_one/4",
+          "receipt_waived/4",
+          "cheaper_than_ceiling/8",
+          "only_one/8",
+          "receipt_waived/8"
+        ]
+      }
+    },
+    "sha256": "fa4496553bf241d0c21c2691178f5d75bb81fd8a9f1474813aad7f998cd6d6f9"
+  },
+  "sha256": "fa4496553bf241d0c21c2691178f5d75bb81fd8a9f1474813aad7f998cd6d6f9",
+  "test": "limits"
+}

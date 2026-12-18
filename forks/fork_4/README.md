@@ -392,3 +392,7 @@ The [freeze check](analysis/v26-build/freeze.py) recorded [v26](agent_v26.json) 
 ## December 18 · v28 diagnosis and v29 decision
 
 [The v29 plan](update-plan-agent-v29-2026-12-18.md) selects `KVFRCAQ` at 892,000 bytes for the next implementation. Preserve explicit withdrawals, check conflicting fabrics and retain verified product and approval evidence after grouped reads. [The trial record](analysis/v29-plan/README.md) and [audit](analysis/v29-plan/out/verified.json) separate newly supported purchases from harmful exit, notice and confirmation experiments. [Recovery analysis](analysis/v29-plan/out/recovery.json) identifies omitted product attributes and the limits of additional comparisons. Payment policy, ending automation and cart mutation stay separate. v28 remains frozen and release stays on hold.
+
+## December 18 · v29 implementation and physical checks
+
+[The v29 build](analysis/v29-build/README.md) implements the [KVFRCAQ decision](update-plan-agent-v29-2026-12-18.md) at 892,000 bytes. It honors additional withdrawals, rejects further conflicting fabric choices, preserves product terms through verified consecutive groups and recovers a limited class of valid approvals. [The audit](analysis/v29-build/out/verified.json) covers the working source and distribution separately, plus 858 new scripted observations. Simultaneous ending duties, ambiguous payment status, incomplete product information and purchase recovery remain open. No new paid evaluation or submission. Release stays on hold.
