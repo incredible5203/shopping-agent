@@ -301,3 +301,11 @@ The distribution reproduces the selected 2,612 paired outcomes. In the 540 compl
 ## Submitted v14 · 2026-12-18
 
 The operator submitted [v14](agent_v14.py) as [`jasmine` v1 on `ridge/hot1`](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md). ORO accepted version [`06b25812-331d-7e61-8000-3d6eb3179e6f`](https://api.oroagents.com/v1/public/agent-versions/06b25812-331d-7e61-8000-3d6eb3179e6f/status) on 18 December at 18:53:23 UTC. The receipt confirms OpenRouter as connected and default. The next submission time reported for the hotkey was 19 December at 12:53:24 UTC. Both [qualifying runs](https://api.oroagents.com/v1/public/agent-versions/06b25812-331d-7e61-8000-3d6eb3179e6f/runs) succeeded with 0.9333 and 0.8000. ORO reported a final qualifying score of 0.8667 and active qualifier status at 18:55:39 UTC. The [version record](agent_v14.json) preserves the state at freeze.
+
+## Submitted v14 review and v15 decision · 18 December 2026
+
+[Decision, causes and rollback](update-plan-agent-v15-Codex-2026-12-18.md) · [Investigation](analysis/v15-plan/README.md) · [All 60 public episodes](analysis/v15-plan/episodes.csv) · [Paired store actions](analysis/v15-plan/effects.csv) · [Verifier](analysis/v15-plan/verify15.py)
+
+Jasmine passed 52 of 60 qualifying executions. Of 30 tasks, 23 passed twice, six split and one failed twice. Five failures ended with a purchase and three with a refusal. Public feedback omits the original request. The recorded runs contained no main-race score.
+
+Select two changes for v15. Preserve the meaning of later answers together with a check for conflicting category evidence. Independently keep search tokens and query results distinct even when first pages coincide. In 47 targeted purchase histories the combined experiment preserves 19 correct endings and recovers 26, with two avoidable refusals remaining. In seven additional stores it recovers three purchases only with a detail read. It retains all 2,612 existing stress outcomes. Reject broader price exceptions, unconditional repetition bans and changes to approval or settlement authority. The four-method experiment runs in memory. V14 remains frozen and submitted. No new paid run or submission was made.
