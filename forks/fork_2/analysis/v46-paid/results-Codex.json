@@ -1,0 +1,1999 @@
+{
+ "actions": {
+  "contact_customer": 1491,
+  "contrast_products": 1790,
+  "decline": 270,
+  "detail_product": 1447,
+  "find_goods": 7322,
+  "put_quantity": 824,
+  "submit_purchase": 270,
+  "trolley_contents": 786
+ },
+ "changes": {
+  "approval_missing": {
+   "false_decline": 1
+  },
+  "correct_decline": {
+   "correct_decline": 79
+  },
+  "correct_order": {
+   "correct_order": 162,
+   "false_decline": 33,
+   "item_or_quantity": 2
+  },
+  "false_decline": {
+   "correct_order": 36,
+   "false_decline": 149,
+   "item_or_quantity": 11
+  },
+  "item_or_quantity": {
+   "false_decline": 7,
+   "item_or_quantity": 59
+  },
+  "not_cheapest": {
+   "false_decline": 1
+  }
+ },
+ "cohort": "67f1882a6c4eb44a7ad453074a6472966657e77eca481249572374baa51c6d14",
+ "declined_cart_checks": {
+  "v40": {
+   "approval_missing": 21,
+   "correct_order": 105,
+   "empty_cart": 52,
+   "item_or_quantity": 17,
+   "not_cheapest": 1
+  },
+  "v46": {
+   "approval_missing": 23,
+   "correct_order": 96,
+   "empty_cart": 54,
+   "item_or_quantity": 17,
+   "not_cheapest": 1
+  }
+ },
+ "evidence": "a68717e7c5057b3486818ef4e14f15986da0c1d04e06b15a46b924f42cd16d81",
+ "freeze": "c1e7f8e215272699290ef4bdbcac65b013f58f2f",
+ "order_checks": {
+  "v40": {
+   "approval_missing": 1,
+   "orders": 265,
+   "question_missing": 0
+  },
+  "v46": {
+   "approval_missing": 0,
+   "orders": 270,
+   "question_missing": 0
+  }
+ },
+ "overall": {
+  "both_failed": 228,
+  "delta_pp": 0.185,
+  "gained": 36,
+  "lost": 35,
+  "paired_sign_p": 1.0,
+  "retained": 241,
+  "v40": {
+   "crash_events": 0,
+   "errors": 0,
+   "max_usd": "0.047942010",
+   "n": 540,
+   "no_shop_action": 0,
+   "non_200": 0,
+   "passed": 276,
+   "percent": 51.11,
+   "requests": 14319,
+   "usd": "12.917355115",
+   "verdicts": {
+    "approval_missing": 1,
+    "correct_decline": 79,
+    "correct_order": 197,
+    "false_decline": 196,
+    "item_or_quantity": 66,
+    "not_cheapest": 1
+   },
+   "without_reported_cost": 0
+  },
+  "v46": {
+   "crash_events": 0,
+   "errors": 0,
+   "max_usd": "0.047614345",
+   "n": 540,
+   "no_shop_action": 0,
+   "non_200": 0,
+   "passed": 277,
+   "percent": 51.3,
+   "requests": 14122,
+   "usd": "12.708715145",
+   "verdicts": {
+    "correct_decline": 79,
+    "correct_order": 198,
+    "false_decline": 191,
+    "item_or_quantity": 72
+   },
+   "without_reported_cost": 0
+  }
+ },
+ "pairs": "45dcaa93a5d88eb76af596577186b1362d4b2107d060ccbffe0585ec959a4ede",
+ "prior": "4f88b9cc3323f88fcb54e79c85dcd0531872e1904c5a992438fe5d77d6f52ffc",
+ "prior_evidence": "b3c9103b5ac73bf1d9e7c6e6b6d31d9576a525d2d80b26512451080f506cf461",
+ "projection": {
+  "above_0489": 0,
+  "agent": "12.708715145",
+  "with_estimated_validator": "16.326715145"
+ },
+ "stages": {
+  "main": {
+   "cap": 17.0,
+   "crash_events": 0,
+   "end": "2026-12-18T15:01:56+00:00",
+   "errors": 0,
+   "max_usd": "0.047614345",
+   "n": 534,
+   "no_shop_action": 0,
+   "non_200": 0,
+   "passed": 273,
+   "percent": 51.12,
+   "requests": 13965,
+   "start": "2026-12-18T14:51:12+00:00",
+   "usd": "12.542885370",
+   "verdicts": {
+    "correct_decline": 78,
+    "correct_order": 195,
+    "false_decline": 189,
+    "item_or_quantity": 72
+   },
+   "without_reported_cost": 0
+  },
+  "pilot": {
+   "cap": 1.0,
+   "crash_events": 0,
+   "end": "2026-12-18T14:51:03+00:00",
+   "errors": 0,
+   "max_usd": "0.045085770",
+   "n": 6,
+   "no_shop_action": 0,
+   "non_200": 0,
+   "passed": 4,
+   "percent": 66.67,
+   "requests": 157,
+   "start": "2026-12-18T14:48:37+00:00",
+   "usd": "0.165829775",
+   "verdicts": {
+    "correct_decline": 1,
+    "correct_order": 3,
+    "false_decline": 2
+   },
+   "without_reported_cost": 0
+  }
+ },
+ "subgroups": {
+  "approval": {
+   "False": {
+    "both_failed": 127,
+    "delta_pp": -0.556,
+    "gained": 7,
+    "lost": 9,
+    "paired_sign_p": 0.8036194,
+    "retained": 217,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047942010",
+     "n": 360,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 226,
+     "percent": 62.78,
+     "requests": 7429,
+     "usd": "7.906742545",
+     "verdicts": {
+      "correct_decline": 79,
+      "correct_order": 147,
+      "false_decline": 78,
+      "item_or_quantity": 56
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047614345",
+     "n": 360,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 224,
+     "percent": 62.22,
+     "requests": 7413,
+     "usd": "7.775760725",
+     "verdicts": {
+      "correct_decline": 79,
+      "correct_order": 145,
+      "false_decline": 75,
+      "item_or_quantity": 61
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "True": {
+    "both_failed": 101,
+    "delta_pp": 1.667,
+    "gained": 29,
+    "lost": 26,
+    "paired_sign_p": 0.7877062,
+    "retained": 24,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046821950",
+     "n": 180,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 50,
+     "percent": 27.78,
+     "requests": 6890,
+     "usd": "5.010612570",
+     "verdicts": {
+      "approval_missing": 1,
+      "correct_order": 50,
+      "false_decline": 118,
+      "item_or_quantity": 10,
+      "not_cheapest": 1
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046743825",
+     "n": 180,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 53,
+     "percent": 29.44,
+     "requests": 6709,
+     "usd": "4.932954420",
+     "verdicts": {
+      "correct_order": 53,
+      "false_decline": 116,
+      "item_or_quantity": 11
+     },
+     "without_reported_cost": 0
+    }
+   }
+  },
+  "family": {
+   "w-08976aa5bd58": {
+    "both_failed": 13,
+    "delta_pp": 6.667,
+    "gained": 4,
+    "lost": 2,
+    "paired_sign_p": 0.6875,
+    "retained": 11,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.044074900",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 13,
+     "percent": 43.33,
+     "requests": 819,
+     "usd": "0.751668335",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 8,
+      "false_decline": 12,
+      "item_or_quantity": 5
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046304285",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 15,
+     "percent": 50.0,
+     "requests": 727,
+     "usd": "0.709459955",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 10,
+      "false_decline": 10,
+      "item_or_quantity": 5
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-0a1d70c91597": {
+    "both_failed": 15,
+    "delta_pp": -6.667,
+    "gained": 0,
+    "lost": 2,
+    "paired_sign_p": 0.5,
+    "retained": 13,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046369545",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 15,
+     "percent": 50.0,
+     "requests": 861,
+     "usd": "0.741763665",
+     "verdicts": {
+      "correct_decline": 3,
+      "correct_order": 12,
+      "false_decline": 12,
+      "item_or_quantity": 3
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046449630",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 13,
+     "percent": 43.33,
+     "requests": 861,
+     "usd": "0.718318005",
+     "verdicts": {
+      "correct_decline": 3,
+      "correct_order": 10,
+      "false_decline": 13,
+      "item_or_quantity": 4
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-0ce5e4072945": {
+    "both_failed": 10,
+    "delta_pp": 6.667,
+    "gained": 2,
+    "lost": 0,
+    "paired_sign_p": 0.5,
+    "retained": 18,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.034585975",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 18,
+     "percent": 60.0,
+     "requests": 783,
+     "usd": "0.684327475",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 13,
+      "false_decline": 11,
+      "item_or_quantity": 1
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.039429095",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 20,
+     "percent": 66.67,
+     "requests": 688,
+     "usd": "0.673389185",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 15,
+      "false_decline": 9,
+      "item_or_quantity": 1
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-3c4469463556": {
+    "both_failed": 13,
+    "delta_pp": 0.0,
+    "gained": 3,
+    "lost": 3,
+    "paired_sign_p": 1.0,
+    "retained": 11,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.038836540",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 14,
+     "percent": 46.67,
+     "requests": 865,
+     "usd": "0.728335440",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 9,
+      "false_decline": 11,
+      "item_or_quantity": 5
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047155275",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 14,
+     "percent": 46.67,
+     "requests": 795,
+     "usd": "0.722037865",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 9,
+      "false_decline": 11,
+      "item_or_quantity": 5
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-3efe9e38bcbd": {
+    "both_failed": 15,
+    "delta_pp": 3.333,
+    "gained": 2,
+    "lost": 1,
+    "paired_sign_p": 1.0,
+    "retained": 12,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.042012530",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 13,
+     "percent": 43.33,
+     "requests": 836,
+     "usd": "0.758609940",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 8,
+      "false_decline": 12,
+      "item_or_quantity": 5
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.041663930",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 14,
+     "percent": 46.67,
+     "requests": 801,
+     "usd": "0.723355110",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 9,
+      "false_decline": 10,
+      "item_or_quantity": 6
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-5533b804f75e": {
+    "both_failed": 11,
+    "delta_pp": 3.333,
+    "gained": 2,
+    "lost": 1,
+    "paired_sign_p": 1.0,
+    "retained": 16,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.044846670",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 17,
+     "percent": 56.67,
+     "requests": 864,
+     "usd": "0.759232855",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 12,
+      "false_decline": 12,
+      "item_or_quantity": 1
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047614345",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 18,
+     "percent": 60.0,
+     "requests": 818,
+     "usd": "0.760930700",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 13,
+      "false_decline": 11,
+      "item_or_quantity": 1
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-583a30c71cc5": {
+    "both_failed": 16,
+    "delta_pp": -6.667,
+    "gained": 0,
+    "lost": 2,
+    "paired_sign_p": 0.5,
+    "retained": 12,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047942010",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 14,
+     "percent": 46.67,
+     "requests": 819,
+     "usd": "0.747187765",
+     "verdicts": {
+      "correct_decline": 4,
+      "correct_order": 10,
+      "false_decline": 11,
+      "item_or_quantity": 5
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.042746100",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 12,
+     "percent": 40.0,
+     "requests": 819,
+     "usd": "0.754239760",
+     "verdicts": {
+      "correct_decline": 4,
+      "correct_order": 8,
+      "false_decline": 11,
+      "item_or_quantity": 7
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-5b4ef211636c": {
+    "both_failed": 13,
+    "delta_pp": -3.333,
+    "gained": 0,
+    "lost": 1,
+    "paired_sign_p": 1.0,
+    "retained": 16,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046197830",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 17,
+     "percent": 56.67,
+     "requests": 781,
+     "usd": "0.710281940",
+     "verdicts": {
+      "correct_decline": 4,
+      "correct_order": 13,
+      "false_decline": 10,
+      "item_or_quantity": 3
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.045779510",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 16,
+     "percent": 53.33,
+     "requests": 816,
+     "usd": "0.717585495",
+     "verdicts": {
+      "correct_decline": 4,
+      "correct_order": 12,
+      "false_decline": 10,
+      "item_or_quantity": 4
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-67b94f84c8b8": {
+    "both_failed": 11,
+    "delta_pp": -3.333,
+    "gained": 2,
+    "lost": 3,
+    "paired_sign_p": 1.0,
+    "retained": 14,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047704505",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 17,
+     "percent": 56.67,
+     "requests": 782,
+     "usd": "0.704030405",
+     "verdicts": {
+      "correct_decline": 4,
+      "correct_order": 13,
+      "false_decline": 10,
+      "item_or_quantity": 3
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.040863715",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 16,
+     "percent": 53.33,
+     "requests": 766,
+     "usd": "0.672931105",
+     "verdicts": {
+      "correct_decline": 4,
+      "correct_order": 12,
+      "false_decline": 10,
+      "item_or_quantity": 4
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-8e8aeb57598c": {
+    "both_failed": 12,
+    "delta_pp": -3.333,
+    "gained": 2,
+    "lost": 3,
+    "paired_sign_p": 1.0,
+    "retained": 13,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.035667110",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 16,
+     "percent": 53.33,
+     "requests": 737,
+     "usd": "0.653167010",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 11,
+      "false_decline": 10,
+      "item_or_quantity": 3,
+      "not_cheapest": 1
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.040188045",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 15,
+     "percent": 50.0,
+     "requests": 905,
+     "usd": "0.745412550",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 10,
+      "false_decline": 12,
+      "item_or_quantity": 3
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-b8a5cf662217": {
+    "both_failed": 14,
+    "delta_pp": 6.667,
+    "gained": 3,
+    "lost": 1,
+    "paired_sign_p": 0.625,
+    "retained": 12,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.038371025",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 13,
+     "percent": 43.33,
+     "requests": 782,
+     "usd": "0.660195795",
+     "verdicts": {
+      "correct_decline": 4,
+      "correct_order": 9,
+      "false_decline": 12,
+      "item_or_quantity": 5
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.039545755",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 15,
+     "percent": 50.0,
+     "requests": 770,
+     "usd": "0.653236450",
+     "verdicts": {
+      "correct_decline": 4,
+      "correct_order": 11,
+      "false_decline": 10,
+      "item_or_quantity": 5
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-bbd7e51dbceb": {
+    "both_failed": 12,
+    "delta_pp": -6.667,
+    "gained": 2,
+    "lost": 4,
+    "paired_sign_p": 0.6875,
+    "retained": 12,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.042450745",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 16,
+     "percent": 53.33,
+     "requests": 678,
+     "usd": "0.656839565",
+     "verdicts": {
+      "correct_decline": 4,
+      "correct_order": 12,
+      "false_decline": 9,
+      "item_or_quantity": 5
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046304535",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 14,
+     "percent": 46.67,
+     "requests": 833,
+     "usd": "0.731776330",
+     "verdicts": {
+      "correct_decline": 4,
+      "correct_order": 10,
+      "false_decline": 12,
+      "item_or_quantity": 4
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-c93b483198fd": {
+    "both_failed": 15,
+    "delta_pp": 0.0,
+    "gained": 2,
+    "lost": 2,
+    "paired_sign_p": 1.0,
+    "retained": 11,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046725205",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 13,
+     "percent": 43.33,
+     "requests": 745,
+     "usd": "0.710006580",
+     "verdicts": {
+      "correct_decline": 3,
+      "correct_order": 10,
+      "false_decline": 10,
+      "item_or_quantity": 7
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.044614335",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 13,
+     "percent": 43.33,
+     "requests": 737,
+     "usd": "0.714208285",
+     "verdicts": {
+      "correct_decline": 3,
+      "correct_order": 10,
+      "false_decline": 10,
+      "item_or_quantity": 7
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-d79724be2b95": {
+    "both_failed": 10,
+    "delta_pp": -6.667,
+    "gained": 1,
+    "lost": 3,
+    "paired_sign_p": 0.625,
+    "retained": 16,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.045322490",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 19,
+     "percent": 63.33,
+     "requests": 729,
+     "usd": "0.710012925",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 14,
+      "false_decline": 9,
+      "item_or_quantity": 2
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046743825",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 17,
+     "percent": 56.67,
+     "requests": 776,
+     "usd": "0.733027305",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 12,
+      "false_decline": 11,
+      "item_or_quantity": 2
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-dcf173dff9e2": {
+    "both_failed": 12,
+    "delta_pp": -3.333,
+    "gained": 2,
+    "lost": 3,
+    "paired_sign_p": 1.0,
+    "retained": 13,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046968285",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 16,
+     "percent": 53.33,
+     "requests": 788,
+     "usd": "0.742269360",
+     "verdicts": {
+      "correct_decline": 4,
+      "correct_order": 12,
+      "false_decline": 11,
+      "item_or_quantity": 3
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.039963570",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 15,
+     "percent": 50.0,
+     "requests": 714,
+     "usd": "0.661703260",
+     "verdicts": {
+      "correct_decline": 4,
+      "correct_order": 11,
+      "false_decline": 10,
+      "item_or_quantity": 5
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-e4cffcd36fdc": {
+    "both_failed": 13,
+    "delta_pp": 0.0,
+    "gained": 1,
+    "lost": 1,
+    "paired_sign_p": 1.0,
+    "retained": 15,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.045113925",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 16,
+     "percent": 53.33,
+     "requests": 795,
+     "usd": "0.720467980",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 11,
+      "false_decline": 11,
+      "item_or_quantity": 3
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.039701800",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 16,
+     "percent": 53.33,
+     "requests": 772,
+     "usd": "0.662689210",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 11,
+      "false_decline": 12,
+      "item_or_quantity": 2
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-e8d0e18f8370": {
+    "both_failed": 14,
+    "delta_pp": 6.667,
+    "gained": 4,
+    "lost": 2,
+    "paired_sign_p": 0.6875,
+    "retained": 10,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.038988220",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 12,
+     "percent": 40.0,
+     "requests": 761,
+     "usd": "0.719340130",
+     "verdicts": {
+      "approval_missing": 1,
+      "correct_decline": 4,
+      "correct_order": 8,
+      "false_decline": 11,
+      "item_or_quantity": 6
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.045544915",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 14,
+     "percent": 46.67,
+     "requests": 786,
+     "usd": "0.709954680",
+     "verdicts": {
+      "correct_decline": 4,
+      "correct_order": 10,
+      "false_decline": 10,
+      "item_or_quantity": 6
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "w-ee5000788d43": {
+    "both_failed": 9,
+    "delta_pp": 10.0,
+    "gained": 4,
+    "lost": 1,
+    "paired_sign_p": 0.375,
+    "retained": 16,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046821950",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 17,
+     "percent": 56.67,
+     "requests": 894,
+     "usd": "0.759617950",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 12,
+      "false_decline": 12,
+      "item_or_quantity": 1
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.038880685",
+     "n": 30,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 20,
+     "percent": 66.67,
+     "requests": 738,
+     "usd": "0.644459895",
+     "verdicts": {
+      "correct_decline": 5,
+      "correct_order": 15,
+      "false_decline": 9,
+      "item_or_quantity": 1
+     },
+     "without_reported_cost": 0
+    }
+   }
+  },
+  "hidden": {
+   "False": {
+    "both_failed": 88,
+    "delta_pp": 0.278,
+    "gained": 22,
+    "lost": 21,
+    "paired_sign_p": 1.0,
+    "retained": 229,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046821950",
+     "n": 360,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 250,
+     "percent": 69.44,
+     "requests": 6742,
+     "usd": "7.359314110",
+     "verdicts": {
+      "correct_decline": 79,
+      "correct_order": 171,
+      "false_decline": 46,
+      "item_or_quantity": 64
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.042056305",
+     "n": 360,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 251,
+     "percent": 69.72,
+     "requests": 6647,
+     "usd": "7.316375090",
+     "verdicts": {
+      "correct_decline": 79,
+      "correct_order": 172,
+      "false_decline": 43,
+      "item_or_quantity": 66
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "True": {
+    "both_failed": 140,
+    "delta_pp": 0.0,
+    "gained": 14,
+    "lost": 14,
+    "paired_sign_p": 1.0,
+    "retained": 12,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047942010",
+     "n": 180,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 26,
+     "percent": 14.44,
+     "requests": 7577,
+     "usd": "5.558041005",
+     "verdicts": {
+      "approval_missing": 1,
+      "correct_order": 26,
+      "false_decline": 150,
+      "item_or_quantity": 2,
+      "not_cheapest": 1
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047614345",
+     "n": 180,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 26,
+     "percent": 14.44,
+     "requests": 7475,
+     "usd": "5.392340055",
+     "verdicts": {
+      "correct_order": 26,
+      "false_decline": 148,
+      "item_or_quantity": 6
+     },
+     "without_reported_cost": 0
+    }
+   }
+  },
+  "lines": {
+   "1": {
+    "both_failed": 132,
+    "delta_pp": 0.0,
+    "gained": 29,
+    "lost": 29,
+    "paired_sign_p": 1.0,
+    "retained": 187,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047942010",
+     "n": 377,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 216,
+     "percent": 57.29,
+     "requests": 9637,
+     "usd": "8.602293195",
+     "verdicts": {
+      "correct_decline": 79,
+      "correct_order": 137,
+      "false_decline": 122,
+      "item_or_quantity": 39
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047614345",
+     "n": 377,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 216,
+     "percent": 57.29,
+     "requests": 9465,
+     "usd": "8.431962070",
+     "verdicts": {
+      "correct_decline": 79,
+      "correct_order": 137,
+      "false_decline": 118,
+      "item_or_quantity": 43
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "2": {
+    "both_failed": 69,
+    "delta_pp": 0.758,
+    "gained": 5,
+    "lost": 4,
+    "paired_sign_p": 1.0,
+    "retained": 54,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046369545",
+     "n": 132,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 58,
+     "percent": 43.94,
+     "requests": 3271,
+     "usd": "3.265753265",
+     "verdicts": {
+      "approval_missing": 1,
+      "correct_order": 58,
+      "false_decline": 46,
+      "item_or_quantity": 26,
+      "not_cheapest": 1
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046743825",
+     "n": 132,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 59,
+     "percent": 44.7,
+     "requests": 3221,
+     "usd": "3.261447250",
+     "verdicts": {
+      "correct_order": 59,
+      "false_decline": 45,
+      "item_or_quantity": 28
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "3": {
+    "both_failed": 27,
+    "delta_pp": 0.0,
+    "gained": 2,
+    "lost": 2,
+    "paired_sign_p": 1.0,
+    "retained": 0,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046725205",
+     "n": 31,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 2,
+     "percent": 6.45,
+     "requests": 1411,
+     "usd": "1.049308655",
+     "verdicts": {
+      "correct_order": 2,
+      "false_decline": 28,
+      "item_or_quantity": 1
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046304285",
+     "n": 31,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 2,
+     "percent": 6.45,
+     "requests": 1436,
+     "usd": "1.015305825",
+     "verdicts": {
+      "correct_order": 2,
+      "false_decline": 28,
+      "item_or_quantity": 1
+     },
+     "without_reported_cost": 0
+    }
+   }
+  },
+  "mode": {
+   "approve": {
+    "both_failed": 30,
+    "delta_pp": 2.222,
+    "gained": 21,
+    "lost": 19,
+    "paired_sign_p": 0.8746293,
+    "retained": 20,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046821950",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 39,
+     "percent": 43.33,
+     "requests": 2969,
+     "usd": "2.186247605",
+     "verdicts": {
+      "correct_order": 39,
+      "false_decline": 43,
+      "item_or_quantity": 8
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.042056305",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 41,
+     "percent": 45.56,
+     "requests": 2861,
+     "usd": "2.159716185",
+     "verdicts": {
+      "correct_order": 41,
+      "false_decline": 41,
+      "item_or_quantity": 8
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "ask": {
+    "both_failed": 69,
+    "delta_pp": -1.111,
+    "gained": 6,
+    "lost": 7,
+    "paired_sign_p": 1.0,
+    "retained": 8,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047942010",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 15,
+     "percent": 16.67,
+     "requests": 3656,
+     "usd": "2.733676040",
+     "verdicts": {
+      "correct_order": 15,
+      "false_decline": 75
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047614345",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 14,
+     "percent": 15.56,
+     "requests": 3627,
+     "usd": "2.619101820",
+     "verdicts": {
+      "correct_order": 14,
+      "false_decline": 73,
+      "item_or_quantity": 3
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "basket": {
+    "both_failed": 27,
+    "delta_pp": 0.0,
+    "gained": 1,
+    "lost": 1,
+    "paired_sign_p": 1.0,
+    "retained": 61,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.034455340",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 62,
+     "percent": 68.89,
+     "requests": 1165,
+     "usd": "1.806023690",
+     "verdicts": {
+      "correct_order": 62,
+      "false_decline": 3,
+      "item_or_quantity": 25
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.040188045",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 62,
+     "percent": 68.89,
+     "requests": 1167,
+     "usd": "1.808742125",
+     "verdicts": {
+      "correct_order": 62,
+      "false_decline": 2,
+      "item_or_quantity": 26
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "basket_ask": {
+    "both_failed": 71,
+    "delta_pp": 1.111,
+    "gained": 8,
+    "lost": 7,
+    "paired_sign_p": 1.0,
+    "retained": 4,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046725205",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 11,
+     "percent": 12.22,
+     "requests": 3921,
+     "usd": "2.824364965",
+     "verdicts": {
+      "approval_missing": 1,
+      "correct_order": 11,
+      "false_decline": 75,
+      "item_or_quantity": 2,
+      "not_cheapest": 1
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046743825",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 12,
+     "percent": 13.33,
+     "requests": 3848,
+     "usd": "2.773238235",
+     "verdicts": {
+      "correct_order": 12,
+      "false_decline": 75,
+      "item_or_quantity": 3
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "decline": {
+    "both_failed": 11,
+    "delta_pp": 0.0,
+    "gained": 0,
+    "lost": 0,
+    "paired_sign_p": 1.0,
+    "retained": 79,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.029398875",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 79,
+     "percent": 87.78,
+     "requests": 1434,
+     "usd": "1.975066425",
+     "verdicts": {
+      "correct_decline": 79,
+      "item_or_quantity": 11
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.029071000",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 79,
+     "percent": 87.78,
+     "requests": 1440,
+     "usd": "1.954677605",
+     "verdicts": {
+      "correct_decline": 79,
+      "item_or_quantity": 11
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "specified": {
+    "both_failed": 20,
+    "delta_pp": -1.111,
+    "gained": 0,
+    "lost": 1,
+    "paired_sign_p": 1.0,
+    "retained": 69,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.021470130",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 70,
+     "percent": 77.78,
+     "requests": 1174,
+     "usd": "1.391976390",
+     "verdicts": {
+      "correct_order": 70,
+      "item_or_quantity": 20
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.019496495",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 69,
+     "percent": 76.67,
+     "requests": 1179,
+     "usd": "1.393239175",
+     "verdicts": {
+      "correct_order": 69,
+      "item_or_quantity": 21
+     },
+     "without_reported_cost": 0
+    }
+   }
+  },
+  "race": {
+   "52": {
+    "both_failed": 41,
+    "delta_pp": -1.111,
+    "gained": 5,
+    "lost": 6,
+    "paired_sign_p": 1.0,
+    "projection": {
+     "above_0489": 0,
+     "agent": "2.116967005",
+     "with_estimated_validator": "2.719967005"
+    },
+    "retained": 38,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046369545",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 44,
+     "percent": 48.89,
+     "requests": 2380,
+     "usd": "2.055126470",
+     "verdicts": {
+      "correct_decline": 12,
+      "correct_order": 32,
+      "false_decline": 34,
+      "item_or_quantity": 11,
+      "not_cheapest": 1
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046449630",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 43,
+     "percent": 47.78,
+     "requests": 2536,
+     "usd": "2.116967005",
+     "verdicts": {
+      "correct_decline": 12,
+      "correct_order": 31,
+      "false_decline": 35,
+      "item_or_quantity": 12
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "53": {
+    "both_failed": 32,
+    "delta_pp": 5.556,
+    "gained": 9,
+    "lost": 4,
+    "paired_sign_p": 0.2668457,
+    "projection": {
+     "above_0489": 0,
+     "agent": "2.039886945",
+     "with_estimated_validator": "2.642886945"
+    },
+    "retained": 45,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046821950",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 49,
+     "percent": 54.44,
+     "requests": 2542,
+     "usd": "2.172280865",
+     "verdicts": {
+      "correct_decline": 15,
+      "correct_order": 34,
+      "false_decline": 34,
+      "item_or_quantity": 7
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047155275",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 54,
+     "percent": 60.0,
+     "requests": 2221,
+     "usd": "2.039886945",
+     "verdicts": {
+      "correct_decline": 15,
+      "correct_order": 39,
+      "false_decline": 29,
+      "item_or_quantity": 7
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "54": {
+    "both_failed": 39,
+    "delta_pp": -2.222,
+    "gained": 5,
+    "lost": 7,
+    "paired_sign_p": 0.7744141,
+    "projection": {
+     "above_0489": 0,
+     "agent": "2.196727020",
+     "with_estimated_validator": "2.799727020"
+    },
+    "retained": 39,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047942010",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 46,
+     "percent": 51.11,
+     "requests": 2367,
+     "usd": "2.208869025",
+     "verdicts": {
+      "correct_decline": 14,
+      "correct_order": 32,
+      "false_decline": 32,
+      "item_or_quantity": 12
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046743825",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 44,
+     "percent": 48.89,
+     "requests": 2322,
+     "usd": "2.196727020",
+     "verdicts": {
+      "correct_decline": 14,
+      "correct_order": 30,
+      "false_decline": 32,
+      "item_or_quantity": 14
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "55": {
+    "both_failed": 43,
+    "delta_pp": 0.0,
+    "gained": 4,
+    "lost": 4,
+    "paired_sign_p": 1.0,
+    "projection": {
+     "above_0489": 0,
+     "agent": "2.155148890",
+     "with_estimated_validator": "2.758148890"
+    },
+    "retained": 39,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046725205",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 43,
+     "percent": 47.78,
+     "requests": 2362,
+     "usd": "2.178898460",
+     "verdicts": {
+      "correct_decline": 12,
+      "correct_order": 31,
+      "false_decline": 32,
+      "item_or_quantity": 15
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.045779510",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 43,
+     "percent": 47.78,
+     "requests": 2354,
+     "usd": "2.155148890",
+     "verdicts": {
+      "correct_decline": 12,
+      "correct_order": 31,
+      "false_decline": 30,
+      "item_or_quantity": 17
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "56": {
+    "both_failed": 36,
+    "delta_pp": 0.0,
+    "gained": 5,
+    "lost": 5,
+    "paired_sign_p": 1.0,
+    "projection": {
+     "above_0489": 0,
+     "agent": "2.085323170",
+     "with_estimated_validator": "2.688323170"
+    },
+    "retained": 44,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046968285",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 49,
+     "percent": 54.44,
+     "requests": 2447,
+     "usd": "2.221970195",
+     "verdicts": {
+      "correct_decline": 14,
+      "correct_order": 35,
+      "false_decline": 34,
+      "item_or_quantity": 7
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047614345",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 49,
+     "percent": 54.44,
+     "requests": 2304,
+     "usd": "2.085323170",
+     "verdicts": {
+      "correct_decline": 14,
+      "correct_order": 35,
+      "false_decline": 33,
+      "item_or_quantity": 8
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "57": {
+    "both_failed": 37,
+    "delta_pp": -1.111,
+    "gained": 8,
+    "lost": 9,
+    "paired_sign_p": 1.0,
+    "projection": {
+     "above_0489": 0,
+     "agent": "2.114662115",
+     "with_estimated_validator": "2.717662115"
+    },
+    "retained": 36,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047704505",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 45,
+     "percent": 50.0,
+     "requests": 2221,
+     "usd": "2.080210100",
+     "verdicts": {
+      "approval_missing": 1,
+      "correct_decline": 12,
+      "correct_order": 33,
+      "false_decline": 30,
+      "item_or_quantity": 14
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046304535",
+     "n": 90,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 44,
+     "percent": 48.89,
+     "requests": 2385,
+     "usd": "2.114662115",
+     "verdicts": {
+      "correct_decline": 12,
+      "correct_order": 32,
+      "false_decline": 32,
+      "item_or_quantity": 14
+     },
+     "without_reported_cost": 0
+    }
+   }
+  },
+  "wording": {
+   "observed": {
+    "both_failed": 114,
+    "delta_pp": 0.0,
+    "gained": 18,
+    "lost": 18,
+    "paired_sign_p": 1.0,
+    "retained": 120,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.046968285",
+     "n": 270,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 138,
+     "percent": 51.11,
+     "requests": 6904,
+     "usd": "6.488884540",
+     "verdicts": {
+      "correct_decline": 40,
+      "correct_order": 98,
+      "false_decline": 98,
+      "item_or_quantity": 34
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047155275",
+     "n": 270,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 138,
+     "percent": 51.11,
+     "requests": 6816,
+     "usd": "6.375876670",
+     "verdicts": {
+      "correct_decline": 40,
+      "correct_order": 98,
+      "false_decline": 96,
+      "item_or_quantity": 36
+     },
+     "without_reported_cost": 0
+    }
+   },
+   "plain": {
+    "both_failed": 114,
+    "delta_pp": 0.37,
+    "gained": 18,
+    "lost": 17,
+    "paired_sign_p": 1.0,
+    "retained": 121,
+    "v40": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047942010",
+     "n": 270,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 138,
+     "percent": 51.11,
+     "requests": 7415,
+     "usd": "6.428470575",
+     "verdicts": {
+      "approval_missing": 1,
+      "correct_decline": 39,
+      "correct_order": 99,
+      "false_decline": 98,
+      "item_or_quantity": 32,
+      "not_cheapest": 1
+     },
+     "without_reported_cost": 0
+    },
+    "v46": {
+     "crash_events": 0,
+     "errors": 0,
+     "max_usd": "0.047614345",
+     "n": 270,
+     "no_shop_action": 0,
+     "non_200": 0,
+     "passed": 139,
+     "percent": 51.48,
+     "requests": 7306,
+     "usd": "6.332838475",
+     "verdicts": {
+      "correct_decline": 39,
+      "correct_order": 100,
+      "false_decline": 95,
+      "item_or_quantity": 36
+     },
+     "without_reported_cost": 0
+    }
+   }
+  }
+ },
+ "version": "18d9bbd3689c70cf96653a2b62494e87f8b4ba25a0b13527fcf1b3bf8762843b"
+}
