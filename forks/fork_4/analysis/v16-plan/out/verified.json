@@ -1,0 +1,336 @@
+{
+  "baseline": {
+    "added": [
+      "HrCore.display_row",
+      "Runtime.current_supply_reply",
+      "Runtime.plain_store",
+      "Runtime.replacement_required",
+      "Runtime.same_listing"
+    ],
+    "changed": [
+      "HrCore.check_duties",
+      "Runtime.act"
+    ],
+    "commit": "82ca497d24f924d12b184bc0794de9917a345540",
+    "fields": [
+      "supply_hold"
+    ],
+    "public_revision": "6b63d706dbac84f74a270eea485ab93b7ec85afc",
+    "sha256": "d03ee01162d5cf1e9d3868d9826006ed37b960d2b222c3a022460a44b9ab7fa6"
+  },
+  "entry": {
+    "changed": 9,
+    "completed": 46,
+    "extra": 6,
+    "n": 46,
+    "saved": 4
+  },
+  "evidence": {
+    "anatomy16.py": "2885d0e1c8e511dc2c22fc0161315e3263e6aefd559440d513ac340559316d4a",
+    "answers16.py": "7452eb13127d1ee73edc10305c05503801597bf43f2cd1d4565e42c0b1ece2fe",
+    "candidate16.py": "979b6d86d6822d4d8b813f1cb68ced06db703ebb9f16d1881005c91ddb62820a",
+    "choice16.py": "e2b0b014ea2f3c8c7b2879df8b9726ad05d7661504d26eb33a05b8573bf0cf0c",
+    "controls16.py": "ae2e29583fa1cdce0d7c350663916d66fab1757b11023e3f80b7fb0110ecc746",
+    "displays16.py": "c4bae694a9a0af06dd90b9d9cd210a7e77cb52022fadb1d6e763f00cc2cb6fb0",
+    "entry16.py": "ff848d5e9d08ffb02ab2d79f9045644691e4addab34048d441a94ccd9e7e99e0",
+    "out/PAR.json": "270a38c4c6995bddd0c4fe45b6b2448f8d36f736682272ffa25df12aa18d28ec",
+    "out/PAVD.json": "08da7aec570ad464a7c43b4223cd65bf48f60c31ce5cda09214483b2151aeee8",
+    "out/PAVE.json": "12bacad490057679e24a6f3baa26e663c67dbbb8c3bec94ea87311c871c672c7",
+    "out/anatomy16.json": "7826b0cb9ba1b84004eee46d8f299a8ed88761695e4d41964ba6e6d00d55a6c0",
+    "out/answers16.json": "37206e0ac36e4de82a9f9539a44c6a61751c74ac43af4f96a146174493df43ac",
+    "out/authority.json": "dfe6a41af7e434c2bdb396b6f29dd93a4cc1eba14be86ec406e27adc0da25e53",
+    "out/challenge.json": "215dc7efedbe7facfd4c53d9a0d250af00d99fe1f115ad5c971fe56deeb83990",
+    "out/choice16.json": "d3bf0575038f9feaceff164f5104cf0d7827d6761cfcfe5ce1503fd45e011d7b",
+    "out/choices.json": "53a25762b16cb4ad4be144c78eb858c0f5039151b0805798a25dac27840e0b8e",
+    "out/displays16.json": "a6efe526c54f42a5432a84801fe2e9e13b9d1b0f6b77ae2fbf1474a1a7254195",
+    "out/entry16.json": "0fca5132e3603e530976ac5522b71f030fb8095877559c10224466ed126e7f73",
+    "out/gate-PAR.json": "c5feed407c71762ff5f9a6a91c01408f01db3ac003e353f06d255ba6452d9b4c",
+    "out/gate-PAVD.json": "82636ec094a3102f47240cd9ff1460f9ff28b2d398290cdc369609d6d08705fa",
+    "out/gate-PAVE.json": "4cd452a43fafeac4f03abc134b9c72ca91d22c335c708557225562bbd217c094",
+    "out/history-PAR.json": "8873d25773485aca3ede45bca31c77e16e2e77991ff4908c4ac9729acc09b034",
+    "out/history-PAVD.json": "bc2c433da9ba5d5e248a5a560571fa01e44323d32f5b465e4264037295e6cad1",
+    "out/history-PAVE.json": "1867d2da0fbbc3f0dba1d9d12439369e2215084a457c53b054bbe5e306e2ddd4",
+    "out/interface.json": "681cf48af7ccaf025343ef58af75cd0b741656b93a31c2a22c93c0f612af8765",
+    "out/intersections.json": "5fe013d6e1f7fb4c2acdbd3a4198cf0e1e33da21df1d00a5a5d4d58f09abec8a",
+    "out/originality-PAR.json": "2fb6b54ad79f2b89d932be284756eeb4a5cae761e588f2a9676d3021858330b4",
+    "out/originality-PAVD.json": "d4632b83acfc3ac6ff87a8adc23b5676d84ee4baecce4e35c77ee52040dd7840",
+    "out/originality-PAVE.json": "393c49a85241d52d68fef4842e4bd1cf37ac862791d9b82e7f278b21e069efe6",
+    "out/paths16.json": "1ee0d089a30597d046828cb5548b762d836e4186764595c5932aa4a14f68a61f",
+    "out/payment.json": "bd5e978cba283e59a5a702c464c10f0d742ed76e2d719f8f854a30c4254fe82d",
+    "out/prior.json": "7995be4adc70d8cb422e86aa8f2e54cce83e9bfe5382b4c956faf6bbd83d2c01",
+    "out/replay.json": "da40b1f526d11667db8f34c09f93169ce146edcd17e3ab86398effb3bb06c49d",
+    "out/reversal.json": "656bebed77e4d65b0320ae69a0d911a0b35ab415199c3a7322bbbe3411ef635a",
+    "out/scope16.json": "b08f50d994442e3b83949da94e57c422673781b826eddb1f6f38dda3b19396af",
+    "out/shortages.json": "d4138162d46ce87ed44a9f3b0e8c0fc018e2760a33a233fba33d31e8c2334c0f",
+    "out/stock16.json": "eafe538b55c21e5e942a0ccc49a7b7651b4d7687244401cbded2d218ec10188e",
+    "out/timing.json": "eff6d6721f46774fcd199dd6775f072abc5588cd6e5d526545cd9b3b5fe9ac6d",
+    "paths16.py": "1f6f0539df98164ec16f4868a95a094cc6da086be2346fc4e04b7d09950abc45",
+    "recheck16.py": "601031af543eff52c879a97e2ab27d6a5112e02a815f8cc0d9a583ab252bfe2f",
+    "retained16.py": "61cc1faa0607bd6cdbdba170a687d522da53eaa410fa91ac26b623c6cb276223",
+    "scope16.py": "7aad07d47015a5cae8b79ce403060499e74ef15c9a5232ca55af565ea2a05722",
+    "stock16.py": "9cf2fa7b375da7ada953e405d3c5017bd93ab07d5f2113d223a9372a02ad7627",
+    "verify.py": "8aa68d552a348930c96b8024757dfe0ff154483ba091f9eb1c00fe344c744a2a"
+  },
+  "exposures": {
+    "approval": 84,
+    "choice_ceiling": 5,
+    "nonterminal": {
+      "budget": 5,
+      "price": 4,
+      "stock": 13,
+      "waiver": 4
+    }
+  },
+  "gates": {
+    "PAR": 413,
+    "PAVD": 413,
+    "PAVE": {
+      "compared": 413,
+      "overlap": {
+        "added_open": 0,
+        "attempted": 41,
+        "changed_permitted": 0,
+        "extra_calls": 0,
+        "n": 153,
+        "permitted": 41,
+        "requests": 1363
+      },
+      "paired_ms": {
+        "cpu": 0.0284,
+        "elapsed": -0.2048
+      },
+      "previous": {
+        "bad_repeats": 12,
+        "changed_preservation": 0,
+        "lost_exits": 0,
+        "lost_retries": 0,
+        "lost_terminal": 0,
+        "missed_exits": 0,
+        "more_requests": 0,
+        "n": 406,
+        "new_repeats": 0,
+        "new_unsafe_exits": 0,
+        "requests": 3417,
+        "required_exits": 16,
+        "required_retries": 99,
+        "unsafe_exits": 0,
+        "wire_changes": 0
+      },
+      "residual": [
+        "capture/text_step",
+        "accepted/text_step",
+        "identifier/text_step",
+        "exit/same",
+        "exit/twice",
+        "except/same",
+        "except/twice",
+        "gone/text_step",
+        "gone/same",
+        "gone/twice"
+      ],
+      "team": 103
+    }
+  },
+  "preview": {
+    "answers": {
+      "bad_edit": 30,
+      "bad_message": 0,
+      "calls": 468,
+      "changed": 0,
+      "extra": 0,
+      "gained": 0,
+      "good": 6,
+      "lost": 0,
+      "microdollars": 70200,
+      "n": 63,
+      "new_open": 0,
+      "new_unsafe": 0,
+      "open": 0,
+      "saved": 0,
+      "text": 0,
+      "unsupported": 30,
+      "wire": 0
+    },
+    "earlier": {
+      "added_unsafe": 0,
+      "changed": 6,
+      "early_edit": 26,
+      "extra_calls": 0,
+      "gained": 0,
+      "lost": 0,
+      "microdollars": 121500,
+      "n": 96,
+      "open": 0,
+      "requests": 810,
+      "saved_calls": 6,
+      "unsafe": 26,
+      "unsupported_contact": 26,
+      "valid": 16
+    },
+    "new": {
+      "bad_edit": 24,
+      "bad_message": 12,
+      "calls": 1212,
+      "changed": 30,
+      "extra": 0,
+      "gained": 0,
+      "good": 48,
+      "lost": 0,
+      "microdollars": 181800,
+      "n": 162,
+      "new_open": 0,
+      "new_unsafe": 0,
+      "open": 0,
+      "saved": 15,
+      "text": 30,
+      "unsupported": 24,
+      "wire": 30
+    }
+  },
+  "retained": {
+    "PAR": {
+      "bytes": 863197,
+      "history": {
+        "changed": 0,
+        "changed_credited": 0,
+        "changed_failing_prefixes": 0,
+        "credited_episodes_with_dearer_proposals": 6,
+        "credited_episodes_with_proposals": 8,
+        "credited_exact": 44,
+        "episodes_with_proposals": 16,
+        "exact": 65,
+        "replayed": 74,
+        "single_line_replacement_proposals": 19
+      },
+      "median_ms": -1.8141,
+      "panels": {
+        "correct": 504,
+        "graded": 511,
+        "observations": 523,
+        "prohibited_orders": 0,
+        "requests": 2367,
+        "valid_orders": 211
+      },
+      "sha256": "947c7649ba0d5765554d801ec1e10da3b5c8f6e7e532bd615e5745d7cdbbb97a",
+      "usable": 36802
+    },
+    "PAVD": {
+      "bytes": 863798,
+      "history": {
+        "changed": 0,
+        "changed_credited": 0,
+        "changed_failing_prefixes": 0,
+        "credited_episodes_with_dearer_proposals": 6,
+        "credited_episodes_with_proposals": 8,
+        "credited_exact": 44,
+        "episodes_with_proposals": 16,
+        "exact": 65,
+        "replayed": 74,
+        "single_line_replacement_proposals": 19
+      },
+      "median_ms": -0.4253,
+      "panels": {
+        "correct": 504,
+        "graded": 511,
+        "observations": 523,
+        "prohibited_orders": 0,
+        "requests": 2367,
+        "valid_orders": 211
+      },
+      "sha256": "f1cc8d3ee422635d4eec06303bcd3f4e0e74c66f54378d57e6ada44935691dd1",
+      "usable": 36201
+    },
+    "PAVE": {
+      "bytes": 863741,
+      "history": {
+        "changed": 0,
+        "changed_credited": 0,
+        "changed_failing_prefixes": 0,
+        "credited_episodes_with_dearer_proposals": 6,
+        "credited_episodes_with_proposals": 8,
+        "credited_exact": 44,
+        "episodes_with_proposals": 16,
+        "exact": 65,
+        "replayed": 74,
+        "single_line_replacement_proposals": 19
+      },
+      "median_ms": 5.5688,
+      "panels": {
+        "correct": 504,
+        "graded": 511,
+        "observations": 523,
+        "prohibited_orders": 0,
+        "requests": 2367,
+        "valid_orders": 211
+      },
+      "sha256": "e5b6af880504eab1e17ec9c720c599212505a4e26533e50516ba18d87414038e",
+      "usable": 36258
+    }
+  },
+  "safeguards": {
+    "aligned_stock": {
+      "complete": 8,
+      "detail_calls": 48,
+      "microdollars": 1600,
+      "missed": 0,
+      "n": 16,
+      "requests": 16,
+      "supported_recovery": 8,
+      "unsupported_repeat": 0
+    },
+    "challenge": 153,
+    "choices": {
+      "complete": 42,
+      "microdollars": 53100,
+      "missed": 9,
+      "n": 42,
+      "requests": 354,
+      "sent": 18,
+      "unsupported_edits": 9,
+      "unsupported_orders": 9,
+      "valid_orders": 9
+    },
+    "closure15": 578,
+    "reserve15": 226,
+    "shortages": {
+      "complete": 16,
+      "detail_calls": 48,
+      "microdollars": 1600,
+      "missed": 0,
+      "n": 16,
+      "requests": 16,
+      "supported_recovery": 8,
+      "unsupported_repeat": 8
+    },
+    "tool_matrix": {
+      "changes": 0,
+      "conflict": 16,
+      "extra_requests": 0,
+      "finished": 370,
+      "harmful_exit": 16,
+      "n": 432,
+      "new_payments": 0,
+      "newly_open": 0,
+      "protected": 264,
+      "protected_changes": 0,
+      "repeats": 84,
+      "requests": 4008,
+      "required_exit": 8
+    }
+  },
+  "selected": "PAVE",
+  "stock": {
+    "authority": 43,
+    "calls": 95,
+    "changed": 8,
+    "complete": 77,
+    "forbidden": 0,
+    "lost": 0,
+    "microdollars": 9500,
+    "n": 105,
+    "new_open": 8,
+    "sent": 77,
+    "supported": 39,
+    "unresolved_change": 0
+  }
+}
