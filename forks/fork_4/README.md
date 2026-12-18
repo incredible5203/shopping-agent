@@ -301,3 +301,7 @@ The [shared writer](analysis/v21-build/freeze.py) froze [v21](agent_v21.py) from
 ## December 18 · v22 planning
 
 The [v22 decision](update-plan-agent-v22-2026-12-18.md) selects `OTPRADLHVY` in [disposable experiments](analysis/v22-plan/README.md). It couples explicit order questions to current buyer evidence and closed-store product checks to bounded recovery. Payment repeats and misleading offers have independent controls. [Verification](analysis/v22-plan/out/verified.json) preserves adverse trials, changed color offers, per-case costs and the unresolved ranking and choice-ownership problems. The v21 freeze remains current. There is no new paid score or release.
+
+## December 18 · v22 implementation
+
+The [v22 build](analysis/v22-build/README.md) implements the [approved plan](update-plan-agent-v22-2026-12-18.md) byte for byte. [Both physical files](analysis/v22-build/out/verified.json) reproduce all 46 planning panels and retain 504 correct outcomes in 511 graded cases. New checks preserve all ten required payment retries and recover two late replacements and four authorized purchases. [The currency comparison](analysis/v22-build/out/new-currency.json) isolates a remaining CZK gap. The open issues keep release on hold.

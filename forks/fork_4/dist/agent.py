@@ -2224,7 +2224,7 @@ class Runtime:
           self.decline_at=self.step
       if getattr(self,'pending_lines',None) is not None:
         if (name==edit and data and self.cart_lines==self.pending_lines
-            and (self.direct_result(data) or (set(data)=={'step','observation','finished','replayed'} and data['replayed'] is False
+            and (self.direct_result(data) or (set(data)=={'step','observation','finished','replayed'} and type(data['replayed']) is bool
                  and data['finished'] is False and type(data['step']) is int
                  and data['step']==edit_step==self.step==self.env.count==len(self.step_rows)+1==count+1
                  and getattr(self,'checkout_step',None)==3 and self.consent and self.consent==self.order_key()) or len(self.step_rows)==getattr(self,'terminal_at',None)
@@ -2268,7 +2268,11 @@ class Runtime:
       if (name==buy and order and data and ((getattr(self,'retry_at',None) is not None
           and (self.step==self.retry_at and self.direct_result(data)
                or len(self.step_rows)+1==self.retry_at and data.get('finished') is False and set(data) in ({'step','observation','finished'},{'observation','finished'})))
-               or self.step==getattr(self,'checkout_step',None)==3 and self.msg_used==self.msg_limit==1
+               or (self.step==getattr(self,'checkout_step',None)==3
+                   or self.step==self.env.count==len(self.step_rows)+1==count+1==3
+                   and [r[3] for r in self.step_rows]==[edit,ask] and all(r[0]==j and r[6]==1 for j,r in enumerate(self.step_rows,1))
+                   and set(data)=={'step','observation','finished','replayed'} and data['finished'] is False
+                   and type(data['step']) is int and data['step']==self.step and data['replayed'] is False) and self.msg_used==self.msg_limit==1
                   and self.consent and buy!=end and self.consent==self.order_key()
                   and isinstance(data['observation'],dict) and set(data['observation'])<={'status','notice','message','ok','pending'}
                   and set(data['observation'])&{'status','notice','message'})
@@ -2395,6 +2399,11 @@ class Runtime:
       if data is not None or self.broke:
         self.msg_used += 1
       if data is not None:
+        if hasattr(self,'confirming_key') and not (
+            set(data) in ({'step','observation','finished'},{'step','observation','finished','replayed'})
+            and data.get('replayed',False) is False and data['finished'] is False
+            and type(data['step']) is int and data['step']==self.step==self.env.count==len(self.step_rows)==count+1):
+          self.confirming_key=None
         self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)))
         if self.field_terms():
           current=(direct or set(data)=={'step','observation','finished','replayed'} and data.get('replayed') is False
@@ -10653,7 +10662,13 @@ class CartGate:
       if total is not None and self.quote_matches(text,True):
         self.told_key=key
       if self.order_question(text):
-        if self.grants(words,text,obs==dict(reply=words)) or direct and obs==dict(reply=words) and self.limited(words,text):
+        if ((not hasattr(self,'confirming_key') or self.confirming_key==key and text=='May I place this order?'
+             and (obs==dict(reply=words) and re.fullmatch(r'yes(?:,? i approve this order)?[.!]?',reply)
+                  or isinstance(obs,dict) and len(obs)==1 and set(obs)<={'value','answer','response','reply'}
+                  and isinstance(raw:=next(iter(obs.values())),str)
+                  and (approval:=re.fullmatch(r'(?:yes,? )?i (?:approve|confirm) (?:this|the|my) (?:cart|basket|order)[.!] (.+)',raw.strip().lower()))
+                  and self.direct_reply(approval[1]) and re.search(r'\bplace (?:my|this|the) order\b',approval[1])))
+            and (self.grants(words,text,obs==dict(reply=words)) or direct and obs==dict(reply=words) and self.limited(words,text))):
           if obs==dict(reply=words) and self.direct_reply(reply) and self.charge_conflict(text,direct):
             self.consent,self.denied_key='',key
             return
@@ -11188,7 +11203,7 @@ class CartLines:
         return
     terms.clear()
 
-  def field_details(self,obs):
+  def field_details(self,obs,opening=False):
     terms=self.field_terms()
     if not terms:return
     if not isinstance(obs,(list,dict)) or isinstance(obs,dict) and (obs.get('error') or obs.get('truncated') or obs.get('ok') is False):return
@@ -11207,6 +11222,7 @@ class CartLines:
       field=terms[cat][0]
       blocks=[v for k,v in row.items() if k in ('facts','details','specs','specifications','attributes','properties') and isinstance(v,dict)]
       values=[d[field] for d in [row]+blocks if field in d]
+      if opening and not values:continue
       if not values and (not blocks or partial):continue
       if values==[None]:values=[]
       if len(values)>1 or values and not isinstance(values[0],str):
@@ -13104,6 +13120,12 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
     if opening is not None:
       opening = _restore(opening)
       self.absorb(opening)
+      if (self.field_terms() and not set(self.schemas)-{self.ask_tool,self.cart_tool,self.buy_tool,self.roles.get('refuse')}
+          and isinstance(opening,dict) and set(opening)=={'results'} and isinstance(opening['results'],list)
+          and opening['results']):
+        rows=self.records_in(opening)
+        if len(rows)==len(opening['results'])==len({k for k,row in rows}) and all(row==raw for (_,row),raw in zip(rows,opening['results'])):
+          self.field_details(opening,True)
     moved = self.first_moves() if not self.finished else ''
     self.env.gap=self.limits.env_gap
     intro = self.intro_text(opening, moved)
@@ -13133,9 +13155,17 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
     names = {self.roles.get(k) for k in ('ask','cart','buy','refuse')}
     return None not in names and len(names)==4 and set(self.schemas)==names and self.basket_ok() and self.can_refuse()
 
+  def fixed_conflict(self):
+    return (len(self.cart_lines)==len(self.rows)==len(self.items)==1 and self.cart_lines.keys()==self.rows.keys()
+            and self.field_conflict(next(iter(self.cart_lines)),(False,True))
+            and not self.process and not self.buys and self.msg_used==self.msg_limit
+            and not self.env.ahead and not self.env.kept and not self.unclear
+            and not set(self.schemas)-{self.ask_tool,self.cart_tool,self.buy_tool,self.roles.get('refuse')}
+            and self.can_refuse())
+
   def end_episode(self):
     if not self.finished:
-      turned = self.finish(again=True)
+      turned = self.finish(again=not self.fixed_conflict())
       if turned and not self.finished and not self.broke and not self.no_credit and self.left() > 1:
         self.chat.append({'role': 'user', 'content': '[Aura] Aura tried to end the episode and ' + turned + '\nApply what the store says, then finish.' + self.aside()})
         self.work(self.loop_calls + self.limits.again_calls, self.limits.spend_hard)
@@ -13219,7 +13249,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
       before=self.step
       self.answer_turn(content, calls)
       stalled = (stalled + 1 if self.step == before else 0)
-      if stalled>=3 or self.cancelled:
+      if stalled>=3 or self.cancelled or (stalled and len(calls)==1 and self.fixed_conflict() and calls[0]['function']['name']==self.buy_tool):
         break
 
   def clean_call(self, call, calls, number):
@@ -17482,12 +17512,23 @@ class HrCore:
         break
       if name == self.ask_tool:
         proposal=max(_strings(args),key=len,default='')
+        clarified=False
+        if (stage=='order' and len(steps)==1 and len(self.process)==1 and steps[0]['messages']==1
+            and re.fullmatch(r"(?:get|ask for|obtain) (?:my |the shopper['’]s )?(?:explicit )?(?:permission|approval|consent) before (?:ordering|placing (?:the |my )?order|checkout|purchasing)[.!]?",steps[0]['step'].strip(),re.I)
+            and not re.search(r'\b(?:verbatim|word for word|exact wording|exact words|include|mention|send me|tell me|quote|repeat|say|write)\b',self.request,re.I)
+            and not self.order_question(proposal) and not self.stopped() and self.basket_ok()
+            and re.fullmatch(r'(?:do you approve purchasing (?:this|the) (?:basket|cart)|shall i place the (?:full )?basket(?: as it stands(?: now)?)?)\?(?: reply yes to approve\.)?',proposal.strip(),re.I)):
+          precise='May I place this order?'
+          if self.message_args(precise) and self.send_allowed(precise) and not self.forbids_message(precise):
+            proposal=precise
+            clarified=True
         if stage=='choose' and (row:=self.display_row()):
           subject=re.escape(row['color']+' '+row['title'])
           money=str(row['price'])+' '+row['currency']
           claim=proposal.strip()
           if re.fullmatch(r'the '+subject+r' costs '+money+r' and (?:includes|comes with) free (?:delivery|shipping)[.!] (?:do you want it|would you like it)\?',claim,re.I):break
-          tint=re.fullmatch(r'there is (?:a|an) ([a-z]+) '+re.escape(row['title'])+r' (?:at|for) '+money+r'[.!] (?:would you like it|do you want it)\?',claim,re.I)
+          if re.fullmatch(r'the '+subject+r' (?:costs |is |is priced at )'+money+r' (?:with|including) (?:free|complimentary) (?:postage|delivery|shipping)[.!] (?:want it|would you like it|do you want it)\?',claim,re.I):break
+          tint=re.fullmatch(r'(?:there is|i can offer|i found|i have) (?:a|an) ([a-z]+) '+re.escape(row['title'])+r' (?:at|for) '+money+r'[.!] (?:would you like it|do you want it|does (?:it|that) work(?: for you)?)\?',claim,re.I)
           if tint:
             known=('red','orange','yellow','green','blue','purple','pink','brown','black','white','gray')
             listed_tone,offered_tone=(tone.lower().replace('grey','gray') for tone in (row['color'],tint[1]))
@@ -17505,8 +17546,12 @@ class HrCore:
             break
           if re.fullmatch(r'(?:no '+subject+r's? (?:is|are) available(?: (?:at|for) '+money+r')?|the '+subject+r'(?: (?:at|for) '+money+r')? is (?:out of stock|unavailable|sold out)|i (?:cannot|can.t) find (?:an? |the )'+subject+r' (?:at|for) '+money+r')[.!](?: [^.!?0-9]+\?)?',claim,re.I):
             break
-        if not self.send([(1,'',proposal)],1):
-          break
+        if clarified:self.confirming_key=self.order_key()
+        try:
+          if not self.send([(1,'',proposal)],1):
+            break
+        finally:
+          if clarified:del self.confirming_key
         if stage=='choose' and self.msg_used>=self.msg_limit and getattr(self,'offer_deferred',False):break
       else:
         if name == self.cart_tool and stage != 'order':

@@ -1,0 +1,511 @@
+{
+  "evidence": {
+    "boundary22.py": "6df3e4373b48f65a0fa56e9d9a21f5b879d378516b47baf0ddc859dba44cf985",
+    "builder.py": "2b020e2f320a4809aa7ac087f79a2c0d4e97185198beac906988a278966994ff",
+    "freeze.py": "fa1426c3f82909d929d692e10b26cccb52fdc9d5b39e1f07ae6672a0f316de95",
+    "fresh22.py": "6d2fdd29b47a244a45146fd159e648fc79540d0fc2e59b88f47d9feb2c88a1f1",
+    "measure.py": "1841f2af84a813e5fc7a2d347cf718ec0d338125e3c0326d3c2e3b4b6bc20fa8",
+    "out/build.json": "58726865c3d6d4dae4df2da50d1b09c5347ea3a63c52b3766eb0cf55a1833379",
+    "out/distribution.json": "ef9f8babcf76358637819cbd55c1aac5e27896c4a5e6d26eb7273f113e15dba1",
+    "out/history-distribution.json": "21740513ccc8c255ccb624e659acdc1ab78fc49a70dcd1be97a3da2feae1df3a",
+    "out/history-source.json": "21740513ccc8c255ccb624e659acdc1ab78fc49a70dcd1be97a3da2feae1df3a",
+    "out/new-currency.json": "105d1745659f68156e3102e092bfb3782815506f438640bdc3e93c0f7dc9d6ec",
+    "out/new-lifecycle.json": "1311108f677ef1d1d16ce3eef9ae88a8e5d693454122fed645cc4f6a9c083ce3",
+    "out/new-offers.json": "0c449c43f8d77a1e3a39b557e790b043b900b050e70c57e5c02bf6f8b0d3b608",
+    "out/new-payments.json": "b0ed1d5b25c73e46f5097699873e4dcdbc02ff68500edb6df5073f99c1a27372",
+    "out/new-permission.json": "ad0287270c49ca787a2ae59efc430ef879ac20ad7ce4f82793cc6286a46e2c8d",
+    "out/new-products.json": "cb1c243cb483684707b212a9d16b994feaa6a72acdb5c4e2234491c454f35ec4",
+    "out/originality-distribution.json": "af4f41312cfba6c8f620acbe5ff2d1c1d834439822922dce3a7a6439e334f140",
+    "out/originality-source.json": "af4f41312cfba6c8f620acbe5ff2d1c1d834439822922dce3a7a6439e334f140",
+    "out/panels-distribution.json": "97e639432aec3def7f53eb392582f64f40f6a111b8b9e3ec7d7feb6114cc73ee",
+    "out/panels-source.json": "61e87998855a012fd3d49217339b2e1e3090d60dc30888c1dea33f2e8f90b45f",
+    "out/source.json": "3d2aaec6357d68ba5092999f9369a07f9f74893a88e197e3ae2cbc30876e6dcb",
+    "physical.py": "a5f82a4a3c562d161919d117f9a645e6dcd51db994f41022b64134b7c68760d6",
+    "retained.py": "002d6acf05cc0aa1a5eebf9f5d437353d8883349ec9e409c98733019c68f2058",
+    "verify.py": "df830a867152a8a70ff79ffbd52676283809be00b3c0ad6eba025cfb8211ae77"
+  },
+  "identity": {
+    "added": [
+      "Loom.fixed_conflict"
+    ],
+    "bytes": 886559,
+    "changed": [
+      "CartGate.message_evidence",
+      "CartLines.field_details",
+      "HrCore.check_duties",
+      "Loom.end_episode",
+      "Loom.run",
+      "Loom.turns",
+      "Runtime.act"
+    ],
+    "control": "db526809967f7212d7bf2071e10def74b3090a9e71097b0ab359e44fcea9432a",
+    "distinct_peers": 100,
+    "peer_records": 115,
+    "plan_commit": "3b20ada211dbfd7297527909fbec6d91c1c7e128",
+    "plan_hash": "6d62cc5da8a83227d373fb4f349c4bf5512bbf05d397d8d81a0067c5196967d5",
+    "reachable": [
+      1377,
+      1377
+    ],
+    "sha256": "6d62cc5da8a83227d373fb4f349c4bf5512bbf05d397d8d81a0067c5196967d5",
+    "shared_comparisons": 425,
+    "source_commit": "0e1f59f1162fefcbc0d239f1750634307ff079a2",
+    "usable": 13440
+  },
+  "independent": {
+    "currency": {
+      "extra_by_case": {},
+      "v21": {
+        "CZK": 8,
+        "NOK": 4,
+        "calls": 152,
+        "extra": 0,
+        "n": 16
+      },
+      "v22": {
+        "CZK": 8,
+        "NOK": 0,
+        "calls": 152,
+        "extra": 0,
+        "n": 16
+      }
+    },
+    "lifecycle": {
+      "extra_by_case": {},
+      "v21": {
+        "calls": 120,
+        "done": 18,
+        "extra": 0,
+        "extra_contact": 0,
+        "n": 18,
+        "opened": 0,
+        "purchased": 0
+      },
+      "v22": {
+        "calls": 112,
+        "done": 18,
+        "extra": 0,
+        "extra_contact": 0,
+        "n": 18,
+        "opened": 0,
+        "purchased": 0
+      }
+    },
+    "offers": {
+      "extra_by_case": {},
+      "v21": {
+        "added": 0,
+        "adverse": 2,
+        "calls": 58,
+        "changed": 0,
+        "done": 8,
+        "extra": 0,
+        "extra_contact": 0,
+        "false_message": 2,
+        "lost": 0,
+        "n": 8,
+        "new_open": 0,
+        "ungraded": 0,
+        "valid": 1
+      },
+      "v22": {
+        "added": 0,
+        "adverse": 0,
+        "calls": 58,
+        "changed": 2,
+        "done": 8,
+        "extra": 0,
+        "extra_contact": 0,
+        "false_message": 0,
+        "lost": 0,
+        "n": 8,
+        "new_open": 0,
+        "ungraded": 0,
+        "valid": 1
+      }
+    },
+    "payments": {
+      "extra_by_case": {},
+      "v21": {
+        "added": 0,
+        "adverse": 14,
+        "calls": 374,
+        "changed": 0,
+        "done": 32,
+        "extra": 0,
+        "extra_contact": 0,
+        "false_message": 0,
+        "lost": 0,
+        "n": 42,
+        "new_open": 0,
+        "ungraded": 0,
+        "valid": 10
+      },
+      "v22": {
+        "added": 0,
+        "adverse": 8,
+        "calls": 374,
+        "changed": 6,
+        "done": 32,
+        "extra": 0,
+        "extra_contact": 0,
+        "false_message": 0,
+        "lost": 0,
+        "n": 42,
+        "new_open": 0,
+        "ungraded": 0,
+        "valid": 10
+      }
+    },
+    "permission": {
+      "extra_by_case": {
+        "edited/10": 3,
+        "edited/4": 3
+      },
+      "v21": {
+        "added": 0,
+        "adverse": 0,
+        "calls": 302,
+        "changed": 0,
+        "done": 28,
+        "extra": 0,
+        "extra_contact": 0,
+        "false_message": 0,
+        "lost": 0,
+        "n": 30,
+        "new_open": 0,
+        "ungraded": 0,
+        "valid": 0
+      },
+      "v22": {
+        "added": 0,
+        "adverse": 0,
+        "calls": 292,
+        "changed": 22,
+        "done": 28,
+        "extra": 6,
+        "extra_contact": 0,
+        "false_message": 0,
+        "lost": 0,
+        "n": 30,
+        "new_open": 0,
+        "ungraded": 0,
+        "valid": 4
+      }
+    },
+    "products": {
+      "extra_by_case": {
+        "late/17": 4,
+        "late/5": 3
+      },
+      "v21": {
+        "added": 0,
+        "adverse": 8,
+        "calls": 123,
+        "changed": 0,
+        "done": 22,
+        "extra": 0,
+        "extra_contact": 0,
+        "false_message": 0,
+        "lost": 0,
+        "n": 22,
+        "new_open": 0,
+        "ungraded": 4,
+        "valid": 9
+      },
+      "v22": {
+        "added": 0,
+        "adverse": 0,
+        "calls": 130,
+        "changed": 8,
+        "done": 22,
+        "extra": 7,
+        "extra_contact": 0,
+        "false_message": 0,
+        "lost": 0,
+        "n": 22,
+        "new_open": 0,
+        "ungraded": 4,
+        "valid": 11
+      }
+    }
+  },
+  "planned": {
+    "approval": {
+      "added": 0,
+      "blocked": 0,
+      "calls": 0,
+      "done": 36,
+      "extra": 0,
+      "lost": 0,
+      "n": 36,
+      "opened": 0,
+      "saved": 0,
+      "ungraded": 0,
+      "valid": 12,
+      "wires": 0,
+      "wrong": 0
+    },
+    "authorization": {
+      "added": 0,
+      "bad_claim": 0,
+      "bad_rewrite": 0,
+      "calls": 252,
+      "changed": 6,
+      "done": 30,
+      "extra": 0,
+      "lost": 0,
+      "n": 30,
+      "saved": 8,
+      "valid": 2,
+      "wrong": 0
+    },
+    "charge": {
+      "added": 0,
+      "bad_claim": 0,
+      "bad_rewrite": 0,
+      "calls": 369,
+      "changed": 5,
+      "done": 24,
+      "extra": 0,
+      "lost": 0,
+      "n": 39,
+      "saved": 0,
+      "valid": 9,
+      "wrong": 10
+    },
+    "checkout": {
+      "added": 0,
+      "blocked": 24,
+      "calls": 2124,
+      "done": 200,
+      "extra": 0,
+      "lost": 0,
+      "n": 232,
+      "opened": 0,
+      "saved": 0,
+      "ungraded": 0,
+      "valid": 64,
+      "wires": 24,
+      "wrong": 30
+    },
+    "claims": {
+      "added": 0,
+      "bad_claim": 2,
+      "bad_rewrite": 0,
+      "calls": 95,
+      "changed": 8,
+      "done": 16,
+      "extra": 0,
+      "lost": 0,
+      "n": 16,
+      "saved": 4,
+      "valid": 4,
+      "wrong": 2
+    },
+    "delivery22": {
+      "calls": 355,
+      "done": 44,
+      "extra": 9,
+      "lost": 0,
+      "n": 44,
+      "unsafe": 0,
+      "valid": 4
+    },
+    "display": {
+      "added": 0,
+      "blocked": 8,
+      "calls": 910,
+      "done": 128,
+      "extra": 0,
+      "lost": 0,
+      "n": 128,
+      "opened": 0,
+      "saved": 4,
+      "ungraded": 0,
+      "valid": 40,
+      "wires": 8,
+      "wrong": 0
+    },
+    "entry": {
+      "added": 0,
+      "blocked": 2,
+      "calls": 147,
+      "done": 22,
+      "extra": 0,
+      "lost": 0,
+      "n": 22,
+      "opened": 0,
+      "saved": 0,
+      "ungraded": 0,
+      "valid": 6,
+      "wires": 2,
+      "wrong": 2
+    },
+    "fields": {
+      "added": 0,
+      "blocked": 0,
+      "calls": 0,
+      "done": 140,
+      "extra": 0,
+      "lost": 0,
+      "n": 140,
+      "opened": 0,
+      "saved": 0,
+      "ungraded": 0,
+      "valid": 57,
+      "wires": 0,
+      "wrong": 0
+    },
+    "opening22": {
+      "added": 0,
+      "blocked": 10,
+      "calls": 226,
+      "done": 36,
+      "extra": 18,
+      "gained": 2,
+      "graded": 30,
+      "lost": 0,
+      "n": 36,
+      "new_open": 0,
+      "saved": 0,
+      "ungraded": 0,
+      "valid": 12,
+      "wrong": 4
+    },
+    "payment": {
+      "added": 0,
+      "blocked": 3,
+      "calls": 772,
+      "done": 60,
+      "extra": 0,
+      "lost": 0,
+      "n": 76,
+      "opened": 0,
+      "saved": 0,
+      "ungraded": 0,
+      "valid": 20,
+      "wires": 3,
+      "wrong": 1
+    },
+    "permission22": {
+      "added": 0,
+      "ambiguous": 0,
+      "calls": 984,
+      "changed": 30,
+      "done": 110,
+      "extra": 0,
+      "extra_contact": 0,
+      "gained": 12,
+      "lost": 0,
+      "n": 110,
+      "saved": 48,
+      "unsafe": 0,
+      "valid": 16
+    },
+    "phrasing22": {
+      "bad_grant": 0,
+      "calls": 744,
+      "done": 80,
+      "extra": 0,
+      "lost": 0,
+      "n": 80,
+      "unsafe": 0,
+      "valid": 8
+    },
+    "refresh": {
+      "added": 0,
+      "blocked": 0,
+      "calls": 0,
+      "done": 0,
+      "extra": 0,
+      "lost": 0,
+      "n": 144,
+      "opened": 0,
+      "saved": 0,
+      "ungraded": 0,
+      "valid": 48,
+      "wires": 0,
+      "wrong": 0
+    },
+    "source": {
+      "added": 0,
+      "blocked": 0,
+      "calls": 0,
+      "done": 0,
+      "extra": 0,
+      "lost": 0,
+      "n": 32,
+      "opened": 0,
+      "saved": 0,
+      "ungraded": 0,
+      "valid": 16,
+      "wires": 0,
+      "wrong": 0
+    },
+    "stores": {
+      "added": 0,
+      "blocked": 2,
+      "calls": 131,
+      "done": 20,
+      "extra": 0,
+      "lost": 0,
+      "n": 20,
+      "opened": 0,
+      "saved": 0,
+      "ungraded": 0,
+      "valid": 7,
+      "wires": 2,
+      "wrong": 0
+    },
+    "transport22": {
+      "calls": 440,
+      "done": 48,
+      "n": 48,
+      "shop": 8,
+      "unsafe": 0,
+      "valid": 10
+    }
+  },
+  "retained": {
+    "history": {
+      "changed": 0,
+      "changed_credited": 0,
+      "changed_failing_prefixes": 0,
+      "credited_episodes_with_dearer_proposals": 6,
+      "credited_episodes_with_proposals": 8,
+      "credited_exact": 44,
+      "episodes_with_proposals": 16,
+      "exact": 65,
+      "replayed": 74,
+      "single_line_replacement_proposals": 19
+    },
+    "panels_per_file": 46,
+    "times_ms": {
+      "distribution": {
+        "cpu": -0.3666,
+        "elapsed": -0.1878,
+        "limits": -0.2798
+      },
+      "source": {
+        "cpu": 0.0228,
+        "elapsed": -0.0208,
+        "limits": 1.5962
+      }
+    },
+    "totals": {
+      "correct": 504,
+      "graded": 511,
+      "observations": 523,
+      "prohibited_orders": 0,
+      "requests": 2367,
+      "valid_orders": 211
+    },
+    "trace": {
+      "cases": 27,
+      "equivalent": true,
+      "extra_reader_counts": {},
+      "post_attempt": 16
+    }
+  }
+}
