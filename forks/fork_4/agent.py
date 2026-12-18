@@ -11168,7 +11168,7 @@ class CartLines:
       deferred=r'[.!]\s*ask me (?:which|what) '+field+r' (?:I (?:require|want|need)|to use)[^.\n!?]{0,60}'
       for m in re.finditer(lead+r'(?:'+explicit+'|'+deferred+r')(?=[.!]|\s*$)',query,re.I):
         cat=m[1].casefold()
-        if re.search(r'or',m[0].split('"',1)[0],re.I) or query.casefold().count('"'+cat+'"')!=1:continue
+        if query.casefold().count('"'+cat+'"')!=1:continue
         if m[2] and m[3].strip():self.named_terms[cat]=(m[2],m[3].strip().casefold(),False)
         elif m[4]:self.named_terms[cat]=(m[4],None,True)
     return self.named_terms
@@ -11193,8 +11193,13 @@ class CartLines:
     if not terms:return
     if not isinstance(obs,(list,dict)) or isinstance(obs,dict) and (obs.get('error') or obs.get('truncated') or obs.get('ok') is False):return
     for ident,row in self.records_in(obs):
-      cats=[v.strip().casefold() for k,v in row.items() if isinstance(k,str) and _words(k) in ('aisle','aisle name','category','category name','product category','shelf') and isinstance(v,str)]
-      if not cats:continue
+      cats=[v.strip().casefold() if isinstance(v,str) else None for k,v in row.items() if isinstance(k,str) and _words(k) in ('aisle','aisle name','category','category name','product category','shelf')]
+      if None in cats:continue
+      partial=not cats
+      if partial:
+        prior=self.named_rows.get(ident)
+        if not prior or prior[0] not in terms:continue
+        cats=[prior[0]]
       if len(set(cats))!=1 or cats[0] not in terms:
         self.named_rows.pop(ident,None)
         continue
@@ -11202,9 +11207,10 @@ class CartLines:
       field=terms[cat][0]
       blocks=[v for k,v in row.items() if k in ('facts','details','specs','specifications','attributes','properties') and isinstance(v,dict)]
       values=[d[field] for d in [row]+blocks if field in d]
-      if not values and not blocks:continue
+      if not values and (not blocks or partial):continue
       if values==[None]:values=[]
       if len(values)>1 or values and not isinstance(values[0],str):
+        if partial:continue
         self.named_rows.pop(ident,None)
         continue
       self.named_rows[ident]=(cat,values[0].strip().casefold() if values else None)
