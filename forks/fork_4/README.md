@@ -297,3 +297,7 @@ The [v21 build](analysis/v21-build/README.md) implements `ERNSJWC` with a [guard
 ## December 18 · v21 freeze
 
 The [shared writer](analysis/v21-build/freeze.py) froze [v21](agent_v21.py) from `c3b6a6ed51b2fdb5c185ea2becb3a4eebd695173` at 882,395 bytes with SHA-256 `db526809967f7212d7bf2071e10def74b3090a9e71097b0ab359e44fcea9432a`. The source, distribution and archive match byte for byte. The [freeze gate](dist/gate-v21.json) passed 423 comparisons. The only difference from the [build gate](analysis/v21-build/out/build.json) was one additional comparison after another fork was frozen. The [version record](agent_v21.json) has no paid evaluation or submission. The v20 archive, record and gate remain unchanged. The [remaining limitations](analysis/v21-build/README.md) keep release on hold.
+
+## December 18 · v22 planning
+
+The [v22 decision](update-plan-agent-v22-2026-12-18.md) selects `OTPRADLHVY` in [disposable experiments](analysis/v22-plan/README.md). It couples explicit order questions to current buyer evidence and closed-store product checks to bounded recovery. Payment repeats and misleading offers have independent controls. [Verification](analysis/v22-plan/out/verified.json) preserves adverse trials, changed color offers, per-case costs and the unresolved ranking and choice-ownership problems. The v21 freeze remains current. There is no new paid score or release.
