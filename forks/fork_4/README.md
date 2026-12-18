@@ -238,3 +238,7 @@ The [verified selection](analysis/v17-plan/out/verified.json) preserves 65 exact
 ## V17 implementation · December 18, 2026
 
 The [v17 build](analysis/v17-build/README.md) implements the approved BDNQU selection. [Both physical files](analysis/v17-build/out/verified.json) reproduced all 25 comparison panels and the earlier 74 historical outcomes or stopping points. Eighty new shopping episodes reduced unsupported orders from 34 to ten while preserving 20 supported purchases. All 44 [full stock episodes](analysis/v17-build/out/endings.json) finished, preserving 14 supported recoveries and preventing eight prohibited repeats. Four cancellation cases with a required notice remain open on both versions. Release remains on hold.
+
+## V17 freeze · December 18, 2026
+
+At the user's request the [shared version writer](analysis/v17-build/freeze.py) froze [v17](agent_v17.py) from verified build `3f6391defe521d1137f2c9ddf5f1a69955bbce8a`. Source, distribution and archive match the [version record](agent_v17.json) at 866,561 bytes. The [416-comparison freeze gate](dist/gate-v17.json) matches the [build report](analysis/v17-build/out/build.json). V16 remains intact. No paid evaluation or submission was performed. The [remaining limitations](analysis/v17-build/README.md) keep release on hold.
