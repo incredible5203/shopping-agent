@@ -1,0 +1,130 @@
+{
+  "source": "Operator-provided ORO CLI output",
+  "wallet_name": "ridge",
+  "wallet_hotkey": "hot1",
+  "miner_hotkey": "5DyK2Je5or1kAKiVbhGeZEHGy2mQqNEhtChZiGPADz2niyPS",
+  "agent_name": "jasmine",
+  "backend": "https://api.oroagents.com",
+  "agent_file": "forks/fork_5/agent_v14.py",
+  "local_version": 14,
+  "bytes": 877172,
+  "local_sha256": "a945c3f4791db0a8d8bf80d3ef832bf71f0a7e320ebdf0b0c65e882e229daf90",
+  "connected": "openrouter",
+  "default_provider": "openrouter",
+  "status": "ACCEPTED",
+  "agent_version_id": "06b25812-331d-7e61-8000-3d6eb3179e6f",
+  "message": "Agent submitted successfully",
+  "next_allowed_at": "2026-12-19T12:53:24Z",
+  "public_url": "https://api.oroagents.com/v1/public/agent-versions/06b25812-331d-7e61-8000-3d6eb3179e6f/status",
+  "public_observations": [
+    {
+      "http_date": "Fri, 18 Dec 2026 18:54:52 GMT",
+      "status": {
+        "eliminated_at": null,
+        "eliminated_in_race_number": null,
+        "agent_version_id": "06b25812-331d-7e61-8000-3d6eb3179e6f",
+        "agent_name": "jasmine",
+        "miner_hotkey": "5DyK2Je5or1kAKiVbhGeZEHGy2mQqNEhtChZiGPADz2niyPS",
+        "version_number": 1,
+        "suite_id": 160,
+        "submitted_at": "2026-12-18T18:53:23.381875",
+        "state": "RUNNING",
+        "required_successes": 2,
+        "success_count": 0,
+        "active_count": 2,
+        "is_closed": false,
+        "final_score": null,
+        "race_score": null,
+        "reasoning_coefficient": null,
+        "release_state": "HIDDEN",
+        "code_available_at": "2026-12-23T18:53:23.381875",
+        "is_active_qualifier": false,
+        "outranked_by_agent_version_id": null,
+        "weighted_score": null,
+        "window": null
+      }
+    },
+    {
+      "http_date": "Fri, 18 Dec 2026 18:55:39 GMT",
+      "status": {
+        "eliminated_at": null,
+        "eliminated_in_race_number": null,
+        "agent_version_id": "06b25812-331d-7e61-8000-3d6eb3179e6f",
+        "agent_name": "jasmine",
+        "miner_hotkey": "5DyK2Je5or1kAKiVbhGeZEHGy2mQqNEhtChZiGPADz2niyPS",
+        "version_number": 1,
+        "suite_id": 160,
+        "submitted_at": "2026-12-18T18:53:23.381875",
+        "state": "ELIGIBLE",
+        "required_successes": 2,
+        "success_count": 2,
+        "active_count": 0,
+        "is_closed": true,
+        "final_score": 0.8667,
+        "race_score": null,
+        "reasoning_coefficient": null,
+        "release_state": "HIDDEN",
+        "code_available_at": "2026-12-23T18:53:23.381875",
+        "is_active_qualifier": true,
+        "outranked_by_agent_version_id": null,
+        "weighted_score": null,
+        "window": null
+      }
+    }
+  ],
+  "qualifying_runs_url": "https://api.oroagents.com/v1/public/agent-versions/06b25812-331d-7e61-8000-3d6eb3179e6f/runs",
+  "qualifying_runs": [
+    {
+      "eval_run_id": "06b25812-fb33-72f0-8000-b127e7bbfa39",
+      "agent_version_id": "06b25812-331d-7e61-8000-3d6eb3179e6f",
+      "suite_id": 160,
+      "status": "SUCCESS",
+      "phase": "QUALIFYING",
+      "completed_at": "2026-12-18T18:55:04.011132",
+      "is_included": true,
+      "validator_score": 0.9333,
+      "score_components_summary": {
+        "task_count": 30,
+        "outcome_counts": {
+          "completed": 30
+        },
+        "schema_version": "oro.generated_run_score.v1",
+        "backend_verified": true,
+        "mean_aggregate_reward": 0.9333333333333333
+      },
+      "sandbox_metadata": {
+        "exit_code": 0,
+        "duration_seconds": 79.1,
+        "inference_cost_usd": 0.365291835
+      },
+      "inference_failure_count": 0,
+      "inference_total": 459
+    },
+    {
+      "eval_run_id": "06b25812-cce6-76f4-8000-301445e37f5c",
+      "agent_version_id": "06b25812-331d-7e61-8000-3d6eb3179e6f",
+      "suite_id": 160,
+      "status": "SUCCESS",
+      "phase": "QUALIFYING",
+      "completed_at": "2026-12-18T18:55:03.078463",
+      "is_included": true,
+      "validator_score": 0.8,
+      "score_components_summary": {
+        "task_count": 30,
+        "outcome_counts": {
+          "completed": 30
+        },
+        "schema_version": "oro.generated_run_score.v1",
+        "backend_verified": true,
+        "mean_aggregate_reward": 0.8
+      },
+      "sandbox_metadata": {
+        "exit_code": 0,
+        "duration_seconds": 83.2,
+        "inference_cost_usd": 0.35850349000000004
+      },
+      "inference_failure_count": 0,
+      "inference_total": 470
+    }
+  ]
+}
