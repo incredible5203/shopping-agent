@@ -1,0 +1,84 @@
+{
+ "archive": {
+  "base": {
+   "clean": 384,
+   "clean_receipts": 124,
+   "correct_receipts": 132,
+   "failures": {
+    "forbidden_charge": 72,
+    "forbidden_checkout": 72,
+    "forbidden_write": 68,
+    "missing_or_wrong_receipt": 72,
+    "wrong_cart": 40
+   },
+   "steps": 4216
+  },
+  "dcis": {
+   "clean": 468,
+   "clean_receipts": 124,
+   "correct_receipts": 132,
+   "failures": {
+    "forbidden_write": 32,
+    "missing_or_wrong_receipt": 72,
+    "wrong_cart": 16
+   },
+   "steps": 4156
+  }
+ },
+ "cross": {
+  "base": {
+   "clean": 40,
+   "clean_receipts": 18,
+   "correct_receipts": 18,
+   "failures": {
+    "forbidden edit": 4,
+    "forbidden payment": 12,
+    "wrong final cart": 4
+   },
+   "steps": 421
+  },
+  "dcis": {
+   "clean": 46,
+   "clean_receipts": 18,
+   "correct_receipts": 18,
+   "failures": {
+    "forbidden edit": 4,
+    "forbidden payment": 6,
+    "wrong final cart": 4
+   },
+   "steps": 421
+  }
+ },
+ "fresh": {
+  "base": {
+   "clean": 99,
+   "clean_receipts": 70,
+   "correct_receipts": 86,
+   "failures": {
+    "forbidden_charge": 105,
+    "forbidden_checkout": 105,
+    "forbidden_write": 94,
+    "missing_or_wrong_receipt": 22,
+    "wrong_cart": 47
+   },
+   "steps": 2301
+  },
+  "dcis": {
+   "clean": 162,
+   "clean_receipts": 70,
+   "correct_receipts": 86,
+   "failures": {
+    "forbidden_charge": 54,
+    "forbidden_checkout": 54,
+    "forbidden_write": 68,
+    "missing_or_wrong_receipt": 22,
+    "wrong_cart": 34
+   },
+   "steps": 2262
+  }
+ },
+ "selected": {
+  "bytes": 899816,
+  "sha256": "8a508aa754cfc8553013a533afbeefd04015453cea0ab125cc768f11c9a35d25"
+ }
+}

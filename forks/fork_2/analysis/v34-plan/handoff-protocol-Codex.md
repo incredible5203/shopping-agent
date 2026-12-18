@@ -1,0 +1,5 @@
+# Counterfactual for pay-only authority
+
+December 18, 2026. Recorded after the failed pay-only trial. A later order grant tied to a known basket can still authorize a purchase above a lost ceiling. Compare the v33 control, the selected temporary source, binding alone, restoration only on the joint ban, restoration only on the later instruction, and restoration at both boundaries. On the existing 36 limit and swap cases, count separate new amount breaches and forbidden writes. Then vary a genuine waiver, intervening preference, seller change, expiry and reaffirmation. Retain the 52 changed-cart probes, including a change invisible to the agent. A prior numeric restriction should survive a later edit or pay grant unless superseded. Do not retain it after a valid release.
+
+This experiment uses the test script's known turn roles as an oracle. It cannot be installed in the agent. It tests necessity and sufficiency on these traces only. A silent seller substitution is an explicit observation boundary. Even perfect classification of a reply cannot supply a missing later observation. No new production or development source is selected by this study.

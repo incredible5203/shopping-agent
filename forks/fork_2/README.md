@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** The [v34 development plan](update-plan-agent-v34-Codex-2026-12-18.md)
+traces unauthorized payments and cart writes from [buyer instructions to dispatch](analysis/v34-plan/authority-Codex.md).
+The [offline comparisons](analysis/v34-plan/README.md) support four limited changes.
+The independent shop still records 54 paths with prohibited charges and 68 with prohibited edits
+out of 270. The failures overlap. Submission remains blocked and v33 stays frozen.
+
 **December 18, 2026.** [Frozen v33](freeze-agent-v33-Codex-2026-12-18.md)
 matches both files from `23776c6ab` and the independently regenerated candidate.
 It is the evaluation baseline. Prohibited payments and cart edits still
