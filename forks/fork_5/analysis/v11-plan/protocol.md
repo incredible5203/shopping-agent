@@ -1,0 +1,15 @@
+# Investigation of the frozen v10 failures · 18 December 2026
+
+[Decision record](../../update-plan-agent-v11-Codex-2026-12-18.md) · [Baseline and paid evidence](../v10-paid/README.md)
+
+## Order of investigation
+
+Pin the published local results, paid ledger, frozen and working v10 source, distribution and verification objects. Replay the shop and charge history. Rebuild the static inventory before changing any decision in memory. All proposed changes are experimental. The agent, original controls and paid evidence stay immutable. There is no new inference.
+
+The 261 missed purchases require separate explanations. Compare them with 189 accepted orders and 90 necessary refusals. Track when usable detail, a feasible cart, hidden information, basket reads and consent became available or were lost. Attribute questions only from the actual actions and replies. The paid log does not include model text, hidden judgments, the parsed procedure or internal holds. Do not feed a paid response into a changed prompt. A hypothetical purchase at the final state cannot establish the agent's evidence or authority.
+
+1. For the 137 consented refusals test rejection of the sent question, failure to understand the response, missing or different process labels, line claims, and changed evidence separately. Test the same guards on success, explicit denial, ambiguity, extra duties and tool or quantity changes. Inspect both buyer and gate routes. A valid grant must follow the actual unambiguous question at the same revision. A different obligation cannot be discarded.
+2. For the 43 without final consent measure missing requests versus revocation, exhaustion and earlier basket defects. Distinguish fixing the form of a proposed question from inventing an additional contact. Vary remaining steps, cost, forbidden contact, pending outcomes, approval timing and call failure. Do not buy on a prospective grant or rewrite an unrelated question.
+3. For the remaining 81 compare visible and hidden evidence, initial selection, mutations, repeated reads, reserve at the last change, stop decisions and missing lines. The 31 three-line assignments overlap the other groups. Inspect previously failed pricing, different stock, question wording, eligibility and uncertain tool controls. A lower number of refusals or calls alone is insufficient.
+4. Test components alone, jointly and against unsafe alternatives. Use the actual fork's methods on independent synthetic shops and fresh scripted decisions across the full assignment. Count one ending, messages, calls, budget and observed outcome per task. Stop direct comparison of model inputs at their first mismatch. Later actions follow each synthetic environment separately. Exclude an intervention that loses a valid order without explanation, spends a protected resource, authorizes a new unsafe purchase, or fails to preserve an earlier guard. Preserve the evidence of rejected alternatives.
+5. Freeze only the decision. Record size, dependencies, source comparisons, residual unknowns and rollback. Recheck live peer inputs on the next build. No score projection based on replay.

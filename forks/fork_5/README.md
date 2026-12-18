@@ -235,3 +235,11 @@ The reader vocabulary is restrictive. Repeated proposals, missed properties, mis
 The frozen [v10](agent_v10.py) passed 279/540 (51.67%) on the same simulated tasks as [v5](agent_v5.py), which passed 129/540. There were 152 gains and 2 losses across the paired tasks. The v10 outcomes included 189 correct orders, 90 correct declines, 0 wrong orders, 261 false declines and 0 unfinished episodes. The grader would have accepted 167 final carts from false declines if the terminal choice alone had changed. Those tasks still scored zero.
 
 OpenRouter reported $10.636649810 across 10,792 model requests. One HTTP 503 response carried no cost report. The checks cover the frozen file, replay of all actions and the paid ledger. Requests, shops and grading came from the existing development panel based on races 52–57. This is a local repeat measurement. The frozen version record remains unchanged. Release remains on hold and there was no submission.
+
+## Frozen v10 review and v11 decision · 18 December 2026
+
+[Decision and rollback](update-plan-agent-v11-Codex-2026-12-18.md) · [Offline reproduction](analysis/v11-plan/README.md) · [Paid event ledger](analysis/v11-plan/events.csv) · [Trial results](analysis/v11-plan/summary.json) · [Paired evidence](analysis/v11-plan/effects.csv)
+
+The 261 missed purchases comprise 137 with a recorded grant, 43 without a required grant, 30 other suitable final baskets and 51 other unsuitable ones. None of the 137 actual questions passed the frozen approval-question parser under the reconstructed brief. The original label, contact route and internal reason for refusal are unavailable. Fifty-one earlier fitting baskets were lost before the end.
+
+The v11 development scope pairs guarded guidance at question generation with narrow validation before sending. Only five original texts meet the strict rewrite rule. The effect of guidance on real model behavior remains unknown. Preserve receipt and payment checks. Broader approval acceptance, unconditional guidance and looser edit advice failed adverse controls. The working, distribution and frozen v10 files remain identical. Release stays on hold.

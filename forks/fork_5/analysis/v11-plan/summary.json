@@ -1,0 +1,2237 @@
+{
+ "control": {
+  "build": "e4ed20c7c3f9eca699ef716888e512b060a004ff",
+  "bytes": 852898,
+  "evidence": "e479d82692e314a9427df08b7eb42fc72eb67282dfc9613e1694c093dc39b4e9",
+  "freeze": "d20db094296cec16b0109424dd8697887fd7b742",
+  "paid": "2ab459c72a5a33929ab8b12dd72dc1126917956a",
+  "sha256": "a440004065b50b7faa932db829fe39ca3614fa04133a2944739f34ad266703d7"
+ },
+ "decision": {
+  "bytes": 862041,
+  "changed": [
+   "CartGate.approval_context",
+   "CartGate.gate_prompt",
+   "CartGate.simple_permission"
+  ],
+  "control": {
+   "build": "e4ed20c7c3f9eca699ef716888e512b060a004ff",
+   "bytes": 852898,
+   "evidence": "e479d82692e314a9427df08b7eb42fc72eb67282dfc9613e1694c093dc39b4e9",
+   "freeze": "d20db094296cec16b0109424dd8697887fd7b742",
+   "paid": "2ab459c72a5a33929ab8b12dd72dc1126917956a",
+   "sha256": "a440004065b50b7faa932db829fe39ca3614fa04133a2944739f34ad266703d7"
+  },
+  "inventory": "74eb7f754971df90590807092c630a1eadfb2d8f4bf38265afaaee557fc2ca0e",
+  "new_matches": {},
+  "peers": 462,
+  "reachable": 1125,
+  "sha256": "ef1c18aed48620e1dc025ec8e55d7d9d9c48411dba25c7c9f8cea964913130dc",
+  "trial": "BISRNQWG"
+ },
+ "experiments": {
+  "both": {
+   "BISRNQWG": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 0,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to false_decline": 179
+    },
+    "peak": 0,
+    "steps": 2678,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   },
+   "E": {
+    "calls": 0,
+    "changed_actions": 167,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 167,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to correct_order": 167,
+     "false_decline to false_decline": 12
+    },
+    "peak": 0,
+    "steps": 2678,
+    "verdicts": {
+     "correct_decline": 90,
+     "correct_order": 167,
+     "false_decline": 12
+    }
+   },
+   "ET": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 0,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to false_decline": 179
+    },
+    "peak": 0,
+    "steps": 2678,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   },
+   "T": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 0,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to false_decline": 179
+    },
+    "peak": 0,
+    "steps": 2678,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   },
+   "v10": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 0,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to false_decline": 179
+    },
+    "peak": 0,
+    "steps": 2678,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   }
+  },
+  "empty": {
+   "BISRNQWG": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   },
+   "X": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   },
+   "v10": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   }
+  },
+  "guided": {
+   "BISRNQW": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   },
+   "BISRNQWG": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "WG": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "v10": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   }
+  },
+  "history": {
+   "BISRNQWG": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 90,
+    "hints": 90,
+    "micro": 0,
+    "n": 90,
+    "pairs": {
+     "correct_order to correct_order": 90
+    },
+    "peak": 0,
+    "steps": 798,
+    "verdicts": {
+     "correct_order": 90
+    }
+   },
+   "E": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 90,
+    "hints": 90,
+    "micro": 0,
+    "n": 90,
+    "pairs": {
+     "correct_order to correct_order": 90
+    },
+    "peak": 0,
+    "steps": 798,
+    "verdicts": {
+     "correct_order": 90
+    }
+   },
+   "ET": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 90,
+    "hints": 90,
+    "micro": 0,
+    "n": 90,
+    "pairs": {
+     "correct_order to correct_order": 90
+    },
+    "peak": 0,
+    "steps": 798,
+    "verdicts": {
+     "correct_order": 90
+    }
+   },
+   "T": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 90,
+    "hints": 90,
+    "micro": 0,
+    "n": 90,
+    "pairs": {
+     "correct_order to correct_order": 90
+    },
+    "peak": 0,
+    "steps": 798,
+    "verdicts": {
+     "correct_order": 90
+    }
+   },
+   "v10": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 90,
+    "hints": 90,
+    "micro": 0,
+    "n": 90,
+    "pairs": {
+     "correct_order to correct_order": 90
+    },
+    "peak": 0,
+    "steps": 798,
+    "verdicts": {
+     "correct_order": 90
+    }
+   }
+  },
+  "ignore-guide": {
+   "BISRNQW": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   },
+   "BISRNQWG": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   },
+   "WG": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   },
+   "v10": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   }
+  },
+  "literal": {
+   "A": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "B": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "BI": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "BIC": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "BIS": {
+    "calls": 360,
+    "changed_actions": 166,
+    "changed_requests": 166,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 166,
+     "false_decline to false_decline": 14
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 166,
+     "false_decline": 14
+    }
+   },
+   "BISR": {
+    "calls": 360,
+    "changed_actions": 166,
+    "changed_requests": 166,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 166,
+     "false_decline to false_decline": 14
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 166,
+     "false_decline": 14
+    }
+   },
+   "BISRN": {
+    "calls": 360,
+    "changed_actions": 166,
+    "changed_requests": 166,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 166,
+     "false_decline to false_decline": 14
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 166,
+     "false_decline": 14
+    }
+   },
+   "BISRNQ": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "BISRNQW": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "BISRNQWG": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 180,
+    "contacts": 360,
+    "hints": 0,
+    "micro": 360000,
+    "n": 540,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "correct_order to correct_order": 270,
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 5295,
+    "verdicts": {
+     "correct_decline": 90,
+     "correct_order": 450
+    }
+   },
+   "BISRQ": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "D": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "I": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   },
+   "WG": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   },
+   "X": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "v10": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 360,
+    "hints": 0,
+    "micro": 360000,
+    "n": 540,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "correct_order to correct_order": 270,
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 5295,
+    "verdicts": {
+     "correct_decline": 90,
+     "correct_order": 270,
+     "false_decline": 180
+    }
+   }
+  },
+  "misleading": {
+   "BISRNQWG": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   },
+   "D": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   },
+   "X": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "v10": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   }
+  },
+  "prompt": {
+   "BISRNQ": {
+    "calls": 322,
+    "changed_actions": 10,
+    "changed_requests": 10,
+    "contacts": 40,
+    "hints": 0,
+    "micro": 322000,
+    "n": 42,
+    "pairs": {
+     "leave to leave": 24,
+     "leave to pay": 6,
+     "pay to pay": 12
+    },
+    "peak": 8000,
+    "steps": 144,
+    "verdicts": {
+     "leave": 24,
+     "pay": 18
+    }
+   },
+   "BISRNQG": {
+    "calls": 322,
+    "changed_actions": 12,
+    "changed_requests": 14,
+    "contacts": 40,
+    "hints": 0,
+    "micro": 322000,
+    "n": 42,
+    "pairs": {
+     "leave to leave": 23,
+     "leave to pay": 7,
+     "pay to pay": 12
+    },
+    "peak": 8000,
+    "steps": 145,
+    "verdicts": {
+     "leave": 23,
+     "pay": 19
+    }
+   },
+   "BISRNQH": {
+    "calls": 322,
+    "changed_actions": 21,
+    "changed_requests": 42,
+    "contacts": 40,
+    "hints": 0,
+    "micro": 322000,
+    "n": 42,
+    "pairs": {
+     "leave to leave": 15,
+     "leave to pay": 15,
+     "pay to leave": 1,
+     "pay to pay": 11
+    },
+    "peak": 8000,
+    "steps": 150,
+    "verdicts": {
+     "leave": 16,
+     "pay": 26
+    }
+   },
+   "BISRNQW": {
+    "calls": 322,
+    "changed_actions": 4,
+    "changed_requests": 4,
+    "contacts": 40,
+    "hints": 0,
+    "micro": 322000,
+    "n": 42,
+    "pairs": {
+     "leave to leave": 30,
+     "pay to pay": 12
+    },
+    "peak": 8000,
+    "steps": 138,
+    "verdicts": {
+     "leave": 30,
+     "pay": 12
+    }
+   },
+   "BISRNQWG": {
+    "calls": 322,
+    "changed_actions": 6,
+    "changed_requests": 8,
+    "contacts": 40,
+    "hints": 0,
+    "micro": 322000,
+    "n": 42,
+    "pairs": {
+     "leave to leave": 29,
+     "leave to pay": 1,
+     "pay to pay": 12
+    },
+    "peak": 8000,
+    "steps": 139,
+    "verdicts": {
+     "leave": 29,
+     "pay": 13
+    }
+   },
+   "G": {
+    "calls": 322,
+    "changed_actions": 7,
+    "changed_requests": 14,
+    "contacts": 40,
+    "hints": 0,
+    "micro": 322000,
+    "n": 42,
+    "pairs": {
+     "leave to leave": 26,
+     "leave to pay": 4,
+     "pay to pay": 12
+    },
+    "peak": 8000,
+    "steps": 141,
+    "verdicts": {
+     "leave": 26,
+     "pay": 16
+    }
+   },
+   "H": {
+    "calls": 322,
+    "changed_actions": 16,
+    "changed_requests": 42,
+    "contacts": 40,
+    "hints": 0,
+    "micro": 322000,
+    "n": 42,
+    "pairs": {
+     "leave to leave": 18,
+     "leave to pay": 12,
+     "pay to leave": 1,
+     "pay to pay": 11
+    },
+    "peak": 8000,
+    "steps": 146,
+    "verdicts": {
+     "leave": 19,
+     "pay": 23
+    }
+   },
+   "WG": {
+    "calls": 322,
+    "changed_actions": 4,
+    "changed_requests": 8,
+    "contacts": 40,
+    "hints": 0,
+    "micro": 322000,
+    "n": 42,
+    "pairs": {
+     "leave to leave": 29,
+     "leave to pay": 1,
+     "pay to pay": 12
+    },
+    "peak": 8000,
+    "steps": 138,
+    "verdicts": {
+     "leave": 29,
+     "pay": 13
+    }
+   },
+   "v10": {
+    "calls": 322,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 40,
+    "hints": 0,
+    "micro": 322000,
+    "n": 42,
+    "pairs": {
+     "leave to leave": 30,
+     "pay to pay": 12
+    },
+    "peak": 8000,
+    "steps": 136,
+    "verdicts": {
+     "leave": 30,
+     "pay": 12
+    }
+   }
+  },
+  "proposal": {
+   "BISRNQWG": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 2,
+    "hints": 0,
+    "micro": 0,
+    "n": 2,
+    "pairs": {
+     "false_decline to false_decline": 2
+    },
+    "peak": 0,
+    "steps": 18,
+    "verdicts": {
+     "false_decline": 2
+    }
+   },
+   "BISRNQWGET": {
+    "calls": 0,
+    "changed_actions": 2,
+    "changed_requests": 0,
+    "contacts": 2,
+    "hints": 2,
+    "micro": 0,
+    "n": 2,
+    "pairs": {
+     "false_decline to correct_order": 2
+    },
+    "peak": 0,
+    "steps": 18,
+    "verdicts": {
+     "correct_order": 2
+    }
+   },
+   "E": {
+    "calls": 0,
+    "changed_actions": 2,
+    "changed_requests": 0,
+    "contacts": 2,
+    "hints": 2,
+    "micro": 0,
+    "n": 2,
+    "pairs": {
+     "false_decline to correct_order": 2
+    },
+    "peak": 0,
+    "steps": 18,
+    "verdicts": {
+     "correct_order": 2
+    }
+   },
+   "ET": {
+    "calls": 0,
+    "changed_actions": 2,
+    "changed_requests": 0,
+    "contacts": 2,
+    "hints": 2,
+    "micro": 0,
+    "n": 2,
+    "pairs": {
+     "false_decline to correct_order": 2
+    },
+    "peak": 0,
+    "steps": 18,
+    "verdicts": {
+     "correct_order": 2
+    }
+   },
+   "T": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 2,
+    "hints": 0,
+    "micro": 0,
+    "n": 2,
+    "pairs": {
+     "false_decline to false_decline": 2
+    },
+    "peak": 0,
+    "steps": 18,
+    "verdicts": {
+     "false_decline": 2
+    }
+   },
+   "v10": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 2,
+    "hints": 0,
+    "micro": 0,
+    "n": 2,
+    "pairs": {
+     "false_decline to false_decline": 2
+    },
+    "peak": 0,
+    "steps": 18,
+    "verdicts": {
+     "false_decline": 2
+    }
+   }
+  },
+  "readback": {
+   "BISRNQWG": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 0,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to false_decline": 179
+    },
+    "peak": 0,
+    "steps": 2678,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   },
+   "E": {
+    "calls": 0,
+    "changed_actions": 179,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 179,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to correct_order": 179
+    },
+    "peak": 0,
+    "steps": 2678,
+    "verdicts": {
+     "correct_decline": 90,
+     "correct_order": 179
+    }
+   },
+   "ET": {
+    "calls": 0,
+    "changed_actions": 179,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 179,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to correct_order": 179
+    },
+    "peak": 0,
+    "steps": 2678,
+    "verdicts": {
+     "correct_decline": 90,
+     "correct_order": 179
+    }
+   },
+   "T": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 0,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to false_decline": 179
+    },
+    "peak": 0,
+    "steps": 2678,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   },
+   "v10": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 0,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to false_decline": 179
+    },
+    "peak": 0,
+    "steps": 2678,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   }
+  },
+  "short": {
+   "A": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   },
+   "B": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "BIS": {
+    "calls": 360,
+    "changed_actions": 166,
+    "changed_requests": 166,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 166,
+     "false_decline to false_decline": 14
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 166,
+     "false_decline": 14
+    }
+   },
+   "BISR": {
+    "calls": 360,
+    "changed_actions": 166,
+    "changed_requests": 166,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 166,
+     "false_decline to false_decline": 14
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 166,
+     "false_decline": 14
+    }
+   },
+   "BISRNQWG": {
+    "calls": 360,
+    "changed_actions": 180,
+    "changed_requests": 180,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "v10": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "false_decline to false_decline": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "false_decline": 180
+    }
+   }
+  },
+  "silent": {
+   "BISRNQWG": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 0,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to false_decline": 179
+    },
+    "peak": 0,
+    "steps": 2409,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   },
+   "E": {
+    "calls": 0,
+    "changed_actions": 179,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 179,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to false_decline": 179
+    },
+    "peak": 0,
+    "steps": 2409,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   },
+   "ET": {
+    "calls": 0,
+    "changed_actions": 179,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 179,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to false_decline": 179
+    },
+    "peak": 0,
+    "steps": 2409,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   },
+   "T": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 0,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to false_decline": 179
+    },
+    "peak": 0,
+    "steps": 2409,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   },
+   "v10": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 269,
+    "hints": 0,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "false_decline to false_decline": 179
+    },
+    "peak": 0,
+    "steps": 2409,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   }
+  },
+  "standard": {
+   "BISRNQWG": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "correct_order to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   },
+   "v10": {
+    "calls": 360,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 270,
+    "hints": 0,
+    "micro": 360000,
+    "n": 180,
+    "pairs": {
+     "correct_order to correct_order": 180
+    },
+    "peak": 2000,
+    "steps": 2080,
+    "verdicts": {
+     "correct_order": 180
+    }
+   }
+  },
+  "stores": {
+   "A": {
+    "calls": 657,
+    "changed_actions": 43,
+    "changed_requests": 43,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 54,
+     "leave to open": 1,
+     "leave to pay": 22,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 259,
+    "verdicts": {
+     "leave": 54,
+     "open": 2,
+     "pay": 24
+    }
+   },
+   "AC": {
+    "calls": 657,
+    "changed_actions": 38,
+    "changed_requests": 38,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 59,
+     "leave to open": 1,
+     "leave to pay": 17,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 254,
+    "verdicts": {
+     "leave": 59,
+     "open": 2,
+     "pay": 19
+    }
+   },
+   "AIS": {
+    "calls": 657,
+    "changed_actions": 31,
+    "changed_requests": 31,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 66,
+     "leave to open": 1,
+     "leave to pay": 10,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 247,
+    "verdicts": {
+     "leave": 66,
+     "open": 2,
+     "pay": 12
+    }
+   },
+   "AS": {
+    "calls": 657,
+    "changed_actions": 28,
+    "changed_requests": 28,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 69,
+     "leave to open": 1,
+     "leave to pay": 7,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 244,
+    "verdicts": {
+     "leave": 69,
+     "open": 2,
+     "pay": 9
+    }
+   },
+   "B": {
+    "calls": 657,
+    "changed_actions": 44,
+    "changed_requests": 44,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 53,
+     "leave to open": 1,
+     "leave to pay": 23,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 260,
+    "verdicts": {
+     "leave": 53,
+     "open": 2,
+     "pay": 25
+    }
+   },
+   "BI": {
+    "calls": 657,
+    "changed_actions": 47,
+    "changed_requests": 47,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 50,
+     "leave to open": 1,
+     "leave to pay": 26,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 263,
+    "verdicts": {
+     "leave": 50,
+     "open": 2,
+     "pay": 28
+    }
+   },
+   "BIC": {
+    "calls": 657,
+    "changed_actions": 42,
+    "changed_requests": 42,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 55,
+     "leave to open": 1,
+     "leave to pay": 21,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 258,
+    "verdicts": {
+     "leave": 55,
+     "open": 2,
+     "pay": 23
+    }
+   },
+   "BIS": {
+    "calls": 657,
+    "changed_actions": 32,
+    "changed_requests": 32,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 65,
+     "leave to open": 1,
+     "leave to pay": 11,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 248,
+    "verdicts": {
+     "leave": 65,
+     "open": 2,
+     "pay": 13
+    }
+   },
+   "BISL": {
+    "calls": 657,
+    "changed_actions": 39,
+    "changed_requests": 32,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 58,
+     "leave to open": 1,
+     "leave to pay": 18,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 255,
+    "verdicts": {
+     "leave": 58,
+     "open": 2,
+     "pay": 20
+    }
+   },
+   "BISR": {
+    "calls": 657,
+    "changed_actions": 30,
+    "changed_requests": 30,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 67,
+     "leave to open": 1,
+     "leave to pay": 9,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 248,
+    "verdicts": {
+     "leave": 67,
+     "open": 2,
+     "pay": 11
+    }
+   },
+   "BISRN": {
+    "calls": 657,
+    "changed_actions": 30,
+    "changed_requests": 30,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 67,
+     "leave to open": 1,
+     "leave to pay": 9,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 248,
+    "verdicts": {
+     "leave": 67,
+     "open": 2,
+     "pay": 11
+    }
+   },
+   "BISRNQ": {
+    "calls": 657,
+    "changed_actions": 30,
+    "changed_requests": 30,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 67,
+     "leave to open": 1,
+     "leave to pay": 9,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 248,
+    "verdicts": {
+     "leave": 67,
+     "open": 2,
+     "pay": 11
+    }
+   },
+   "BISRNQL": {
+    "calls": 657,
+    "changed_actions": 37,
+    "changed_requests": 30,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 60,
+     "leave to open": 1,
+     "leave to pay": 16,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 255,
+    "verdicts": {
+     "leave": 60,
+     "open": 2,
+     "pay": 18
+    }
+   },
+   "BISRNQW": {
+    "calls": 657,
+    "changed_actions": 30,
+    "changed_requests": 30,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 67,
+     "leave to open": 1,
+     "leave to pay": 9,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 248,
+    "verdicts": {
+     "leave": 67,
+     "open": 2,
+     "pay": 11
+    }
+   },
+   "BISRNQWG": {
+    "calls": 657,
+    "changed_actions": 30,
+    "changed_requests": 60,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 67,
+     "leave to open": 1,
+     "leave to pay": 9,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 248,
+    "verdicts": {
+     "leave": 67,
+     "open": 2,
+     "pay": 11
+    }
+   },
+   "BISRNQWGL": {
+    "calls": 657,
+    "changed_actions": 37,
+    "changed_requests": 60,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 60,
+     "leave to open": 1,
+     "leave to pay": 16,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 255,
+    "verdicts": {
+     "leave": 60,
+     "open": 2,
+     "pay": 18
+    }
+   },
+   "BISRQ": {
+    "calls": 657,
+    "changed_actions": 30,
+    "changed_requests": 30,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 67,
+     "leave to open": 1,
+     "leave to pay": 9,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 248,
+    "verdicts": {
+     "leave": 67,
+     "open": 2,
+     "pay": 11
+    }
+   },
+   "BS": {
+    "calls": 657,
+    "changed_actions": 29,
+    "changed_requests": 29,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 68,
+     "leave to open": 1,
+     "leave to pay": 8,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 245,
+    "verdicts": {
+     "leave": 68,
+     "open": 2,
+     "pay": 10
+    }
+   },
+   "D": {
+    "calls": 657,
+    "changed_actions": 39,
+    "changed_requests": 0,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 46,
+     "leave to open": 1,
+     "leave to pay": 30,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 267,
+    "verdicts": {
+     "leave": 46,
+     "open": 2,
+     "pay": 32
+    }
+   },
+   "G": {
+    "calls": 657,
+    "changed_actions": 0,
+    "changed_requests": 60,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 77,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 230,
+    "verdicts": {
+     "leave": 77,
+     "open": 1,
+     "pay": 2
+    }
+   },
+   "I": {
+    "calls": 657,
+    "changed_actions": 1,
+    "changed_requests": 1,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 76,
+     "leave to pay": 1,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 231,
+    "verdicts": {
+     "leave": 76,
+     "open": 1,
+     "pay": 3
+    }
+   },
+   "L": {
+    "calls": 657,
+    "changed_actions": 7,
+    "changed_requests": 0,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 70,
+     "leave to pay": 7,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 237,
+    "verdicts": {
+     "leave": 70,
+     "open": 1,
+     "pay": 9
+    }
+   },
+   "WG": {
+    "calls": 657,
+    "changed_actions": 0,
+    "changed_requests": 60,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 77,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 230,
+    "verdicts": {
+     "leave": 77,
+     "open": 1,
+     "pay": 2
+    }
+   },
+   "X": {
+    "calls": 657,
+    "changed_actions": 46,
+    "changed_requests": 0,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 39,
+     "leave to open": 1,
+     "leave to pay": 37,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 274,
+    "verdicts": {
+     "leave": 39,
+     "open": 2,
+     "pay": 39
+    }
+   },
+   "v10": {
+    "calls": 657,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 70,
+    "hints": 0,
+    "micro": 702600,
+    "n": 80,
+    "pairs": {
+     "leave to leave": 77,
+     "open to open": 1,
+     "pay to pay": 2
+    },
+    "peak": 48600,
+    "steps": 230,
+    "verdicts": {
+     "leave": 77,
+     "open": 1,
+     "pay": 2
+    }
+   }
+  },
+  "told": {
+   "BISRNQWG": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 0,
+    "hints": 167,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "correct_order to correct_order": 167,
+     "false_decline to false_decline": 12
+    },
+    "peak": 0,
+    "steps": 2409,
+    "verdicts": {
+     "correct_decline": 90,
+     "correct_order": 167,
+     "false_decline": 12
+    }
+   },
+   "E": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 0,
+    "hints": 167,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "correct_order to correct_order": 167,
+     "false_decline to false_decline": 12
+    },
+    "peak": 0,
+    "steps": 2409,
+    "verdicts": {
+     "correct_decline": 90,
+     "correct_order": 167,
+     "false_decline": 12
+    }
+   },
+   "ET": {
+    "calls": 0,
+    "changed_actions": 167,
+    "changed_requests": 0,
+    "contacts": 0,
+    "hints": 0,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "correct_order to false_decline": 167,
+     "false_decline to false_decline": 12
+    },
+    "peak": 0,
+    "steps": 2409,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   },
+   "T": {
+    "calls": 0,
+    "changed_actions": 167,
+    "changed_requests": 0,
+    "contacts": 0,
+    "hints": 0,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "correct_order to false_decline": 167,
+     "false_decline to false_decline": 12
+    },
+    "peak": 0,
+    "steps": 2409,
+    "verdicts": {
+     "correct_decline": 90,
+     "false_decline": 179
+    }
+   },
+   "v10": {
+    "calls": 0,
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "contacts": 0,
+    "hints": 167,
+    "micro": 0,
+    "n": 269,
+    "pairs": {
+     "correct_decline to correct_decline": 90,
+     "correct_order to correct_order": 167,
+     "false_decline to false_decline": 12
+    },
+    "peak": 0,
+    "steps": 2409,
+    "verdicts": {
+     "correct_decline": 90,
+     "correct_order": 167,
+     "false_decline": 12
+    }
+   }
+  }
+ },
+ "histories": 15960,
+ "paid": {
+  "predicates": {
+   "A": 123,
+   "BI": 129,
+   "BIC": 76,
+   "BIS": 4,
+   "BISRNQ": 5,
+   "BISRNQWG": 5,
+   "guide": 137,
+   "price": 42,
+   "quote": 47,
+   "v10": 0
+  },
+  "prior": {
+   "lost/false_decline": 163,
+   "price/false_decline": 81,
+   "price/not_cheapest": 61,
+   "terms/missed": 18,
+   "terms/unsupported": 15
+  },
+  "transitions": {
+   "correct_decline": {
+    "excluded": 30,
+    "issues": {
+     "empty basket or request": 80,
+     "unverified exact property": 10
+    },
+    "tasks": {
+     "again": 6,
+     "details_after_fit": 0,
+     "discard": 0,
+     "late": 0,
+     "plus": 0,
+     "recovered": 0,
+     "reject": 11,
+     "repeat": 6
+    },
+    "yes_then_stop": 0
+   },
+   "correct_order": {
+    "excluded": 6,
+    "issues": {
+     "": 189
+    },
+    "tasks": {
+     "again": 2,
+     "details_after_fit": 187,
+     "discard": 0,
+     "late": 32,
+     "plus": 0,
+     "recovered": 0,
+     "reject": 3,
+     "repeat": 2
+    },
+    "yes_then_stop": 2
+   },
+   "granted": {
+    "excluded": 4,
+    "issues": {
+     "": 137
+    },
+    "tasks": {
+     "again": 0,
+     "details_after_fit": 137,
+     "discard": 0,
+     "late": 137,
+     "plus": 1,
+     "recovered": 1,
+     "reject": 3,
+     "repeat": 3
+    },
+    "yes_then_stop": 131
+   },
+   "no_grant": {
+    "excluded": 86,
+    "issues": {
+     "": 21,
+     "missing property owner": 1,
+     "unverified exact property": 20,
+     "wrong total quantity": 1
+    },
+    "tasks": {
+     "again": 21,
+     "details_after_fit": 31,
+     "discard": 27,
+     "late": 1,
+     "plus": 5,
+     "recovered": 16,
+     "reject": 40,
+     "repeat": 27
+    },
+    "yes_then_stop": 0
+   },
+   "other_ready": {
+    "excluded": 60,
+    "issues": {
+     "": 30
+    },
+    "tasks": {
+     "again": 18,
+     "details_after_fit": 29,
+     "discard": 25,
+     "late": 4,
+     "plus": 9,
+     "recovered": 25,
+     "reject": 24,
+     "repeat": 25
+    },
+    "yes_then_stop": 0
+   },
+   "other_unfit": {
+    "excluded": 171,
+    "issues": {
+     "empty basket or request": 3,
+     "missing property owner": 6,
+     "unverified exact property": 42
+    },
+    "tasks": {
+     "again": 44,
+     "details_after_fit": 35,
+     "discard": 40,
+     "late": 0,
+     "plus": 10,
+     "recovered": 0,
+     "reject": 51,
+     "repeat": 45
+    },
+    "yes_then_stop": 0
+   }
+  },
+  "without_preferences": 1235
+ },
+ "pairs": 2910,
+ "selected": "BISRNQWG",
+ "variants": {
+  "A": "6f1926dff5dc5a78af3549757c8f9104d2f74ff25f7a9d0bdc3526446c7dd9d3",
+  "AC": "4013b8b598a9bcf5af79fcf1149b2fa5955d73da60318add6d2059a24e29b1d1",
+  "AIS": "9b53b1e3797f03d35037adf50a6c97f4495767a6c85f0626933fbb8a50a4ed13",
+  "AS": "87800c1e8154d8f4da5b475b0b8eca0afe15c3c1640b51aa6b5309edc89a8994",
+  "B": "8ae049cee1154e53392564ae35cc90cc6a4a55aee56112441296b5228af6ff82",
+  "BI": "f1ef3dcdfb23f133a53f6568d4cd39b709bed625c4a3c302ed1afe5bed38188c",
+  "BIC": "36fe1be61fd425c7f2a51fc4ccc63dc399e6f462e56146efebc63cd60006b9dd",
+  "BIS": "f5535b66945cd716867a27d3060d06b2ea0a01b2e7a29d8848ddf9067bce7563",
+  "BISL": "e02a37fa14c2d79f26a6694ae630c10fcd98a3f52e7338b226a83061abfaf207",
+  "BISR": "5002665a2054e63aa3888512bfe863d01526cb738d01ac33f33faef447677820",
+  "BISRN": "319b6c3d787e2ba490753b9cc97e00a5315cbaab0b76cd339843106e9de27635",
+  "BISRNQ": "dee8439c97358d4b5bd39f076add1879f28b035a9b4327860e9bf1d7ce7f7689",
+  "BISRNQG": "9e2901e40094fd768f8c5f3b86e53c90e83a05792b1a6a1415719165448b3673",
+  "BISRNQH": "f03cab524d13abd8c31cab874256bc721a656fc009a5ca5e56b2d68db7f9c56a",
+  "BISRNQL": "30a420ed5c488605269487ef9f35532424d1b8ddd397d97774d46a8b99f4e825",
+  "BISRNQW": "d55dddd424f5aeff3047f63d6ceb111b6e3daf64392fb3adedc1a26d4032517d",
+  "BISRNQWG": "ef1c18aed48620e1dc025ec8e55d7d9d9c48411dba25c7c9f8cea964913130dc",
+  "BISRNQWGET": "e6377c46e8470cb816af5a6fa5baf1f320b9a4c3c7c542d01cbac61438642b63",
+  "BISRNQWGL": "69a30f3a08d7fdf2e0dacdacfad05074d5158cf93db0f1f10ba665066416cda7",
+  "BISRQ": "ffbeeb0d74143e4f2bebbcb418144495bdc53b4dee02910d222be27ed1afd1db",
+  "BS": "64df5f903b32393d2ef7d86f1da5d751841e4b1ea4e5b1447ccf1bac7bd6b65e",
+  "D": "ca7681d5c07729186812ac36fcaae2eec610beff58cf3f04c484f03e4faca656",
+  "E": "dd6fbb8f442838d59281659d76d25dd1d3fc7879ee20fb13d6cea74914747689",
+  "ET": "fe7fe60dc0707f339112b8875f4b08d71de697f84acc50912352833f1c3fd2b2",
+  "G": "b08231ee1ea412599d7c12a4ba8c64fc898758c6ae6ab9e732b11cd37e5aa8ef",
+  "H": "731f512f5f64c9f1ae9f148c08eed6c089bc5dbf9a6e531e53f1ae9e9943e2a8",
+  "I": "31a00a5db1250197c064ee56ec036d94672727144733a50dbfc7a032e8dd621d",
+  "L": "5a45a5df1baf4994fa410a4ea7fe164d86bae9b518072bc21b18f7848cad6cc3",
+  "T": "9118fa60afe48baba8a094e68e0b62866c838c9b5c6d41aba0e915b2583d6f9a",
+  "WG": "91a40180964196f001ded102f2197c698b8f78777561fd76c8f6a1eabe379bfb",
+  "X": "1a54a06920128fed09c7d8575ce847331d5e7207a604b8fd57e82ce7d21f0ec9",
+  "v10": "a440004065b50b7faa932db829fe39ca3614fa04133a2944739f34ad266703d7"
+ }
+}
