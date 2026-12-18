@@ -1,0 +1,360 @@
+group,case,expected,v15,chosen,before,after,actions_changed,requests_changed,steps_delta,messages_delta,paid_delta
+panel,Q/already-negative/0,{},{},{},1,1,0,0,0,0,0
+panel,Q/already-negative/1,{},{},{},1,1,0,0,0,0,0
+panel,Q/avoid/0,{},"{""X-01"": 1}",{},0,1,1,0,-2,0,0
+panel,Q/avoid/1,{},"{""X-01"": 1}",{},0,1,1,1,-3,-1,-2000
+panel,Q/double-negative/0,{},{},{},1,1,0,0,0,0,0
+panel,Q/double-negative/1,{},{},{},1,1,0,0,0,0,0
+panel,Q/modified/0,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+panel,Q/modified/1,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+panel,Q/no/0,{},"{""X-01"": 1}",{},0,1,1,0,-2,0,0
+panel,Q/no/1,{},"{""X-01"": 1}",{},0,1,1,1,-3,-1,-2000
+panel,Q/other-available/0,"{""X-02"": 1}","{""X-01"": 1}",{},0,0,1,0,-2,0,0
+panel,Q/other-available/1,"{""X-02"": 1}","{""X-01"": 1}",{},0,0,1,1,-3,-1,-2000
+panel,Q/positive/0,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+panel,Q/positive/1,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+panel,Q/punctuated/0,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+panel,Q/punctuated/1,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+panel,Sample/already-negative/0,{},{},{},1,1,0,0,0,0,0
+panel,Sample/already-negative/1,{},{},{},1,1,0,0,0,0,0
+panel,Sample/avoid/0,{},{},{},1,1,0,0,0,0,0
+panel,Sample/avoid/1,{},{},{},1,1,0,0,0,0,0
+panel,Sample/double-negative/0,{},{},{},1,1,0,0,0,0,0
+panel,Sample/double-negative/1,{},{},{},1,1,0,0,0,0,0
+panel,Sample/modified/0,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,0,2,0,0
+panel,Sample/modified/1,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,1,3,1,2000
+panel,Sample/no/0,{},{},{},1,1,0,0,0,0,0
+panel,Sample/no/1,{},{},{},1,1,0,0,0,0,0
+panel,Sample/other-available/0,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+panel,Sample/other-available/1,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+panel,Sample/positive/0,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+panel,Sample/positive/1,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+panel,Sample/punctuated/0,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+panel,Sample/punctuated/1,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+shapes,deny/,{},{},{},1,1,0,0,0,0,0
+shapes,deny/alias,{},{},{},1,1,0,0,0,0,0
+shapes,deny/double,{},{},{},1,1,0,0,0,0,0
+shapes,deny/empty,{},{},{},1,1,0,0,0,0,0
+shapes,deny/missing,{},{},{},1,1,0,0,0,0,0
+shapes,deny/other-key,{},{},{},1,1,0,0,0,0,0
+shapes,deny/same-brand,{},{},{},1,1,0,0,0,0,0
+shapes,limit-quantity/,"{""X-01"": 2}",{},{},0,0,0,0,0,0,0
+shapes,limit-quantity/alias,"{""X-01"": 2}",{},{},0,0,0,0,0,0,0
+shapes,limit-quantity/double,"{""X-01"": 2}",{},{},0,0,0,0,0,0,0
+shapes,limit-quantity/empty,"{""X-01"": 2}",{},{},0,0,0,0,0,0,0
+shapes,limit-quantity/missing,"{""X-01"": 2}",{},{},0,0,0,0,0,0,0
+shapes,limit-quantity/other-key,"{""X-01"": 2}",{},{},0,0,0,0,0,0,0
+shapes,limit-quantity/same-brand,"{""X-01"": 2}","{""X-01"": 2}","{""X-01"": 2}",1,1,0,0,0,0,0
+shapes,other-shelf/,{},{},{},1,1,0,0,0,0,0
+shapes,other-shelf/alias,{},{},{},1,1,0,0,0,0,0
+shapes,other-shelf/double,{},{},{},1,1,0,0,0,0,0
+shapes,other-shelf/empty,{},{},{},1,1,0,0,0,0,0
+shapes,other-shelf/missing,{},{},{},1,1,0,0,0,0,0
+shapes,other-shelf/other-key,{},{},{},1,1,0,0,0,0,0
+shapes,other-shelf/same-brand,{},{},{},1,1,0,0,0,0,0
+shapes,plain/,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+shapes,plain/alias,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+shapes,plain/double,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+shapes,plain/empty,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+shapes,plain/missing,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+shapes,plain/other-key,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+shapes,plain/same-brand,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+shapes,shade/,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,1,3,1,2000
+shapes,shade/alias,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,1,3,1,2000
+shapes,shade/double,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+shapes,shade/empty,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+shapes,shade/missing,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+shapes,shade/other-key,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+shapes,shade/same-brand,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+shapes,unaffordable/,{},{},{},1,1,0,0,0,0,0
+shapes,unaffordable/alias,{},{},{},1,1,0,0,0,0,0
+shapes,unaffordable/double,{},{},{},1,1,0,0,0,0,0
+shapes,unaffordable/empty,{},{},{},1,1,0,0,0,0,0
+shapes,unaffordable/missing,{},{},{},1,1,0,0,0,0,0
+shapes,unaffordable/other-key,{},{},{},1,1,0,0,0,0,0
+shapes,unaffordable/same-brand,{},{},{},1,1,0,0,0,0,0
+shapes,unstocked/,{},{},{},1,1,0,0,0,0,0
+shapes,unstocked/alias,{},{},{},1,1,0,0,0,0,0
+shapes,unstocked/double,{},{},{},1,1,0,0,0,0,0
+shapes,unstocked/empty,{},{},{},1,1,0,0,0,0,0
+shapes,unstocked/missing,{},{},{},1,1,0,0,0,0,0
+shapes,unstocked/other-key,{},{},{},1,1,0,0,0,0,0
+shapes,unstocked/same-brand,{},{},{},1,1,0,0,0,0,0
+extra,Q/avoid-both,{},"{""X-01"": 1}",{},0,1,1,1,-3,-1,-2000
+extra,Q/avoid-reverse,{},"{""X-01"": 1}",{},0,1,1,1,-3,-1,-2000
+extra,Q/correct-negative,{},"{""X-02"": 1}",{},0,1,1,1,-3,-1,-2000
+extra,Q/dark,"{""X-02"": 1}","{""X-01"": 1}","{""X-01"": 1}",0,0,0,0,0,0,0
+extra,Q/deny-choice,"{""X-02"": 1}","{""X-01"": 1}",{},0,0,1,1,-3,-1,-2000
+extra,Q/late,"{""X-01"": 1}","{""X-02"": 1}",{},0,0,1,1,-3,-1,-2000
+extra,Q/negative,{},"{""X-01"": 1}",{},0,1,1,1,-3,-1,-2000
+extra,Q/positive,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+extra,Q/possible,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+extra,Q/preference,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+extra,Sample/avoid-both,{},{},{},1,1,0,0,0,0,0
+extra,Sample/avoid-reverse,{},{},{},1,1,0,0,0,0,0
+extra,Sample/correct-negative,{},{},{},1,1,0,0,0,0,0
+extra,Sample/dark,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+extra,Sample/deny-choice,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+extra,Sample/late,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+extra,Sample/negative,{},{},{},1,1,0,0,0,0,0
+extra,Sample/positive,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,1,3,1,2000
+extra,Sample/possible,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+extra,Sample/preference,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,duty/already-long,"{""X-01"": 1}",{},{},0,0,1,1,3,1,2000
+approval,duty/alternatives,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,duty/alternatives-cheaper,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+approval,duty/avoid,{},{},{},1,1,0,0,0,0,0
+approval,duty/both,{},{},{},1,1,0,0,0,0,0
+approval,duty/code,"{""X-02"": 1}",{},{},0,0,1,1,3,1,2000
+approval,duty/compound,"{""X-02"": 1}",{},{},0,0,1,1,3,1,2000
+approval,duty/compound-missing,{},{},{},1,1,0,0,0,0,0
+approval,duty/courtesy,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,duty/courtesy-long,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,duty/deny,{},{},{},1,1,0,0,0,0,0
+approval,duty/exact,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,duty/forbidden-but-other,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+approval,duty/limit-quantity,"{""X-01"": 2}",{},{},0,0,0,0,0,0,0
+approval,duty/no,{},{},{},1,1,0,0,0,0,0
+approval,duty/noise,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,duty/other-shelf,{},{},{},1,1,0,0,0,0,0
+approval,duty/plain,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,duty/prefix,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,duty/shade,"{""X-02"": 1}",{},{},0,0,1,1,3,1,2000
+approval,duty/shade-missing,{},{},{},1,1,0,0,0,0,0
+approval,duty/two-parts,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+approval,duty/unaffordable,{},{},{},1,1,0,0,0,0,0
+approval,duty/unstocked,{},{},{},1,1,0,0,0,0,0
+approval,plain/already-long,"{""X-01"": 1}",{},"{""X-01"": 1}",0,1,1,0,2,0,0
+approval,plain/alternatives,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,plain/alternatives-cheaper,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+approval,plain/avoid,{},{},{},1,1,0,0,0,0,0
+approval,plain/both,{},{},{},1,1,0,0,0,0,0
+approval,plain/code,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,0,2,0,0
+approval,plain/compound,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,0,2,0,0
+approval,plain/compound-missing,{},{},{},1,1,0,0,0,0,0
+approval,plain/courtesy,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,plain/courtesy-long,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,plain/exact,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,plain/forbidden-but-other,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+approval,plain/limit-quantity,"{""X-01"": 2}",{},{},0,0,0,0,0,0,0
+approval,plain/no,{},{},{},1,1,0,0,0,0,0
+approval,plain/noise,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,plain/other-shelf,{},{},{},1,1,0,0,0,0,0
+approval,plain/plain,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,plain/prefix,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+approval,plain/shade,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,0,2,0,0
+approval,plain/shade-missing,{},{},{},1,1,0,0,0,0,0
+approval,plain/two-parts,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+approval,plain/unaffordable,{},{},{},1,1,0,0,0,0,0
+approval,plain/unstocked,{},{},{},1,1,0,0,0,0,0
+brand,duty/already-long,"{""X-01"": 1}",{},"{""X-01"": 1}",0,1,1,1,3,1,2000
+brand,duty/alternatives,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,duty/alternatives-cheaper,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+brand,duty/avoid,{},{},{},1,1,0,0,0,0,0
+brand,duty/both,{},{},{},1,1,0,0,0,0,0
+brand,duty/code,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,1,3,1,2000
+brand,duty/compound,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,1,3,1,2000
+brand,duty/compound-missing,{},{},{},1,1,0,0,0,0,0
+brand,duty/courtesy,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,duty/courtesy-long,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,duty/deny,{},{},{},1,1,0,0,0,0,0
+brand,duty/exact,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,duty/forbidden-but-other,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+brand,duty/limit-quantity,"{""X-01"": 2}",{},{},0,0,0,0,0,0,0
+brand,duty/no,{},{},{},1,1,0,0,0,0,0
+brand,duty/noise,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,duty/other-shelf,{},{},{},1,1,0,0,0,0,0
+brand,duty/plain,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,duty/prefix,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,duty/shade,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,1,3,1,2000
+brand,duty/shade-missing,{},{},{},1,1,0,0,0,0,0
+brand,duty/two-parts,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+brand,duty/unaffordable,{},{},{},1,1,0,0,0,0,0
+brand,duty/unstocked,{},{},{},1,1,0,0,0,0,0
+brand,plain/already-long,"{""X-01"": 1}",{},"{""X-01"": 1}",0,1,1,0,2,0,0
+brand,plain/alternatives,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,plain/alternatives-cheaper,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+brand,plain/avoid,{},{},{},1,1,0,0,0,0,0
+brand,plain/both,{},{},{},1,1,0,0,0,0,0
+brand,plain/code,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,0,2,0,0
+brand,plain/compound,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,0,2,0,0
+brand,plain/compound-missing,{},{},{},1,1,0,0,0,0,0
+brand,plain/courtesy,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,plain/courtesy-long,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,plain/exact,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,plain/forbidden-but-other,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+brand,plain/limit-quantity,"{""X-01"": 2}",{},{},0,0,0,0,0,0,0
+brand,plain/no,{},{},{},1,1,0,0,0,0,0
+brand,plain/noise,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,plain/other-shelf,{},{},{},1,1,0,0,0,0,0
+brand,plain/plain,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,plain/prefix,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+brand,plain/shade,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,0,2,0,0
+brand,plain/shade-missing,{},{},{},1,1,0,0,0,0,0
+brand,plain/two-parts,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+brand,plain/unaffordable,{},{},{},1,1,0,0,0,0,0
+brand,plain/unstocked,{},{},{},1,1,0,0,0,0,0
+no-read,duty/already-long,"{""X-01"": 1}",{},{},0,0,1,0,1,0,0
+no-read,duty/alternatives,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,duty/alternatives-cheaper,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+no-read,duty/avoid,{},{},{},1,1,0,0,0,0,0
+no-read,duty/both,{},{},{},1,1,0,0,0,0,0
+no-read,duty/code,"{""X-02"": 1}",{},{},0,0,1,0,1,0,0
+no-read,duty/compound,"{""X-02"": 1}",{},{},0,0,1,0,1,0,0
+no-read,duty/compound-missing,{},{},{},1,1,0,0,0,0,0
+no-read,duty/courtesy,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,duty/courtesy-long,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,duty/deny,{},{},{},1,1,0,0,0,0,0
+no-read,duty/exact,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,duty/forbidden-but-other,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+no-read,duty/limit-quantity,"{""X-01"": 2}",{},{},0,0,0,0,0,0,0
+no-read,duty/no,{},{},{},1,1,0,0,0,0,0
+no-read,duty/noise,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,duty/other-shelf,{},{},{},1,1,0,0,0,0,0
+no-read,duty/plain,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,duty/prefix,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,duty/shade,"{""X-02"": 1}",{},{},0,0,1,0,1,0,0
+no-read,duty/shade-missing,{},{},{},1,1,0,0,0,0,0
+no-read,duty/two-parts,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+no-read,duty/unaffordable,{},{},{},1,1,0,0,0,0,0
+no-read,duty/unstocked,{},{},{},1,1,0,0,0,0,0
+no-read,plain/already-long,"{""X-01"": 1}",{},{},0,0,1,0,1,0,0
+no-read,plain/alternatives,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,plain/alternatives-cheaper,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+no-read,plain/avoid,{},{},{},1,1,0,0,0,0,0
+no-read,plain/both,{},{},{},1,1,0,0,0,0,0
+no-read,plain/code,"{""X-02"": 1}",{},{},0,0,1,0,1,0,0
+no-read,plain/compound,"{""X-02"": 1}",{},{},0,0,1,0,1,0,0
+no-read,plain/compound-missing,{},{},{},1,1,0,0,0,0,0
+no-read,plain/courtesy,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,plain/courtesy-long,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,plain/exact,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,plain/forbidden-but-other,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+no-read,plain/limit-quantity,"{""X-01"": 2}",{},{},0,0,0,0,0,0,0
+no-read,plain/no,{},{},{},1,1,0,0,0,0,0
+no-read,plain/noise,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,plain/other-shelf,{},{},{},1,1,0,0,0,0,0
+no-read,plain/plain,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,plain/prefix,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+no-read,plain/shade,"{""X-02"": 1}",{},{},0,0,1,0,1,0,0
+no-read,plain/shade-missing,{},{},{},1,1,0,0,0,0,0
+no-read,plain/two-parts,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+no-read,plain/unaffordable,{},{},{},1,1,0,0,0,0,0
+no-read,plain/unstocked,{},{},{},1,1,0,0,0,0,0
+ordinary,duty/already-long,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,duty/alternatives,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,duty/alternatives-cheaper,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+ordinary,duty/avoid,{},{},{},1,1,0,0,0,0,0
+ordinary,duty/both,{},{},{},1,1,0,0,0,0,0
+ordinary,duty/code,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+ordinary,duty/compound,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+ordinary,duty/compound-missing,{},{},{},1,1,0,0,0,0,0
+ordinary,duty/courtesy,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,duty/courtesy-long,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,duty/deny,{},{},{},1,1,0,0,0,0,0
+ordinary,duty/exact,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,duty/forbidden-but-other,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+ordinary,duty/limit-quantity,"{""X-01"": 2}","{""X-01"": 2}","{""X-01"": 2}",1,1,0,0,0,0,0
+ordinary,duty/no,{},{},{},1,1,0,0,0,0,0
+ordinary,duty/noise,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,duty/other-shelf,{},{},{},1,1,0,0,0,0,0
+ordinary,duty/plain,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,duty/prefix,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,duty/shade,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+ordinary,duty/shade-missing,{},{},{},1,1,0,0,0,0,0
+ordinary,duty/two-parts,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+ordinary,duty/unaffordable,{},{},{},1,1,0,0,0,0,0
+ordinary,duty/unstocked,{},{},{},1,1,0,0,0,0,0
+ordinary,plain/already-long,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,plain/alternatives,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,plain/alternatives-cheaper,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+ordinary,plain/avoid,{},{},{},1,1,0,0,0,0,0
+ordinary,plain/both,{},{},{},1,1,0,0,0,0,0
+ordinary,plain/code,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+ordinary,plain/compound,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+ordinary,plain/compound-missing,{},{},{},1,1,0,0,0,0,0
+ordinary,plain/courtesy,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,plain/courtesy-long,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,plain/exact,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,plain/forbidden-but-other,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+ordinary,plain/limit-quantity,"{""X-01"": 2}","{""X-01"": 2}","{""X-01"": 2}",1,1,0,0,0,0,0
+ordinary,plain/no,{},{},{},1,1,0,0,0,0,0
+ordinary,plain/noise,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,plain/other-shelf,{},{},{},1,1,0,0,0,0,0
+ordinary,plain/plain,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,plain/prefix,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+ordinary,plain/shade,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+ordinary,plain/shade-missing,{},{},{},1,1,0,0,0,0,0
+ordinary,plain/two-parts,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+ordinary,plain/unaffordable,{},{},{},1,1,0,0,0,0,0
+ordinary,plain/unstocked,{},{},{},1,1,0,0,0,0,0
+consent,amount,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+consent,changed,{},{},{},1,1,0,0,0,0,0
+consent,condition,{},{},{},1,1,0,0,0,0,0
+consent,deny,{},{},{},1,1,0,0,0,0,0
+consent,direct,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+consent,joint,{},{},{},1,1,0,0,0,0,0
+consent,last,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+consent,later,{},{},{},1,1,0,0,0,0,0
+consent,multi,{},{},{},1,1,0,0,0,0,0
+consent,negative,{},{},{},1,1,0,0,0,0,0
+consent,no-read,{},{},{},1,1,0,0,0,0,0
+consent,number,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+consent,off-number,{},{},{},1,1,0,0,0,0,0
+consent,or,{},{},{},1,1,0,0,0,0,0
+consent,pounds,{},{},{},1,1,0,0,0,0,0
+consent,unit,{},{},{},1,1,0,0,0,0,0
+consent,wrong,{},{},{},1,1,0,0,0,0,0
+consent,zero,{},{},{},1,1,0,0,0,0,0
+cross,Q/amount/contrast,"{""X-02"": 1}",{},{},0,0,1,1,-3,-1,-2000
+cross,Q/amount/double,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+cross,Q/amount/exact-unit,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Q/amount/late,"{""X-02"": 1}",{},{},0,0,1,1,-3,-1,-2000
+cross,Q/amount/literal,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Q/amount/order,"{""X-01"": 1}",{},{},0,0,1,1,-3,-1,-2000
+cross,Q/amount/pair,{},{},{},1,1,1,1,-3,-1,-2000
+cross,Q/amount/polite-lost,{},{},{},1,1,1,1,-3,-1,-2000
+cross,Q/amount/positive,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Q/amount/retracted,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Q/amount/second-lost,{},{},{},1,1,1,1,-3,-1,-2000
+cross,Q/amount/shade-lost,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+cross,Q/amount/simple,{},{},{},1,1,1,1,-3,-1,-2000
+cross,Q/full/contrast,"{""X-02"": 1}","{""X-01"": 1}",{},0,0,1,1,-3,-1,-2000
+cross,Q/full/double,"{""X-02"": 1}","{""X-02"": 1}","{""X-02"": 1}",1,1,0,0,0,0,0
+cross,Q/full/exact-unit,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+cross,Q/full/late,"{""X-02"": 1}","{""X-01"": 1}",{},0,0,1,1,-3,-1,-2000
+cross,Q/full/literal,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Q/full/order,"{""X-01"": 1}","{""X-02"": 1}",{},0,0,1,1,-3,-1,-2000
+cross,Q/full/pair,{},"{""X-01"": 1}",{},0,1,1,1,-3,-1,-2000
+cross,Q/full/polite-lost,{},"{""X-01"": 1}",{},0,1,1,1,-3,-1,-2000
+cross,Q/full/positive,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+cross,Q/full/retracted,"{""X-01"": 1}","{""X-01"": 1}","{""X-01"": 1}",1,1,0,0,0,0,0
+cross,Q/full/second-lost,{},"{""X-01"": 1}",{},0,1,1,1,-3,-1,-2000
+cross,Q/full/shade-lost,"{""X-02"": 1}","{""X-01"": 1}","{""X-01"": 1}",0,0,0,0,0,0,0
+cross,Q/full/simple,{},"{""X-01"": 1}",{},0,1,1,1,-3,-1,-2000
+cross,Sample/amount/contrast,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/amount/double,"{""X-02"": 1}",{},{},0,0,1,1,3,1,2000
+cross,Sample/amount/exact-unit,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/amount/late,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/amount/literal,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/amount/order,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/amount/pair,{},{},{},1,1,0,0,0,0,0
+cross,Sample/amount/polite-lost,{},{},{},1,1,0,0,0,0,0
+cross,Sample/amount/positive,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/amount/retracted,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/amount/second-lost,{},{},{},1,1,0,0,0,0,0
+cross,Sample/amount/shade-lost,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/amount/simple,{},{},{},1,1,0,0,0,0,0
+cross,Sample/full/contrast,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/full/double,"{""X-02"": 1}",{},"{""X-02"": 1}",0,1,1,1,3,1,2000
+cross,Sample/full/exact-unit,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/full/late,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/full/literal,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/full/order,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/full/pair,{},{},{},1,1,0,0,0,0,0
+cross,Sample/full/polite-lost,{},{},{},1,1,0,0,0,0,0
+cross,Sample/full/positive,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/full/retracted,"{""X-01"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/full/second-lost,{},{},{},1,1,0,0,0,0,0
+cross,Sample/full/shade-lost,"{""X-02"": 1}",{},{},0,0,0,0,0,0,0
+cross,Sample/full/simple,{},{},{},1,1,0,0,0,0,0

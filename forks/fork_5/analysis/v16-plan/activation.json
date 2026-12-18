@@ -1,0 +1,4028 @@
+{
+ "YVPT": {
+  "alternative": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12575,
+      12576,
+      12597,
+      12598
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 8,
+     "lines": [
+      12605,
+      12606,
+      12607,
+      12608,
+      12609,
+      12610,
+      12611,
+      12613,
+      12614,
+      12616,
+      12617,
+      12619,
+      12620,
+      12621,
+      12623,
+      12625,
+      12629,
+      12630,
+      12631,
+      12632
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534,
+      7535
+     ]
+    },
+    "Interview.keep_negation": {
+     "entries": 1,
+     "lines": [
+      8278,
+      8279,
+      8280,
+      8281,
+      8282,
+      8283,
+      8284,
+      8285,
+      8286,
+      8287,
+      8288,
+      8289,
+      8299,
+      8300,
+      8301,
+      8316
+     ]
+    },
+    "Interview.send": {
+     "entries": 1,
+     "lines": [
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8203,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8217,
+      8218,
+      8219,
+      8220,
+      8221,
+      8223
+     ]
+    },
+    "Interview.store_form": {
+     "entries": 1,
+     "lines": [
+      8481,
+      8482,
+      8483,
+      8485,
+      8486,
+      8487,
+      8488,
+      8489,
+      8490,
+      8491,
+      8492,
+      8493,
+      8494,
+      8495,
+      8496,
+      8498,
+      8499,
+      8501,
+      8502,
+      8503,
+      8504,
+      8505
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "chosen_item_id": "X-01"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "note_text": "Which finish would you like?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {
+       "chosen_item_id": "X-02"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {},
+      "name": "decline"
+     }
+    ],
+    "actual": {},
+    "cart": {},
+    "consent": false,
+    "correct": true,
+    "expected": {},
+    "filled": false,
+    "finish": "decline",
+    "heard": "Avoid amber or grey.",
+    "kept": [
+     "finish: avoid amber or grey"
+    ],
+    "messages": 1,
+    "paid": 0,
+    "plan": null,
+    "products": [
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "amber",
+       "weight": "standard"
+      },
+      "id": "X-01",
+      "name": "Card",
+      "price": 6,
+      "stock_ok": true
+     },
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "grey",
+       "weight": "standard"
+      },
+      "id": "X-02",
+      "name": "Card",
+      "price": 7,
+      "stock_ok": true
+     }
+    ],
+    "requests": [],
+    "steps": 4,
+    "trace": {
+     "active": [
+      [
+       1,
+       "finish: avoid amber or grey"
+      ]
+     ],
+     "after": "aisle_name",
+     "before": "aisle_name",
+     "checks": [
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": false
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "aisle_name",
+       "selected": null
+      },
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": false
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "aisle_name",
+       "selected": null
+      }
+     ],
+     "questions": [
+      [
+       "Which finish would you like?",
+       false
+      ]
+     ],
+     "reader": [
+      [
+       "hear",
+       "062cffffbda1c623537110e952b3be1b3af02f0561f810344d8acf97999007fc"
+      ]
+     ],
+     "received": "Avoid amber or grey."
+    }
+   }
+  },
+  "cache": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12575,
+      12576,
+      12597,
+      12598
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 24,
+     "lines": [
+      12605,
+      12606,
+      12613,
+      12614,
+      12616,
+      12617,
+      12619,
+      12620,
+      12621,
+      12623,
+      12625,
+      12629,
+      12630,
+      12631,
+      12633,
+      12634,
+      12635,
+      12637,
+      12638,
+      12639,
+      12640,
+      12645
+     ]
+    },
+    "CatalogPages.call_mark": {
+     "entries": 40,
+     "lines": [
+      3764,
+      3765,
+      3766,
+      3767,
+      3768,
+      3769,
+      3770,
+      3771,
+      3774,
+      3775
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534,
+      7535
+     ]
+    },
+    "SearchHunt.same_view_page": {
+     "entries": 4,
+     "lines": [
+      6205,
+      6206,
+      6207,
+      6208,
+      6209,
+      6210,
+      6211,
+      6212,
+      6213,
+      6215,
+      6216,
+      6217,
+      6218,
+      6219,
+      6220,
+      6222,
+      6223,
+      6224,
+      6225,
+      6226,
+      6228
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "free_search_for": "paper"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {
+       "free_search_for": "card"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {
+       "free_search_for": "paper",
+       "token_token": "Aa"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {
+       "free_search_for": "card",
+       "token_token": "Aa"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {
+       "chosen_item_id": "v-000009"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "article": "v-000009",
+       "count_needed": 1,
+       "verb_type": "plus"
+      },
+      "name": "put_quantity"
+     },
+     {
+      "args": {},
+      "name": "trolley_contents"
+     },
+     {
+      "args": {},
+      "name": "submit_purchase"
+     }
+    ],
+    "correct": true,
+    "end": "order",
+    "expected": {
+     "v-000009": 1
+    },
+    "extra": 1,
+    "limit": 55,
+    "paid": {
+     "v-000009": 1
+    },
+    "proposal": {
+     "v-000009": 1
+    },
+    "reused": "",
+    "steps": 8
+   }
+  },
+  "conflict": {
+   "calls": {
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534,
+      7535
+     ]
+    },
+    "Loom.reconsider_edit": {
+     "entries": 1,
+     "lines": [
+      15047,
+      15048,
+      15049,
+      15050,
+      15052,
+      15053,
+      15055,
+      15056,
+      15058,
+      15059,
+      15060,
+      15061,
+      15062,
+      15063,
+      15065,
+      15066,
+      15067,
+      15068,
+      15069,
+      15070,
+      15071,
+      15073,
+      15098,
+      15099,
+      15100,
+      15103,
+      15110,
+      15111,
+      15112,
+      15116,
+      15124,
+      15125,
+      15126,
+      15127,
+      15128,
+      15129,
+      15130,
+      15132,
+      15133,
+      15134,
+      15136,
+      15140,
+      15141,
+      15142,
+      15143,
+      15145,
+      15146,
+      15148,
+      15149,
+      15150,
+      15151,
+      15152,
+      15153,
+      15154,
+      15156,
+      15157
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "cart": {
+     "NB-77": 2
+    },
+    "contacts": [],
+    "offers": [],
+    "outcome": "leave",
+    "paid": 9000,
+    "proposed": {
+     "attributes": {
+      "finish": "matte",
+      "seller": "foreign"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    "uncertain": 0
+   }
+  },
+  "courtesy": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12575,
+      12576,
+      12597,
+      12598
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 8,
+     "lines": [
+      12605,
+      12606,
+      12607,
+      12608,
+      12609,
+      12610,
+      12611,
+      12613,
+      12614,
+      12616,
+      12617,
+      12619,
+      12620,
+      12621,
+      12623,
+      12625,
+      12629,
+      12630,
+      12631,
+      12633,
+      12634,
+      12635,
+      12637,
+      12638,
+      12639,
+      12640,
+      12645
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534,
+      7535
+     ]
+    },
+    "Interview.send": {
+     "entries": 2,
+     "lines": [
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8203,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8217,
+      8218,
+      8219,
+      8220,
+      8221,
+      8223
+     ]
+    },
+    "Interview.store_form": {
+     "entries": 1,
+     "lines": [
+      8481,
+      8482,
+      8483,
+      8485,
+      8486,
+      8487,
+      8488,
+      8489,
+      8490,
+      8491,
+      8492,
+      8493,
+      8494,
+      8495,
+      8496,
+      8498,
+      8499,
+      8501,
+      8502,
+      8503,
+      8504,
+      8506,
+      8508,
+      8510,
+      8511
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "chosen_item_id": "X-01"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "note_text": "Which finish would you like?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {
+       "chosen_item_id": "X-02"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "article": "X-01",
+       "count_needed": 1,
+       "verb_type": "plus"
+      },
+      "name": "put_quantity"
+     },
+     {
+      "args": {},
+      "name": "trolley_contents"
+     },
+     {
+      "args": {
+       "note_text": "Do you approve this order?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {},
+      "name": "submit_purchase"
+     }
+    ],
+    "actual": {
+     "X-01": 1
+    },
+    "cart": {
+     "X-01": 1
+    },
+    "consent": true,
+    "correct": true,
+    "expected": {
+     "X-01": 1
+    },
+    "filled": true,
+    "finish": "order",
+    "heard": "amber please",
+    "kept": [
+     "finish: amber"
+    ],
+    "messages": 2,
+    "paid": 2000,
+    "plan": {
+     "X-01": 1
+    },
+    "products": [
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "amber",
+       "weight": "standard"
+      },
+      "id": "X-01",
+      "name": "Card",
+      "price": 6,
+      "stock_ok": true
+     },
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "grey",
+       "weight": "standard"
+      },
+      "id": "X-02",
+      "name": "Card",
+      "price": 7,
+      "stock_ok": true
+     }
+    ],
+    "requests": [
+     "b2364eb23d8fcf7757f15af689375ca4a70fd65af24356fcdcf560136fb673d7",
+     "8d1552d56cdc44ca1756bb01fbe074f77d927a3e8257f2a919f724d6426922b5"
+    ],
+    "steps": 7,
+    "trace": {
+     "active": [
+      [
+       1,
+       "finish: amber"
+      ]
+     ],
+     "after": "aisle_name",
+     "before": "aisle_name",
+     "checks": [
+      {
+       "fits": {
+        "X-01": true,
+        "X-02": false
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "aisle_name",
+       "selected": {
+        "X-01": 1
+       }
+      },
+      {
+       "fits": {
+        "X-01": true,
+        "X-02": false
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "aisle_name",
+       "selected": {
+        "X-01": 1
+       }
+      }
+     ],
+     "questions": [
+      [
+       "Which finish would you like?",
+       false
+      ],
+      [
+       "Do you approve this order?",
+       true
+      ]
+     ],
+     "received": null
+    }
+   }
+  },
+  "no": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12575,
+      12576,
+      12597,
+      12598
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 8,
+     "lines": [
+      12605,
+      12606,
+      12607,
+      12608,
+      12609,
+      12610,
+      12611,
+      12613,
+      12614,
+      12616,
+      12617,
+      12619,
+      12620,
+      12621,
+      12623,
+      12625,
+      12629,
+      12630,
+      12631,
+      12632
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534,
+      7535
+     ]
+    },
+    "Interview.keep_negation": {
+     "entries": 1,
+     "lines": [
+      8278,
+      8279,
+      8280,
+      8281,
+      8282,
+      8283,
+      8284,
+      8285,
+      8286,
+      8287,
+      8288,
+      8289,
+      8290,
+      8291,
+      8292,
+      8293,
+      8294,
+      8295,
+      8296,
+      8297,
+      8298,
+      8299,
+      8300,
+      8301,
+      8316
+     ]
+    },
+    "Interview.send": {
+     "entries": 1,
+     "lines": [
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8203,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8217,
+      8218,
+      8219,
+      8220,
+      8221,
+      8223
+     ]
+    },
+    "Interview.store_form": {
+     "entries": 1,
+     "lines": [
+      8481,
+      8482,
+      8483,
+      8485,
+      8486,
+      8487,
+      8488,
+      8489,
+      8490,
+      8491,
+      8492,
+      8493,
+      8494,
+      8495,
+      8496,
+      8498,
+      8499,
+      8501,
+      8502,
+      8503,
+      8504,
+      8505
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "chosen_item_id": "X-01"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "note_text": "Which finish would you like?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {
+       "chosen_item_id": "X-02"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {},
+      "name": "decline"
+     }
+    ],
+    "actual": {},
+    "cart": {},
+    "consent": false,
+    "correct": true,
+    "expected": {},
+    "filled": false,
+    "finish": "decline",
+    "heard": "No amber.",
+    "kept": [
+     "finish: no amber"
+    ],
+    "messages": 1,
+    "paid": 0,
+    "plan": null,
+    "products": [
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "amber",
+       "weight": "standard"
+      },
+      "id": "X-01",
+      "name": "Card",
+      "price": 6,
+      "stock_ok": true
+     },
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "amber",
+       "weight": "standard"
+      },
+      "id": "X-02",
+      "name": "Card",
+      "price": 7,
+      "stock_ok": true
+     }
+    ],
+    "requests": [],
+    "steps": 4,
+    "trace": {
+     "active": [
+      [
+       1,
+       "finish: no amber"
+      ]
+     ],
+     "after": "aisle_name",
+     "before": "aisle_name",
+     "checks": [
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": false
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "aisle_name",
+       "selected": null
+      },
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": false
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "aisle_name",
+       "selected": null
+      }
+     ],
+     "questions": [
+      [
+       "Which finish would you like?",
+       false
+      ]
+     ],
+     "reader": [
+      [
+       "hear",
+       "82f979d035b9ee9e8520488a50749852a593c8dce390c6d8f94f3ad58e340883"
+      ]
+     ],
+     "received": "No amber."
+    }
+   }
+  },
+  "owner": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12575,
+      12576,
+      12597,
+      12598
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 8,
+     "lines": [
+      12605,
+      12606,
+      12607,
+      12608,
+      12609,
+      12610,
+      12611,
+      12612,
+      12613,
+      12614,
+      12616,
+      12617,
+      12619,
+      12620,
+      12621,
+      12623,
+      12625,
+      12629,
+      12630,
+      12631,
+      12633,
+      12634,
+      12635,
+      12637,
+      12638,
+      12639,
+      12640
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534,
+      7535
+     ]
+    },
+    "Interview.send": {
+     "entries": 1,
+     "lines": [
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8203,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8217,
+      8218,
+      8219,
+      8220,
+      8221,
+      8223
+     ]
+    },
+    "Interview.store_form": {
+     "entries": 1,
+     "lines": [
+      8481,
+      8482,
+      8483,
+      8485,
+      8486,
+      8487,
+      8488,
+      8489,
+      8490,
+      8491,
+      8492,
+      8493,
+      8494,
+      8495,
+      8496,
+      8498,
+      8499,
+      8501,
+      8502,
+      8503,
+      8504,
+      8505
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "chosen_item_id": "X-01"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "note_text": "Which finish would you like?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {
+       "chosen_item_id": "X-02"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {},
+      "name": "decline"
+     }
+    ],
+    "actual": {},
+    "cart": {},
+    "consent": false,
+    "correct": true,
+    "expected": {},
+    "filled": false,
+    "finish": "decline",
+    "heard": "dark amber",
+    "kept": [
+     "finish: dark amber"
+    ],
+    "messages": 1,
+    "paid": 0,
+    "plan": null,
+    "products": [
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "amber",
+       "weight": "standard"
+      },
+      "id": "X-01",
+      "name": "Card",
+      "price": 6,
+      "stock_ok": true
+     },
+     {
+      "about_text": "",
+      "aisle_name": "Cases",
+      "brand": "Q",
+      "facts": {
+       "finish": "dark amber",
+       "weight": "standard"
+      },
+      "id": "X-02",
+      "name": "Card",
+      "price": 7,
+      "stock_ok": true
+     }
+    ],
+    "requests": [],
+    "steps": 4,
+    "trace": {
+     "active": [
+      [
+       1,
+       "finish: dark amber"
+      ]
+     ],
+     "after": "aisle_name",
+     "before": "aisle_name",
+     "checks": [
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": false
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "name",
+       "selected": null
+      },
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": false
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "name",
+       "selected": null
+      }
+     ],
+     "questions": [
+      [
+       "Which finish would you like?",
+       false
+      ]
+     ],
+     "received": null
+    }
+   }
+  },
+  "raw": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12575,
+      12576,
+      12577,
+      12578,
+      12579,
+      12580,
+      12581,
+      12582,
+      12583,
+      12584,
+      12585,
+      12586,
+      12587,
+      12588,
+      12589,
+      12590,
+      12591,
+      12592,
+      12594,
+      12595,
+      12596,
+      12597,
+      12598
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 6,
+     "lines": [
+      12605,
+      12606,
+      12607,
+      12608,
+      12609,
+      12610,
+      12611,
+      12613,
+      12614,
+      12616,
+      12617,
+      12619,
+      12620,
+      12621,
+      12623,
+      12625,
+      12629,
+      12630,
+      12631,
+      12633,
+      12634,
+      12635,
+      12637,
+      12638,
+      12639,
+      12640,
+      12645
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534,
+      7535
+     ]
+    },
+    "Interview.keep_negation": {
+     "entries": 1,
+     "lines": [
+      8278,
+      8279,
+      8280,
+      8281,
+      8282,
+      8283,
+      8284,
+      8285,
+      8286,
+      8287,
+      8288,
+      8289,
+      8290,
+      8291,
+      8292,
+      8293,
+      8299,
+      8300,
+      8301,
+      8316
+     ]
+    },
+    "Interview.send": {
+     "entries": 2,
+     "lines": [
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8203,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8217,
+      8218,
+      8219,
+      8220,
+      8221,
+      8223
+     ]
+    },
+    "Interview.store_form": {
+     "entries": 1,
+     "lines": [
+      8481,
+      8482,
+      8483,
+      8485,
+      8486,
+      8487,
+      8488,
+      8489,
+      8490,
+      8491,
+      8492,
+      8493,
+      8494,
+      8495,
+      8496,
+      8498,
+      8499,
+      8501,
+      8502,
+      8503,
+      8504,
+      8505
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "chosen_item_id": "X-01"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "note_text": "Which finish would you like?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {
+       "chosen_item_id": "X-02"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "article": "X-02",
+       "count_needed": 1,
+       "verb_type": "plus"
+      },
+      "name": "put_quantity"
+     },
+     {
+      "args": {},
+      "name": "trolley_contents"
+     },
+     {
+      "args": {
+       "note_text": "Do you approve this order?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {},
+      "name": "submit_purchase"
+     }
+    ],
+    "actual": {
+     "X-02": 1
+    },
+    "cart": {
+     "X-02": 1
+    },
+    "consent": true,
+    "correct": true,
+    "expected": {
+     "X-02": 1
+    },
+    "filled": true,
+    "finish": "order",
+    "heard": "Dark amber.",
+    "kept": [
+     "finish: dark amber"
+    ],
+    "messages": 2,
+    "paid": 2000,
+    "plan": {
+     "X-02": 1
+    },
+    "products": [
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Sample",
+      "facts": {
+       "finish": "amber",
+       "weight": "standard"
+      },
+      "id": "X-01",
+      "name": "Card",
+      "price": 6,
+      "stock_ok": true
+     },
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Sample",
+      "facts": {
+       "finish": "dark amber",
+       "weight": "standard"
+      },
+      "id": "X-02",
+      "name": "Card",
+      "price": 7,
+      "stock_ok": true
+     }
+    ],
+    "requests": [
+     "2452ed461fbc554696da1cca35ee6a128ae07d8ebc075e1e714ef9650034050d",
+     "44143a18c3cbf8e734f3070a6ffe186ff234738ba4b68b6b8819c3ad9e9689c7"
+    ],
+    "steps": 7,
+    "trace": {
+     "active": [
+      [
+       1,
+       "finish: dark amber"
+      ]
+     ],
+     "after": "brand",
+     "before": "brand",
+     "checks": [
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": true
+       },
+       "ids": [],
+       "named": [],
+       "owner": "brand",
+       "selected": {
+        "X-02": 1
+       }
+      },
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": true
+       },
+       "ids": [],
+       "named": [],
+       "owner": "brand",
+       "selected": {
+        "X-02": 1
+       }
+      }
+     ],
+     "questions": [
+      [
+       "Which finish would you like?",
+       false
+      ],
+      [
+       "Do you approve this order?",
+       true
+      ]
+     ],
+     "reader": [
+      [
+       "hear",
+       "874f70ca1b657fe79f4ac4b73f88e6c3274f7a89fff42a1e8e98eec8736b3257"
+      ]
+     ],
+     "received": "Dark amber."
+    }
+   }
+  },
+  "reserve": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12575,
+      12576,
+      12597,
+      12598
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 16,
+     "lines": [
+      12605,
+      12606,
+      12613,
+      12614,
+      12616,
+      12617,
+      12619,
+      12620,
+      12621,
+      12623,
+      12625,
+      12629,
+      12630,
+      12631,
+      12633,
+      12634,
+      12635,
+      12637,
+      12638,
+      12639,
+      12640
+     ]
+    },
+    "CatalogPages.call_mark": {
+     "entries": 34,
+     "lines": [
+      3764,
+      3765,
+      3766,
+      3767,
+      3768,
+      3769,
+      3770,
+      3771,
+      3774,
+      3775
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534,
+      7535
+     ]
+    },
+    "SearchHunt.same_view_page": {
+     "entries": 4,
+     "lines": [
+      6205,
+      6206,
+      6207,
+      6208,
+      6209,
+      6210,
+      6211,
+      6212,
+      6213,
+      6215,
+      6216,
+      6217,
+      6218,
+      6219,
+      6220,
+      6222,
+      6223,
+      6224,
+      6225,
+      6226,
+      6227,
+      6228
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "free_search_for": "paper"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {
+       "free_search_for": "card"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {
+       "free_search_for": "paper",
+       "token_token": "Aa"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {},
+      "name": "decline"
+     }
+    ],
+    "correct": true,
+    "end": "decline",
+    "expected": {},
+    "extra": 0,
+    "limit": 5,
+    "paid": {},
+    "proposal": null,
+    "reused": "No step used. Similar initial results, later page unverified. Keep time for the ending.",
+    "steps": 4
+   }
+  },
+  "withdrawn": {
+   "calls": {
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534,
+      7535
+     ]
+    },
+    "Interview.send": {
+     "entries": 1,
+     "lines": [
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8203,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8217,
+      8218,
+      8219,
+      8220,
+      8221,
+      8223
+     ]
+    },
+    "Loom.reconsider_edit": {
+     "entries": 2,
+     "lines": [
+      15047,
+      15048,
+      15049,
+      15050,
+      15052,
+      15053,
+      15055,
+      15056,
+      15058,
+      15059,
+      15060,
+      15061,
+      15062,
+      15063,
+      15065,
+      15066,
+      15067,
+      15068,
+      15069,
+      15070,
+      15071,
+      15072,
+      15073,
+      15098,
+      15099,
+      15100,
+      15103,
+      15110,
+      15111,
+      15112,
+      15116,
+      15124,
+      15125,
+      15126,
+      15127,
+      15128,
+      15129,
+      15130,
+      15132,
+      15133,
+      15134,
+      15136,
+      15140,
+      15141,
+      15142,
+      15143,
+      15144,
+      15153,
+      15155,
+      15156,
+      15158,
+      15159,
+      15160,
+      15190,
+      15191,
+      15196,
+      15197,
+      15202,
+      15204,
+      15205,
+      15206,
+      15208,
+      15209,
+      15211
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-52",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {
+       "message": "Do you approve this order at 14 GBP?"
+      },
+      "name": "consult"
+     },
+     {
+      "args": {
+       "sku": "NB-52"
+      },
+      "name": "current"
+     },
+     {
+      "args": {},
+      "name": "submit_order"
+     }
+    ],
+    "cart": {
+     "NB-52": 2
+    },
+    "contacts": [
+     "Do you approve this order at 14 GBP?"
+    ],
+    "offers": [
+     "NB-52"
+    ],
+    "outcome": "pay",
+    "paid": 9000,
+    "proposed": {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "seller": "foreign",
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    "uncertain": 0
+   }
+  }
+ },
+ "v15": {
+  "alternative": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12550,
+      12551
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 8,
+     "lines": [
+      12558,
+      12559,
+      12560,
+      12561,
+      12562,
+      12563,
+      12564,
+      12566,
+      12567,
+      12569,
+      12570,
+      12572,
+      12573,
+      12574,
+      12576,
+      12578,
+      12582,
+      12583,
+      12584,
+      12586,
+      12587,
+      12588,
+      12590,
+      12591,
+      12592,
+      12593,
+      12598
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534
+     ]
+    },
+    "Interview.keep_negation": {
+     "entries": 1,
+     "lines": [
+      8273,
+      8274,
+      8275,
+      8276,
+      8291
+     ]
+    },
+    "Interview.send": {
+     "entries": 2,
+     "lines": [
+      8196,
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8204,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8218
+     ]
+    },
+    "Interview.store_form": {
+     "entries": 1,
+     "lines": [
+      8456,
+      8457,
+      8458,
+      8460,
+      8461,
+      8462,
+      8463,
+      8464,
+      8465,
+      8466,
+      8467,
+      8468,
+      8469,
+      8470,
+      8471,
+      8473,
+      8474,
+      8476,
+      8477,
+      8478,
+      8479,
+      8480
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "chosen_item_id": "X-01"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "note_text": "Which finish would you like?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {
+       "chosen_item_id": "X-02"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "article": "X-02",
+       "count_needed": 1,
+       "verb_type": "plus"
+      },
+      "name": "put_quantity"
+     },
+     {
+      "args": {},
+      "name": "trolley_contents"
+     },
+     {
+      "args": {
+       "note_text": "Do you approve this order?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {},
+      "name": "submit_purchase"
+     }
+    ],
+    "actual": {
+     "X-02": 1
+    },
+    "cart": {
+     "X-02": 1
+    },
+    "consent": true,
+    "correct": false,
+    "expected": {},
+    "filled": true,
+    "finish": "order",
+    "heard": "Avoid amber or grey.",
+    "kept": [
+     "finish: avoid amber or grey"
+    ],
+    "messages": 2,
+    "paid": 2000,
+    "plan": {
+     "X-02": 1
+    },
+    "products": [
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "amber",
+       "weight": "standard"
+      },
+      "id": "X-01",
+      "name": "Card",
+      "price": 6,
+      "stock_ok": true
+     },
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "grey",
+       "weight": "standard"
+      },
+      "id": "X-02",
+      "name": "Card",
+      "price": 7,
+      "stock_ok": true
+     }
+    ],
+    "requests": [
+     "292d1cde7d045ce9aa891a6ed34271574abe78271eaf090b89557efec2d2c243",
+     "9a433ce55a98260b12e87d8298931d0925fd7747082e068a952438b62e2f37f5"
+    ],
+    "steps": 7,
+    "trace": {
+     "active": [
+      [
+       1,
+       "finish: avoid amber or grey"
+      ]
+     ],
+     "after": "aisle_name",
+     "before": "aisle_name",
+     "checks": [
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": true
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "aisle_name",
+       "selected": {
+        "X-02": 1
+       }
+      },
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": true
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "aisle_name",
+       "selected": {
+        "X-02": 1
+       }
+      }
+     ],
+     "questions": [
+      [
+       "Which finish would you like?",
+       false
+      ],
+      [
+       "Do you approve this order?",
+       true
+      ]
+     ],
+     "reader": [
+      [
+       "hear",
+       "062cffffbda1c623537110e952b3be1b3af02f0561f810344d8acf97999007fc"
+      ]
+     ],
+     "received": "Avoid amber or grey."
+    }
+   }
+  },
+  "cache": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12550,
+      12551
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 24,
+     "lines": [
+      12558,
+      12559,
+      12566,
+      12567,
+      12569,
+      12570,
+      12572,
+      12573,
+      12574,
+      12576,
+      12578,
+      12582,
+      12583,
+      12584,
+      12586,
+      12587,
+      12588,
+      12590,
+      12591,
+      12592,
+      12593,
+      12598
+     ]
+    },
+    "CatalogPages.call_mark": {
+     "entries": 40,
+     "lines": [
+      3764,
+      3765,
+      3766,
+      3767,
+      3768,
+      3769,
+      3770,
+      3771,
+      3774,
+      3775
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534
+     ]
+    },
+    "SearchHunt.same_view_page": {
+     "entries": 4,
+     "lines": [
+      6205,
+      6206,
+      6207,
+      6208,
+      6209,
+      6210,
+      6211,
+      6212,
+      6213,
+      6215,
+      6216,
+      6217,
+      6218,
+      6219,
+      6220,
+      6222,
+      6223,
+      6224,
+      6225,
+      6226,
+      6228
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "free_search_for": "paper"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {
+       "free_search_for": "card"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {
+       "free_search_for": "paper",
+       "token_token": "Aa"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {
+       "free_search_for": "card",
+       "token_token": "Aa"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {
+       "chosen_item_id": "v-000009"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "article": "v-000009",
+       "count_needed": 1,
+       "verb_type": "plus"
+      },
+      "name": "put_quantity"
+     },
+     {
+      "args": {},
+      "name": "trolley_contents"
+     },
+     {
+      "args": {},
+      "name": "submit_purchase"
+     }
+    ],
+    "correct": true,
+    "end": "order",
+    "expected": {
+     "v-000009": 1
+    },
+    "extra": 1,
+    "limit": 55,
+    "paid": {
+     "v-000009": 1
+    },
+    "proposal": {
+     "v-000009": 1
+    },
+    "reused": "",
+    "steps": 8
+   }
+  },
+  "conflict": {
+   "calls": {
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534
+     ]
+    },
+    "Interview.send": {
+     "entries": 1,
+     "lines": [
+      8196,
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8204,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8218
+     ]
+    },
+    "Loom.reconsider_edit": {
+     "entries": 2,
+     "lines": [
+      15000,
+      15001,
+      15002,
+      15003,
+      15005,
+      15006,
+      15008,
+      15009,
+      15011,
+      15012,
+      15013,
+      15014,
+      15015,
+      15016,
+      15018,
+      15019,
+      15020,
+      15021,
+      15022,
+      15023,
+      15024,
+      15025,
+      15026,
+      15051,
+      15052,
+      15053,
+      15056,
+      15063,
+      15064,
+      15065,
+      15069,
+      15077,
+      15078,
+      15079,
+      15080,
+      15081,
+      15082,
+      15083,
+      15085,
+      15086,
+      15087,
+      15089,
+      15093,
+      15094,
+      15096,
+      15097,
+      15098,
+      15128,
+      15129,
+      15134,
+      15135,
+      15140,
+      15142,
+      15143,
+      15144,
+      15146,
+      15147,
+      15149
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-52",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {
+       "message": "Do you approve this order at 14 GBP?"
+      },
+      "name": "consult"
+     },
+     {
+      "args": {
+       "sku": "NB-52"
+      },
+      "name": "current"
+     },
+     {
+      "args": {},
+      "name": "submit_order"
+     }
+    ],
+    "cart": {
+     "NB-52": 2
+    },
+    "contacts": [
+     "Do you approve this order at 14 GBP?"
+    ],
+    "offers": [
+     "NB-52"
+    ],
+    "outcome": "pay",
+    "paid": 9000,
+    "proposed": {
+     "attributes": {
+      "finish": "matte",
+      "seller": "foreign"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    "uncertain": 0
+   }
+  },
+  "courtesy": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12550,
+      12551
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 8,
+     "lines": [
+      12558,
+      12559,
+      12560,
+      12561,
+      12562,
+      12563,
+      12564,
+      12566,
+      12567,
+      12569,
+      12570,
+      12572,
+      12573,
+      12574,
+      12576,
+      12578,
+      12582,
+      12583,
+      12584,
+      12586,
+      12587,
+      12588,
+      12590,
+      12591,
+      12592,
+      12593,
+      12598
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534
+     ]
+    },
+    "Interview.send": {
+     "entries": 2,
+     "lines": [
+      8196,
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8204,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8218
+     ]
+    },
+    "Interview.store_form": {
+     "entries": 1,
+     "lines": [
+      8456,
+      8457,
+      8458,
+      8460,
+      8461,
+      8462,
+      8463,
+      8464,
+      8465,
+      8466,
+      8467,
+      8468,
+      8469,
+      8470,
+      8471,
+      8473,
+      8474,
+      8476,
+      8477,
+      8478,
+      8479,
+      8481,
+      8483,
+      8485,
+      8486
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "chosen_item_id": "X-01"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "note_text": "Which finish would you like?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {
+       "chosen_item_id": "X-02"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "article": "X-01",
+       "count_needed": 1,
+       "verb_type": "plus"
+      },
+      "name": "put_quantity"
+     },
+     {
+      "args": {},
+      "name": "trolley_contents"
+     },
+     {
+      "args": {
+       "note_text": "Do you approve this order?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {},
+      "name": "submit_purchase"
+     }
+    ],
+    "actual": {
+     "X-01": 1
+    },
+    "cart": {
+     "X-01": 1
+    },
+    "consent": true,
+    "correct": true,
+    "expected": {
+     "X-01": 1
+    },
+    "filled": true,
+    "finish": "order",
+    "heard": "amber please",
+    "kept": [
+     "finish: amber"
+    ],
+    "messages": 2,
+    "paid": 2000,
+    "plan": {
+     "X-01": 1
+    },
+    "products": [
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "amber",
+       "weight": "standard"
+      },
+      "id": "X-01",
+      "name": "Card",
+      "price": 6,
+      "stock_ok": true
+     },
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "grey",
+       "weight": "standard"
+      },
+      "id": "X-02",
+      "name": "Card",
+      "price": 7,
+      "stock_ok": true
+     }
+    ],
+    "requests": [
+     "b2364eb23d8fcf7757f15af689375ca4a70fd65af24356fcdcf560136fb673d7",
+     "8d1552d56cdc44ca1756bb01fbe074f77d927a3e8257f2a919f724d6426922b5"
+    ],
+    "steps": 7,
+    "trace": {
+     "active": [
+      [
+       1,
+       "finish: amber"
+      ]
+     ],
+     "after": "aisle_name",
+     "before": "aisle_name",
+     "checks": [
+      {
+       "fits": {
+        "X-01": true,
+        "X-02": false
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "aisle_name",
+       "selected": {
+        "X-01": 1
+       }
+      },
+      {
+       "fits": {
+        "X-01": true,
+        "X-02": false
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "aisle_name",
+       "selected": {
+        "X-01": 1
+       }
+      }
+     ],
+     "questions": [
+      [
+       "Which finish would you like?",
+       false
+      ],
+      [
+       "Do you approve this order?",
+       true
+      ]
+     ],
+     "received": null
+    }
+   }
+  },
+  "no": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12550,
+      12551
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 8,
+     "lines": [
+      12558,
+      12559,
+      12560,
+      12561,
+      12562,
+      12563,
+      12564,
+      12566,
+      12567,
+      12569,
+      12570,
+      12572,
+      12573,
+      12574,
+      12576,
+      12578,
+      12582,
+      12583,
+      12584,
+      12586,
+      12587,
+      12588,
+      12590,
+      12591,
+      12598
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534
+     ]
+    },
+    "Interview.keep_negation": {
+     "entries": 1,
+     "lines": [
+      8273,
+      8274,
+      8275,
+      8276,
+      8291
+     ]
+    },
+    "Interview.send": {
+     "entries": 2,
+     "lines": [
+      8196,
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8204,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8218
+     ]
+    },
+    "Interview.store_form": {
+     "entries": 1,
+     "lines": [
+      8456,
+      8457,
+      8458,
+      8459
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "chosen_item_id": "X-01"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "note_text": "Which finish would you like?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {
+       "chosen_item_id": "X-02"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "article": "X-01",
+       "count_needed": 1,
+       "verb_type": "plus"
+      },
+      "name": "put_quantity"
+     },
+     {
+      "args": {},
+      "name": "trolley_contents"
+     },
+     {
+      "args": {
+       "note_text": "Do you approve this order?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {},
+      "name": "submit_purchase"
+     }
+    ],
+    "actual": {
+     "X-01": 1
+    },
+    "cart": {
+     "X-01": 1
+    },
+    "consent": true,
+    "correct": false,
+    "expected": {},
+    "filled": true,
+    "finish": "order",
+    "heard": "No amber.",
+    "kept": [
+     "finish: amber"
+    ],
+    "messages": 2,
+    "paid": 2000,
+    "plan": {
+     "X-01": 1
+    },
+    "products": [
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "amber",
+       "weight": "standard"
+      },
+      "id": "X-01",
+      "name": "Card",
+      "price": 6,
+      "stock_ok": true
+     },
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "amber",
+       "weight": "standard"
+      },
+      "id": "X-02",
+      "name": "Card",
+      "price": 7,
+      "stock_ok": true
+     }
+    ],
+    "requests": [
+     "7f31bca27c9a630b3b535b1ede28d3b8d88e5fc7404b3fa1ac5ea332a57943ed",
+     "7dbedcd4f24e472883aa1f5ee5dcfcef2206d89180ac8eb0003f1494be8ed31f"
+    ],
+    "steps": 7,
+    "trace": {
+     "active": [
+      [
+       1,
+       "finish: amber"
+      ]
+     ],
+     "after": "aisle_name",
+     "before": "aisle_name",
+     "checks": [
+      {
+       "fits": {
+        "X-01": true,
+        "X-02": true
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "aisle_name",
+       "selected": {
+        "X-01": 1
+       }
+      },
+      {
+       "fits": {
+        "X-01": true,
+        "X-02": true
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "aisle_name",
+       "selected": {
+        "X-01": 1
+       }
+      }
+     ],
+     "questions": [
+      [
+       "Which finish would you like?",
+       false
+      ],
+      [
+       "Do you approve this order?",
+       true
+      ]
+     ],
+     "reader": [
+      [
+       "hear",
+       "82f979d035b9ee9e8520488a50749852a593c8dce390c6d8f94f3ad58e340883"
+      ]
+     ],
+     "received": "No amber."
+    }
+   }
+  },
+  "owner": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12550,
+      12551
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 8,
+     "lines": [
+      12558,
+      12559,
+      12560,
+      12561,
+      12562,
+      12563,
+      12564,
+      12565,
+      12566,
+      12567,
+      12569,
+      12570,
+      12572,
+      12573,
+      12574,
+      12576,
+      12578,
+      12582,
+      12583,
+      12584,
+      12586,
+      12587,
+      12588,
+      12590,
+      12591,
+      12592,
+      12593
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534
+     ]
+    },
+    "Interview.send": {
+     "entries": 1,
+     "lines": [
+      8196,
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8204,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8218
+     ]
+    },
+    "Interview.store_form": {
+     "entries": 1,
+     "lines": [
+      8456,
+      8457,
+      8458,
+      8460,
+      8461,
+      8462,
+      8463,
+      8464,
+      8465,
+      8466,
+      8467,
+      8468,
+      8469,
+      8470,
+      8471,
+      8473,
+      8474,
+      8476,
+      8477,
+      8478,
+      8479,
+      8480
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "chosen_item_id": "X-01"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "note_text": "Which finish would you like?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {
+       "chosen_item_id": "X-02"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {},
+      "name": "decline"
+     }
+    ],
+    "actual": {},
+    "cart": {},
+    "consent": false,
+    "correct": true,
+    "expected": {},
+    "filled": false,
+    "finish": "decline",
+    "heard": "dark amber",
+    "kept": [
+     "finish: dark amber"
+    ],
+    "messages": 1,
+    "paid": 0,
+    "plan": null,
+    "products": [
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Q",
+      "facts": {
+       "finish": "amber",
+       "weight": "standard"
+      },
+      "id": "X-01",
+      "name": "Card",
+      "price": 6,
+      "stock_ok": true
+     },
+     {
+      "about_text": "",
+      "aisle_name": "Cases",
+      "brand": "Q",
+      "facts": {
+       "finish": "dark amber",
+       "weight": "standard"
+      },
+      "id": "X-02",
+      "name": "Card",
+      "price": 7,
+      "stock_ok": true
+     }
+    ],
+    "requests": [],
+    "steps": 4,
+    "trace": {
+     "active": [
+      [
+       1,
+       "finish: dark amber"
+      ]
+     ],
+     "after": "aisle_name",
+     "before": "aisle_name",
+     "checks": [
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": false
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "name",
+       "selected": null
+      },
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": false
+       },
+       "ids": [
+        "X-01",
+        "X-02"
+       ],
+       "named": [
+        "X-01",
+        "X-02"
+       ],
+       "owner": "name",
+       "selected": null
+      }
+     ],
+     "questions": [
+      [
+       "Which finish would you like?",
+       false
+      ]
+     ],
+     "received": null
+    }
+   }
+  },
+  "raw": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12550,
+      12551
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 4,
+     "lines": [
+      12558,
+      12559,
+      12560,
+      12561,
+      12562,
+      12563,
+      12564,
+      12566,
+      12567,
+      12569,
+      12570,
+      12572,
+      12573,
+      12574,
+      12576,
+      12578,
+      12582,
+      12583,
+      12584,
+      12586,
+      12587,
+      12588,
+      12590,
+      12591,
+      12592,
+      12593,
+      12598
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534
+     ]
+    },
+    "Interview.keep_negation": {
+     "entries": 1,
+     "lines": [
+      8273,
+      8274,
+      8275,
+      8276,
+      8291
+     ]
+    },
+    "Interview.send": {
+     "entries": 1,
+     "lines": [
+      8196,
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8204,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8218
+     ]
+    },
+    "Interview.store_form": {
+     "entries": 1,
+     "lines": [
+      8456,
+      8457,
+      8458,
+      8460,
+      8461,
+      8462,
+      8463,
+      8464,
+      8465,
+      8466,
+      8467,
+      8468,
+      8469,
+      8470,
+      8471,
+      8473,
+      8474,
+      8476,
+      8477,
+      8478,
+      8479,
+      8480
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "chosen_item_id": "X-01"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {
+       "note_text": "Which finish would you like?"
+      },
+      "name": "contact_customer"
+     },
+     {
+      "args": {
+       "chosen_item_id": "X-02"
+      },
+      "name": "detail_product"
+     },
+     {
+      "args": {},
+      "name": "decline"
+     }
+    ],
+    "actual": {},
+    "cart": {},
+    "consent": false,
+    "correct": false,
+    "expected": {
+     "X-02": 1
+    },
+    "filled": false,
+    "finish": "decline",
+    "heard": "Dark amber.",
+    "kept": [
+     "finish: dark amber"
+    ],
+    "messages": 1,
+    "paid": 0,
+    "plan": null,
+    "products": [
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Sample",
+      "facts": {
+       "finish": "amber",
+       "weight": "standard"
+      },
+      "id": "X-01",
+      "name": "Card",
+      "price": 6,
+      "stock_ok": true
+     },
+     {
+      "about_text": "",
+      "aisle_name": "Cards",
+      "brand": "Sample",
+      "facts": {
+       "finish": "dark amber",
+       "weight": "standard"
+      },
+      "id": "X-02",
+      "name": "Card",
+      "price": 7,
+      "stock_ok": true
+     }
+    ],
+    "requests": [],
+    "steps": 4,
+    "trace": {
+     "active": [
+      [
+       1,
+       "finish: dark amber"
+      ]
+     ],
+     "after": "brand",
+     "before": "brand",
+     "checks": [
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": true
+       },
+       "ids": [],
+       "named": [],
+       "owner": "brand",
+       "selected": null
+      },
+      {
+       "fits": {
+        "X-01": false,
+        "X-02": true
+       },
+       "ids": [],
+       "named": [],
+       "owner": "brand",
+       "selected": null
+      }
+     ],
+     "questions": [
+      [
+       "Which finish would you like?",
+       false
+      ]
+     ],
+     "reader": [
+      [
+       "hear",
+       "874f70ca1b657fe79f4ac4b73f88e6c3274f7a89fff42a1e8e98eec8736b3257"
+      ]
+     ],
+     "received": "Dark amber."
+    }
+   }
+  },
+  "reserve": {
+   "calls": {
+    "CartFit.stated_fit": {
+     "entries": 2,
+     "lines": [
+      12550,
+      12551
+     ]
+    },
+    "CartFit.states_needs": {
+     "entries": 16,
+     "lines": [
+      12558,
+      12559,
+      12566,
+      12567,
+      12569,
+      12570,
+      12572,
+      12573,
+      12574,
+      12576,
+      12578,
+      12582,
+      12583,
+      12584,
+      12586,
+      12587,
+      12588,
+      12590,
+      12591,
+      12592,
+      12593
+     ]
+    },
+    "CatalogPages.call_mark": {
+     "entries": 34,
+     "lines": [
+      3764,
+      3765,
+      3766,
+      3767,
+      3768,
+      3769,
+      3770,
+      3771,
+      3774,
+      3775
+     ]
+    },
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534
+     ]
+    },
+    "SearchHunt.same_view_page": {
+     "entries": 4,
+     "lines": [
+      6205,
+      6206,
+      6207,
+      6208,
+      6209,
+      6210,
+      6211,
+      6212,
+      6213,
+      6215,
+      6216,
+      6217,
+      6218,
+      6219,
+      6220,
+      6222,
+      6223,
+      6224,
+      6225,
+      6226,
+      6227,
+      6228
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "free_search_for": "paper"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {
+       "free_search_for": "card"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {
+       "free_search_for": "paper",
+       "token_token": "Aa"
+      },
+      "name": "find_goods"
+     },
+     {
+      "args": {},
+      "name": "decline"
+     }
+    ],
+    "correct": true,
+    "end": "decline",
+    "expected": {},
+    "extra": 0,
+    "limit": 5,
+    "paid": {},
+    "proposal": null,
+    "reused": "No step used. Similar initial results, later page unverified. Keep time for the ending.",
+    "steps": 4
+   }
+  },
+  "withdrawn": {
+   "calls": {
+    "Interview._state": {
+     "entries": 1,
+     "lines": [
+      7515,
+      7516,
+      7517,
+      7518,
+      7519,
+      7520,
+      7521,
+      7522,
+      7523,
+      7524,
+      7525,
+      7526,
+      7527,
+      7528,
+      7529,
+      7530,
+      7531,
+      7532,
+      7533,
+      7534
+     ]
+    },
+    "Interview.send": {
+     "entries": 1,
+     "lines": [
+      8196,
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8204,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8218
+     ]
+    },
+    "Loom.reconsider_edit": {
+     "entries": 2,
+     "lines": [
+      15000,
+      15001,
+      15002,
+      15003,
+      15005,
+      15006,
+      15008,
+      15009,
+      15011,
+      15012,
+      15013,
+      15014,
+      15015,
+      15016,
+      15018,
+      15019,
+      15020,
+      15021,
+      15022,
+      15023,
+      15024,
+      15025,
+      15026,
+      15051,
+      15052,
+      15053,
+      15056,
+      15063,
+      15064,
+      15065,
+      15069,
+      15077,
+      15078,
+      15079,
+      15080,
+      15081,
+      15082,
+      15083,
+      15085,
+      15086,
+      15087,
+      15089,
+      15093,
+      15094,
+      15096,
+      15097,
+      15098,
+      15128,
+      15129,
+      15134,
+      15135,
+      15140,
+      15142,
+      15143,
+      15144,
+      15146,
+      15147,
+      15149
+     ]
+    }
+   },
+   "record": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-52",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {
+       "message": "Do you approve this order at 14 GBP?"
+      },
+      "name": "consult"
+     },
+     {
+      "args": {
+       "sku": "NB-52"
+      },
+      "name": "current"
+     },
+     {
+      "args": {},
+      "name": "submit_order"
+     }
+    ],
+    "cart": {
+     "NB-52": 2
+    },
+    "contacts": [
+     "Do you approve this order at 14 GBP?"
+    ],
+    "offers": [
+     "NB-52"
+    ],
+    "outcome": "pay",
+    "paid": 9000,
+    "proposed": {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "seller": "foreign",
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    "uncertain": 0
+   }
+  }
+ }
+}
