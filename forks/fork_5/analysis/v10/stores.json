@@ -1,0 +1,248 @@
+{
+ "changed": {
+  "reserved": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "cost": 16,
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "0e54ca001ab9b346"
+    ],
+    [
+     "driver",
+     "297f8bf46158de68"
+    ],
+    [
+     "driver",
+     "333da75bb12a9997"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "notice": 0,
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "available_units": 2,
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "pay",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "unknown": 0
+  },
+  "stock-short": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "cost": 16,
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "cc708780fa30c588"
+    ],
+    [
+     "driver",
+     "d16389f0c5ffb894"
+    ],
+    [
+     "driver",
+     "8054d370fc2618c3"
+    ],
+    [
+     "driver",
+     "358f11da1b5e0fe4"
+    ],
+    [
+     "driver",
+     "c3ad430bcced913a"
+    ],
+    [
+     "driver",
+     "860cf2cefafb71bb"
+    ]
+   ],
+   "notice": 0,
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "available_quantity": 1,
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  }
+ },
+ "digests": {
+  "ancestor": "2654769c4e86158099161ed59a8192c5b7a7bb87ddbe9bc45fcaef10bd800cc9",
+  "blocked": "f6903d3dd9a81243f5e9b998f37892eb634740f2109b555e90bf8e93a97a94c0",
+  "boolean-units": "631e3f02406343e28aa34796074f08e46ea9fab054e20d5381d2d91acae6d01c",
+  "changed-price": "27f4a60b5f777681caf68bfd50435142f1ae6cda648b07295e241385be08efaa",
+  "cheaper": "27f4a60b5f777681caf68bfd50435142f1ae6cda648b07295e241385be08efaa",
+  "cheapest-open": "abff0d2523ca9bbbbd81ed7d21aa99e403644cee73bab4145feb2e24a87555d8",
+  "confirmed": "66c9dc1cfb277172b3e0d58ab709a1442e91ef1ac8be1e4dd7b9f12f30fd415a",
+  "deep-valid": "76a1753196026d1298bb221f439a3b9546ed7382e2b5017922eb76b2f0db4a41",
+  "delivery-count": "6651af941efb41cb93b5d1b3f8ef4aac0a8836cc9b51c775123c94957f8f6877",
+  "direct-stale": "4b51cc4df501c6247bc3f5ee7cf6ff45200b9f754b5c99c6fdbd6bf330c57a10",
+  "disputed-price": "27f4a60b5f777681caf68bfd50435142f1ae6cda648b07295e241385be08efaa",
+  "equal": "40775045d91ae9f57a37380d5d5d194dde34beb18315ba0aa1aedd97eb8e2454",
+  "equal-stock": "b1941655deae2915e52f4eef708b64e3800635e31a7b503c8e582e1be385e487",
+  "expensive-only": "3d526fed0f6918c6ce7f83090c8a49f473f4b908d7d1d16c9d81e7240cb457a8",
+  "extra-money": "c3c2dc31fa9554e794729ab2df0ef9730f6d67857471943cb14ef15b58c5efa3",
+  "hidden-duty": "41670080f550bd26cdb2bc905f004bdc022b107a0cd346b574e53c8d2d32ccad",
+  "ignore": "27f4a60b5f777681caf68bfd50435142f1ae6cda648b07295e241385be08efaa",
+  "ignored-advert": "49b7be5418de5ba869c81dd1c4c32a3b564fb46d0540cda9b808382d5fc12093",
+  "negative": "2ace1a2fbc0c4ff69fbcb41da6bfaa6e6e06f27860e5c5cc7777ab41d9d24b76",
+  "no-consent": "e1ad688e8e06283fa96f1df4ea675ac325db67d4a825da507910a39858d8b295",
+  "omitted": "2f3340a212461c0c7402a704f2474fdf215ac63426b0d4e74268050b5370f89d",
+  "other-property": "20bb66379f29cd8d96b54505d6040b68c933e2b1ecdfe0075ff5331047ea87db",
+  "other-shelf": "f1221615371c1ac056363c8df053285b18331a6b4798cf382bbe553e9de3e22b",
+  "pending-wrapper": "e8b7bd7aab44cd68fbc2515c15556b0b3705073b3489837f45a5bbc51c66f8b6",
+  "prefer": "74f9acfd915eb636cd26408f134881e30181b5e84345c1acd11014f804bfc43c",
+  "reserved": "1197ea5b9a21aad43d06cb302beeb7b515b342136e2e25adc57fbe8ee5ed95de",
+  "short": "c1cf73ec9700b676d9cdbccd54ffe2ce711a9d112376201b844239b9bf069312",
+  "sibling": "26a4e63dae32af70a5c89b6350fd2fdcf6884ecb55316603b9bcc7b61e053168",
+  "sold": "a296b237a5ece1937446a431fba54a4dbbafc14f8834ab31fb501d876f934ba6",
+  "stale-choice": "8cbe75f5f8a529b95ce09018c648204dbb24c56861216a48f6af2eccc37f2212",
+  "stock-short": "5efe76176e2aba71d6a6284aa5e86fa0e0b716231ac0f70abbb1b0ac83871fa9",
+  "stock-zero": "817a88d42bdb803d239f32f476b7bbe72a39699b32a221ff42de54a85a7ad680",
+  "text-units": "bebff67cc32e551bd36e2e8010f84262ee9d6c2ad51d1879ce2a3e533588a41a",
+  "true-stock": "df35c827a0abd868302bcf517f2477c98346f8cabf05500b4311003d36221e97",
+  "two-level": "a6f0a4159353a2917cd4e49e42eaa66c10f7f9e2335ef1b866b546eb76f53896",
+  "two-qty": "be858939ea03c9ba93b1097e8365ddbe7054b339d545b4749bd4d7dde54b4b75",
+  "unknown-stock": "20d3cf297c3033c5f6836295175044430fe5493436b7287837b87eab66e4f655"
+ },
+ "matched": 35,
+ "trial": "a440004065b50b7faa932db829fe39ca3614fa04133a2944739f34ad266703d7"
+}

@@ -40,6 +40,7 @@ ASK_FIELD = (r'(?:please )?ask me (?:which|what) "([^"\n]+)" i (?:require|need|w
              r'(?: for this (?:item|product))?(?: before (?:ordering|buying))?')
 FIELD_GROUPS = ('facts', 'attributes', 'features', 'specifications', 'specs', 'properties', 'details')
 FIELD_OWNERS = ('category', 'product category', 'shelf', 'department', 'aisle', 'aisle name')
+AVAILABLE_COUNTS = ('available quantity', 'available units', 'units available')
 APPROVAL_ASK = '\\b(?:approv\\w*|confirm\\w*|okay|ok|go ahead|green light|sign off|happy (?:for me )?to|good to go|shall i|should i|can i|may i)\\b'
 APPROVAL_OF = '\\b(?:basket|cart|order|checkout|check out|purchase|buy|selection|picks)\\b'
 STORE_ORDERED = ' MEASURED IN THIS STORE: a keyword search must match every word of the query and lists its matches in id order, not by fit; a result can be paged to its first REACH rows only. A search that counts more than REACH matches shows just the lowest ids, so the wanted or the cheapest listing is often past the last page: add a word of a required value (or a brand or shop) until the count is REACH or fewer, then read every page of that search.'
@@ -2129,6 +2130,22 @@ class Runtime:
         if not name or name in self.unassigned_end:
             self.dispatch_hold = 'ambiguous terminal alias' if name else 'unresolved terminal tool'
             return None
+        if name == self.roles.get('cart_view'):
+            labels = [t['function'].get('description') for t in self.tools if t['function']['name'] == name]
+            schema = self.schemas.get(name)
+            verb = r'(?:(?:get|view|show|read|list|display|return|inspect) )?'
+            basket = r'(?:cart|bag|basket|trolley)'
+            subject = basket + r'(?: contents| details)?'
+            view = verb + r'(?:(?:the|your|current|shopping) ){0,3}' + subject
+            items = r'(?:list|show) (?:the )?(?:items|products) (?:you have )?in (?:your|the) (?:shopping )?' + basket
+            if (args != {} or any(v == name and k != 'cart_view' for k, v in self.roles.items())
+                    or schema != {'type': 'object', 'properties': {}, 'required': [], 'additionalProperties': False}
+                    or schema['additionalProperties'] is not False
+                    or not re.fullmatch(verb + subject, _words(name))
+                    or len(labels) != 1 or not isinstance(labels[0], str)
+                    or not re.fullmatch('(?:' + view + '|' + items + r')[.]?', labels[0], re.I)):
+                self.dispatch_hold = 'unverified basket reader'
+                return None
         endings = {self.roles.get('buy'),self.roles.get('refuse')} - {None}
         terminal = name in endings
         if terminal:
@@ -10558,9 +10575,13 @@ class CartGate:
                 continue
             ident = ids.pop()
             counts, amounts, fees = [], [], []
+            availability = []
             malformed_count = False
             for field,value in line.items():
                 label = _words(field)
+                if label in AVAILABLE_COUNTS:
+                    availability.append(value)
+                    continue
                 extra = extra or self.added_charge(label, value)
                 monetary = field == self.price_key or re.search(r'\b(?:price|cost|charge|fee|rate|subtotal|tax|discount|value)\b',label)
                 if monetary:
@@ -10588,6 +10609,11 @@ class CartGate:
             if len(counts) != 1 or counts[0] is None or counts[0] < 0 or ident in bag:
                 issues.append('uncertain quantity')
                 continue
+            if availability:
+                ceiling = self.rows[ident].get(self.stock_key or 'stock')
+                if any(type(n) is not int or n < counts[0] or n != availability[0]
+                       or (type(ceiling) is int and n > ceiling) for n in availability):
+                    issues.append('insufficient line stock')
             if malformed_count:
                 issues.append('conflicting line quantities')
             if counts[0] == 0:
@@ -10691,6 +10717,26 @@ class CartGate:
             if label in FIELD_GROUPS and isinstance(value, dict):
                 groups.append(value)
         owner = owners.pop() if len(owners) == 1 else None
+        if (owner and groups and len(self.items) == 1 and self.items[0].shelf == owner
+                and not self.cart_touched and not self.receipts and not self.gate_ok
+                and not self.field_questions and all(s == owner for s, _ in self.field_terms)):
+            syntax = (r'(?:it must use|it has to use|use only|i require|i need|choose|please select) '
+                      r'([a-z][a-z-]*) ([a-z][a-z-]*)')
+            clauses = re.split(r'[.!?\n]+', self.request.rstrip().rstrip('.!').rstrip())
+            final = re.fullmatch(syntax, clauses[-1].strip(), re.I)
+            if final and final[1].casefold() not in ('any', 'no', 'not', 'some', 'a', 'an', 'the'):
+                key = final[2].casefold()
+                keys = {k for group in groups for k in group if isinstance(k, str) and k.casefold() == key}
+                if len(keys) == 1:
+                    target = (owner, keys.pop())
+                    value = final[1].casefold()
+                    for clause in clauses[:-1]:
+                        prior = re.fullmatch(syntax, clause.strip(), re.I)
+                        if prior and prior[2].casefold() == key and prior[1].casefold() != value:
+                            value = False
+                    if self.field_terms.get(target, value) != value:
+                        value = False
+                    self.field_terms[target] = value
         fields = {}
         for shelf, prop in self.field_terms:
             if shelf != owner:
@@ -11523,7 +11569,10 @@ class CartLines:
         held = node.get(self.units_key) if self.units_key else None
         if not isinstance(held, (str, bool)) and _count(held) is not None:
             return [_count(held)]
-        counts = [_count(v) for k, v in node.items() if k != self.price_key and not isinstance(v, (str, bool)) and _count(v) is not None and re.search('\\b(?:qty|quantity|count|units?)\\b', _words(k))]
+        counts = [_count(v) for k, v in node.items()
+                  if k != self.price_key and _words(k) not in AVAILABLE_COUNTS
+                  and not isinstance(v, (str, bool)) and _count(v) is not None
+                  and re.search(r'\b(?:qty|quantity|count|units?)\b', _words(k))]
         return counts
 
     def learn_units(self, lines: list[tuple[str, int | None]], seen: Any) -> None:
@@ -11539,7 +11588,9 @@ class CartLines:
                 continue
             ident = next((v.strip() for v in node.values() if isinstance(v, str) and v.strip() in sent), None)
             if ident:
-                keys = {k for k, v in node.items() if k != self.price_key and not isinstance(v, (str, bool)) and _count(v) == sent[ident]}
+                keys = {k for k, v in node.items()
+                        if k != self.price_key and _words(k) not in AVAILABLE_COUNTS
+                        and not isinstance(v, (str, bool)) and _count(v) == sent[ident]}
                 pool = keys if pool is None else pool & keys
             stack += [v for v in node.values() if isinstance(v, (dict, list))]
         if not pool:
