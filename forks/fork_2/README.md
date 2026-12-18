@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** The [v41 review](analysis/v42-plan/review-agent-v41-Codex.md)
+traces buyer restrictions from the original request to the final write and payment.
+The [v42 plan](update-plan-agent-v42-Codex-2026-12-18.md) selects speaker checks,
+preference handling and personal payment for development. The
+[reproduction guide](analysis/v42-plan/README.md) includes the interaction tests,
+retry costs and rejected approval and product experiments. v41 remains frozen.
+
 **December 18, 2026.** [Frozen v41](freeze-agent-v41-Codex-2026-12-18.md)
 matches the [verified build](build-log-agent-v41-Codex.md). Changed carts
 require fresh checkout approval. The [incremental cart tests](analysis/v41-build/README.md)

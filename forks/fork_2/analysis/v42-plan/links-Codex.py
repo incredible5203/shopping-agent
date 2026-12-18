@@ -1,0 +1,48 @@
+"""Static direct-call and shared-state index. Dynamic dispatch needs action evidence."""
+from hashlib import sha256
+from pathlib import Path
+import ast,sys,json
+
+HERE=Path(__file__).resolve().parent
+PATH=HERE.parents[1]/"agent_v41.py"
+PIN="64ab54a6fc5a4acf949cd2d8e30265c16298084276bb39e87909822cee435b8b"
+STATE=set("""mandate payment_context order_dialogue shopper_words reply_failed checkout_permission checkout_terms
+held_grant refused_baskets cancelled_order order_events pay_term term_turn price_hold choice_sent chosen
+prior_choices basket_choice pay_term basket_clause msg_limit msg_used cart_lines pending_write gate_ok
+checkout_quote_start objective_reviews cart_cancelled""".split())
+FOCUS=set("""read_request read_budget request_scope record_spending read_process send spoken note_reply
+order_question order_steps order_approval_steps order_reserve approval_context approval_hold purchase_duty_hold
+code_gate gate reply_holds total_agrees offer_choices choice_due choice_conflict finish_ask take_heard hear
+grounded_needs need_holds need_stated prop_pairs review_requirement active_review run_cart cart_sets note_cart act
+purchase_hold finish assignments_fit line_items checkout_refused swap_checkout checkout_observed
+forbids_message refresh_checkout line_faults needs_now duty_event tail proven_candidates""".split())
+
+
+def index():
+    raw=PATH.read_bytes()
+    assert sha256(raw).hexdigest()==PIN
+    tree=ast.parse(raw)
+    defs,refs,fields={},{},{}
+    for c in tree.body:
+        if not isinstance(c,ast.ClassDef):continue
+        for f in c.body:
+            if not isinstance(f,ast.FunctionDef):continue
+            key=c.name+"."+f.name
+            if f.name in FOCUS:defs[key]=[f.lineno,f.end_lineno]
+            for t in ast.walk(f):
+                if isinstance(t,ast.Call) and isinstance(t.func,ast.Attribute) and t.func.attr in FOCUS and isinstance(t.func.value,ast.Name) and t.func.value.id=="self":
+                    refs.setdefault(t.func.attr,{}).setdefault(key,[]).append(t.lineno)
+                name=None
+                if isinstance(t,ast.Attribute) and isinstance(t.value,ast.Name) and t.value.id=="self":
+                    name=t.attr
+                    access=type(t.ctx).__name__
+                elif isinstance(t,ast.Call) and isinstance(t.func,ast.Name) and t.func.id in ("getattr","hasattr","setattr") and len(t.args)>1 and isinstance(t.args[0],ast.Name) and t.args[0].id=="self" and isinstance(t.args[1],ast.Constant):
+                    name=t.args[1].value
+                    access=t.func.id
+                if name in STATE:fields.setdefault(name,{}).setdefault(key,{}).setdefault(access,[]).append(t.lineno)
+    return dict(control=PIN,methods=defs,calls=refs,fields=fields)
+
+
+if __name__=="__main__":
+    if not __debug__:raise SystemExit("Require assertions")
+    print(json.dumps(index(),sort_keys=True,indent=1))
