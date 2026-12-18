@@ -242,3 +242,7 @@ The [v17 build](analysis/v17-build/README.md) implements the approved BDNQU sele
 ## V17 freeze · December 18, 2026
 
 At the user's request the [shared version writer](analysis/v17-build/freeze.py) froze [v17](agent_v17.py) from verified build `3f6391defe521d1137f2c9ddf5f1a69955bbce8a`. Source, distribution and archive match the [version record](agent_v17.json) at 866,561 bytes. The [416-comparison freeze gate](dist/gate-v17.json) matches the [build report](analysis/v17-build/out/build.json). V16 remains intact. No paid evaluation or submission was performed. The [remaining limitations](analysis/v17-build/README.md) keep release on hold.
+
+## December 18 · v18 plan after the v17 freeze
+
+The [v18 decision](update-plan-agent-v18-2026-12-18.md) selects RFSTUZ in [disposable comparisons](analysis/v18-plan/README.md). On 80 retained conversations unsupported orders fell from ten to zero and three requested cancellation notices reached completion. On 94 separate price and response cases the trial preserved 46 supported purchases and reduced unsupported orders from 43 to two. [Verified results](analysis/v18-plan/out/verified.json) preserve the 65 exact historical outcomes and nine existing boundaries. The [last-contact experiment](analysis/v18-plan/out/schedule18.json) introduced 15 new unsupported orders on the wider reply panel and remains excluded. V17 stays frozen. Release remains on hold.
