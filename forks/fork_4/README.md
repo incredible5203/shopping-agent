@@ -338,3 +338,7 @@ The [v24 build](analysis/v24-build/README.md) implements the [approved plan](upd
 The [shared writer](analysis/v24-build/freeze.py) recorded [v24](agent_v24.json) from build commit 5f06f186c6b77ca29ecfbdcfde1fc8d930ceaa4d. Source, distribution and [archive](agent_v24.py) have identical bytes. The [fresh gate](dist/gate-v24.json) passed 429 comparisons. The earlier archives, records and gates are unchanged. No paid evaluation or submission was run.
 
 The verified fork_4 build commit is `ffc3738d3172fdae9f739706f7d2ff21cec3fe26`. The writer records the repository HEAD at freeze time. An unrelated commit had advanced it to `5f06f186c6b77ca29ecfbdcfde1fc8d930ceaa4d`. The complete fork_4 tree is identical at both commits. Only the comparison count changed from 428 in the build gate to 429 in the freeze gate.
+
+## December 18 · v25 decision after freezing v24
+
+The [v25 plan](update-plan-agent-v25-2026-12-18.md) selects `SPAGDBYKRNQHT` for implementation. [Reproduction](analysis/v25-plan/README.md) and [verified results](analysis/v25-plan/out/verified.json) cover payment retries, exact property answers, question wording and offer compatibility. The 540 historical simulations identify 26 wrong baskets that exhausted the contact needed for reapproval. Automatic replacement still caused new wrong purchases. The string-step receipt trial changed a protected exit. Both remain separate investigations. v24 stays frozen. No v25 build, paid evaluation or submission took place.
