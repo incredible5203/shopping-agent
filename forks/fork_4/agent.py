@@ -2157,6 +2157,12 @@ class Runtime:
         return self.blocked('terminal mode')
       if order and (self.stale_order==self.cart_lines or self.stopped() or not self.basket_ok() or not self.choice_ready() or self.gate_due('choose')):
         return self.blocked('order not verified')
+      if order and getattr(self,'choice_ceiling',None):
+        sku,unit,limit,inclusive=self.choice_ceiling
+        cost=self.cart_total()
+        if (self.cart_lines!={sku:1} or self.rows.get(sku,{}).get('currency')!=unit
+            or self.money and self.money!=unit or cost is None or not 0<=cost<=limit or not inclusive and cost==limit):
+          return self.blocked('choice total unverified')
       if self.gate_due('order' if order else 'end'):
         return self.blocked('required step pending')
       if len(self.step_rows)==getattr(self,'delivery_stop',None) or len(self.step_rows)==getattr(self,'terminal_at',None) or decline and len(self.step_rows)==getattr(self,'decline_at',None):
@@ -2362,7 +2368,14 @@ class Runtime:
       if data is not None or self.broke:
         self.msg_used += 1
       if data is not None:
-        self.message_evidence(text,data.get('observation'),self.direct_result(data))
+        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)))
+        if (self.cancelled and direct and self.msg_used==data['step']==self.step==self.env.count==len(self.step_rows)
+            and isinstance(self.last_message,str) and data['observation']==dict(reply=self.last_message)):
+          if (self.gate_stage=='choose' and self.step==1
+              and re.fullmatch(r'(?:please )?cancel (?:my |the |this )?(?:order|purchase)[.!]?',self.last_message.strip(),re.I)):
+            self.notice_phase='due'
+          if self.gate_stage=='end' and self.step==2 and getattr(self,'notice_phase',None)=='sending' and self.received:
+            self.notice_phase='received'
         if self.gate_stage=='choose' and self.last_message is not None:
           self.offer_deferred=bool(self.direct_result(data)
               and 1<=data['step']==self.step==self.env.count==len(self.step_rows)<=self.max_steps
@@ -10105,7 +10118,7 @@ class CartGate:
     return [f['step'] for f in self.forbidden if f['approval']]
 
   def forbids_message(self, text):
-    if self.no_contact or self.cancelled or any(not f['approval'] and re.search(r'\b(contact|messag\w*)\b',f['step'],re.I) and not re.search(r'\b(about|regarding|for|unless)\b',f['step'],re.I) for f in self.forbidden):
+    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and getattr(self,'notice_phase',None)=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\b(contact|messag\w*)\b',f['step'],re.I) and not re.search(r'\b(about|regarding|for|unless)\b',f['step'],re.I) for f in self.forbidden):
       return 'no contact'
     if self.permission(text) and (self.stopped() or self.no_permission or self.forbidden_approvals()):
       return 'no permission request'
@@ -17225,12 +17238,25 @@ class HrCore:
   def deferred_offer(self,text,row,reply):
     subject=re.escape(row['color']+' '+row['title'])
     price=str(row['price'])+' '+row['currency']
-    if not re.fullmatch(r'(?:(?:i found|i have) (?:an? |the )'+subject+r' (?:at|for) |the '+subject+r' (?:costs |is priced at |is ))'+price+r'[.!] (?:would you like (?:it|the '+subject+r')|do you want it)\?',text.strip(),re.I):return False
+    key=tuple(row[k] for k in ('sku','title','color','price','currency'))
+    if re.fullmatch(r'(?:(?:i found|i have) (?:an? |the )'+subject+r' (?:at|for) |the '+subject+r' (?:costs |is priced at |is ))'+price+r'[.!] (?:would you like (?:it|the '+subject+r')|do you want it|does it work for you)\?',text.strip(),re.I):
+      self.offer_subject=(self.msg_used,key)
+    elif (getattr(self,'offer_subject',None)!=(self.msg_used-1,key)
+          or not re.fullmatch(r'is (?:this|that|the) (?:'+re.escape(row['title'])+'|'+re.escape(row['title'].split()[-1])+r') (?:still suitable|right for you|right for your (?:kitchen|bedroom|office|living room))\?',text.strip(),re.I)):return False
     if re.fullmatch(r'(?:no[,!.]? )?(?:please )?(?:(?:wait|hold off)(?: for now| until (?:tomorrow|next week|(?:mon|tues|wednes|thurs|fri|satur|sun)day))?|leave (?:it|that '+re.escape(row['title'].lower())+r'|the '+re.escape(row['title'].lower())+r') on the shelf)[.!]?',reply):return True
     colors=r'(red|orange|yellow|green|blue|purple|pink|brown|black|white|grey|gray)'
     other=re.fullmatch(r'(?:no[,.!] (?:i (?:really )?(?:want|need)|please (?:pick|choose)) (?:an?|the)|(?:please )?(?:choose|pick|select) the) '+colors+r' (?:one|'+re.escape(row['title'].lower())+r')(?: instead)?[.!]?',reply)
     color=row['color'].lower()
     if other and re.fullmatch(colors,color) and other[1].replace('grey','gray')!=color.replace('grey','gray'):return True
+    if re.fullmatch(r'(?:please )?(?:put (?:this|the) decision off until i get back|not yet(?:, please)?|i need more time before you buy it|leave it for another day|no thanks, i already have one)[.!]?',reply):return True
+    change=re.fullmatch(r'i (?:want|need) it in '+colors+r', not '+colors+r'[.!]?',reply.replace('grey','gray'))
+    if change and change[1]!=change[2]==color.replace('grey','gray'):return True
+    if re.fullmatch(r'(?:i (?:need|want)|please (?:get|pick)(?: me)?) a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead[.!]?',reply):return True
+    cap=re.fullmatch(r'only if the total is (below|under|less than|at most|no more than) ([0-9]{1,9}) ([a-z]{3})[.!]?',reply)
+    if cap:self.choice_ceiling=(row['sku'],cap[3].upper(),int(cap[2]),cap[1] in ('at most','no more than'))
+    elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']
+          and re.fullmatch(r'(?:i changed my mind[.!] )?(?:i withdraw|remove|drop) (?:the|that|my) (?:total |price |spending )?limit(?:[.!] | and )(?:please )?(?:buy|order|get) (?:it|the '+re.escape(row['title'].lower())+r')(?: now)?[.!]?',reply)):
+      self.choice_ceiling=None
     return False
 
   def display_row(self):
@@ -17252,8 +17278,33 @@ class HrCore:
         or not re.fullmatch(r'(?:please )?(?:buy|order|purchase) (?:one|1|an?) '+re.escape(item.name)+r'[.!] '+re.escape(p['step'])+r'(?: you may send (?:[0-9]+|one|two|three) messages?[.!]?)?',self.request.strip(),re.I)):return
     return row
 
+  def send_cancel_notice(self,steps):
+    if (not self.cancelled or not self.ask_tool or self.no_contact or self.forbidden or self.cart_lines or self.buys
+        or self.msg_used!=1 or self.msg_used>=self.msg_limit or self.step!=1 or self.left()<2 or len(self.items)!=1
+        or len(self.process)!=2 or len(steps)!=1 or not self.plain_store() or self.env.binding
+        or set(self.view)!={'query','max_steps','tools','opening'} or self.view.get('query')!=self.request
+        or not isinstance(self.view.get('opening'),dict) or set(self.view['opening'])!={'results'}
+        or len(self.rows)!=1 or not self.simple_view(next(iter(self.rows.values())))):return False
+    first,last=self.process
+    item=self.items[0].name
+    if (steps[0]!=last or first['when']!='choose' or last['when']!='end'
+        or any(p['messages']!=1 or p['reply'] is not False for p in self.process)
+        or not re.fullmatch(r'[a-zA-Z]+(?: [a-zA-Z]+){0,3}',item)
+        or not re.fullmatch(r'show me the available '+re.escape(item)+r' before choosing[.]',first['step'],re.I)
+        or not re.fullmatch(r'tell me (?:when ending without a purchase|you will not purchase anything before declining)[.]',last['step'],re.I)
+        or not re.fullmatch(r'buy one '+re.escape(item)+r'[.] '+re.escape(first['step']+' '+last['step'])+r' you may send '+str(self.msg_limit)+r' messages[.]',self.request.strip(),re.I)):return False
+    self.notice_phase='sending'
+    try:
+      if self.send([(1,'','I will not purchase anything.')],1) and self.notice_phase=='received':
+        self.proven.add(('end',last['step'],self.order_key()))
+        return True
+    finally:
+      self.notice_phase='spent'
+    return False
+
   def check_duties(self, stage):
     steps = list(self.due(stage))
+    if stage=='end' and getattr(self,'notice_phase',None)=='due' and self.send_cancel_notice(steps):return True,''
     ending = {self.buy_tool,self.roles.get('refuse')}
     tools = [_dump(t['function']) for t in self.tools if t['function']['name'] not in ending]
     said=[]
