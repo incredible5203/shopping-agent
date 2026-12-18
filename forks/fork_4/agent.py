@@ -1889,7 +1889,7 @@ class Runtime:
 
   def left(self)->int:
     if getattr(self,'order_budget_spent',False):return 0
-    return self.max_steps - self.step
+    return max(0,self.max_steps - self.step)
 
   def clock(self)->float:
     return time.monotonic() - self.started
@@ -2211,7 +2211,7 @@ class Runtime:
           self.stale_order=self.pending_lines
           if len(self.step_rows)==getattr(self,'terminal_at',None):self.terminal_at+=1
         else:self.pending_lines=None
-      if (name==edit and data and getattr(self,'paid_delivery',None)==(count,self.consent)
+      if (name==edit and data and (getattr(self,'paid_delivery',None)==(count,self.consent) or getattr(self,'delivery_stop',None)==count)
           and data.get('replayed') is False and data.get('finished') is False
           and set(data)=={'step','observation','finished','replayed'} and type(data['step']) is int
           and data['step']==edit_step==self.step==len(self.step_rows)+1==self.env.count==count+1<=self.max_steps
@@ -2223,8 +2223,10 @@ class Runtime:
           and (o:=data['observation'])==self.cart_view==dict(ok=True,cart=[args],currency=self.money,total=self.payable)
           and o['ok'] is self.cart_view['ok'] is True and type(o['cart'][0]['qty']) is type(self.cart_view['cart'][0]['qty']) is int
           and type(o['total']) is type(self.cart_view['total']) in (int,float)):
-        self.paid_delivery=self.step,self.consent
-        self.stale_order=self.cart_lines.copy()
+        if getattr(self,'delivery_stop',None)==count:self.delivery_stop=self.step
+        else:
+          self.paid_delivery=self.step,self.consent
+          self.stale_order=self.cart_lines.copy()
       if (name==buy and order and data and getattr(self,'retry_at',None) is not None
           and (self.step==self.retry_at and self.direct_result(data)
                or len(self.step_rows)+1==self.retry_at and data.get('finished') is False and set(data) in ({'step','observation','finished'},{'observation','finished'}))
@@ -2256,15 +2258,17 @@ class Runtime:
           and self.direct_result(data)):
         self.payment_warning(data['observation'])
         if (len(self.step_rows)+1==self.step==data['step'] and not getattr(self,'unknown_terms',False)
-            and not getattr(self,'early_terms',()) and self.payment_recorded(data['observation'])):
-          self.stale_order=self.pending_lines=self.cart_lines.copy()
+            and not getattr(self,'early_terms',())):
+          if self.payment_recorded(data['observation']):self.stale_order=self.pending_lines=self.cart_lines.copy()
+          elif self.required_payment_exit(data['observation']):self.stale_order=self.cart_lines.copy()
       elif (name==buy and order and data and len(self.step_rows)+1==getattr(self,'retry_at',None)
             and data.get('finished') is False and set(data)-{'step'}=={'observation','finished'}):
         omitted='step' not in data and self.step==self.retry_at
         self.payment_warning(data['observation'],financial=False,omitted=omitted)
-        if (omitted and not getattr(self,'unknown_terms',False) and not getattr(self,'early_terms',())
-            and self.payment_recorded(data['observation'])):
-          self.stale_order=self.pending_lines=self.cart_lines.copy()
+        if (omitted and not getattr(self,'unknown_terms',False)
+            and not getattr(self,'early_terms',())):
+          if self.payment_recorded(data['observation']):self.stale_order=self.pending_lines=self.cart_lines.copy()
+          elif self.required_payment_exit(data['observation']):self.stale_order=self.cart_lines.copy()
       elif (name==buy and order and data and getattr(self,'early_clock',False)
             and self.consent and self.consent==self.order_key() and self.msg_used==self.msg_limit==1
             and [r[3] for r in self.step_rows]==[edit,ask] and self.simple_tools()
@@ -10237,11 +10241,12 @@ class CartGate:
     if delivery or len(words)==1 and 'terms' not in o and not (getattr(self,'early_terms',()) or getattr(self,'unknown_terms',False)):
       progress=r'(?:the |your )?(?:transaction|payment|transfer|charge|order) (?:is )?in progress'
       blanket=r'(?:do not|never) (?:use|send|make|perform|issue|take) (?:any )?(?:more|further|additional) (?:actions|tools|commands|requests|calls)'
+      prefix=progress+r'[.!;] '+no_retry+r'[.!;] '
       if delivery:
         if (('pending' in o)!=('ok' in o) and 'terms' not in o
             and (len(words)==2 and any(re.fullmatch(state+r'[.!]?',w,re.I) for w in words)
                  and any(re.fullmatch(stop+r'[.!]?',w,re.I) for w in words)
-                 or len(words)==1 and re.fullmatch(progress+r'[.!;] '+no_retry+r'[.!;] '+blanket+r'[.!]?',words[0],re.I))):
+                 or len(words)==1 and re.fullmatch('(?:'+state+r'[.!;] |'+prefix+')(?:'+stop+'|'+blanket+r')[.!]?',words[0],re.I))):
           self.delivery_stop=self.step
         if (o.get('pending') is True and re.fullmatch(state+r'[.!]?',o.get('status',''),re.I)
             and (set(o) in ({'pending','status','message'},{'pending','status','notice'})
@@ -10253,12 +10258,16 @@ class CartGate:
           self.warning_at=self.step
           self.warning_key=self.order_key()
         return
-      if re.fullmatch(progress+r'[.!;] '+no_retry+r'[.!;] '+blanket+r'[.!]?',words[0].strip().lower()):
+      if re.fullmatch(prefix+blanket+r'[.!]?',words[0].strip().lower()):
         self.hold_exit=True
+        return
+      if ((financial or omitted) and ('pending' in o)!=('ok' in o)
+          and self.step==len(self.step_rows)+1==getattr(self,'retry_at',None)
+          and re.fullmatch(prefix+stop+r'[.!]?',words[0].strip(),re.I) and self.current_warning()):
+        self.terminal_at=self.step
         return
       if not early and o.get('ok') is False and 'pending' not in o:
         note=words[0].strip()
-        prefix=progress+r'[.!;] '+no_retry+r'[.!;] '
         if re.fullmatch(prefix+safe+r'[.!]?',note.lower()) and not re.search(r'\b(?:may|exiting)\b',note,re.I):
           self.stale_order=self.cart_lines.copy()
           return
