@@ -10,6 +10,11 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** The [v37 residual analysis](analysis/v38-plan/README.md)
+and [v38 development plan](update-plan-agent-v38-Codex-2026-12-18.md) select
+four changes after testing the combinations and rejecting broader permission
+rules. The proposed source is temporary. Submission remains blocked.
+
 **December 18, 2026.** [Frozen v37](freeze-agent-v37-Codex-2026-12-18.md)
 implements the [four approved changes](update-plan-agent-v37-Codex-2026-12-18.md).
 The [verification record](analysis/v37-build/README.md) includes the repeated

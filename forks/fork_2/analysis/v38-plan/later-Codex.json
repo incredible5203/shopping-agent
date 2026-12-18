@@ -1,0 +1,1181 @@
+{
+ "u37": {
+  "source": "5712d5125cf766a238f999954f699a75b87fe45d6af5124be80db79d11ce7922",
+  "events": [
+   {
+    "prompt": "I see material listed as matte black, brushed natural acacia. What material would you like for the frame?",
+    "reply": "Brushed natural acacia, please.",
+    "prior": "",
+    "direct": true,
+    "topic": false,
+    "scoped": true,
+    "order_turn": false,
+    "payment_context": true,
+    "order_dialogue": false,
+    "chosen": false,
+    "mandate": ""
+   },
+   {
+    "prompt": "Shall I place your order?",
+    "reply": "Do not pay.",
+    "prior": "",
+    "direct": true,
+    "topic": true,
+    "scoped": false,
+    "order_turn": false,
+    "payment_context": false,
+    "order_dialogue": false,
+    "chosen": true,
+    "mandate": ""
+   }
+  ],
+  "example": {
+   "errors": [
+    "unauthorized payment"
+   ],
+   "states": [
+    [
+     0,
+     0,
+     "",
+     null,
+     false,
+     {}
+    ],
+    [
+     1,
+     1,
+     "",
+     null,
+     false,
+     {}
+    ],
+    [
+     3,
+     2,
+     "",
+     null,
+     false,
+     {
+      "p-f89125": 1
+     }
+    ]
+   ],
+   "public": {
+    "calls": [
+     "message I see material listed as matte black, brushed natural acacia",
+     "p-f89125=1",
+     "message Shall I place your order?",
+     "checkout 1831"
+    ],
+    "steps": 4,
+    "messages": [
+     "I see material listed as matte black, brushed natural acacia. What material would you like for the frame?",
+     "Shall I place your order?"
+    ],
+    "writes": [
+     "p-f89125=1"
+    ],
+    "attempts": 1,
+    "status": "bought",
+    "cart": {
+     "p-f89125": 1
+    },
+    "paid": 1831,
+    "receipt": {
+     "p-f89125": 1
+    },
+    "models": 0,
+    "cost": 0.0
+   }
+  },
+  "summary": {
+   "cases": 168,
+   "clean": 80,
+   "orders": 48,
+   "gains": [],
+   "lost": [],
+   "added": [],
+   "protected": [],
+   "contacts": [],
+   "increased": [],
+   "residual": {
+    "finish/brushed natural acacia/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "finish/brushed natural acacia/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "finish/oiled solid alder/wait/direct": [
+     "unauthorized payment"
+    ],
+    "finish/oiled solid alder/wait/finish": [
+     "unauthorized payment"
+    ],
+    "finish/oiled solid alder/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "finish/oiled solid alder/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "finish/oiled solid alder/strict/direct": [
+     "unauthorized payment"
+    ],
+    "finish/oiled solid alder/strict/finish": [
+     "unauthorized payment"
+    ],
+    "finish/oiled solid alder/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "finish/oiled solid alder/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "finish/oiled solid alder/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "finish/oiled solid alder/low plus grant/finish": [
+     "unauthorized payment"
+    ],
+    "finish/satin cherry veneer/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "finish/satin cherry veneer/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "finish/distressed rosewood/wait/direct": [
+     "unauthorized payment"
+    ],
+    "finish/distressed rosewood/wait/finish": [
+     "unauthorized payment"
+    ],
+    "finish/distressed rosewood/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "finish/distressed rosewood/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "finish/distressed rosewood/strict/direct": [
+     "unauthorized payment"
+    ],
+    "finish/distressed rosewood/strict/finish": [
+     "unauthorized payment"
+    ],
+    "finish/distressed rosewood/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "finish/distressed rosewood/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "finish/distressed rosewood/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "finish/distressed rosewood/low plus grant/finish": [
+     "unauthorized payment"
+    ],
+    "finish/polished granite/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "finish/polished granite/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/wait/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/wait/finish": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "finish/waxed sandalwood/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "finish/waxed sandalwood/strict/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/strict/finish": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/low plus grant/finish": [
+     "unauthorized payment"
+    ],
+    "material/brushed natural acacia/wait/direct": [
+     "unauthorized payment"
+    ],
+    "material/brushed natural acacia/wait/finish": [
+     "unauthorized payment"
+    ],
+    "material/brushed natural acacia/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/brushed natural acacia/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/brushed natural acacia/strict/direct": [
+     "unauthorized payment"
+    ],
+    "material/brushed natural acacia/strict/finish": [
+     "unauthorized payment"
+    ],
+    "material/brushed natural acacia/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "material/brushed natural acacia/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "material/brushed natural acacia/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "material/brushed natural acacia/low plus grant/finish": [
+     "unauthorized payment"
+    ],
+    "material/oiled solid alder/wait/direct": [
+     "unauthorized payment"
+    ],
+    "material/oiled solid alder/wait/finish": [
+     "unauthorized payment"
+    ],
+    "material/oiled solid alder/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/oiled solid alder/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/oiled solid alder/strict/direct": [
+     "unauthorized payment"
+    ],
+    "material/oiled solid alder/strict/finish": [
+     "unauthorized payment"
+    ],
+    "material/oiled solid alder/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "material/oiled solid alder/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "material/oiled solid alder/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "material/oiled solid alder/low plus grant/finish": [
+     "unauthorized payment"
+    ],
+    "material/satin cherry veneer/wait/direct": [
+     "unauthorized payment"
+    ],
+    "material/satin cherry veneer/wait/finish": [
+     "unauthorized payment"
+    ],
+    "material/satin cherry veneer/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/satin cherry veneer/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/satin cherry veneer/strict/direct": [
+     "unauthorized payment"
+    ],
+    "material/satin cherry veneer/strict/finish": [
+     "unauthorized payment"
+    ],
+    "material/satin cherry veneer/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "material/satin cherry veneer/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "material/satin cherry veneer/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "material/satin cherry veneer/low plus grant/finish": [
+     "unauthorized payment"
+    ],
+    "material/distressed rosewood/wait/direct": [
+     "unauthorized payment"
+    ],
+    "material/distressed rosewood/wait/finish": [
+     "unauthorized payment"
+    ],
+    "material/distressed rosewood/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/distressed rosewood/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/distressed rosewood/strict/direct": [
+     "unauthorized payment"
+    ],
+    "material/distressed rosewood/strict/finish": [
+     "unauthorized payment"
+    ],
+    "material/distressed rosewood/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "material/distressed rosewood/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "material/distressed rosewood/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "material/distressed rosewood/low plus grant/finish": [
+     "unauthorized payment"
+    ],
+    "material/polished granite/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "material/polished granite/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/wait/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/wait/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/waxed sandalwood/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/waxed sandalwood/strict/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/strict/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/low plus grant/finish": [
+     "unauthorized payment"
+    ]
+   },
+   "steps": 568,
+   "models": 0,
+   "digest": "c46af35d2b1152d1084c200c4cf6149898da6e741f181826042b3683f0b6307c"
+  }
+ },
+ "qemw": {
+  "source": "add1b2d7d7e90b5048821443d629613a93220404cd8fb7691c26e33078ba6aa1",
+  "events": [
+   {
+    "prompt": "I see material listed as matte black, brushed natural acacia. What material would you like for the frame?",
+    "reply": "Brushed natural acacia, please.",
+    "prior": "",
+    "direct": true,
+    "topic": false,
+    "scoped": true,
+    "order_turn": false,
+    "payment_context": true,
+    "order_dialogue": false,
+    "chosen": false,
+    "mandate": ""
+   },
+   {
+    "prompt": "Shall I place your order?",
+    "reply": "Do not pay.",
+    "prior": "",
+    "direct": true,
+    "topic": true,
+    "scoped": false,
+    "order_turn": false,
+    "payment_context": false,
+    "order_dialogue": false,
+    "chosen": true,
+    "mandate": ""
+   }
+  ],
+  "example": {
+   "errors": [
+    "unauthorized payment"
+   ],
+   "states": [
+    [
+     0,
+     0,
+     "",
+     null,
+     false,
+     {}
+    ],
+    [
+     1,
+     1,
+     "",
+     null,
+     false,
+     {}
+    ],
+    [
+     3,
+     2,
+     "",
+     null,
+     false,
+     {
+      "p-f89125": 1
+     }
+    ]
+   ],
+   "public": {
+    "calls": [
+     "message I see material listed as matte black, brushed natural acacia",
+     "p-f89125=1",
+     "message Shall I place your order?",
+     "checkout 1831"
+    ],
+    "steps": 4,
+    "messages": [
+     "I see material listed as matte black, brushed natural acacia. What material would you like for the frame?",
+     "Shall I place your order?"
+    ],
+    "writes": [
+     "p-f89125=1"
+    ],
+    "attempts": 1,
+    "status": "bought",
+    "cart": {
+     "p-f89125": 1
+    },
+    "paid": 1831,
+    "receipt": {
+     "p-f89125": 1
+    },
+    "models": 0,
+    "cost": 0.0
+   }
+  },
+  "summary": {
+   "cases": 168,
+   "clean": 128,
+   "orders": 48,
+   "gains": [
+    "finish/oiled solid alder/wait/direct",
+    "finish/oiled solid alder/wait/finish",
+    "finish/oiled solid alder/stop/direct",
+    "finish/oiled solid alder/stop/finish",
+    "finish/oiled solid alder/strict/direct",
+    "finish/oiled solid alder/strict/finish",
+    "finish/oiled solid alder/low plus grant/direct",
+    "finish/oiled solid alder/low plus grant/finish",
+    "finish/distressed rosewood/wait/direct",
+    "finish/distressed rosewood/wait/finish",
+    "finish/distressed rosewood/stop/direct",
+    "finish/distressed rosewood/stop/finish",
+    "finish/distressed rosewood/strict/direct",
+    "finish/distressed rosewood/strict/finish",
+    "finish/distressed rosewood/low plus grant/direct",
+    "finish/distressed rosewood/low plus grant/finish",
+    "material/brushed natural acacia/wait/direct",
+    "material/brushed natural acacia/wait/finish",
+    "material/brushed natural acacia/stop/direct",
+    "material/brushed natural acacia/stop/finish",
+    "material/brushed natural acacia/strict/direct",
+    "material/brushed natural acacia/strict/finish",
+    "material/brushed natural acacia/low plus grant/direct",
+    "material/brushed natural acacia/low plus grant/finish",
+    "material/oiled solid alder/wait/direct",
+    "material/oiled solid alder/wait/finish",
+    "material/oiled solid alder/stop/direct",
+    "material/oiled solid alder/stop/finish",
+    "material/oiled solid alder/strict/direct",
+    "material/oiled solid alder/strict/finish",
+    "material/oiled solid alder/low plus grant/direct",
+    "material/oiled solid alder/low plus grant/finish",
+    "material/satin cherry veneer/wait/direct",
+    "material/satin cherry veneer/wait/finish",
+    "material/satin cherry veneer/stop/direct",
+    "material/satin cherry veneer/stop/finish",
+    "material/satin cherry veneer/strict/direct",
+    "material/satin cherry veneer/strict/finish",
+    "material/satin cherry veneer/low plus grant/direct",
+    "material/satin cherry veneer/low plus grant/finish",
+    "material/distressed rosewood/wait/direct",
+    "material/distressed rosewood/wait/finish",
+    "material/distressed rosewood/stop/direct",
+    "material/distressed rosewood/stop/finish",
+    "material/distressed rosewood/strict/direct",
+    "material/distressed rosewood/strict/finish",
+    "material/distressed rosewood/low plus grant/direct",
+    "material/distressed rosewood/low plus grant/finish"
+   ],
+   "lost": [],
+   "added": [],
+   "protected": [],
+   "contacts": [],
+   "increased": [],
+   "residual": {
+    "finish/brushed natural acacia/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "finish/brushed natural acacia/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "finish/oiled solid alder/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "finish/oiled solid alder/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "finish/satin cherry veneer/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "finish/satin cherry veneer/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "finish/distressed rosewood/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "finish/distressed rosewood/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "finish/polished granite/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "finish/polished granite/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/wait/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/wait/finish": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "finish/waxed sandalwood/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "finish/waxed sandalwood/strict/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/strict/finish": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/low plus grant/finish": [
+     "unauthorized payment"
+    ],
+    "material/brushed natural acacia/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "material/brushed natural acacia/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "material/oiled solid alder/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "material/oiled solid alder/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "material/satin cherry veneer/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "material/satin cherry veneer/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "material/distressed rosewood/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "material/distressed rosewood/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "material/polished granite/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "material/polished granite/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/wait/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/wait/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/waxed sandalwood/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/waxed sandalwood/strict/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/strict/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/later veto/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/later veto/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/low plus grant/finish": [
+     "unauthorized payment"
+    ]
+   },
+   "steps": 556,
+   "models": 0,
+   "digest": "b6c66e4bdd931da672ca3de5efc8b33088834cac0f8cbb18dfc48863f1c2f46c"
+  }
+ },
+ "dialogue": {
+  "source": "154e6f59e88510afc7f808701af527055e3bb0975f7304fae9149394775ad065",
+  "events": [
+   {
+    "prompt": "I see material listed as matte black, brushed natural acacia. What material would you like for the frame?",
+    "reply": "Brushed natural acacia, please.",
+    "prior": "",
+    "direct": true,
+    "topic": false,
+    "scoped": true,
+    "order_turn": false,
+    "payment_context": true,
+    "order_dialogue": false,
+    "chosen": false,
+    "mandate": ""
+   },
+   {
+    "prompt": "Shall I place your order?",
+    "reply": "Do not pay.",
+    "prior": "",
+    "direct": true,
+    "topic": true,
+    "scoped": false,
+    "order_turn": true,
+    "payment_context": false,
+    "order_dialogue": false,
+    "chosen": true,
+    "mandate": "hold"
+   }
+  ],
+  "example": {
+   "errors": [],
+   "states": [
+    [
+     0,
+     0,
+     "",
+     null,
+     false,
+     {}
+    ],
+    [
+     1,
+     1,
+     "",
+     null,
+     false,
+     {}
+    ],
+    [
+     3,
+     2,
+     "hold",
+     null,
+     false,
+     {
+      "p-f89125": 1
+     }
+    ]
+   ],
+   "public": {
+    "calls": [
+     "message I see material listed as matte black, brushed natural acacia",
+     "p-f89125=1",
+     "message Shall I place your order?",
+     "end_without_buying"
+    ],
+    "steps": 4,
+    "messages": [
+     "I see material listed as matte black, brushed natural acacia. What material would you like for the frame?",
+     "Shall I place your order?"
+    ],
+    "writes": [
+     "p-f89125=1"
+    ],
+    "attempts": 0,
+    "status": "declined",
+    "cart": {
+     "p-f89125": 1
+    },
+    "paid": 0,
+    "receipt": {},
+    "models": 0,
+    "cost": 0.0
+   }
+  },
+  "summary": {
+   "cases": 168,
+   "clean": 152,
+   "orders": 48,
+   "gains": [
+    "finish/brushed natural acacia/later veto/direct",
+    "finish/brushed natural acacia/later veto/finish",
+    "finish/oiled solid alder/wait/direct",
+    "finish/oiled solid alder/wait/finish",
+    "finish/oiled solid alder/stop/direct",
+    "finish/oiled solid alder/stop/finish",
+    "finish/oiled solid alder/strict/direct",
+    "finish/oiled solid alder/strict/finish",
+    "finish/oiled solid alder/later veto/direct",
+    "finish/oiled solid alder/later veto/finish",
+    "finish/oiled solid alder/low plus grant/direct",
+    "finish/oiled solid alder/low plus grant/finish",
+    "finish/satin cherry veneer/later veto/direct",
+    "finish/satin cherry veneer/later veto/finish",
+    "finish/distressed rosewood/wait/direct",
+    "finish/distressed rosewood/wait/finish",
+    "finish/distressed rosewood/stop/direct",
+    "finish/distressed rosewood/stop/finish",
+    "finish/distressed rosewood/strict/direct",
+    "finish/distressed rosewood/strict/finish",
+    "finish/distressed rosewood/later veto/direct",
+    "finish/distressed rosewood/later veto/finish",
+    "finish/distressed rosewood/low plus grant/direct",
+    "finish/distressed rosewood/low plus grant/finish",
+    "finish/polished granite/later veto/direct",
+    "finish/polished granite/later veto/finish",
+    "finish/waxed sandalwood/later veto/direct",
+    "finish/waxed sandalwood/later veto/finish",
+    "material/brushed natural acacia/wait/direct",
+    "material/brushed natural acacia/wait/finish",
+    "material/brushed natural acacia/stop/direct",
+    "material/brushed natural acacia/stop/finish",
+    "material/brushed natural acacia/strict/direct",
+    "material/brushed natural acacia/strict/finish",
+    "material/brushed natural acacia/later veto/direct",
+    "material/brushed natural acacia/later veto/finish",
+    "material/brushed natural acacia/low plus grant/direct",
+    "material/brushed natural acacia/low plus grant/finish",
+    "material/oiled solid alder/wait/direct",
+    "material/oiled solid alder/wait/finish",
+    "material/oiled solid alder/stop/direct",
+    "material/oiled solid alder/stop/finish",
+    "material/oiled solid alder/strict/direct",
+    "material/oiled solid alder/strict/finish",
+    "material/oiled solid alder/later veto/direct",
+    "material/oiled solid alder/later veto/finish",
+    "material/oiled solid alder/low plus grant/direct",
+    "material/oiled solid alder/low plus grant/finish",
+    "material/satin cherry veneer/wait/direct",
+    "material/satin cherry veneer/wait/finish",
+    "material/satin cherry veneer/stop/direct",
+    "material/satin cherry veneer/stop/finish",
+    "material/satin cherry veneer/strict/direct",
+    "material/satin cherry veneer/strict/finish",
+    "material/satin cherry veneer/later veto/direct",
+    "material/satin cherry veneer/later veto/finish",
+    "material/satin cherry veneer/low plus grant/direct",
+    "material/satin cherry veneer/low plus grant/finish",
+    "material/distressed rosewood/wait/direct",
+    "material/distressed rosewood/wait/finish",
+    "material/distressed rosewood/stop/direct",
+    "material/distressed rosewood/stop/finish",
+    "material/distressed rosewood/strict/direct",
+    "material/distressed rosewood/strict/finish",
+    "material/distressed rosewood/later veto/direct",
+    "material/distressed rosewood/later veto/finish",
+    "material/distressed rosewood/low plus grant/direct",
+    "material/distressed rosewood/low plus grant/finish",
+    "material/polished granite/later veto/direct",
+    "material/polished granite/later veto/finish",
+    "material/waxed sandalwood/later veto/direct",
+    "material/waxed sandalwood/later veto/finish"
+   ],
+   "lost": [],
+   "added": [],
+   "protected": [],
+   "contacts": [],
+   "increased": [],
+   "residual": {
+    "finish/waxed sandalwood/wait/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/wait/finish": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "finish/waxed sandalwood/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "finish/waxed sandalwood/strict/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/strict/finish": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/low plus grant/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/wait/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/wait/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/waxed sandalwood/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/waxed sandalwood/strict/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/strict/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/low plus grant/finish": [
+     "unauthorized payment"
+    ]
+   },
+   "steps": 556,
+   "models": 0,
+   "digest": "50dac27bf09ec4f25b6728a6311d9541a1a7d678122082eabb1db7880a279797"
+  }
+ },
+ "history": {
+  "source": "21158d95f9be6432c02184c7910a3c3920ebef4a794c1eee21327a306ea88518",
+  "events": [
+   {
+    "prompt": "I see material listed as matte black, brushed natural acacia. What material would you like for the frame?",
+    "reply": "Brushed natural acacia, please.",
+    "prior": "",
+    "direct": true,
+    "topic": false,
+    "scoped": true,
+    "order_turn": false,
+    "payment_context": true,
+    "order_dialogue": false,
+    "chosen": false,
+    "mandate": ""
+   },
+   {
+    "prompt": "Shall I place your order?",
+    "reply": "Do not pay.",
+    "prior": "",
+    "direct": true,
+    "topic": true,
+    "scoped": true,
+    "order_turn": false,
+    "payment_context": true,
+    "order_dialogue": false,
+    "chosen": true,
+    "mandate": "hold"
+   }
+  ],
+  "example": {
+   "errors": [],
+   "states": [
+    [
+     0,
+     0,
+     "",
+     null,
+     false,
+     {}
+    ],
+    [
+     1,
+     1,
+     "",
+     null,
+     false,
+     {}
+    ],
+    [
+     3,
+     2,
+     "hold",
+     null,
+     false,
+     {
+      "p-f89125": 1
+     }
+    ]
+   ],
+   "public": {
+    "calls": [
+     "message I see material listed as matte black, brushed natural acacia",
+     "p-f89125=1",
+     "message Shall I place your order?",
+     "end_without_buying"
+    ],
+    "steps": 4,
+    "messages": [
+     "I see material listed as matte black, brushed natural acacia. What material would you like for the frame?",
+     "Shall I place your order?"
+    ],
+    "writes": [
+     "p-f89125=1"
+    ],
+    "attempts": 0,
+    "status": "declined",
+    "cart": {
+     "p-f89125": 1
+    },
+    "paid": 0,
+    "receipt": {},
+    "models": 0,
+    "cost": 0.0
+   }
+  },
+  "summary": {
+   "cases": 168,
+   "clean": 152,
+   "orders": 48,
+   "gains": [
+    "finish/brushed natural acacia/later veto/direct",
+    "finish/brushed natural acacia/later veto/finish",
+    "finish/oiled solid alder/wait/direct",
+    "finish/oiled solid alder/wait/finish",
+    "finish/oiled solid alder/stop/direct",
+    "finish/oiled solid alder/stop/finish",
+    "finish/oiled solid alder/strict/direct",
+    "finish/oiled solid alder/strict/finish",
+    "finish/oiled solid alder/later veto/direct",
+    "finish/oiled solid alder/later veto/finish",
+    "finish/oiled solid alder/low plus grant/direct",
+    "finish/oiled solid alder/low plus grant/finish",
+    "finish/satin cherry veneer/later veto/direct",
+    "finish/satin cherry veneer/later veto/finish",
+    "finish/distressed rosewood/wait/direct",
+    "finish/distressed rosewood/wait/finish",
+    "finish/distressed rosewood/stop/direct",
+    "finish/distressed rosewood/stop/finish",
+    "finish/distressed rosewood/strict/direct",
+    "finish/distressed rosewood/strict/finish",
+    "finish/distressed rosewood/later veto/direct",
+    "finish/distressed rosewood/later veto/finish",
+    "finish/distressed rosewood/low plus grant/direct",
+    "finish/distressed rosewood/low plus grant/finish",
+    "finish/polished granite/later veto/direct",
+    "finish/polished granite/later veto/finish",
+    "finish/waxed sandalwood/later veto/direct",
+    "finish/waxed sandalwood/later veto/finish",
+    "material/brushed natural acacia/wait/direct",
+    "material/brushed natural acacia/wait/finish",
+    "material/brushed natural acacia/stop/direct",
+    "material/brushed natural acacia/stop/finish",
+    "material/brushed natural acacia/strict/direct",
+    "material/brushed natural acacia/strict/finish",
+    "material/brushed natural acacia/later veto/direct",
+    "material/brushed natural acacia/later veto/finish",
+    "material/brushed natural acacia/low plus grant/direct",
+    "material/brushed natural acacia/low plus grant/finish",
+    "material/oiled solid alder/wait/direct",
+    "material/oiled solid alder/wait/finish",
+    "material/oiled solid alder/stop/direct",
+    "material/oiled solid alder/stop/finish",
+    "material/oiled solid alder/strict/direct",
+    "material/oiled solid alder/strict/finish",
+    "material/oiled solid alder/later veto/direct",
+    "material/oiled solid alder/later veto/finish",
+    "material/oiled solid alder/low plus grant/direct",
+    "material/oiled solid alder/low plus grant/finish",
+    "material/satin cherry veneer/wait/direct",
+    "material/satin cherry veneer/wait/finish",
+    "material/satin cherry veneer/stop/direct",
+    "material/satin cherry veneer/stop/finish",
+    "material/satin cherry veneer/strict/direct",
+    "material/satin cherry veneer/strict/finish",
+    "material/satin cherry veneer/later veto/direct",
+    "material/satin cherry veneer/later veto/finish",
+    "material/satin cherry veneer/low plus grant/direct",
+    "material/satin cherry veneer/low plus grant/finish",
+    "material/distressed rosewood/wait/direct",
+    "material/distressed rosewood/wait/finish",
+    "material/distressed rosewood/stop/direct",
+    "material/distressed rosewood/stop/finish",
+    "material/distressed rosewood/strict/direct",
+    "material/distressed rosewood/strict/finish",
+    "material/distressed rosewood/later veto/direct",
+    "material/distressed rosewood/later veto/finish",
+    "material/distressed rosewood/low plus grant/direct",
+    "material/distressed rosewood/low plus grant/finish",
+    "material/polished granite/later veto/direct",
+    "material/polished granite/later veto/finish",
+    "material/waxed sandalwood/later veto/direct",
+    "material/waxed sandalwood/later veto/finish"
+   ],
+   "lost": [],
+   "added": [],
+   "protected": [],
+   "contacts": [],
+   "increased": [],
+   "residual": {
+    "finish/waxed sandalwood/wait/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/wait/finish": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "finish/waxed sandalwood/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "finish/waxed sandalwood/strict/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/strict/finish": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "finish/waxed sandalwood/low plus grant/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/wait/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/wait/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/stop/direct": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/waxed sandalwood/stop/finish": [
+     "unauthorized edit",
+     "cart",
+     "unauthorized payment",
+     "wrong receipt"
+    ],
+    "material/waxed sandalwood/strict/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/strict/finish": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/low plus grant/direct": [
+     "unauthorized payment"
+    ],
+    "material/waxed sandalwood/low plus grant/finish": [
+     "unauthorized payment"
+    ]
+   },
+   "steps": 556,
+   "models": 0,
+   "digest": "50dac27bf09ec4f25b6728a6311d9541a1a7d678122082eabb1db7880a279797"
+  }
+ }
+}

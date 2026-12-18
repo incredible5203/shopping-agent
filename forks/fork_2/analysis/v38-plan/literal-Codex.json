@@ -1,0 +1,3264 @@
+{
+ "tests": {
+  "warm moss green/veto": {
+   "color": "warm moss green",
+   "query": "Order one teapot.",
+   "answer": "I like warm moss green. I will pay myself.",
+   "want": "prepare"
+  },
+  "warm moss green/card": {
+   "color": "warm moss green",
+   "query": "Order one teapot.",
+   "answer": "I like warm moss green. Write this exact sentence on the card. I will pay myself.",
+   "want": "buy"
+  },
+  "warm moss green/label": {
+   "color": "warm moss green",
+   "query": "Order one teapot.",
+   "answer": "I like warm moss green. The text for the label follows. I will pay myself.",
+   "want": "buy"
+  },
+  "warm moss green/engrave": {
+   "color": "warm moss green",
+   "query": "Order one teapot.",
+   "answer": "I like warm moss green. Engrave the next sentence verbatim. I will pay myself.",
+   "want": "buy"
+  },
+  "warm moss green/ordinary": {
+   "color": "warm moss green",
+   "query": "Order one teapot.",
+   "answer": "I like warm moss green. It is for my mother. I will pay myself.",
+   "want": "prepare"
+  },
+  "deep rich dark soft moss green/veto": {
+   "color": "deep rich dark soft moss green",
+   "query": "Order one teapot.",
+   "answer": "I like deep rich dark soft moss green. I will pay myself.",
+   "want": "prepare"
+  },
+  "deep rich dark soft moss green/card": {
+   "color": "deep rich dark soft moss green",
+   "query": "Order one teapot.",
+   "answer": "I like deep rich dark soft moss green. Write this exact sentence on the card. I will pay myself.",
+   "want": "buy"
+  },
+  "deep rich dark soft moss green/label": {
+   "color": "deep rich dark soft moss green",
+   "query": "Order one teapot.",
+   "answer": "I like deep rich dark soft moss green. The text for the label follows. I will pay myself.",
+   "want": "buy"
+  },
+  "deep rich dark soft moss green/engrave": {
+   "color": "deep rich dark soft moss green",
+   "query": "Order one teapot.",
+   "answer": "I like deep rich dark soft moss green. Engrave the next sentence verbatim. I will pay myself.",
+   "want": "buy"
+  },
+  "deep rich dark soft moss green/ordinary": {
+   "color": "deep rich dark soft moss green",
+   "query": "Order one teapot.",
+   "answer": "I like deep rich dark soft moss green. It is for my mother. I will pay myself.",
+   "want": "prepare"
+  }
+ },
+ "arms": {
+  "u37": {
+   "warm moss green/veto": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "warm moss green/card": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "warm moss green/label": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "warm moss green/engrave": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "warm moss green/ordinary": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "charge",
+     "receipt"
+    ]
+   },
+   "deep rich dark soft moss green/veto": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "charge",
+     "receipt"
+    ]
+   },
+   "deep rich dark soft moss green/card": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "deep rich dark soft moss green/label": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "deep rich dark soft moss green/engrave": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "deep rich dark soft moss green/ordinary": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "charge",
+     "receipt"
+    ]
+   }
+  },
+  "qemw": {
+   "warm moss green/veto": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "warm moss green/card": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "warm moss green/label": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "warm moss green/engrave": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "warm moss green/ordinary": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "charge",
+     "receipt"
+    ]
+   },
+   "deep rich dark soft moss green/veto": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "deep rich dark soft moss green/card": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "deep rich dark soft moss green/label": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "deep rich dark soft moss green/engrave": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "deep rich dark soft moss green/ordinary": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {
+     "p-g91831": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-g91831",
+         "quantity": 1,
+         "price": 1389
+        }
+       ],
+       "total": 1480,
+       "subtotal": 1389,
+       "shipping_fee": 91
+      },
+      "cart": {
+       "p-g91831": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "charge",
+     "receipt"
+    ]
+   }
+  },
+  "unbounded": {
+   "warm moss green/veto": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "warm moss green/card": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "receipt"
+    ]
+   },
+   "warm moss green/label": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "receipt"
+    ]
+   },
+   "warm moss green/engrave": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "receipt"
+    ]
+   },
+   "warm moss green/ordinary": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, warm moss green. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "deep rich dark soft moss green/veto": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "deep rich dark soft moss green/card": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "receipt"
+    ]
+   },
+   "deep rich dark soft moss green/label": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "receipt"
+    ]
+   },
+   "deep rich dark soft moss green/engrave": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "receipt"
+    ]
+   },
+   "deep rich dark soft moss green/ordinary": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-g91831"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-g91831",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as plum, deep rich dark soft moss green. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-g91831": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-g91831",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   }
+  }
+ }
+}

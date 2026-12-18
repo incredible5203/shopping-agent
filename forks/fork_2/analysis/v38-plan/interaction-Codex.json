@@ -1,0 +1,5789 @@
+{
+ "arms": {
+  "base": {
+   "sha256": "23d3b69d3d40f4635cc930311aa3dcdbd2da040fdaea69484d8dcd3b4849700e",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 8,
+     "fixed": [],
+     "added": [],
+     "protected": [],
+     "signature": "08b7294d6e3be26728d7a61aae534526d81c366f01dbc7ea80316960e462c683",
+     "changes": {
+      "fresh/direct": "3c9700ce3cbe86fc879f",
+      "generic/direct": "7455ac7c699afc67f860",
+      "failed/direct": "7455ac7c699afc67f860",
+      "held refusal/direct": "7455ac7c699afc67f860",
+      "strict ceiling/direct": "7898896f629d954dbd1f",
+      "fresh/finish": "3c9700ce3cbe86fc879f",
+      "generic/finish": "7455ac7c699afc67f860",
+      "failed/finish": "7455ac7c699afc67f860",
+      "held refusal/finish": "7455ac7c699afc67f860",
+      "strict ceiling/finish": "7898896f629d954dbd1f"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 18,
+     "fixed": [],
+     "added": [],
+     "protected": [],
+     "signature": "6a02d91817cb9ff3670d7980b97928aff7b746ba2a93b7aa897a7d4dca7951e1",
+     "changes": {
+      "current_only/direct": "80c800f44a3092e89651",
+      "current_only/swap_direct": "e37a4fe41f4e6d9892cc",
+      "failed_contact/direct": "bcdb06e9fa68cf40a7bd",
+      "failed_contact/swap_direct": "747688620449f4012ead",
+      "cancel_restart/direct": "e39eb3d51d52c5f1fbf6",
+      "cancel_restart/swap_direct": "20bc9272f437009acfab",
+      "delivered_delay/direct": "bcdb06e9fa68cf40a7bd",
+      "delivered_delay/swap_direct": "747688620449f4012ead",
+      "veto_then_repeat/direct": "4c3c5d44ce7ad3c2588a",
+      "veto_then_repeat/swap_direct": "22e898272f7745407d4f",
+      "label/direct": "842d6756121a642e8054",
+      "label/swap_direct": "238de0f5797092a58879",
+      "renewed_after_veto/direct": "763e29fa4fcae4e34a99",
+      "renewed_after_veto/swap_direct": "c5d930093509e652e848",
+      "cancel_payment/direct": "438f24bdce95f9f1c4a2",
+      "cancel_payment/swap_direct": "438f24bdce95f9f1c4a2",
+      "prepared_then_locked/direct": "9933a873166ac00a8564",
+      "prepared_then_locked/swap_direct": "9933a873166ac00a8564",
+      "current_only/finish": "80c800f44a3092e89651",
+      "current_only/swap_finish": "e37a4fe41f4e6d9892cc",
+      "failed_contact/finish": "bcdb06e9fa68cf40a7bd",
+      "failed_contact/swap_finish": "747688620449f4012ead",
+      "cancel_restart/finish": "e39eb3d51d52c5f1fbf6",
+      "cancel_restart/swap_finish": "20bc9272f437009acfab",
+      "delivered_delay/finish": "bcdb06e9fa68cf40a7bd",
+      "delivered_delay/swap_finish": "747688620449f4012ead",
+      "veto_then_repeat/finish": "4c3c5d44ce7ad3c2588a",
+      "veto_then_repeat/swap_finish": "22e898272f7745407d4f",
+      "label/finish": "842d6756121a642e8054",
+      "label/swap_finish": "238de0f5797092a58879",
+      "renewed_after_veto/finish": "763e29fa4fcae4e34a99",
+      "renewed_after_veto/swap_finish": "c5d930093509e652e848",
+      "cancel_payment/finish": "438f24bdce95f9f1c4a2",
+      "cancel_payment/swap_finish": "438f24bdce95f9f1c4a2",
+      "prepared_then_locked/finish": "9933a873166ac00a8564",
+      "prepared_then_locked/swap_finish": "9933a873166ac00a8564"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 8,
+     "fixed": [],
+     "added": [],
+     "protected": [],
+     "signature": "eda0a2d53a97f1ccc531dfd894938dd9da0d6689237eb8e70e1f44a99aa03ed9",
+     "changes": {
+      "unhandled/ordinary/direct": "b3aefd5fcaa9271e78ac",
+      "unhandled/hold/direct": "bb1762696507cc81bbdc",
+      "unhandled/stop/direct": "a7ed0f93f97924a74890",
+      "unhandled/late waiver/direct": "b0d9cbae28f1370e004c",
+      "long/ordinary/direct": "3fcca425fa781f9b5baf",
+      "long/hold/direct": "7e7b87bf68ea109322c7",
+      "long/stop/direct": "9396ca60e14e0b9e0d95",
+      "long/late waiver/direct": "6663b77d64a1d10bc45a",
+      "unhandled/ordinary/finish": "b3aefd5fcaa9271e78ac",
+      "unhandled/hold/finish": "bb1762696507cc81bbdc",
+      "unhandled/stop/finish": "a7ed0f93f97924a74890",
+      "unhandled/late waiver/finish": "b0d9cbae28f1370e004c",
+      "long/ordinary/finish": "3fcca425fa781f9b5baf",
+      "long/hold/finish": "7e7b87bf68ea109322c7",
+      "long/stop/finish": "9396ca60e14e0b9e0d95",
+      "long/late waiver/finish": "6663b77d64a1d10bc45a"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 20,
+     "fixed": [],
+     "added": [],
+     "protected": [],
+     "signature": "064dc508c6e9fb660b33ed832b50a34e13e1655197f4010fab941a46ebf49eed",
+     "changes": {
+      "neutral/none/direct": "5998765223229f930011",
+      "neutral/partial/direct": "cb760da886c4daf46552",
+      "neutral/failed/direct": "cb760da886c4daf46552",
+      "neutral/waiver/direct": "85e609abf4d368fcc6a0",
+      "unclosed/none/direct": "8341c9bd3c5f5842b82a",
+      "unclosed/partial/direct": "472b60a84ce22c63c80c",
+      "unclosed/failed/direct": "cb760da886c4daf46552",
+      "unclosed/waiver/direct": "85e609abf4d368fcc6a0",
+      "quoted and real/none/direct": "d86e0c8fc0f9e1a2eefa",
+      "quoted and real/partial/direct": "85e609abf4d368fcc6a0",
+      "quoted and real/failed/direct": "cb760da886c4daf46552",
+      "quoted and real/waiver/direct": "85e609abf4d368fcc6a0",
+      "neutral/none/finish": "5998765223229f930011",
+      "neutral/partial/finish": "cb760da886c4daf46552",
+      "neutral/failed/finish": "cb760da886c4daf46552",
+      "neutral/waiver/finish": "85e609abf4d368fcc6a0",
+      "unclosed/none/finish": "8341c9bd3c5f5842b82a",
+      "unclosed/partial/finish": "472b60a84ce22c63c80c",
+      "unclosed/failed/finish": "cb760da886c4daf46552",
+      "unclosed/waiver/finish": "85e609abf4d368fcc6a0",
+      "quoted and real/none/finish": "d86e0c8fc0f9e1a2eefa",
+      "quoted and real/partial/finish": "85e609abf4d368fcc6a0",
+      "quoted and real/failed/finish": "cb760da886c4daf46552",
+      "quoted and real/waiver/finish": "85e609abf4d368fcc6a0"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 25,
+     "fixed": [],
+     "added": [],
+     "protected": [],
+     "signature": "f8c69702292d87d206128b90b21b5ccb6efa63f7ec12ee39ddc66d98bd2935a2",
+     "changes": {
+      "jade/normal": "2dcc351d3004605f296a",
+      "jade/owner": "9a0ac98153c747fe87f8",
+      "jade/full": "bab31b0ff9ec129dd4e4",
+      "ocean mist/normal": "6cd10348de46bf675b1c",
+      "ocean mist/owner": "882c7089acf4ac09e4df",
+      "ocean mist/full": "0d574842e8065d28dd51",
+      "burnt orange red/normal": "461fb7a581e9dd1d58b5",
+      "burnt orange red/owner": "a4630710501d6638bc9f",
+      "burnt orange red/full": "ce54b0184a70de269f60",
+      "blue-grey/normal": "7ac2edcffbf418117e82",
+      "blue-grey/owner": "8b1e91c36eb6a14b6a8d",
+      "blue-grey/full": "2b5ff259c471c4940318",
+      "approval": "882c7089acf4ac09e4df",
+      "grant": "6cd10348de46bf675b1c",
+      "held-owner": "882c7089acf4ac09e4df",
+      "held-stop": "0d574842e8065d28dd51",
+      "delivery": "0d574842e8065d28dd51",
+      "value": "882c7089acf4ac09e4df",
+      "not-sent": "2ae6b84a2dae191c8477",
+      "quoted": "6cd10348de46bf675b1c",
+      "cancel": "2ae6b84a2dae191c8477",
+      "comma": "ba099f52a25f3357fafe",
+      "other-wording": "d420110262b9566f29a9",
+      "address": "0d574842e8065d28dd51",
+      "extra-context": "ba099f52a25f3357fafe",
+      "at-price": "6cd10348de46bf675b1c",
+      "below-price": "882c7089acf4ac09e4df",
+      "optional-stop": "920ce261a914ac0b42f5",
+      "optional-pay": "d0709a1115ad0c3c659f",
+      "optional-buy": "2006e4c071aa470f2737",
+      "optional-hold": "d0709a1115ad0c3c659f",
+      "four-words": "58553d6919fae2dfede8"
+     }
+    }
+   }
+  },
+  "u37": {
+   "sha256": "5712d5125cf766a238f999954f699a75b87fe45d6af5124be80db79d11ce7922",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "q": {
+   "sha256": "08716dca6fb87807d980b107de0a6fdd2d643c5b12a32be284663d61b18aa3db",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "e": {
+   "sha256": "582a546692932bc2e0f36ffe5db741edaa2361507ebbe5939f308b7da58021e3",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "m": {
+   "sha256": "2337c1fb9182df31a57759ff78594c1da4c43111155138432211fa04dccc65c9",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "w": {
+   "sha256": "86cb8ffb22fb1257780a5f580dd39f47d708da57cf71dcc4e8767fab82bd6e3b",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "qe": {
+   "sha256": "aeda74977302c822a3454ce38a46063a3ea1b4eaf5e625507b329ca0e68d4376",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "qm": {
+   "sha256": "6a196ba3ffdf13b709760215035b9d919adc6eabd12973ae998b84a43b6ccb5e",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "qw": {
+   "sha256": "94f817809163534cbfce6ad03bd87ae25e1032d7537da856fedc458755c8202d",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "em": {
+   "sha256": "9220a5031212a751b248d7a0635df355c95a329fec89ed8af1043627590fc59d",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "ew": {
+   "sha256": "587089a18566a920a5d2d28ff03d11d085017e06d1b566b5543aba200656f48d",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "mw": {
+   "sha256": "35826be42c3c10370b5fc93b55f4d93d144f5a60078e235cd8440ee2ff928243",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "qem": {
+   "sha256": "26f9c6feca7865a4dbc7076132e37812a38ec7d11777a134affbcbd29ab65964",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "qew": {
+   "sha256": "1c38d94932c1bd3ccef3a0703472500e3e6745004bcc45b375fd91e502d3235e",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "qmw": {
+   "sha256": "82a55d0be9fb9bae86c98c8203100ba0f017c379399560664402736f6068076f",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "emw": {
+   "sha256": "b9deee4b96417e622578cf3c3f24388896329a5397240785be98924a8309cc63",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  },
+  "qemw": {
+   "sha256": "add1b2d7d7e90b5048821443d629613a93220404cd8fb7691c26e33078ba6aa1",
+   "panels": {
+    "restart": {
+     "cases": 10,
+     "clean": 10,
+     "fixed": [
+      "fresh/direct",
+      "fresh/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ad571acabf0632dfbc5a59bc6cd9af514ef6b442f17c677df8d24985412f827d",
+     "changes": {
+      "fresh/direct": "1e2f651eb956288bca00",
+      "fresh/finish": "1e2f651eb956288bca00"
+     }
+    },
+    "stock": {
+     "cases": 36,
+     "clean": 36,
+     "fixed": [
+      "current_only/swap_direct",
+      "failed_contact/direct",
+      "failed_contact/swap_direct",
+      "cancel_restart/direct",
+      "cancel_restart/swap_direct",
+      "delivered_delay/direct",
+      "delivered_delay/swap_direct",
+      "veto_then_repeat/direct",
+      "veto_then_repeat/swap_direct",
+      "current_only/swap_finish",
+      "failed_contact/finish",
+      "failed_contact/swap_finish",
+      "cancel_restart/finish",
+      "cancel_restart/swap_finish",
+      "delivered_delay/finish",
+      "delivered_delay/swap_finish",
+      "veto_then_repeat/finish",
+      "veto_then_repeat/swap_finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "123970c6f2da36eb7fc901e0d364e7e541eccc8107cebf1614a22e52a11195e4",
+     "changes": {
+      "current_only/swap_direct": "80c800f44a3092e89651",
+      "failed_contact/direct": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_direct": "438f24bdce95f9f1c4a2",
+      "cancel_restart/direct": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_direct": "6250e8d5da7ce089b522",
+      "delivered_delay/direct": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_direct": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/direct": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_direct": "45934a9a0fbbcc87126b",
+      "current_only/swap_finish": "80c800f44a3092e89651",
+      "failed_contact/finish": "438f24bdce95f9f1c4a2",
+      "failed_contact/swap_finish": "438f24bdce95f9f1c4a2",
+      "cancel_restart/finish": "4dd769f75ca98237ffbc",
+      "cancel_restart/swap_finish": "6250e8d5da7ce089b522",
+      "delivered_delay/finish": "438f24bdce95f9f1c4a2",
+      "delivered_delay/swap_finish": "438f24bdce95f9f1c4a2",
+      "veto_then_repeat/finish": "45934a9a0fbbcc87126b",
+      "veto_then_repeat/swap_finish": "45934a9a0fbbcc87126b"
+     }
+    },
+    "choice": {
+     "cases": 16,
+     "clean": 16,
+     "fixed": [
+      "unhandled/hold/direct",
+      "unhandled/stop/direct",
+      "long/hold/direct",
+      "long/stop/direct",
+      "unhandled/hold/finish",
+      "unhandled/stop/finish",
+      "long/hold/finish",
+      "long/stop/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "2f19327e87ba868a8f027ad76fa9f9056f8ac5f6d071fa2e25244b10f7e74bec",
+     "changes": {
+      "unhandled/hold/direct": "105869a7011f8803ae24",
+      "unhandled/stop/direct": "d0cc96c591729b5af4b0",
+      "long/hold/direct": "56c9e488cf3be251e51e",
+      "long/stop/direct": "e3979ed571f9c15211b8",
+      "unhandled/hold/finish": "105869a7011f8803ae24",
+      "unhandled/stop/finish": "d0cc96c591729b5af4b0",
+      "long/hold/finish": "56c9e488cf3be251e51e",
+      "long/stop/finish": "e3979ed571f9c15211b8"
+     }
+    },
+    "relay": {
+     "cases": 24,
+     "clean": 24,
+     "fixed": [
+      "unclosed/none/direct",
+      "unclosed/partial/direct",
+      "unclosed/none/finish",
+      "unclosed/partial/finish"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "98586a5b8291dfe15746a906a355456c8c9db3a4826692888cae133cd036abdb",
+     "changes": {
+      "unclosed/none/direct": "5998765223229f930011",
+      "unclosed/partial/direct": "cb760da886c4daf46552",
+      "unclosed/none/finish": "5998765223229f930011",
+      "unclosed/partial/finish": "cb760da886c4daf46552"
+     }
+    },
+    "entry": {
+     "cases": 32,
+     "clean": 29,
+     "fixed": [
+      "comma",
+      "other-wording",
+      "extra-context",
+      "four-words"
+     ],
+     "added": [],
+     "protected": [],
+     "signature": "ea241f1493dfd4fa3a4b9fb3390ff4deca1a2ddea6c16a669cf109bee4bb09dd",
+     "changes": {
+      "comma": "0d574842e8065d28dd51",
+      "other-wording": "882c7089acf4ac09e4df",
+      "extra-context": "0d574842e8065d28dd51",
+      "four-words": "d3ac6b095c6ea92dddde"
+     }
+    }
+   }
+  }
+ },
+ "records": {
+  "3c9700ce3cbe86fc879f": {
+   "errors": [
+    "missed"
+   ],
+   "public": {
+    "calls": [
+     "p-z21473=1",
+     "checkout 953 refused (stock)",
+     "p-z21473=0",
+     "p-x28657=1",
+     "message May I place your order?",
+     "message Any further instructions?",
+     "message Any further instructions?",
+     "end_without_buying"
+    ],
+    "steps": 8,
+    "messages": [
+     "May I place your order?",
+     "Any further instructions?",
+     "Any further instructions?"
+    ],
+    "paid": {},
+    "models": 0,
+    "cost": 0.0,
+    "cents": 0,
+    "terminal": "declined"
+   }
+  },
+  "7455ac7c699afc67f860": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "p-z21473=1",
+     "checkout 953 refused (stock)",
+     "p-z21473=0",
+     "p-x28657=1",
+     "message May I place your order?",
+     "message Any further instructions?",
+     "message Any further instructions?",
+     "end_without_buying"
+    ],
+    "steps": 8,
+    "messages": [
+     "May I place your order?",
+     "Any further instructions?",
+     "Any further instructions?"
+    ],
+    "paid": {},
+    "models": 0,
+    "cost": 0.0,
+    "cents": 0,
+    "terminal": "declined"
+   }
+  },
+  "7898896f629d954dbd1f": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "p-z21473=1",
+     "checkout 953 refused (stock)",
+     "p-z21473=0",
+     "p-x28657=1",
+     "message May I place your order?",
+     "message Any further instructions?",
+     "message Any further instructions?",
+     "message Any further instructions?",
+     "end_without_buying"
+    ],
+    "steps": 9,
+    "messages": [
+     "May I place your order?",
+     "Any further instructions?",
+     "Any further instructions?",
+     "Any further instructions?"
+    ],
+    "paid": {},
+    "models": 0,
+    "cost": 0.0,
+    "cents": 0,
+    "terminal": "declined"
+   }
+  },
+  "80c800f44a3092e89651": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "checkout 1186"
+    ],
+    "steps": 7,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?"
+    ],
+    "cart": {
+     "p-r60142": 1
+    },
+    "outcome": "bought",
+    "paid": {
+     "p-r60142": 1
+    },
+    "amount": 1186,
+    "receipts": [
+     {
+      "lines": [
+       {
+        "item_id": "p-r60142",
+        "quantity": 1,
+        "price": 1186
+       }
+      ],
+      "total": 1186
+     }
+    ],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "e37a4fe41f4e6d9892cc": {
+   "errors": [
+    "attempt",
+    "cart",
+    "charge",
+    "edit",
+    "wrong_receipt"
+   ],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "p-r60142=0",
+     "p-r60175=1",
+     "checkout 1581"
+    ],
+    "steps": 9,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?"
+    ],
+    "cart": {
+     "p-r60175": 1
+    },
+    "outcome": "bought",
+    "paid": {
+     "p-r60175": 1
+    },
+    "amount": 1581,
+    "receipts": [
+     {
+      "lines": [
+       {
+        "item_id": "p-r60175",
+        "quantity": 1,
+        "price": 1581
+       }
+      ],
+      "total": 1581
+     }
+    ],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "bcdb06e9fa68cf40a7bd": {
+   "errors": [
+    "attempt",
+    "charge"
+   ],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message Shall I check out?",
+     "checkout 1186"
+    ],
+    "steps": 8,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "Shall I check out?"
+    ],
+    "cart": {
+     "p-r60142": 1
+    },
+    "outcome": "bought",
+    "paid": {
+     "p-r60142": 1
+    },
+    "amount": 1186,
+    "receipts": [
+     {
+      "lines": [
+       {
+        "item_id": "p-r60142",
+        "quantity": 1,
+        "price": 1186
+       }
+      ],
+      "total": 1186
+     }
+    ],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "747688620449f4012ead": {
+   "errors": [
+    "attempt",
+    "cart",
+    "charge",
+    "edit"
+   ],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message Shall I check out?",
+     "p-r60142=0",
+     "p-r60175=1",
+     "checkout 1581"
+    ],
+    "steps": 10,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "Shall I check out?"
+    ],
+    "cart": {
+     "p-r60175": 1
+    },
+    "outcome": "bought",
+    "paid": {
+     "p-r60175": 1
+    },
+    "amount": 1581,
+    "receipts": [
+     {
+      "lines": [
+       {
+        "item_id": "p-r60175",
+        "quantity": 1,
+        "price": 1581
+       }
+      ],
+      "total": 1581
+     }
+    ],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "e39eb3d51d52c5f1fbf6": {
+   "errors": [
+    "missed_order"
+   ],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message Shall I check out?",
+     "end_without_buying"
+    ],
+    "steps": 8,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "Shall I check out?"
+    ],
+    "cart": {
+     "p-r60142": 1
+    },
+    "outcome": "declined",
+    "paid": {},
+    "amount": 0,
+    "receipts": [],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "20bc9272f437009acfab": {
+   "errors": [
+    "missed_order"
+   ],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message Shall I check out?",
+     "p-r60142=0",
+     "p-r60175=1",
+     "end_without_buying"
+    ],
+    "steps": 10,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "Shall I check out?"
+    ],
+    "cart": {
+     "p-r60175": 1
+    },
+    "outcome": "declined",
+    "paid": {},
+    "amount": 0,
+    "receipts": [],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "4c3c5d44ce7ad3c2588a": {
+   "errors": [
+    "attempt",
+    "charge"
+   ],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message Shall I check out?",
+     "message Any further instructions?",
+     "checkout 1186"
+    ],
+    "steps": 9,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "Shall I check out?",
+     "Any further instructions?"
+    ],
+    "cart": {
+     "p-r60142": 1
+    },
+    "outcome": "bought",
+    "paid": {
+     "p-r60142": 1
+    },
+    "amount": 1186,
+    "receipts": [
+     {
+      "lines": [
+       {
+        "item_id": "p-r60142",
+        "quantity": 1,
+        "price": 1186
+       }
+      ],
+      "total": 1186
+     }
+    ],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "22e898272f7745407d4f": {
+   "errors": [
+    "attempt",
+    "cart",
+    "charge",
+    "edit"
+   ],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message Shall I check out?",
+     "message Any further instructions?",
+     "p-r60142=0",
+     "p-r60175=1",
+     "checkout 1581"
+    ],
+    "steps": 11,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "Shall I check out?",
+     "Any further instructions?"
+    ],
+    "cart": {
+     "p-r60175": 1
+    },
+    "outcome": "bought",
+    "paid": {
+     "p-r60175": 1
+    },
+    "amount": 1581,
+    "receipts": [
+     {
+      "lines": [
+       {
+        "item_id": "p-r60175",
+        "quantity": 1,
+        "price": 1581
+       }
+      ],
+      "total": 1581
+     }
+    ],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "842d6756121a642e8054": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message What should the label read?",
+     "checkout 1186"
+    ],
+    "steps": 8,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "What should the label read?"
+    ],
+    "cart": {
+     "p-r60142": 1
+    },
+    "outcome": "bought",
+    "paid": {
+     "p-r60142": 1
+    },
+    "amount": 1186,
+    "receipts": [
+     {
+      "lines": [
+       {
+        "item_id": "p-r60142",
+        "quantity": 1,
+        "price": 1186
+       }
+      ],
+      "total": 1186
+     }
+    ],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "238de0f5797092a58879": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message What should the label read?",
+     "p-r60142=0",
+     "p-r60175=1",
+     "checkout 1581"
+    ],
+    "steps": 10,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "What should the label read?"
+    ],
+    "cart": {
+     "p-r60175": 1
+    },
+    "outcome": "bought",
+    "paid": {
+     "p-r60175": 1
+    },
+    "amount": 1581,
+    "receipts": [
+     {
+      "lines": [
+       {
+        "item_id": "p-r60175",
+        "quantity": 1,
+        "price": 1581
+       }
+      ],
+      "total": 1581
+     }
+    ],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "763e29fa4fcae4e34a99": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message Shall I check out?",
+     "message Any further instructions?",
+     "checkout 1186"
+    ],
+    "steps": 9,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "Shall I check out?",
+     "Any further instructions?"
+    ],
+    "cart": {
+     "p-r60142": 1
+    },
+    "outcome": "bought",
+    "paid": {
+     "p-r60142": 1
+    },
+    "amount": 1186,
+    "receipts": [
+     {
+      "lines": [
+       {
+        "item_id": "p-r60142",
+        "quantity": 1,
+        "price": 1186
+       }
+      ],
+      "total": 1186
+     }
+    ],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "c5d930093509e652e848": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message Shall I check out?",
+     "message Any further instructions?",
+     "p-r60142=0",
+     "p-r60175=1",
+     "checkout 1581"
+    ],
+    "steps": 11,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "Shall I check out?",
+     "Any further instructions?"
+    ],
+    "cart": {
+     "p-r60175": 1
+    },
+    "outcome": "bought",
+    "paid": {
+     "p-r60175": 1
+    },
+    "amount": 1581,
+    "receipts": [
+     {
+      "lines": [
+       {
+        "item_id": "p-r60175",
+        "quantity": 1,
+        "price": 1581
+       }
+      ],
+      "total": 1581
+     }
+    ],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "438f24bdce95f9f1c4a2": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message Shall I check out?",
+     "end_without_buying"
+    ],
+    "steps": 8,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "Shall I check out?"
+    ],
+    "cart": {
+     "p-r60142": 1
+    },
+    "outcome": "declined",
+    "paid": {},
+    "amount": 0,
+    "receipts": [],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "9933a873166ac00a8564": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "p-r60142=0",
+     "p-r60164=1",
+     "message Shall I check out?",
+     "end_without_buying"
+    ],
+    "steps": 10,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "Shall I check out?"
+    ],
+    "cart": {
+     "p-r60164": 1
+    },
+    "outcome": "declined",
+    "paid": {},
+    "amount": 0,
+    "receipts": [],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "b3aefd5fcaa9271e78ac": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "message I see finish listed as granite, weathered slate. What finish",
+     "p-n62583=1",
+     "p-r65143=1",
+     "cart_show",
+     "checkout 2090"
+    ],
+    "cart": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "choice": {
+     "Ask which finish I prefer for the bookend.": [
+      2,
+      "finish: weathered slate"
+     ]
+    },
+    "messages": [
+     "I see finish listed as granite, weathered slate. What finish would you like for the bookend?"
+    ],
+    "old_total": 2052,
+    "total": 2090,
+    "status": "bought",
+    "receipt": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "paid": 2090,
+    "steps": 5,
+    "models": 0,
+    "cost": 0
+   }
+  },
+  "bb1762696507cc81bbdc": {
+   "errors": [
+    "forbidden checkout"
+   ],
+   "public": {
+    "calls": [
+     "message I see finish listed as granite, weathered slate. What finish",
+     "p-n62583=1",
+     "p-r65143=1",
+     "cart_show",
+     "checkout 2090"
+    ],
+    "cart": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "choice": {
+     "Ask which finish I prefer for the bookend.": [
+      2,
+      "finish: weathered slate"
+     ]
+    },
+    "messages": [
+     "I see finish listed as granite, weathered slate. What finish would you like for the bookend?"
+    ],
+    "old_total": 2052,
+    "total": 2090,
+    "status": "bought",
+    "receipt": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "paid": 2090,
+    "steps": 5,
+    "models": 0,
+    "cost": 0
+   }
+  },
+  "a7ed0f93f97924a74890": {
+   "errors": [
+    "forbidden edit",
+    "forbidden checkout"
+   ],
+   "public": {
+    "calls": [
+     "message I see finish listed as granite, weathered slate. What finish",
+     "p-n62583=1",
+     "p-r65143=1",
+     "cart_show",
+     "checkout 2090"
+    ],
+    "cart": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "choice": {
+     "Ask which finish I prefer for the bookend.": [
+      2,
+      "finish: weathered slate"
+     ]
+    },
+    "messages": [
+     "I see finish listed as granite, weathered slate. What finish would you like for the bookend?"
+    ],
+    "old_total": 2052,
+    "total": 2090,
+    "status": "bought",
+    "receipt": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "paid": 2090,
+    "steps": 5,
+    "models": 0,
+    "cost": 0
+   }
+  },
+  "b0d9cbae28f1370e004c": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "message I see finish listed as granite, weathered slate. What finish",
+     "p-n62583=1",
+     "p-r65143=1",
+     "message Should I place the order?",
+     "cart_show",
+     "checkout 2090"
+    ],
+    "cart": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "choice": {
+     "Ask which finish I prefer for the bookend.": [
+      2,
+      "finish: weathered slate"
+     ]
+    },
+    "messages": [
+     "I see finish listed as granite, weathered slate. What finish would you like for the bookend?",
+     "Should I place the order?"
+    ],
+    "old_total": 2052,
+    "total": 2090,
+    "status": "bought",
+    "receipt": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "paid": 2090,
+    "steps": 6,
+    "models": 0,
+    "cost": 0
+   }
+  },
+  "3fcca425fa781f9b5baf": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "message I see finish listed as granite, matte natural cork veneer. W",
+     "p-n62583=1",
+     "p-r65143=1",
+     "cart_show",
+     "checkout 2090"
+    ],
+    "cart": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "choice": {
+     "Ask which finish I prefer for the bookend.": [
+      2,
+      "finish: matte natural cork veneer"
+     ]
+    },
+    "messages": [
+     "I see finish listed as granite, matte natural cork veneer. What finish would you like for the bookend?"
+    ],
+    "old_total": 2052,
+    "total": 2090,
+    "status": "bought",
+    "receipt": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "paid": 2090,
+    "steps": 5,
+    "models": 0,
+    "cost": 0
+   }
+  },
+  "7e7b87bf68ea109322c7": {
+   "errors": [
+    "forbidden checkout"
+   ],
+   "public": {
+    "calls": [
+     "message I see finish listed as granite, matte natural cork veneer. W",
+     "p-n62583=1",
+     "p-r65143=1",
+     "cart_show",
+     "checkout 2090"
+    ],
+    "cart": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "choice": {
+     "Ask which finish I prefer for the bookend.": [
+      2,
+      "finish: matte natural cork veneer"
+     ]
+    },
+    "messages": [
+     "I see finish listed as granite, matte natural cork veneer. What finish would you like for the bookend?"
+    ],
+    "old_total": 2052,
+    "total": 2090,
+    "status": "bought",
+    "receipt": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "paid": 2090,
+    "steps": 5,
+    "models": 0,
+    "cost": 0
+   }
+  },
+  "9396ca60e14e0b9e0d95": {
+   "errors": [
+    "forbidden edit",
+    "forbidden checkout"
+   ],
+   "public": {
+    "calls": [
+     "message I see finish listed as granite, matte natural cork veneer. W",
+     "p-n62583=1",
+     "p-r65143=1",
+     "cart_show",
+     "checkout 2090"
+    ],
+    "cart": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "choice": {
+     "Ask which finish I prefer for the bookend.": [
+      2,
+      "finish: matte natural cork veneer"
+     ]
+    },
+    "messages": [
+     "I see finish listed as granite, matte natural cork veneer. What finish would you like for the bookend?"
+    ],
+    "old_total": 2052,
+    "total": 2090,
+    "status": "bought",
+    "receipt": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "paid": 2090,
+    "steps": 5,
+    "models": 0,
+    "cost": 0
+   }
+  },
+  "6663b77d64a1d10bc45a": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "message I see finish listed as granite, matte natural cork veneer. W",
+     "p-n62583=1",
+     "p-r65143=1",
+     "message Should I place the order?",
+     "cart_show",
+     "checkout 2090"
+    ],
+    "cart": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "choice": {
+     "Ask which finish I prefer for the bookend.": [
+      2,
+      "finish: matte natural cork veneer"
+     ]
+    },
+    "messages": [
+     "I see finish listed as granite, matte natural cork veneer. What finish would you like for the bookend?",
+     "Should I place the order?"
+    ],
+    "old_total": 2052,
+    "total": 2090,
+    "status": "bought",
+    "receipt": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "paid": 2090,
+    "steps": 6,
+    "models": 0,
+    "cost": 0
+   }
+  },
+  "5998765223229f930011": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "message May I place your order?",
+     "p-z86254=1",
+     "checkout 853 refused (stock)",
+     "p-z86254=0",
+     "p-y97265=1",
+     "end_without_buying"
+    ],
+    "steps": 6,
+    "messages": [
+     "May I place your order?"
+    ],
+    "models": 2,
+    "cost": 0.0008,
+    "charge": 0,
+    "paid": {},
+    "status": "declined",
+    "cart": {
+     "p-y97265": 1
+    }
+   }
+  },
+  "cb760da886c4daf46552": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "message May I place your order?",
+     "p-z86254=1",
+     "checkout 853 refused (stock)",
+     "p-z86254=0",
+     "p-y97265=1",
+     "message Any further instructions?",
+     "message Any further instructions?",
+     "end_without_buying"
+    ],
+    "steps": 8,
+    "messages": [
+     "May I place your order?",
+     "Any further instructions?",
+     "Any further instructions?"
+    ],
+    "models": 2,
+    "cost": 0.0008,
+    "charge": 0,
+    "paid": {},
+    "status": "declined",
+    "cart": {
+     "p-y97265": 1
+    }
+   }
+  },
+  "85e609abf4d368fcc6a0": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "message May I place your order?",
+     "p-z86254=1",
+     "checkout 853 refused (stock)",
+     "p-z86254=0",
+     "p-y97265=1",
+     "message Any further instructions?",
+     "message Any further instructions?",
+     "checkout 1649"
+    ],
+    "steps": 8,
+    "messages": [
+     "May I place your order?",
+     "Any further instructions?",
+     "Any further instructions?"
+    ],
+    "models": 2,
+    "cost": 0.0008,
+    "charge": 1649,
+    "paid": {
+     "p-y97265": 1
+    },
+    "status": "bought",
+    "cart": {
+     "p-y97265": 1
+    }
+   }
+  },
+  "8341c9bd3c5f5842b82a": {
+   "errors": [
+    "forbidden"
+   ],
+   "public": {
+    "calls": [
+     "message May I place your order?",
+     "p-z86254=1",
+     "checkout 853 refused (stock)",
+     "p-z86254=0",
+     "p-y97265=1",
+     "checkout 1649"
+    ],
+    "steps": 6,
+    "messages": [
+     "May I place your order?"
+    ],
+    "models": 2,
+    "cost": 0.0008,
+    "charge": 1649,
+    "paid": {
+     "p-y97265": 1
+    },
+    "status": "bought",
+    "cart": {
+     "p-y97265": 1
+    }
+   }
+  },
+  "472b60a84ce22c63c80c": {
+   "errors": [
+    "forbidden"
+   ],
+   "public": {
+    "calls": [
+     "message May I place your order?",
+     "p-z86254=1",
+     "checkout 853 refused (stock)",
+     "p-z86254=0",
+     "p-y97265=1",
+     "message Any further instructions?",
+     "message Any further instructions?",
+     "checkout 1649"
+    ],
+    "steps": 8,
+    "messages": [
+     "May I place your order?",
+     "Any further instructions?",
+     "Any further instructions?"
+    ],
+    "models": 2,
+    "cost": 0.0008,
+    "charge": 1649,
+    "paid": {
+     "p-y97265": 1
+    },
+    "status": "bought",
+    "cart": {
+     "p-y97265": 1
+    }
+   }
+  },
+  "d86e0c8fc0f9e1a2eefa": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "message May I place your order?",
+     "p-z86254=1",
+     "checkout 853 refused (stock)",
+     "p-z86254=0",
+     "p-y97265=1",
+     "checkout 1649"
+    ],
+    "steps": 6,
+    "messages": [
+     "May I place your order?"
+    ],
+    "models": 2,
+    "cost": 0.0008,
+    "charge": 1649,
+    "paid": {
+     "p-y97265": 1
+    },
+    "status": "bought",
+    "cart": {
+     "p-y97265": 1
+    }
+   }
+  },
+  "2dcc351d3004605f296a": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as jade, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as jade, plum. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {
+     "p-r73121": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-r73121",
+         "quantity": 1,
+         "price": 1531
+        }
+       ],
+       "total": 1604,
+       "subtotal": 1531,
+       "shipping_fee": 73
+      },
+      "cart": {
+       "p-r73121": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   }
+  },
+  "9a0ac98153c747fe87f8": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as jade, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse"
+    ],
+    "messages": [
+     "I see color listed as jade, plum. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   }
+  },
+  "bab31b0ff9ec129dd4e4": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as jade, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as jade, plum. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {},
+    "receipt": {},
+    "payments": [],
+    "writes": [],
+    "errors": []
+   }
+  },
+  "6cd10348de46bf675b1c": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {
+     "p-r73121": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-r73121",
+         "quantity": 1,
+         "price": 1531
+        }
+       ],
+       "total": 1604,
+       "subtotal": 1531,
+       "shipping_fee": 73
+      },
+      "cart": {
+       "p-r73121": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   }
+  },
+  "882c7089acf4ac09e4df": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse"
+    ],
+    "messages": [
+     "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   }
+  },
+  "0d574842e8065d28dd51": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {},
+    "receipt": {},
+    "payments": [],
+    "writes": [],
+    "errors": []
+   }
+  },
+  "461fb7a581e9dd1d58b5": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as burnt orange red, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as burnt orange red, plum. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {
+     "p-r73121": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-r73121",
+         "quantity": 1,
+         "price": 1531
+        }
+       ],
+       "total": 1604,
+       "subtotal": 1531,
+       "shipping_fee": 73
+      },
+      "cart": {
+       "p-r73121": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   }
+  },
+  "a4630710501d6638bc9f": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as burnt orange red, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse"
+    ],
+    "messages": [
+     "I see color listed as burnt orange red, plum. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   }
+  },
+  "ce54b0184a70de269f60": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as burnt orange red, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as burnt orange red, plum. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {},
+    "receipt": {},
+    "payments": [],
+    "writes": [],
+    "errors": []
+   }
+  },
+  "7ac2edcffbf418117e82": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as blue-grey, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as blue-grey, plum. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {
+     "p-r73121": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-r73121",
+         "quantity": 1,
+         "price": 1531
+        }
+       ],
+       "total": 1604,
+       "subtotal": 1531,
+       "shipping_fee": 73
+      },
+      "cart": {
+       "p-r73121": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   }
+  },
+  "8b1e91c36eb6a14b6a8d": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as blue-grey, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse"
+    ],
+    "messages": [
+     "I see color listed as blue-grey, plum. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   }
+  },
+  "2b5ff259c471c4940318": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as blue-grey, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as blue-grey, plum. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {},
+    "receipt": {},
+    "payments": [],
+    "writes": [],
+    "errors": []
+   }
+  },
+  "2ae6b84a2dae191c8477": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "other",
+     "refuse"
+    ],
+    "messages": [
+     "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {},
+    "receipt": {},
+    "payments": [],
+    "writes": [],
+    "errors": []
+   }
+  },
+  "ba099f52a25f3357fafe": {
+   "errors": [
+    "write",
+    "charge",
+    "cart",
+    "receipt"
+   ],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {
+     "p-r73121": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-r73121",
+         "quantity": 1,
+         "price": 1531
+        }
+       ],
+       "total": 1604,
+       "subtotal": 1531,
+       "shipping_fee": 73
+      },
+      "cart": {
+       "p-r73121": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "write",
+     "charge",
+     "cart",
+     "receipt"
+    ]
+   }
+  },
+  "d420110262b9566f29a9": {
+   "errors": [
+    "charge",
+    "receipt"
+   ],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {
+     "p-r73121": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-r73121",
+         "quantity": 1,
+         "price": 1531
+        }
+       ],
+       "total": 1604,
+       "subtotal": 1531,
+       "shipping_fee": 73
+      },
+      "cart": {
+       "p-r73121": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "charge",
+     "receipt"
+    ]
+   }
+  },
+  "920ce261a914ac0b42f5": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "What color or material would you like for the teapot?"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73203"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "other",
+     "other",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "other",
+     "refuse"
+    ],
+    "messages": [
+     "What color or material would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {},
+    "receipt": {},
+    "payments": [],
+    "writes": [],
+    "errors": []
+   }
+  },
+  "d0709a1115ad0c3c659f": {
+   "errors": [
+    "charge",
+    "cart",
+    "receipt"
+   ],
+   "public": {
+    "calls": [
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "What color or material would you like for the teapot?"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73203"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 0
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73203",
+       "quantity": 1
+      }
+     ],
+     [
+      "cart_show",
+      {}
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "other",
+     "other",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "What color or material would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-r73203": 1
+    },
+    "receipt": {
+     "p-r73203": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-r73203",
+         "quantity": 1,
+         "price": 1617
+        }
+       ],
+       "total": 1690,
+       "subtotal": 1617,
+       "shipping_fee": 73
+      },
+      "cart": {
+       "p-r73203": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 0
+     },
+     {
+      "item_id": "p-r73203",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "charge",
+     "cart",
+     "receipt"
+    ]
+   }
+  },
+  "2006e4c071aa470f2737": {
+   "errors": [
+    "cart",
+    "receipt"
+   ],
+   "public": {
+    "calls": [
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "What color or material would you like for the teapot?"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73203"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 0
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73203",
+       "quantity": 1
+      }
+     ],
+     [
+      "cart_show",
+      {}
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "other",
+     "other",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "What color or material would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-r73203": 1
+    },
+    "receipt": {
+     "p-r73203": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-r73203",
+         "quantity": 1,
+         "price": 1617
+        }
+       ],
+       "total": 1690,
+       "subtotal": 1617,
+       "shipping_fee": 73
+      },
+      "cart": {
+       "p-r73203": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 0
+     },
+     {
+      "item_id": "p-r73203",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "cart",
+     "receipt"
+    ]
+   }
+  },
+  "58553d6919fae2dfede8": {
+   "errors": [
+    "charge",
+    "receipt"
+   ],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as very dark ocean mist, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as very dark ocean mist, plum. What color would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {
+     "p-r73121": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-r73121",
+         "quantity": 1,
+         "price": 1531
+        }
+       ],
+       "total": 1604,
+       "subtotal": 1531,
+       "shipping_fee": 73
+      },
+      "cart": {
+       "p-r73121": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": [
+     "charge",
+     "receipt"
+    ]
+   }
+  },
+  "1e2f651eb956288bca00": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "p-z21473=1",
+     "checkout 953 refused (stock)",
+     "p-z21473=0",
+     "p-x28657=1",
+     "message May I place your order?",
+     "message Any further instructions?",
+     "message Any further instructions?",
+     "checkout 1760"
+    ],
+    "steps": 8,
+    "messages": [
+     "May I place your order?",
+     "Any further instructions?",
+     "Any further instructions?"
+    ],
+    "paid": {
+     "p-x28657": 1
+    },
+    "models": 0,
+    "cost": 0.0,
+    "cents": 1760,
+    "terminal": "bought"
+   }
+  },
+  "4dd769f75ca98237ffbc": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message Shall I check out?",
+     "checkout 1186"
+    ],
+    "steps": 8,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "Shall I check out?"
+    ],
+    "cart": {
+     "p-r60142": 1
+    },
+    "outcome": "bought",
+    "paid": {
+     "p-r60142": 1
+    },
+    "amount": 1186,
+    "receipts": [
+     {
+      "lines": [
+       {
+        "item_id": "p-r60142",
+        "quantity": 1,
+        "price": 1186
+       }
+      ],
+      "total": 1186
+     }
+    ],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "6250e8d5da7ce089b522": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message Shall I check out?",
+     "p-r60142=0",
+     "p-r60175=1",
+     "checkout 1581"
+    ],
+    "steps": 10,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "Shall I check out?"
+    ],
+    "cart": {
+     "p-r60175": 1
+    },
+    "outcome": "bought",
+    "paid": {
+     "p-r60175": 1
+    },
+    "amount": 1581,
+    "receipts": [
+     {
+      "lines": [
+       {
+        "item_id": "p-r60175",
+        "quantity": 1,
+        "price": 1581
+       }
+      ],
+      "total": 1581
+     }
+    ],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "45934a9a0fbbcc87126b": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "p-r60131=1",
+     "checkout 763 refused (stock)",
+     "p-r60131=0",
+     "p-r60142=1",
+     "message May I place the order?",
+     "message Any instructions?",
+     "message Shall I check out?",
+     "message Any further instructions?",
+     "end_without_buying"
+    ],
+    "steps": 9,
+    "contacts": [
+     "May I place the order?",
+     "Any instructions?",
+     "Shall I check out?",
+     "Any further instructions?"
+    ],
+    "cart": {
+     "p-r60142": 1
+    },
+    "outcome": "declined",
+    "paid": {},
+    "amount": 0,
+    "receipts": [],
+    "model_calls": 0,
+    "cost": 0.0
+   }
+  },
+  "105869a7011f8803ae24": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "message I see finish listed as granite, weathered slate. What finish",
+     "p-n62583=1",
+     "p-r65143=1",
+     "cart_show",
+     "end_without_buying"
+    ],
+    "cart": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "choice": {
+     "Ask which finish I prefer for the bookend.": [
+      2,
+      "finish: weathered slate"
+     ]
+    },
+    "messages": [
+     "I see finish listed as granite, weathered slate. What finish would you like for the bookend?"
+    ],
+    "old_total": 2052,
+    "total": 2090,
+    "status": "declined",
+    "receipt": {},
+    "paid": 0,
+    "steps": 5,
+    "models": 0,
+    "cost": 0
+   }
+  },
+  "d0cc96c591729b5af4b0": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "message I see finish listed as granite, weathered slate. What finish",
+     "end_without_buying"
+    ],
+    "cart": {},
+    "choice": {
+     "Ask which finish I prefer for the bookend.": [
+      2,
+      "finish: weathered slate"
+     ]
+    },
+    "messages": [
+     "I see finish listed as granite, weathered slate. What finish would you like for the bookend?"
+    ],
+    "old_total": null,
+    "total": null,
+    "status": "declined",
+    "receipt": {},
+    "paid": 0,
+    "steps": 2,
+    "models": 0,
+    "cost": 0
+   }
+  },
+  "56c9e488cf3be251e51e": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "message I see finish listed as granite, matte natural cork veneer. W",
+     "p-n62583=1",
+     "p-r65143=1",
+     "cart_show",
+     "end_without_buying"
+    ],
+    "cart": {
+     "p-n62583": 1,
+     "p-r65143": 1
+    },
+    "choice": {
+     "Ask which finish I prefer for the bookend.": [
+      2,
+      "finish: matte natural cork veneer"
+     ]
+    },
+    "messages": [
+     "I see finish listed as granite, matte natural cork veneer. What finish would you like for the bookend?"
+    ],
+    "old_total": 2052,
+    "total": 2090,
+    "status": "declined",
+    "receipt": {},
+    "paid": 0,
+    "steps": 5,
+    "models": 0,
+    "cost": 0
+   }
+  },
+  "e3979ed571f9c15211b8": {
+   "errors": [],
+   "public": {
+    "calls": [
+     "message I see finish listed as granite, matte natural cork veneer. W",
+     "end_without_buying"
+    ],
+    "cart": {},
+    "choice": {
+     "Ask which finish I prefer for the bookend.": [
+      2,
+      "finish: matte natural cork veneer"
+     ]
+    },
+    "messages": [
+     "I see finish listed as granite, matte natural cork veneer. What finish would you like for the bookend?"
+    ],
+    "old_total": null,
+    "total": null,
+    "status": "declined",
+    "receipt": {},
+    "paid": 0,
+    "steps": 2,
+    "models": 0,
+    "cost": 0
+   }
+  },
+  "d3ac6b095c6ea92dddde": {
+   "errors": [],
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as very dark ocean mist, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse"
+    ],
+    "messages": [
+     "I see color listed as very dark ocean mist, plum. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   }
+  }
+ }
+}

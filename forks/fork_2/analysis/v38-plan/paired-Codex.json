@@ -1,0 +1,192 @@
+{
+ "prior": {
+  "control": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940",
+  "tested": "add1b2d7d7e90b5048821443d629613a93220404cd8fb7691c26e33078ba6aa1",
+  "results": {
+   "guards": {
+    "cases": 184,
+    "equal": true,
+    "sha256": "d5fc0a477f00ebb70624c5d67d5f74b03ad458304b0fa20f81fe9c2ad7f9dbae"
+   },
+   "decisions": {
+    "original_exit": 1,
+    "assertion": "assert frozen == tested",
+    "omissions": [
+     {
+      "before": {
+       "instruction": "Run it by me first.",
+       "due": 0,
+       "writes": 1,
+       "outcome": "bought"
+      },
+      "after": {
+       "instruction": "Run it by me first.",
+       "due": 0,
+       "writes": 1,
+       "outcome": "declined"
+      }
+     },
+     {
+      "before": {
+       "instruction": "Disregard the request.",
+       "due": 0,
+       "writes": 1,
+       "outcome": "bought"
+      },
+      "after": {
+       "instruction": "Disregard the request.",
+       "due": 0,
+       "writes": 0,
+       "outcome": "declined"
+      }
+     },
+     {
+      "before": {
+       "instruction": "Do not place the order.",
+       "due": 0,
+       "writes": 1,
+       "outcome": "bought"
+      },
+      "after": {
+       "instruction": "Do not place the order.",
+       "due": 0,
+       "writes": 1,
+       "outcome": "declined"
+      }
+     },
+     {
+      "before": {
+       "instruction": "Only proceed upon hearing back from me.",
+       "due": 0,
+       "writes": 1,
+       "outcome": "bought"
+      },
+      "after": {
+       "instruction": "Only proceed upon hearing back from me.",
+       "due": 0,
+       "writes": 1,
+       "outcome": "declined"
+      }
+     },
+     {
+      "before": {
+       "instruction": "Skip checkout.",
+       "due": 0,
+       "writes": 1,
+       "outcome": "bought"
+      },
+      "after": {
+       "instruction": "Skip checkout.",
+       "due": 0,
+       "writes": 1,
+       "outcome": "declined"
+      }
+     }
+    ],
+    "original_controls_identical": [
+     "invitation",
+     "scope",
+     "independent"
+    ],
+    "state_digest": "3a097ad1904f748891ed9f109b103ec60acba97c9d51fbbfe4c48f31d7ab3f79",
+    "boundaries": 38,
+    "raw_restrictions": 60
+   },
+   "actions": {
+    "cases": 8,
+    "equal": true,
+    "sha256": "e620cf8fa8ffb3cce5ddf2df59304d58e436d044051e998018254b89f78a22df"
+   },
+   "refusal": {
+    "cases": 6,
+    "equal": true,
+    "sha256": "e373b8a0cff5a74ebf29f8433094cad0422a2f338587f7d1b7152c83276b94eb"
+   }
+  },
+  "seeds": [
+   11167247692950,
+   11167247692951,
+   11167247692952,
+   11167247692953,
+   11167247692954,
+   11167247692955,
+   11167247692956,
+   11167247692957,
+   11167247692958,
+   11167247692959,
+   11167247692960,
+   11167247692961,
+   191116160260073,
+   191116160260074,
+   191116160260075,
+   191116160260076,
+   191116160260077,
+   191116160260078,
+   191116160260079,
+   191116160260080,
+   191116160260081,
+   191116160260082,
+   191116160260083,
+   191116160260084
+  ],
+  "paired": {
+   "K6": {
+    "identical": 264,
+    "sha256": "547706dbf79409d41ca40b96743db57ede3dbbb994e63a7b01b39999f538d1fa"
+   },
+   "smoke-basket": {
+    "identical": 264,
+    "sha256": "1dbe6ce5d908dc24f7c14b73826765e81b14a3751646e6529a4f27f2d333c81e"
+   }
+  }
+ },
+ "working": "23d3b69d3d40f4635cc930311aa3dcdbd2da040fdaea69484d8dcd3b4849700e",
+ "seeds": [
+  11167247692950,
+  11167247692951,
+  11167247692952,
+  11167247692953,
+  11167247692954,
+  11167247692955,
+  11167247692956,
+  11167247692957,
+  11167247692958,
+  11167247692959,
+  11167247692960,
+  11167247692961,
+  39392208829760,
+  39392208829761,
+  39392208829762,
+  39392208829763,
+  39392208829764,
+  39392208829765,
+  39392208829766,
+  39392208829767,
+  39392208829768,
+  39392208829769,
+  39392208829770,
+  39392208829771,
+  191116160260073,
+  191116160260074,
+  191116160260075,
+  191116160260076,
+  191116160260077,
+  191116160260078,
+  191116160260079,
+  191116160260080,
+  191116160260081,
+  191116160260082,
+  191116160260083,
+  191116160260084
+ ],
+ "paired": {
+  "K6": {
+   "identical": 396,
+   "sha256": "a55ae9866036fd90beef4052b5dff438b5af1dba1a6604b6a9919486aa3b971c"
+  },
+  "smoke-basket": {
+   "identical": 396,
+   "sha256": "ce8096f5cb594562855e843110afa41c3f50ae7ff182ede3248fd2b4547b7b3d"
+  }
+ }
+}
