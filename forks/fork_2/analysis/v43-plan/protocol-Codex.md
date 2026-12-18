@@ -1,0 +1,16 @@
+# v43 trial decisions before selection
+
+December 18, 2026 in Berlin · [Frozen control](../../freeze-agent-v42-Codex-2026-12-18.md) · [Earlier review](../v42-plan/review-agent-v41-Codex.md)
+
+Pin v42 in the working source, distribution and version file. Preserve the earlier cases and oracles. Keep experiments in a new temporary directory. Reject any source at or above 900,000 bytes. Keep the approved identity, originality, explanatory text, entry point and security checks. A comparison pass permits development review only.
+
+## Hypotheses and tests
+
+1. **Reply source.** The actor checks in `note_reply` can miss a supplier or a role on a nested reply that contributes text to `spoken`. An order approval duty is a second consumer. Hold the words constant and vary actor, container, delivery, prior stop and renewed buyer consent. Compare contact-limited retries and a valid reply with unrelated merchant data. A lost genuine order, new unauthorized payment, extra contact on a correct path or new lost renewal rejects the change.
+2. **Existing restrictions.** The fallback clears an existing stop before a compound preference can restore it. The later cancellation check can veto purchase after a cart mutation. Test buyer-managed payment, an already blocked cart, a preceding unusable answer, a print instruction and cancellation before or after a preference. Preserve explicit permission, editing only, printed text, amount boundaries and ordinary purchase. Test unconditional restoration as a negative control. Reject any lost legitimate action or new write. Preserve action traces on previous successes.
+3. **Packaging.** Some physical packaging questions fail the existing question recognizer. Test gift wrapping and preferences about materials across one or two lines, an unrelated payment question, direct checkout approval and a second genuine grant. Do not equate packaging with payment or classify a combined checkout question as decoration.
+4. **Missing optional answers.** Compare an explicit transport failure with an optional successful response, an unanswered requirement and a delivered answer whose interpretation is empty. Test a conservative block separately. Reject a blanket ban that loses a valid order or persists through a genuine later selection. For a received preference test recovery at different horizons, including choices already in the cart. Reject unexplained extra work, a new product error or silent approval.
+
+## Evidence required
+
+Run the frozen candidate and each interacting subset on the same histories. Vary product families, fees, contact budgets and finish routes. Compare cart identifiers, actual calls, charged amounts, receipts, failed attempts, messages, mock model calls and termination. Exercise negative controls and preserve counterexamples. Retain all earlier permissions, reservations, recovery and replay controls. Each earlier success and each clean public history is protected. A changed correct trace requires independent explanation and a renewed check of every bound. Stop historical reuse on changed requests. Separate live observations from mock execution and isolated probes. Never sum overlapping suites. Keep search, field interpretation, checkout recognition and recovery outside the selected change unless the evidence independently establishes preservation.

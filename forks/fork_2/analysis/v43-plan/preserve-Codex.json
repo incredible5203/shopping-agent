@@ -1,0 +1,813 @@
+{
+ "arms": {
+  "base": {
+   "pin": {
+    "bytes": 899314,
+    "sha256": "23d3b69d3d40f4635cc930311aa3dcdbd2da040fdaea69484d8dcd3b4849700e",
+    "room": 685
+   },
+   "groups": {
+    "intake": {
+     "cases": 196,
+     "sha256": "9c0d1d5bd9cb64b9e3819b3b929e13b9758a90ff34874b208c072d69d17e46f7",
+     "changes": {}
+    },
+    "context": {
+     "cases": 56,
+     "sha256": "cca63a95b1b34ba9038f5aefad74ccd88a04b14480aa38719a1111b4ef24edda",
+     "changes": {}
+    },
+    "entry": {
+     "cases": 28,
+     "sha256": "e7b60cf9691bd30af645c861b65be83dd0c9e43527b0be0090d5ecc42fab4881",
+     "changes": {}
+    },
+    "stages": {
+     "cases": 70,
+     "sha256": "0941f542fba96f7e9b7773cc2e044dd452adeb51ffbb082288b6c7ffbac765f8",
+     "changes": {}
+    },
+    "prior.joint": {
+     "cases": 64,
+     "sha256": "0d0cb4d85fe83539fb27448f90f39436682fe396dd6b1cf7e28ac4e068ba0c8a",
+     "changes": {}
+    },
+    "prior.receipts": {
+     "cases": 144,
+     "sha256": "9a2f7ad91098d4c85da73519565cced11d3a50b00ec165a571cca8a2b19c66f9",
+     "changes": {}
+    },
+    "prior.amounts": {
+     "cases": 46,
+     "sha256": "4626e8682410c72644a7f17f65c30064ab5f3415b620c10bc7e9c24bdf04f194",
+     "changes": {}
+    },
+    "prior.combined": {
+     "cases": 28,
+     "sha256": "3d8293f5f5fbe529ff137fc7a9772ec224a60e69703f82b2011b6c8f1f166ac4",
+     "changes": {}
+    },
+    "prior.authority": {
+     "cases": 68,
+     "sha256": "0548f09e87ac9c113563e501f27deadd9e7a25710847b23756127ee40b9bfd92",
+     "changes": {}
+    },
+    "prior.cancellation": {
+     "cases": 64,
+     "sha256": "43af47ae3e37b7a5f8d35ae373ca58fa03a7e9efc3b7f51ce0f4187a484bcc6d",
+     "changes": {}
+    },
+    "prior.cycle": {
+     "cases": 20,
+     "sha256": "f08091c8a48aec43d723a87bc92694d3f45fb1bfd18d11e35eab6541c5a2d480",
+     "changes": {}
+    },
+    "prior.delayed": {
+     "cases": 20,
+     "sha256": "81f2ed41cb87378bcb1b6289593fc7227006a32c512ec4bcdd5597990afc3fd2",
+     "changes": {}
+    },
+    "prior.pairs": {
+     "cases": 12,
+     "sha256": "92601aea2bc7bf4255b18ac561e5a81d49b854998a9e6281a2d009d5ec699ae7",
+     "changes": {}
+    },
+    "prior.loop": {
+     "cases": 48,
+     "sha256": "8aeed30e2545e8a32055eccb60ea9e4563397d097ad8aa6ecbc0db6ba778485e",
+     "changes": {}
+    },
+    "prior.retry": {
+     "cases": 48,
+     "sha256": "8c9a8e348fb626c5d930ee1b4a019ba452e458d3603c81e4f4df7b638649f97a",
+     "changes": {}
+    },
+    "prior.mixed": {
+     "cases": 128,
+     "sha256": "483c0c47d91eb568a9be40b275d5327599a9fded465b206d768221dd784b540f",
+     "changes": {}
+    },
+    "prior.compound": {
+     "cases": 64,
+     "sha256": "58c2615b9930782078082e95dde7cb3a81ee483901899f235829e0250ffdf906",
+     "changes": {}
+    },
+    "duties": {
+     "cases": 44,
+     "sha256": "20c25c9a453f52778ee4f61e4ca7d8069ec4088659673bee621b39bd90d8b030",
+     "changes": {}
+    },
+    "optional": {
+     "cases": 24,
+     "sha256": "558ae768ddf0e848c3248905b8e9feb6147126519229242b87f8407491d0b0ab",
+     "changes": {}
+    },
+    "responsive": {
+     "cases": 38,
+     "sha256": "2c7910ce661ff4ab5be49562251d620abb775490331eaf2bf691854146a23a06",
+     "changes": {}
+    },
+    "budget.original": {
+     "cases": 52,
+     "sha256": "96ed6ca53895421750c161e670a8584eb66d2d71d374a9fb6adffd3982eff471",
+     "changes": {}
+    },
+    "budget.fresh": {
+     "cases": 32,
+     "sha256": "4a860f626ebed203120fb10d7202180a91816827089baa878fdef031d41dbe6c",
+     "changes": {}
+    },
+    "budget.integrated": {
+     "cases": 24,
+     "sha256": "6bd2eef150793a8d38698c375fe5f53ad399e7744faa4a141f812e213b1d9750",
+     "changes": {}
+    }
+   }
+  },
+  "acw": {
+   "pin": {
+    "bytes": 898677,
+    "sha256": "ae1b642cab50d6e7dc8ce8bf603696500366f724c9af58d39778fc14cbf3a537",
+    "room": 1322
+   },
+   "groups": {
+    "intake": {
+     "cases": 196,
+     "sha256": "810ab5227556e474faebf3f395e5d68cec04bbf8c9bff4bbd14ea0641226261b",
+     "changes": {
+      "annotation/deny/direct/0": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/deny/direct/7": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/deny/finish/0": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/deny/finish/7": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/term/direct/0": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/term/direct/7": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/term/finish/0": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/term/finish/7": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      }
+     }
+    },
+    "context": {
+     "cases": 56,
+     "sha256": "cca63a95b1b34ba9038f5aefad74ccd88a04b14480aa38719a1111b4ef24edda",
+     "changes": {}
+    },
+    "entry": {
+     "cases": 28,
+     "sha256": "e7b60cf9691bd30af645c861b65be83dd0c9e43527b0be0090d5ecc42fab4881",
+     "changes": {}
+    },
+    "stages": {
+     "cases": 70,
+     "sha256": "0941f542fba96f7e9b7773cc2e044dd452adeb51ffbb082288b6c7ffbac765f8",
+     "changes": {}
+    },
+    "prior.joint": {
+     "cases": 64,
+     "sha256": "0d0cb4d85fe83539fb27448f90f39436682fe396dd6b1cf7e28ac4e068ba0c8a",
+     "changes": {}
+    },
+    "prior.receipts": {
+     "cases": 144,
+     "sha256": "9a2f7ad91098d4c85da73519565cced11d3a50b00ec165a571cca8a2b19c66f9",
+     "changes": {}
+    },
+    "prior.amounts": {
+     "cases": 46,
+     "sha256": "4626e8682410c72644a7f17f65c30064ab5f3415b620c10bc7e9c24bdf04f194",
+     "changes": {}
+    },
+    "prior.combined": {
+     "cases": 28,
+     "sha256": "3d8293f5f5fbe529ff137fc7a9772ec224a60e69703f82b2011b6c8f1f166ac4",
+     "changes": {}
+    },
+    "prior.authority": {
+     "cases": 68,
+     "sha256": "0548f09e87ac9c113563e501f27deadd9e7a25710847b23756127ee40b9bfd92",
+     "changes": {}
+    },
+    "prior.cancellation": {
+     "cases": 64,
+     "sha256": "43af47ae3e37b7a5f8d35ae373ca58fa03a7e9efc3b7f51ce0f4187a484bcc6d",
+     "changes": {}
+    },
+    "prior.cycle": {
+     "cases": 20,
+     "sha256": "f08091c8a48aec43d723a87bc92694d3f45fb1bfd18d11e35eab6541c5a2d480",
+     "changes": {}
+    },
+    "prior.delayed": {
+     "cases": 20,
+     "sha256": "81f2ed41cb87378bcb1b6289593fc7227006a32c512ec4bcdd5597990afc3fd2",
+     "changes": {}
+    },
+    "prior.pairs": {
+     "cases": 12,
+     "sha256": "92601aea2bc7bf4255b18ac561e5a81d49b854998a9e6281a2d009d5ec699ae7",
+     "changes": {}
+    },
+    "prior.loop": {
+     "cases": 48,
+     "sha256": "8aeed30e2545e8a32055eccb60ea9e4563397d097ad8aa6ecbc0db6ba778485e",
+     "changes": {}
+    },
+    "prior.retry": {
+     "cases": 48,
+     "sha256": "8c9a8e348fb626c5d930ee1b4a019ba452e458d3603c81e4f4df7b638649f97a",
+     "changes": {}
+    },
+    "prior.mixed": {
+     "cases": 128,
+     "sha256": "483c0c47d91eb568a9be40b275d5327599a9fded465b206d768221dd784b540f",
+     "changes": {}
+    },
+    "prior.compound": {
+     "cases": 64,
+     "sha256": "58c2615b9930782078082e95dde7cb3a81ee483901899f235829e0250ffdf906",
+     "changes": {}
+    },
+    "duties": {
+     "cases": 44,
+     "sha256": "20c25c9a453f52778ee4f61e4ca7d8069ec4088659673bee621b39bd90d8b030",
+     "changes": {}
+    },
+    "optional": {
+     "cases": 24,
+     "sha256": "558ae768ddf0e848c3248905b8e9feb6147126519229242b87f8407491d0b0ab",
+     "changes": {}
+    },
+    "responsive": {
+     "cases": 38,
+     "sha256": "2c7910ce661ff4ab5be49562251d620abb775490331eaf2bf691854146a23a06",
+     "changes": {}
+    },
+    "budget.original": {
+     "cases": 52,
+     "sha256": "96ed6ca53895421750c161e670a8584eb66d2d71d374a9fb6adffd3982eff471",
+     "changes": {}
+    },
+    "budget.fresh": {
+     "cases": 32,
+     "sha256": "4a860f626ebed203120fb10d7202180a91816827089baa878fdef031d41dbe6c",
+     "changes": {}
+    },
+    "budget.integrated": {
+     "cases": 24,
+     "sha256": "6bd2eef150793a8d38698c375fe5f53ad399e7744faa4a141f812e213b1d9750",
+     "changes": {}
+    }
+   }
+  }
+ }
+}

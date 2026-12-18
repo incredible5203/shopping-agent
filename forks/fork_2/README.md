@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** The [v42 review](analysis/v43-plan/review-agent-v42-Codex.md)
+traces unauthorized payments, cart changes, lost choices and approval retries.
+The [v43 decision](update-plan-agent-v43-Codex-2026-12-18.md) selects three
+tested changes to reply handling. The [reproduction guide](analysis/v43-plan/README.md)
+includes the stricter cancellation check and rejected alternatives.
+v42 remains frozen and submission is blocked.
+
 **December 18, 2026.** [Frozen v42](freeze-agent-v42-Codex-2026-12-18.md)
 matches the [verified build](build-log-agent-v42-Codex.md). It checks seller
 roles and preserves buyer restrictions during product choices and personal payment.
