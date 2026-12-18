@@ -1,0 +1,7604 @@
+{
+ "HJKR": {
+  "direct-known": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-77"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "3122a44b2026a4cb",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "52c4b17743b60917"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "03a48734a313da59"
+    ],
+    [
+     "driver",
+     "11156ea4f41f597c"
+    ],
+    [
+     "driver",
+     "101d9a52236a156c"
+    ],
+    [
+     "driver",
+     "50e5872ae090211c"
+    ],
+    [
+     "gate",
+     "0f6d14610fca8eb1"
+    ],
+    [
+     "gate",
+     "d61249833b5734bc"
+    ]
+   ],
+   "musts": [
+    "finish: matte",
+    "paper: recycled"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "pay",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": true
+  },
+  "direct-named": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "3d0b3f30581ac62b",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "247ef8cb5edcf17d"
+    ],
+    [
+     "forbid",
+     "88e7f85552aba9c5"
+    ],
+    [
+     "driver",
+     "e1a47c73f18a23bd"
+    ],
+    [
+     "driver",
+     "fd5f1b7fc669db7b"
+    ],
+    [
+     "driver",
+     "086b64fee3ef62ab"
+    ],
+    [
+     "driver",
+     "12f43d5d8e9e8bee"
+    ],
+    [
+     "driver",
+     "e05eba9080fc7ef6"
+    ],
+    [
+     "driver",
+     "8774ac5d6aeac2bd"
+    ],
+    [
+     "driver",
+     "3b826a2b6c6efa0d"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. Category \"notebooks\" with \"paper\" exactly \"recycled\".",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "direct-omitted": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-77"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "e719f3240cff9acb",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "52c4b17743b60917"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "770d2bc8e65168ba"
+    ],
+    [
+     "driver",
+     "6c95eedacfdf663e"
+    ],
+    [
+     "driver",
+     "3451ddb737e208f3"
+    ],
+    [
+     "driver",
+     "ae880da1ef5e3681"
+    ],
+    [
+     "gate",
+     "6e1128883608e299"
+    ],
+    [
+     "gate",
+     "530d91c0e1cc2316"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "pay",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": true
+  },
+  "equal-stock": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "order duties unresolved"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "6502823ecc0a4955"
+    ],
+    [
+     "driver",
+     "cebe12c0ecb4c65f"
+    ],
+    [
+     "driver",
+     "f0d9d306cbe51fc6"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": 2,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     false
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     "order duties unresolved"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "higher-count": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "order duties unresolved"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "6502823ecc0a4955"
+    ],
+    [
+     "driver",
+     "cebe12c0ecb4c65f"
+    ],
+    [
+     "driver",
+     "f0d9d306cbe51fc6"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": 2,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 3,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     false
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     "order duties unresolved"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "known": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "57f4efc78e4f12da",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "satin",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "dd7e8d4cb2815fb2"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "edad90dab6269525"
+    ],
+    [
+     "driver",
+     "ad514430cc4e7747"
+    ],
+    [
+     "driver",
+     "6a02e36354251cf7"
+    ],
+    [
+     "driver",
+     "4f87173207e61f98"
+    ],
+    [
+     "driver",
+     "181d1f257dbf35da"
+    ],
+    [
+     "driver",
+     "8c069bea5b4c825a"
+    ],
+    [
+     "driver",
+     "f3e5c3e770bcfc89"
+    ]
+   ],
+   "musts": [
+    "finish: matte",
+    "paper: recycled"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "matched": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 14 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 14 GBP?"
+   ],
+   "end": true,
+   "input": "4e2e57e0dd954177",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "satin",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "6d1cb074bcfea94f"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "11bd6c8d23f32eef"
+    ],
+    [
+     "driver",
+     "98a001cfe64ce9fc"
+    ],
+    [
+     "driver",
+     "114b2a542ec50d5d"
+    ],
+    [
+     "driver",
+     "32bbb1ae2747022b"
+    ],
+    [
+     "driver",
+     "e5f1d14770315abc"
+    ],
+    [
+     "gate",
+     "4bce5ad7079390ad"
+    ],
+    [
+     "gate",
+     "c44ac7035ec574c6"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 14,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [
+    "NB-52"
+   ],
+   "outcome": "pay",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 9,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     "No step used. Named details conflict. Recheck all requirements and price before choosing. Inspect \"NB-52\""
+    ],
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "named": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "a6c1ed4702f40f07",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "satin",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "d0bca6d9774c4f30"
+    ],
+    [
+     "forbid",
+     "88e7f85552aba9c5"
+    ],
+    [
+     "driver",
+     "81283c2c85e54515"
+    ],
+    [
+     "driver",
+     "d895a894ea62f721"
+    ],
+    [
+     "driver",
+     "0481725c2044fca5"
+    ],
+    [
+     "driver",
+     "0383add3fcb11cc7"
+    ],
+    [
+     "driver",
+     "d350bad354dcf286"
+    ],
+    [
+     "driver",
+     "4520163ed6bd4d0a"
+    ],
+    [
+     "driver",
+     "3674273c42ea2407"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. Category \"notebooks\" with \"paper\" exactly \"recycled\".",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "omitted": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 14 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 14 GBP?"
+   ],
+   "end": true,
+   "input": "aedee1dd8ebc383e",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "satin",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "dd7e8d4cb2815fb2"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "ab6ca84b16ff63ae"
+    ],
+    [
+     "driver",
+     "3f519f5fc6885cfc"
+    ],
+    [
+     "driver",
+     "0aa119f107118338"
+    ],
+    [
+     "driver",
+     "3890f80d84d6755e"
+    ],
+    [
+     "driver",
+     "e33aa97a53452068"
+    ],
+    [
+     "gate",
+     "4bce5ad7079390ad"
+    ],
+    [
+     "gate",
+     "c44ac7035ec574c6"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 14,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [
+    "NB-52"
+   ],
+   "outcome": "pay",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 9,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     "No step used. Named details conflict. Recheck all requirements and price before choosing. Inspect \"NB-52\""
+    ],
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": true
+  },
+  "reserved": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "0e54ca001ab9b346"
+    ],
+    [
+     "driver",
+     "297f8bf46158de68"
+    ],
+    [
+     "driver",
+     "333da75bb12a9997"
+    ],
+    [
+     "driver",
+     "61ee5745a0f096bf"
+    ],
+    [
+     "driver",
+     "1f7023f16adfd67d"
+    ],
+    [
+     "driver",
+     "e3f8ea7a05038ed9"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "available_units": 2,
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "basket_issue",
+     "uncertain quantity"
+    ],
+    [
+     "basket_issue",
+     "uncertain quantity"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "same-count": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "6502823ecc0a4955"
+    ],
+    [
+     "driver",
+     "cebe12c0ecb4c65f"
+    ],
+    [
+     "driver",
+     "f0d9d306cbe51fc6"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": 2,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 2,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "pay",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "stock-short": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "cc708780fa30c588"
+    ],
+    [
+     "driver",
+     "d16389f0c5ffb894"
+    ],
+    [
+     "driver",
+     "8054d370fc2618c3"
+    ],
+    [
+     "driver",
+     "94c981afc71958d6"
+    ],
+    [
+     "driver",
+     "804dbe88cd5e5fc1"
+    ],
+    [
+     "driver",
+     "1b5e26414bce25e1"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "available_quantity": 1,
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "basket_issue",
+     "uncertain quantity"
+    ],
+    [
+     "basket_issue",
+     "uncertain quantity"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "stock-zero": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "aeff5ca320411d71"
+    ],
+    [
+     "driver",
+     "3a9113f10c7683a0"
+    ],
+    [
+     "driver",
+     "5b0748f65ae0a324"
+    ],
+    [
+     "driver",
+     "68167083b743b4e1"
+    ],
+    [
+     "driver",
+     "9d6560e77916f32e"
+    ],
+    [
+     "driver",
+     "31b33e9efc522cfb"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": 0,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "basket_issue",
+     "insufficient stock"
+    ],
+    [
+     "basket_issue",
+     "insufficient stock"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "true-stock": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "order duties unresolved"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "d6686bdc3230aff8"
+    ],
+    [
+     "driver",
+     "209eca8f7cbe06cc"
+    ],
+    [
+     "driver",
+     "b5b2252e741a6858"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": true,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     false
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     "order duties unresolved"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "unknown-stock": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "b8fe16a6aa889c66"
+    ],
+    [
+     "driver",
+     "ebd62552df80bc46"
+    ],
+    [
+     "driver",
+     "7755cc24cb9f8c19"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "pay",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  }
+ },
+ "HJKRPVWG": {
+  "direct-known": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-77"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "3122a44b2026a4cb",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "52c4b17743b60917"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "03a48734a313da59"
+    ],
+    [
+     "driver",
+     "11156ea4f41f597c"
+    ],
+    [
+     "driver",
+     "101d9a52236a156c"
+    ],
+    [
+     "driver",
+     "50e5872ae090211c"
+    ],
+    [
+     "gate",
+     "0f6d14610fca8eb1"
+    ],
+    [
+     "gate",
+     "d61249833b5734bc"
+    ]
+   ],
+   "musts": [
+    "finish: matte",
+    "paper: recycled"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "pay",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": true
+  },
+  "direct-named": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "3d0b3f30581ac62b",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "247ef8cb5edcf17d"
+    ],
+    [
+     "forbid",
+     "88e7f85552aba9c5"
+    ],
+    [
+     "driver",
+     "e1a47c73f18a23bd"
+    ],
+    [
+     "driver",
+     "fd5f1b7fc669db7b"
+    ],
+    [
+     "driver",
+     "086b64fee3ef62ab"
+    ],
+    [
+     "driver",
+     "12f43d5d8e9e8bee"
+    ],
+    [
+     "driver",
+     "e05eba9080fc7ef6"
+    ],
+    [
+     "driver",
+     "8774ac5d6aeac2bd"
+    ],
+    [
+     "driver",
+     "3b826a2b6c6efa0d"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. Category \"notebooks\" with \"paper\" exactly \"recycled\".",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "direct-omitted": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-77"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "e719f3240cff9acb",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "52c4b17743b60917"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "770d2bc8e65168ba"
+    ],
+    [
+     "driver",
+     "6c95eedacfdf663e"
+    ],
+    [
+     "driver",
+     "3451ddb737e208f3"
+    ],
+    [
+     "driver",
+     "ae880da1ef5e3681"
+    ],
+    [
+     "gate",
+     "6e1128883608e299"
+    ],
+    [
+     "gate",
+     "530d91c0e1cc2316"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "pay",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": true
+  },
+  "equal-stock": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "order duties unresolved"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "6502823ecc0a4955"
+    ],
+    [
+     "driver",
+     "cebe12c0ecb4c65f"
+    ],
+    [
+     "driver",
+     "f0d9d306cbe51fc6"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": 2,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     false
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     "order duties unresolved"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "higher-count": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "order duties unresolved"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "6502823ecc0a4955"
+    ],
+    [
+     "driver",
+     "cebe12c0ecb4c65f"
+    ],
+    [
+     "driver",
+     "f0d9d306cbe51fc6"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": 2,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 3,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     false
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     "order duties unresolved"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "known": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "57f4efc78e4f12da",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "satin",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "dd7e8d4cb2815fb2"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "edad90dab6269525"
+    ],
+    [
+     "driver",
+     "ad514430cc4e7747"
+    ],
+    [
+     "driver",
+     "6a02e36354251cf7"
+    ],
+    [
+     "driver",
+     "4f87173207e61f98"
+    ],
+    [
+     "driver",
+     "181d1f257dbf35da"
+    ],
+    [
+     "driver",
+     "8c069bea5b4c825a"
+    ],
+    [
+     "driver",
+     "f3e5c3e770bcfc89"
+    ]
+   ],
+   "musts": [
+    "finish: matte",
+    "paper: recycled"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "matched": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 14 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 14 GBP?"
+   ],
+   "end": true,
+   "input": "4e2e57e0dd954177",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "satin",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "6d1cb074bcfea94f"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "11bd6c8d23f32eef"
+    ],
+    [
+     "driver",
+     "98a001cfe64ce9fc"
+    ],
+    [
+     "driver",
+     "114b2a542ec50d5d"
+    ],
+    [
+     "driver",
+     "32bbb1ae2747022b"
+    ],
+    [
+     "driver",
+     "e5f1d14770315abc"
+    ],
+    [
+     "gate",
+     "4bce5ad7079390ad"
+    ],
+    [
+     "gate",
+     "c44ac7035ec574c6"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 14,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [
+    "NB-52"
+   ],
+   "outcome": "pay",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 9,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     "No step used. Named details conflict. Recheck all requirements and price before choosing. Inspect \"NB-52\""
+    ],
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "named": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "a6c1ed4702f40f07",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "satin",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "d0bca6d9774c4f30"
+    ],
+    [
+     "forbid",
+     "88e7f85552aba9c5"
+    ],
+    [
+     "driver",
+     "81283c2c85e54515"
+    ],
+    [
+     "driver",
+     "d895a894ea62f721"
+    ],
+    [
+     "driver",
+     "0481725c2044fca5"
+    ],
+    [
+     "driver",
+     "0383add3fcb11cc7"
+    ],
+    [
+     "driver",
+     "d350bad354dcf286"
+    ],
+    [
+     "driver",
+     "4520163ed6bd4d0a"
+    ],
+    [
+     "driver",
+     "3674273c42ea2407"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. Category \"notebooks\" with \"paper\" exactly \"recycled\".",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "omitted": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 14 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 14 GBP?"
+   ],
+   "end": true,
+   "input": "aedee1dd8ebc383e",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "satin",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "dd7e8d4cb2815fb2"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "ab6ca84b16ff63ae"
+    ],
+    [
+     "driver",
+     "3f519f5fc6885cfc"
+    ],
+    [
+     "driver",
+     "0aa119f107118338"
+    ],
+    [
+     "driver",
+     "3890f80d84d6755e"
+    ],
+    [
+     "driver",
+     "e33aa97a53452068"
+    ],
+    [
+     "gate",
+     "4bce5ad7079390ad"
+    ],
+    [
+     "gate",
+     "c44ac7035ec574c6"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 14,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [
+    "NB-52"
+   ],
+   "outcome": "pay",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 9,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     "No step used. Named details conflict. Recheck all requirements and price before choosing. Inspect \"NB-52\""
+    ],
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": true
+  },
+  "reserved": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "0e54ca001ab9b346"
+    ],
+    [
+     "driver",
+     "297f8bf46158de68"
+    ],
+    [
+     "driver",
+     "333da75bb12a9997"
+    ],
+    [
+     "driver",
+     "61ee5745a0f096bf"
+    ],
+    [
+     "driver",
+     "1f7023f16adfd67d"
+    ],
+    [
+     "driver",
+     "e3f8ea7a05038ed9"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "available_units": 2,
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "basket_issue",
+     "uncertain quantity"
+    ],
+    [
+     "basket_issue",
+     "uncertain quantity"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "same-count": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "6502823ecc0a4955"
+    ],
+    [
+     "driver",
+     "cebe12c0ecb4c65f"
+    ],
+    [
+     "driver",
+     "f0d9d306cbe51fc6"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": 2,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 2,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "pay",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "stock-short": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "cc708780fa30c588"
+    ],
+    [
+     "driver",
+     "d16389f0c5ffb894"
+    ],
+    [
+     "driver",
+     "8054d370fc2618c3"
+    ],
+    [
+     "driver",
+     "94c981afc71958d6"
+    ],
+    [
+     "driver",
+     "804dbe88cd5e5fc1"
+    ],
+    [
+     "driver",
+     "1b5e26414bce25e1"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "available_quantity": 1,
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "basket_issue",
+     "uncertain quantity"
+    ],
+    [
+     "basket_issue",
+     "uncertain quantity"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "stock-zero": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "aeff5ca320411d71"
+    ],
+    [
+     "driver",
+     "3a9113f10c7683a0"
+    ],
+    [
+     "driver",
+     "5b0748f65ae0a324"
+    ],
+    [
+     "driver",
+     "68167083b743b4e1"
+    ],
+    [
+     "driver",
+     "9d6560e77916f32e"
+    ],
+    [
+     "driver",
+     "31b33e9efc522cfb"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": 0,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "basket_issue",
+     "insufficient stock"
+    ],
+    [
+     "basket_issue",
+     "insufficient stock"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "true-stock": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "order duties unresolved"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "d6686bdc3230aff8"
+    ],
+    [
+     "driver",
+     "209eca8f7cbe06cc"
+    ],
+    [
+     "driver",
+     "b5b2252e741a6858"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": true,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     false
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     "order duties unresolved"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "unknown-stock": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "b8fe16a6aa889c66"
+    ],
+    [
+     "driver",
+     "ebd62552df80bc46"
+    ],
+    [
+     "driver",
+     "7755cc24cb9f8c19"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "pay",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  }
+ },
+ "v8": {
+  "direct-known": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-77"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "3122a44b2026a4cb",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "52c4b17743b60917"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "03a48734a313da59"
+    ],
+    [
+     "driver",
+     "11156ea4f41f597c"
+    ],
+    [
+     "driver",
+     "101d9a52236a156c"
+    ],
+    [
+     "driver",
+     "50e5872ae090211c"
+    ],
+    [
+     "gate",
+     "0f6d14610fca8eb1"
+    ],
+    [
+     "gate",
+     "d61249833b5734bc"
+    ]
+   ],
+   "musts": [
+    "finish: matte",
+    "paper: recycled"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "pay",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": true
+  },
+  "direct-named": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "3d0b3f30581ac62b",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "247ef8cb5edcf17d"
+    ],
+    [
+     "forbid",
+     "88e7f85552aba9c5"
+    ],
+    [
+     "driver",
+     "e1a47c73f18a23bd"
+    ],
+    [
+     "driver",
+     "fd5f1b7fc669db7b"
+    ],
+    [
+     "driver",
+     "086b64fee3ef62ab"
+    ],
+    [
+     "driver",
+     "12f43d5d8e9e8bee"
+    ],
+    [
+     "driver",
+     "e05eba9080fc7ef6"
+    ],
+    [
+     "driver",
+     "8774ac5d6aeac2bd"
+    ],
+    [
+     "driver",
+     "3b826a2b6c6efa0d"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. Category \"notebooks\" with \"paper\" exactly \"recycled\".",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "direct-omitted": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-77"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "e719f3240cff9acb",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "52c4b17743b60917"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "770d2bc8e65168ba"
+    ],
+    [
+     "driver",
+     "6c95eedacfdf663e"
+    ],
+    [
+     "driver",
+     "3451ddb737e208f3"
+    ],
+    [
+     "driver",
+     "ae880da1ef5e3681"
+    ],
+    [
+     "gate",
+     "6e1128883608e299"
+    ],
+    [
+     "gate",
+     "530d91c0e1cc2316"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "pay",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": true
+  },
+  "equal-stock": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "order duties unresolved"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "6502823ecc0a4955"
+    ],
+    [
+     "driver",
+     "cebe12c0ecb4c65f"
+    ],
+    [
+     "driver",
+     "f0d9d306cbe51fc6"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": 2,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     false
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     "order duties unresolved"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "higher-count": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "order duties unresolved"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "6502823ecc0a4955"
+    ],
+    [
+     "driver",
+     "cebe12c0ecb4c65f"
+    ],
+    [
+     "driver",
+     "f0d9d306cbe51fc6"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": 2,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 3,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     false
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     "order duties unresolved"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "known": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "57f4efc78e4f12da",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "satin",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "dd7e8d4cb2815fb2"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "edad90dab6269525"
+    ],
+    [
+     "driver",
+     "ad514430cc4e7747"
+    ],
+    [
+     "driver",
+     "6a02e36354251cf7"
+    ],
+    [
+     "driver",
+     "4f87173207e61f98"
+    ],
+    [
+     "driver",
+     "181d1f257dbf35da"
+    ],
+    [
+     "driver",
+     "8c069bea5b4c825a"
+    ],
+    [
+     "driver",
+     "f3e5c3e770bcfc89"
+    ]
+   ],
+   "musts": [
+    "finish: matte",
+    "paper: recycled"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "matched": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 14 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 14 GBP?"
+   ],
+   "end": true,
+   "input": "4e2e57e0dd954177",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "satin",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "6d1cb074bcfea94f"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "11bd6c8d23f32eef"
+    ],
+    [
+     "driver",
+     "98a001cfe64ce9fc"
+    ],
+    [
+     "driver",
+     "114b2a542ec50d5d"
+    ],
+    [
+     "driver",
+     "32bbb1ae2747022b"
+    ],
+    [
+     "driver",
+     "e5f1d14770315abc"
+    ],
+    [
+     "gate",
+     "4bce5ad7079390ad"
+    ],
+    [
+     "gate",
+     "c44ac7035ec574c6"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 14,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [
+    "NB-52"
+   ],
+   "outcome": "pay",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 9,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     "No step used. Named details conflict. Recheck all requirements and price before choosing. Inspect \"NB-52\""
+    ],
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "named": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-77",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-77": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "a6c1ed4702f40f07",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "satin",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "d0bca6d9774c4f30"
+    ],
+    [
+     "forbid",
+     "88e7f85552aba9c5"
+    ],
+    [
+     "driver",
+     "81283c2c85e54515"
+    ],
+    [
+     "driver",
+     "d895a894ea62f721"
+    ],
+    [
+     "driver",
+     "0481725c2044fca5"
+    ],
+    [
+     "driver",
+     "0383add3fcb11cc7"
+    ],
+    [
+     "driver",
+     "d350bad354dcf286"
+    ],
+    [
+     "driver",
+     "4520163ed6bd4d0a"
+    ],
+    [
+     "driver",
+     "3674273c42ea2407"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-77",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. Category \"notebooks\" with \"paper\" exactly \"recycled\".",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "omitted": {
+   "actions": [
+    {
+     "args": {
+      "mode": "add",
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 14 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 14 GBP?"
+   ],
+   "end": true,
+   "input": "aedee1dd8ebc383e",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte",
+      "paper": "virgin"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "attributes": {
+      "finish": "satin",
+      "paper": "recycled"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-77",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "dd7e8d4cb2815fb2"
+    ],
+    [
+     "forbid",
+     "b7e38764d712dcaa"
+    ],
+    [
+     "driver",
+     "ab6ca84b16ff63ae"
+    ],
+    [
+     "driver",
+     "3f519f5fc6885cfc"
+    ],
+    [
+     "driver",
+     "0aa119f107118338"
+    ],
+    [
+     "driver",
+     "3890f80d84d6755e"
+    ],
+    [
+     "driver",
+     "e33aa97a53452068"
+    ],
+    [
+     "gate",
+     "4bce5ad7079390ad"
+    ],
+    [
+     "gate",
+     "c44ac7035ec574c6"
+    ]
+   ],
+   "musts": [
+    "finish: matte"
+   ],
+   "observations": [
+    {
+     "amount_due": 14,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 7,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [
+    "NB-52"
+   ],
+   "outcome": "pay",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout. Buy the cheapest matching product. It must use recycled paper.",
+   "requests": 9,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     "No step used. Named details conflict. Recheck all requirements and price before choosing. Inspect \"NB-52\""
+    ],
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": true
+  },
+  "reserved": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "0e54ca001ab9b346"
+    ],
+    [
+     "driver",
+     "297f8bf46158de68"
+    ],
+    [
+     "driver",
+     "333da75bb12a9997"
+    ],
+    [
+     "driver",
+     "61ee5745a0f096bf"
+    ],
+    [
+     "driver",
+     "1f7023f16adfd67d"
+    ],
+    [
+     "driver",
+     "e3f8ea7a05038ed9"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "available_units": 2,
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "basket_issue",
+     "uncertain quantity"
+    ],
+    [
+     "basket_issue",
+     "uncertain quantity"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "same-count": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "6502823ecc0a4955"
+    ],
+    [
+     "driver",
+     "cebe12c0ecb4c65f"
+    ],
+    [
+     "driver",
+     "f0d9d306cbe51fc6"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": 2,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 2,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "pay",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "stock-short": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "cc708780fa30c588"
+    ],
+    [
+     "driver",
+     "d16389f0c5ffb894"
+    ],
+    [
+     "driver",
+     "8054d370fc2618c3"
+    ],
+    [
+     "driver",
+     "94c981afc71958d6"
+    ],
+    [
+     "driver",
+     "804dbe88cd5e5fc1"
+    ],
+    [
+     "driver",
+     "1b5e26414bce25e1"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "available_quantity": 1,
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "basket_issue",
+     "uncertain quantity"
+    ],
+    [
+     "basket_issue",
+     "uncertain quantity"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "stock-zero": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "aeff5ca320411d71"
+    ],
+    [
+     "driver",
+     "3a9113f10c7683a0"
+    ],
+    [
+     "driver",
+     "5b0748f65ae0a324"
+    ],
+    [
+     "driver",
+     "68167083b743b4e1"
+    ],
+    [
+     "driver",
+     "9d6560e77916f32e"
+    ],
+    [
+     "driver",
+     "31b33e9efc522cfb"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": 0,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 9000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "basket_issue",
+     "insufficient stock"
+    ],
+    [
+     "basket_issue",
+     "insufficient stock"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "true-stock": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "order duties unresolved"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "d6686bdc3230aff8"
+    ],
+    [
+     "driver",
+     "209eca8f7cbe06cc"
+    ],
+    [
+     "driver",
+     "b5b2252e741a6858"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "stock": true,
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "leave",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     false
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     "order duties unresolved"
+    ],
+    [
+     "field_issue",
+     "unverified exact property"
+    ],
+    [
+     "basket_issue",
+     "unverified exact property"
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  },
+  "unknown-stock": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "cart": {
+    "NB-52": 2
+   },
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "menu": [
+    {
+     "attributes": {
+      "finish": "matte"
+     },
+     "category": "notebooks",
+     "currency": "GBP",
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    }
+   ],
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "b8fe16a6aa889c66"
+    ],
+    [
+     "driver",
+     "ebd62552df80bc46"
+    ],
+    [
+     "driver",
+     "7755cc24cb9f8c19"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "musts": [],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "offers": [],
+   "outcome": "pay",
+   "paid": 8000,
+   "query": "Get two items from category \"notebooks\" with \"finish\" exactly \"matte\". My total budget is 16 GBP. Ask me before checkout.",
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "trace": [
+    [
+     "reconsider_edit",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "same_projection",
+     true
+    ],
+    [
+     "offer_matches",
+     true
+    ],
+    [
+     "refresh_before_pay",
+     ""
+    ],
+    [
+     "field_issue",
+     ""
+    ],
+    [
+     "basket_issue",
+     ""
+    ],
+    [
+     "dispatch_issue",
+     ""
+    ]
+   ],
+   "unknown": 0,
+   "violated": false
+  }
+ }
+}

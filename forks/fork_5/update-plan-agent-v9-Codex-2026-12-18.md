@@ -1,0 +1,102 @@
+# fork_5 · Frozen v8 review and v9 decision · 18 December 2026
+
+**Implement H, J, K and R together in the next development version. Keep release on hold.** The first two changes identify unreliable basket evidence. The other two retain that uncertainty and, under narrowly defined conditions, allow one existing read to resolve it. Keep price-driven changes out of this build. Establish the shopper's complete requirements before expanding comparison or substitution.
+
+[Immutable source](agent_v8.py) · [Version record](agent_v8.json) · [v8 verification](analysis/v8/README.md) · [Study design](analysis/v9-plan/protocol.md) · [All results](analysis/v9-plan/summary.json) · [Replay](analysis/v9-plan/README.md)
+
+## 1. What is known
+
+Build `fcb2d0b1ebec0bdb2ffa6782bd31d6b9bd6963b9` and freeze `5ffd0a09c65b92e11e793eebc2273bc6d4f7f299` pin 848,776 bytes with SHA-256 `a606f7568c9fac7fa21a077067a3531e44aaa109a16533c462b034038acd161e`. The working, distribution and version files match. The [dependency record](analysis/v9-plan/dependencies.json) covers all 1,124 functions and 518 attribute names, including callers, reads, writes and source ranges. The review combines those links with entrypoint histories, controlled sequences and paired decisions. Static reachability alone cannot establish that a path runs in a real store.
+
+The nine v8 changes address genuine earlier failures. The 57 planned and 25 independent stores reproduced the expected histories. Fourteen previously accepted contradictory payments stopped. All 8,091 decision records matched the plan. A cooperative full-menu driver obtained 899 correct orders and 180 appropriate refusals from 1,079 supplied proposals spanning 540 tasks. Those proposals start from a minimum or a conflict. That design left a higher-priced qualifying product, lost earlier edits and unrepresented shopper conditions largely untested.
+
+The [latest paid history for this line](analysis/v7-plan/exposure.csv) remains v5 on synthetic stores. It contains 89 correct orders, 40 correct refusals, 37 wrong purchases, 104 false refusals and 270 unfinished episodes. All 37 wrong purchases and all 89 correct orders had a basket read after the last edit. A full basket can still contain the wrong product. All 270 unfinished episodes stopped before a store action. No v6–v8 improvement has a paid estimate here. No historical reply was reused after its originating request changed.
+
+**Expected impact.** Better requirement coverage, finding alternatives and following up on incomplete search have the largest plausible effect on successful orders. More complete receipt validation has the clearest safety case and comes first. The frequency of missing writes, unsupported instructions and higher-priced proposals in real runs is unknown. The tests deliberately provoke them. Their counts cannot be added together or converted into a forecast.
+
+## 2. Checkout from the first edit to payment
+
+1. [`carry_out` and `cart_learned`](agent_v8.py#L14703) pass each response to [`note_cart`](agent_v8.py#L11794). The batch, counted-edit, fill and last-line correction paths also call this method at lines 11616, 11678, 12963 and 13821. A repair confined to the buyer loop would miss them. `learn_units`, `cart_sets` and `count_line` derive local quantities from submitted arguments. A requested quantity is only an estimate until the shop supports it.
+2. [`read_basket`](agent_v8.py#L10518) extracts one group, costs, payable amount, currencies and issues. [`order_view`](agent_v8.py#L10611) chooses a sufficiently recent store read, the last grouped response or the local estimate. It checks row prices, availability and currency. `cart_at`, `cart_seen_at`, `recent_cart`, `cart_uncertain`, `reserved_at` and `echo_at` determine which evidence remains usable.
+3. [`order_signature` and `gate_key`](agent_v8.py#L10866) include the cart generation, rows, prices, issues, duties and budget. [`gate`](agent_v8.py#L11239) calls `verify_echo` even when there are no procedural duties. It can then return success with an invalid cart. The [failed-read trace](analysis/v9-plan/chains.json) has two successful procedural gates followed by a blocked checkout.
+4. [`act`](agent_v8.py#L2124) calls `dispatch_issue` before payment, invokes `refresh_before_pay` when allowed and checks again. [`basket_issue`](agent_v8.py#L10757) handles issues, properties, quantities, ownership and the budget. A valid approval never resolves a missing product. Once an ending is sent, `purchase_pending` and [`end_episode`](agent_v8.py#L14899) prevent a second attempt after an ambiguous response.
+
+### H and J — recognize unreliable evidence
+
+A root and a direct parent can both be clean while an intermediate wrapper is expired, pending or explicitly negative. The v8 traversal saves the immediate parent when it encounters a candidate list. It drops the rest of the path. **H** carries a Boolean indication of unreliable ancestry with each traversal entry and applies it to the relevant group. The experiment represents it with a temporary marker. Production should retain the flag directly. Do not mix in unrelated promotion or metadata branches.
+
+[`unreliable_cart`](agent_v8.py#L10501) misses the negative statuses `not available` and `not orderable`. The quantity scan skips nonnumeric fields before checking whether a second explicit quantity exists. An integer carrying the requested units can appear beside a Boolean or text quantity and survive. **J** recognizes the two statuses and checks explicit quantity fields before the numeric fallback. Retain the existing unit-price, subtotal, fee, stock and currency paths. Preserve the narrow [unchanged rejection](agent_v8.py#L11782) exception.
+
+[Entrypoint differences](analysis/v9-plan/stores.csv) isolate four H cases and four J cases. Across 37 stores the selected trial changed exactly those eight payments to refusals. The other 29 histories were identical, including 21 payments. Tool actions fell from 137 to 121 and contacts from 32 to 24. Scripted model calls rose from 301 to 309. Counting every refusal as a gain would overstate the result. These are eight payments with unreliable evidence.
+
+- X inspects unrelated branches and loses both clean sibling and promotion orders.
+- D adds a second line-stock parser. It changed two old request histories while preserving their refusals. The [observed path](analysis/v9-plan/diagnosis.json) already blocks zero stock through `order_view`. A short `available_quantity` next to `units` can stop earlier as an ambiguous quantity. The distinction matters for healthy stock. J avoids the extra parser.
+- Fresh quote status, negative spelling variants, ambiguous lists and the meaning of stock aliases remain separate. Do not reuse the cart status vocabulary indiscriminately for search results, reservation promises or current offers.
+
+### K and R — keep unresolved edits visible
+
+A stale, pending, malformed or missing first acknowledgement can leave its requested product in `cart_lines`. The next positive add resets `recent_cart` and recomputes `cart_uncertain` from the latest response. A success for another product can therefore authorize payment for a basket the shop never assembled. A disputed grouped response can carry issues even when the Boolean is false.
+
+**K** inspects the preceding nonempty, touched cart's `order_view` before the reset. Carry its unresolved issues across a subsequent incremental success with no new grouped snapshot. Clear the reservation shortcut. A later trusted full view may replace the gap. A disputed replacement must still pass every original check. Keep rejected edits, complete replacement calls, removals and ambiguous transport results distinct. The experiments prove the incremental path. Empty prior estimates and list-based whole replacements need explicit controls before widening that path.
+
+**R** only qualifies a positive single add with exactly the known identifier, the supported quantity key and one true `ok` or `applied` flag. The positive integer must match the locally expected resulting quantity. The only recovery is the existing [`verify_echo`](agent_v8.py#L11184). Retain its exact-property requirement, exclusive empty-argument reader schema and name, no prior grants, no pause or unresolved ending, message limits and reserve for the read, duties, current offers and terminal action. Consume read eligibility before dispatch. Require the exact cart, unit prices and total with no extra fields or unresolved flags. Matching evidence restores the usual offer check. Never repeat the write.
+
+| Paired multi-line tests, 163 each | Frozen v8 | K alone | HJKR | HJKR basket reads |
+|---|---|---|---|---:|
+| Clean adds | 163 correct orders | Outside this comparison | 163 correct orders | 0 |
+| First response stale, store complete | 163 orders without confirmation | 163 false refusals | 163 correct orders | 163 |
+| First response stale, first product absent | 163 incomplete payments | 163 false refusals | 163 false refusals, no payment | 163 |
+
+The same 132 two-line and 31 three-line tasks appear in each row. Each recovered complete basket costs one extra tool action. Peak steps rise from 18 to 19. Model calls and contacts stay at 164 each. In the missing-line run, steps change from 2,013 to 2,094, calls fall from 164 to zero and contacts from 164 to 82. The shopper could still have bought a complete basket. A safe refusal leaves that recovery problem open.
+
+The [25 histories](analysis/v9-plan/chains.json) separate a missing line from a rejected read, an invalid count, stale grouping, fee uncertainty, no permission, time pressure and a legitimate replacement. HJKR ends with 11 orders, 10 refusals and four deliberately stopped states. R alone still pays after anonymous, additional-metadata or reservation acknowledgements. Y retains uncertainty after a valid full group and loses an order. K alone sacrifices all 163 recoverable purchases.
+
+**Joint necessity.** In [120 crossed runs](analysis/v9-plan/combined.json) an unreliable ancestor, negative status or Boolean count appears on the first group. For every lost-product case v8, HJ alone and KR alone still pay. HKR fixes the ancestry case only. JKR fixes the other two. HJKR prevents all three payments, recovers the three complete stores with one read each, preserves three clean full replacements without a read and refuses three extra-metadata cases without inventing read authority. The four changes have separate tests and one acceptance decision.
+
+## 3. Shopper requirements remain a release blocker
+
+[`field_requests`](agent_v8.py#L10707) binds specific category/property clauses and named questions. `next_question` and `send` can acquire an answer. `bind_field` accepts a scoped disclosure. [`collect_fields`](agent_v8.py#L10666) retains values for those bound keys. [`field_issue`](agent_v8.py#L10739) checks that same set. A second demand can survive in the request or even the brief without becoming part of the final proof.
+
+The [return traces](analysis/v9-plan/diagnosis.json) show three existing failures in both v8 and HJKR. A matte notebook explicitly made with virgin paper passed despite a separate recycled-paper requirement. The direct proposal passed with the duty present in the brief and with it absent. When the original proposal instead had the wrong finish, a replacement also violated the omitted paper requirement. With a known extra duty, `reconsider_edit` suppressed that replacement. Expressing the second requirement in the supported exact category form blocked both incompatible routes. A qualifying recycled alternative remained purchasable. The approval in these tests concerns the total. It cannot waive the material requirement.
+
+**Separate next design.** Keep the original shopper clause, its owner, source and current revision alongside each supported requirement. Compare it with the brief, later disclosures and raw listing fields. Use the same evidence in suggestions and the final dispatch check. An inferred preference cannot become a hard duty from the model's summary alone. If a credible additional constraint remains unassigned, require clarification within authority or defer that choice. Test mandatory versus preferred, negated, conditional, changed and incompatible demands, multiple owners, stale fields, silent orders and the final direct proposal. Require the three violations to stop, the matching alternative to survive and clean histories to remain stable. This work has its own acceptance gate. Do not solve it by adding a list of product words.
+
+## 4. Price, search and buyer behavior
+
+The [decision ledger](analysis/v9-plan/panel.csv.xz) includes a new qualifying-but-dearer proposal on 168 tasks and the minimum on 372. On `t-495188fbbb` the menu contained a valid 100-unit option. The chosen 120-unit product satisfied the field and the 125 limit. [`reconsider_edit`](agent_v8.py#L14613) returns immediately after an exact match, before price comparison or a page notice. `basket_issue` checks affordability but has no general minimum proof. In v8 all 372 minimum controls ended correctly. The dearer proposals produced 61 purchases above the minimum, 81 false refusals and 26 appropriate refusals.
+
+| Controlled policy | Correct orders | Correct refusals | Feasible refusals | Nonminimum orders |
+|---|---:|---:|---:|---:|
+| v8 or selected HJKR, full 540 | 308 | 90 | 81 | 61 |
+| P advice followed, full 540 | 443 | 90 | 4 | 3 |
+| V veto alone, full 540 | 308 | 90 | 139 | 3 |
+| HJKRPVWG, full 540 | 443 | 90 | 4 | 3 |
+| HJKRPVWG, 168 dearer proposals, advice ignored | 0 | 26 | 139 | 3 |
+| HJKRPVWG, 168, stop at page notice | 11 | 26 | 98 | 33 |
+| HJKRPVWG, 168, read on after notice | 82 | 26 | 27 | 33 |
+
+P suggested cheaper qualifying alternatives for an express cheapest instruction. V separately blocked a known dominated proposal. W allowed observed lower prices to prompt the existing [continuation notice](agent_v8.py#L14588) while deferring the actual choice until the remaining pages were read. Without W, the earlier combined trial still paid above the minimum 59 times on the first-page driver. A visible lower price can disprove a minimum even when the best price is still unknown.
+
+The full price trial recovers 77 false refusals and 58 nonminimum orders. It adds 103 tool actions, 52 scripted model calls and 26 contacts across the 540 decisions. [Seven complete-menu failures](analysis/v9-plan/remaining.csv) involve category-only second or third lines. On incomplete searches a further 53 cases have no observed lower match, including 30 nonminimum payments. Stopping at the notice adds 71 refusals recovered by reading on. No notice can help when the triggering evidence never appears. In the earlier v8 panel a buyer ignoring advice or seeing only the proposed products recovered zero of 449 affordable conflicts. The old stopped-search driver lost 91 previously valid purchases. These schedules use different initial proposals.
+
+**Reject the price expansion.** In [independent instructions](analysis/v9-plan/raw.json), an unguarded price change produced nine unsupported substitutions when the brief omitted another duty. G scanned the raw text and stopped six. It still paid in three cases including “Choose recycled paper.” U recovered all seven category-only failures but suggested an item without a required stand in the omitted-duty control. Z ignored normal qualification and produced 629 invalid or nonminimum options out of 692 options offered. These option counts are separate from submitted orders. The original 8,091 decisions cannot certify unfamiliar shopper language.
+
+Future price work requires positive coverage of all applicable duties, scope, stock, price basis, currency, fees, ties, budget and approvals. A fresh buyer action must remain necessary. Isolate search continuation from ranking and measure both stop and resume policies. Retain query, tool and typed token identity. Prove sufficient finishing time before any additional search. Do not introduce autonomous browsing, automatic substitution or a general price veto in v9.
+
+## 5. Independent stability work
+
+| Area | Finding and next test |
+|---|---|
+| Availability versus ordered quantity | `read_basket` matches words inside compound names. `available_units` and `available_quantity` can become a second count. One healthy available-units case refuses. Separate stock from ordered quantity using schema and evidence. Keep insufficient stock, malformed duplicates and unknown quantities closed. |
+| Final quote and property evidence | [`offer_matches`](agent_v8.py#L2038) accepts adequate current stock. [`same_projection`](agent_v8.py#L2252) requires the previous fixed fields to be identical. In the paired traces a count of two followed by two pays. Two followed by three or six loses field proof, invalidates the approval key and refuses even though the quote itself passes. Test a new detail read or narrowly proven stock-only change separately. Do not weaken stale offer, price, identity or consent checks. |
+| Interview and approval | `next_question` prioritizes one named duty inside an existing interview. It cannot force an interview, allocate all missing facts or reconcile conflicting later instructions. Preserve a final approval message, scope and the step reserve. Compare multi-owner disclosure and partial answers before changing selection or scheduling. |
+| Ending and transport | One v8 store still has an unresolved terminal attempt. `purchase_refused`, `purchase_pending`, `dispatch_issue` and `end_episode` prevent a blind retry. Only a documented read-only status mechanism or definite rejection could justify further recovery. No fallback payment or refusal while pending. |
+| Runtime and profiling | Simulated requests do not measure live delays, real model compliance or whether the buyer will continue. Keep the existing per-category profile provisional. No profile, common metadata or identifier proves an item eligible. Recheck delayed reads, adverse budgets, larger catalogs, held-out interfaces and independent real outputs before release. |
+
+## 6. Implementation and acceptance
+
+1. Implement H and J in `CartGate.read_basket` and `CartGate.unreliable_cart`. Require exactly the eight targeted store changes and no change to the other 29 histories. Preserve the direct stale, stock, same-price, sibling, promotional and unchanged-refusal controls. Isolate an overbroad alias or path change in review. Withhold the combined build if a crossed failure returns.
+2. Implement K and R together in `CartLines.note_cart`. Reuse the existing reader and dispatch conditions. Require all 25 sequence outcomes, 120 interaction runs and three sets of 163 decisions. Exercise batch edits, removals, list replacements, failed transports and real entrypoint coverage before freeze. A regression in recovery disables the new read first and leaves unresolved payments blocked. Restore the last frozen version if the combined criteria fail.
+3. Repeat the 57 planned stores, 25 independent additions, all 8,091 prior decisions, earlier [preservation controls](analysis/v9-plan/preserved.json) and private tests. Keep all existing resource and approval limits, including the 48,855-microdollar hard cap. No unapproved contact, new incorrect payment, duplicate ending, weakened assertion or unexplained loss of a valid order is acceptable.
+4. Run the normal source, distribution, reachability, distinctness, model eligibility and immutable-version checks on the actual build. The [selected trial](analysis/v9-plan/comparison.json) uses 850,213 bytes, 1,437 above v8. All 1,124 methods remain statically reachable. Three change. No new normalized function or long paragraph matches appeared against the 458 distinct frozen peer digests. The [audit JSON](analysis/v8/audit.json) records 481 paths and 458 digests, correcting the count of 457 in the v8 narrative. The later `fork_2/agent_v43.py` path had the same digest as the [checked distribution](analysis/v8/refresh.json). Refresh the live inventory before release.
+5. Keep the scope and price counterexamples as release blockers. Apply the real-output veto audit separately to any proposed new hard restriction. Use held-out interfaces and authorized independent evaluation on the exact frozen bytes. The opened practice tasks remain analysis material. No sealed measurement, paid v8 run, v9 build, v9 freeze or submission is part of this review.

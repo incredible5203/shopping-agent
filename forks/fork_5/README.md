@@ -189,3 +189,13 @@ The cooperative full-menu simulation recovered all 50 remaining feasible refusal
 The working source, distribution and version file match v8. The implementation checks contradictory positive receipts and unit prices. It prioritizes a single named question inside an interview and distinguishes an incomplete search from a complete observed choice. A new read or edit still belongs to the buyer.
 
 All nine changed functions ran through the entrypoint. The 57 planned stores, 25 new stores and 8,091 decision records reproduced the agreed outcomes. The full-menu buyer recovered 449 affordable conflicts. When the buyer ignored the page notice, 91 prior valid orders were lost and six previously overpriced purchases were held. Reading on recovered all 91. One terminal attempt remained unconfirmed in the planned stores and was never repeated. Release remains on hold. No paid v8 evaluation or submission occurred.
+
+## Frozen v8 review and v9 development decision · 2026-12-18
+
+[Root causes, implementation order and rollback](update-plan-agent-v9-Codex-2026-12-18.md) · [Evidence and reproduction](analysis/v9-plan/README.md) · [Decision differences](analysis/v9-plan/effects.csv) · [Store differences](analysis/v9-plan/stores.csv) · [Crossed receipt paths](analysis/v9-plan/combined.json) · [Requirement traces](analysis/v9-plan/diagnosis.json)
+
+The next implementation will carry unreliable status through the relevant basket wrappers, detect contradictory quantity fields and prevent a later acknowledgement from clearing earlier uncertainty. A strictly qualified last add may enable one existing read. In paired offline tests this combination stopped 163 incomplete payments, recovered all 163 complete but disputed baskets and left 163 clean baskets unchanged. The missing-line cases still ended in feasible refusals. Eight of 37 independent store histories changed, all from payment on unreliable evidence to refusal.
+
+A new price experiment recovered 135 of 142 missed feasible orders on a cooperative full-menu schedule. It also chose a cheaper product lacking evidence for a separate shopper condition. The price expansion is rejected. Frozen v8 itself can miss an additional requirement during both selection and final checkout. Release remains on hold. The working and distribution files remain v8. There was no v9 build, paid evaluation or submission.
+
+The frozen [audit data](analysis/v8/audit.json) count 458 distinct digests across 481 peer paths, correcting the count of 457 in the v8 narrative. A later fork_2 v43 version file matched the previously checked distribution digest.
