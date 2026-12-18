@@ -94,3 +94,15 @@ Across 68 paired simulations, model requests fell from 454 to 361. Nine cases st
 The working source and distribution match v3. The final dispatch blocks unassigned terminal aliases. Order consent requires a direct question, a consistent quote and a supported response. A missing simple decline notice can be recovered once with delivery evidence. Explicit shelf assignment at checkout now also handles misleading seller, vendor, brand and availability columns. All 12 changed methods ran through the entrypoint.
 
 Across the earlier 68 simulations, one valid purchase and one decline recovered, reducing open cases from nine to seven. The other 66 records match v2. In 103 additional cases, 33 outcomes changed and open cases rose from 23 to 26. The five valid multi-item baskets succeeded and the 35 other controls declined. These are offline checks. The opaque terminal pair and stale stock or price counterexamples can still lead to an unintended purchase. Release remains on hold. No paid run or submission was made.
+
+## v4 planning decision · 2026-12-18
+
+[Root causes, scope and rollback](update-plan-agent-v4-Codex-2026-12-18.md) · [protocol](analysis/v4-plan/protocol.md) · [callers and state](analysis/v4-plan/dependencies.json) · [archive indicators](analysis/v4-plan/archive.json) · [trial matrix](analysis/v4-plan/matrix.json) · [final comparison](analysis/v4-plan/decision.json) · [individual actions](analysis/v4-plan/paired.csv) · [capability totals](analysis/v4-plan/summary.json) · [receipt reuse](analysis/v4-plan/recheck.json) · [replacement controls](analysis/v4-plan/recovery.json) · [verify](analysis/v4-plan/verify.py)
+
+| Decision | Evidence and limits |
+| --- | --- |
+| Validate terminal effects separately from payment status. | A disguised purchase can pass a decline check. Hidden mirrored endings must hold. In 222 new adversarial and positive simulations, episodes with repeated terminal attempts fall from 27 to seven, each following explicit rejection. Open outcomes rise from 23 to 64. |
+| Combine missing approval recovery, contact restrictions, receipt checks and notice obligations. | An omitted duty avoids the receipt check entirely. Preserve waivers and supported contacts. Hold contradictory shopper responses, partial inspections and unsupported explanations. |
+| Verify current offers where a precise read and sufficient room exist. Invalidate the affected approval, receipt and grade together. | The earlier 68 records match v3. In 103 additional controls five purchases become declines, and one valid purchase gains a read. Prescribed replacement succeeds only with a fresh valid basket and approval. Automatic discovery, insufficient time and hidden stock changes remain unresolved. |
+
+The decision compares 38 distinct in-memory sources including v3. The working and distribution files remain identical to v3. No v4 artifact, paid run or submission was created. Release remains on hold.

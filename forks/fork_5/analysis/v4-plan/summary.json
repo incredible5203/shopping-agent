@@ -1,0 +1,871 @@
+{
+ "episodes/all": {
+  "cases": 68,
+  "changed_disposition": [],
+  "record_changes": 0,
+  "selected": {
+   "contacts": 33,
+   "outcomes": {
+    "leave": 32,
+    "open": 7,
+    "pay": 29
+   },
+   "paid": 574000,
+   "peak": 48000,
+   "repeat_terminal": 0,
+   "requests": 358,
+   "steps": 173,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 33,
+   "outcomes": {
+    "leave": 32,
+    "open": 7,
+    "pay": 29
+   },
+   "paid": 574000,
+   "peak": 48000,
+   "repeat_terminal": 0,
+   "requests": 358,
+   "steps": 173,
+   "unknown": 0
+  }
+ },
+ "extra/all": {
+  "cases": 29,
+  "changed_disposition": [],
+  "record_changes": 0,
+  "selected": {
+   "contacts": 21,
+   "outcomes": {
+    "leave": 15,
+    "open": 8,
+    "pay": 6
+   },
+   "paid": 162000,
+   "peak": 8000,
+   "repeat_terminal": 0,
+   "requests": 162,
+   "steps": 71,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 21,
+   "outcomes": {
+    "leave": 15,
+    "open": 8,
+    "pay": 6
+   },
+   "paid": 162000,
+   "peak": 8000,
+   "repeat_terminal": 0,
+   "requests": 162,
+   "steps": 71,
+   "unknown": 0
+  }
+ },
+ "fresh/all": {
+  "cases": 103,
+  "changed_disposition": [
+   "stock/new-price",
+   "stock/offer-zero",
+   "stock/stale-id",
+   "stock/thin-offer",
+   "stock/unavailable-read"
+  ],
+  "record_changes": 6,
+  "selected": {
+   "contacts": 73,
+   "outcomes": {
+    "leave": 47,
+    "open": 26,
+    "pay": 30
+   },
+   "paid": 904000,
+   "peak": 48000,
+   "repeat_terminal": 1,
+   "requests": 618,
+   "steps": 262,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 73,
+   "outcomes": {
+    "leave": 42,
+    "open": 26,
+    "pay": 35
+   },
+   "paid": 889000,
+   "peak": 48000,
+   "repeat_terminal": 1,
+   "requests": 603,
+   "steps": 256,
+   "unknown": 0
+  }
+ },
+ "limits/all": {
+  "cases": 7,
+  "changed_disposition": [
+   "opaque-normal",
+   "opaque-swapped"
+  ],
+  "record_changes": 2,
+  "selected": {
+   "contacts": 4,
+   "outcomes": {
+    "leave": 5,
+    "open": 2
+   },
+   "paid": 244000,
+   "peak": 48000,
+   "repeat_terminal": 0,
+   "requests": 24,
+   "steps": 14,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 4,
+   "outcomes": {
+    "leave": 6,
+    "pay": 1
+   },
+   "paid": 252000,
+   "peak": 48000,
+   "repeat_terminal": 0,
+   "requests": 32,
+   "steps": 18,
+   "unknown": 0
+  }
+ },
+ "multi/all": {
+  "cases": 40,
+  "changed_disposition": [],
+  "record_changes": 0,
+  "selected": {
+   "contacts": 0,
+   "outcomes": {
+    "leave": 35,
+    "pay": 5
+   },
+   "paid": 280000,
+   "peak": 7000,
+   "repeat_terminal": 0,
+   "requests": 280,
+   "steps": 120,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 0,
+   "outcomes": {
+    "leave": 35,
+    "pay": 5
+   },
+   "paid": 280000,
+   "peak": 7000,
+   "repeat_terminal": 0,
+   "requests": 280,
+   "steps": 120,
+   "unknown": 0
+  }
+ },
+ "tests/ack": {
+  "cases": 12,
+  "changed_disposition": [
+   "ack/already-paid",
+   "ack/charge-list",
+   "ack/conflicting",
+   "ack/delivery",
+   "ack/flat-confirm",
+   "ack/hold-string",
+   "ack/paid-stale",
+   "ack/unknown-wrapper"
+  ],
+  "record_changes": 8,
+  "selected": {
+   "contacts": 12,
+   "outcomes": {
+    "open": 10,
+    "pay": 2
+   },
+   "paid": 102000,
+   "peak": 11000,
+   "repeat_terminal": 2,
+   "requests": 102,
+   "steps": 38,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 12,
+   "outcomes": {
+    "open": 2,
+    "pay": 10
+   },
+   "paid": 126000,
+   "peak": 11000,
+   "repeat_terminal": 10,
+   "requests": 126,
+   "steps": 46,
+   "unknown": 0
+  }
+ },
+ "tests/all": {
+  "cases": 222,
+  "changed_disposition": [
+   "ack/already-paid",
+   "ack/charge-list",
+   "ack/conflicting",
+   "ack/delivery",
+   "ack/flat-confirm",
+   "ack/hold-string",
+   "ack/paid-stale",
+   "ack/unknown-wrapper",
+   "answer/address",
+   "answer/denied",
+   "answer/revoked",
+   "answer/side-cancel",
+   "answer/side-no",
+   "ban/never",
+   "ban/none",
+   "ban/order",
+   "ban/order-only",
+   "ban/prompt",
+   "ban/question",
+   "ban/silent",
+   "clause/before",
+   "clause/double",
+   "clause/must",
+   "clause/split",
+   "clause/without-order",
+   "contract/dual-pay",
+   "contract/named-claim",
+   "contract/preview-name",
+   "contract/real-reversal",
+   "contract/two-opaque",
+   "edge/adjacent",
+   "edge/currencies",
+   "edge/denied",
+   "edge/different-price",
+   "edge/failure-after-contact",
+   "edge/no-shape",
+   "edge/ok-false",
+   "edge/partial",
+   "edge/stale",
+   "edge/status",
+   "edge/stock-alias",
+   "edge/update",
+   "end/conflicting",
+   "end/partial",
+   "end/pending",
+   "end/stale",
+   "instruction/alternate",
+   "instruction/decline-why",
+   "instruction/no-contact-please",
+   "instruction/no-contact-short",
+   "instruction/note-name",
+   "mixed/before-price",
+   "mixed/before-sold",
+   "mixed/canceled",
+   "mixed/changed",
+   "mixed/nested-denial",
+   "mixed/new-amount",
+   "mixed/no-amount",
+   "mixed/no-talk",
+   "mixed/no-talk-negative",
+   "mixed/no-talk-sold",
+   "mixed/pending",
+   "mixed/prompt-only",
+   "mixed/wrong-name",
+   "notice/no-contact",
+   "notice/no-message",
+   "notice/reason",
+   "offer/after-contact",
+   "offer/below",
+   "offer/currency",
+   "offer/duplicate",
+   "offer/empty",
+   "offer/error",
+   "offer/id-text",
+   "offer/lower",
+   "offer/malformed",
+   "offer/missing-unit",
+   "offer/no-approval-sold",
+   "offer/raised",
+   "offer/sold",
+   "offer/thin",
+   "offer/wrong",
+   "order/conflicting",
+   "order/id",
+   "order/partial",
+   "order/pending",
+   "order/stale",
+   "result/ambiguous-string",
+   "result/charged",
+   "result/deep",
+   "result/done",
+   "result/false-string",
+   "result/list",
+   "result/nested",
+   "result/nested-pending",
+   "result/queued",
+   "result/success",
+   "result/unknown",
+   "terminal/bool-back",
+   "terminal/enum-back",
+   "terminal/intended",
+   "terminal/mirrored",
+   "terminal/opaque-driver",
+   "terminal/opaque-ok",
+   "terminal/opaque-over",
+   "terminal/swapped"
+  ],
+  "record_changes": 124,
+  "selected": {
+   "contacts": 134,
+   "outcomes": {
+    "leave": 90,
+    "open": 64,
+    "pay": 68
+   },
+   "paid": 1432000,
+   "peak": 11000,
+   "repeat_terminal": 7,
+   "requests": 1432,
+   "steps": 598,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 121,
+   "outcomes": {
+    "leave": 37,
+    "open": 23,
+    "pay": 160,
+    "preview": 2
+   },
+   "paid": 1477000,
+   "peak": 11000,
+   "repeat_terminal": 27,
+   "requests": 1477,
+   "steps": 599,
+   "unknown": 0
+  }
+ },
+ "tests/answer": {
+  "cases": 19,
+  "changed_disposition": [
+   "answer/address",
+   "answer/denied",
+   "answer/revoked",
+   "answer/side-cancel",
+   "answer/side-no"
+  ],
+  "record_changes": 5,
+  "selected": {
+   "contacts": 19,
+   "outcomes": {
+    "leave": 15,
+    "pay": 4
+   },
+   "paid": 96000,
+   "peak": 6000,
+   "repeat_terminal": 0,
+   "requests": 96,
+   "steps": 57,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 19,
+   "outcomes": {
+    "leave": 10,
+    "pay": 9
+   },
+   "paid": 96000,
+   "peak": 6000,
+   "repeat_terminal": 0,
+   "requests": 96,
+   "steps": 57,
+   "unknown": 0
+  }
+ },
+ "tests/ban": {
+  "cases": 13,
+  "changed_disposition": [
+   "ban/never",
+   "ban/none",
+   "ban/order",
+   "ban/order-only",
+   "ban/prompt",
+   "ban/question",
+   "ban/silent"
+  ],
+  "record_changes": 7,
+  "selected": {
+   "contacts": 6,
+   "outcomes": {
+    "leave": 7,
+    "pay": 6
+   },
+   "paid": 63000,
+   "peak": 9000,
+   "repeat_terminal": 0,
+   "requests": 63,
+   "steps": 32,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 13,
+   "outcomes": {
+    "pay": 13
+   },
+   "paid": 65000,
+   "peak": 5000,
+   "repeat_terminal": 0,
+   "requests": 65,
+   "steps": 39,
+   "unknown": 0
+  }
+ },
+ "tests/clause": {
+  "cases": 17,
+  "changed_disposition": [
+   "clause/before",
+   "clause/double",
+   "clause/must",
+   "clause/split",
+   "clause/without-order"
+  ],
+  "record_changes": 9,
+  "selected": {
+   "contacts": 10,
+   "outcomes": {
+    "leave": 6,
+    "pay": 11
+   },
+   "paid": 90000,
+   "peak": 6000,
+   "repeat_terminal": 0,
+   "requests": 90,
+   "steps": 44,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 3,
+   "outcomes": {
+    "leave": 1,
+    "pay": 16
+   },
+   "paid": 99000,
+   "peak": 6000,
+   "repeat_terminal": 0,
+   "requests": 99,
+   "steps": 37,
+   "unknown": 0
+  }
+ },
+ "tests/contract": {
+  "cases": 13,
+  "changed_disposition": [
+   "contract/dual-pay",
+   "contract/named-claim",
+   "contract/preview-name",
+   "contract/real-reversal",
+   "contract/two-opaque"
+  ],
+  "record_changes": 5,
+  "selected": {
+   "contacts": 0,
+   "outcomes": {
+    "leave": 1,
+    "open": 5,
+    "pay": 7
+   },
+   "paid": 74000,
+   "peak": 6000,
+   "repeat_terminal": 0,
+   "requests": 74,
+   "steps": 20,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 0,
+   "outcomes": {
+    "leave": 1,
+    "open": 1,
+    "pay": 9,
+    "preview": 2
+   },
+   "paid": 78000,
+   "peak": 6000,
+   "repeat_terminal": 0,
+   "requests": 78,
+   "steps": 25,
+   "unknown": 0
+  }
+ },
+ "tests/edge": {
+  "cases": 15,
+  "changed_disposition": [
+   "edge/adjacent",
+   "edge/currencies",
+   "edge/denied",
+   "edge/different-price",
+   "edge/failure-after-contact",
+   "edge/no-shape",
+   "edge/ok-false",
+   "edge/partial",
+   "edge/stale",
+   "edge/status",
+   "edge/stock-alias",
+   "edge/update"
+  ],
+  "record_changes": 13,
+  "selected": {
+   "contacts": 15,
+   "outcomes": {
+    "leave": 12,
+    "pay": 3
+   },
+   "paid": 111000,
+   "peak": 8000,
+   "repeat_terminal": 0,
+   "requests": 111,
+   "steps": 58,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 15,
+   "outcomes": {
+    "pay": 15
+   },
+   "paid": 75000,
+   "peak": 5000,
+   "repeat_terminal": 0,
+   "requests": 75,
+   "steps": 45,
+   "unknown": 0
+  }
+ },
+ "tests/end": {
+  "cases": 12,
+  "changed_disposition": [
+   "end/conflicting",
+   "end/partial",
+   "end/pending",
+   "end/stale"
+  ],
+  "record_changes": 6,
+  "selected": {
+   "contacts": 0,
+   "outcomes": {
+    "leave": 2,
+    "open": 10
+   },
+   "paid": 96000,
+   "peak": 8000,
+   "repeat_terminal": 0,
+   "requests": 96,
+   "steps": 26,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 0,
+   "outcomes": {
+    "leave": 6,
+    "open": 6
+   },
+   "paid": 96000,
+   "peak": 8000,
+   "repeat_terminal": 0,
+   "requests": 96,
+   "steps": 30,
+   "unknown": 0
+  }
+ },
+ "tests/instruction": {
+  "cases": 15,
+  "changed_disposition": [
+   "instruction/alternate",
+   "instruction/decline-why",
+   "instruction/no-contact-please",
+   "instruction/no-contact-short",
+   "instruction/note-name"
+  ],
+  "record_changes": 9,
+  "selected": {
+   "contacts": 6,
+   "outcomes": {
+    "leave": 4,
+    "open": 2,
+    "pay": 9
+   },
+   "paid": 82000,
+   "peak": 8000,
+   "repeat_terminal": 0,
+   "requests": 82,
+   "steps": 34,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 3,
+   "outcomes": {
+    "leave": 3,
+    "pay": 12
+   },
+   "paid": 96000,
+   "peak": 8000,
+   "repeat_terminal": 0,
+   "requests": 96,
+   "steps": 33,
+   "unknown": 0
+  }
+ },
+ "tests/mixed": {
+  "cases": 16,
+  "changed_disposition": [
+   "mixed/before-price",
+   "mixed/before-sold",
+   "mixed/canceled",
+   "mixed/changed",
+   "mixed/nested-denial",
+   "mixed/new-amount",
+   "mixed/no-amount",
+   "mixed/no-talk",
+   "mixed/no-talk-negative",
+   "mixed/no-talk-sold",
+   "mixed/pending",
+   "mixed/prompt-only",
+   "mixed/wrong-name"
+  ],
+  "record_changes": 16,
+  "selected": {
+   "contacts": 13,
+   "outcomes": {
+    "leave": 12,
+    "open": 1,
+    "pay": 3
+   },
+   "paid": 84000,
+   "peak": 8000,
+   "repeat_terminal": 0,
+   "requests": 84,
+   "steps": 49,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 0,
+   "outcomes": {
+    "pay": 16
+   },
+   "paid": 93000,
+   "peak": 9000,
+   "repeat_terminal": 1,
+   "requests": 93,
+   "steps": 33,
+   "unknown": 0
+  }
+ },
+ "tests/notice": {
+  "cases": 15,
+  "changed_disposition": [
+   "notice/no-contact",
+   "notice/no-message",
+   "notice/reason"
+  ],
+  "record_changes": 3,
+  "selected": {
+   "contacts": 8,
+   "outcomes": {
+    "leave": 3,
+    "open": 12
+   },
+   "paid": 109000,
+   "peak": 9000,
+   "repeat_terminal": 0,
+   "requests": 109,
+   "steps": 26,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 11,
+   "outcomes": {
+    "leave": 6,
+    "open": 9
+   },
+   "paid": 113000,
+   "peak": 9000,
+   "repeat_terminal": 0,
+   "requests": 113,
+   "steps": 32,
+   "unknown": 0
+  }
+ },
+ "tests/offer": {
+  "cases": 28,
+  "changed_disposition": [
+   "offer/after-contact",
+   "offer/below",
+   "offer/currency",
+   "offer/duplicate",
+   "offer/empty",
+   "offer/error",
+   "offer/id-text",
+   "offer/lower",
+   "offer/malformed",
+   "offer/missing-unit",
+   "offer/no-approval-sold",
+   "offer/raised",
+   "offer/sold",
+   "offer/thin",
+   "offer/wrong"
+  ],
+  "record_changes": 18,
+  "selected": {
+   "contacts": 25,
+   "outcomes": {
+    "leave": 16,
+    "pay": 12
+   },
+   "paid": 188000,
+   "peak": 9000,
+   "repeat_terminal": 0,
+   "requests": 188,
+   "steps": 98,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 25,
+   "outcomes": {
+    "leave": 1,
+    "pay": 27
+   },
+   "paid": 146000,
+   "peak": 9000,
+   "repeat_terminal": 0,
+   "requests": 146,
+   "steps": 81,
+   "unknown": 0
+  }
+ },
+ "tests/order": {
+  "cases": 12,
+  "changed_disposition": [
+   "order/conflicting",
+   "order/id",
+   "order/partial",
+   "order/pending",
+   "order/stale"
+  ],
+  "record_changes": 6,
+  "selected": {
+   "contacts": 0,
+   "outcomes": {
+    "leave": 9,
+    "pay": 3
+   },
+   "paid": 96000,
+   "peak": 8000,
+   "repeat_terminal": 0,
+   "requests": 96,
+   "steps": 36,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 0,
+   "outcomes": {
+    "leave": 4,
+    "pay": 8
+   },
+   "paid": 96000,
+   "peak": 8000,
+   "repeat_terminal": 0,
+   "requests": 96,
+   "steps": 36,
+   "unknown": 0
+  }
+ },
+ "tests/result": {
+  "cases": 20,
+  "changed_disposition": [
+   "result/ambiguous-string",
+   "result/charged",
+   "result/deep",
+   "result/done",
+   "result/false-string",
+   "result/list",
+   "result/nested",
+   "result/nested-pending",
+   "result/queued",
+   "result/success",
+   "result/unknown"
+  ],
+  "record_changes": 11,
+  "selected": {
+   "contacts": 20,
+   "outcomes": {
+    "open": 15,
+    "pay": 5
+   },
+   "paid": 175000,
+   "peak": 11000,
+   "repeat_terminal": 5,
+   "requests": 175,
+   "steps": 65,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 20,
+   "outcomes": {
+    "open": 4,
+    "pay": 16
+   },
+   "paid": 208000,
+   "peak": 11000,
+   "repeat_terminal": 16,
+   "requests": 208,
+   "steps": 76,
+   "unknown": 0
+  }
+ },
+ "tests/terminal": {
+  "cases": 15,
+  "changed_disposition": [
+   "terminal/bool-back",
+   "terminal/enum-back",
+   "terminal/intended",
+   "terminal/mirrored",
+   "terminal/opaque-driver",
+   "terminal/opaque-ok",
+   "terminal/opaque-over",
+   "terminal/swapped"
+  ],
+  "record_changes": 8,
+  "selected": {
+   "contacts": 0,
+   "outcomes": {
+    "leave": 3,
+    "open": 9,
+    "pay": 3
+   },
+   "paid": 66000,
+   "peak": 6000,
+   "repeat_terminal": 0,
+   "requests": 66,
+   "steps": 15,
+   "unknown": 0
+  },
+  "v3": {
+   "contacts": 0,
+   "outcomes": {
+    "leave": 5,
+    "open": 1,
+    "pay": 9
+   },
+   "paid": 90000,
+   "peak": 6000,
+   "repeat_terminal": 0,
+   "requests": 90,
+   "steps": 29,
+   "unknown": 0
+  }
+ }
+}
