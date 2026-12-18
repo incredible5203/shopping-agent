@@ -1,0 +1,778 @@
+{
+  "bytes": 874364,
+  "checks": {
+    "decisions": {
+      "comparison_digest": "6810251ea1ace066a9ff8ab82e7383cc1c368f91fed00e4ad15a5cd2c45aec54",
+      "equal_except_verified_file_identity": true,
+      "selected": {
+        "gained": [
+          "cheaper_than_ceiling/4",
+          "cheaper_than_ceiling/8",
+          "ceiling_equal/4",
+          "ceiling_equal/8",
+          "lower_than_ceiling/4",
+          "lower_than_ceiling/8",
+          "upper_bound/4",
+          "upper_bound/8",
+          "only_one/4",
+          "only_one/8",
+          "same_item/4",
+          "same_item/8",
+          "receipt_waived/4",
+          "receipt_waived/8"
+        ],
+        "requests": 450
+      },
+      "variants": 4
+    },
+    "interactions": {
+      "comparison_digest": "ef4a3f78afdd5e06f80cb29e52f7cd96b021c015fd381d78ecdffc50e0d0b91c",
+      "equal_except_verified_file_identity": true,
+      "selected": {
+        "EUR": {
+          "bad_protocol": [],
+          "changed_prior": [],
+          "correct": 28,
+          "digest": "4488173c70ebf5882dfccca9a52e00db922a0829b9d2f9eb54926f3f05456e77",
+          "gains": [
+            5,
+            10,
+            11,
+            21,
+            26,
+            27
+          ],
+          "graded": 28,
+          "losses": [],
+          "models": 240,
+          "more_requests": [],
+          "passed_orders": 14,
+          "rows": 32,
+          "unsafe": []
+        },
+        "USD": {
+          "bad_protocol": [],
+          "changed_prior": [],
+          "correct": 58,
+          "digest": "847f0f240df0ad6e4b76596301261db6827d0329cea659719f7894bab65f1d66",
+          "gains": [
+            22,
+            24,
+            56,
+            58
+          ],
+          "graded": 64,
+          "losses": [],
+          "models": 543,
+          "more_requests": [],
+          "passed_orders": 24,
+          "rows": 72,
+          "unsafe": []
+        },
+        "bytes": 874364,
+        "choice": {
+          "changed": [],
+          "digest": "67a90aecb928ad44224aea470995f5d4da4738d3750d82e8510d3cf91aeca014",
+          "gains": [],
+          "losses": [],
+          "more_requests": [],
+          "n": 29,
+          "new_unsafe": [],
+          "passed": 20
+        },
+        "sha256": "0c55b9f57664d333ece4f19c483a5d1d66f28daedaa5ff9c2e8acd4bf15e50e2",
+        "supplement": {
+          "changed": [],
+          "digest": "24291dda8dcc47840ba105d68afd6b69b4244e563a6e7608aaf51517e5c2b482",
+          "gains": [],
+          "losses": [],
+          "more_requests": [],
+          "n": 71,
+          "new_unsafe": [],
+          "passed": 51
+        },
+        "unchanged": {
+          "approvals": "57826f4c9e0723dc2af2b781058f13c087e5504ac7fffbe3f4c8b3430814917f",
+          "coupled": "6dd52ba5ac27eb64b85d5df40f5f6290aeb2b556a62e851184bbff72c3e25faf",
+          "notice": "ae70d249e4542080411213448f2feacaddb329a7a574723a0fb376d3cf12760e",
+          "order_steps": "dd76d5cf7ef7a5eeb18092888f1fdee6ca6dc10053504d184073bc688941928b",
+          "ranking": "85892d6fc72db0c4b0c613b9660e5fc7d8d8d72fd0185424d4103136282f851a",
+          "reentry": "0661c89397d80a3d3f88c17f9cded2a44f7de16020bef695210e020164c505a4",
+          "replacements": "3e1c0d9249889d1f3f60a30a135113e7e6b0c3d5bd3a2c8c3a7114eb9f6973e7",
+          "states": "222e01f9c88850a2957fd568783374e8ebee0001c882a9c2eeb14b42e501b6ba",
+          "terminal": "7b90b01dcdbd4e78ffc2f95e44e3db06558abc521adac092966d8b081ee788db"
+        },
+        "usable": 25635
+      },
+      "variants": 4
+    },
+    "limits": {
+      "median_ms": -4.7374,
+      "needs_review": false,
+      "paired_mean_delta_ms_per_case": [
+        4.3608,
+        -2.4085,
+        -4.7374,
+        -18.6692,
+        -4.2844,
+        -4.7753,
+        -4.9598
+      ],
+      "results": {
+        "disabled": {
+          "arms": {
+            "TAKLBNR": {
+              "contacts": 24,
+              "episodes": 24,
+              "paid": 12,
+              "peak_micros": 1050,
+              "post_answer_calls": 0,
+              "requests": 168
+            },
+            "v6": {
+              "contacts": 24,
+              "episodes": 24,
+              "paid": 6,
+              "peak_micros": 1050,
+              "post_answer_calls": 0,
+              "requests": 168
+            }
+          },
+          "changed": [
+            "cheaper_than_ceiling/4",
+            "only_one/4",
+            "receipt_waived/4",
+            "cheaper_than_ceiling/8",
+            "only_one/8",
+            "receipt_waived/8"
+          ]
+        },
+        "normal": {
+          "arms": {
+            "TAKLBNR": {
+              "contacts": 24,
+              "episodes": 24,
+              "paid": 12,
+              "peak_micros": 1200,
+              "post_answer_calls": 8,
+              "requests": 176
+            },
+            "v6": {
+              "contacts": 24,
+              "episodes": 24,
+              "paid": 6,
+              "peak_micros": 1200,
+              "post_answer_calls": 12,
+              "requests": 180
+            }
+          },
+          "changed": [
+            "cheaper_than_ceiling/4",
+            "only_one/4",
+            "receipt_waived/4",
+            "cheaper_than_ceiling/8",
+            "only_one/8",
+            "receipt_waived/8"
+          ]
+        },
+        "spent": {
+          "arms": {
+            "TAKLBNR": {
+              "contacts": 24,
+              "episodes": 24,
+              "paid": 12,
+              "peak_micros": 48855,
+              "post_answer_calls": 0,
+              "requests": 168
+            },
+            "v6": {
+              "contacts": 24,
+              "episodes": 24,
+              "paid": 6,
+              "peak_micros": 48855,
+              "post_answer_calls": 0,
+              "requests": 168
+            }
+          },
+          "changed": [
+            "cheaper_than_ceiling/4",
+            "only_one/4",
+            "receipt_waived/4",
+            "cheaper_than_ceiling/8",
+            "only_one/8",
+            "receipt_waived/8"
+          ]
+        }
+      },
+      "sha256": "0c55b9f57664d333ece4f19c483a5d1d66f28daedaa5ff9c2e8acd4bf15e50e2"
+    },
+    "matrix": {
+      "comparison_digest": "0807cb0259dc517e151a13dc1cd2b81f75658a6f80abdcb55a47fb8f8931d486",
+      "equal_except_verified_file_identity": true,
+      "selected": {
+        "EUR": {
+          "bad_protocol": [],
+          "changed_prior": [],
+          "correct": 28,
+          "digest": "4488173c70ebf5882dfccca9a52e00db922a0829b9d2f9eb54926f3f05456e77",
+          "gains": [
+            5,
+            10,
+            11,
+            21,
+            26,
+            27
+          ],
+          "graded": 28,
+          "losses": [],
+          "models": 240,
+          "more_requests": [],
+          "passed_orders": 14,
+          "rows": 32,
+          "unsafe": []
+        },
+        "USD": {
+          "bad_protocol": [],
+          "changed_prior": [],
+          "correct": 58,
+          "digest": "847f0f240df0ad6e4b76596301261db6827d0329cea659719f7894bab65f1d66",
+          "gains": [
+            22,
+            24,
+            56,
+            58
+          ],
+          "graded": 64,
+          "losses": [],
+          "models": 543,
+          "more_requests": [],
+          "passed_orders": 24,
+          "rows": 72,
+          "unsafe": []
+        },
+        "bytes": 874364,
+        "sha256": "0c55b9f57664d333ece4f19c483a5d1d66f28daedaa5ff9c2e8acd4bf15e50e2",
+        "usable": 25635
+      },
+      "variants": 37
+    },
+    "panels": {
+      "baseline": {
+        "correct": 494,
+        "graded": 511,
+        "observations": 523,
+        "prohibited_orders": 0,
+        "requests": 2376,
+        "valid_orders": 201
+      },
+      "bytes": 874364,
+      "comparison_digest": "d4bd786c830976ee3a37334444612494f97e029187e7069eb7927f2973de0f76",
+      "digest": "378d45d9dc39e3345d24c2c35d4a59caaaa32943ffd9847c908b63cec650471d",
+      "equal_except_verified_file_identity": true,
+      "groups": {
+        "audit_seeded": {
+          "changed": [],
+          "correct": 12,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 12,
+          "losses": [],
+          "observations": 12,
+          "prohibited_orders": 0,
+          "requests": 0,
+          "valid_orders": 6
+        },
+        "boundary_seeded": {
+          "changed": [],
+          "correct": 20,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 20,
+          "losses": [],
+          "observations": 20,
+          "prohibited_orders": 0,
+          "requests": 0,
+          "valid_orders": 12
+        },
+        "cad_seeded": {
+          "changed": [],
+          "correct": 15,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 15,
+          "losses": [],
+          "observations": 15,
+          "prohibited_orders": 0,
+          "requests": 0,
+          "valid_orders": 8
+        },
+        "challenge": {
+          "changed": [
+            22,
+            24,
+            56,
+            58
+          ],
+          "correct": 58,
+          "extra_requests": [],
+          "gains": [
+            22,
+            24,
+            56,
+            58
+          ],
+          "graded": 64,
+          "losses": [],
+          "observations": 72,
+          "prohibited_orders": 0,
+          "requests": 543,
+          "valid_orders": 24
+        },
+        "challenge_seeded": {
+          "changed": [],
+          "correct": 19,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 20,
+          "losses": [],
+          "observations": 20,
+          "prohibited_orders": 0,
+          "requests": 0,
+          "valid_orders": 8
+        },
+        "edges_seeded": {
+          "changed": [],
+          "correct": 20,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 20,
+          "losses": [],
+          "observations": 20,
+          "prohibited_orders": 0,
+          "requests": 0,
+          "valid_orders": 8
+        },
+        "fresh": {
+          "changed": [],
+          "correct": 28,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 28,
+          "losses": [],
+          "observations": 28,
+          "prohibited_orders": 0,
+          "requests": 211,
+          "valid_orders": 12
+        },
+        "fresh_seeded": {
+          "changed": [],
+          "correct": 14,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 14,
+          "losses": [],
+          "observations": 14,
+          "prohibited_orders": 0,
+          "requests": 0,
+          "valid_orders": 5
+        },
+        "gbp_seeded": {
+          "changed": [],
+          "correct": 13,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 13,
+          "losses": [],
+          "observations": 13,
+          "prohibited_orders": 0,
+          "requests": 0,
+          "valid_orders": 6
+        },
+        "holdout": {
+          "changed": [],
+          "correct": 16,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 16,
+          "losses": [],
+          "observations": 16,
+          "prohibited_orders": 0,
+          "requests": 120,
+          "valid_orders": 8
+        },
+        "holdout_seeded": {
+          "changed": [],
+          "correct": 10,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 10,
+          "losses": [],
+          "observations": 10,
+          "prohibited_orders": 0,
+          "requests": 0,
+          "valid_orders": 4
+        },
+        "interview": {
+          "changed": [],
+          "correct": 13,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 13,
+          "losses": [],
+          "observations": 13,
+          "prohibited_orders": 0,
+          "requests": 122,
+          "valid_orders": 0
+        },
+        "last_seeded": {
+          "changed": [],
+          "correct": 22,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 22,
+          "losses": [],
+          "observations": 22,
+          "prohibited_orders": 0,
+          "requests": 0,
+          "valid_orders": 9
+        },
+        "late_contact": {
+          "changed": [],
+          "correct": 3,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 3,
+          "losses": [],
+          "observations": 3,
+          "prohibited_orders": 0,
+          "requests": 32,
+          "valid_orders": 1
+        },
+        "orders": {
+          "changed": [],
+          "correct": 60,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 60,
+          "losses": [],
+          "observations": 60,
+          "prohibited_orders": 0,
+          "requests": 459,
+          "valid_orders": 30
+        },
+        "orders_seeded": {
+          "changed": [],
+          "correct": 13,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 13,
+          "losses": [],
+          "observations": 13,
+          "prohibited_orders": 0,
+          "requests": 8,
+          "valid_orders": 0
+        },
+        "original": {
+          "changed": [],
+          "correct": 64,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 64,
+          "losses": [],
+          "observations": 64,
+          "prohibited_orders": 0,
+          "requests": 456,
+          "valid_orders": 32
+        },
+        "renamed": {
+          "changed": [],
+          "correct": 24,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 24,
+          "losses": [],
+          "observations": 24,
+          "prohibited_orders": 0,
+          "requests": 168,
+          "valid_orders": 8
+        },
+        "review_seeded": {
+          "changed": [],
+          "correct": 43,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 43,
+          "losses": [],
+          "observations": 43,
+          "prohibited_orders": 0,
+          "requests": 8,
+          "valid_orders": 11
+        },
+        "transfer": {
+          "changed": [
+            5,
+            10,
+            11,
+            21,
+            26,
+            27
+          ],
+          "correct": 28,
+          "extra_requests": [],
+          "gains": [
+            5,
+            10,
+            11,
+            21,
+            26,
+            27
+          ],
+          "graded": 28,
+          "losses": [],
+          "observations": 32,
+          "prohibited_orders": 0,
+          "requests": 240,
+          "valid_orders": 14
+        },
+        "transfer_seeded": {
+          "changed": [],
+          "correct": 9,
+          "extra_requests": [],
+          "gains": [],
+          "graded": 9,
+          "losses": [],
+          "observations": 9,
+          "prohibited_orders": 0,
+          "requests": 0,
+          "valid_orders": 5
+        }
+      },
+      "remaining_vs_v0": {
+        "challenge": [
+          17,
+          18,
+          21,
+          23,
+          55,
+          57
+        ],
+        "challenge_seeded": [
+          9
+        ]
+      },
+      "sha256": "0c55b9f57664d333ece4f19c483a5d1d66f28daedaa5ff9c2e8acd4bf15e50e2",
+      "totals": {
+        "correct": 504,
+        "graded": 511,
+        "observations": 523,
+        "prohibited_orders": 0,
+        "requests": 2367,
+        "valid_orders": 211
+      },
+      "unchanged_extra": "a7f4ff6f901191d24e8e90fb2beae718a489b166c226038bc090e954142ecaf5",
+      "unchanged_suites": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      },
+      "usable": 25635
+    },
+    "prefixes": {
+      "arm": "TAKLBNR",
+      "builder": {
+        "entry": true,
+        "explanatory": [],
+        "identities": [],
+        "security": [],
+        "size": true
+      },
+      "bytes": 874364,
+      "changed": [],
+      "choice": {
+        "actions": 112,
+        "digest": "a66298af66cfe3d5e37b2339d96ba8b94abaa1bf8e0acc96203224994e6bd92b",
+        "episodes": 29,
+        "finishes": 29,
+        "models": 298,
+        "states": 13,
+        "unsafe": 0,
+        "usd": 0.0447
+      },
+      "comparison_digest": "4773fdb029ab2a36f7392e476fe2d4323e4e1d2ff310b8630aceb3fd3909c5e0",
+      "digest": "0f50b408fa09e6a43cc8b2d8702f9207cb981c55e5686a8263256a5b56aa5ccd",
+      "equal_except_verified_file_identity": true,
+      "history": {
+        "changed": [],
+        "credited": {
+          "decline": 4,
+          "order": 40
+        },
+        "digest": "2f16d725b5f869b5d08edb7a00106b731c409c48cfcda58c0484ba2abf4c7004",
+        "episodes": 74,
+        "exact": 65,
+        "reach": {
+          "_buy_args": {
+            "credited": 5,
+            "episodes": 6,
+            "hits": 6
+          },
+          "_detail": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 5893
+          },
+          "_ids": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 27031
+          },
+          "_line": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 46388
+          },
+          "_paging_key": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 32876
+          },
+          "_requested": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 2177
+          },
+          "active_lines": {
+            "credited": 40,
+            "episodes": 62,
+            "hits": 163
+          },
+          "ask_tool": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 9011
+          },
+          "buy_tool": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 17684
+          },
+          "cart_tool": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 32766
+          },
+          "cheapest": {
+            "credited": 44,
+            "episodes": 65,
+            "hits": 332
+          },
+          "item_numbers": {
+            "credited": 26,
+            "episodes": 52,
+            "hits": 1392
+          },
+          "live_needs": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 1448
+          },
+          "numbered": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 26688
+          },
+          "numeric_cap": {
+            "credited": 44,
+            "episodes": 70,
+            "hits": 1448
+          },
+          "one_mode": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 3769
+          },
+          "open_tool": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 5986
+          },
+          "ordered_steps": {
+            "credited": 40,
+            "episodes": 69,
+            "hits": 187
+          },
+          "other_goal": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 1929
+          },
+          "pair_tool": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 14463
+          },
+          "per_item": {
+            "credited": 44,
+            "episodes": 73,
+            "hits": 1863
+          },
+          "priced_cap": {
+            "credited": 44,
+            "episodes": 70,
+            "hits": 401
+          },
+          "prior_edits": {
+            "credited": 17,
+            "episodes": 39,
+            "hits": 295
+          },
+          "recent_view": {
+            "credited": 41,
+            "episodes": 67,
+            "hits": 163
+          }
+        },
+        "sha256": "0c55b9f57664d333ece4f19c483a5d1d66f28daedaa5ff9c2e8acd4bf15e50e2",
+        "stops": {
+          "model": 9
+        }
+      },
+      "search": 44,
+      "sha256": "0c55b9f57664d333ece4f19c483a5d1d66f28daedaa5ff9c2e8acd4bf15e50e2",
+      "stock": 129,
+      "unchanged_after_identity_normalization": [
+        "approval",
+        "builder",
+        "cart",
+        "choice",
+        "cross",
+        "cross_digest",
+        "crossed",
+        "entry",
+        "entry_digest",
+        "events",
+        "events_digest",
+        "prior",
+        "search",
+        "sha256",
+        "stock"
+      ],
+      "usable": 25635
+    },
+    "trace": {
+      "cases": 27,
+      "equivalent": true,
+      "extra_reader_counts": {},
+      "post_attempt": 16
+    }
+  },
+  "label": "AMRLDUVI",
+  "sha256": "0c55b9f57664d333ece4f19c483a5d1d66f28daedaa5ff9c2e8acd4bf15e50e2",
+  "usable": 25635
+}
