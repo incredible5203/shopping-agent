@@ -11213,6 +11213,9 @@ class CartLines:
 
   def field_halt(self,answer):
     stop=r'abort|back|cancel|clear|decline|delay|deny|discard|drop|end|exit|forget|halt|hold|ignore|later|leave|maybe|never|no|none|nope|not|nothing|pass|pause|postpone|quit|reject|remove|retract|return|revoke|skip|stop|undo|unsure|wait|withdraw'
+    if (len(self.named_rows)==1 and (value:=next(iter(self.named_rows.values()))[1])
+        and re.fullmatch(r'[a-z]{3,30}-stop',value) and not re.fullmatch(stop,value[:-5])
+        and re.fullmatch(re.escape(value)+r'[.!]?',answer.strip(),re.I)):return False
     return bool(re.fullmatch(r'\s*(?:please )?(?:'+stop+r')(?:,? please)?[.!]?\s*',answer,re.I)
                 or re.match(r'\s*(?:no|not|never|do not|don.t)\b',answer,re.I)
                 or re.search(r'\?|\b(?:unless|if|cancel|wait|stop|withdraw|revoke|pause)\b',answer,re.I))
