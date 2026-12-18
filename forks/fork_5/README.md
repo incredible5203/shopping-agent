@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v13](agent_v13.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v13/README.md) · [Version record](agent_v13.json)
+**Frozen at [v14](agent_v14.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v14/README.md) · [Version record](agent_v14.json)
 
 | Provenance | Record |
 | --- | --- |
@@ -31,6 +31,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v11](agent_v11.py) · 2026-12-18 | `bf2f03d599712c78cd681a3db5f99db3e5ef89da` · no added identity | 858,816 · `3dbcb459399a711f731e736d8b5aca4a39d209f490002487d5a825bd45fa627a` | [Record](agent_v11.json) · [build](analysis/v11/gates.json) · [comparison](analysis/v11/audit.json) · [offline checks](analysis/v11/README.md) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v12](agent_v12.py) · 2026-12-18 | `f93c9d528317a0f95f532a5eca620677fe00c9f6` · no added identity | 861,743 · `c6fb1f4a1736df9ee4b3a1426c406647f1aa4fbc087bdd6b945bf1de2fc57901` | [Record](agent_v12.json) · [build](analysis/v12/gates.json) · [comparison](analysis/v12/audit.json) · [offline checks](analysis/v12/README.md) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v13](agent_v13.py) · 2026-12-18 | `b72915e8882952d0207e3f675082a6d06b11347c` · no added identity | 866,701 · `10e8446d2eab65b2ac18cd942e949a9884d69b1f73780951f25c14532809b5a4` | [Record](agent_v13.json) · [build](analysis/v13/gates.json) · [comparison](analysis/v13/audit.json) · [offline checks](analysis/v13/README.md) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v14](agent_v14.py) · 2026-12-18 | `43a9d4d0da8f6eaba48608d8bc8a9d48083c37c2` · no added identity | 877,172 · `a945c3f4791db0a8d8bf80d3ef832bf71f0a7e320ebdf0b0c65e882e229daf90` | [Record](agent_v14.json) · [build](analysis/v14/gates.json) · [comparison](analysis/v14/audit.json) · [offline checks](analysis/v14/README.md) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -288,3 +289,11 @@ The distribution reproduces the 3,559 primary pairs. It retains 129 verified pur
 [Decision and rollback](update-plan-agent-v14-Codex-2026-12-18.md) · [Investigation](analysis/v14-plan/README.md) · [2,612 paired decisions](analysis/v14-plan/effects.csv) · [Verifier](analysis/v14-plan/verify14.py)
 
 Select a pre-write price suggestion for fully supported offers under an explicit minimum objective. In 540 controlled decisions the selected experiment preserves 308 correct orders and 90 necessary refusals, recovers 28 purchases and leaves 66 avoidable refusals and 48 above-minimum payments. Ignoring advice produces no gain. Keep title-based approval expansion, automatic cart repair and final price vetoes out of this change. Preserve the two inherited comparison failures and the new price-history difference. V13 remains frozen. Release stays on hold.
+
+## Frozen v14 · 2026-12-18
+
+[Implementation and verification](analysis/v14/README.md) · [Decision](update-plan-agent-v14-Codex-2026-12-18.md) · [Entrypoint traces](analysis/v14/controls.json.xz) · [Results](analysis/v14/behavior.json) · [Verifier](analysis/v14/verify.py)
+
+V14 suggests a lower observed price before a cart write when the shopper requires the cheapest match and the observed offers can be compared. The proposer still controls each edit. Additional build checks withhold seven unproved suggestions involving missing stock, inconsistent availability or conflicting currency evidence. The 27 independent cases retain six lower-cost purchases. No change was made to approval, recovery or payment authority.
+
+The distribution reproduces the selected 2,612 paired outcomes. In the 540 complete-catalogue cases, 308 previous correct purchases and 90 necessary refusals remain. Following advice adds 28 correct purchases. There are 66 avoidable refusals and 48 above-minimum payments. Ignoring advice gains nothing. A separate conflicting-price case stops after insertion. The two older strict comparison differences remain, and the original price comparator stops at the first changed choice. The complete ledger verifies the subsequent decisions. The working source, distribution and version file match. Release remains on hold. No paid evaluation or submission took place.
