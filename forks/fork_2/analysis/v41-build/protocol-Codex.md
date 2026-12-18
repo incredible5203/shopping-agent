@@ -1,0 +1,7 @@
+# Verification of the v41 installation
+
+December 18, 2026 in Berlin · [Accepted changes and vetoes](../../update-plan-agent-v41-Codex-2026-12-18.md)
+
+1. Regenerate the approved source from frozen v40 and compare all temporary hashes. Install only the selected source. Verify the repository builder, the actual distribution, all rollback constructions and every original regression report. The live comparison corpus may grow as other forks build. Check the original comparison inputs and the current gate separately.
+2. Test the positive permission reset on the incremental quantity contract used in the paid simulation. The plan's new transition probes used set quantities. Independently define one to three lines, more than one unit, a different line position, remove and restore, increase and restore, inquiry only and fresh authorization. Use both exits and both terminal descriptions. Check the observed cart after each write, the quote, the approval record and the store's actual consent. Require every originally valid order to survive, no stale dispatch and no new contacts. Record the simulator's ordinary verdict even when its scoring rule penalizes a necessary refusal.
+3. Preserve the controls and contact and step limits. Reject unaccounted work increases and compare intermediate calls. Keep the scope of the injected duties explicit. No network, paid inference, real transaction or submission. Require the prior residual failures to remain visible. A freeze is for evaluation.
