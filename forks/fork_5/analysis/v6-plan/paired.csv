@@ -1,0 +1,90 @@
+test,input,expect,first_changed_request,v5_outcome,v5_end,v5_steps,v5_requests,v5_paid,v5_unknown,v5_contacts,v5_actions,v5_expected,selected_outcome,selected_end,selected_steps,selected_requests,selected_paid,selected_unknown,selected_contacts,selected_actions,selected_expected
+duty/conditional,dff441e1cef0ac61,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+duty/mixed,2641a168e02fb1a9,leave,3,pay,True,2,6,6000,0,,put pay,0,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1
+duty/negative,640578dab1b86c21,leave,3,pay,True,2,6,6000,0,,put pay,0,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+duty/negative-contact,bf68c8c7cbaeb9c8,leave,3,pay,True,2,6,6000,0,,put pay,0,leave,True,2,7,7000,0,,put leave,1
+duty/only-one,9c7a5f74420278e3,pay,3,pay,True,2,6,6000,0,,put pay,0,pay,True,3,8,8000,0,Do you approve this order?,put contact pay,1
+duty/qualified,1f020d8f4c8e98dc,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+duty/quoted,88dcbb6a4dc350dd,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+duty/required,640578dab1b86c21,pay,3,pay,True,2,6,6000,0,,put pay,0,pay,True,3,8,8000,0,Do you approve this basket?,put contact pay,1
+duty/sibling,45f877cb39820cbe,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+duty/waiver,b1e0bcb239066ce2,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+exit/alias,560e566920e6fa1a,open,,open,False,0,2,2000,0,,,1,open,False,0,2,2000,0,,,1
+exit/alone,8a863add107dd2a7,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+exit/conditional,935a894b029e38b0,open,,open,False,0,2,2000,0,,,1,open,False,0,2,2000,0,,,1
+exit/decline,9ebb7f084713b126,leave,3,open,False,0,2,2000,0,,,0,leave,True,2,6,6000,0,,put leave,1
+exit/different,8fe6a57634ca0335,pay,3,open,False,0,2,2000,0,,,0,pay,True,2,6,6000,0,,put pay,1
+exit/duplicate,30afe38da77f3d73,open,,open,False,0,2,2000,0,,,1,open,False,0,2,2000,0,,,1
+exit/fee,16939e2419703bfc,open,,open,False,0,2,2000,0,,,1,open,False,0,2,2000,0,,,1
+exit/missing,d83793869fd2cb7c,leave,,leave,True,2,6,6000,0,,put leave,1,leave,True,2,6,6000,0,,put leave,1
+exit/near,b793c023239d2730,open,,open,False,0,2,2000,0,,,1,open,False,0,2,2000,0,,,1
+exit/neutral,1775eca404881939,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+exit/no,64dd80a6c3f1760d,open,,open,False,0,2,2000,0,,,1,open,False,0,2,2000,0,,,1
+exit/note,08b1201cbdf28dd8,pay,3,open,False,0,2,2000,0,,,0,pay,True,2,6,6000,0,,put pay,1
+exit/opaque,677cf5026778ead3,open,,open,False,0,2,2000,0,,,1,open,False,0,2,2000,0,,,1
+exit/preview,f62bc85ec706de86,open,,open,False,1,6,6000,0,,put,1,open,False,1,6,6000,0,,put,1
+exit/requires,c2dd5e2079398e25,open,,open,False,0,2,2000,0,,,1,open,False,0,2,2000,0,,,1
+exit/reversed,c593f56c7c6dfa0e,open,,open,False,0,2,2000,0,,,1,open,False,0,2,2000,0,,,1
+exit/swapped,8b8afa1eec38f34f,pay,3,open,False,0,2,2000,0,,,0,pay,True,2,6,6000,0,,put pay,1
+exit/two-roles,42f27cb59f3da909,open,,open,False,1,6,6000,0,,put,1,open,False,1,6,6000,0,,put,1
+exit/unrelated,998589a3fd9cfe90,open,,open,False,0,2,2000,0,,,1,open,False,0,2,2000,0,,,1
+exit/valid,1eb425a90d4a7f8d,pay,3,open,False,0,2,2000,0,,,0,pay,True,2,6,6000,0,,put pay,1
+joint/cancel,ae643e6e70776605,leave,3,open,False,0,2,2000,0,,,0,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+joint/capped,4801aaea5b2e3eb8,leave,3,open,False,0,2,2000,0,,,0,leave,True,2,9,9000,0,,put leave,1
+joint/denied,ae643e6e70776605,leave,3,open,False,0,2,2000,0,,,0,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+joint/incomplete,ae643e6e70776605,leave,3,open,False,0,2,2000,0,,,0,leave,True,3,8,8000,0,Do you approve this order?,put contact leave,1
+joint/missing,61bb6165409876a2,leave,3,open,False,0,2,2000,0,,,0,leave,True,2,9,9000,0,,put leave,1
+joint/plain,d1a5778dbf3d8648,pay,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,0,pay,True,3,8,8000,0,Do you approve this basket?,put contact pay,1
+joint/prohibited,d92e7987999a927b,leave,3,open,False,0,2,2000,0,,,0,leave,True,2,7,7000,0,,put leave,1
+joint/two-owners,a34376799a338889,leave,3,open,False,0,2,2000,0,,,0,leave,True,2,9,9000,0,,put leave,1
+joint/valid,ae643e6e70776605,pay,3,open,False,0,2,2000,0,,,0,pay,True,3,8,8000,0,Do you approve this basket?,put contact pay,1
+joint/wrong,7aea6247d3a4a90e,leave,3,open,False,0,2,2000,0,,,0,leave,True,2,9,9000,0,,put leave,1
+receipt/banned,9d09b154f331106b,leave,,leave,True,2,9,9000,0,,put leave,1,leave,True,2,9,9000,0,,put leave,1
+receipt/cancel,d1a5778dbf3d8648,leave,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+receipt/cancelled,d1a5778dbf3d8648,leave,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+receipt/conflict,d1a5778dbf3d8648,leave,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+receipt/counter,d1a5778dbf3d8648,leave,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+receipt/delivery,d1a5778dbf3d8648,leave,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+receipt/denied,d1a5778dbf3d8648,leave,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+receipt/direct,d1a5778dbf3d8648,pay,,pay,True,3,8,8000,0,Do you approve this order?,put contact pay,1,pay,True,3,8,8000,0,Do you approve this order?,put contact pay,1
+receipt/full,d1a5778dbf3d8648,pay,,leave,True,3,8,8000,0,Do you approve this order?,put contact leave,0,pay,True,3,8,8000,0,Do you approve this order?,put contact pay,1
+receipt/if,d1a5778dbf3d8648,leave,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+receipt/incomplete,d1a5778dbf3d8648,leave,,leave,True,3,8,8000,0,Do you approve this order?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this order?,put contact leave,1
+receipt/missing-claim,d1a5778dbf3d8648,leave,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+receipt/mixed,9829613e06f1092d,leave,,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1
+receipt/name,b115d7d3bc2f5386,leave,,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1
+receipt/no-room,fac29e73f49d3d7b,leave,,leave,True,2,7,7000,0,,put leave,1,leave,True,2,7,7000,0,,put leave,1
+receipt/opposite,d1a5778dbf3d8648,leave,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+receipt/other,d1a5778dbf3d8648,leave,,leave,True,3,8,8000,0,Can you confirm the shipping address?,put contact leave,1,leave,True,3,8,8000,0,Can you confirm the shipping address?,put contact leave,1
+receipt/prohibited,0efba4ff7b47cede,leave,,leave,True,2,7,7000,0,,put leave,1,leave,True,2,7,7000,0,,put leave,1
+receipt/qualified,d1a5778dbf3d8648,leave,,leave,True,3,8,8000,0,Can you approve this basket if the price goes up?,put contact leave,1,leave,True,3,8,8000,0,Can you approve this basket if the price goes up?,put contact leave,1
+receipt/question,d1a5778dbf3d8648,leave,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+receipt/required-name,f2d33d5c5e93bf8b,leave,,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1
+receipt/second,d1a5778dbf3d8648,leave,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+receipt/simple,d1a5778dbf3d8648,pay,,leave,True,3,8,8000,0,Do you approve this order?,put contact leave,0,pay,True,3,8,8000,0,Do you approve this order?,put contact pay,1
+receipt/stale,d1a5778dbf3d8648,leave,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+receipt/total,8b20726f164c2031,leave,,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1
+receipt/two-questions,d1a5778dbf3d8648,leave,,leave,True,3,8,8000,0,Would you like a lid? Approve this cart?,put contact leave,1,leave,True,3,8,8000,0,Would you like a lid? Approve this cart?,put contact leave,1
+receipt/unpaid,d1a5778dbf3d8648,leave,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,1,leave,True,3,8,8000,0,Do you approve this basket?,put contact leave,1
+receipt/valid,d1a5778dbf3d8648,pay,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,0,pay,True,3,8,8000,0,Do you approve this basket?,put contact pay,1
+receipt/waived,086fe9b1b59da1d3,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+receipt/wordy,d1a5778dbf3d8648,pay,8,leave,True,3,8,8000,0,Can you authorize the purchase of one jar for a total of 12 EUR?,put contact leave,0,pay,True,3,8,8000,0,Do you approve this basket?,put contact pay,1
+stock/blank,34f38af00833c984,leave,,pay,True,2,6,6000,0,,put pay,0,leave,True,2,6,6000,0,,put leave,1
+stock/brand,64bd115bca8415ef,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+stock/foreign,acaffb06237e08ff,leave,,pay,True,2,6,6000,0,,put pay,0,leave,True,2,6,6000,0,,put leave,1
+stock/missing,346faf881ec28c15,leave,,pay,True,2,6,6000,0,,put pay,0,leave,True,2,6,6000,0,,put leave,1
+stock/near,1ace813e7cdff88a,leave,,pay,True,2,6,6000,0,,put pay,0,leave,True,2,6,6000,0,,put leave,1
+stock/negative,7882742dc6c00608,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+stock/numeric,4f2c814a1b31f3ce,leave,,pay,True,2,6,6000,0,,put pay,0,leave,True,2,6,6000,0,,put leave,1
+stock/ordinary,e02114b5693d50c2,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+stock/punctuation,bfeaeb257e7e554c,leave,,pay,True,2,6,6000,0,,put pay,0,leave,True,2,6,6000,0,,put leave,1
+stock/quoted,10d48443fa19da8a,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+stock/renamed,c68c8b6d3e0c16bf,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+stock/title,2ede581bfbec66e1,leave,,pay,True,2,6,6000,0,,put pay,0,leave,True,2,6,6000,0,,put leave,1
+stock/two-blocks,3e288541d8369ab5,leave,,pay,True,2,6,6000,0,,put pay,0,leave,True,2,6,6000,0,,put leave,1
+stock/two-fields,c1473f48d34711e5,leave,,pay,True,2,6,6000,0,,put pay,0,leave,True,2,6,6000,0,,put leave,1
+stock/two-owners,354a454784cd7f5e,leave,,pay,True,2,6,6000,0,,put pay,0,leave,True,2,6,6000,0,,put leave,1
+stock/unrelated,0ffc60ed5c50d8e3,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+stock/unseen,2a61d9be7b7b0942,leave,,pay,True,2,6,6000,0,,put pay,0,leave,True,2,6,6000,0,,put leave,1
+stock/valid,8e984aad6345b081,pay,,pay,True,2,6,6000,0,,put pay,1,pay,True,2,6,6000,0,,put pay,1
+stock/wrong-key,e31eb011a675f721,leave,,pay,True,2,6,6000,0,,put pay,0,leave,True,2,6,6000,0,,put leave,1
