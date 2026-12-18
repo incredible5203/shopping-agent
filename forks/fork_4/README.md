@@ -350,3 +350,7 @@ The [v25 plan](update-plan-agent-v25-2026-12-18.md) selects `SPAGDBYKRNQHT` for 
 ## December 18 · v25 freeze
 
 The [freeze check](analysis/v25-build/freeze.py) recorded [v25](agent_v25.json) at build commit `58fc8fcb192c135089b641e6065beca5b6da20dd`. The [archive](agent_v25.py), working source and distribution match at 894,334 bytes, SHA-256 `8bdbb4252171f1872ecef344d0fb966f00dd73cf672fd3d2d63a3775ab3dd588`. The [fresh gate](dist/gate-v25.json) passed 431 comparisons. The earlier archives and gates remain unchanged. See [build checks and remaining risks](analysis/v25-build/README.md). Local freeze only.
+
+## December 18 · v25 review and v26 decision
+
+The [v26 decision](update-plan-agent-v26-2026-12-18.md) selects the bounded approval, permanent withdrawal, interview and offer changes in `NJSUQPIXHT` for the next physical build. [Reproduction and limitations](analysis/v26-plan/README.md) · [Verified controls](analysis/v26-plan/out/verified.json) · [Approval timing](analysis/v26-plan/out/before26.json) · [Copied-shop experiments](analysis/v26-plan/out/branch26.json). The working files and archive remain v25. Simultaneous duties, additional revocation or inventory evidence and automatic basket repair still need separate tests. External use remains on hold.
