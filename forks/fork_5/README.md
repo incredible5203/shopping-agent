@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v12](agent_v12.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v12/README.md) · [Version record](agent_v12.json)
+**Frozen at [v13](agent_v13.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v13/README.md) · [Version record](agent_v13.json)
 
 | Provenance | Record |
 | --- | --- |
@@ -30,6 +30,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v10](agent_v10.py) · 2026-12-18 | `e4ed20c7c3f9eca699ef716888e512b060a004ff` · no added identity | 852,898 · `a440004065b50b7faa932db829fe39ca3614fa04133a2944739f34ad266703d7` | [Record](agent_v10.json) · [build](analysis/v10/gates.json) · [comparison](analysis/v10/audit.json) · [offline checks](analysis/v10/README.md) · [paid simulation, 279/540](analysis/v10-paid/README.md) | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v11](agent_v11.py) · 2026-12-18 | `bf2f03d599712c78cd681a3db5f99db3e5ef89da` · no added identity | 858,816 · `3dbcb459399a711f731e736d8b5aca4a39d209f490002487d5a825bd45fa627a` | [Record](agent_v11.json) · [build](analysis/v11/gates.json) · [comparison](analysis/v11/audit.json) · [offline checks](analysis/v11/README.md) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v12](agent_v12.py) · 2026-12-18 | `f93c9d528317a0f95f532a5eca620677fe00c9f6` · no added identity | 861,743 · `c6fb1f4a1736df9ee4b3a1426c406647f1aa4fbc087bdd6b945bf1de2fc57901` | [Record](agent_v12.json) · [build](analysis/v12/gates.json) · [comparison](analysis/v12/audit.json) · [offline checks](analysis/v12/README.md) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v13](agent_v13.py) · 2026-12-18 | `b72915e8882952d0207e3f675082a6d06b11347c` · no added identity | 866,701 · `10e8446d2eab65b2ac18cd942e949a9884d69b1f73780951f25c14532809b5a4` | [Record](agent_v13.json) · [build](analysis/v13/gates.json) · [comparison](analysis/v13/audit.json) · [offline checks](analysis/v13/README.md) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -273,3 +274,11 @@ The 3,350 paired histories reproduce the selected outcomes. All 126 previously v
 [Decision, dependencies and rollback](update-plan-agent-v13-Codex-2026-12-18.md) · [Investigation](analysis/v13-plan/README.md) · [3,559 paired histories](analysis/v13-plan/effects.csv) · [First blocking returns](analysis/v13-plan/traces.json.xz) · [Historical projections](analysis/v13-plan/projection.json)
 
 The next development scope reconciles budget, question and live currency checks before extending verified total questions. The selected trial prevents all 12 conflicting payments seen on v12 in 33 additional [currency controls](analysis/v13-plan/spacing.json.xz). Product changes cover missing material evidence, explicit exclusions and two narrow corrections to edit advice. The selected trial preserves 129 verified purchases and recovers six more in 216 field cases. Twelve feasible refusals remain. Fourteen of 137 prior questions qualify for simplification in fixed states. One additional synthetic order reaches unresolved settlement. Release remains on hold. The v12 freeze is unchanged. This review created no v13 artifact, paid run or submission.
+
+## Frozen v13 · 2026-12-18
+
+[Version file](agent_v13.py) · [Manifest](agent_v13.json) · [Implementation, evidence and limits](analysis/v13/README.md) · [Gates](analysis/v13/gates.json) · [Behavior](analysis/v13/behavior.json) · [Additional material cases](analysis/v13/exclusions.json.xz)
+
+The build checks agreement between budget, basket, consent wording and live offer currency. It extends verified approval questions, checks material evidence per listing and permits a narrow correction to stale edit advice. A new counterexample led to one refinement of the planned exclusion check. An unknown or mixed material cannot establish an alternative to a prohibited material. All 18 supported choices in 74 additional histories survive and all 56 disputed choices stop.
+
+The distribution reproduces the 3,559 primary pairs. It retains 129 verified purchases in the property cases and recovers six. Twelve feasible refusals remain. All 12 wrong-unit payments in 33 additional currency controls stop. One separate case reaches uncertain settlement and stays unresolved without a repeat attempt. The 14 eligible rewrites among 137 historical proposals do not establish later outcomes. Release remains on hold. There was no v13 paid evaluation or submission.
