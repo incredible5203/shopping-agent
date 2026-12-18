@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** The [v44 review](analysis/v45-plan/review-agent-v44-Codex.md)
+follows speaker attribution, cancellation, cart revisions and product choice
+through checkout. The [v45 decision](update-plan-agent-v45-Codex-2026-12-18.md)
+selects three reply changes and a reversible layout reduction. The
+[verification guide](analysis/v45-plan/README.md) records remaining failures,
+contact costs and rejected changes. The installed version remains v44.
+
 **December 18, 2026.** [Frozen v44](freeze-agent-v44-Codex-2026-12-18.md)
 matches the [verified implementation](build-log-agent-v44-Codex.md).
 The [independent basket comparison](analysis/v44-build/README.md) rose from
