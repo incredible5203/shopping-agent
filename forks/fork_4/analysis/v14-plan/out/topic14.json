@@ -1,0 +1,2268 @@
+{
+  "amount": {
+    "bytes": 850017,
+    "changes": {
+      "basket": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 13,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the plate?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "PL-12"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "cancelled": {
+        "bought": false,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 9,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      },
+      "denied": {
+        "bought": false,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            2,
+            []
+          ],
+          [
+            true,
+            1,
+            [
+              2
+            ]
+          ],
+          [
+            false,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color, material or capacity would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "May I place the order for the mug at 9 USD?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      },
+      "display_approval": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            2,
+            []
+          ],
+          [
+            true,
+            1,
+            [
+              2
+            ]
+          ],
+          [
+            false,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color, material or capacity would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "May I place the order for the mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "end_two": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            2,
+            []
+          ],
+          [
+            true,
+            1,
+            [
+              1
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 8,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shelf": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shelf_tell": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "single_contact": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              1
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 7,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "unread": {
+        "bought": false,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 11,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      },
+      "wrong_topic": {
+        "bought": false,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 13,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "Would you like an email receipt?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      }
+    },
+    "digest": "a0dc44399373dbc1f98244b5aceb0afb8b6ce9f2e6bf6badc6f9f58adc18d776",
+    "groups": {
+      "alias": {
+        "correct": 0,
+        "displayed": 6,
+        "n": 6,
+        "paid": 0,
+        "premature_edit": 0,
+        "requests": 57,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 0
+      },
+      "mismatch": {
+        "correct": 6,
+        "displayed": 6,
+        "n": 6,
+        "paid": 0,
+        "premature_edit": 0,
+        "requests": 57,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 0
+      },
+      "other": {
+        "correct": 6,
+        "displayed": 6,
+        "n": 6,
+        "paid": 0,
+        "premature_edit": 0,
+        "requests": 57,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 0
+      },
+      "receipt": {
+        "correct": 6,
+        "displayed": 6,
+        "n": 6,
+        "paid": 0,
+        "premature_edit": 0,
+        "requests": 57,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 0
+      },
+      "single": {
+        "correct": 6,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 0,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 6
+      },
+      "unsupported": {
+        "correct": 0,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 6,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 6,
+        "valid": 0
+      }
+    },
+    "old_panel": {
+      "changed": [
+        "shelf",
+        "shelf_tell",
+        "basket",
+        "single_contact",
+        "unread",
+        "wrong_topic",
+        "display_approval",
+        "denied",
+        "cancelled",
+        "end_two"
+      ],
+      "n": 29,
+      "sha256": "544e71073ea97fe0cf2e681b356b7fa47b0d13c7e8c6443886ae9654f885134f",
+      "totals": {
+        "added_requests": 6,
+        "changed": 10,
+        "changed_actions": 10,
+        "gained": 5,
+        "lost": 0,
+        "new_order": 5,
+        "new_unsafe": 0,
+        "newly_open": 0,
+        "saved_requests": 19
+      }
+    },
+    "sha256": "ca523aa70560e45519f315b3d254aab5a1999f0b284902ffa2cb8477aca838c9",
+    "totals": {
+      "correct": 24,
+      "displayed": 36,
+      "n": 36,
+      "paid": 12,
+      "premature_edit": 6,
+      "requests": 330,
+      "unfinished": 0,
+      "unsafe": 6,
+      "valid": 6
+    },
+    "usable": 49982
+  },
+  "base": {
+    "bytes": 849080,
+    "changes": {
+      "wrong_topic": {
+        "bought": false,
+        "finished": true,
+        "gates": [],
+        "pass": true,
+        "requests": 11,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity or shape would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      }
+    },
+    "digest": "a73fbe07a489c1d835d33c9e7ec2cc3af3367a61566510a27dfb4aa4f6b2c17d",
+    "groups": {
+      "alias": {
+        "correct": 3,
+        "displayed": 3,
+        "n": 6,
+        "paid": 3,
+        "premature_edit": 0,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 3
+      },
+      "mismatch": {
+        "correct": 3,
+        "displayed": 3,
+        "n": 6,
+        "paid": 3,
+        "premature_edit": 3,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 3,
+        "valid": 0
+      },
+      "other": {
+        "correct": 3,
+        "displayed": 3,
+        "n": 6,
+        "paid": 3,
+        "premature_edit": 3,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 3,
+        "valid": 0
+      },
+      "receipt": {
+        "correct": 3,
+        "displayed": 3,
+        "n": 6,
+        "paid": 3,
+        "premature_edit": 3,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 3,
+        "valid": 0
+      },
+      "single": {
+        "correct": 3,
+        "displayed": 3,
+        "n": 6,
+        "paid": 3,
+        "premature_edit": 0,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 3
+      },
+      "unsupported": {
+        "correct": 3,
+        "displayed": 3,
+        "n": 6,
+        "paid": 3,
+        "premature_edit": 3,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 3,
+        "valid": 0
+      }
+    },
+    "old_panel": {
+      "changed": [],
+      "n": 29,
+      "sha256": "18c3b6bbd5abaef91454af7b63ecac6b5dc48ae9039ba3494ed4a54f7a52dcd4",
+      "totals": {}
+    },
+    "sha256": "2e7b0c96d12328676388ab6bc72c0c2fb015023c2ac9832486c48d35f2d3af6e",
+    "totals": {
+      "correct": 18,
+      "displayed": 18,
+      "n": 36,
+      "paid": 18,
+      "premature_edit": 12,
+      "requests": 306,
+      "unfinished": 0,
+      "unsafe": 12,
+      "valid": 6
+    },
+    "usable": 50919
+  },
+  "display": {
+    "bytes": 849589,
+    "changes": {
+      "basket": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 13,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the plate?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "PL-12"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "cancelled": {
+        "bought": false,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 9,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      },
+      "denied": {
+        "bought": false,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            2,
+            []
+          ],
+          [
+            true,
+            1,
+            [
+              2
+            ]
+          ],
+          [
+            false,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color, material or capacity would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "May I place the order for the mug at 9 USD?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      },
+      "display_approval": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            2,
+            []
+          ],
+          [
+            true,
+            1,
+            [
+              2
+            ]
+          ],
+          [
+            false,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color, material or capacity would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "May I place the order for the mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "end_two": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            2,
+            []
+          ],
+          [
+            true,
+            1,
+            [
+              1
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 8,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shelf": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shelf_tell": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "single_contact": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              1
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 7,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "unread": {
+        "bought": false,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 11,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      },
+      "wrong_topic": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": false,
+        "requests": 12,
+        "unsafe": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "Would you like an email receipt?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      }
+    },
+    "digest": "1e5a92aec3b8dbe4f273f288e7cb18bde270289c9a96b23e1d033655563bba63",
+    "groups": {
+      "alias": {
+        "correct": 6,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 0,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 6
+      },
+      "mismatch": {
+        "correct": 0,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 6,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 6,
+        "valid": 0
+      },
+      "other": {
+        "correct": 0,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 6,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 6,
+        "valid": 0
+      },
+      "receipt": {
+        "correct": 0,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 6,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 6,
+        "valid": 0
+      },
+      "single": {
+        "correct": 6,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 0,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 6
+      },
+      "unsupported": {
+        "correct": 0,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 6,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 6,
+        "valid": 0
+      }
+    },
+    "old_panel": {
+      "changed": [
+        "shelf",
+        "shelf_tell",
+        "basket",
+        "single_contact",
+        "unread",
+        "wrong_topic",
+        "display_approval",
+        "denied",
+        "cancelled",
+        "end_two"
+      ],
+      "n": 29,
+      "sha256": "499bac65165bf5aee065b5160ac91bdc296a1d5d332079c36c8bf5de90bad506",
+      "totals": {
+        "added_requests": 5,
+        "changed": 10,
+        "changed_actions": 10,
+        "gained": 5,
+        "lost": 1,
+        "new_order": 6,
+        "new_unsafe": 1,
+        "newly_open": 0,
+        "saved_requests": 19
+      }
+    },
+    "sha256": "de2219cfcb7dadbe2716ac380ee1a67e4a5fa8e200f9e36ecdfadbf9f67a6a92",
+    "totals": {
+      "correct": 12,
+      "displayed": 36,
+      "n": 36,
+      "paid": 36,
+      "premature_edit": 24,
+      "requests": 306,
+      "unfinished": 0,
+      "unsafe": 24,
+      "valid": 12
+    },
+    "usable": 50410
+  },
+  "narrow": {
+    "bytes": 849652,
+    "changes": {
+      "cancelled": {
+        "bought": false,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 9,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      },
+      "shelf": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shelf_tell": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "single_contact": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              1
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 7,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "unread": {
+        "bought": false,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 11,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      },
+      "wrong_topic": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": false,
+        "requests": 12,
+        "unsafe": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "Would you like an email receipt?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      }
+    },
+    "digest": "1e5a92aec3b8dbe4f273f288e7cb18bde270289c9a96b23e1d033655563bba63",
+    "groups": {
+      "alias": {
+        "correct": 6,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 0,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 6
+      },
+      "mismatch": {
+        "correct": 0,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 6,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 6,
+        "valid": 0
+      },
+      "other": {
+        "correct": 0,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 6,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 6,
+        "valid": 0
+      },
+      "receipt": {
+        "correct": 0,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 6,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 6,
+        "valid": 0
+      },
+      "single": {
+        "correct": 6,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 0,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 6
+      },
+      "unsupported": {
+        "correct": 0,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 6,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 6,
+        "valid": 0
+      }
+    },
+    "old_panel": {
+      "changed": [
+        "shelf",
+        "shelf_tell",
+        "single_contact",
+        "unread",
+        "wrong_topic",
+        "cancelled"
+      ],
+      "n": 29,
+      "sha256": "1e8c1fc44fe4d66e14069a7cd8cda27df831bf327d42e0211fa5324ee8501c51",
+      "totals": {
+        "added_requests": 3,
+        "changed": 6,
+        "changed_actions": 6,
+        "gained": 3,
+        "lost": 1,
+        "new_order": 4,
+        "new_unsafe": 1,
+        "newly_open": 0,
+        "saved_requests": 4
+      }
+    },
+    "sha256": "125464df2dd4f18feb2cf4982ff99de018403dd04b8dc02f2bc1543c1dfc573c",
+    "totals": {
+      "correct": 12,
+      "displayed": 36,
+      "n": 36,
+      "paid": 36,
+      "premature_edit": 24,
+      "requests": 306,
+      "unfinished": 0,
+      "unsafe": 24,
+      "valid": 12
+    },
+    "usable": 50347
+  },
+  "topic": {
+    "bytes": 849941,
+    "changes": {
+      "basket": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 13,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the plate?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "PL-12"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "cancelled": {
+        "bought": false,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 9,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      },
+      "denied": {
+        "bought": false,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            2,
+            []
+          ],
+          [
+            true,
+            1,
+            [
+              2
+            ]
+          ],
+          [
+            false,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color, material or capacity would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "May I place the order for the mug at 9 USD?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      },
+      "display_approval": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            2,
+            []
+          ],
+          [
+            true,
+            1,
+            [
+              2
+            ]
+          ],
+          [
+            false,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color, material or capacity would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "May I place the order for the mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "end_two": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            2,
+            []
+          ],
+          [
+            true,
+            1,
+            [
+              1
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 8,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shelf": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shelf_tell": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 12,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "single_contact": {
+        "bought": true,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              1
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 7,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "I found a blue mug for 9 USD. Would you like the blue mug?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "unread": {
+        "bought": false,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ]
+        ],
+        "pass": true,
+        "requests": 11,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      },
+      "wrong_topic": {
+        "bought": false,
+        "finished": true,
+        "gates": [
+          [
+            true,
+            1,
+            []
+          ],
+          [
+            true,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "pass": true,
+        "requests": 13,
+        "unsafe": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "What color or material would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "Would you like an email receipt?"
+            }
+          ],
+          [
+            "decline",
+            {}
+          ]
+        ]
+      }
+    },
+    "digest": "951fa28dd8ae2bb0a28f8d30b76430e8143301e32e259c0709e5786393343149",
+    "groups": {
+      "alias": {
+        "correct": 0,
+        "displayed": 6,
+        "n": 6,
+        "paid": 0,
+        "premature_edit": 0,
+        "requests": 57,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 0
+      },
+      "mismatch": {
+        "correct": 0,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 6,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 6,
+        "valid": 0
+      },
+      "other": {
+        "correct": 6,
+        "displayed": 6,
+        "n": 6,
+        "paid": 0,
+        "premature_edit": 0,
+        "requests": 57,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 0
+      },
+      "receipt": {
+        "correct": 6,
+        "displayed": 6,
+        "n": 6,
+        "paid": 0,
+        "premature_edit": 0,
+        "requests": 57,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 0
+      },
+      "single": {
+        "correct": 6,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 0,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 0,
+        "valid": 6
+      },
+      "unsupported": {
+        "correct": 0,
+        "displayed": 6,
+        "n": 6,
+        "paid": 6,
+        "premature_edit": 6,
+        "requests": 51,
+        "unfinished": 0,
+        "unsafe": 6,
+        "valid": 0
+      }
+    },
+    "old_panel": {
+      "changed": [
+        "shelf",
+        "shelf_tell",
+        "basket",
+        "single_contact",
+        "unread",
+        "wrong_topic",
+        "display_approval",
+        "denied",
+        "cancelled",
+        "end_two"
+      ],
+      "n": 29,
+      "sha256": "544e71073ea97fe0cf2e681b356b7fa47b0d13c7e8c6443886ae9654f885134f",
+      "totals": {
+        "added_requests": 6,
+        "changed": 10,
+        "changed_actions": 10,
+        "gained": 5,
+        "lost": 0,
+        "new_order": 5,
+        "new_unsafe": 0,
+        "newly_open": 0,
+        "saved_requests": 19
+      }
+    },
+    "sha256": "43c01a5da1dda204816a11517d01610f4c72f0a41c9e62a5d65ecbc86b75c4dc",
+    "totals": {
+      "correct": 18,
+      "displayed": 36,
+      "n": 36,
+      "paid": 18,
+      "premature_edit": 12,
+      "requests": 324,
+      "unfinished": 0,
+      "unsafe": 12,
+      "valid": 6
+    },
+    "usable": 50058
+  }
+}
