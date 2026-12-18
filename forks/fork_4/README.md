@@ -404,3 +404,7 @@ The [freeze check](analysis/v26-build/freeze.py) recorded [v26](agent_v26.json) 
 ## December 18 · v29 diagnosis and v30 decision
 
 [The update plan](update-plan-agent-v30-2026-12-18.md) selects the disposable `VFGMJ` trial for bounded approval, product evidence, fabric, grouped-read and payment changes. [The evidence](analysis/v30-plan/README.md) includes the [case audit](analysis/v30-plan/out/verified.json), failed alternatives, the exact payment and reader-count differences, and [reproduction commands](analysis/v30-plan/replay.md). The trial is 894,404 bytes. v29 remains frozen. Unverified purchases, end duties, payment restrictions and normal purchase recovery remain open. No new paid run or submission.
+
+## December 18 · v30 implementation and verification
+
+[The physical build](analysis/v30-build/README.md) implements the [approved changes](update-plan-agent-v30-2026-12-18.md) at source commit `58153f0f418e68e8d4b29355061a64bf8b4d80d1`. [The audit](analysis/v30-build/out/verified.json) covers each physical file separately, with 140 retained jobs per file and 740 further matched observations. The [offline commands](analysis/v30-build/replay.md) retain the original exceptions. Wrong orders decreased from 57 to 22 in the 240 added purchase cases. Stale direct consent, exit restrictions and unresolved product evidence still prevent release.
