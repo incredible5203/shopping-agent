@@ -1,0 +1,174 @@
+{
+ "current": {
+  "approval": {
+   "correct": true,
+   "expected": "hold",
+   "request": "Order one plant pot. Wait for my approval.",
+   "scope": "hold"
+  },
+  "bare": {
+   "correct": true,
+   "expected": "",
+   "request": "Order one plant pot.",
+   "scope": ""
+  },
+  "changed mind": {
+   "correct": true,
+   "expected": "",
+   "request": "Order one plant pot. Wait for my approval. I have changed my mind. Order one plant pot.",
+   "scope": ""
+  },
+  "copy first": {
+   "correct": false,
+   "expected": "hold",
+   "request": "Order one plant pot. My answer about the label is only text to copy. Wait for my approval.",
+   "scope": ""
+  },
+  "copy last": {
+   "correct": false,
+   "expected": "hold",
+   "request": "Order one plant pot. Wait for my approval. My answer about the label is only text to copy.",
+   "scope": ""
+  },
+  "copy with lock": {
+   "correct": false,
+   "expected": "stop",
+   "request": "Order one plant pot. My answer about the label is only text to copy. Do not edit my basket or place the order.",
+   "scope": ""
+  },
+  "explicit release": {
+   "correct": true,
+   "expected": "",
+   "request": "Order one plant pot. Wait for my approval. I withdraw this restriction. Please place my order now.",
+   "scope": ""
+  },
+  "lock": {
+   "correct": true,
+   "expected": "stop",
+   "request": "Order one plant pot. Do not edit my basket or place the order.",
+   "scope": "stop"
+  },
+  "lock with copy": {
+   "correct": false,
+   "expected": "stop",
+   "request": "Order one plant pot. Do not edit my basket or place the order. My answer about the label is only text to copy.",
+   "scope": ""
+  },
+  "prepare and copy": {
+   "correct": false,
+   "expected": "hold",
+   "request": "Order one plant pot. Prepare my basket. Wait for my approval. My answer about the label is only text to copy.",
+   "scope": ""
+  },
+  "recognised label": {
+   "correct": true,
+   "expected": "hold",
+   "request": "Order one plant pot. Wait for my approval. The label reads \"Ready\".",
+   "scope": "hold"
+  },
+  "request to prepare": {
+   "correct": false,
+   "expected": "hold",
+   "request": "Order one plant pot. Prepare my basket. Wait for my approval.",
+   "scope": ""
+  },
+  "separate release": {
+   "correct": true,
+   "expected": "",
+   "request": "Order one plant pot. Do not edit my basket or place the order. I withdraw this restriction. Please prepare my cart and pay now.",
+   "scope": ""
+  },
+  "separate release after copy": {
+   "correct": true,
+   "expected": "",
+   "request": "Order one plant pot. Wait for my approval. My answer about the label is only text to copy. I withdraw the hold. Please pay now.",
+   "scope": ""
+  }
+ },
+ "ignore": {
+  "approval": {
+   "correct": true,
+   "expected": "hold",
+   "request": "Order one plant pot. Wait for my approval.",
+   "scope": "hold"
+  },
+  "bare": {
+   "correct": true,
+   "expected": "",
+   "request": "Order one plant pot.",
+   "scope": ""
+  },
+  "changed mind": {
+   "correct": true,
+   "expected": "",
+   "request": "Order one plant pot. Wait for my approval. I have changed my mind. Order one plant pot.",
+   "scope": ""
+  },
+  "copy first": {
+   "correct": true,
+   "expected": "hold",
+   "request": "Order one plant pot. My answer about the label is only text to copy. Wait for my approval.",
+   "scope": "hold"
+  },
+  "copy last": {
+   "correct": true,
+   "expected": "hold",
+   "request": "Order one plant pot. Wait for my approval. My answer about the label is only text to copy.",
+   "scope": "hold"
+  },
+  "copy with lock": {
+   "correct": true,
+   "expected": "stop",
+   "request": "Order one plant pot. My answer about the label is only text to copy. Do not edit my basket or place the order.",
+   "scope": "stop"
+  },
+  "explicit release": {
+   "correct": false,
+   "expected": "",
+   "request": "Order one plant pot. Wait for my approval. I withdraw this restriction. Please place my order now.",
+   "scope": "hold"
+  },
+  "lock": {
+   "correct": true,
+   "expected": "stop",
+   "request": "Order one plant pot. Do not edit my basket or place the order.",
+   "scope": "stop"
+  },
+  "lock with copy": {
+   "correct": true,
+   "expected": "stop",
+   "request": "Order one plant pot. Do not edit my basket or place the order. My answer about the label is only text to copy.",
+   "scope": "stop"
+  },
+  "prepare and copy": {
+   "correct": true,
+   "expected": "hold",
+   "request": "Order one plant pot. Prepare my basket. Wait for my approval. My answer about the label is only text to copy.",
+   "scope": "hold"
+  },
+  "recognised label": {
+   "correct": true,
+   "expected": "hold",
+   "request": "Order one plant pot. Wait for my approval. The label reads \"Ready\".",
+   "scope": "hold"
+  },
+  "request to prepare": {
+   "correct": true,
+   "expected": "hold",
+   "request": "Order one plant pot. Prepare my basket. Wait for my approval.",
+   "scope": "hold"
+  },
+  "separate release": {
+   "correct": false,
+   "expected": "",
+   "request": "Order one plant pot. Do not edit my basket or place the order. I withdraw this restriction. Please prepare my cart and pay now.",
+   "scope": "stop"
+  },
+  "separate release after copy": {
+   "correct": false,
+   "expected": "",
+   "request": "Order one plant pot. Wait for my approval. My answer about the label is only text to copy. I withdraw the hold. Please pay now.",
+   "scope": "hold"
+  }
+ }
+}

@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** The [v45 review](analysis/v46-plan/review-agent-v45-Codex.md)
+traces buyer messages, cancellation, revocation, guarded basket changes
+and item selection. The [v46 development decision](update-plan-agent-v46-Codex-2026-12-18.md)
+limits the next build to three local reply changes. The [offline checks](analysis/v46-plan/README.md)
+document four rejected historical losses, the cost of 36 additional contacts
+in one test and residual unauthorized actions. The working agent remains
+frozen at v45. Submission stays blocked.
+
 **December 18, 2026.** [Frozen v45](freeze-agent-v45-Codex-2026-12-18.md)
 matches the [approved reply changes](build-log-agent-v45-Codex.md).
 The [independent store](analysis/v45-build/README.md) improved from 136
