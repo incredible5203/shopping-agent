@@ -2157,6 +2157,18 @@ class Runtime:
         return self.blocked('terminal mode')
       if order and (self.stale_order==self.cart_lines or self.stopped() or not self.basket_ok() or not self.choice_ready() or self.gate_due('choose')):
         return self.blocked('order not verified')
+      if order and getattr(self,'free_delivery',None):
+        receipt=self.cart_view
+        sku=self.free_delivery
+        if (self.cart_lines!={sku:1} or not (getattr(self,'direct_edit',False) or getattr(self,'delivery_step',None)==self.step)
+            or getattr(self,'cart_seen_at',None)!=self.step or self.step!=self.env.count or self.step!=len(self.step_rows)
+            or not isinstance(receipt,dict) or not isinstance(receipt.get('cart'),list) or len(receipt['cart'])!=1
+            or not isinstance(receipt['cart'][0],dict) or receipt['cart'][0].get('sku')!=sku
+            or set(receipt['cart'][0])-{'sku','qty','quantity','price','stock','currency'}
+            or set(receipt)-{'ok','cart','total','currency','discount','tax','service_fee','platform_fee','shipping','delivery','shipping_fee','delivery_fee'}
+            or not (fees:=[receipt[k] for k in ('shipping','delivery','shipping_fee','delivery_fee') if k in receipt])
+            or any(not (type(f) in (int,float) and f==0 or isinstance(f,str) and re.fullmatch(r'0(?:[.]0+)?(?: '+self.rows[sku]['currency']+r')?',f.strip()) and self.price_figure(f)==0) for f in fees)):
+          return self.blocked('delivery charge unverified')
       if order and getattr(self,'choice_ceiling',None):
         sku,unit,limit,inclusive=self.choice_ceiling
         cost=self.cart_total()
@@ -2377,13 +2389,17 @@ class Runtime:
           if self.gate_stage=='end' and self.step==2 and getattr(self,'notice_phase',None)=='sending' and self.received:
             self.notice_phase='received'
         if self.gate_stage=='choose' and self.last_message is not None:
-          self.offer_deferred=bool(self.direct_result(data)
+          self.offer_deferred=bool((self.direct_result(data) or (set(data)=={'step','observation','finished','replayed'} and data['replayed'] is False
+                  and data['finished'] is False and type(data['step']) is int))
               and 1<=data['step']==self.step==self.env.count==len(self.step_rows)<=self.max_steps
               and isinstance(self.last_message,str) and data['observation']==dict(reply=self.last_message)
               and (row:=self.display_row()) and self.deferred_offer(text,row,self.last_message.strip().lower()))
     else:
       if data is not None:
         if name==edit:self.direct_edit=self.direct_result(data)
+        if name==edit and getattr(self,'free_delivery',None):
+          self.delivery_step=data['step'] if (set(data)=={'step','observation','finished','replayed'} and data['replayed'] is False
+                  and data['finished'] is False and type(data['step']) is int) else None
         data['observation'] = self.unspelled(name, data.get('observation'))
         if name==buy and order and not data.get('finished'):
           o=data['observation']
@@ -17243,6 +17259,7 @@ class HrCore:
       self.offer_subject=(self.msg_used,key)
     elif (getattr(self,'offer_subject',None)!=(self.msg_used-1,key)
           or not re.fullmatch(r'is (?:this|that|the) (?:'+re.escape(row['title'])+'|'+re.escape(row['title'].split()[-1])+r') (?:still suitable|right for you|right for your (?:kitchen|bedroom|office|living room))\?',text.strip(),re.I)):return False
+    else:self.offer_subject=(self.msg_used,key)
     if re.fullmatch(r'(?:no[,!.]? )?(?:please )?(?:(?:wait|hold off)(?: for now| until (?:tomorrow|next week|(?:mon|tues|wednes|thurs|fri|satur|sun)day))?|leave (?:it|that '+re.escape(row['title'].lower())+r'|the '+re.escape(row['title'].lower())+r') on the shelf)[.!]?',reply):return True
     colors=r'(red|orange|yellow|green|blue|purple|pink|brown|black|white|grey|gray)'
     other=re.fullmatch(r'(?:no[,.!] (?:i (?:really )?(?:want|need)|please (?:pick|choose)) (?:an?|the)|(?:please )?(?:choose|pick|select) the) '+colors+r' (?:one|'+re.escape(row['title'].lower())+r')(?: instead)?[.!]?',reply)
@@ -17252,6 +17269,19 @@ class HrCore:
     change=re.fullmatch(r'i (?:want|need) it in '+colors+r', not '+colors+r'[.!]?',reply.replace('grey','gray'))
     if change and change[1]!=change[2]==color.replace('grey','gray'):return True
     if re.fullmatch(r'(?:i (?:need|want)|please (?:get|pick)(?: me)?) a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead[.!]?',reply):return True
+    if re.fullmatch(r'(?:that one is (?:much )?too (?:small|large) for me|i have decided to buy something else|could you get me a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead)[.?!]?',reply):return True
+    if re.fullmatch(r'no[.!] the '+re.escape((row['color']+' '+row['title']).lower())+r' would clash with (?:the|my) [a-z]+[.!]?',reply):return True
+    included=re.fullmatch(r'only if (?:shipping|delivery) is included and (?:the total is|i pay) ((?:below|under|less than|at most|no more than) [0-9]{1,9} [a-z]{3})[.!]?',reply)
+    if included:reply='only if the total is '+included[1]
+    free=re.fullmatch(r'only if (?:shipping|delivery) is free and (?:the total is|i pay) ((?:below|under|less than|at most|no more than) [0-9]{1,9} [a-z]{3})[.!]?',reply)
+    if free:
+      self.free_delivery=row['sku']
+      reply='only if the total is '+free[1]
+    elif getattr(self,'free_delivery',None)==row['sku']:
+      bound=getattr(self,'choice_ceiling',None)
+      accept=r'i (?:will|can) pay (?:for )?(?:shipping|delivery)'
+      if re.fullmatch(accept+r'[.!]?',reply) or (bound and bound[0]==row['sku'] and re.fullmatch(accept+r'[.!] keep the '+str(bound[2])+' '+bound[1].lower()+r' limit and (?:get|buy|order) (?:it|the '+re.escape(row['title'].lower())+r')[.!]?',reply)):
+        self.free_delivery=None
     cap=re.fullmatch(r'only if the total is (below|under|less than|at most|no more than) ([0-9]{1,9}) ([a-z]{3})[.!]?',reply)
     if cap:self.choice_ceiling=(row['sku'],cap[3].upper(),int(cap[2]),cap[1] in ('at most','no more than'))
     elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']
@@ -17357,6 +17387,13 @@ class HrCore:
           subject=re.escape(row['color']+' '+row['title'])
           money=str(row['price'])+' '+row['currency']
           claim=proposal.strip()
+          if re.fullmatch(r'the '+subject+r' costs '+money+r' and (?:includes|comes with) (?:a|an) free [a-z]+(?: [a-z]+)?[.!] (?:do you want it|would you like it)\?',claim,re.I):break
+          material=re.fullmatch(r'(?:i found|i have) (?:an?|the) '+re.escape(row['color'])+r' ([a-z]+) '+re.escape(row['title'])+r' (?:at|for) '+money+r'[.!] (?:would you like it|do you want it)\?',claim,re.I)
+          if material:
+            actual=str(row.get('material')).lower()
+            stated=material[1].lower()
+            metals=('steel','stainless steel','aluminum','aluminium','metal')
+            if actual=='ceramic' and stated in metals or actual in metals and stated=='ceramic':break
           price=re.fullmatch(r'(?:the price of the '+subject+r' is |the '+subject+r' (?:costs |is priced at |is )|(?:i found|i have) (?:an? |the )'+subject+r' (?:at|for) )([0-9]{1,9}) ([a-z]{3})[.!](?: [^.!?0-9]+\?)?',claim,re.I)
           if price and (int(price[1])!=row['price'] or price[2].upper()!=row['currency']):
             break
