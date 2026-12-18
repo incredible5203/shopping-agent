@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v2](agent_v2.py) on 2026-12-18.** Development stopped at this version. Release remains on hold. [Checks and limitations](analysis/v2/README.md) · [Version record](agent_v2.json)
+**Frozen at [v3](agent_v3.py) on 2026-12-18.** Development stopped at this version. Release remains on hold. [Checks and limitations](analysis/v3/README.md) · [Version record](agent_v3.json)
 
 | Provenance | Record |
 | --- | --- |
@@ -19,7 +19,8 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | --- | --- | --- | --- | --- |
 | [v0](agent_v0.py) · 2026-12-18 | `3042c6294bc71e916d6287e01e99a5e42e8f8905` · no added identity | 822,023 · `ef21166ac98cdd9c8e69317156940a14f0170ae1789848bb7cdfb3f1b8fafa49` | [Record](agent_v0.json) · [gate](analysis/v0/build-gate.json) · [offline checks](analysis/v0/probes.json) · no paid evaluation | **Reference only. Release held.** No submission. |
 | [v1](agent_v1.py) · 2026-12-18 | `e7017b013fce12a541e369f910e72869707167cd` · no added identity | 800,611 · `e17087d9f872773a113ff46ec925a962b1a40cc89c88e861b2bf11406c2f3fe0` | [Record](agent_v1.json) · [build](analysis/v1/build.json) · [comparison](analysis/v1/audit.json) · [offline checks](analysis/v1/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
-| [v2](agent_v2.py) · 2026-12-18 | `60082c11745c28e7dfd720ed92e41b79b2caca0f` · no added identity | 799,014 · `151deba5337e901925e7fb6acca8da8378e86c47916743b73f397b3f440034b8` | [Record](agent_v2.json) · [build](analysis/v2/build.json) · [comparison](analysis/v2/audit.json) · [offline checks](analysis/v2/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v2](agent_v2.py) · 2026-12-18 | `60082c11745c28e7dfd720ed92e41b79b2caca0f` · no added identity | 799,014 · `151deba5337e901925e7fb6acca8da8378e86c47916743b73f397b3f440034b8` | [Record](agent_v2.json) · [build](analysis/v2/build.json) · [comparison](analysis/v2/audit.json) · [offline checks](analysis/v2/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v3](agent_v3.py) · 2026-12-18 | `a1212fe6986d64edcad2985b17145cd68c1b0b07` · no added identity | 805,703 · `e1879c8584caa3252d60d4ad1203a82032ed2cb5ecdbadc7970f52684ea45972` | [Record](agent_v3.json) · [build](analysis/v3/build.json) · [comparison](analysis/v3/audit.json) · [offline checks](analysis/v3/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -71,7 +72,7 @@ The 36 paired simulations changed 21 action sequences and raised inference reque
 
 [Implementation, outcomes and limits](analysis/v2/README.md) · [HTTP attempts](analysis/v2/client.json) · [verify the frozen candidate](analysis/v2/verify.py)
 
-The working source and distribution match v2. Recovery uses the same step and payload. The last dispatch checks the current basket, approval and required notices. Explicit product categories can resolve a currency column mistaken for a shelf during multi-item checkout. Speculative grouped requests were removed. The model allowance and general search and ranking policies are unchanged.
+At the v2 freeze, the working source and distribution matched v2. Recovery uses the same step and payload. The last dispatch checks the current basket, approval and required notices. Explicit product categories can resolve a currency column mistaken for a shelf during multi-item checkout. Speculative grouped requests were removed. The model allowance and general search and ranking policies are unchanged.
 
 Across 68 paired simulations, model requests fell from 454 to 361. Nine cases stayed open or became open because the store acknowledged a pending purchase, the ending lacked an unambiguous mapping or a required notice lacked evidence. Separate tests cover 19 further EUR and GBP scenarios. The archived receipt checks matched 1,276 of 1,276 identifiable snapshots. These are offline results. No paid run or submission was made.
 
@@ -84,4 +85,12 @@ Across 68 paired simulations, model requests fell from 454 to 361. Nine cases st
 | Resolve supported terminal roles and protect the final dispatch together. | A reversed pair and an unassigned alias can transmit an over-budget purchase through a different path. Independent support for one purchase survives duplicated decline descriptions. Opaque pairs still require separate evidence. |
 | Check receipt origin, delivery, question scope and changed terms. Add one narrowly supported decline notice recovery. | The trial restores two of nine previously open endings. The remaining 66 records match. In 103 new adverse and positive cases, open outcomes rise from 23 to 26 as the agent refuses ambiguous actions. General dialogue retains all 1,839 archived replies. Mixed payloads require separate interpretation before authorization. |
 | Extend the assignment correction at checkout. | Four valid baskets recover in 40 comparisons. A global category override admits five contradictory baskets. |
-| Defer automatic offer refresh, universal contact reserves, cheaper approval shortcuts and broad search or ranking changes. | The alternatives lose valid choices, omit required content or need additional evidence. Keep release on hold. The working files and frozen version remain v2. No v3 artifact, paid run or submission was created. |
+| Defer automatic offer refresh, universal contact reserves, cheaper approval shortcuts and broad search or ranking changes. | The alternatives lose valid choices, omit required content or need additional evidence. Keep release on hold. The planning comparisons used the v2 working files at `bc66f2cdfef8be99ce6f3ec301f2cf35205d3dd7`. The implementation is recorded below. |
+
+## v3 freeze · 2026-12-18
+
+[Implementation, outcomes and remaining risks](analysis/v3/README.md) · [independent cases](analysis/v3/controls.py) · [archive and client checks](analysis/v3/raw.json) · [verify the frozen candidate](analysis/v3/verify.py)
+
+The working source and distribution match v3. The final dispatch blocks unassigned terminal aliases. Order consent requires a direct question, a consistent quote and a supported response. A missing simple decline notice can be recovered once with delivery evidence. Explicit shelf assignment at checkout now also handles misleading seller, vendor, brand and availability columns. All 12 changed methods ran through the entrypoint.
+
+Across the earlier 68 simulations, one valid purchase and one decline recovered, reducing open cases from nine to seven. The other 66 records match v2. In 103 additional cases, 33 outcomes changed and open cases rose from 23 to 26. The five valid multi-item baskets succeeded and the 35 other controls declined. These are offline checks. The opaque terminal pair and stale stock or price counterexamples can still lead to an unintended purchase. Release remains on hold. No paid run or submission was made.
