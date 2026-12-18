@@ -14849,6 +14849,132 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                     later.setdefault((tool, value), []).append((turn, query))
         return False
 
+    def comparable_offer(self, ident, qty, wants, unit):
+        row = self.rows.get(ident) or {}
+        price = self.listed_price(ident)
+        if (price is None or not math.isfinite(price) or price < 0 or self.unreliable_cart(row)
+                or not self.buyable(ident) or ident in self.gone or ident in self.dropped):
+            return False
+        for key, value in row.items():
+            label = _words(key)
+            if label in ('currency','currency code') and value != unit:
+                return False
+            if label in ('price','unit price') and (type(value) not in (int,float) or value != price):
+                return False
+            if label in ('available quantity','available units','units available','stock') and (
+                    value is not True and (type(value) is not int or value < qty)):
+                return False
+            if label in ('purchasable','is available','can buy','can purchase') and value is not True:
+                return False
+            if self.added_charge(label,value) or (value and set(label.split()) &
+                    {'fee','fees','postage','shipping','delivery','tax','reservation','deposit','discount','surcharge'}):
+                return False
+        groups = [v for k,v in row.items() if _words(k) in FIELD_GROUPS and isinstance(v,dict)]
+        if len(groups) != 1 or row.get(self.id_key) != ident or (self.stock_key or 'stock') not in row:
+            return False
+        for key,value in row.items():
+            label = _words(key)
+            if label in FIELD_GROUPS:
+                if not isinstance(value,dict) or any(
+                        not isinstance(k,str) or isinstance(v,(dict,list)) or
+                        set(_words(k).split()) & {'shipping','delivery','stock','fee','fees','postage','tax','charge',
+                                                 'price','currency','discount','deposit','availability','reservation',
+                                                 'available','quantity','purchasable','remaining','amount','payable'}
+                        for k,v in value.items()):
+                    return False
+            elif label in FIELD_OWNERS:
+                if value != self.field_rows[ident][0]:
+                    return False
+            elif key == (self.stock_key or 'stock'):
+                if value is not True and (type(value) is not int or value < qty):
+                    return False
+            elif label in ('name','title','description','about text','brand'):
+                if value is not None and (not isinstance(value,str) or re.search(
+                        r'[$£€]|\+\s*\d|\b[a-z]{3}\s*\d+\b|\d+\s*[a-z]{3}\b|\b(?:payment|charge|fees?|shipping|delivery|'
+                        r'tax|surcharge|discount|deposit|except|refill|renewal|subscription|membership|postage|insurance|extra|plus|payable)\b',value,re.I)):
+                    return False
+            elif key != self.id_key and label not in ('currency','price','unit price'):
+                return False
+        if sum(_words(k) in ('price','unit price') for k in row) != 1:
+            return False
+        for prop, wanted in wants.items():
+            values = [v for g in groups for k,v in g.items() if isinstance(k,str) and k.casefold() == prop.casefold()]
+            if len(values) != 1 or not isinstance(values[0],str) or values[0].strip().casefold() != wanted:
+                return False
+        return True
+
+    def priced_order(self):
+        if ((self.cart_uncertain and (self.echo_at != self.cart_at or self.recent_cart is not None))
+                or self.forbidden or self.bound or self.order_paused or self.order_cancelled
+                or self.msg_used != len(self.field_questions) or any(t.told for t in self.items)
+                or not all(self.field_terms.values()) or self.total_bound is not None):
+            return False
+        unit = self.brief.get('budget_unit')
+        if not isinstance(unit, str) or not re.fullmatch(r'[a-z]{3}|[a-z]{2,3} cents', unit, re.I):
+            return False
+        label = re.escape(unit)
+        buy = r'(?:please )?(?:buy|get|choose|select|order|purchase) '
+        rank = (buy + r'(?:the )?cheapest (?:matching |in[- ]stock )?(?:product|item|listing|combination|option)'
+                r'(?: that (?:meets|matches) (?:all |my )?requirements)?')
+        line = (r'(?:(?:please )?(?:get|buy|choose|select) )?([0-9]{1,6}|one|two|a|an) (?:units?|items?|products?) '
+                r'(?:from|in) (?:the )?(?:exact )?(?:store )?(?:category|shelf|aisle|department) "([^"\n]+)"'
+                r'(?: (?:with|having) "([^"\n]+)" (?:is )?exactly "([^"\n]+)")?')
+        budget = r'(?:(?:my )?(?:total )?budget is|spend at most) ([0-9]{1,10}(?:[.][0-9]{1,4})?) ' + label + r'(?: in total)?'
+        procedural = (
+            buy + r'(?:the |these )?(?:following|items|products)(?: from (?:the |this )?store)?',
+            r'prices?(?: and (?:my )?(?:total )?budget)? (?:are|is) in ' + label,
+            r'use (?:the )?(?:exact |named )*fields(?: in (?:the )?(?:listing |product )?details)?',
+            r'(?:one (?:listing|item|product) per (?:category|aisle|department|shelf), )?no substitutes(?: or extra items)?',
+            r'if no (?:such )?(?:item|product|listing|combination) (?:fits|is available),? decline',
+            r'(?:you may )?send at most [0-9]+ messages?', r'finish within [0-9]+ (?:steps|tool calls)')
+        items = {t.shelf:t for t in self.items}
+        keys = set()
+        found = set()
+        owner = None
+        ranks = limits = approvals = 0
+        for part in re.split(r'[.!?](?=\s|$)', self.request):
+            part = part.strip()
+            if not part:
+                continue
+            if owner:
+                field = re.fullmatch(ASK_FIELD, part, re.I)
+                if not field or (owner,field[1]) not in self.field_questions:
+                    return False
+                keys.add((owner,field[1]))
+                owner = None
+                continue
+            match = re.fullmatch(line, part, re.I)
+            if match:
+                shelf = match[2]
+                n = int(match[1]) if match[1].isdigit() else 2 if match[1].casefold() == 'two' else 1
+                if shelf in found or shelf not in items or items[shelf].qty != n:
+                    return False
+                found.add(shelf)
+                if match[3]:
+                    key = (shelf,match[3])
+                    if self.field_terms.get(key) != match[4].strip().casefold():
+                        return False
+                    keys.add(key)
+                else:
+                    owner = shelf if any(s == shelf for s,k in self.field_questions) else None
+                continue
+            if re.fullmatch(rank, part, re.I):
+                ranks += 1
+                continue
+            limit = re.fullmatch(budget, part, re.I)
+            if limit:
+                if float(limit[1]) != self.budget:
+                    return False
+                limits += 1
+                continue
+            if re.fullmatch(CART_READY + '(?:' + CART_APPROVAL + r'|ask me)' + BEFORE_CHARGE, part, re.I):
+                approvals += 1
+                continue
+            if not any(re.fullmatch(pattern, part, re.I) for pattern in procedural):
+                return False
+        return (not owner and len(items) == len(self.items) and found == items.keys() and keys == self.field_terms.keys()
+                and ranks == limits == 1 and approvals <= 1 and bool(approvals) == bool(self.approval_due()))
+
     def reconsider_edit(self, args):
         if (not self.field_terms or self.order_cancelled or self.finished or self.purchase_pending or self.broke
                 or self.rushed() or self.no_credit or self.calls >= self.limits.all_calls or self.order_paused
@@ -14901,12 +15027,18 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                 if prop not in wants and last == 'it must not use ' + val + ' ' + prop:
                     continue
                 return ''
+        higher = None
         missing = not wants.keys() <= seen.keys()
         if missing:
             if ident not in self.blank_details and not _fact_block(self.rows[ident]):
                 return ''
         elif all(seen[k] == v for k, v in wants.items()):
-            return ''
+            higher = self.listed_price(ident)
+            if (higher is None or not math.isfinite(higher) or higher <= 0 or self.unreliable_cart(self.rows[ident])
+                    or self.rows[ident].get('currency', self.brief.get('budget_unit')) != self.brief.get('budget_unit')
+                    or self.current_offer_tool() or not self.priced_order()
+                    or not self.comparable_offer(ident,qty,wants,self.brief.get('budget_unit'))):
+                return ''
         unit = self.brief.get('budget_unit')
         cap = self.budget
         if self.total_bound is not None:
@@ -14914,6 +15046,8 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                 return ''
             cap = min(cap, self.total_bound[0])
         if self.more_listings():
+            if higher is not None:
+                return ''
             if scope in self.page_notices:
                 return ''
             self.page_notices.add(scope)
@@ -14931,11 +15065,45 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
             if (cost is None or not math.isfinite(cost) or cost < 0 or other in self.gone or other in self.dropped
                     or not self.buyable(other) or row.get('currency', unit) != unit):
                 continue
+            if higher is not None and (cost >= higher or other in self.cart_lines
+                    or ('currency' in row) != ('currency' in self.rows[ident])
+                    or not self.comparable_offer(other,qty,wants,unit)):
+                continue
             options.append((cost, other))
         if not options:
             return ''
         options.sort()
         best, choice = options[0]
+        if higher is not None:
+            checked = {i for cost,i in options}
+            for other, (owner, fields) in self.field_rows.items():
+                if owner != scope or other == ident or other in checked:
+                    continue
+                if any(k in fields and fields[k] != v for k,v in wants.items()):
+                    continue
+                row = self.rows.get(other) or {}
+                stock = row.get(self.stock_key or 'stock')
+                if stock is False or type(stock) is int and stock == 0:
+                    for key,value in row.items():
+                        if key in (self.id_key, self.stock_key or 'stock'):
+                            continue
+                        label = _words(key)
+                        if label in FIELD_GROUPS and isinstance(value,dict):
+                            if any(isinstance(v,(dict,list)) or set(_words(k).split()) &
+                                   {'stock','available','availability','quantity','inventory','units','remaining',
+                                    'orderable','purchasable','buy','purchase'} for k,v in value.items()):
+                                return ''
+                        elif (label not in FIELD_OWNERS and label not in
+                              ('title','name','description','about text','brand','price','unit price','currency')):
+                            return ''
+                    continue
+                price = self.listed_price(other)
+                if (price is None or not math.isfinite(price) or price <= best
+                        or ('currency' in row) != ('currency' in self.rows[ident])
+                        or any(_words(k) in ('currency','currency code') and v != unit
+                               or _words(k) in ('price','unit price') and (type(v) not in (int,float) or v != price)
+                               for k,v in row.items())):
+                    return ''
         tied = [i for cost, i in options if cost == best]
         if len(tied) > 1:
             if (len(tied) > 8 or not re.search(r'(?:^|[.!?]\s+)(?:please )?(?:buy|choose|get|select) (?:the )?cheapest\b', self.request, re.I)
@@ -14952,6 +15120,8 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
             return ''
         self.suggested_edits.add(scope)
         self.recheck_due = True
+        if higher is not None:
+            return 'No step used. Lower observed price for the named requirements. Verify all terms before choosing. Inspect ' + _dump(tied if len(tied)>1 else choice)
         reason = 'unverified' if missing else 'conflict'
         if len(tied) > 1:
             return f'No step used. Named details {reason}. Equal observed prices. Check all terms and choose separately. Inspect ' + _dump(tied)
