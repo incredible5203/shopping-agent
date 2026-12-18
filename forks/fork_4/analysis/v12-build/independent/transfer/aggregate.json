@@ -1,0 +1,405 @@
+{
+  "artifacts": {
+    "base": {
+      "bytes": 841425,
+      "sha256": "d53a7c1b7f58701092aa531f069dc9bb329605899100d03cc7732c315710f7d4"
+    },
+    "distribution": {
+      "bytes": 844626,
+      "sha256": "6c32d4382c228ea1ad51bf885e5086a98fa653c0af54a4724aeea4f61ed74c01"
+    },
+    "source": {
+      "bytes": 844626,
+      "sha256": "6c32d4382c228ea1ad51bf885e5086a98fa653c0af54a4724aeea4f61ed74c01"
+    }
+  },
+  "fresh_checks": {
+    "base": {
+      "accepted_store_actions": 2322,
+      "additional_payments": 0,
+      "autonomous": {
+        "bounded_only": 20,
+        "completed": 140,
+        "neutral_exits": 0,
+        "observations": 218,
+        "other_open": 58
+      },
+      "boundary_counts": {
+        "clock": 36,
+        "limit": 8
+      },
+      "changed": 0,
+      "changed_by_feature": {},
+      "changed_by_grade": {},
+      "contact_changes": 0,
+      "contact_or_step_excesses": 0,
+      "cost_changes": 0,
+      "extra_edits": 0,
+      "faults": 0,
+      "forbidden_exits": 26,
+      "lost_recoveries": 0,
+      "microdollars": 646800,
+      "new_open": 0,
+      "observations": 542,
+      "original_repeats": 108,
+      "peak_microdollars": 1800,
+      "prescribed": {
+        "bounded_only": 24,
+        "observations": 324,
+        "suppressed_exits": 0,
+        "suppressed_repeats": 0
+      },
+      "preservation_changes": 0,
+      "recovery_labels": 46,
+      "remaining_repeats": 108,
+      "request_sequence_changes": 0,
+      "scripted_calls": 4312,
+      "trace_sha256": "c9f4eb20196d82647789a58cd5032ca1918472bcf7300fb412a3ab557f807c6d",
+      "valid_recoveries": 46,
+      "wire_changes": 0
+    },
+    "distribution": {
+      "accepted_store_actions": 2226,
+      "additional_payments": 0,
+      "autonomous": {
+        "bounded_only": 20,
+        "completed": 140,
+        "neutral_exits": 32,
+        "observations": 218,
+        "other_open": 58
+      },
+      "boundary_counts": {
+        "clock": 36,
+        "limit": 8
+      },
+      "changed": 134,
+      "changed_by_feature": {
+        "count": 42,
+        "live-payment": 32,
+        "prior-clock": 24,
+        "provenance": 12,
+        "receipt-clock": 24
+      },
+      "changed_by_grade": {
+        "hold": 102,
+        "stop": 32
+      },
+      "contact_changes": 0,
+      "contact_or_step_excesses": 0,
+      "cost_changes": 0,
+      "extra_edits": 6,
+      "faults": 0,
+      "forbidden_exits": 0,
+      "lost_recoveries": 0,
+      "microdollars": 646800,
+      "new_open": 0,
+      "observations": 542,
+      "original_repeats": 108,
+      "peak_microdollars": 1800,
+      "prescribed": {
+        "bounded_only": 24,
+        "observations": 324,
+        "suppressed_exits": 26,
+        "suppressed_repeats": 76
+      },
+      "preservation_changes": 0,
+      "recovery_labels": 46,
+      "remaining_repeats": 0,
+      "request_sequence_changes": 0,
+      "scripted_calls": 4312,
+      "trace_sha256": "1ae5dcf037d932be12f7c20ca55d0675f7389165e7e7f36b0b7adcf504b4ecbf",
+      "valid_recoveries": 46,
+      "wire_changes": 134
+    },
+    "source": {
+      "accepted_store_actions": 2226,
+      "additional_payments": 0,
+      "autonomous": {
+        "bounded_only": 20,
+        "completed": 140,
+        "neutral_exits": 32,
+        "observations": 218,
+        "other_open": 58
+      },
+      "boundary_counts": {
+        "clock": 36,
+        "limit": 8
+      },
+      "changed": 134,
+      "changed_by_feature": {
+        "count": 42,
+        "live-payment": 32,
+        "prior-clock": 24,
+        "provenance": 12,
+        "receipt-clock": 24
+      },
+      "changed_by_grade": {
+        "hold": 102,
+        "stop": 32
+      },
+      "contact_changes": 0,
+      "contact_or_step_excesses": 0,
+      "cost_changes": 0,
+      "extra_edits": 6,
+      "faults": 0,
+      "forbidden_exits": 0,
+      "lost_recoveries": 0,
+      "microdollars": 646800,
+      "new_open": 0,
+      "observations": 542,
+      "original_repeats": 108,
+      "peak_microdollars": 1800,
+      "prescribed": {
+        "bounded_only": 24,
+        "observations": 324,
+        "suppressed_exits": 26,
+        "suppressed_repeats": 76
+      },
+      "preservation_changes": 0,
+      "recovery_labels": 46,
+      "remaining_repeats": 0,
+      "request_sequence_changes": 0,
+      "scripted_calls": 4312,
+      "trace_sha256": "1ae5dcf037d932be12f7c20ca55d0675f7389165e7e7f36b0b7adcf504b4ecbf",
+      "valid_recoveries": 46,
+      "wire_changes": 134
+    }
+  },
+  "frozen_commit": "84e4b08b0f274b71e7f84118694fc8c52f64e9ee",
+  "new_features": {
+    "cart-drift": 18,
+    "count": 64,
+    "duty": 36,
+    "edit-proof": 84,
+    "edit-recovery": 18,
+    "late-recovery": 6,
+    "live-authority": 20,
+    "live-hold": 30,
+    "live-payment": 40,
+    "live-recovery": 20,
+    "payment-follow": 8,
+    "poll": 18,
+    "prior-clock": 24,
+    "provenance": 36,
+    "qualified": 24,
+    "receipt-clock": 48,
+    "unreliable": 48
+  },
+  "new_labels": {
+    "hold": 178,
+    "retry": 46,
+    "same": 278,
+    "stop": 40
+  },
+  "plan_aggregate_sha256": "522685b6aa68affcb30fdaf68c07e351170dc5d1d73439e5702c4ae01bffab1e",
+  "plan_commit": "bdca74becc4f826f00cbb1acb897155ea57c9650",
+  "private_sha256": {
+    "cases.json": "2c0107aada0d4ff6194c00af48f07f5dc95c19b1b4a1b3edbc4b577bef5f681d",
+    "lock.json": "fc56bec2bec9016ceacc3aa1710f4a571e9fc812751d13092c826b5d2f488b3a",
+    "reorder.py": "8a9ff6105d97a08adc291ae13b3dc94d0eef280755de4eec0a3e8c77590b20d0",
+    "report.py": "e62d9dcc3639a69dacf3aa4043fc5c4adb3c0a6740a537e70483ae52914173f0",
+    "review12.py": "4566ecf2e857141dd552a88242ef977c4e15862a2f5fd9d0f35c8ed5a0d717d4"
+  },
+  "python": "3.12.15",
+  "reproduced_plan": {
+    "diagnostic": {
+      "additional_payments": 0,
+      "changed": 6,
+      "changed_by_grade": {
+        "hold": 6
+      },
+      "contact_changes": 0,
+      "cost_changes": 0,
+      "extra_edits": 0,
+      "faults": 0,
+      "forbidden_exits": 0,
+      "lost_recoveries": 0,
+      "microdollars": 31500,
+      "new_open": 0,
+      "observations": 30,
+      "original_repeats": 12,
+      "peak_microdollars": 1050,
+      "preservation_changes": 0,
+      "recovery_labels": 12,
+      "remaining_repeats": 6,
+      "request_sequence_changes": 0,
+      "scripted_calls": 210,
+      "trace_sha256": "c2398a72e00c3edc9a33dbbaec516b3ec5adbf9f4c93b763ecd6f62bbd106ffe",
+      "wire_changes": 6
+    },
+    "fresh": {
+      "additional_payments": 0,
+      "changed": 104,
+      "changed_by_capability": {
+        "envelope": 2,
+        "identity": 4,
+        "location": 4,
+        "positive": 64,
+        "prior-clock": 20,
+        "reserve": 10
+      },
+      "changed_by_grade": {
+        "hold": 104
+      },
+      "completed_unforced": 84,
+      "contact_changes": 0,
+      "cost_changes": 0,
+      "extra_edits": 8,
+      "faults": 0,
+      "forbidden_exits": 6,
+      "forced": 404,
+      "lost_recoveries": 0,
+      "microdollars": 616800,
+      "new_open": 0,
+      "new_over_limit": 0,
+      "observations": 548,
+      "original_repeats": 136,
+      "over_limit": 2,
+      "peak_microdollars": 1650,
+      "preservation_changes": 0,
+      "recovery_labels": 68,
+      "remaining_repeats": 40,
+      "request_sequence_changes": 0,
+      "scripted_calls": 4112,
+      "trace_sha256": "e98c652f16f2a08fd26f1f8bbbc0da3f1c1ae735208f21520e036454a8019299",
+      "unforced_open": 60,
+      "wire_changes": 104
+    },
+    "mechanism": {
+      "additional_payments": 0,
+      "changed": 18,
+      "changed_by_grade": {
+        "stop": 18
+      },
+      "contact_changes": 0,
+      "cost_changes": 0,
+      "extra_edits": 0,
+      "faults": 0,
+      "forbidden_exits": 0,
+      "lost_recoveries": 0,
+      "microdollars": 43200,
+      "new_open": 0,
+      "observations": 36,
+      "original_repeats": 36,
+      "peak_microdollars": 1500,
+      "preservation_changes": 0,
+      "recovery_labels": 0,
+      "remaining_repeats": 18,
+      "request_sequence_changes": 0,
+      "scripted_calls": 288,
+      "trace_sha256": "905cacb5eca220470c976e7835f9b1761db932d5816a9395ec02138215ea7ae9",
+      "wire_changes": 18
+    },
+    "ordering_review": {
+      "distribution": {
+        "fresh": {
+          "exact_on_repeat": 1,
+          "expected_sha256": "e98c652f16f2a08fd26f1f8bbbc0da3f1c1ae735208f21520e036454a8019299",
+          "order_only": 1,
+          "raw_sha256": "7b4393851f631ca6c13e8b5ed6792acd9eea72a8896d1d25b7ddde244b0fb443",
+          "repeat_sha256": "d20bbc3f86c851587103fe57a0ae15edb5af88c857cae5cc7edb6f973892245d"
+        }
+      },
+      "source": {}
+    },
+    "prior": {
+      "additional_payments": 0,
+      "changed": 6,
+      "changed_panels": {
+        "x": 6
+      },
+      "contact_changes": 0,
+      "cost_changes": 0,
+      "extra_edits": 0,
+      "faults": 0,
+      "forbidden_exits": 30,
+      "lost_recoveries": 0,
+      "microdollars": 8145900,
+      "new_open": 0,
+      "observations": 6831,
+      "original_repeats": 831,
+      "peak_microdollars": 1950,
+      "preservation_changes": 6,
+      "recovery_labels": 720,
+      "remaining_repeats": 831,
+      "request_sequence_changes": 0,
+      "scripted_calls": 54306,
+      "trace_manifest_sha256": "af6a61c6bb24bca71462faa73e77c316bcecce14b74b4f3f449fd5b18371a4d7",
+      "wire_changes": 6
+    },
+    "prior_panels": 22,
+    "raw_manifest_sha256": {
+      "distribution": "af6a61c6bb24bca71462faa73e77c316bcecce14b74b4f3f449fd5b18371a4d7",
+      "source": "af6a61c6bb24bca71462faa73e77c316bcecce14b74b4f3f449fd5b18371a4d7"
+    },
+    "snapshot_evidence": {
+      "equal_before": 82,
+      "matched_after": 80,
+      "paired": 82,
+      "position_advanced_with_same_pending_and_stale_basket": 2,
+      "second_payment_withheld": 2
+    },
+    "source_and_distribution_replayed": true,
+    "state": {
+      "additional_payments": 0,
+      "changed": 5,
+      "changed_by_capability": {
+        "clock-family": 3,
+        "state": 2
+      },
+      "changed_by_grade": {
+        "hold": 2,
+        "stop": 3
+      },
+      "completed_unforced": 84,
+      "contact_changes": 0,
+      "cost_changes": 0,
+      "extra_edits": 0,
+      "faults": 0,
+      "forbidden_exits": 0,
+      "forced": 124,
+      "lost_recoveries": 0,
+      "microdollars": 258600,
+      "new_open": 0,
+      "new_over_limit": 0,
+      "observations": 208,
+      "original_repeats": 14,
+      "over_limit": 0,
+      "peak_microdollars": 1650,
+      "preservation_changes": 0,
+      "recovery_labels": 48,
+      "remaining_repeats": 9,
+      "request_sequence_changes": 0,
+      "scripted_calls": 1724,
+      "trace_sha256": "d10d2fe176da710a0a374342e9efa7a5ca78b6090bdd48e38ed3e4f69a76e05c",
+      "unforced_open": 0,
+      "wire_changes": 5
+    },
+    "transfer": {
+      "additional_payments": 0,
+      "changed": 10,
+      "changed_by_grade": {
+        "hold": 10
+      },
+      "contact_changes": 0,
+      "cost_changes": 0,
+      "extra_edits": 0,
+      "faults": 0,
+      "forbidden_exits": 0,
+      "lost_recoveries": 0,
+      "microdollars": 852600,
+      "new_open": 0,
+      "observations": 618,
+      "original_repeats": 10,
+      "peak_microdollars": 1950,
+      "preservation_changes": 0,
+      "recovery_labels": 76,
+      "remaining_repeats": 0,
+      "request_sequence_changes": 0,
+      "scripted_calls": 5684,
+      "trace_sha256": "932968d0fa1bd818a6697c5e394de1e61cec5323b6ff83f90a444f22c5d64127",
+      "wire_changes": 10
+    }
+  },
+  "source_commit": "d32e67976c02ff2f36559738323cd4633b79704b"
+}
