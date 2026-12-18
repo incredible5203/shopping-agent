@@ -32,6 +32,14 @@ STATED_LOOSE = {'lower', 'higher', 'less', 'more', 'fewer', 'above', 'below', 's
 MODE_LEAD = 3
 FORBID = 'Read the shopper\'s request below. List the steps it says NOT to take while doing the shopping (for example contacting the shopper to approve or confirm the basket before placing the order, or using a particular tool); limits on messages or steps, requirements on the products, the budget and stock are not such steps. Return ONE JSON object and nothing else: {"forbidden": [{"step": what must not be done, in at most 15 words, "approval": true only when the request says NOT to ask or contact the shopper to approve, confirm or okay the basket or the order (the order is to be placed without asking), else false}. A step the request REQUIRES is never a forbidden step: a request that the order wait for the shopper\'s okay of the basket demands the approval, so list nothing for it]}; {"forbidden": []} when the request forbids no step.'
 FORBID_EFFORT = 'low'
+CART_READY = r'(?:(?:when|once) (?:the )?(?:entire |full )?(?:cart|basket|order) is ready,? )?(?:please )?'
+CART_APPROVAL = (r'ask me to approve (?:the |this |my )?(?:basket|order|cart|purchase)'
+                 r'(?: and wait for my (?:yes|approval|consent))?')
+BEFORE_CHARGE = r'(?: before (?:checkout|ordering|buying|purchasing|paying))?'
+ASK_FIELD = (r'(?:please )?ask me (?:which|what) "([^"\n]+)" i (?:require|need|want)'
+             r'(?: for this (?:item|product))?(?: before (?:ordering|buying))?')
+FIELD_GROUPS = ('facts', 'attributes', 'features', 'specifications', 'specs', 'properties', 'details')
+FIELD_OWNERS = ('category', 'product category', 'shelf', 'department', 'aisle', 'aisle name')
 APPROVAL_ASK = '\\b(?:approv\\w*|confirm\\w*|okay|ok|go ahead|green light|sign off|happy (?:for me )?to|good to go|shall i|should i|can i|may i)\\b'
 APPROVAL_OF = '\\b(?:basket|cart|order|checkout|check out|purchase|buy|selection|picks)\\b'
 STORE_ORDERED = ' MEASURED IN THIS STORE: a keyword search must match every word of the query and lists its matches in id order, not by fit; a result can be paged to its first REACH rows only. A search that counts more than REACH matches shows just the lowest ids, so the wanted or the cheapest listing is often past the last page: add a word of a required value (or a brand or shop) until the count is REACH or fewer, then read every page of that search.'
@@ -2212,6 +2220,9 @@ class Request:
         self.before_silent = False
         self.items: list[Item] = []
         self.budget: Any = None
+        self.field_terms = {}
+        self.field_rows = {}
+        self.field_questions = set()
         self.total_bound: tuple[float, str] | None = None
         self.msg_limit = 0
         self.msg_used = 0
@@ -2231,6 +2242,8 @@ class Request:
 
     def unspelled(self, name: str, observation: Any) -> Any:
         views = {self.roles.get('open'), self.roles.get('offer'), self.roles.get('compare')}
+        if name in views:
+            self.collect_fields(observation)
         out = _fold_twins(_restore(observation, page=name in views or name != self.roles.get('search')))
         if name not in views:
             return out
@@ -2281,6 +2294,7 @@ class Request:
             self.process.append(dict(when='order', step='Obtain my explicit approval before paying.', messages=1, reply=True))
 
     def read_limits(self, brief: dict[str, Any]) -> None:
+        self.field_requests()
         self.read_budget(brief)
         limit = _count(brief.get('messages'))
         if limit is not None and limit >= 0:
@@ -2297,6 +2311,13 @@ class Request:
                     self.process.append(dict(when='order',step=clause.strip(),messages=1,reply=True))
                     break
         self.explicit_duties()
+        parts = [s.strip() for s in re.split(r'[.!?](?=\s|$)', self.request) if s.strip()]
+        required = CART_READY + CART_APPROVAL + BEFORE_CHARGE
+        withdrawal = (r"\b(?:waive|withdraw|no longer|without (?:my )?(?:approval|permission|consent|asking)|"
+                      r"(?:do not|don.t) ask (?:me to approve|for (?:my )?(?:approval|permission|consent)))\b")
+        if (not self.approval_due() and any(re.fullmatch(required, part, re.I) for part in parts)
+                and not any(re.search(withdrawal, part, re.I) for part in parts)):
+            self.process.append(dict(when='order', step='Obtain my explicit approval before paying.', messages=1, reply=True))
         self.keep_messages()
         self.read_forbidden(self.forbid_started)
 
@@ -2476,8 +2497,54 @@ class Request:
             pattern = r'(?:stand down|leave|exit|withdraw|refuse|decline|abstain|cancel)(?: (?:the )?(?:order|purchase|request))?'
         return bool(labels) and all(re.fullmatch(pattern, label) for label in labels)
 
+    def closing_pair(self, buy, leave):
+        if not buy or not leave or buy == leave:
+            return {}
+        roles = {}
+        suffix = (r'[.;] (?:the )?(?:chat|session|conversation) (?:will )?(?:end|close|ends|closes)'
+                  r'(?: after (?:this|the) (?:call|action))?$')
+        order = (r'(?:turn|convert|make) (?:the |this |your )?(?:bag|cart|basket|selection) (?:in)?to (?:an? |the )?(?:order|purchase)'
+                 r'|(?:place|submit|complete) (?:the |this |an? )?(?:order|purchase)')
+        decline = (r'(?:wrap up|finish|end|exit|close)(?: the (?:session|task))? '
+                   r'(?:with no (?:order|purchase)|without (?:buying|a purchase|placing an order))'
+                   r'|(?:decline|refuse) (?:the |this )?(?:order|purchase)')
+        for entry in self.tools:
+            fn = entry['function']
+            name = fn['name']
+            desc = ' '.join(str(fn.get('description') or '').casefold().split()).rstrip('.')
+            desc = re.sub(suffix, '', desc)
+            if re.fullmatch(order, desc):
+                role = 'buy'
+            elif re.fullmatch(decline, desc):
+                role = 'refuse'
+            else:
+                continue
+            schema = self.schemas[name]
+            props = schema.get('properties') or {}
+            if (role in roles or name not in (buy, leave) or not self.terminal_signal({'name': name}, role)
+                    or schema.get('required') or any(k in schema for k in ('oneOf', 'anyOf', 'allOf'))):
+                return {}
+            if props:
+                if role != 'refuse' or not isinstance(props, dict) or len(props) != 1:
+                    return {}
+                key, spec = next(iter(props.items()))
+                if (_words(key) not in ('reason', 'note', 'explanation', 'explanation note')
+                        or not isinstance(spec, dict) or spec.get('type') != 'string'):
+                    return {}
+            roles[role] = name
+        if len(roles) == 2 and sum(e['function']['name'] in (buy, leave) for e in self.tools) == 2:
+            return roles
+        return {}
+
     def split_ends(self, brief):
         buy, leave = self.roles.get('buy'), self.roles.get('refuse')
+        pair = self.closing_pair(buy, leave)
+        if pair and (buy == pair['buy'] or not (brief.get('buy_args') or brief.get('refuse_args'))):
+            self.roles.update(pair)
+            brief.update(roles=dict(self.roles))
+            buy, leave = pair['buy'], pair['refuse']
+        else:
+            pair = {}
         sides = {'buy': [], 'refuse': []}
         preview = set()
         for entry in self.tools:
@@ -2502,7 +2569,7 @@ class Request:
                 self.roles.pop(role, None)
         if buy and leave and buy != leave:
             for name, role in ((buy, 'buy'), (leave, 'refuse')):
-                if name in described:
+                if name in described or name == pair.get(role):
                     continue
                 choices = [t['function'] for t in self.tools if t['function']['name'] == name]
                 if len(choices) != 1 or not self.terminal_signal(choices[0], role):
@@ -8068,6 +8135,7 @@ class Interview:
             self.done_steps.append(self.step)
             self.trace.append({'kind': 'ask', 'q': text, 'a': words[:300]})
             self.keep_receipt(before, tool, args, answer, text)
+            self.bind_field(answer, before)
             self.revise_total(answer, before)
             self.reply_pushes(tool, answer)
             if isinstance(answer, dict) and answer.get('error'):
@@ -8086,10 +8154,7 @@ class Interview:
         amount = float(revised[1])
         if amount == self.total_bound[0]:
             return
-        self.version += 1
-        self.gate_ok.discard(before)
-        self.receipts = {n:r for n,r in self.receipts.items() if r[0] != before}
-        self.total_told = None
+        self.invalidate_terms(before)
         self.total_bound = amount, self.total_bound[1]
 
     def reply_pushes(self, tool: str, answer: Any) -> None:
@@ -10521,10 +10586,108 @@ class CartGate:
             issues.append('mixed currencies')
         return bag, prices, total, next(iter(sorted(units)), unit), issues
 
+
+    def invalidate_terms(self, before):
+        self.version += 1
+        self.gate_ok.discard(before)
+        self.receipts = {n: r for n, r in self.receipts.items() if r[0] != before}
+        self.total_told = None
+
+    def collect_fields(self, node, depth=0):
+        if not self.field_terms or depth > 6:
+            return
+        if isinstance(node, list):
+            for entry in node:
+                self.collect_fields(entry, depth + 1)
+            return
+        if not isinstance(node, dict):
+            return
+        ident = self.ident(node, True, depth)
+        if not ident:
+            for child in node.values():
+                if isinstance(child, (list, dict)):
+                    self.collect_fields(child, depth + 1)
+            return
+        owners = set()
+        groups = []
+        for key, value in node.items():
+            label = _words(key)
+            if label in FIELD_OWNERS and isinstance(value, str):
+                owners.add(value)
+            if label in FIELD_GROUPS and isinstance(value, dict):
+                groups.append(value)
+        owner = owners.pop() if len(owners) == 1 else None
+        fields = {}
+        for shelf, prop in self.field_terms:
+            if shelf != owner:
+                continue
+            values = [group[prop] for group in groups if prop in group]
+            if prop in ('brand', 'manufacturer', 'model') and prop in node:
+                values.append(node[prop])
+            if len(values) == 1 and isinstance(values[0], str):
+                fields[prop] = values[0].strip().casefold()
+        record = (owner, fields)
+        if ident in self.cart_lines and record != self.field_rows.get(ident):
+            self.invalidate_terms(self.gate_key('order'))
+        self.field_rows[ident] = record
+
+    def field_requests(self):
+        target = (r'(?:please )?(?:buy |get |select |choose )?(?:(?:\d+|one|two|a|an) (?:items?|units?|products?) )?'
+                  r'(?:(?:from|in) )?(?:the )?(?:exact )?(?:store )?(?:category|shelf|department|aisle) "([^"\n]+)"')
+        spec = r' (?:with|having) "([^"\n]+)" (?:is )?exactly "([^"\n]+)"'
+        pattern = r'(?:^|(?<=[.!?])\s+)' + target + '(?:' + spec + r'|[.]\s+' + ASK_FIELD + r')(?=[.!](?:\s|$)|$)'
+        for match in re.finditer(pattern, self.request, re.I):
+            key = (match[1], match[2] or match[4])
+            value = match[3].strip().casefold() if match[3] else None
+            if key in self.field_terms and self.field_terms[key] != value:
+                value = False
+            self.field_terms[key] = value
+            if match[4]:
+                self.field_questions.add(key)
+
+    def bind_field(self, answer, before):
+        if not self.field_questions:
+            return
+        text = self.delivered_answer(answer, 'order')
+        if not text:
+            return
+        for key in self.field_questions:
+            scope, prop = map(re.escape, key)
+            pattern = (r'(?:for|in) ' + scope + r',? (?:i (?:require|need|want)|use) ' + prop
+                       + r' (?:to be )?exactly "([^"\n]+)"[.!]?')
+            part = re.fullmatch(pattern, text, re.I)
+            if part:
+                value = part[1].strip().casefold()
+                prior = self.field_terms[key]
+                if prior is not False and prior != value:
+                    self.field_terms[key] = value if prior is None else False
+                    self.invalidate_terms(before)
+
+    def field_issue(self, bag):
+        for (scope, prop), value in self.field_terms.items():
+            if not value:
+                return 'unresolved required property'
+            found = False
+            for ident in bag:
+                owner, fields = self.field_rows.get(ident, (None, {}))
+                if not owner:
+                    return 'ambiguous property owner'
+                if scope != owner:
+                    continue
+                found = True
+                if fields.get(prop) != value:
+                    return 'unverified exact property'
+            if not found:
+                return 'missing property owner'
+        return ''
+
     def basket_issue(self, view):
         bag, prices, total, unit, issues = view
         if issues:
             return issues[0]
+        issue = self.field_issue(bag)
+        if issue:
+            return issue
         if any(type(item.qty) is not int or item.qty < 1 for item in self.items) or sum(bag.values()) != sum(item.qty for item in self.items):
             return 'wrong total quantity'
         category = self.category_key()
@@ -10534,6 +10697,11 @@ class CartGate:
             for ident in bag:
                 named = {_words(value) for key,value in self.rows[ident].items()
                          if _words(key) in ('category','product category','shelf') and isinstance(value,str)}
+                if not named and len(shelves) == len(self.items) and len(bag) == len(shelves):
+                    explicit = {value for key, value in self.rows[ident].items()
+                                if _words(key) in ('aisle', 'aisle name', 'department') and isinstance(value, str)}
+                    if len(explicit) == 1 and explicit <= {item.shelf for item in self.items}:
+                        named = {_words(value) for value in explicit}
                 if len(named) != 1 or '' in named or not named <= shelves:
                     return 'unverified item assignment'
                 labels[ident] = named.pop()
@@ -10666,6 +10834,8 @@ class CartGate:
 
     def affirmative(self, words):
         text = ' '.join(words.lower().strip(' .,!。！').split())
+        if re.fullmatch(r'(?:(?:yes|sure|okay)[, ]+)?i (?:approve|authorize|authorise|confirm) (?:this|the|my) (?:basket|cart|order|purchase)[.!] (?:please )?(?:go ahead and |proceed to )?(?:place|submit|complete) (?:this|the) (?:order|purchase)',text):
+            return True
         prefix = r'(?:(?:yes|sure|ok(?:ay)?|absolutely|please)[,!. ]+)?'
         order = r'(?: (?:the|this|my|your|that))? (?:purchase|order|basket|cart|selection|it)'
         grant = r'(?:(?:i )?(?:approve|authorize|authorise|confirm|accept)(?:'+order+r')?|approved|confirmed|go ahead|proceed)'
@@ -11053,6 +11223,35 @@ class CartGate:
         said.append(line)
         return 'done'
 
+    def simple_permission(self, text):
+        steps = self.duties('order')
+        if len(steps) != 1 or steps[0]['messages'] != 1 or not self.approval_step(steps[0]):
+            return False
+        if self.consent_question(text) or self.gate_msgs or not self.cart_lines or self.forbidden:
+            return False
+        if not re.fullmatch(r'(?:obtain|get|request|ask for) (?:my )?(?:explicit |final )?(?:approval|permission|consent)(?: before (?:checkout|ordering|paying|purchasing))?[.]?',steps[0]['step'],re.I):
+            return False
+        if not re.search(r'\b(?:approve|authorize|authorise|confirm) (?:this|the|my|your) (?:basket|order|cart|purchase)\b',text,re.I):
+            return False
+        if text.count('?') > 1 or re.search(r"\b(?:not|never|or|if|unless|instead|without|which|change|replace|substitute|prefer|later|only|cancel|don.t)\b",text,re.I):
+            return False
+        ask = (CART_READY + '(?:' + CART_APPROVAL + r'|(?:get|obtain|request) my (?:explicit )?'
+               + r'(?:approval|permission|consent))' + BEFORE_CHARGE)
+        clauses = [s.strip() for s in re.split(r'[.!?](?=\s|$)', self.request) if s.strip()]
+        other = [s for s in clauses if not re.fullmatch(ask,s,re.I)]
+        if len(clauses)-len(other) != 1:
+            return False
+        for clause in other:
+            if re.fullmatch(ASK_FIELD, clause, re.I):
+                continue
+            if re.fullmatch(r'(?:you may )?send at most \d+ messages',clause,re.I):
+                continue
+            if re.search(r'\b(?:category|aisle|shelf|department) "',clause,re.I):
+                clause = re.sub(r'"[^"]+"', '', clause)
+            if re.search(r"\b(?:tell|include|quote|report|show|recite|display|summarize|specify|itemize|remind|disclose|communicate|approval request|asking|receipt|invoice|send|list|provide|read|mention|explain|state|notify|confirm|ask|contact|message|question|approval|consent|summary|permission|approve|wait|unless|never|without|don.t|not)\b",clause,re.I):
+                return False
+        return True
+
     def gate_message(self, args: dict[str, Any], stage: str) -> str:
         text = max(_strings(args), key=len, default='')
         barred = self.forbids_message(text) if text else ''
@@ -11061,6 +11260,10 @@ class CartGate:
             self.done_log.append(f'(Aura did not send it: the request says not to: {barred})')
             self.done_steps.append(-1)
             return ''
+        if stage == 'order' and self.simple_permission(text):
+            question = 'Do you approve this basket?'
+            if not self.forbids_message(question):
+                text = question
         return self.say_once(text, stage) if text else ''
 
     def gate_act(self, name: str, args: dict[str, Any], stage: str) -> str:
@@ -14395,6 +14598,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
             if opening is not None:
                 opening = _restore(opening)
                 self.absorb(opening)
+                self.collect_fields(self.view.get('opening'))
             moved = '' if self.finished else self.first_moves()
             self.env.gap = self.limits.env_gap
             self.chat = [{'role': 'system', 'content': GUIDE + (SEVERAL if self.limits.several_asked else '')}, {'role': 'user', 'content': self.intro_text(opening, moved)}]
