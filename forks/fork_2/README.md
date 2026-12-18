@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** The [v47 failure analysis](analysis/v48-plan/review-agent-v47-Codex.md)
+and [v48 plan](update-plan-agent-v48-Codex-2026-12-18.md) cover attribute replies,
+nested refusals, withdrawals and explicit instructions after failed delivery.
+[Offline comparisons](analysis/v48-plan/README.md) improve 408 to 456 clean histories
+out of 472 and 352 to 584 out of 664. Remaining unsafe actions block submission.
+The installed version stays at v47.
+
 **December 18, 2026.** [Frozen v47](freeze-agent-v47-Codex-2026-12-18.md)
 preserves existing restrictions across short attribute answers and handles
 direct and nested buyer refusals. [Independent tests](analysis/v47-build/README.md)
