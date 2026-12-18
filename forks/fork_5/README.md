@@ -113,3 +113,15 @@ The decision compares 38 distinct in-memory sources including v3. At the plannin
 [Implementation and limits](analysis/v4/README.md) · [entrypoint and direct checks](analysis/v4/checks.json) · [client and public evidence](analysis/v4/raw.json) · [verify](analysis/v4/verify.py)
 
 The source and distribution match v4. Terminal effects, conflicting payment responses, omitted shopper instructions, delivery evidence and current offers now have separate checks. Invalidation removes the affected approval, receipt, quoted total and grade together. All 20 changed methods ran through the entrypoint. The 68 earlier records match v3. Five of 103 additional cases change from purchase to decline. In the 222 adverse and positive cases, repeated terminal attempts fall from 27 cases to seven and open episodes rise from 23 to 64. Tight or missing offer checks can still permit stale purchases. Release remains on hold. No paid evaluation or submission occurred.
+
+## v5 planning decision · 2026-12-18
+
+[Decision, causes and rollback](update-plan-agent-v5-Codex-2026-12-18.md) · [reproduce](analysis/v5-plan/README.md) · [protocol](analysis/v5-plan/protocol.md) · [callers and state](analysis/v5-plan/dependencies.json) · [first comparisons](analysis/v5-plan/matrix.json) · [revision and reservation checks](analysis/v5-plan/follow.json) · [individual actions](analysis/v5-plan/paired.csv) · [capability totals](analysis/v5-plan/summary.json) · [prior controls](analysis/v5-plan/preserve.json) · [public evidence](analysis/v5-plan/public.json) · [comparison](analysis/v5-plan/comparison.json) · [verify](analysis/v5-plan/verify.py)
+
+| Decision | Evidence and limits |
+| --- | --- |
+| Join total and currency evidence to approval identity and revision history. Coordinate the new instructions with contact prohibitions. | Returning to an old amount can revive stale approval. In the revised trial, only unchanged terms or a newly granted approval permit payment in eight controlled paths. Some embedded limits remain undetected. |
+| Separate contradictory availability from invalidated reservations. | A targeted read preserves five live purchases and blocks five sold variants when the previous reservation has explicit contrary evidence. Tight steps and hidden changes remain unresolved. |
+| Retain pending state on ambiguous payment responses. | Across 184 new stores, second terminal attempts fall from 26 to nine. Open episodes rise from six to 23, contacts from 94 to 112 and calls from 1,199 to 1,211. All 469 prior store records match. |
+
+The comparisons cover 34 distinct in-memory sources including v4. The working source and distribution remain identical to v4. Release remains on hold. No v5 artifact, payment or submission was made.
