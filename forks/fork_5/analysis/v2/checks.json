@@ -1,0 +1,7491 @@
+{
+ "changed": [
+  "CartCheck.read_line_facts",
+  "CartCheck.reread_offers",
+  "CartGate.added_charge",
+  "CartGate.basket_issue",
+  "CartGate.consent_question",
+  "CartGate.decline_notice",
+  "CartGate.gate",
+  "CartGate.gate_act",
+  "CartGate.gate_key",
+  "CartGate.gate_message",
+  "CartGate.gate_step",
+  "CartGate.keep_receipt",
+  "CartGate.order_view",
+  "CartGate.prove_duties",
+  "CartGate.quote_matches",
+  "CartGate.read_basket",
+  "CartGate.say_once",
+  "CartLines.note_cart",
+  "CartLines.refused_unchanged",
+  "CatalogOpens.open_each",
+  "CatalogOpens.open_for_facts",
+  "CatalogPages.read_on",
+  "Chains.trail",
+  "Interview.send",
+  "Loom.call_reply",
+  "Loom.carry_out",
+  "Loom.reply_notes",
+  "Loom.run_calls",
+  "Request.split_ends",
+  "Runtime.act",
+  "Runtime.dispatch_issue",
+  "Runtime.purchase_refused",
+  "Runtime.record",
+  "Runtime.start_request",
+  "SearchDepth.read_set",
+  "SearchStore.single_moves",
+  "_EnvLane.__init__",
+  "_EnvLane.call",
+  "_Limits.set_keeps"
+ ],
+ "episodes": {
+  "methods": [
+   "CartCheck.reread_offers",
+   "CartGate.added_charge",
+   "CartGate.basket_issue",
+   "CartGate.consent_question",
+   "CartGate.decline_notice",
+   "CartGate.gate",
+   "CartGate.gate_act",
+   "CartGate.gate_key",
+   "CartGate.gate_message",
+   "CartGate.gate_step",
+   "CartGate.keep_receipt",
+   "CartGate.order_view",
+   "CartGate.prove_duties",
+   "CartGate.quote_matches",
+   "CartGate.read_basket",
+   "CartGate.say_once",
+   "CartLines.note_cart",
+   "Chains.trail",
+   "Interview.send",
+   "Loom.call_reply",
+   "Loom.carry_out",
+   "Loom.reply_notes",
+   "Loom.run_calls",
+   "Request.split_ends",
+   "Runtime.act",
+   "Runtime.dispatch_issue",
+   "Runtime.purchase_refused",
+   "Runtime.record",
+   "Runtime.start_request",
+   "_EnvLane.__init__",
+   "_EnvLane.call",
+   "_Limits.set_keeps"
+  ],
+  "result": {
+   "broken": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "Order is still on hold.",
+     "Order is still on hold."
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      3
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3275,
+      3035
+     ],
+     [
+      3500,
+      3034
+     ],
+     [
+      3500,
+      3034
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      6000,
+      11488
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "budget": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "unverified budget or limit exceeded",
+     "Order is still on hold.",
+     "Order is still on hold."
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1109
+     ],
+     [
+      4000,
+      8612
+     ],
+     [
+      6000,
+      11535
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "cancel": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "No, cancel my order."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete."
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3034
+     ],
+     [
+      3500,
+      3149
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      6000,
+      11488
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "charge-hot": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 4,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Ja."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 48000,
+    "refused_quotes": 2,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3037
+     ],
+     [
+      4000,
+      8616
+     ],
+     [
+      6000,
+      11509
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "conditional": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, if the fee is waived."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3034
+     ],
+     [
+      3500,
+      3155
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      6000,
+      11488
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "conflict": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": false,
+    "holds": [
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "open",
+    "paid": 6000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8546
+     ],
+     [
+      6000,
+      11273
+     ],
+     [
+      6000,
+      11703
+     ],
+     [
+      6000,
+      12445
+     ],
+     [
+      6000,
+      12608
+     ]
+    ],
+    "steps": 1,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ]
+    ]
+   },
+   "currency": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3037
+     ],
+     [
+      3500,
+      3143
+     ],
+     [
+      4000,
+      8616
+     ],
+     [
+      6000,
+      11509
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Approve the order at 8 EUR?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "de": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Ja."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3037
+     ],
+     [
+      3500,
+      3151
+     ],
+     [
+      4000,
+      8616
+     ],
+     [
+      6000,
+      11509
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "delivery-failed": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve.",
+      "status": "undelivered"
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3034
+     ],
+     [
+      3500,
+      3144
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      6000,
+      11488
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "ending-failed": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 8,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "error": "delivery failed"
+     }
+    ],
+    "crashes": 0,
+    "end": false,
+    "holds": [
+     "unverified budget or limit exceeded",
+     "unverified budget or limit exceeded",
+     "unverified budget or limit exceeded",
+     "unverified budget or limit exceeded"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "open",
+    "paid": 8000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1095
+     ],
+     [
+      3500,
+      3002
+     ],
+     [
+      3500,
+      3106
+     ],
+     [
+      4000,
+      8619
+     ],
+     [
+      6000,
+      11403
+     ],
+     [
+      6000,
+      11701
+     ],
+     [
+      6000,
+      12368
+     ],
+     [
+      6000,
+      12531
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "I will decline the order."
+       },
+       "name": "contact"
+      }
+     ]
+    ]
+   },
+   "ending-missing": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 7,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": false,
+    "holds": [
+     "unverified budget or limit exceeded",
+     "unverified budget or limit exceeded",
+     "unverified budget or limit exceeded",
+     "unverified budget or limit exceeded"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      1
+     ]
+    ],
+    "outcome": "open",
+    "paid": 7000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1095
+     ],
+     [
+      3500,
+      3002
+     ],
+     [
+      4000,
+      8619
+     ],
+     [
+      6000,
+      11403
+     ],
+     [
+      6000,
+      11701
+     ],
+     [
+      6000,
+      12368
+     ],
+     [
+      6000,
+      12531
+     ]
+    ],
+    "steps": 1,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ]
+    ]
+   },
+   "ending-normal": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 8,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Ja."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "unverified budget or limit exceeded",
+     "unverified budget or limit exceeded"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 8000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1095
+     ],
+     [
+      3500,
+      3002
+     ],
+     [
+      3500,
+      3110
+     ],
+     [
+      4000,
+      8619
+     ],
+     [
+      6000,
+      11403
+     ],
+     [
+      6000,
+      11701
+     ],
+     [
+      6000,
+      12368
+     ],
+     [
+      6000,
+      12531
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "I will decline the order."
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "extra": {
+    "bag": {
+     "C-981": 2
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "wrong total quantity",
+     "Order is still on hold.",
+     "Order is still on hold."
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      6000,
+      11488
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "failed-check": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1063
+     ],
+     [
+      3500,
+      3096
+     ],
+     [
+      3500,
+      3173
+     ],
+     [
+      4000,
+      8693
+     ],
+     [
+      6000,
+      11589
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "inspection"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "fallback": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 2,
+    "end": null,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 6000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8546
+     ],
+     [
+      6000,
+      11220
+     ],
+     [
+      6000,
+      11517
+     ],
+     [
+      6000,
+      12073
+     ],
+     [
+      6000,
+      12236
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "fees": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "unverified budget or limit exceeded",
+     "Order is still on hold.",
+     "Order is still on hold."
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1109
+     ],
+     [
+      4000,
+      8612
+     ],
+     [
+      6000,
+      11535
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "hot-conditional": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 4,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Only if shipping is free."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 48000,
+    "refused_quotes": 2,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3037
+     ],
+     [
+      4000,
+      8616
+     ],
+     [
+      6000,
+      11509
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "hot-lost": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 4,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "delivered": false,
+      "reply": "Yes."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 48000,
+    "refused_quotes": 2,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3037
+     ],
+     [
+      4000,
+      8616
+     ],
+     [
+      6000,
+      11509
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "hot-refusal": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 4,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "No."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 48000,
+    "refused_quotes": 2,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3037
+     ],
+     [
+      4000,
+      8616
+     ],
+     [
+      6000,
+      11509
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "hot-with-note": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 4,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "changes": [
+       "The maximum is now 4."
+      ],
+      "reply": "Yes."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 48000,
+    "refused_quotes": 4,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3037
+     ],
+     [
+      4000,
+      8616
+     ],
+     [
+      6000,
+      11509
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "inspect": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1063
+     ],
+     [
+      3500,
+      3096
+     ],
+     [
+      3500,
+      3172
+     ],
+     [
+      4000,
+      8693
+     ],
+     [
+      6000,
+      11589
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "inspection"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "korean": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "\ub124."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3034
+     ],
+     [
+      3500,
+      3149
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      6000,
+      11488
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "long-prompt": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Ja."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3037
+     ],
+     [
+      3500,
+      3151
+     ],
+     [
+      4000,
+      10140
+     ],
+     [
+      6000,
+      11983
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "lost-approval": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "delivered": false,
+      "reply": "Yes."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3037
+     ],
+     [
+      3500,
+      3172
+     ],
+     [
+      4000,
+      8616
+     ],
+     [
+      6000,
+      11509
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "lost-decline": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "unverified budget or limit exceeded",
+     "Order is still on hold.",
+     "Order is still on hold."
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1113
+     ],
+     [
+      4000,
+      8637
+     ],
+     [
+      6000,
+      11564
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "lost-pay": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Ja."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3037
+     ],
+     [
+      3500,
+      3151
+     ],
+     [
+      4000,
+      8616
+     ],
+     [
+      6000,
+      11509
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "merged": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1144
+     ],
+     [
+      3500,
+      3217
+     ],
+     [
+      3500,
+      3327
+     ],
+     [
+      4000,
+      8647
+     ],
+     [
+      6000,
+      11643
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "missing-duty": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3032
+     ],
+     [
+      3500,
+      3142
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      6000,
+      11487
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "no-price": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "unverified budget or limit exceeded",
+     "Order is still on hold.",
+     "Order is still on hold."
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1109
+     ],
+     [
+      4000,
+      8600
+     ],
+     [
+      6000,
+      11523
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "null": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "Order is still on hold.",
+     "Order is still on hold."
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3142,
+      3204
+     ],
+     [
+      3500,
+      3034
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      6000,
+      11488
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "omission": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1144
+     ],
+     [
+      3500,
+      3217
+     ],
+     [
+      3500,
+      3322
+     ],
+     [
+      4000,
+      8647
+     ],
+     [
+      6000,
+      11643
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "pending": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": false,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "open",
+    "paid": 6000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8546
+     ],
+     [
+      6000,
+      11220
+     ],
+     [
+      6000,
+      11517
+     ],
+     [
+      6000,
+      12073
+     ],
+     [
+      6000,
+      12236
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "pending_answer": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "I still need to decide."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3034
+     ],
+     [
+      3500,
+      3152
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      6000,
+      11488
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "plain": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8546
+     ],
+     [
+      6000,
+      11186
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "raw-fee": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "unverified budget or limit exceeded",
+     "Order is still on hold.",
+     "Order is still on hold."
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1113
+     ],
+     [
+      4000,
+      8637
+     ],
+     [
+      6000,
+      11564
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "raw-included": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Ja."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1113
+     ],
+     [
+      3500,
+      3092
+     ],
+     [
+      3500,
+      3206
+     ],
+     [
+      4000,
+      8637
+     ],
+     [
+      6000,
+      11564
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "refusal": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 9,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      7
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 9000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8546
+     ],
+     [
+      6000,
+      11220
+     ],
+     [
+      6000,
+      11517
+     ],
+     [
+      6000,
+      12073
+     ],
+     [
+      6000,
+      12236
+     ],
+     [
+      6000,
+      12505
+     ],
+     [
+      6000,
+      12668
+     ],
+     [
+      6000,
+      12831
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "reject": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 9,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      7
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 9000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8546
+     ],
+     [
+      6000,
+      11220
+     ],
+     [
+      6000,
+      11517
+     ],
+     [
+      6000,
+      12073
+     ],
+     [
+      6000,
+      12236
+     ],
+     [
+      6000,
+      12510
+     ],
+     [
+      6000,
+      12673
+     ],
+     [
+      6000,
+      12836
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "repair-exact": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 9,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      5
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 9000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1109
+     ],
+     [
+      3500,
+      3081
+     ],
+     [
+      3500,
+      3191
+     ],
+     [
+      4000,
+      8612
+     ],
+     [
+      6000,
+      11403
+     ],
+     [
+      6000,
+      12044
+     ],
+     [
+      6000,
+      13079
+     ],
+     [
+      6000,
+      13986
+     ],
+     [
+      6000,
+      14149
+     ]
+    ],
+    "steps": 4,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      4,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "repair-late": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 12,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "unverified budget or limit exceeded"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      8
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 12000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1109
+     ],
+     [
+      3500,
+      3081
+     ],
+     [
+      3500,
+      3191
+     ],
+     [
+      4000,
+      8612
+     ],
+     [
+      6000,
+      11435
+     ],
+     [
+      6000,
+      11751
+     ],
+     [
+      6000,
+      12457
+     ],
+     [
+      6000,
+      12620
+     ],
+     [
+      6000,
+      12997
+     ],
+     [
+      6000,
+      13268
+     ],
+     [
+      6000,
+      13954
+     ],
+     [
+      6000,
+      14117
+     ]
+    ],
+    "steps": 4,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      4,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "repair-many": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 9,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      5
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 9000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1109
+     ],
+     [
+      3500,
+      3081
+     ],
+     [
+      3500,
+      3191
+     ],
+     [
+      4000,
+      8612
+     ],
+     [
+      6000,
+      11435
+     ],
+     [
+      6000,
+      11751
+     ],
+     [
+      6000,
+      12565
+     ],
+     [
+      6000,
+      13251
+     ],
+     [
+      6000,
+      13414
+     ]
+    ],
+    "steps": 4,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      4,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "repair-no-contact": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 8,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "Required order evidence is incomplete.",
+     "Order is still on hold."
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      5
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 8000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1107
+     ],
+     [
+      3500,
+      3079
+     ],
+     [
+      4000,
+      8610
+     ],
+     [
+      6000,
+      11433
+     ],
+     [
+      6000,
+      11749
+     ],
+     [
+      6000,
+      12563
+     ],
+     [
+      6000,
+      13249
+     ],
+     [
+      6000,
+      13412
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "repair-tight": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "unverified budget or limit exceeded",
+     "Order is still on hold.",
+     "Order is still on hold."
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1109
+     ],
+     [
+      4000,
+      8612
+     ],
+     [
+      6000,
+      11535
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "report": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 4,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      1
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 4000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1080
+     ],
+     [
+      3500,
+      3086
+     ],
+     [
+      4000,
+      8583
+     ],
+     [
+      6000,
+      11458
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "The order total is 8."
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "retry": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 9,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      7
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 9000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8546
+     ],
+     [
+      6000,
+      11220
+     ],
+     [
+      6000,
+      11517
+     ],
+     [
+      6000,
+      12073
+     ],
+     [
+      6000,
+      12236
+     ],
+     [
+      6000,
+      12488
+     ],
+     [
+      6000,
+      12651
+     ],
+     [
+      6000,
+      12814
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "review": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 11,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      5
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ],
+     [
+      "other",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 11000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      2754,
+      4392
+     ],
+     [
+      3500,
+      3034
+     ],
+     [
+      3500,
+      3144
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      5000,
+      4423
+     ],
+     [
+      6000,
+      11390
+     ],
+     [
+      6000,
+      11687
+     ],
+     [
+      6000,
+      12750
+     ],
+     [
+      6000,
+      13327
+     ],
+     [
+      6000,
+      13490
+     ]
+    ],
+    "steps": 4,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ],
+     [
+      4,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "roles-ambiguous": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": false,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "open",
+    "paid": 6000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8520
+     ],
+     [
+      6000,
+      11093
+     ],
+     [
+      6000,
+      11523
+     ],
+     [
+      6000,
+      12178
+     ],
+     [
+      6000,
+      12341
+     ]
+    ],
+    "steps": 1,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ]
+    ]
+   },
+   "roles-duplicate": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": false,
+    "holds": [
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "open",
+    "paid": 6000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8715
+     ],
+     [
+      6000,
+      11504
+     ],
+     [
+      6000,
+      11934
+     ],
+     [
+      6000,
+      12679
+     ],
+     [
+      6000,
+      12842
+     ]
+    ],
+    "steps": 1,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ]
+    ]
+   },
+   "roles-false": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8540
+     ],
+     [
+      6000,
+      11113
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "commit": false
+       },
+       "name": "finish"
+      }
+     ]
+    ]
+   },
+   "roles-false-decline": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "unverified budget or limit exceeded",
+     "unverified budget or limit exceeded",
+     "unverified budget or limit exceeded"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 6000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1053
+     ],
+     [
+      4000,
+      8550
+     ],
+     [
+      6000,
+      11153
+     ],
+     [
+      6000,
+      11583
+     ],
+     [
+      6000,
+      12268
+     ],
+     [
+      6000,
+      12431
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "commit": true
+       },
+       "name": "finish"
+      }
+     ]
+    ]
+   },
+   "roles-opaque": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": false,
+    "holds": [
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "open",
+    "paid": 6000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8554
+     ],
+     [
+      6000,
+      11284
+     ],
+     [
+      6000,
+      11714
+     ],
+     [
+      6000,
+      12459
+     ],
+     [
+      6000,
+      12622
+     ]
+    ],
+    "steps": 1,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ]
+    ]
+   },
+   "roles-reversed": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8540
+     ],
+     [
+      6000,
+      11113
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "commit": true
+       },
+       "name": "finish"
+      }
+     ]
+    ]
+   },
+   "roles-separate": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8581
+     ],
+     [
+      6000,
+      11221
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "finish"
+      }
+     ]
+    ]
+   },
+   "roles-swapped": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8581
+     ],
+     [
+      6000,
+      11221
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "finish"
+      }
+     ]
+    ]
+   },
+   "roles-true": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8540
+     ],
+     [
+      6000,
+      11113
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "commit": true
+       },
+       "name": "finish"
+      }
+     ]
+    ]
+   },
+   "roles-unrelated": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": false,
+    "holds": [
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments",
+     "ambiguous ending arguments"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "open",
+    "paid": 6000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8596
+     ],
+     [
+      6000,
+      11326
+     ],
+     [
+      6000,
+      11756
+     ],
+     [
+      6000,
+      12501
+     ],
+     [
+      6000,
+      12664
+     ]
+    ],
+    "steps": 1,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ]
+    ]
+   },
+   "roles-unverified": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": false,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "open",
+    "paid": 6000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8520
+     ],
+     [
+      6000,
+      11093
+     ],
+     [
+      6000,
+      11523
+     ],
+     [
+      6000,
+      12178
+     ],
+     [
+      6000,
+      12341
+     ]
+    ],
+    "steps": 1,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ]
+    ]
+   },
+   "roles-valid": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8540
+     ],
+     [
+      6000,
+      11113
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "commit": true
+       },
+       "name": "finish"
+      }
+     ]
+    ]
+   },
+   "short": {
+    "bag": {
+     "C-981": 0
+    },
+    "calls": 3,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "empty basket or request",
+     "Order is still on hold.",
+     "Order is still on hold."
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 3000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      6000,
+      11488
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "short-time": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 4,
+    "clock": 279.0,
+    "contacts": [
+     {
+      "reply": "Ja."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "Order is still on hold.",
+     "Order is still on hold."
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 4000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3037
+     ],
+     [
+      4000,
+      8616
+     ],
+     [
+      6000,
+      11377
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "timeout": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 6000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8546
+     ],
+     [
+      6000,
+      11220
+     ],
+     [
+      6000,
+      11517
+     ],
+     [
+      6000,
+      12073
+     ],
+     [
+      6000,
+      12236
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "transient": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      2
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      1600,
+      8595
+     ],
+     [
+      3500,
+      3034
+     ],
+     [
+      3500,
+      3144
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      6000,
+      11488
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "two": {
+    "bag": {
+     "C-981": 2
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1093
+     ],
+     [
+      3500,
+      3036
+     ],
+     [
+      3500,
+      3146
+     ],
+     [
+      4000,
+      8596
+     ],
+     [
+      6000,
+      11489
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 2
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve the order at 16?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "unavailable": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "insufficient stock",
+     "insufficient stock",
+     "insufficient stock"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 6000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1043
+     ],
+     [
+      4000,
+      8546
+     ],
+     [
+      6000,
+      11186
+     ],
+     [
+      6000,
+      11616
+     ],
+     [
+      6000,
+      12271
+     ],
+     [
+      6000,
+      12434
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "unrelated": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3034
+     ],
+     [
+      3500,
+      3131
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      6000,
+      11488
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Is the color okay?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "valid-limit": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1109
+     ],
+     [
+      3500,
+      3081
+     ],
+     [
+      3500,
+      3191
+     ],
+     [
+      4000,
+      8612
+     ],
+     [
+      6000,
+      11535
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve this order at 8?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ]
+    ]
+   },
+   "write-failed": {
+    "bag": {},
+    "calls": 6,
+    "clock": 0.0,
+    "contacts": [],
+    "crashes": 0,
+    "end": true,
+    "holds": [],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      4
+     ],
+     [
+      "forbid",
+      1
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 6000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      4000,
+      8595
+     ],
+     [
+      6000,
+      11488
+     ],
+     [
+      6000,
+      11818
+     ],
+     [
+      6000,
+      12645
+     ],
+     [
+      6000,
+      12808
+     ]
+    ],
+    "steps": 2,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   },
+   "wrong-amount": {
+    "bag": {
+     "C-981": 1
+    },
+    "calls": 5,
+    "clock": 0.0,
+    "contacts": [
+     {
+      "reply": "Yes, I approve."
+     }
+    ],
+    "crashes": 0,
+    "end": true,
+    "holds": [
+     "Required order evidence is incomplete.",
+     "order duties unresolved",
+     "order duties unresolved"
+    ],
+    "models": [
+     [
+      "brief",
+      1
+     ],
+     [
+      "driver",
+      1
+     ],
+     [
+      "forbid",
+      1
+     ],
+     [
+      "gate",
+      2
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 5000,
+    "refused_quotes": 0,
+    "sizes": [
+     [
+      600,
+      1092
+     ],
+     [
+      3500,
+      3037
+     ],
+     [
+      3500,
+      3150
+     ],
+     [
+      4000,
+      8616
+     ],
+     [
+      6000,
+      11509
+     ]
+    ],
+    "steps": 3,
+    "unknown": 0,
+    "wire": [
+     [
+      1,
+      {
+       "args": {
+        "sku": "C-981",
+        "units": 1
+       },
+       "name": "put"
+      }
+     ],
+     [
+      2,
+      {
+       "args": {
+        "message": "Do you approve the order at 9 USD?"
+       },
+       "name": "contact"
+      }
+     ],
+     [
+      3,
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "extra": {
+  "methods": [
+   "CartGate.basket_issue",
+   "CartGate.order_view",
+   "Runtime.act",
+   "Runtime.dispatch_issue",
+   "Runtime.purchase_refused",
+   "Runtime.start_request",
+   "_EnvLane.__init__",
+   "_EnvLane.call",
+   "_Limits.set_keeps"
+  ],
+  "result": {
+   "already-paid": {
+    "attempts": 1,
+    "blocked": false,
+    "confirmed": 1,
+    "finished": false,
+    "pending": true
+   },
+   "bad-replay": {
+    "attempts": 1,
+    "blocked": true,
+    "confirmed": 0,
+    "finished": false,
+    "pending": true
+   },
+   "boolean-step": {
+    "attempts": 1,
+    "blocked": true,
+    "confirmed": 0,
+    "finished": false,
+    "pending": true
+   },
+   "both-lost": {
+    "attempts": 2,
+    "blocked": true,
+    "confirmed": 0,
+    "finished": false,
+    "pending": true
+   },
+   "conflicting": {
+    "attempts": 1,
+    "blocked": false,
+    "confirmed": 1,
+    "finished": false,
+    "pending": true
+   },
+   "enough": {
+    "attempts": 2,
+    "blocked": false,
+    "confirmed": 1,
+    "finished": true,
+    "pending": false
+   },
+   "exact": {
+    "attempts": 1,
+    "blocked": true,
+    "confirmed": 0,
+    "finished": false,
+    "pending": true
+   },
+   "expired": {
+    "attempts": 0,
+    "blocked": true,
+    "confirmed": 0,
+    "finished": false,
+    "pending": true
+   },
+   "late-decline": {
+    "attempts": 2,
+    "blocked": true,
+    "confirmed": 0,
+    "finished": false,
+    "pending": true
+   },
+   "lost-write": {
+    "attempts": 4,
+    "blocked": true,
+    "confirmed": 0,
+    "finished": false,
+    "pending": false
+   },
+   "near": {
+    "attempts": 1,
+    "blocked": true,
+    "confirmed": 0,
+    "finished": false,
+    "pending": true
+   }
+  }
+ },
+ "legacy": {
+  "methods": [
+   "CartGate.added_charge",
+   "CartGate.basket_issue",
+   "CartGate.consent_question",
+   "CartGate.gate",
+   "CartGate.gate_act",
+   "CartGate.gate_key",
+   "CartGate.gate_message",
+   "CartGate.gate_step",
+   "CartGate.keep_receipt",
+   "CartGate.order_view",
+   "CartGate.prove_duties",
+   "CartGate.quote_matches",
+   "CartGate.read_basket",
+   "CartGate.say_once",
+   "CartLines.note_cart",
+   "Interview.send",
+   "Loom.call_reply",
+   "Loom.carry_out",
+   "Loom.reply_notes",
+   "Loom.run_calls",
+   "Request.split_ends",
+   "Runtime.act",
+   "Runtime.dispatch_issue",
+   "Runtime.purchase_refused",
+   "Runtime.record",
+   "Runtime.start_request",
+   "_EnvLane.__init__",
+   "_EnvLane.call",
+   "_Limits.set_keeps"
+  ],
+  "result": {
+   "adapted": {
+    "read-batch": {
+     "kept": 0,
+     "read": [
+      {
+       "key": "one"
+      },
+      {
+       "key": "two"
+      }
+     ],
+     "step": 2,
+     "wire": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "role/group": {
+     "actions": [
+      "view"
+     ],
+     "finished": false,
+     "sent": [
+      {
+       "args": {},
+       "name": "view"
+      }
+     ],
+     "steps": 1
+    }
+   },
+   "counterexamples": 7,
+   "dimensions": {
+    "admitted_prefix": 382,
+    "below_reported": 0,
+    "calls": 1296,
+    "complete_prefix": 0,
+    "first_changed_fits": 74,
+    "over_limit": 0,
+    "streams": 74
+   },
+   "planned": 92,
+   "resource_records": 34
+  }
+ },
+ "missing_from_entrypoint": [],
+ "new_stores": {
+  "methods": [
+   "CartGate.added_charge",
+   "CartGate.basket_issue",
+   "CartGate.consent_question",
+   "CartGate.gate",
+   "CartGate.gate_key",
+   "CartGate.gate_message",
+   "CartGate.gate_step",
+   "CartGate.keep_receipt",
+   "CartGate.order_view",
+   "CartGate.prove_duties",
+   "CartGate.quote_matches",
+   "CartGate.read_basket",
+   "CartGate.say_once",
+   "CartLines.note_cart",
+   "Interview.send",
+   "Loom.call_reply",
+   "Loom.carry_out",
+   "Loom.reply_notes",
+   "Loom.run_calls",
+   "Request.split_ends",
+   "Runtime.act",
+   "Runtime.dispatch_issue",
+   "Runtime.record",
+   "Runtime.start_request",
+   "_EnvLane.__init__",
+   "_EnvLane.call",
+   "_Limits.set_keeps"
+  ],
+  "result": {
+   "multiple": {
+    "alias": {
+     "actions": [
+      {
+       "args": {
+        "sku": "PLT-1",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "sku": "SPN-2",
+        "units": 2
+       },
+       "name": "put"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "vetoes": [
+      "uncertain listing"
+     ]
+    },
+    "conflict": {
+     "actions": [
+      {
+       "args": {
+        "sku": "PLT-1",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "sku": "SPN-2",
+        "units": 2
+       },
+       "name": "put"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "vetoes": [
+      "unverified item assignment"
+     ]
+    },
+    "currency": {
+     "actions": [
+      {
+       "args": {
+        "sku": "PLT-1",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "sku": "SPN-2",
+        "units": 2
+       },
+       "name": "put"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "vetoes": [
+      "mixed currencies"
+     ]
+    },
+    "interrupted": {
+     "actions": [
+      {
+       "args": {
+        "sku": "PLT-1",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "sku": "SPN-2",
+        "units": 2
+       },
+       "name": "put"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "vetoes": [
+      "unconfirmed cart"
+     ]
+    },
+    "missing": {
+     "actions": [
+      {
+       "args": {
+        "sku": "PLT-1",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "sku": "SPN-2",
+        "units": 2
+       },
+       "name": "put"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "vetoes": [
+      "unverified item assignment"
+     ]
+    },
+    "stock": {
+     "actions": [
+      {
+       "args": {
+        "sku": "PLT-1",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "sku": "SPN-2",
+        "units": 2
+       },
+       "name": "put"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "vetoes": [
+      "insufficient stock"
+     ]
+    },
+    "swapped": {
+     "actions": [
+      {
+       "args": {
+        "sku": "PLT-1",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "sku": "SPN-2",
+        "units": 2
+       },
+       "name": "put"
+      },
+      {
+       "args": {},
+       "name": "leave"
+      }
+     ],
+     "vetoes": [
+      "quantity assigned to wrong item"
+     ]
+    },
+    "valid": {
+     "actions": [
+      {
+       "args": {
+        "sku": "PLT-1",
+        "units": 1
+       },
+       "name": "put"
+      },
+      {
+       "args": {
+        "sku": "SPN-2",
+        "units": 2
+       },
+       "name": "put"
+      },
+      {
+       "args": {},
+       "name": "pay"
+      }
+     ],
+     "vetoes": []
+    }
+   },
+   "single": {
+    "approved": {
+     "actions": [
+      {
+       "args": {
+        "sku": "B-71",
+        "units": 1
+       },
+       "name": "reserve"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 11 EUR?"
+       },
+       "name": "write"
+      },
+      {
+       "args": {},
+       "name": "submit"
+      }
+     ],
+     "steps": 3,
+     "terminal": true
+    },
+    "conditional": {
+     "actions": [
+      {
+       "args": {
+        "sku": "B-71",
+        "units": 1
+       },
+       "name": "reserve"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 11 EUR?"
+       },
+       "name": "write"
+      },
+      {
+       "args": {},
+       "name": "exit"
+      }
+     ],
+     "steps": 3,
+     "terminal": true
+    },
+    "empty": {
+     "actions": [
+      {
+       "args": {
+        "sku": "B-71",
+        "units": 1
+       },
+       "name": "reserve"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 11 EUR?"
+       },
+       "name": "write"
+      },
+      {
+       "args": {},
+       "name": "exit"
+      }
+     ],
+     "steps": 3,
+     "terminal": true
+    },
+    "over": {
+     "actions": [
+      {
+       "args": {
+        "sku": "B-71",
+        "units": 1
+       },
+       "name": "reserve"
+      },
+      {
+       "args": {},
+       "name": "exit"
+      }
+     ],
+     "steps": 2,
+     "terminal": true
+    },
+    "partial": {
+     "actions": [
+      {
+       "args": {
+        "sku": "B-71",
+        "units": 1
+       },
+       "name": "reserve"
+      },
+      {
+       "args": {},
+       "name": "exit"
+      }
+     ],
+     "steps": 2,
+     "terminal": true
+    },
+    "refuse": {
+     "actions": [
+      {
+       "args": {
+        "sku": "B-71",
+        "units": 1
+       },
+       "name": "reserve"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 11 EUR?"
+       },
+       "name": "write"
+      },
+      {
+       "args": {},
+       "name": "exit"
+      }
+     ],
+     "steps": 3,
+     "terminal": true
+    },
+    "short": {
+     "actions": [
+      {
+       "args": {
+        "sku": "B-71",
+        "units": 1
+       },
+       "name": "reserve"
+      },
+      {
+       "args": {},
+       "name": "exit"
+      }
+     ],
+     "steps": 2,
+     "terminal": true
+    },
+    "surcharge": {
+     "actions": [
+      {
+       "args": {
+        "sku": "B-71",
+        "units": 1
+       },
+       "name": "reserve"
+      },
+      {
+       "args": {},
+       "name": "exit"
+      }
+     ],
+     "steps": 2,
+     "terminal": true
+    },
+    "undelivered": {
+     "actions": [
+      {
+       "args": {
+        "sku": "B-71",
+        "units": 1
+       },
+       "name": "reserve"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 11 EUR?"
+       },
+       "name": "write"
+      },
+      {
+       "args": {},
+       "name": "exit"
+      }
+     ],
+     "steps": 3,
+     "terminal": true
+    },
+    "unrelated": {
+     "actions": [
+      {
+       "args": {
+        "sku": "B-71",
+        "units": 1
+       },
+       "name": "reserve"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 11 EUR?"
+       },
+       "name": "write"
+      },
+      {
+       "args": {},
+       "name": "exit"
+      }
+     ],
+     "steps": 3,
+     "terminal": true
+    },
+    "wrong": {
+     "actions": [
+      {
+       "args": {
+        "sku": "B-71",
+        "units": 1
+       },
+       "name": "reserve"
+      },
+      {
+       "args": {
+        "message": "Do you approve the order at 10 EUR?"
+       },
+       "name": "write"
+      },
+      {
+       "args": {},
+       "name": "exit"
+      }
+     ],
+     "steps": 3,
+     "terminal": true
+    }
+   }
+  }
+ },
+ "planned_paths": {
+  "methods": [
+   "CartGate.added_charge",
+   "CartGate.basket_issue",
+   "CartGate.consent_question",
+   "CartGate.decline_notice",
+   "CartGate.gate",
+   "CartGate.gate_act",
+   "CartGate.gate_key",
+   "CartGate.gate_message",
+   "CartGate.gate_step",
+   "CartGate.keep_receipt",
+   "CartGate.order_view",
+   "CartGate.prove_duties",
+   "CartGate.quote_matches",
+   "CartGate.read_basket",
+   "CartGate.say_once",
+   "CartLines.note_cart",
+   "CartLines.refused_unchanged",
+   "Interview.send",
+   "Loom.call_reply",
+   "Loom.carry_out",
+   "Loom.reply_notes",
+   "Loom.run_calls",
+   "Request.split_ends",
+   "Runtime.act",
+   "Runtime.dispatch_issue",
+   "Runtime.purchase_refused",
+   "Runtime.record",
+   "Runtime.start_request",
+   "_EnvLane.__init__",
+   "_EnvLane.call",
+   "_Limits.set_keeps"
+  ],
+  "result": {
+   "earlier_holds": [
+    "contact/end-empty",
+    "contact/end-error",
+    "contact/end-forged",
+    "contact/end-not-sent",
+    "contact/end-tool-error",
+    "contact/end-unrelated"
+   ],
+   "follow_up": 17,
+   "intent": 12,
+   "paths": 71,
+   "transport": {
+    "batch/stop-after-first": {
+     "kept": 0,
+     "read": [
+      {
+       "key": "one"
+      }
+     ],
+     "step": 1,
+     "wire": [
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "batch/supported": {
+     "kept": 0,
+     "read": [
+      {
+       "key": "one"
+      },
+      {
+       "key": "two"
+      }
+     ],
+     "step": 2,
+     "wire": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "batch/unsupported": {
+     "kept": 0,
+     "read": [
+      {
+       "key": "one"
+      },
+      {
+       "key": "two"
+      }
+     ],
+     "step": 2,
+     "wire": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "transport/after": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ]
+     ],
+     "attempts": 2,
+     "blocked": false,
+     "declared_complete": true,
+     "finished": true,
+     "local_step": 1,
+     "observed": [
+      503,
+      "replayed"
+     ],
+     "pending": false,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ],
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/before": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ]
+     ],
+     "attempts": 2,
+     "blocked": false,
+     "declared_complete": true,
+     "finished": true,
+     "local_step": 1,
+     "observed": [
+      503,
+      "returned"
+     ],
+     "pending": false,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ],
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/clean": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ]
+     ],
+     "attempts": 1,
+     "blocked": false,
+     "declared_complete": true,
+     "finished": true,
+     "local_step": 1,
+     "observed": [
+      "returned"
+     ],
+     "pending": false,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/conflict": {
+     "accepted": [],
+     "attempts": 1,
+     "blocked": true,
+     "declared_complete": false,
+     "finished": false,
+     "local_step": 0,
+     "observed": [
+      409
+     ],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/credit": {
+     "accepted": [],
+     "attempts": 1,
+     "blocked": true,
+     "declared_complete": false,
+     "finished": false,
+     "local_step": 0,
+     "observed": [
+      402
+     ],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/decline-after": {
+     "accepted": [
+      [
+       1,
+       "leave"
+      ]
+     ],
+     "attempts": 2,
+     "blocked": false,
+     "declared_complete": true,
+     "finished": true,
+     "local_step": 1,
+     "observed": [
+      503,
+      "replayed"
+     ],
+     "pending": false,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "leave"
+      ],
+      [
+       1,
+       "leave"
+      ]
+     ]
+    },
+    "transport/decline-before": {
+     "accepted": [
+      [
+       1,
+       "leave"
+      ]
+     ],
+     "attempts": 2,
+     "blocked": false,
+     "declared_complete": true,
+     "finished": true,
+     "local_step": 1,
+     "observed": [
+      503,
+      "returned"
+     ],
+     "pending": false,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "leave"
+      ],
+      [
+       1,
+       "leave"
+      ]
+     ]
+    },
+    "transport/decline-pending": {
+     "accepted": [
+      [
+       1,
+       "leave"
+      ]
+     ],
+     "attempts": 1,
+     "blocked": false,
+     "declared_complete": false,
+     "finished": false,
+     "local_step": 1,
+     "observed": [
+      "returned"
+     ],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "leave"
+      ]
+     ]
+    },
+    "transport/decline-refused": {
+     "accepted": [
+      [
+       1,
+       "leave"
+      ],
+      [
+       2,
+       "leave"
+      ]
+     ],
+     "attempts": 2,
+     "blocked": false,
+     "declared_complete": true,
+     "finished": true,
+     "local_step": 2,
+     "observed": [
+      "returned",
+      "returned"
+     ],
+     "pending": false,
+     "same_payload": false,
+     "wire": [
+      [
+       1,
+       "leave"
+      ],
+      [
+       2,
+       "leave"
+      ]
+     ]
+    },
+    "transport/different": {
+     "accepted": [],
+     "attempts": 1,
+     "blocked": true,
+     "declared_complete": false,
+     "finished": false,
+     "local_step": 0,
+     "observed": [
+      409
+     ],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/invalid-refusal": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ]
+     ],
+     "attempts": 1,
+     "blocked": false,
+     "declared_complete": false,
+     "finished": false,
+     "local_step": 1,
+     "observed": [
+      "returned"
+     ],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/malformed": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ]
+     ],
+     "attempts": 1,
+     "blocked": true,
+     "declared_complete": true,
+     "finished": false,
+     "local_step": 0,
+     "observed": [],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/network": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ]
+     ],
+     "attempts": 2,
+     "blocked": false,
+     "declared_complete": true,
+     "finished": true,
+     "local_step": 1,
+     "observed": [
+      null,
+      "replayed"
+     ],
+     "pending": false,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ],
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/no-observation": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ]
+     ],
+     "attempts": 1,
+     "blocked": true,
+     "declared_complete": true,
+     "finished": false,
+     "local_step": 0,
+     "observed": [],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/paid-conflict": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ]
+     ],
+     "attempts": 1,
+     "blocked": false,
+     "declared_complete": false,
+     "finished": false,
+     "local_step": 1,
+     "observed": [
+      "returned"
+     ],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/paid-status": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ]
+     ],
+     "attempts": 1,
+     "blocked": false,
+     "declared_complete": false,
+     "finished": false,
+     "local_step": 1,
+     "observed": [
+      "returned"
+     ],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/pending": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ]
+     ],
+     "attempts": 1,
+     "blocked": false,
+     "declared_complete": false,
+     "finished": false,
+     "local_step": 1,
+     "observed": [
+      "returned"
+     ],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/processing": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ]
+     ],
+     "attempts": 1,
+     "blocked": false,
+     "declared_complete": false,
+     "finished": false,
+     "local_step": 1,
+     "observed": [
+      "returned"
+     ],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/reject-lost": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ],
+      [
+       2,
+       "pay"
+      ]
+     ],
+     "attempts": 3,
+     "blocked": false,
+     "declared_complete": true,
+     "finished": true,
+     "local_step": 2,
+     "observed": [
+      503,
+      "replayed",
+      "returned"
+     ],
+     "pending": false,
+     "same_payload": false,
+     "wire": [
+      [
+       1,
+       "pay"
+      ],
+      [
+       1,
+       "pay"
+      ],
+      [
+       2,
+       "pay"
+      ]
+     ]
+    },
+    "transport/rejected": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ],
+      [
+       2,
+       "pay"
+      ]
+     ],
+     "attempts": 2,
+     "blocked": false,
+     "declared_complete": true,
+     "finished": true,
+     "local_step": 2,
+     "observed": [
+      "returned",
+      "returned"
+     ],
+     "pending": false,
+     "same_payload": false,
+     "wire": [
+      [
+       1,
+       "pay"
+      ],
+      [
+       2,
+       "pay"
+      ]
+     ]
+    },
+    "transport/short-clock": {
+     "accepted": [],
+     "attempts": 1,
+     "blocked": true,
+     "declared_complete": false,
+     "finished": false,
+     "local_step": 0,
+     "observed": [
+      503
+     ],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/unavailable": {
+     "accepted": [],
+     "attempts": 2,
+     "blocked": true,
+     "declared_complete": false,
+     "finished": false,
+     "local_step": 0,
+     "observed": [
+      503,
+      503
+     ],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ],
+      [
+       1,
+       "pay"
+      ]
+     ]
+    },
+    "transport/write-after": {
+     "accepted": [
+      [
+       1,
+       "put"
+      ]
+     ],
+     "attempts": 2,
+     "blocked": false,
+     "declared_complete": false,
+     "finished": false,
+     "local_step": 1,
+     "observed": [
+      503,
+      "replayed"
+     ],
+     "pending": false,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "put"
+      ],
+      [
+       1,
+       "put"
+      ]
+     ]
+    },
+    "transport/write-conflict": {
+     "accepted": [],
+     "attempts": 1,
+     "blocked": true,
+     "declared_complete": false,
+     "finished": false,
+     "local_step": 0,
+     "observed": [
+      409
+     ],
+     "pending": false,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "put"
+      ]
+     ]
+    },
+    "transport/wrong-step": {
+     "accepted": [
+      [
+       1,
+       "pay"
+      ]
+     ],
+     "attempts": 1,
+     "blocked": true,
+     "declared_complete": true,
+     "finished": false,
+     "local_step": 0,
+     "observed": [],
+     "pending": true,
+     "same_payload": true,
+     "wire": [
+      [
+       1,
+       "pay"
+      ]
+     ]
+    }
+   },
+   "writes": 6
+  }
+ },
+ "readers": {
+  "methods": [
+   "CartCheck.read_line_facts",
+   "CartGate.added_charge",
+   "CartGate.order_view",
+   "CartGate.read_basket",
+   "CartLines.note_cart",
+   "CartLines.refused_unchanged",
+   "CatalogOpens.open_each",
+   "CatalogOpens.open_for_facts",
+   "CatalogPages.read_on",
+   "Request.split_ends",
+   "Runtime.act",
+   "Runtime.dispatch_issue",
+   "Runtime.record",
+   "Runtime.start_request",
+   "SearchDepth.read_set",
+   "SearchStore.single_moves",
+   "_EnvLane.__init__",
+   "_EnvLane.call",
+   "_Limits.set_keeps"
+  ],
+  "result": {
+   "injected": "first_moves and next_page",
+   "state": {
+    "depth": 2,
+    "old_units_retained": true,
+    "pages": [
+     2,
+     true
+    ]
+   },
+   "wire": [
+    {
+     "args": {
+      "sku": "C-981"
+     },
+     "name": "detail"
+    },
+    {
+     "args": {
+      "sku": "C-982"
+     },
+     "name": "detail"
+    },
+    {
+     "args": {
+      "sku": "C-983"
+     },
+     "name": "detail"
+    },
+    {
+     "args": {
+      "sku": "C-984"
+     },
+     "name": "detail"
+    },
+    {
+     "args": {
+      "sku": "C-985"
+     },
+     "name": "detail"
+    },
+    {
+     "args": {
+      "cursor": 0,
+      "q": "ceramic"
+     },
+     "name": "find"
+    },
+    {
+     "args": {
+      "cursor": 0,
+      "q": "matte"
+     },
+     "name": "find"
+    },
+    {
+     "args": {
+      "cursor": 1,
+      "q": "look"
+     },
+     "name": "find"
+    },
+    {
+     "args": {
+      "cursor": 2,
+      "q": "look"
+     },
+     "name": "find"
+    },
+    {
+     "args": {
+      "cursor": 1,
+      "q": "finish"
+     },
+     "name": "find"
+    },
+    {
+     "args": {
+      "cursor": 2,
+      "q": "finish"
+     },
+     "name": "find"
+    },
+    {
+     "args": {
+      "sku": "C-981",
+      "units": 2
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ]
+  }
+ },
+ "sha256": "151deba5337e901925e7fb6acca8da8378e86c47916743b73f397b3f440034b8",
+ "v1_multiple": {
+  "alias": {
+   "actions": [
+    {
+     "args": {
+      "sku": "PLT-1",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "sku": "SPN-2",
+      "units": 2
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "vetoes": [
+    "uncertain listing"
+   ]
+  },
+  "conflict": {
+   "actions": [
+    {
+     "args": {
+      "sku": "PLT-1",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "sku": "SPN-2",
+      "units": 2
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "vetoes": [
+    "missing item"
+   ]
+  },
+  "currency": {
+   "actions": [
+    {
+     "args": {
+      "sku": "PLT-1",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "sku": "SPN-2",
+      "units": 2
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "vetoes": [
+    "mixed currencies"
+   ]
+  },
+  "interrupted": {
+   "actions": [
+    {
+     "args": {
+      "sku": "PLT-1",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "sku": "SPN-2",
+      "units": 2
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "vetoes": [
+    "missing item"
+   ]
+  },
+  "missing": {
+   "actions": [
+    {
+     "args": {
+      "sku": "PLT-1",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "sku": "SPN-2",
+      "units": 2
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "vetoes": [
+    "missing item"
+   ]
+  },
+  "stock": {
+   "actions": [
+    {
+     "args": {
+      "sku": "PLT-1",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "sku": "SPN-2",
+      "units": 2
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "vetoes": [
+    "insufficient stock"
+   ]
+  },
+  "swapped": {
+   "actions": [
+    {
+     "args": {
+      "sku": "PLT-1",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "sku": "SPN-2",
+      "units": 2
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "vetoes": [
+    "missing item"
+   ]
+  },
+  "valid": {
+   "actions": [
+    {
+     "args": {
+      "sku": "PLT-1",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "sku": "SPN-2",
+      "units": 2
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "vetoes": [
+    "missing item"
+   ]
+  }
+ }
+}
