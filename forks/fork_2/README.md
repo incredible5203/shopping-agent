@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** The [review of submitted v48](analysis/v49-plan/review-agent-v48-Codex.md)
+traces lost buyer restrictions, cancellation, price terms and incomplete orders.
+The [v49 development plan](update-plan-agent-v49-Codex-2026-12-18.md)
+selects three changes. The [offline comparison](analysis/v49-plan/README.md)
+moves from 804 to 900 clean histories out of 924 with all 480 authorized
+purchases preserved. Two further panels still expose unauthorized actions.
+The submitted v48 stays in place. No new release is recommended.
+
 **December 18, 2026.** The operator submitted [v48](agent_v48.py) on
 `emerald/hot2` as `train` v7. ORO accepted it and [both qualifying runs](../../notes/submissions/fork2-v48-emerald-hot2-2026-12-18/README.md)
 scored 90.00%. At 18:59:18 UTC the version was `ELIGIBLE` and active.
