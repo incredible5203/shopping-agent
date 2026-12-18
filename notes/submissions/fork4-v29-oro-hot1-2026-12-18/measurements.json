@@ -1,0 +1,287 @@
+{
+  "files": {
+    "v0": {
+      "bytes": 900852,
+      "indexed": 1305,
+      "models": {
+        "HEAVY": "'anthropic/claude-sonnet-5.5'",
+        "LIGHT": "'anthropic/claude-haiku-5.5'",
+        "MODEL_LANES": "4"
+      },
+      "reachable": 1305,
+      "sha256": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f"
+    },
+    "v11": {
+      "bytes": 841425,
+      "indexed": 1359,
+      "models": {
+        "HEAVY": "'anthropic/claude-sonnet-5.5'",
+        "LIGHT": "'anthropic/claude-haiku-5.5'",
+        "MODEL_LANES": "4"
+      },
+      "reachable": 1359,
+      "sha256": "d53a7c1b7f58701092aa531f069dc9bb329605899100d03cc7732c315710f7d4"
+    },
+    "v29": {
+      "bytes": 892000,
+      "indexed": 1378,
+      "models": {
+        "HEAVY": "'anthropic/claude-sonnet-5.5'",
+        "LIGHT": "'anthropic/claude-haiku-5.5'",
+        "MODEL_LANES": "4"
+      },
+      "reachable": 1378,
+      "sha256": "fa4496553bf241d0c21c2691178f5d75bb81fd8a9f1474813aad7f998cd6d6f9"
+    }
+  },
+  "pairs": {
+    "v0_v11": {
+      "definitions": {
+        "added": 78,
+        "changed": 664,
+        "changed_structure": 494,
+        "removed": 24,
+        "unchanged": 617
+      },
+      "file_prompts": {
+        "intersection": 10075,
+        "jaccard": 0.845928,
+        "left": 11429,
+        "left_in_right": 0.881529,
+        "right": 10556,
+        "right_in_left": 0.954433,
+        "union": 11910
+      },
+      "file_structure": {
+        "intersection": 146992,
+        "jaccard": 0.607729,
+        "left": 190039,
+        "left_in_right": 0.773483,
+        "right": 198824,
+        "right_in_left": 0.739307,
+        "union": 241871
+      },
+      "functions": {
+        "intersection": 771,
+        "jaccard": 0.419935,
+        "left": 1292,
+        "left_in_right": 0.596749,
+        "right": 1315,
+        "right_in_left": 0.586312,
+        "union": 1836
+      },
+      "gate_function_pairs": 775,
+      "paragraphs": {
+        "intersection": 209,
+        "jaccard": 0.870833,
+        "left": 209,
+        "left_in_right": 1.0,
+        "right": 240,
+        "right_in_left": 0.870833,
+        "union": 240
+      },
+      "reachable_prompts": {
+        "intersection": 10104,
+        "jaccard": 0.954018,
+        "left": 10134,
+        "left_in_right": 0.99704,
+        "right": 10561,
+        "right_in_left": 0.956728,
+        "union": 10591
+      },
+      "reachable_structure": {
+        "intersection": 139170,
+        "jaccard": 0.626395,
+        "left": 176153,
+        "left_in_right": 0.790052,
+        "right": 185193,
+        "right_in_left": 0.751486,
+        "union": 222176
+      }
+    },
+    "v0_v29": {
+      "definitions": {
+        "added": 97,
+        "changed": 668,
+        "changed_structure": 498,
+        "removed": 24,
+        "unchanged": 613
+      },
+      "file_prompts": {
+        "intersection": 10075,
+        "jaccard": 0.827991,
+        "left": 11429,
+        "left_in_right": 0.881529,
+        "right": 10814,
+        "right_in_left": 0.931663,
+        "union": 12168
+      },
+      "file_structure": {
+        "intersection": 146640,
+        "jaccard": 0.573115,
+        "left": 190039,
+        "left_in_right": 0.771631,
+        "right": 212466,
+        "right_in_left": 0.690181,
+        "union": 255865
+      },
+      "functions": {
+        "intersection": 768,
+        "jaccard": 0.41357,
+        "left": 1292,
+        "left_in_right": 0.594427,
+        "right": 1333,
+        "right_in_left": 0.576144,
+        "union": 1857
+      },
+      "gate_function_pairs": 772,
+      "paragraphs": {
+        "intersection": 209,
+        "jaccard": 0.80695,
+        "left": 209,
+        "left_in_right": 1.0,
+        "right": 259,
+        "right_in_left": 0.80695,
+        "union": 259
+      },
+      "reachable_prompts": {
+        "intersection": 10104,
+        "jaccard": 0.93133,
+        "left": 10134,
+        "left_in_right": 0.99704,
+        "right": 10819,
+        "right_in_left": 0.933913,
+        "union": 10849
+      },
+      "reachable_structure": {
+        "intersection": 138893,
+        "jaccard": 0.588672,
+        "left": 176153,
+        "left_in_right": 0.788479,
+        "right": 198683,
+        "right_in_left": 0.699068,
+        "union": 235943
+      }
+    },
+    "v11_v29": {
+      "definitions": {
+        "added": 19,
+        "changed": 20,
+        "changed_structure": 20,
+        "removed": 0,
+        "unchanged": 1339
+      },
+      "excluding_v0": {
+        "file_prompts": {
+          "intersection": 439,
+          "jaccard": 0.5621,
+          "left": 481,
+          "left_in_right": 0.912682,
+          "right": 739,
+          "right_in_left": 0.594046,
+          "union": 781
+        },
+        "file_structure": {
+          "intersection": 48720,
+          "jaccard": 0.706722,
+          "left": 51832,
+          "left_in_right": 0.93996,
+          "right": 65826,
+          "right_in_left": 0.740133,
+          "union": 68938
+        },
+        "functions": {
+          "intersection": 528,
+          "jaccard": 0.908778,
+          "left": 544,
+          "left_in_right": 0.970588,
+          "right": 565,
+          "right_in_left": 0.934513,
+          "union": 581
+        },
+        "paragraphs": {
+          "intersection": 31,
+          "jaccard": 0.62,
+          "left": 31,
+          "left_in_right": 1.0,
+          "right": 50,
+          "right_in_left": 0.62,
+          "union": 50
+        },
+        "reachable_prompts": {
+          "intersection": 427,
+          "jaccard": 0.573154,
+          "left": 457,
+          "left_in_right": 0.934354,
+          "right": 715,
+          "right_in_left": 0.597203,
+          "union": 745
+        },
+        "reachable_structure": {
+          "intersection": 43474,
+          "jaccard": 0.69738,
+          "left": 46023,
+          "left_in_right": 0.944615,
+          "right": 59790,
+          "right_in_left": 0.727112,
+          "union": 62339
+        }
+      },
+      "file_prompts": {
+        "intersection": 10514,
+        "jaccard": 0.968497,
+        "left": 10556,
+        "left_in_right": 0.996021,
+        "right": 10814,
+        "right_in_left": 0.972258,
+        "union": 10856
+      },
+      "file_structure": {
+        "intersection": 195255,
+        "jaccard": 0.903812,
+        "left": 198824,
+        "left_in_right": 0.982049,
+        "right": 212466,
+        "right_in_left": 0.918994,
+        "union": 216035
+      },
+      "functions": {
+        "intersection": 1296,
+        "jaccard": 0.95858,
+        "left": 1315,
+        "left_in_right": 0.985551,
+        "right": 1333,
+        "right_in_left": 0.972243,
+        "union": 1352
+      },
+      "gate_function_pairs": 1302,
+      "paragraphs": {
+        "intersection": 240,
+        "jaccard": 0.926641,
+        "left": 240,
+        "left_in_right": 1.0,
+        "right": 259,
+        "right_in_left": 0.926641,
+        "union": 259
+      },
+      "reachable_prompts": {
+        "intersection": 10531,
+        "jaccard": 0.970689,
+        "left": 10561,
+        "left_in_right": 0.997159,
+        "right": 10819,
+        "right_in_left": 0.97338,
+        "union": 10849
+      },
+      "reachable_structure": {
+        "intersection": 182298,
+        "jaccard": 0.904355,
+        "left": 185193,
+        "left_in_right": 0.984368,
+        "right": 198683,
+        "right_in_left": 0.917532,
+        "union": 201578
+      }
+    }
+  }
+}
