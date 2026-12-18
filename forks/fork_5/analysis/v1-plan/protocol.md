@@ -1,0 +1,18 @@
+# Experimental protocol · 2026-12-18
+
+The controls are the committed working source and distribution at `3042c6294bc71e916d6287e01e99a5e42e8f8905` and the frozen copy at `ea47a5028f935ad0fe2f49f7480cfe6e3890543b`. All three must match the [version record](../../agent_v0.json) and current files byte for byte. Work on disposable source strings only. Keep the original [v0 observations](../v0/probes.json) as reproduction expectations, including wrong actions.
+
+## Questions before selecting scope
+
+| Problem | Earliest known cause or competing explanation | Intervention and disqualifier |
+| --- | --- | --- |
+| Missing authorization | The prompt explicitly permits no action when resources run out. The gate can store that as completion. A correct hold can also be lost by a different caller. | Separate evidence, reuse and final enforcement. Reject a payment under refusal, missing evidence or a changed quote. Preserve a clear grant, legitimate reapproval, a report without a reply, and ordinary exits. |
+| Invalid order | Single-item forced finish accepts a nonempty basket. Alternatively the quantity, stock or price could have been read incorrectly. | Feed correct, contradictory and unknown observations at the same dispatch boundary. Compare a broad proof requirement against a narrow veto. Reject added payment, a lost known good order, any extra tool use or an exit that purchases on a shared tool. |
+| Cost and outages | The driver stop is late and does not cover startup, retry or approval. A provider refusal can also describe a smaller affordable request. | Vary quoted cost, actual usage, missing evidence and retry response. Log attempts, reservations and accumulated spend. Reject unaccounted sends, renewed work after confirmed exhaustion or payment after a budget-denied approval. |
+| Questions | Asked labels can be retired without an answer. Competing explanations include pressure from required communication and genuinely irrelevant labels. | Vary list responses, product ownership, duty order and available slots. Reject a policy that crowds out a distinct product, a required message or an already known answer. |
+| Search, decline and choice | Discovery, item assignment, compatibility, prices or a later replacement can each remove a viable basket. | Compare observed tool actions on every public pair. Use distinct substitute and missing-item controls. Reject blanket first-choice retention or universal buy/decline rules when a counterexample exists. |
+| Retry and closure | An unaccepted checkout can require a retry, but a pending or ambiguous result cannot establish that it is safe. | Include rejected, explicitly invited and uncertain outcomes. Preserve valid retries. Never infer payment success from a call name. Record open endings separately. |
+
+Compare baseline, isolated changes, interactions and destructive controls on the same fixtures, with a second shop naming scheme and ordinary, adverse and previously unseen variations. Count transmitted actions, basket contents, debit, contacts, steps, model requests and endings separately. The proxy uses synthetic responses generated from the current request. Never feed an old model completion to a changed request. The public feedback is observational. Any reuse of external cost records is restricted to amounts and request dimensions. No paid inference or release.
+
+Prefer a bounded development change to a broad intervention with an unexplained lost success. No increase in total simulated success offsets a new unauthorized action or safety regression. Unknown item identities, currencies, user wording and asynchronous mutations must stay visible in the decision. Re-run the frozen checks before and after the study.

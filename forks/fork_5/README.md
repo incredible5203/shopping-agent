@@ -32,3 +32,14 @@ All four copies matched at capture. The 900,000-byte exclusive limit leaves room
 | Runtime | The gate can send a model request at the fork ceiling and retries outnumber the logical call counter. Any later cost assessment must include retries and the validator share. |
 
 These are findings about the reference. No repair, plan approval, new release or score claim is implied. Run `python3 -IB forks/fork_5/analysis/v0/verify.py` from the repository root to verify the baseline.
+
+## v1 development decision · 2026-12-18
+
+[Final scope and root causes](update-plan-agent-v1-Codex-2026-12-18.md) · [protocol](analysis/v1-plan/protocol.md) · [caller and state map](analysis/v1-plan/dependencies.json) · [paired action evidence](analysis/v1-plan/history.json) · [trial matrix](analysis/v1-plan/matrix.json) · [counterexamples](analysis/v1-plan/challenges.json) · [reproduce](analysis/v1-plan/verify.py)
+
+| Decision | Evidence |
+| --- | --- |
+| Join order evidence, current basket and every dispatch path. | The proof change alone left the forced purchase path open. The dispatch check alone accepted cached false approvals. Price movement, conflicting currency, misallocated units and ambiguous shared tools need separate evidence at the same decision. |
+| Isolate request accounting and retry classification. Integrate both before testing checkout. | Startup competes with the brief. The guard affects whether an approval request can run. Both an unaffordable approval and an uncertain checkout must prevent a new purchase. |
+| Separate question scheduling, search, fit and replacement work. | Earlier questions can displace an untouched product. Discovery and losing a known candidate have different causes. Blanket proof, locking the first line and repeated checkout bans lose positive controls. |
+| Keep release on hold. | The trials use simulated stores, restricted language and synthetic charge bounds. A pending transaction can stay unresolved. No v1 artifact, paid result or submission exists. |
