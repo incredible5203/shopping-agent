@@ -342,3 +342,7 @@ The verified fork_4 build commit is `ffc3738d3172fdae9f739706f7d2ff21cec3fe26`. 
 ## December 18 · v25 decision after freezing v24
 
 The [v25 plan](update-plan-agent-v25-2026-12-18.md) selects `SPAGDBYKRNQHT` for implementation. [Reproduction](analysis/v25-plan/README.md) and [verified results](analysis/v25-plan/out/verified.json) cover payment retries, exact property answers, question wording and offer compatibility. The 540 historical simulations identify 26 wrong baskets that exhausted the contact needed for reapproval. Automatic replacement still caused new wrong purchases. The string-step receipt trial changed a protected exit. Both remain separate investigations. v24 stays frozen. No v25 build, paid evaluation or submission took place.
+
+## December 18 · v25 implementation
+
+[The physical v25 build](analysis/v25-build/README.md) matches the [approved plan](update-plan-agent-v25-2026-12-18.md) at 894,334 bytes. The [checks](analysis/v25-build/out/verified.json) cover source and distribution separately, plus independent receipts, property questions, listing descriptions, duties and ownership. [Contract review](analysis/v25-build/out/review.json) distinguishes contradictory answers from cached delivery of the same request. The former can still grant approval, so release stays on hold. No new paid score or submission was obtained.
