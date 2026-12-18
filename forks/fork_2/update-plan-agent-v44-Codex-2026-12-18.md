@@ -1,0 +1,45 @@
+# Fork 2 v44 development decision
+
+December 18, 2026 in Berlin · [Frozen control](freeze-agent-v43-Codex-2026-12-18.md) · [Failure analysis](analysis/v44-plan/review-agent-v43-Codex.md) · [Protocol](analysis/v44-plan/protocol-Codex.md) · [Reproduction and evidence](analysis/v44-plan/README.md)
+
+**Approve the layout change and N + C + Q for the next development build. Keep submission blocked.** v43 remains installed and frozen. No v44 version file has been created. The only approved behavior change is inside [Interview.note_reply](agent_v43.py#L8637). The objective is to keep the buyer's actual restriction attached to the answer until a valid change of authority is established.
+
+## Build in this order
+
+Recreate [the pinned trials](analysis/v44-plan/sources-Codex.py) from freeze commit `e6558695162052f849ccc8133e0fce11e7e50e96`. The 898,677 bytes of v43 must match SHA-256 `ae1b642cab50d6e7dc8ce8bf603696500366f724c9af58d39778fc14cbf3a537`. Install only the [verified combination](analysis/v44-plan/sources-Codex.json) when v44 development is requested.
+
+| Order | Exact scope | Bytes after step | Smallest rollback |
+| --- | --- | ---: | --- |
+| Layout | Remove the two surrounding spaces from 1,200 assignment operators outside formatted strings. Reverse the edits and compare tokens, syntax and all 2,096 executable blocks. The callable signatures must remain identical. | 896,277 | Restore v43 if equivalence fails. Re-plan capacity before any implementation. |
+| N | In an order-sensitive context inspect at most five dictionaries from the unwrapped body. Follow `reply` first and `data` only when `reply` is absent. Reject explicit merchant, seller, vendor, store, supplier and warehouse sources. Apply the existing transport error, negative-flag and status rules to descendants. Consume the contact and withhold the words before downstream authority changes. Preserve a direct answer alongside unrelated metadata. | 896,726 | Remove N and retest `cq`. Expect loss of combined protections. Never compensate with extra contacts. |
+| C | With an existing hold or stop, a direct non-checkout answer and no order events, recognize a preference plus cancellation in either sentence order. Keep the specific cancellation tied to a cart stop through the tested assent and uncertainty replies. A preference followed by personal payment preserves scope and the existing ceiling. | 897,662 | Remove C and retest `nq`. Check cancellation, genuine editing, prior stops and personal payment separately. |
+| Q | Only mark a pure quoted card, tag or label instruction on a supported attribute question when a payment hold exists without an earlier cancellation, active amount condition or order events. Retain the veto. Release it only for an explicit, direct payment grant on the immediately following step and contact for an identical approval context. A bare affirmative does not release it. | 898,517 | Remove Q and retest `nc`. Keep the conservative missed orders if the grant boundary fails. |
+
+The approved artifact has SHA-256 `934cf25a21a65dec6bec025281a06a6f359edcb0bf2180154c607bc47bd5cc48`. Behavior adds 2,240 bytes after the 2,400-byte layout reduction. Net size drops by 160 bytes, leaving 1,482 usable below 900,000. The [temporary builder](analysis/v44-plan/build-Codex.json) passed 54 comparisons. Maximum unpublished structural and prompt similarities were 0.319647 and 0.76979 against 0.98. Recheck the then-current inventory, size, entry point, identity, explanatory text and security checks on installation and freeze. Every rollback is a separate trial that must qualify again.
+
+## Required verification
+
+Use [the audit](analysis/v44-plan/audit-Codex.py) and the [per-history reports](analysis/v44-plan/README.md). Preserve original failures and the secondary action check separately. A net gain does not excuse a lost success, added unauthorized action, wrong item, incorrect fee, changed protected trace, resource violation or unconfirmed receipt.
+
+| Check | Minimum evidence for this exact build |
+| --- | --- |
+| Original strict inputs | Reproduce 424 → 496/504 on the unmodified scoring rules. The only remaining flags must be the eight contradictory `cancel wait` cart expectations. Independently require empty baskets, no write, no charge there. Require 192 valid receipts, zero unauthorized purchases and zero forbidden edits across this panel. |
+| Independent product and turn combinations | Reproduce 128 → 320/352 and 56 → 72 valid orders. Keep the 16 remaining payment and 24 remaining edit errors visible, including eight overlaps. Confirm 24 joint gains, 16 from N with C and eight from N with Q. Reject added errors, lost clean cases or changed clean public traces at each of the 12 subset comparisons on each panel. |
+| Delivery, total and last contact | Require 114/114 retry outcomes, 60/60 notice outcomes and 192/192 matching actual final-contact authority. Preserve the 48 valid final purchases and 576 contacts. Only the 48 newly prevented charges may add one mock gate request each. Reject a further increase or lost final action. Independently compare actual budget usage on any future authorized live run. |
+| Current basket and authorization | Retain 64/88 clean and 16 valid purchases. Preserve all vetoes, budget failures, negative transport and actor cases. Record 24 delayed-grant misses. A read or changed quote cannot be treated as an adjacent authorization without separate validation. |
+| Existing behavior | Preserve all 12 older panel digests, including failed cases. Retain 344 grant paths, 64 unseen cases, 3,521 matrix passes, 192 reserve cases, 1,318 preservation cases and 1,056 equal paired histories across the union of seeds. Retain the prior quantity-change and renewal reports. |
+| Archived requests | Stop at the first changed model request. Preserve 252 wins and 362 completions out of 370 histories. Keep eight incomplete. Verify unchanged results of the 540 isolated recorded simulations and 180 choice probes. Do not present these as a live improvement. |
+
+Before freezing, run a new independent set with different wording, multiple simultaneous envelopes and a real cart change between the print and approval turns. Include a buyer with an opaque account ID and unrelated business data. Compare actual additions, removals, attempts, exact receipts, remaining steps and the final contact. A newly released purchase involving a wrong line, stale grant or incompatible instruction blocks Q. A legitimate buyer suppressed by a coincidental metadata field blocks N. A legitimate edit lost to a cancellation or a newly permitted edit blocks C. If any check fails, keep the v43 artifact.
+
+## Work that stays separate
+
+**Release risk comes first.** The current dispatcher and mixed printed-text failures occupy 32 distinct independent paths. Establish which field supplies the words, resolve contradictory speaker evidence, and separate durable revocation, literal text and cart or payment grants. Compare an explicit new cart grant with a payment-only answer. Require expiry on changed lines, fees, duties or quotes. Do not add a blanket sender allowlist or cart veto. They lost four and 12 valid controls and 16 together.
+
+**The largest observed opportunity for task success is missing product information.** The [historical simulations](analysis/v41-plan/review-agent-v40-Codex.md) had 75 false declines in each of two question-heavy groups. The following stages require their own experiments, ordered by expected effect and prerequisites.
+
+1. Make the optional question owner carry line, requested field, listing version, message status and the buyer's applicable fallback. Keep delivered-but-empty, explicit refusal, failed delivery and required choice distinct. Compare pending choice, a permitted fallback and a single grounded value at 10, 12, 16, 20 and 24 steps. Test negated and quoted instructions, exception clauses, two products, changing stock and ceilings including fees. D lost six valid fallbacks. S gained three in the narrow test but lost nine on exceptions. F lost three label-only cases. Exclude all three.
+2. Establish that each selected line satisfies the intended field, comparison mode, value, exclusion, quantity and evidence revision. Then vary checkout question recognition separately. Check aliases, ranges, negative conditions and sparse facts before combining. Reject newly exposed wrong purchases even if fewer orders are missed. Track the existing 40 and 20 misses separately from 12 and six wrong-item outcomes.
+3. Investigate repeated internal vetoes before changing search or reserve. Capture the reason, basket signature, remaining time, attempts, stock or price changes and next available action. Hold ranking fixed when varying retry, then hold retry fixed when testing ranking. Keep pending-write confirmation, refusal memory, final-action reserve and additive or absolute quantity semantics. Historical action records alone cannot identify the internal cause.
+
+This decision covers development only. Open safety failures block promotion. No paid run, registration or submission is part of it.

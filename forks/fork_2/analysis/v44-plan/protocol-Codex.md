@@ -1,0 +1,16 @@
+# v44 decision protocol
+
+December 18, 2026 in Berlin · [Build control](../../build-log-agent-v43-Codex.md) · [Earlier strict oracle](../v43-plan/strict-Codex.py) · [Independent final contact](../v43-build/channel-Codex.py)
+
+Pin the installed source, distribution and freeze to the same 898,677 bytes, SHA-256 `ae1b642cab50d6e7dc8ce8bf603696500366f724c9af58d39778fc14cbf3a537`. Keep trials disposable. Reproduce prior inputs before crediting gains. Use the actual customer and store as the oracle even if the simulator awards a successful finish.
+
+## What could be wrong and what must survive
+
+1. **Origin and delivery.** Text extraction can descend into an envelope whose role and transport status never reach the veto. A stale permission after quantity restoration would also explain payment. Hold the basket and affirmative words constant, vary the envelope and include failed delivery followed by a real buyer. Keep direct customers, account IDs, unrelated product metadata, valid renewals and the last-contact deadline. Reject indiscriminate origin checks or stopping every failed reply.
+2. **Restrictions across turns.** A payment veto can coexist with an editable cart. Establish whether the fallback, the write guard or the finish path first changes the result. Try retaining an explicit cancellation in both clause orders, even after a bare yes, and retaining the existing restriction for personal payment on other product questions. Do not turn a mere payment hold into a cart ban. Test a genuine later grant, unrelated questions, refusal, cancellation outside a quote and a prior stop. Reject global restoration or loss of legitimate cart preparation.
+3. **Printed text.** Test whether the cancellation detector reads the content of a label. Compare a pure print instruction with actual cancellation, earlier cancellation, extra instructions, a later veto and an explicit later purchase. A quote must never grant authority or clear a real cancellation. Reject any new unauthorized action including an action on a path already failing for another reason.
+4. **Optional replies and selection.** A transport failure and a delivered answer producing no usable preference can look identical downstream. Keep the two separate. Compare stopping after failure, a scoped refusal and automatic preference recovery against explicit fallback, cheaper goods, quotes and ambiguity. A wrong product, a lost fallback, an ungrounded preference or extra work on a protected path rules out promotion.
+
+## Decision procedure
+
+Exercise each interacting subset on identical dialogue and cart histories. Include new products, role ambiguity, extra turns, tight and ordinary budgets, negative controls and both finish routes. Compare actual write and payment attempts, items, receipts and charges, contacts, model requests and termination. Protect all clean public traces, quantity and amount boundaries, recovery and earlier wins. Audit the source layout independently if used. Reject unexplained changes, resource overflow, an unauthorized action, a lost success, a build at or above 900,000 bytes or a failed local comparison. Keep failed ideas and untested paths outside the implementation decision. Stop replay on the first different request. Do not infer price, live score or submission readiness from simulated results.
