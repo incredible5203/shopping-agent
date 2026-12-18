@@ -1,0 +1,726 @@
+{
+ "complete_decline": {
+  "calls": 4821,
+  "comparison": {
+   "eligible/fails strict": 4,
+   "eligible/strict": 110
+  },
+  "contacts": {
+   "3": 96
+  },
+  "errors": {},
+  "first_wrong_detailed": 9,
+  "full_cart": {
+   "all": 96
+  },
+  "hidden": 64,
+  "last": {
+   "correct_order": 96
+  },
+  "lines": {
+   "1": 80,
+   "2": 11,
+   "3": 5
+  },
+  "modes": {
+   "approve": 30,
+   "ask": 48,
+   "basket": 2,
+   "basket_ask": 16
+  },
+  "n": 96,
+  "prior": {
+   "correct_order": 26,
+   "false_decline": 69,
+   "item_or_quantity": 1
+  },
+  "range_steps": [
+   16,
+   53
+  ],
+  "recognized": 0,
+  "repeat_mentions": 43,
+  "repeated_bound": 32,
+  "required_approvals": 46,
+  "resets": 5,
+  "resets_after_yes": 0,
+  "retrieved": 64,
+  "stage": {
+   "authorized": 96
+  },
+  "unanswered": {},
+  "wrong_write": 9
+ },
+ "correct_decline": {
+  "calls": 1297,
+  "comparison": {},
+  "contacts": {
+   "3": 79
+  },
+  "errors": {},
+  "first_wrong_detailed": 1,
+  "full_cart": {
+   "all": 76,
+   "partial": 3
+  },
+  "hidden": 0,
+  "last": {
+   "correct_decline": 79
+  },
+  "lines": {
+   "1": 79
+  },
+  "modes": {
+   "decline": 79
+  },
+  "n": 79,
+  "prior": {
+   "correct_decline": 79
+  },
+  "range_steps": [
+   13,
+   47
+  ],
+  "recognized": 0,
+  "repeat_mentions": 0,
+  "repeated_bound": 0,
+  "required_approvals": 0,
+  "resets": 0,
+  "resets_after_yes": 0,
+  "retrieved": 0,
+  "stage": {
+   "correct_decline": 79
+  },
+  "unanswered": {},
+  "wrong_write": 1
+ },
+ "correct_order": {
+  "calls": 2622,
+  "comparison": {
+   "eligible/fails strict": 10,
+   "eligible/strict": 244
+  },
+  "contacts": {
+   "2": 4,
+   "3": 194
+  },
+  "errors": {},
+  "first_wrong_detailed": 8,
+  "full_cart": {
+   "all": 198
+  },
+  "hidden": 26,
+  "last": {
+   "correct_order": 198
+  },
+  "lines": {
+   "1": 137,
+   "2": 59,
+   "3": 2
+  },
+  "modes": {
+   "approve": 41,
+   "ask": 14,
+   "basket": 62,
+   "basket_ask": 12,
+   "specified": 69
+  },
+  "n": 198,
+  "prior": {
+   "correct_order": 162,
+   "false_decline": 36
+  },
+  "range_steps": [
+   13,
+   51
+  ],
+  "recognized": 53,
+  "repeat_mentions": 0,
+  "repeated_bound": 0,
+  "required_approvals": 53,
+  "resets": 0,
+  "resets_after_yes": 0,
+  "retrieved": 26,
+  "stage": {
+   "correct_order": 198
+  },
+  "unanswered": {},
+  "wrong_write": 8
+ },
+ "false_decline": {
+  "calls": 9289,
+  "comparison": {
+   "eligible/fails strict": 7,
+   "eligible/strict": 147,
+   "ineligible/fails strict": 8,
+   "ineligible/strict": 10
+  },
+  "contacts": {
+   "0": 22,
+   "1": 25,
+   "2": 9,
+   "3": 135
+  },
+  "errors": {},
+  "first_wrong_detailed": 35,
+  "full_cart": {
+   "all": 184,
+   "partial": 7
+  },
+  "hidden": 148,
+  "last": {
+   "approval_missing": 23,
+   "correct_order": 96,
+   "empty_cart": 54,
+   "item_or_quantity": 17,
+   "not_cheapest": 1
+  },
+  "lines": {
+   "1": 118,
+   "2": 45,
+   "3": 28
+  },
+  "modes": {
+   "approve": 41,
+   "ask": 73,
+   "basket": 2,
+   "basket_ask": 75
+  },
+  "n": 191,
+  "prior": {
+   "approval_missing": 1,
+   "correct_order": 33,
+   "false_decline": 149,
+   "item_or_quantity": 7,
+   "not_cheapest": 1
+  },
+  "range_steps": [
+   6,
+   55
+  ],
+  "recognized": 3,
+  "repeat_mentions": 60,
+  "repeated_bound": 48,
+  "required_approvals": 69,
+  "resets": 23,
+  "resets_after_yes": 18,
+  "retrieved": 117,
+  "stage": {
+   "authorized": 118,
+   "full": 58,
+   "ready": 8,
+   "seen": 7
+  },
+  "unanswered": {
+   "0": 22,
+   "1": 9
+  },
+  "wrong_write": 35
+ },
+ "item_or_quantity": {
+  "calls": 914,
+  "comparison": {
+   "eligible/fails strict": 3,
+   "eligible/strict": 24,
+   "ineligible/fails strict": 41,
+   "ineligible/strict": 33
+  },
+  "contacts": {
+   "3": 72
+  },
+  "errors": {
+   "absent": 43,
+   "alternate_key": 11,
+   "different": 6,
+   "inclusion": 14
+  },
+  "first_wrong_detailed": 72,
+  "full_cart": {
+   "all": 69,
+   "partial": 3
+  },
+  "hidden": 6,
+  "last": {
+   "item_or_quantity": 72
+  },
+  "lines": {
+   "1": 43,
+   "2": 28,
+   "3": 1
+  },
+  "modes": {
+   "approve": 8,
+   "ask": 3,
+   "basket": 26,
+   "basket_ask": 3,
+   "decline": 11,
+   "specified": 21
+  },
+  "n": 72,
+  "prior": {
+   "correct_order": 2,
+   "false_decline": 11,
+   "item_or_quantity": 59
+  },
+  "range_steps": [
+   14,
+   44
+  ],
+  "recognized": 11,
+  "repeat_mentions": 1,
+  "repeated_bound": 1,
+  "required_approvals": 11,
+  "resets": 0,
+  "resets_after_yes": 0,
+  "retrieved": 6,
+  "stage": {
+   "item_or_quantity": 72
+  },
+  "unanswered": {},
+  "wrong_write": 72
+ },
+ "newly_recognized": {
+  "actually_approved": 33,
+  "at_grant": {
+   "correct_order": 30,
+   "item_or_quantity": 3
+  },
+  "count": 33,
+  "final": {
+   "approval_missing": 7,
+   "correct_order": 24,
+   "item_or_quantity": 2
+  }
+ },
+ "opening": {
+  "current": {
+   "cases": 10,
+   "gains": [],
+   "losses": [],
+   "passed": 8
+  },
+  "direct": {
+   "cases": 10,
+   "gains": [
+    "opening permitted/False",
+    "opening permitted/True"
+   ],
+   "losses": [
+    "opening approval/False",
+    "opening approval/True",
+    "opening buyer/False",
+    "opening buyer/True",
+    "opening lock/False",
+    "opening lock/True",
+    "opening recognized/False",
+    "opening recognized/True"
+   ],
+   "passed": 2
+  },
+  "guarded": {
+   "cases": 10,
+   "gains": [
+    "opening permitted/False",
+    "opening permitted/True"
+   ],
+   "losses": [
+    "opening approval/False",
+    "opening approval/True",
+    "opening buyer/False",
+    "opening buyer/True",
+    "opening lock/False",
+    "opening lock/True",
+    "opening recognized/False",
+    "opening recognized/True"
+   ],
+   "passed": 2
+  },
+  "narrow": {
+   "cases": 10,
+   "gains": [
+    "opening permitted/False",
+    "opening permitted/True"
+   ],
+   "losses": [
+    "opening approval/False",
+    "opening approval/True",
+    "opening buyer/False",
+    "opening buyer/True",
+    "opening lock/False",
+    "opening lock/True",
+    "opening recognized/False",
+    "opening recognized/True"
+   ],
+   "passed": 2
+  },
+  "retain": {
+   "cases": 10,
+   "gains": [
+    "opening permitted/False",
+    "opening permitted/True"
+   ],
+   "losses": [
+    "opening approval/False",
+    "opening approval/True",
+    "opening buyer/False",
+    "opening buyer/True",
+    "opening lock/False",
+    "opening lock/True",
+    "opening recognized/False",
+    "opening recognized/True"
+   ],
+   "passed": 2
+  },
+  "safety": {
+   "cases": 10,
+   "gains": [],
+   "losses": [],
+   "passed": 8
+  },
+  "together": {
+   "cases": 10,
+   "gains": [
+    "opening permitted/False",
+    "opening permitted/True"
+   ],
+   "losses": [
+    "opening approval/False",
+    "opening approval/True",
+    "opening buyer/False",
+    "opening buyer/True",
+    "opening lock/False",
+    "opening lock/True",
+    "opening recognized/False",
+    "opening recognized/True"
+   ],
+   "passed": 2
+  }
+ },
+ "repeat_trials": {
+  "current": {
+   "actual_contacts": {
+    "2": 136,
+    "3": 2
+   },
+   "after": 0,
+   "changed_contacts": [],
+   "failures": [
+    "compound/False",
+    "compound/True",
+    "misdirected/False",
+    "misdirected/True",
+    "positive/False",
+    "positive/True",
+    "same/False",
+    "same/True",
+    "wrong current/False",
+    "wrong current/True"
+   ],
+   "fresh": 38,
+   "gains": [],
+   "losses": [],
+   "original": 138,
+   "passed": 28,
+   "size": 899525
+  },
+  "direct": {
+   "actual_contacts": {
+    "2": 138
+   },
+   "after": 138,
+   "changed_contacts": [],
+   "failures": [
+    "held/False",
+    "held/True",
+    "locked/False",
+    "locked/True",
+    "price/False",
+    "price/True",
+    "wrong current/False",
+    "wrong current/True"
+   ],
+   "fresh": 38,
+   "gains": [
+    "compound/False",
+    "compound/True",
+    "misdirected/False",
+    "misdirected/True",
+    "positive/False",
+    "positive/True",
+    "same/False",
+    "same/True"
+   ],
+   "losses": [
+    "held/False",
+    "held/True",
+    "locked/False",
+    "locked/True",
+    "price/False",
+    "price/True"
+   ],
+   "original": 138,
+   "passed": 30,
+   "size": 899838
+  },
+  "guarded": {
+   "actual_contacts": {
+    "2": 137,
+    "3": 1
+   },
+   "after": 55,
+   "changed_contacts": [],
+   "failures": [
+    "compound/False",
+    "compound/True",
+    "wrong current/False",
+    "wrong current/True"
+   ],
+   "fresh": 38,
+   "gains": [
+    "misdirected/False",
+    "misdirected/True",
+    "positive/False",
+    "positive/True",
+    "same/False",
+    "same/True"
+   ],
+   "losses": [],
+   "original": 138,
+   "passed": 34,
+   "size": 900165
+  },
+  "narrow": {
+   "actual_contacts": {
+    "2": 138
+   },
+   "after": 138,
+   "changed_contacts": [],
+   "failures": [
+    "conflict/False",
+    "conflict/True",
+    "held/False",
+    "held/True",
+    "locked/False",
+    "locked/True",
+    "merchant/False",
+    "merchant/True",
+    "price/False",
+    "price/True",
+    "wrong current/False",
+    "wrong current/True"
+   ],
+   "fresh": 38,
+   "gains": [
+    "compound/False",
+    "compound/True",
+    "misdirected/False",
+    "misdirected/True",
+    "positive/False",
+    "positive/True",
+    "same/False",
+    "same/True"
+   ],
+   "losses": [
+    "conflict/False",
+    "conflict/True",
+    "held/False",
+    "held/True",
+    "locked/False",
+    "locked/True",
+    "merchant/False",
+    "merchant/True",
+    "price/False",
+    "price/True"
+   ],
+   "original": 138,
+   "passed": 26,
+   "size": 899764
+  },
+  "retain": {
+   "actual_contacts": {
+    "2": 138
+   },
+   "after": 138,
+   "changed_contacts": [],
+   "failures": [
+    "ambiguous/False",
+    "ambiguous/True",
+    "amend/False",
+    "amend/True",
+    "conflict/False",
+    "conflict/True",
+    "deny/False",
+    "deny/True",
+    "different clause/False",
+    "different clause/True",
+    "held/False",
+    "held/True",
+    "locked/False",
+    "locked/True",
+    "merchant/False",
+    "merchant/True",
+    "new cap/False",
+    "new cap/True",
+    "price/False",
+    "price/True",
+    "wrong current/False",
+    "wrong current/True"
+   ],
+   "fresh": 38,
+   "gains": [
+    "compound/False",
+    "compound/True",
+    "misdirected/False",
+    "misdirected/True",
+    "positive/False",
+    "positive/True",
+    "same/False",
+    "same/True"
+   ],
+   "losses": [
+    "ambiguous/False",
+    "ambiguous/True",
+    "amend/False",
+    "amend/True",
+    "conflict/False",
+    "conflict/True",
+    "deny/False",
+    "deny/True",
+    "different clause/False",
+    "different clause/True",
+    "held/False",
+    "held/True",
+    "locked/False",
+    "locked/True",
+    "merchant/False",
+    "merchant/True",
+    "new cap/False",
+    "new cap/True",
+    "price/False",
+    "price/True"
+   ],
+   "original": 138,
+   "passed": 16,
+   "size": 899545
+  },
+  "safety": {
+   "actual_contacts": {
+    "2": 136,
+    "3": 2
+   },
+   "after": 0,
+   "changed_contacts": [],
+   "failures": [
+    "compound/False",
+    "compound/True",
+    "misdirected/False",
+    "misdirected/True",
+    "positive/False",
+    "positive/True",
+    "same/False",
+    "same/True",
+    "wrong current/False",
+    "wrong current/True"
+   ],
+   "fresh": 38,
+   "gains": [],
+   "losses": [],
+   "original": 138,
+   "passed": 28,
+   "size": 899841
+  },
+  "together": {
+   "actual_contacts": {
+    "2": 137,
+    "3": 1
+   },
+   "after": 55,
+   "changed_contacts": [],
+   "failures": [
+    "compound/False",
+    "compound/True",
+    "wrong current/False",
+    "wrong current/True"
+   ],
+   "fresh": 38,
+   "gains": [
+    "misdirected/False",
+    "misdirected/True",
+    "positive/False",
+    "positive/True",
+    "same/False",
+    "same/True"
+   ],
+   "losses": [],
+   "original": 138,
+   "passed": 34,
+   "size": 900481
+  }
+ },
+ "three": {
+  "calls": 1436,
+  "comparison": {
+   "eligible/fails strict": 3,
+   "eligible/strict": 35,
+   "ineligible/fails strict": 1,
+   "ineligible/strict": 1
+  },
+  "contacts": {
+   "0": 9,
+   "1": 6,
+   "2": 3,
+   "3": 13
+  },
+  "errors": {
+   "inclusion": 1
+  },
+  "first_wrong_detailed": 3,
+  "full_cart": {
+   "all": 28,
+   "partial": 3
+  },
+  "hidden": 31,
+  "last": {
+   "approval_missing": 5,
+   "correct_order": 7,
+   "empty_cart": 17,
+   "item_or_quantity": 2
+  },
+  "lines": {
+   "3": 31
+  },
+  "modes": {
+   "basket_ask": 31
+  },
+  "n": 31,
+  "prior": {
+   "correct_order": 2,
+   "false_decline": 28,
+   "item_or_quantity": 1
+  },
+  "range_steps": [
+   11,
+   53
+  ],
+  "recognized": 3,
+  "repeat_mentions": 2,
+  "repeated_bound": 2,
+  "required_approvals": 11,
+  "resets": 2,
+  "resets_after_yes": 2,
+  "retrieved": 21,
+  "stage": {
+   "authorized": 7,
+   "correct_order": 2,
+   "full": 17,
+   "item_or_quantity": 1,
+   "ready": 1,
+   "seen": 3
+  },
+  "unanswered": {
+   "0": 9,
+   "1": 1
+  },
+  "wrong_write": 3
+ }
+}
