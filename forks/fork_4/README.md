@@ -309,3 +309,7 @@ The [v22 build](analysis/v22-build/README.md) implements the [approved plan](upd
 ## December 18 · v22 freeze
 
 The [shared writer](analysis/v22-build/freeze.py) froze [v22](agent_v22.py) from `a7fc97c79e0c0c3899c9cf3d1950e57c16d0cdfe`. The source, distribution and version file are identical at 886,559 bytes with SHA-256 `6d62cc5da8a83227d373fb4f349c4bf5512bbf05d397d8d81a0067c5196967d5`. The [freeze gate](dist/gate-v22.json) passed 426 comparisons. Only the comparison count changed from the [build gate](analysis/v22-build/out/build.json). The v20 and v21 archives, records and gates still match their earlier commits. The [version record](agent_v22.json) has no paid evaluation or submission. [Known limitations](analysis/v22-build/README.md) keep release on hold.
+
+## December 18 · v23 planning
+
+The [v23 decision](update-plan-agent-v23-2026-12-18.md) selects `CNSELYTFHIK` in [disposable experiments](analysis/v23-plan/README.md). It protects payment retries across unchanged edits, narrows explicit order approval, checks mandatory preferences in short openings and blocks contradictory shade offers. The [540-task reconstruction](analysis/v23-plan/out/window23.json) identifies 95 wrong orders with an earlier supported basket and 40 no-edit declines with an opportunity to act. Extra reads and blanket choice clearance failed preservation checks. [Verified results](analysis/v23-plan/out/verified.json) retain the known failures and rollback limits. v22 remains frozen.
