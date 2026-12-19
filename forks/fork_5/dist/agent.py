@@ -2109,6 +2109,8 @@ class Runtime:
 
     def dispatch_issue(self, name, args):
         buy, leave = self.is_buy(name,args), self.is_refuse(name,args)
+        if name in self.schemas and set(args)-set(self.schemas[name].get('properties') or {}):
+            return 'unknown terminal arguments'
         if buy == leave:
             return 'ambiguous ending arguments'
         if self.purchase_pending:
@@ -2155,11 +2157,13 @@ class Runtime:
             if (args != {} or any(v == name and k != 'cart_view' for k, v in self.roles.items())
                     or schema != {'type': 'object', 'properties': {}, 'required': [], 'additionalProperties': False}
                     or schema['additionalProperties'] is not False
-                    or not re.fullmatch(verb + subject, _words(name))
+                    or not re.fullmatch(verb + subject + '|' + basket + r' (?:list|view|show|read)', _words(name))
                     or len(labels) != 1 or not isinstance(labels[0], str)
                     or not re.fullmatch('(?:' + view + '|' + items + r')[.]?', labels[0], re.I)):
                 self.dispatch_hold = 'unverified basket reader'
                 return None
+            if not re.fullmatch(verb + subject, _words(name)):
+                self.recheck_due = True
         endings = {self.roles.get('buy'),self.roles.get('refuse')} - {None}
         terminal = name in endings
         if terminal:
@@ -2563,10 +2567,19 @@ class Request:
         decline = (r'(?:wrap up|finish|end|exit|close)(?: the (?:session|task))? '
                    r'(?:with no (?:order|purchase)|without (?:buying|a purchase|placing an order))'
                    r'|(?:decline|refuse) (?:the |this )?(?:order|purchase)')
+        original = (order,decline,suffix)
+        changed = False
+        suffix += (r'|[.;] (?:this )?(?:ends|closes) the (?:session|chat|task)$'
+                   r'|[.;] (?:final[.:] )?(?:the )?(?:chat|session) accepts no more actions(?: after this)?$')
+        order += (r'|(?:buy|purchase) (?:everything|all items) (?:currently )?in (?:the |your )?(?:current )?(?:bag|cart|basket)'
+                  r'|check out (?:the |your )?(?:bag|cart|basket)(?: as a purchase)?')
+        decline += (r'|(?:close out|end|finish)(?: the (?:session|task))? (?:with no purchase|without buying anything|without placing an order)'
+                    r'(?:\. (?:no substitution is made|nothing will be purchased))?')
         for entry in self.tools:
             fn = entry['function']
             name = fn['name']
             desc = ' '.join(str(fn.get('description') or '').casefold().split()).rstrip('.')
+            full = desc
             desc = re.sub(suffix, '', desc)
             if re.fullmatch(order, desc):
                 role = 'buy'
@@ -2576,18 +2589,29 @@ class Request:
                 continue
             schema = self.schemas[name]
             props = schema.get('properties') or {}
-            if (role in roles or name not in (buy, leave) or not self.terminal_signal({'name': name}, role)
+            if (schema.get('type') != 'object' or schema.get('additionalProperties') is not False
+                    or set(schema)-{'type','properties','required','additionalProperties'}
+                    or any(v==name and k not in ('buy','refuse') for k,v in self.roles.items())):
+                return {}
+            if (role in roles or name not in (buy, leave) or not (
+                    self.terminal_signal({'name': name}, role) or re.fullmatch(
+                        r'(?:settle|finalize) (?:purchase|selection|order)' if role == 'buy' else r'pass (?:order|request)|give up (?:task|order)',_words(name)))
                     or schema.get('required') or any(k in schema for k in ('oneOf', 'anyOf', 'allOf'))):
                 return {}
             if props:
                 if role != 'refuse' or not isinstance(props, dict) or len(props) != 1:
                     return {}
                 key, spec = next(iter(props.items()))
-                if (_words(key) not in ('reason', 'note', 'explanation', 'explanation note')
-                        or not isinstance(spec, dict) or spec.get('type') != 'string'):
+                if (_words(key) not in ('reason', 'note', 'explanation', 'explanation note', 'remark text')
+                        or not isinstance(spec, dict) or spec.get('type') != 'string' or set(spec)-{'type','maxLength'}):
                     return {}
+            if (not re.fullmatch(original[role=='refuse'],re.sub(original[2],'',full))
+                    or not self.terminal_signal({'name':name},role) or any(_words(k)=='remark text' for k in props)):
+                changed = True
             roles[role] = name
         if len(roles) == 2 and sum(e['function']['name'] in (buy, leave) for e in self.tools) == 2:
+            if changed:
+                self.recheck_due = True
             return roles
         return {}
 
@@ -2639,12 +2663,47 @@ class Request:
                     self.unassigned_end.discard(choices[0])
             brief.update(roles=dict(self.roles), buy_args={}, refuse_args={})
         elif buy and buy == leave:
-            brief.update(buy_args={}, refuse_args={})
             tool = next(t['function'] for t in self.tools if t['function']['name'] == buy)
-            modes = self.ending_modes(self.schemas[buy], tool.get('description'))
+            modes = self.ending_modes(self.schemas[buy], tool.get('description')) or self.choice_pair(buy,tool,brief)
+            brief.update(buy_args={}, refuse_args={})
             if modes is not None:
                 key, accept, decline = modes
                 brief.update(buy_args={key: accept}, refuse_args={key: decline})
+
+    def choice_pair(self, name, fn, brief):
+        schema = self.schemas[name]
+        keys = schema.get('required')
+        props = schema.get('properties')
+        if (not isinstance(keys,list) or len(keys) != 1 or not isinstance(props,dict) or list(props) != keys
+                or schema.get('type') != 'object' or schema.get('additionalProperties') is not False
+                or set(schema)-{'type','properties','required','additionalProperties'}
+                or sum(t['function']['name'] == name for t in self.tools) != 1
+                or any(n == name and k not in ('buy','refuse') for k,n in self.roles.items())):
+            return
+        k = keys[0]
+        field = props[k]
+        if (not isinstance(field,dict) or set(field)-{'type','enum','description'} or field.get('type') != 'string'
+                or not isinstance(field.get('enum'),list) or len(field['enum']) != 2):
+            return
+        a,b = field['enum']
+        if not isinstance(a,str) or not isinstance(b,str):
+            return
+        if a.casefold() in ('pass','skip','abstain','decline','cancel','no_order'):
+            a,b = b,a
+        if (a.casefold() not in ('commit','buy','purchase','order','pay','checkout')
+                or b.casefold() not in ('pass','skip','decline','abstain','cancel','no_order')):
+            return
+        direct = False
+        for source in (fn,field):
+            text = ' '.join(str(source.get('description') or '').lower().split()).rstrip('.')
+            if re.fullmatch(r'(?:choose|select|use) '+a.lower()+r' to (?:place|submit) the order or '+b.lower()+r' to (?:leave without buying|decline the order)',text):
+                direct = True
+            elif text and not re.fullmatch(r'(?:complete|finish|end|settle|close|conclude) (?:the |this )?(?:shopping visit|transaction|order|task)|(?:choose|select) (?:an? |the )?(?:action|outcome|ending)',text):
+                return
+        if (re.fullmatch(r'(?:complete|conclude|settle|finish|finalize|end|wrap up) (?:order|basket|purchase|task)|(?:order|task) (?:end|wrap up)',_words(name))
+                and (direct or fn.get('description') and brief.get('buy_args') == {k:a} and brief.get('refuse_args') == {k:b})):
+            self.recheck_due = True
+            return k,a,b
 
     def ending_modes(self, schema, description):
         props = schema.get('properties') or {}
@@ -10595,14 +10654,14 @@ class CartGate:
         return self.amount_of(fields[0]) if len(fields) == 1 else None
 
     def added_charge(self, label, value):
-        if not re.fullmatch(r'(?:(?:shipping|delivery|service|handling|order|sales|processing) )?(?:tax|shipping|delivery|surcharge|fees?|charge|costs?)', label):
+        if not re.fullmatch(r'(?:(?:shipping|delivery|service|handling|order|sales|processing|mandatory|required|compulsory) )?(?:tax|shipping|delivery|surcharge|fees?|charge|costs?)', label):
             return False
         if label in ('cost', 'costs'):
             return False
         if isinstance(value, dict):
             return any(self.added_charge(label, v) for k,v in value.items() if _words(k) in ('amount','value','price','cost'))
         if isinstance(value, str):
-            return bool(re.search(r'[1-9]', value))
+            return not re.fullmatch(r'(?:0+(?:\.0+)?|free|none|waived|included)',value.strip(),re.I)
         return type(value) in (float, int) and value > 0
 
     def unreliable_cart(self, part):
@@ -10720,8 +10779,13 @@ class CartGate:
                     issues.append('conflicting unit prices')
                 costs[ident] = quotes[-1]
         unknown = extra and not totals
-        if unknown and subtotals:
+        if unknown and (subtotals or self.recheck_due):
             issues.append('payable amount unknown')
+        basis = subtotals if not totals else totals if self.recheck_due and not subtotals and not extra and bag.keys()==costs.keys() else []
+        if bag and basis and basis[0] is not None:
+            checked = {i:costs[i] if i in costs else self.listed_price(i) for i in bag}
+            if None not in checked.values() and abs(sum(checked[i]*n for i,n in bag.items())-basis[0])>1e-8:
+                issues.append('inconsistent cart amount')
         amounts = totals or subtotals
         if amounts and (None in amounts or len(set(amounts)) != 1):
             issues.append('conflicting totals')
@@ -11173,6 +11237,12 @@ class CartGate:
         codes.update(c.upper() for c in re.findall(r'(?i)\b(?:at|for|is)\s+([a-z]{3})\s+[$€£]?\d', question))
         codes.update(c.upper() for c in re.findall(r'(?i)(?<=\d)\s+([a-z]{3})\b(?=[?.!]|$|\s+with\b)', question))
         codes.update(code for sign,code in (('$','USD'),('€','EUR'),('£','GBP')) if sign in question)
+        if re.fullmatch('[a-z]{3}[ -]cents?',unit,re.I) and re.search(r'\d',question):
+            if not re.fullmatch(r'the order total is \d+(?:\.\d+)? '+re.escape(unit)+r'\.',question,re.I):
+                return False
+            codes.clear()
+        elif re.search(r'\b[a-z]{3}[ -]cents?\b',question,re.I):
+            return False
         if codes and (len(codes)>1 or (unit and codes != {unit})):
             return False
         numeric = r'([0-9][0-9,]*(?:\.[0-9]+)?)'
@@ -11295,6 +11365,9 @@ class CartGate:
         asking = bool(text) and self.consent_question(text)
         if text and re.search(r'\b(?:cancel (?:it|this|the|my)|do not (?:order|buy|proceed|pay)|don.t (?:order|buy|proceed|pay))\b',words,re.I):
             self.order_cancelled = True
+        if (stage=='order' and text.startswith('The order total is ') and re.search(
+                r"\b(?:stop|wait|hold off|cancel|instead|new budget|budget is|(?:do not|don.t|never) (?:place|submit|check out|go ahead)|too (?:much|high|expensive)|pause)\b|^\s*no(?:$|[,.!]| (?!problem))",words,re.I)):
+            self.order_cancelled = True
         covers = set()
         for duty in self.duties(stage):
             step = duty['step']
@@ -11396,6 +11469,8 @@ class CartGate:
         if self.forbids_message(text):
             return ''
         again = self.total_told is not None
+        if re.fullmatch(r'[a-z]{3}[ -]cents?',unit,re.I) and re.search('[A-Z]{3}',unit):
+            self.recheck_due = True
         said = self.say_once(text)
         if said and len(self.done_log) in self.receipts and all(d['step'] in self.receipts[len(self.done_log)][1] for d in self.report_steps(steps)):
             self.total_told = (self.gate_key('order')[1], total)
@@ -13169,7 +13244,10 @@ class CartCheck:
     def note_offer_change(self, reply, ident, tool, before, lines):
         observation = reply.get('observation')
         self.offer_seen[ident] = self.step
+        p = self.listed_price(ident)
         self.observe(tool, observation)
+        if p is not None and self.reserved_at != self.cart_at and (self.listed_price(ident) or 0) > p:
+            self.read_block_at = self.cart_at
         after = self.rows.get(ident) or {}
         moved = [k for k, v in after.items() if k in before and before[k] != v and (not isinstance(v, (dict, list)))]
         if moved:
