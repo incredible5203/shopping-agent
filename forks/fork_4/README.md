@@ -641,3 +641,9 @@ The two physical paths reproduce AIKFJ at 899,927 bytes. Each passes the 191 job
 ## December 19 · v45 freeze
 
 The [version record](agent_v45.json) pins build `ad01e1ef22b0e4bcfc2feb0c2fdc558e859f466c`. The [second gate](dist/gate-v45.json) passed against 466 peers. SHA-256 `551dda1e6f2a7aeb3a6478db9c2800bf42b8ea471c6138d517f67a778719c69a` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
+
+## December 19 · v46 plan
+
+[Decision, dependencies and rollback](update-plan-agent-v46-2026-12-19.md) · [Experiments](analysis/v46-plan/README.md) · [Reproduction](analysis/v46-plan/replay.md) · [Verified evidence](analysis/v46-plan/out/verified.json)
+
+Select AEDF for a future implementation. Recover space and validate outer failures, final amount claims and explicit additional charges. The selected trial preserves all 540 ordinary outcomes. The two recovered orders belong to a rejected branch that can buy after an in-flight change. Its follow-up guards lose six valid cases after cosmetic edits. Preserve the existing cart writer and keep recovery research separate. Source, distribution and archive remain v45. Release remains on hold.
