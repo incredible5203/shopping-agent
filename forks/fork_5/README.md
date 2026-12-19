@@ -331,3 +331,9 @@ The next build should preserve short exclusions through interpretation and alter
 [Version](agent_v16.py) · [Record](agent_v16.json) · [Verification](analysis/v16/README.md) · [Prior decision](update-plan-agent-v16-Codex-2026-12-18.md)
 
 The six changes retain explicit exclusions, restore candidates supported by the shopper and a unique catalogue field, and withhold contradictory edit advice. In 52 crossed histories wrong payments fall from eight to one and avoidable refusals rise from 28 to 30. Eight additional purchases succeed in the 47 long-brand histories. All 2,612 stress histories agree with v15. The distribution passes 15 of 17 fresh checks. A one-word answer in a response object and an available alternative under a prohibition still lead to refusal. These offline observations have no effect on the earlier v14 submission.
+
+## Frozen v16 review and v17 decision · 19 December 2026
+
+[Decision and rollback](update-plan-agent-v17-Codex-2026-12-19.md) · [Evidence and reproduction](analysis/v17-plan/README.md) · [660 paired endings](analysis/v17-plan/effects.csv) · [Verifier](analysis/v17-plan/verify17.py)
+
+The next implementation should preserve whole descriptive and numbered values, require exact evidence for an explicit replacement, recover direct one-word replies and block explicit tool failures on the ordinary path. The selected in-memory trial changes five methods. Correct endings rise from 21 to 26 in 52 crossed histories and from 26 to 56 in 72 qualifier tests. The 42 answer-provenance checks retain three wrong payments. A wider veto loses three valid purchases and is rejected. All 2,612 stress histories agree. The deployable source remains v16. The submitted version remains v14.
