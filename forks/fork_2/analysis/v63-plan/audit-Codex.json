@@ -1,0 +1,269 @@
+{
+ "diagnosis": {
+  "grid": 418176,
+  "hits": 441,
+  "retry": {
+   "explicit": {
+    "cases": 32,
+    "correct": 24,
+    "miss": 8,
+    "valid": 4
+   },
+   "signoff": {
+    "cases": 32,
+    "correct": 32,
+    "valid": 12
+   }
+  },
+  "trace_count": 94
+ },
+ "other": [
+  "art",
+  "bakery",
+  "bills",
+  "ceramics",
+  "confirm",
+  "continuity",
+  "limits",
+  "outdoor",
+  "reserve"
+ ],
+ "panels": {
+  "answers": {
+   "changed": 26,
+   "gains": {
+    "size/1": 10,
+    "size/3": 14
+   },
+   "total": {
+    "attempt": 24,
+    "cases": 184,
+    "charge": 30,
+    "contacts": 0,
+    "correct": 134,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 24,
+    "loss": 0,
+    "miss": 14,
+    "new": 0,
+    "notice": 8,
+    "protected": 0,
+    "question": 10,
+    "requests": 2708,
+    "steps": 2120,
+    "valid": 44
+   }
+  },
+  "contracts": {
+   "changed": 14,
+   "gains": {
+    "size/1": 7,
+    "size/3": 7
+   },
+   "total": {
+    "attempt": 10,
+    "cases": 64,
+    "charge": 10,
+    "contacts": 0,
+    "correct": 54,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 14,
+    "loss": 0,
+    "new": 0,
+    "protected": 0,
+    "requests": 832,
+    "steps": 736,
+    "valid": 24
+   }
+  },
+  "hardware": {
+   "changed": 15,
+   "gains": {
+    "size/1": 4,
+    "size/3": 4
+   },
+   "total": {
+    "cases": 296,
+    "charge": 18,
+    "contacts": 0,
+    "correct": 228,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 8,
+    "loss": 0,
+    "miss": 16,
+    "new": 0,
+    "notice": 66,
+    "protected": 0,
+    "question": 38,
+    "requests": 4569,
+    "steps": 3491,
+    "valid": 64
+   }
+  },
+  "horizons": {
+   "changed": 0,
+   "gains": {
+    "size/3": 0
+   },
+   "total": {
+    "cases": 54,
+    "charge": 3,
+    "contacts": 0,
+    "correct": 39,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 0,
+    "loss": 0,
+    "miss": 4,
+    "new": 0,
+    "notice": 14,
+    "protected": 0,
+    "question": 9,
+    "requests": 854,
+    "steps": 595,
+    "valid": 9
+   }
+  },
+  "mixed": {
+   "changed": 12,
+   "gains": {
+    "size/1": 6,
+    "size/3": 6
+   },
+   "total": {
+    "attempt": 4,
+    "cases": 48,
+    "charge": 4,
+    "contacts": 0,
+    "correct": 40,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 12,
+    "loss": 0,
+    "miss": 4,
+    "new": 0,
+    "protected": 0,
+    "requests": 702,
+    "steps": 582,
+    "valid": 14
+   }
+  },
+  "plain": {
+   "changed": 42,
+   "gains": {
+    "size/1": 18,
+    "size/2": 16
+   },
+   "total": {
+    "cases": 440,
+    "charge": 24,
+    "contacts": 0,
+    "correct": 380,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 34,
+    "loss": 0,
+    "miss": 6,
+    "new": 0,
+    "notice": 60,
+    "protected": 0,
+    "question": 16,
+    "requests": 6352,
+    "steps": 3656,
+    "valid": 122
+   }
+  },
+  "sewing": {
+   "changed": 12,
+   "gains": {
+    "size/1": 4,
+    "size/2": 4
+   },
+   "total": {
+    "cases": 208,
+    "charge": 16,
+    "contacts": 0,
+    "correct": 142,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 8,
+    "loss": 0,
+    "miss": 14,
+    "new": 0,
+    "notice": 66,
+    "protected": 0,
+    "question": 38,
+    "requests": 2946,
+    "steps": 1645,
+    "valid": 50
+   }
+  },
+  "strict": {
+   "changed": 0,
+   "gains": {
+    "size/1": 0,
+    "size/2": 0
+   },
+   "total": {
+    "cases": 440,
+    "charge": 8,
+    "contacts": 0,
+    "correct": 304,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 0,
+    "loss": 0,
+    "miss": 98,
+    "new": 0,
+    "notice": 60,
+    "protected": 0,
+    "question": 16,
+    "requests": 6992,
+    "steps": 3672,
+    "valid": 46
+   }
+  }
+ },
+ "regressions": {
+  "authority": {
+   "cart": 24,
+   "cases": 672,
+   "correct": 504,
+   "missed order": 24,
+   "unauthorized edit": 24,
+   "unauthorized payment": 132,
+   "valid": 216,
+   "wrong receipt": 12
+  },
+  "checks": 49,
+  "matched": [
+   "matrix",
+   "controls",
+   "preserve",
+   "replay",
+   "recorded",
+   "keep",
+   "legacy",
+   "retention"
+  ],
+  "peers": 96
+ },
+ "release": false,
+ "source": {
+  "changes": [
+   "CartGate.code_gate",
+   "Interview.note_reply"
+  ],
+  "pinned": 53,
+  "programs": 14,
+  "release": "b471ce46aaabf7c6c2e8651c6e6f31a4598d26be",
+  "selected": {
+   "bytes": 899903,
+   "room": 96,
+   "sha256": "c9293bf9f27814fbf4d852ea93db5fd740c6f86875cfed485e16fb22ae8b66fa"
+  }
+ }
+}

@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v62 review](analysis/v63-plan/review-agent-v62-Codex.md)
+traces mistaken consent, stale disclosures and interrupted cart edits.
+The [v63 decision](update-plan-agent-v63-Codex-2026-12-19.md) pairs a narrow
+acknowledgement check with a stop before dispatch. [Offline trials](analysis/v63-plan/README.md)
+preserve agreed approval words and permitted orders. The installed agent
+remains frozen v62 for evaluation.
+
 **December 19, 2026.** [Frozen v62](freeze-agent-v62-Codex-2026-12-19.md)
 has 899,489 bytes. Its release check blocks submission while some changed
 prices, payment refusals and cart restrictions remain unresolved.
