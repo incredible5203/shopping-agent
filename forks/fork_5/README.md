@@ -2,6 +2,10 @@
 
 **Frozen at [v23](agent_v23.py) on 2026-12-19.** [Record](agent_v23.json) · [Verification](analysis/v23/README.md) · No paid evaluation or submission for v23. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V24 decision after the v23 freeze](update-plan-agent-v24-Codex-2026-12-19.md)** · [Tests and limits](analysis/v24-plan/README.md) · [Function map](analysis/v24-plan/methods.csv) · [5,782 case comparisons](analysis/v24-plan/coverage.csv) · [2,766 comparisons of alternatives](analysis/v24-plan/arms.csv) · [Verification](analysis/v24-plan/summary.json)
+
+The next implementation will couple authorization for billed search pages with a checkout hold, attach exact replies to identified search results, handle one-row free pages and verify a declared whole-basket replacement. The trial improves 148 to 164 fully correct outcomes in 256 page cases and preserves all eight authorized fees. Unfilled orders rise from 76 to 80. Early termination loses eight delayed recoveries and is excluded. No v24 artifact has been created.
+
 **[V23 decision after the v22 freeze](update-plan-agent-v23-Codex-2026-12-19.md)** · [Tests and limits](analysis/v23-plan/README.md) · [Function map](analysis/v23-plan/methods.csv) · [5,060 case comparisons](analysis/v23-plan/coverage.csv) · [480 deadline comparisons](analysis/v23-plan/deadline.csv) · [Verification](analysis/v23-plan/summary.json)
 
 The release separates cart writes from search, recognizes a verified replacement, checks approval and stale offers through the deadline, and interprets a price condition in US cents. It recovers 24 one-time swaps. On the deadline grid it prevents 78 wrong orders while losing 46 compliant purchases with indistinguishable adverse twins. A separate dishonest-receipt stress pair still leads to two wrong payments.
