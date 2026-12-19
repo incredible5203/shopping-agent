@@ -1,0 +1,9 @@
+# fork_2 v57 freeze
+
+December 19, 2026 in Berlin · [Implementation](build-log-agent-v57-Codex.md) · [Frozen source](agent_v57.py) · [Record](agent_v57.json) · [Gate](dist/gate-v57.json) · [Independent results](analysis/v57-build/README.md)
+
+**Frozen for evaluation. Unresolved payments and cart changes block submission.** The artifact contains 899,897 bytes with SHA-256 `efaf2523ffd99d63e86d7e71bd57e3efb8b9fb082bc657623e77ee98bcee78dd`. The original, distribution, approved KP trial and version file are identical. There are 102 bytes available below 900,000.
+
+The decision commit is `a3623d1f61629e453389f6845c57424fb9d947c2`. The implementation and recorded build commit are `e7894d1d443a47de9688f6727ed9ed78e0d1777c`. Development covered 86 comparisons and the refreshed freeze gate covered 87. The independent public inventory covered 354 sources with no uncovered matches. The [team comparison after freeze](analysis/v57-build/freeze-team-Codex.txt) also included fork_4 v40 and fork_5 v25. Both new rows had zero uncovered matches. The 49 current checks passed. The larger matrix retained 3,531 passes across 4,156 cases. All 1,318 preservation cases matched. Prior replay kept 252 wins in 362 complete histories among 370 attempts, retaining eight earlier divergences.
+
+In 360 new instrument histories, correct decisions increased from 166 to 280 with all 130 valid orders retained. The final counts still include 34 forbidden charges, 40 prohibited edits and 36 missed orders. An independent set of 64 staged checks found 24 remaining prohibited charges and 32 edits. In the previous 672 dialogue histories 156 forbidden charges, 24 prohibited edits and 24 missed orders remain. The studies have different setups and overlapping errors. No new paid evaluation, qualification, main-stage run or submission occurred.
