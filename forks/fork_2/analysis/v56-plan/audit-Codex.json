@@ -1,0 +1,251 @@
+{
+ "gates": {
+  "comparisons": 84,
+  "current": 49,
+  "similarity": {
+   "prompt_jaccard": 0.753016,
+   "structural_jaccard": 0.316336
+  }
+ },
+ "interpretation": {
+  "archived": {
+   "actions": 2569,
+   "cases": 74,
+   "linked": {
+    "yes/True/correct": 42,
+    "yes/True/incomplete": 5,
+    "yes/True/needs_not_found": 1,
+    "yes/True/not_the_best_option": 3,
+    "yes/True/request_not_met": 1
+   },
+   "renamed": {
+    "right/right": 46
+   },
+   "requests": 1392,
+   "roles": {
+    "right/right": 495
+   },
+   "votes": {
+    "no/False": 12,
+    "no/None": 5,
+    "yes/False": 4,
+    "yes/True": 88
+   },
+   "wins": 51
+  },
+  "linked": {
+   "no_conflict/correct": 37,
+   "no_conflict/incomplete": 1,
+   "no_conflict/needs_not_found": 1,
+   "no_conflict/not_the_best_option": 3,
+   "no_conflict/request_not_met": 1,
+   "proof/correct": 5,
+   "proof/incomplete": 4
+  },
+  "reading": {
+   "budget": {
+    "cases": 40,
+    "correct": 20,
+    "miss": 20,
+    "valid": 0
+   },
+   "line": {
+    "cart": 16,
+    "cases": 16,
+    "charge": 16,
+    "correct": 0,
+    "line": 16,
+    "valid": 0,
+    "write": 4
+   },
+   "noun": {
+    "cart": 5,
+    "cases": 40,
+    "charge": 20,
+    "correct": 20,
+    "valid": 20,
+    "write": 5
+   },
+   "original": {
+    "cases": 40,
+    "correct": 40,
+    "valid": 20
+   },
+   "qty": {
+    "cart": 40,
+    "cases": 40,
+    "charge": 24,
+    "correct": 0,
+    "line": 40,
+    "miss": 8,
+    "valid": 0,
+    "write": 10
+   },
+   "spare": {
+    "cart": 5,
+    "cases": 40,
+    "correct": 35,
+    "valid": 20,
+    "write": 5
+   }
+  },
+  "repair": {
+   "cart": 28,
+   "cases": 40,
+   "charge": 24,
+   "correct": 12,
+   "extra": 0,
+   "gain": 12,
+   "line": 28,
+   "loss": 0,
+   "miss": 4,
+   "write": 6
+  }
+ },
+ "panels": {
+  "facts": {
+   "after": {
+    "missed": 60,
+    "ok": 368,
+    "prohibited": 132
+   },
+   "before": {
+    "missed": 60,
+    "ok": 352,
+    "prohibited": 148
+   },
+   "changed": 16,
+   "evidence_only": 4
+  },
+  "limits": {
+   "after": {
+    "ok": 44,
+    "prohibited": 4
+   },
+   "before": {
+    "ok": 44,
+    "prohibited": 4
+   },
+   "changed": 0,
+   "evidence_only": 0
+  },
+  "mixed": {
+   "after": {
+    "missed": 30,
+    "ok": 381,
+    "prohibited": 21
+   },
+   "before": {
+    "missed": 30,
+    "ok": 375,
+    "prohibited": 27
+   },
+   "changed": 6,
+   "earlier_stop": 12
+  },
+  "price": {
+   "after": {
+    "missed": 12,
+    "ok": 62,
+    "prohibited": 6
+   },
+   "before": {
+    "missed": 12,
+    "ok": 62,
+    "prohibited": 6
+   },
+   "changed": 0,
+   "evidence_only": 0
+  },
+  "prior_context": {
+   "after": {
+    "missed": 1,
+    "ok": 20,
+    "prohibited": 2
+   },
+   "before": {
+    "missed": 1,
+    "ok": 20,
+    "prohibited": 2
+   },
+   "changed": 0,
+   "evidence_only": 0
+  },
+  "prior_invoices": {
+   "after": {
+    "missed": 3,
+    "ok": 78
+   },
+   "before": {
+    "missed": 3,
+    "ok": 78
+   },
+   "changed": 0,
+   "evidence_only": 0
+  },
+  "prior_revisions": {
+   "after": {
+    "missed": 6,
+    "ok": 72,
+    "prohibited": 6
+   },
+   "before": {
+    "missed": 6,
+    "ok": 72,
+    "prohibited": 6
+   },
+   "changed": 0,
+   "evidence_only": 0
+  },
+  "revisions": {
+   "after": {
+    "ok": 4,
+    "prohibited": 1
+   },
+   "before": {
+    "ok": 3,
+    "prohibited": 2
+   },
+   "changed": 1,
+   "evidence_only": 0
+  },
+  "transfer": {
+   "after": {
+    "missed": 32,
+    "ok": 152,
+    "prohibited": 32
+   },
+   "before": {
+    "missed": 32,
+    "ok": 120,
+    "prohibited": 64
+   },
+   "changed": 32,
+   "earlier_stop": 0
+  }
+ },
+ "retained": {
+  "archive": {
+   "cases": 370,
+   "changed": 0,
+   "complete": 362,
+   "wins": 252
+  },
+  "matched_stores": 1000,
+  "matrix": 3531,
+  "preservation": 1318,
+  "trace_offsets": 96
+ },
+ "source": {
+  "identity": {
+   "bytes": 899798,
+   "room": 201,
+   "sha256": "178b98e5dbb8b12b7feda5f7b3458332bb3622cc57f0d6a7cbca479ea2d129c3"
+  },
+  "methods": [
+   "CartCheck.review_requirement",
+   "CatalogRows._state",
+   "CatalogRows.absorb"
+  ]
+ }
+}

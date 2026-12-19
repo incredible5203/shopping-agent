@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v55 review](analysis/v56-plan/review-agent-v55-Codex.md)
+and [model and code comparison](analysis/v56-plan/model-or-code-Codex.md)
+trace failures in request interpretation, product evidence and payment authority.
+The [v56 decision](update-plan-agent-v56-Codex-2026-12-19.md) selects the
+latest explicit product contradiction only. [Combined tests](analysis/v56-plan/README.md)
+exposed unauthorized purchases after a price-only repair. V55 stays frozen for evaluation.
+
 **December 19, 2026.** [Frozen v55](freeze-agent-v55-Codex-2026-12-19.md)
 is the current evaluation version. The version and installed pair match.
 Residual unauthorized payments and cart writes block submission.
