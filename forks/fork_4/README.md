@@ -578,3 +578,7 @@ The dedicated distribution and evidence commit is `3676aedf2d2347931abfcfc2e35ef
 ## December 19 · v41 plan
 
 The [decision](update-plan-agent-v41-2026-12-19.md) and [checked trials](analysis/v41-plan/README.md) select a no-edit intervention when an already held basket can be independently verified. Correct outcomes rise from 408 to 417 on 540 supplied histories through the ordinary observer. Seven of 18 inventory families gain. The 252-case stress panel adds 12 incomplete outcomes from pending payments and displaced replies. Earlier approvals, incorrect quoted cents, replacement safety and receipt recovery require independent work. [Verification](analysis/v41-plan/out/verified.json) and [replay](analysis/v41-plan/replay.md) are local evidence. Keep v40 frozen and release on hold.
+
+## December 19 · v41 implementation
+
+The [v41 plan](update-plan-agent-v41-2026-12-19.md) and [physical comparisons](analysis/v41-build/README.md) cover reuse of an already correct basket without cart edits. Both 899,952-byte files preserve 408 earlier correct outcomes and recover nine orders on 540 supplied histories with ordinary observation. The [manifest](analysis/v41-build/out/verified.json) and [replay](analysis/v41-build/replay.md) record the remaining false declines, incomplete paths and contact cost. Release remains on hold.

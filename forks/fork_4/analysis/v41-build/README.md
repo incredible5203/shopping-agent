@@ -1,0 +1,25 @@
+# fork_4 v41 physical verification
+
+December 19, 2026 · [approved scope](../../update-plan-agent-v41-2026-12-19.md) · [replay](replay.md) · [manifest](out/verified.json) · [public gate](out/gate.json)
+
+The [frozen v40](../../agent_v40.py) and [trial source recipe](../v41-plan/replay.md#L360) produce the exact selected `KLHSV` bytes. [Source](../../agent.py) revision `9448a2c3121ad95bc106dfe894fab486a4c7fdee` and [distribution](../../dist/agent.py) have SHA-256 `c5e4652feb69a7b55fb4fada896be8bf7b153e6bb9f2ab02360ddf039dc3671a` and 899,952 bytes. The strict limit permits 47 additional bytes. The operator compaction preserves executable behavior, token spelling and line count before the feature change.
+
+## Scope and rollback
+
+[Receipt collection](../../agent.py#L12625) keeps current evidence through a cart mutation or view. [Terminal handling](../../agent.py#L2167) allows a last check on an existing basket only before refusal. [Selection](../../agent.py#L12659) requires an exact match to the cheapest supported assignment. Each original unit needs a reliable single-add receipt. The program rebuilds and compares earlier views, ignores dictionary ordering and checks types, prices, quantities, ownership and current inventory. Any removal, unidentified unit, unsupported contract or other missing proof stops the attempt. [The scoped call](../../agent.py#L12809) detects changed entry quantities and exempts held units from cleanup. [Checkout](../../agent.py#L12833) skips all new additions when the original cart is present. It still requires a new exact view, sufficient resources, current approval where required and all earlier payment protections.
+
+On an unexplained difference disable the held-cart entry first. Keep the two write exclusions together. Remove extended recording only when no consumer needs it. A full rollback restores immutable v40. No fallback may erase a customer unit or send a second payment.
+
+## Observations per physical file
+
+| Test | Result |
+| --- | --- |
+| [Source](out/jobs-source.json) and [distribution](out/jobs-distribution.json) | 191 jobs each. The 146 retained families contain 18,328 overlapping observations. Another 34 historical comparisons and 11 controls cover regressions, resources, origin and safety. The source job runner received a termination signal after 43 results. Only jobs without a completed receipt were restarted. Verification requires all 191 on each file and checks every identity and digest. |
+| [Additional panels](out/verified.json), [570 cases](out/fresh-source.json) and [stability](out/stability-source.json) | Fifteen inherited panels retain old fixture names. Each physical loader checks the v41 hash. Three repetitions of 153 cases on each file match the retained challenge. |
+| [Ordinary observer](out/integrated-source.json) | 329 correct orders, 88 justified refusals, 117 false declines and six open paths on 540 supplied histories. All 408 prior successes are unchanged. Nine new orders use 22 extra actions and four contacts. The other 531 histories remain unchanged. The same nine gains recur in the 163 grouped controls. |
+| [Direct rows](out/history-source.json) | Eight gains, 21 extra actions and four contacts. All 38 grouped controls unchanged. One raw row has a whole floating-point price after the view and a different representation of its fields. [The earlier comparison](../v41-plan/out/binding.json) identifies the first decision. |
+| [Held carts](out/housed-source.json) | 252 cases. 45 supported orders, 183 declines and 24 open cases. No post-entry edit or loss of held units. Earlier v40 left 12 open. The 12 additional cases cover six displaced views and six pending charges. There is one attempt per pending charge. These controlled cases add 752 steps and 39 contacts in aggregate. |
+| [New independent controls](out/unseen-source.json) | 150 new cases across bundles, service items and parts, single and mixed baskets, sparse and intermediate views, changing line order, repeated edits, translated tool names, partial and rejected groups, revised totals, missing history, withdrawal, time and step pressure. 48 supported purchases, 81 declines and 21 open cases. The 21 are six pending payments, six end duties, six future view replies and three stale approvals. Zero post-entry edits or unexpected orders. |
+| [Original panels](out/verified.json) and [archived requests](out/receipts-source.json) | All seven retained planning panels match the frozen predecessor, including the 148 supplied transmissions. Of 74 archived inputs, 65 finish and nine stop at a changed request. The program consumes the same 1,146 of 1,254 requests. |
+
+The initial public gate passed 459 comparisons. The archive requires an independently recomputed gate on the committed build. The experiment supplies actions and store roles. It does not estimate current model choices, paid latency, spend or race performance. **Hold release** pending evidence on disputed amounts, incomplete responses, new contact costs and end-to-end live behavior. No paid evaluation, sealed practice, registration or submission.
