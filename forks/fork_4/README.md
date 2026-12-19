@@ -675,3 +675,9 @@ NHR guards the final cart observation and retains a proved single-field requirem
 ## December 19 · v47 freeze
 
 The [version record](agent_v47.json) pins build `328924b5c191b2eabeb44ea8f0c57ae515ef71f0`. The [second gate](dist/gate-v47.json) passed against 469 peers. SHA-256 `d99cc8d1adbad03c2eac4b72b26e1385339d4bb2ec4e80140249f0bbe1245449` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
+
+## December 19 · v48 plan
+
+[Decision and dependencies](update-plan-agent-v48-2026-12-19.md) · [Evidence](analysis/v48-plan/README.md) · [Reproduction](analysis/v48-plan/replay.md) · [Manifest](analysis/v48-plan/out/verified.json)
+
+ADCR is the next local implementation choice. It checks delivery flags and two unsupported charge forms and preserves a verified field after a narrowly defined repeat question. ADC omits field recovery. Both preserve all 419 correct outcomes in 540 fixed histories. ADCR gains 48 and 84 orders in separate overlapping dialogue panels. A separate malformed delivery and charge panel withholds 165 scored purchases. Automatic cart replacement and response sequence changes remain independent experiments. The working agent is frozen at v47. Release remains on hold.
