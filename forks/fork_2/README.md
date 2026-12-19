@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v69 review](analysis/v70-plan/review-agent-v69-Codex.md)
+and [v70 plan](update-plan-agent-v70-Codex-2026-12-19.md) trace lost restrictions,
+sender attribution and delayed payment. [Offline comparisons](analysis/v70-plan/README.md)
+show 92 fewer prohibited purchases in 5,605 store visits. In a separate
+2,480 fixed orders, unauthorized payments fall from 368 to 176 and edits
+from 188 to 60. The [audited trial](analysis/v70-plan/audit-Codex.json)
+is for evaluation. Frozen v69 remains installed. Release is blocked.
+
 **December 19, 2026.** [Frozen v69](freeze-agent-v69-Codex-2026-12-19.md)
 matches the selected trial at 899,931 bytes. The local technical gate passes.
 Unresolved payments and cart changes block release. Evaluation only.
