@@ -658,3 +658,9 @@ AEDF checks delivery failures, competing payable amounts and explicit unsupporte
 ## December 19 · v46 freeze
 
 The [version record](agent_v46.json) pins build `ef45d30e64af00752937b76ca096d23f9e1ab350`. The [second gate](dist/gate-v46.json) passed against 468 peers. SHA-256 `8c0264d0e83bd7f2e1dc2c9402021e74621b3e01aa27b634c5de6b06c835f0ce` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
+
+## December 19 · v47 plan
+
+[Decision, dependencies and rollback](update-plan-agent-v47-2026-12-19.md) · [Experiments](analysis/v47-plan/README.md) · [Reproduction](analysis/v47-plan/replay.md) · [Verified evidence](analysis/v47-plan/out/verified.json)
+
+Select NHR for the next implementation. Check the selected product and current terms while the final cart read is in flight. Then admit a repeated answer only when the field is already established and no approval is due. The trial moves from 417 to 419 correct in 540 ordinary histories. Six older injected price or fee conflicts lose simulator credit because checkout stops. NH retains the protections without the recovery. The 80 wrong selections still require separate work. The source, distribution and archive remain v46. Hold release.
