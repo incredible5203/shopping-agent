@@ -11359,6 +11359,9 @@ class CartLines:
       values=[d[field] for d in [row]+blocks if field in d]
       if opening and not values:continue
       if not values and (not blocks or partial):continue
+      if (refresh and not terms[cat][2] and len(values)>1 and isinstance(values[0],str) and values[0].strip()
+          and row.get('replayed',False) is False and all(isinstance(x,str) and x.strip().casefold()==values[0].strip().casefold() for x in values)):
+        values=values[:1]
       if values==[None]:values=[]
       if len(values)>1 or values and not isinstance(values[0],str):
         if partial or refresh:continue
@@ -11377,11 +11380,13 @@ class CartLines:
   def basket_ok(self):
     if hasattr(self,'field_guard') and (not self.field_guard or any(
         i in self.named_rows and self.named_rows[i]!=self.field_guard
-        and (self.named_rows[i][1] or self.field_review[self.field_guard[0]][2]) for i in self.cart_lines)):return False
+        and (self.field_review[self.field_guard[0]][2] or self.named_rows[i][1]
+             and self.rows.get(i,{}).get('replayed',False) is False) for i in self.cart_lines)):return False
     if (getattr(self,'field_guard',None) and len(self.cart_lines)==len(self.items)==1
         and (sku:=next(iter(self.cart_lines))) not in self.named_rows and (details:=self.field_review.get(self.field_guard[0]))
         and isinstance((row:=self.rows.get(sku)),dict) and isinstance(row.get('aisle_name'),str)
         and row['aisle_name'].strip().casefold()==self.field_guard[0] and isinstance(row.get('facts'),dict)
+        and (details[2] or row.get('replayed',False) is False)
         and isinstance((value:=row['facts'].get(details[0])),str) and value.strip()
         and value.strip().casefold()!=self.field_guard[1]):return False
     if any(self.field_conflict(i,(False, True)) for i in self.cart_lines):return False
