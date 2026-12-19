@@ -10,6 +10,15 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v50 review](analysis/v51-plan/review-agent-v50-Codex.md)
+and [v51 development plan](update-plan-agent-v51-Codex-2026-12-19.md)
+pair a price limit with a guarded end to a blocked checkout after the
+only approval contact. The [temporary trials](analysis/v51-plan/README.md)
+remove six over-limit charges in 24 independent public histories and four
+in a separate set of 48. No previous success changes in the selected trial.
+Outstanding payment and cart failures still block release. V50 remains
+the frozen working version and the existing v48 registration is unchanged.
+
 **December 19, 2026.** [Frozen v50](freeze-agent-v50-Codex-2026-12-19.md)
 retains conditional price limits on supported requests that require consent
 without a separate scheduled process. It passes local build checks. The
