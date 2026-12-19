@@ -10,6 +10,10 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [Frozen v53](freeze-agent-v53-Codex-2026-12-19.md)
+is available for evaluation. [Frozen verification](analysis/v53-build/README.md)
+matched the working source. Remaining unsafe transactions block submission.
+
 **December 19, 2026.** [U54 implementation](build-log-agent-v53-Codex.md)
 retains explicit self-payment and negative limits on the final price notice.
 The [new stationery test](analysis/v53-build/README.md) prevented 100
@@ -1593,6 +1597,7 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v47](agent_v47.py) ([record](agent_v47.json)) | 2026-12-18 | U48. [Keep buyer restrictions and honor direct and nested refusals](freeze-agent-v47-Codex-2026-12-18.md) | `f8293e5a2` | 899,841 | `71e6c0c6fb8d7a41eebe60980ac2a5d5bab3bd064ed0b31d1ba7f1ebcdf68778` | [Passed locally](dist/gate-v47.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 | [v51](agent_v51.py) ([record](agent_v51.json)) | 2026-12-19 | U52. [Keep price limits through a scheduled approval and stop blocked retries](freeze-agent-v51-Codex-2026-12-19.md) | `129582cfe` | 899,761 | `6dfcc3a1f077599c52de5c507dc943d00d4fae856b317bc1d18c7c940a2bffa4` | [Passed locally](dist/gate-v51.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v52](agent_v52.py) ([record](agent_v52.json)) | 2026-12-19 | U53. [Preserve buyer payment vetoes on a final total notice and stop exhausted retries](freeze-agent-v52-Codex-2026-12-19.md) | `75c4bb2f7` | 898,931 | `6b740174b35e234b89927021e1f383bae91fbc212053003d7befc6ecb4a0e163` | [Passed locally](dist/gate-v52.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
+| [v53](agent_v53.py) ([record](agent_v53.json)) | 2026-12-19 | U54. [Respect explicit self-payment and negative limits on the final notice](freeze-agent-v53-Codex-2026-12-19.md) | `149b1902b` | 898,613 | `ac6cb2904cdea91d3e8dc5bd38b864f0e75e38c1462dea81922e27b1a3a2f51b` | [Passed locally](dist/gate-v53.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v50](agent_v50.py) ([record](agent_v50.json)) | 2026-12-19 | U51. [Keep price ceilings through approval on supported requests](freeze-agent-v50-Codex-2026-12-19.md) | `3cab69e37` | 899,769 | `3224a3ab54c54c08ac553bf996f69de682c92d09e103add62d51725c3d36167c` | [Passed locally](dist/gate-v50.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v49](agent_v49.py) ([record](agent_v49.json)) | 2026-12-19 | U50. [Preserve deferrals, attributed refusals and opening approvals](freeze-agent-v49-Codex-2026-12-19.md) | `f9fecef2c` | 899,857 | `97f23527da74332b0e51100edf87129f914c0bfe8fab08ca07ebced640f40dfc` | [Passed locally](dist/gate-v49.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v48](agent_v48.py) ([record](agent_v48.json)) | 2026-12-18 | U49. [Retain buyer restrictions and enforce explicit failed-contact stops](freeze-agent-v48-Codex-2026-12-18.md) | `f297c4b41` | 899,352 | `b15e15937a5d6d3e62be1c6d6b283745cb9dc84a1a9922485e65cda5a60a5f86` | [Passed locally](dist/gate-v48.json) | None | `emerald/hot2`, `train` v7, `06b2581b-2712-789e-8000-bb6dcbe84f08` ([ledger](../../notes/submissions/fork2-v48-emerald-hot2-2026-12-18/README.md)) | ACCEPTED, ELIGIBLE at 90.00% in qualifying. Local safety failures remain. |
