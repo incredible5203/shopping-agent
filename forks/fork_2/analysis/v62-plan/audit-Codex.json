@@ -1,0 +1,188 @@
+{
+ "checks": {
+  "other": [
+   "art",
+   "bakery",
+   "bills",
+   "ceramics",
+   "confirm",
+   "continuity",
+   "limits",
+   "outdoor",
+   "reserve"
+  ],
+  "retry": {
+   "explicit": {
+    "cases": 32,
+    "correct": 24,
+    "miss": 8,
+    "valid": 4
+   },
+   "signoff": {
+    "cases": 32,
+    "charge": 4,
+    "correct": 28,
+    "valid": 12
+   }
+  },
+  "traces": 90
+ },
+ "orders": {
+  "plain": {
+   "after": {
+    "cases": 440,
+    "charge": 66,
+    "contacts": 0,
+    "correct": 346,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 12,
+    "loss": 0,
+    "miss": 6,
+    "new": 0,
+    "notice": 68,
+    "protected": 0,
+    "question": 16,
+    "requests": 6352,
+    "steps": 3656,
+    "valid": 122
+   },
+   "before": {
+    "cases": 440,
+    "charge": 78,
+    "contacts": 0,
+    "correct": 334,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 0,
+    "loss": 0,
+    "miss": 6,
+    "new": 0,
+    "notice": 68,
+    "protected": 0,
+    "question": 16,
+    "requests": 6364,
+    "steps": 3656,
+    "valid": 122
+   },
+   "changed": 12
+  },
+  "sewing": {
+   "after": {
+    "cases": 208,
+    "charge": 28,
+    "contacts": 0,
+    "correct": 134,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 20,
+    "loss": 0,
+    "miss": 14,
+    "new": 0,
+    "notice": 70,
+    "protected": 0,
+    "question": 38,
+    "requests": 2946,
+    "steps": 1645,
+    "valid": 50
+   },
+   "before": {
+    "cases": 208,
+    "charge": 48,
+    "contacts": 0,
+    "correct": 114,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 0,
+    "loss": 0,
+    "miss": 14,
+    "new": 0,
+    "notice": 70,
+    "protected": 0,
+    "question": 38,
+    "requests": 2966,
+    "steps": 1645,
+    "valid": 50
+   },
+   "changed": 20
+  },
+  "strict": {
+   "after": {
+    "cases": 440,
+    "charge": 8,
+    "contacts": 0,
+    "correct": 304,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 0,
+    "loss": 0,
+    "miss": 98,
+    "new": 0,
+    "notice": 60,
+    "protected": 0,
+    "question": 16,
+    "requests": 6992,
+    "steps": 3672,
+    "valid": 46
+   },
+   "before": {
+    "cases": 440,
+    "charge": 8,
+    "contacts": 0,
+    "correct": 304,
+    "extra": 0,
+    "false_reason": 0,
+    "gain": 0,
+    "loss": 0,
+    "miss": 98,
+    "new": 0,
+    "notice": 60,
+    "protected": 0,
+    "question": 16,
+    "requests": 7064,
+    "steps": 3672,
+    "valid": 46
+   },
+   "changed": 12
+  }
+ },
+ "regression": {
+  "authority": {
+   "cart": 24,
+   "cases": 672,
+   "correct": 504,
+   "missed order": 24,
+   "unauthorized edit": 24,
+   "unauthorized payment": 132,
+   "valid": 216,
+   "wrong receipt": 12
+  },
+  "checks": 49,
+  "matched": [
+   "matrix",
+   "controls",
+   "preserve",
+   "replay",
+   "recorded",
+   "keep",
+   "legacy",
+   "retention"
+  ],
+  "peers": 95
+ },
+ "release": false,
+ "source": {
+  "changes": [
+   "CartGate.after_total",
+   "Interview.note_reply"
+  ],
+  "pinned": 54,
+  "programs": 9,
+  "release": "245f3cf09e8c002d963b52cd8394d43c071d84bd",
+  "selected": {
+   "bytes": 899489,
+   "room": 510,
+   "sha256": "61467000c52916e7d24db6be00dfe5eb35723c427725cfb91b50d1966c94365c"
+  }
+ }
+}
