@@ -3616,6 +3616,7 @@ class CatalogRows:
     def _state(self)->None:
         self.rows_rev=0
         self.review_updates={}
+        self.observed_attrs={}
         self.key_read={}
         self.key_spread={}
         self.key_memo={}
@@ -3685,6 +3686,7 @@ class CatalogRows:
                         self.seen_order.append(ident)
                         self.rows[ident]={}
                     old=self.rows[ident]
+                    self.observed_attrs[ident]=node.get('attributes')
                     if any(type(old.get(k)) is not type(v) or old.get(k)!=v for k,v in node.items()):
                         self.review_updates.pop(ident,None)
                         self.review_updates[ident]=self.rows_rev+1
@@ -12941,6 +12943,9 @@ class CartCheck:
             if not (related and len(choices)>1 and all(part+_near_words(v) in choices for v in related)
                     and not any(_near_holds(x,v) for x in excluded for v in related+[known[0][1]])):
                 state='confirmed'
+        if state=='unresolved' and not known and not self.detail(ident):
+            a=self.observed_attrs.get(ident)
+            if isinstance(a,dict) and len(a)==1 and value.strip() and a.get(prop.strip())=='not '+value.strip():state='confirmed'
         if state=='unresolved' and not known and not self.described(owner,need):
             record=self.detail(ident)
             if self.title_value(ident,_facts(record),owner,need):
