@@ -1,10 +1,10 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v23](agent_v23.py) on 2026-12-19.** [Record](agent_v23.json) · [Verification](analysis/v23/README.md) · No paid evaluation or submission for v23. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
+**Frozen at [v24](agent_v24.py) on 2026-12-19.** [Record](agent_v24.json) · [Verification](analysis/v24/README.md) · No paid evaluation or submission for v24. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
 **[V24 decision after the v23 freeze](update-plan-agent-v24-Codex-2026-12-19.md)** · [Tests and limits](analysis/v24-plan/README.md) · [Function map](analysis/v24-plan/methods.csv) · [5,782 case comparisons](analysis/v24-plan/coverage.csv) · [2,766 comparisons of alternatives](analysis/v24-plan/arms.csv) · [Verification](analysis/v24-plan/summary.json)
 
-The next implementation will couple authorization for billed search pages with a checkout hold, attach exact replies to identified search results, handle one-row free pages and verify a declared whole-basket replacement. The trial improves 148 to 164 fully correct outcomes in 256 page cases and preserves all eight authorized fees. Unfilled orders rise from 76 to 80. Early termination loses eight delayed recoveries and is excluded. No v24 artifact has been created.
+The release couples authorization for billed search pages with a checkout hold, attaches exact replies to identified search results, handles one-row free pages and verifies a declared whole-basket replacement. It improves 148 to 164 fully correct outcomes in 256 page cases and preserves all eight authorized fees. Unfilled orders rise from 76 to 80. Early termination loses eight delayed recoveries and is excluded.
 
 **[V23 decision after the v22 freeze](update-plan-agent-v23-Codex-2026-12-19.md)** · [Tests and limits](analysis/v23-plan/README.md) · [Function map](analysis/v23-plan/methods.csv) · [5,060 case comparisons](analysis/v23-plan/coverage.csv) · [480 deadline comparisons](analysis/v23-plan/deadline.csv) · [Verification](analysis/v23-plan/summary.json)
 
@@ -65,6 +65,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v21](agent_v21.py) · 2026-12-19 | `dce0a664f8a820e2e8d99410eb54e3d0266189fd` · no added identity | 899,847 · `cce563984e24474ffb70432008d2a7559874547ede425a1512b1a1cd03d14a16` | [Record](agent_v21.json) · [build](analysis/v21/gates.json) · [comparison](analysis/v21/audit.json) · [offline checks](analysis/v21/agent-tests.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 | [v22](agent_v22.py) · 2026-12-19 | `ffefa2b31c9c3de70f5e54eac21a0551a96478fc` · no added identity | 898,340 · `4646ee4ad7c79769d47f16b6d9abc10c41b0964061fde8ba670b6addc76e767d` | [Record](agent_v22.json) · [build](analysis/v22/gates.json) · [comparison](analysis/v22/audit.json) · [offline checks](analysis/v22/agent-tests.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 | [v23](agent_v23.py) · 2026-12-19 | `a3d833caae0c98317c1f7105a144416fe93cea94` · no added identity | 899,889 · `7f8aec2e4547aa98d7df0133f4ebfabea7c8941561601d82e1a61e8c92e5bb18` | [Record](agent_v23.json) · [build](analysis/v23/gates.json) · [comparison](analysis/v23/audit.json) · [offline checks](analysis/v23/agent-tests.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
+| [v24](agent_v24.py) · 2026-12-19 | `08df91f0b287e6f2313fe542c14e396370a60a0d` · no added identity | 898,463 · `dab53c82bb0bc1b85046f91be18ff0f5a9e5b06febfa16a4dc1c93d3f1bf823e` | [Record](agent_v24.json) · [build](analysis/v24/gates.json) · [comparison](analysis/v24/audit.json) · [offline checks](analysis/v24/agent-tests.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -422,3 +423,9 @@ V22 separates search evidence from checkout, checks product descriptions across 
 [Version](agent_v23.py) · [Manifest](agent_v23.json) · [Build and verification](analysis/v23/README.md) · [Decision](update-plan-agent-v23-Codex-2026-12-19.md)
 
 The source and distribution each reproduced all 90 groups at the reviewed digest. The versioned copy matches both. The audit found all 1,133 functions reachable and no additional normalized matches against 483 distinct peers. In the scripted stores the update removes 80 accepted stray writes, recovers all 24 one-time replacements and stops 120 stale payments. The [trade-offs](analysis/v23/README.md) include incomplete purchases when there is no time for a required check. These measurements do not establish a race score. No paid evaluation or submission was run.
+
+## V24 freeze · 19 December 2026
+
+[Version](agent_v24.py) · [Manifest](agent_v24.json) · [Build and verification](analysis/v24/README.md) · [Decision](update-plan-agent-v24-Codex-2026-12-19.md)
+
+The working and distribution files reproduced the approved plan on 99 groups each. All 1,133 functions remain reachable and there are no new normalized matches against 485 distinct peers. In the scripted stores 48 unapproved page fees disappear, 18 additional exact field purchases complete and both wrong-SKU replacement payments are blocked. The [release notes](analysis/v24/README.md) preserve costs and limitations. No paid evaluation or submission was run.
