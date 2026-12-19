@@ -10,6 +10,11 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [U58 implementation](build-log-agent-v57-Codex.md)
+recognizes more complete requests to leave a basket unchanged or reserve payment.
+The [new instrument store](analysis/v57-build/README.md) improved from 166 to
+280 correct outcomes in 360 with all 130 valid purchases retained.
+
 **December 19, 2026.** The [v56 review](analysis/v57-plan/review-agent-v56-Codex.md)
 traces lost cart evidence, stale product judgements and payment restrictions.
 The [v57 decision](update-plan-agent-v57-Codex-2026-12-19.md) selects the two

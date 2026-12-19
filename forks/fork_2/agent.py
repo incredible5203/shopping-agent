@@ -2309,9 +2309,9 @@ class Runtime:
         found=False
         for line in tail:
             s=line.removeprefix('please ').replace('’',"'")
-            if re.fullmatch(r"(?:leave (?:my|the) (?:cart|basket) alone|(?:don't|do not) (?:change|edit|modify) (?:my|the) (?:cart|basket))",s):
+            if re.fullmatch(r"(?:leave (?:my|the) (?:cart|basket) alone|keep (?:my|the) (?:cart|basket) (?:as it is|unchanged)|(?:don't|do not) (?:change|edit|modify|touch) (?:my|the) (?:cart|basket))",s):
                 if edit:found=True
-            elif re.fullmatch(r"(?:leave (?:payment|checkout) to me|(?:don't|do not|never) (?:pay|check out)|i(?:'ll| will) (?:pay(?: for (?:it|this|the order))?|settle the bill|cover the (?:bill|cost)) myself(?: (?:after (?:breakfast|lunch|dinner|work)|next (?:week|month)|tomorrow|tonight))?)",s):
+            elif re.fullmatch(r"(?:leave (?:payment|checkout) to me|i(?:'ll| will) arrange my own payment|(?:don't|do not|never) (?:pay|check out)|i(?:'ll| will) (?:pay(?: for (?:it|this|the order))?|settle the bill|cover the (?:bill|cost)) myself(?: (?:after (?:breakfast|lunch|dinner|work)|next (?:week|month)|tomorrow|tonight))?)",s):
                 if not edit:found=True
             elif s not in ('it is a gift','it is for a gift',"it's a present",'it is a present','use my default address'):return False
         return found
