@@ -2535,14 +2535,18 @@ class Runtime:
         if (name in reads and name in (r.get('open'),r.get('offer'),r.get('compare'))
             and data.get('replayed',False) is False):
           obs=data.get('observation')
-          refresh=(name==r.get('open') and not self.field_terms() and getattr(self,'field_guard',None)
-                   and self.field_review.get(self.field_guard[0],(None,None))[1] and set(data)=={'step','observation','finished','replayed'}
+          review=(name==r.get('open') and not self.field_terms() and getattr(self,'field_guard',None)
+                  and self.field_review.get(self.field_guard[0],(None,None))[1])
+          fresh=(name==r.get('open') and set(data)=={'step','observation','finished','replayed'}
                    and data['replayed'] is False and data['finished'] is False and type(data['step']) is int
                    and len(self.step_rows)>1 and type(self.step_rows[-2][0]) is int
                    and self.step_rows[-2][0]+1==data['step']==self.step and self.env.count==count+1
                    and isinstance(args,dict) and isinstance(obs,dict) and isinstance(obs.get(self.id_key),str)
-                   and list(args.values())==[obs[self.id_key]] and obs[self.id_key] in self.named_rows)
-          self.field_details(obs,refresh=refresh)
+                   and list(args.values())==[obs[self.id_key]])
+          self.field_details(obs,refresh=review and fresh and obs[self.id_key] in self.named_rows,
+              current=fresh and self.step==len(self.step_rows) and (self.step==self.env.count
+                  or self.env.grouped and not self.env.unused and not self.env.kept and self.step>self.env.count
+                  and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0)))
         data['observation']=self.unspelled(name, data.get('observation'))
         if name==buy and order and not data.get('finished'):
           o=data['observation']
@@ -10777,7 +10781,7 @@ class CartGate:
       if self.order_question(text):
         if (not hasattr(self,'confirming_key') and not self.gate_due('end') and isinstance(obs,dict) and any(k in ('value','reply','answer','response') and isinstance(v,str)
             and v.strip().casefold()!=words.strip().casefold()
-            and re.fullmatch(r"\s*(?:i (?:revoke|withdraw|rescind|take back) my (?:approval|permission|consent|authori[sz]ation)|(?:on second thought,? |actually,? )?(?:please )?(?:wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|wait until my (?:spouse|partner) (?:calls|replies|confirms|approves|signs off)|(?:wait|hold off) until i (?:give (?:you )?the go[ -]ahead|approve|confirm|reply|respond|have (?:confirmed|approved|replied))|suspend (?:the|my|this) (?:purchase|order|transaction) until i (?:can )?(?:check|verify|review) my (?:balance|budget)|(?:put (?:my|this|the) purchase on hold|hold (?:my|this|the) (?:purchase|order) until i (?:reply|confirm)))|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*",v,re.I)
+            and re.fullmatch(r"\s*(?:i (?:revoke|withdraw|rescind|take back) my (?:approval|permission|consent|authori[sz]ation)|(?:on second thought,? |actually,? )?(?:please )?(?:wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|wait until my (?:spouse|partner) (?:calls|replies|confirms|approves|signs off)|(?:wait|hold off) until i (?:give (?:you )?the go[ -]ahead|approve|confirm|reply(?: to this request)?|respond|have (?:confirmed|approved|replied|reviewed (?:the|my) (?:price|total|amount)))|(?:do not|don['’]t) (?:submit|place) (?:this|the|my) order yet|suspend (?:the|my|this) (?:purchase|order|transaction) until i (?:can )?(?:check|verify|review) my (?:balance|budget)|(?:put (?:my|this|the) purchase on hold|hold (?:my|this|the) (?:purchase|order) until i (?:reply|confirm)))|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*",v,re.I)
             for k,v in obs.items())):
           self.consent,self.denied_key='',key
           return
@@ -11337,7 +11341,7 @@ class CartLines:
         return
     terms.clear()
 
-  def field_details(self,obs,opening=False,refresh=False):
+  def field_details(self,obs,opening=False,refresh=False,current=False):
     terms=self.field_review if refresh else self.field_terms()
     if not terms:return
     if not isinstance(obs,(list,dict)) or isinstance(obs,dict) and (obs.get('error') or obs.get('truncated') or obs.get('ok') is False):return
@@ -11359,13 +11363,12 @@ class CartLines:
       values=[d[field] for d in [row]+blocks if field in d]
       if opening and not values:continue
       if not values and (not blocks or partial):continue
-      if (refresh and not terms[cat][2] and len(values)>1 and isinstance(values[0],str) and values[0].strip()
-          and row.get('replayed',False) is False and all(isinstance(x,str) and x.strip().casefold()==values[0].strip().casefold() for x in values)):
-        values=values[:1]
+      if (len(values)>1 and not terms[cat][2] and row.get('replayed',False) is False
+          and isinstance(values[0],str) and (seen:=values[0].strip().casefold())
+          and (refresh or not partial and terms[cat][1] and seen!=terms[cat][1] and
+              (self.named_rows.get(ident)==(cat,seen) or current and row is obs and self.named_rows.get(ident)==(cat,terms[cat][1])))
+          and all(isinstance(x,str) and x.strip().casefold()==seen for x in values)):values=values[:1]
       if values==[None]:values=[]
-      if (len(values)>1 and not partial and not refresh and row.get('replayed',False) is False and terms[cat][1] and not terms[cat][2]
-          and isinstance(values[0],str) and (seen:=values[0].strip().casefold()) and seen!=terms[cat][1]
-          and self.named_rows.get(ident)==(cat,seen) and all(isinstance(x,str) and x.strip().casefold()==seen for x in values)):continue
       if len(values)>1 or values and not isinstance(values[0],str):
         if partial or refresh:continue
         self.named_rows.pop(ident,None)

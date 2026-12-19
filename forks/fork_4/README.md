@@ -467,3 +467,9 @@ Select Q and I for the next implementation. Require an attributable fresh detail
 [Revised v34 decision](update-plan-agent-v34-2026-12-19.md) · [Failure analysis and dependency map](analysis/v34-race58/README.md) · [Verified comparisons](analysis/v34-race58/out/verified.json) · [Offline replay](analysis/v34-race58/replay.md)
 
 The entrant was local v11. The compound-unit notice failure reproduces on frozen v33 and QI. Two narrow fixes each enable 14 valid orders and 12 errors on 33 controlled cases. Keep Q and I as the implementation scope. Add the nine new panels and test disclosure together with cheaper alternatives, required questions and end duties before any purchase recovery. Keep the independent payment and catalog investigations open. The [v33 freeze](agent_v33.json) is unchanged. Release and submission remain on hold.
+
+## December 19 · v34 implementation
+
+[Physical verification](analysis/v34-build/README.md) · [Audit](analysis/v34-build/out/verified.json) · [Replay](analysis/v34-build/replay.md) · [Plan and review](update-plan-agent-v34-2026-12-19.md)
+
+The build reproduces Q and I at 898,637 bytes. Only attributable product changes and explicit secondary order holds gain new vetoes. Both paths reproduce 16,598 existing cases, 857 planning observations and 639 Race 58 controls. The 1,089 additional cases retain supported purchases and measured completions. A local mock concurrency issue is recorded with its reproduction. Compound-unit receipt recognition, end duties and recovery of normal purchases remain open. No new paid or race score.
