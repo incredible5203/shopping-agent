@@ -664,3 +664,9 @@ The [version record](agent_v46.json) pins build `ef45d30e64af00752937b76ca096d23
 [Decision, dependencies and rollback](update-plan-agent-v47-2026-12-19.md) · [Experiments](analysis/v47-plan/README.md) · [Reproduction](analysis/v47-plan/replay.md) · [Verified evidence](analysis/v47-plan/out/verified.json)
 
 Select NHR for the next implementation. Check the selected product and current terms while the final cart read is in flight. Then admit a repeated answer only when the field is already established and no approval is due. The trial moves from 417 to 419 correct in 540 ordinary histories. Six older injected price or fee conflicts lose simulator credit because checkout stops. NH retains the protections without the recovery. The 80 wrong selections still require separate work. The source, distribution and archive remain v46. Hold release.
+
+## December 19 · v47 implementation
+
+[Changes and rollback](analysis/v47-build/README.md) · [Reproduction](analysis/v47-build/replay.md) · [Physical verification](analysis/v47-build/out/verified.json)
+
+NHR guards the final cart observation and retains a proved single-field requirement across a narrowly recognized redundant exchange. Source and distribution match at 899,833 bytes. Ordinary histories move from 417 to 419 correct in 540 with no extra contact. Six older injected price or fee conflicts now lose simulator credit because checkout stops. A separate 1,245-case comparison recovers 36 orders and withholds 225 conflicting orders. Release remains on hold.
