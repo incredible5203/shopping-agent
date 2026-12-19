@@ -85,8 +85,9 @@ def run(command):
         assert source('dist/agent.py')==code
     else:
         assert command=='freeze'
-        import verify
-        verify.verify('dist/agent.py',live=True)
+        import runpy
+        check=runpy.run_path(str(HERE/'verify.py'))['verify']
+        check('dist/agent.py',live=True)
         for path in [FORK/'agent.py',FORK/'dist/agent.py',*HERE.glob('*')]:
             if path.is_file():assert git('HEAD',path)==path.read_bytes()
         args=SimpleNamespace(version=20,label='Bind customer answers to products, preserve named pairs and recheck offers and read costs',
