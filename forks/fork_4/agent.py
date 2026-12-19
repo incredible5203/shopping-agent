@@ -10629,10 +10629,17 @@ class CartGate:
     start=r'(?:^|[,.!;]\s*)(?:(?:yes|please|kindly|absolutely|sure) )*'
     return bool(re.search(start+'(?:'+grant+'|'+prefix+'(?:'+action+'|'+proceed+r'))(?:,? (?:now|please|for me|right away|thank you)){0,2}$',r))
 
+  def grouped_reply(self,data):
+    return (self.env.grouped and not self.env.unused and not self.env.kept
+        and set(data)=={'step','observation','finished','replayed'} and data['finished'] is False
+        and type(data['step']) is int and data['step']==self.step==len(self.step_rows)<=self.max_steps
+        and self.step>self.env.count and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0))
+
   def same_variant(self,row,owners):
     return len(owners)==1 and owners[0] in self.rejected_variant and self.rejected_variant[owners[0]][1]=={k:v for k,v in row.items() if k!='id'}
 
   def switched_variant(self,n,item,current,reply):
+    reply=reply.removesuffix('.')
     lead='switch '+item.name.lower()+' to '
     if n in self.rejected_variant and reply==lead+self.rejected_variant[n][0]:return
     self.rejected_variant.pop(n,None)
@@ -10707,7 +10714,9 @@ class CartGate:
         elif edit:
           current={i for i in self.cart_lines if n in self.basket_owners(i)}
           self.replaced.update(current)
-          if delivery is None or delivery and delivery.get('replayed') is False and self.current_supply_reply(delivery):
+          if delivery is None or delivery and delivery.get('replayed') is False and (
+              self.current_supply_reply(delivery) or self.grouped_reply(delivery)
+              and len(self.step_rows)>1 and self.step_rows[-1][-1]==1 and self.step_rows[-2][0]+1==self.step):
             self.switched_variant(n,item,current,reply)
           changed=True
           target=re.split(r'\b(?:to|with)\b',line)[-1].split(' instead')[0]
@@ -10793,7 +10802,7 @@ class CartGate:
       if n==1 and len({str(x) for x in (self.money,row.get('currency')) if x})==1 and str(row.get('title') or '').lower()==item.name.lower() and self.unit_question(text,item) and self.quote_matches(text,True) and self.direct_order(item):
         self.stop_key=self.msg_used,self.order_key()
     self.received=obs=={'delivered':True} and obs['delivered'] is True or obs==dict(reply=words) and reply.strip(' .!') in ('ok','okay','thanks','thank you','got it','understood','received')
-    if self.withdrawn(reply,current and obs=={'reply':words} and delivery) or hasattr(self,'cancel_at'):
+    if self.withdrawn(reply,current and (obs=={'reply':words} or self.rejected_variant and obs in ({'answer':words},{'response':words})) and delivery) or hasattr(self,'cancel_at'):
       self.consent=''
       return
     key=self.order_key()
@@ -17789,10 +17798,7 @@ class HrCore:
       data=self.act(self.ask_tool,args)
       if (data and data.get('replayed') is False and self.env.count==old+1 and (
           self.current_supply_reply(data) and self.step==self.env.count
-          or switched and self.env.grouped and not self.env.unused and not self.env.kept
-          and set(data)=={'step','observation','finished','replayed'} and data['finished'] is False
-          and type(data['step']) is int and data['step']==self.step==before+1==len(self.step_rows)<=self.max_steps
-          and self.step>self.env.count and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0))
+          or switched and self.step==before+1 and self.grouped_reply(data))
           and self.order_key()==key and (
             data.get('observation')=={'reply':self.last_message} and (self.received or self.last_message=='Yes!')
             or p.get('reply') is False and not self.step_needs_reply(p['step'])
