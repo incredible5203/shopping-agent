@@ -12718,6 +12718,7 @@ class Ending:
     or approval and (not ask or self.msg_used>=self.msg_limit or self.no_contact or self.remaining_sends('order')!=1)):return
     reserve=max(self.finish_keep(),len(parts)+4+int(approval))
     if not self.rescue_room(reserve):return
+    learned=''
     pages={}
     known={}
     for name,args,obs in self.rescue_log:
@@ -12726,8 +12727,12 @@ class Ending:
         if pages.setdefault(key,obs)!=obs:return
       elif name==ask:
         if not set(obs)<={'value','answer','response','reply'} or len(obs)!=1 or not isinstance(text:=next(iter(obs.values())),str):return
+        if (learned and not approval and self.cart_lines and not self.consent and self.basket_ok() and not self.gate_due('order')
+          and re.fullmatch(r'(?:which|what) '+re.escape(learned)+r' do you (?:require|want|need)(?: for this item)?(?: before I (?:place the order|order))?\?',args.get('note_text') or '',re.I)
+          and re.fullmatch(r'yes,? I approve (?:this|the) (?:cart|basket|order)[.!] (?:go ahead and |please )?place (?:the|this) order[.!]?',text,re.I)):continue
         match=re.fullmatch(r'For (.+), I require (.+) exactly "([^"\n]+)"[.!]?',text,re.I)
         if not (match and terms.get(match[1].casefold())==(match[2],match[3].strip().casefold(),True) or re.fullmatch(r'(?:I have )?no (?:other |more )?preferences[.!]?(?: follow my original requirements[.!]?)?|ask for approval once the basket is ready[.!]?|please check my requested preference first[.!]?',text,re.I)):return
+        if match and len(terms)==1:learned=match[2]
       elif name in (detail,self.pair_tool):
         for row in obs.get('listings_set',[obs]):
           if not isinstance(row,dict) or not (i:=row.get('id')) or known.setdefault(i,row)!=row:return
@@ -12860,14 +12865,20 @@ class Ending:
     def evidence(final=False):
       def amount(x):return int(x) if type(x)==float and x.is_integer() else x if type(x)==int else None
       return _dump([self.request,self.version,self.money,self.budget,self.charges,terms if final and self.env.grouped and not self.field_terms() else self.field_terms(),
-      [[self.named_rows.get(i),amount(self.rows[i].get('price')),*[self.rows[i].get(k) for k in ('facts','aisle_name','stock_ok','brand')]] for i in chosen]])
+      [[self.named_rows.get(i),amount(self.rows[i].get('price')),re.sub(r'(?<=[a-z]{3})\.$','',s.strip()) if type(s:=self.rows[i].get('about_text'))==str else s,*[self.rows[i].get(k) for k in ('facts','aisle_name','stock_ok','brand','id','variant','currency')]] for i in chosen]])
     proof=evidence()
     for i,n in ([] if self.cart_lines else sorted(chosen.items())):
       if evidence()!=proof or not self.rescue_room(4+int(approval)) or self.stopped():return
       reply=self.rescue_receipt(self.cart_tool,dict(article=i,count_needed=n,verb_type='plus'))
       if not reply or reply!={'id':i,'qty':n} or type(reply['qty'])!=int or self.cart_lines.get(i)!=n:return
     if evidence()!=proof:return
-    data=self.rescue_receipt(self.roles['cart_view'],{})
+    def checked(tool,args):
+      self.verify_receipt=lambda:evidence()==proof
+      try:
+        reply=self.rescue_receipt(tool,args)
+        if self.verify_receipt is True:return reply
+      finally:del self.verify_receipt
+    data=checked(self.roles['cart_view'],{})
     if evidence()!=proof or not data or set(data)!={'lines_lines','grand_total_cost'}:return
     lines=data['lines_lines']
     if (type(data['grand_total_cost'])!=int or data['grand_total_cost']!=total or len(lines)!=len(chosen)
@@ -12880,13 +12891,8 @@ class Ending:
       args=self.message_args(f'The basket totals {total} US cents. May I place this order?')
       if not args or not self.rescue_room(3) or self.stopped():return
       self.gate_stage='order'
-      self.verify_receipt=lambda:evidence()==proof
-      try:
-        answer=self.rescue_receipt(self.ask_tool,args)
-        if self.verify_receipt is not True:return
-      finally:
-        del self.verify_receipt
-        self.gate_stage=''
+      try:answer=checked(self.ask_tool,args)
+      finally:self.gate_stage=''
       if (not isinstance(answer,dict) or len(answer)!=1 or self.consent!=stamp or not set(answer)<={'answer','response','value','reply'}
       or not isinstance(self.last_message,str) or not re.fullmatch(r'yes(?:,? I approve(?: this basket| the order)?)?[.!]?(?: go ahead and place the order[.!]?)?',self.last_message.strip(),re.I)
       or self.field_halt(self.last_message)):return
