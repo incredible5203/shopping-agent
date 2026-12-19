@@ -1,10 +1,10 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v19](agent_v19.py) on 2026-12-19.** [Record](agent_v19.json) · [Verification](analysis/v19/README.md) · No paid evaluation or submission for v19. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
+**Frozen at [v20](agent_v20.py) on 2026-12-19.** [Record](agent_v20.json) · [Verification](analysis/v20/README.md) · No paid evaluation or submission for v20. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
 **[V20 cross-world decision](update-plan-agent-v20-Codex-2026-12-19.md)** · [Reproduction and limits](analysis/v20-plan/README.md) · [21 worlds](analysis/v20-plan/worlds20.json) · [1,298 paired answer outcomes](analysis/v20-plan/answers.csv) · [1,147 store comparisons](analysis/v20-plan/endings.csv)
 
-The plan selects separate discovery and checkout checks, linked customer answers, verified two-product orders and current offer and fee checks. Cross-category attribute ownership, partial reservations and some paid reads remain unresolved. V19 stays frozen. V20 has no build, paid evaluation or submission.
+The plan selects separate discovery and checkout checks, linked customer answers, verified two-product orders and current offer and fee checks. Cross-category attribute ownership, partial reservations and some paid reads remain unresolved. The [v20 build](analysis/v20/README.md) implements the selected trial byte for byte.
 
 **[V19 decision after race 58](update-plan-agent-v19-after-race58-Codex-2026-12-19.md)** · [Reproduction and limits](analysis/v19-race58/README.md) · [96 paired store runs](analysis/v19-race58/endings.csv) · [45 offline alternatives](analysis/v19-race58/summary.json) · [78 additional price and interface cases](analysis/v19/results/prices.json.xz)
 
@@ -45,6 +45,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v17](agent_v17.py) · 2026-12-19 | `073b9812b4b9fe10a2dd3b38b8936e17a4edbdcf` · no added identity | 889,346 · `ff38db878c13901dacbebf9e331b0a41c18db37cb1a0540673a670ece3dc7456` | [Record](agent_v17.json) · [build](analysis/v17/gates.json) · [comparison](analysis/v17/audit.json) · [offline checks](analysis/v17/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 | [v18](agent_v18.py) · 2026-12-19 | `81be3025b3c0bc15ceb061d7b042724e54750a1e` · no added identity | 894,177 · `2320605e06ba780c5973c0854fb6ee658b9f10753edcb4106da8449649ee57bc` | [Record](agent_v18.json) · [build](analysis/v18/gates.json) · [comparison](analysis/v18/audit.json) · [offline checks](analysis/v18/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 | [v19](agent_v19.py) · 2026-12-19 | `a53939bddff9e40a0203a7833e59640dc55eae00` · no added identity | 899,909 · `19c7d990e30505a47a127eb604d1e476ee7ceb2b67cb4551ac0e21adc50f3508` | [Record](agent_v19.json) · [build](analysis/v19/gates.json) · [comparison](analysis/v19/audit.json) · [offline checks](analysis/v19/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
+| [v20](agent_v20.py) · 2026-12-19 | `3b0403b57ff035edecc1d385ca60cea264a85717` · no added identity | 899,676 · `7c1d03563733da412fee6e7d46b5b5556751b982de35bcd2534dbeaeaae7bf5e` | [Record](agent_v20.json) · [build](analysis/v20/gates.json) · [comparison](analysis/v20/audit.json) · [offline checks](analysis/v20/agent-tests.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -378,3 +379,9 @@ The deferred proposal would preserve the property named in a short answer, the f
 [Version](agent_v19.py) · [Manifest](agent_v19.json) · [Build and verification](analysis/v19/README.md) · [Decision](update-plan-agent-v19-after-race58-Codex-2026-12-19.md)
 
 The same 96 offline stores now produce 25 purchases, 61 refusals and ten open cases. All 22 previously completed cases keep their histories. The 64 additional endings include 48 refusals. Completion alone cannot establish task success. A second driver exposed a stale 36 EUR approval followed by an attempted purchase at 39 EUR. V19 stops this attempt on all three interfaces, preserves the tested lower and reserved prices, and can also decline an affordable increase. The legacy sold-out case with no time to refresh remains open. Jasmine remains on v14.
+
+## V20 freeze · 19 December 2026
+
+[Version](agent_v20.py) · [Manifest](agent_v20.json) · [Build and verification](analysis/v20/README.md) · [Decision](update-plan-agent-v20-Codex-2026-12-19.md)
+
+V20 uses separate evidence for finding groups and checking a cart. It binds short replies to the property asked about, retains two explicitly named products, and checks current offers and disclosed lookup costs. In the 1,298 paired answer cases, correct endings increase from 1,030 to 1,123 and wrong payments fall from 47 to five. Wrong attempts on the same shelf fall from 12 to zero in 54 cases. The 54 cross-shelf cases retain three wrong attempts. All 54 verification groups matched on the working file and the distribution. These are offline checks. The submitted jasmine version remains v14.
