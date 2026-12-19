@@ -563,3 +563,7 @@ The [version record](agent_v39.json) pins build `6115d9f82aef4c27a4a5415a3aa2a78
 ## December 19 · v40 plan
 
 The [decision and function map](update-plan-agent-v40-2026-12-19.md), [experiment index](analysis/v40-plan/README.md), [replay](analysis/v40-plan/replay.md) and [verified evidence](analysis/v40-plan/out/verified.json) follow v39 freeze `d258227500343cba40a3a4bae612830eec89104f`. The selected disposable trial restores six observer-path purchases while preserving the original 37 direct recoveries. Broken receipts stop safely but can leave an open transaction. Nonempty-cart replacement remains a separate experiment. V39 remains frozen. Release, paid evaluation and submission remain on hold.
+
+## December 19 · v40 implementation
+
+The [v40 decision](update-plan-agent-v40-2026-12-19.md) binds empty-cart recovery to current product evidence, exact ownership, approval and step continuity. [Physical checks](analysis/v40-build/README.md) on both 899,912-byte files preserve 283 original correct orders, 88 justified refusals and 31 previous recoveries. Six further orders complete on supplied actions through the ordinary observer. The [manifest](analysis/v40-build/out/verified.json) and [replay](analysis/v40-build/replay.md) record the limits. Three previously ending malformed cases stay open under the stricter sequence check. Release remains on hold.
