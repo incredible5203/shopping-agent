@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [U50 implementation](build-log-agent-v49-Codex.md)
+matches the selected v49 trial. The [installed comparison](analysis/v49-build/README.md)
+retains 240 authorized orders and moves from 312 to 504 clean histories in
+624 new local cases. Unauthorized charges and edits remain. No paid run or
+change to the submitted v48 is part of this implementation.
+
 **December 18, 2026.** The [review of submitted v48](analysis/v49-plan/review-agent-v48-Codex.md)
 traces lost buyer restrictions, cancellation, price terms and incomplete orders.
 The [v49 development plan](update-plan-agent-v49-Codex-2026-12-18.md)
