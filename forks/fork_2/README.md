@@ -10,6 +10,11 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v60 implementation](build-log-agent-v60-Codex.md)
+honors direct payment refusals following a completed order total notice.
+The [new bakery store](analysis/v60-build/README.md) gains 36 correct decisions
+in 168 histories while retaining all 58 legal purchases.
+
 **December 19, 2026.** The [v59 review](analysis/v60-plan/review-agent-v59-Codex.md)
 traces separate errors after a total notice and a changed bill. The
 [v60 decision](update-plan-agent-v60-Codex-2026-12-19.md) extends refusal handling

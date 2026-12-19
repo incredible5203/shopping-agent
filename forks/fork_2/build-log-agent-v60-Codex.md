@@ -1,0 +1,11 @@
+# fork_2 v60 implementation
+
+December 19, 2026 in Berlin · [Decision](update-plan-agent-v60-Codex-2026-12-19.md) · [Independent results](analysis/v60-build/README.md) · [Verification](analysis/v60-build/audit-Codex.json)
+
+U61 implements the selected NE program at `dd98335db05052638c69e07664655d2e89f2f122`. Source and distribution contain 899,001 bytes with SHA-256 `a86a2ca20ca0ad947b711135d43070d5871153de70eeb2eba72c74c736c0c91a`. There are 998 available bytes below 900,000. A reversible layout change saves 1,300 spaces on 745 lines and the functional change uses 335 bytes. The formatting control checks the reconstructed file, token content, syntax, executable instructions and line mappings. All 1,279 original definition signatures remain.
+
+1. [CartGate.after_total](agent_v60.py#L11481) requires two unconditional order procedures of one message each, exactly two allowed and used contacts, one active approval and a successful price disclosure matching the local basket, amount and unit. It checks the notice subset through `total_done`. Both declaration orders work.
+2. [CartGate.reply_holds](agent_v60.py#L11484) extends the previous full-string payment veto to this case while retaining its guards on existing restrictions. It adds no grant and leaves the single-procedure branch in place.
+3. [Interview.note_reply](agent_v60.py#L8932) uses the same predicate when recording a refusal following a delivered approval question. The existing permission reset and basket record remain authoritative. [Loom.turns](agent_v60.py#L15868) and [Ending.quiet](agent_v60.py#L14094) retain their action, queue and schema checks without a change to the terminal code.
+
+The [bakery store](analysis/v60-build/bakery-Codex.json) gains 36 of 168 histories while preserving 58 legal purchases. Separate checks reproduce the [prior store comparisons](analysis/v60-plan/README.md). A current local quote can still be stale at the store. A third contact or an inactive conditional step can also leave a refusal uncovered. Keep the release block in place. If either new use regresses, restore both uses and remove the helper together. Restore v59 in full if the layout control fails. No external inference, submission or live race was run.
