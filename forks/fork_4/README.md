@@ -613,3 +613,7 @@ The [v43 decision](update-plan-agent-v43-2026-12-19.md) selects KVF to bind the 
 ## December 19 · v43 freeze
 
 The [version record](agent_v43.json) pins build `f320ba2be21e126312bf9b92404dca308567ff3b`. The [second gate](dist/gate-v43.json) passed against 463 peers. SHA-256 `c61d9311a526b0958fa42892183fb848e004c06675e46392a6674d06cc2162ad` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
+
+## December 19 · v44 plan
+
+The [v44 decision](update-plan-agent-v44-2026-12-19.md) selects NZ for a narrow numeric comparison and purchase-time invalidation of changed approval. On [495 cases](analysis/v44-plan/out/review-NZ.json) it restores 15 valid orders and stops 45 changed orders. [Verification](analysis/v44-plan/out/verified.json) preserves all 146 retained families and both historical observers. The [diagnostic study](analysis/v44-plan/README.md) records the remaining replay, quotation, recovery and budget risks. The [540 ordinary histories](analysis/v44-plan/out/coverage.json) still have 123 unresolved outcomes. The working version remains frozen v43. Hold release.
