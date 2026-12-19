@@ -1,10 +1,10 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v18](agent_v18.py) on 2026-12-19.** [Record](agent_v18.json) · [Verification](analysis/v18/README.md) · No paid evaluation or submission for v18. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
+**Frozen at [v19](agent_v19.py) on 2026-12-19.** [Record](agent_v19.json) · [Verification](analysis/v19/README.md) · No paid evaluation or submission for v19. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
-**[Current v19 plan after race 58](update-plan-agent-v19-after-race58-Codex-2026-12-19.md)** · [Reproduction and limits](analysis/v19-race58/README.md) · [96 paired store runs](analysis/v19-race58/endings.csv) · [45 offline alternatives](analysis/v19-race58/summary.json)
+**[V19 decision after race 58](update-plan-agent-v19-after-race58-Codex-2026-12-19.md)** · [Reproduction and limits](analysis/v19-race58/README.md) · [96 paired store runs](analysis/v19-race58/endings.csv) · [45 offline alternatives](analysis/v19-race58/summary.json) · [78 additional price and interface cases](analysis/v19/results/prices.json.xz)
 
-The next implementation will address terminal recognition, basket verification, money units and withdrawal after a notice. The earlier answer proposal is deferred. This decision leaves v18 frozen and jasmine on v14.
+V19 checks how each store completes or declines a purchase, verifies the basket and fees, and respects a withdrawal after a total notice. An additional guard blocks a detected increase on an unreserved item. The earlier answer proposal remains deferred.
 
 | Provenance | Record |
 | --- | --- |
@@ -40,6 +40,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v16](agent_v16.py) · 2026-12-19 | `28a7ba5d0717661822349517b7f18659ab56a925` · no added identity | 883,132 · `3226de57fcfb47bd871d93b21b5a0cbe333df6eb33336beb6483057fb62f1d76` | [Record](agent_v16.json) · [build](analysis/v16/gates.json) · [comparison](analysis/v16/audit.json) · [offline checks](analysis/v16/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 | [v17](agent_v17.py) · 2026-12-19 | `073b9812b4b9fe10a2dd3b38b8936e17a4edbdcf` · no added identity | 889,346 · `ff38db878c13901dacbebf9e331b0a41c18db37cb1a0540673a670ece3dc7456` | [Record](agent_v17.json) · [build](analysis/v17/gates.json) · [comparison](analysis/v17/audit.json) · [offline checks](analysis/v17/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 | [v18](agent_v18.py) · 2026-12-19 | `81be3025b3c0bc15ceb061d7b042724e54750a1e` · no added identity | 894,177 · `2320605e06ba780c5973c0854fb6ee658b9f10753edcb4106da8449649ee57bc` | [Record](agent_v18.json) · [build](analysis/v18/gates.json) · [comparison](analysis/v18/audit.json) · [offline checks](analysis/v18/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
+| [v19](agent_v19.py) · 2026-12-19 | `a53939bddff9e40a0203a7833e59640dc55eae00` · no added identity | 899,909 · `19c7d990e30505a47a127eb604d1e476ee7ceb2b67cb4551ac0e21adc50f3508` | [Record](agent_v19.json) · [build](analysis/v19/gates.json) · [comparison](analysis/v19/audit.json) · [offline checks](analysis/v19/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -367,3 +368,9 @@ V18 binds short answers to the question, checks polite and numbered responses in
 [Decision and rollback](update-plan-agent-v19-Codex-2026-12-19.md) · [Evidence and reproduction](analysis/v19-plan/README.md) · [1,270 paired records](analysis/v19-plan/effects.csv) · [Results and hashes](analysis/v19-plan/summary.json) · [Verifier](analysis/v19-plan/verify19.py)
 
 The deferred proposal would preserve the property named in a short answer, the full two-word value and two explicit alternatives on both candidate paths. Correct endings rise from 1,017 to 1,097 in repeated offline comparisons. Wrong payments fall from 42 to five and misses from 211 to 168. Eighteen previously empty carts now hold unpaid lines. A separate 28-case confirmation improves from 13 to 26 correct. A broader seller veto loses 94 credited orders in a historical comparison with an injected condition. A bare-exclusion trial accepts missing-value markers. Both changes are excluded. The working release remains v18. No paid evaluation or submission was performed.
+
+## V19 freeze · 19 December 2026
+
+[Version](agent_v19.py) · [Manifest](agent_v19.json) · [Build and verification](analysis/v19/README.md) · [Decision](update-plan-agent-v19-after-race58-Codex-2026-12-19.md)
+
+The same 96 offline stores now produce 25 purchases, 61 refusals and ten open cases. All 22 previously completed cases keep their histories. The 64 additional endings include 48 refusals. Completion alone cannot establish task success. A second driver exposed a stale 36 EUR approval followed by an attempted purchase at 39 EUR. V19 stops this attempt on all three interfaces, preserves the tested lower and reserved prices, and can also decline an affordable increase. The legacy sold-out case with no time to refresh remains open. Jasmine remains on v14.
