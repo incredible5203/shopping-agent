@@ -8,6 +8,11 @@ downloaded source, metadata, checksums and competition analyses belong in
 After each Codex task that changes this repository, verify and commit the
 task's changes. Leave unrelated work from other sessions untouched.
 
+Every miner family must investigate weaknesses and dependencies across
+single, mixed and complex worlds and different product, request and race
+formats. Follow the [world and task coverage rules](#plan-every-update-across-worlds-and-task-formats)
+and verify regressions by format before finalizing each update plan.
+
 The miner must initially inspect a few relevant products and infer the nature
 of the simulated store from those observations. Use that provisional profile
 to steer search, product inspection, question selection and comparison. Keep
@@ -1247,9 +1252,48 @@ any later agent. Only the user can change them. Wesley relayed them in
 - Regression tests built from analysed cases may stay, as guards against the
   fault returning. They are never the acceptance target of a change.
 
+### Plan every update across worlds and task formats
+
+The user's December 19, 2026 instruction applies to every existing and future
+miner family and fork, including corrective and follow-up updates. Each agent
+must handle different worlds and formats within the same race. Start with
+this requirement when looking for weaknesses and tracing dependencies.
+
+1. **Map coverage before diagnosing failures.** Record the relevant variations
+   on separate axes. Include single-world and mixed-world races, simple and
+   complex worlds, homogeneous and mixed inventories, and changes in the mix
+   or order of tasks. Distinguish what the store offers from what the shopper
+   requests. Vary product types, units, packs, variants, attributes, linked
+   items, request lines and quantities. Include different tool schemas,
+   hidden or revised requirements, approvals, fees, budgets and ending duties.
+   A single item can still require a complex procedure.
+2. **Trace each weakness across those variations.** Compare failures with
+   successes that use the same path. Where possible vary one factor at a
+   time, then combine factors to expose interactions. Identify the first
+   wrong decision, its evidence, the functions that produce and consume it,
+   shared state, and downstream effects through recovery and termination.
+   Distinguish a shared cause from similar symptoms with different causes.
+   Record confounded factors and competing explanations.
+3. **Choose scope by mechanism.** Explain which problems can be fixed together,
+   which need independent trials and why. For each proposal identify the
+   capabilities and formats at risk, the behavior to preserve and the
+   smallest rollback. Base adaptation on observed evidence and the supplied
+   contract. Keep mixed and unknown cases viable. Never key a fix to a race,
+   world, task or product identifier.
+4. **Show the evidence in every plan.** Link a coverage table or equivalent
+   record of the tested combinations, baseline and trial outcomes, gains,
+   losses and remaining gaps. Include representative single, mixed and
+   complex cases, unfamiliar products or interfaces, and combinations that
+   stress shared paths. When state can persist, compare isolated and
+   interleaved runs for carryover. Report qualifying and main-race evidence
+   separately. Identify untested formats, their risks and the next checks.
+   Limit conclusions to the tested scope. An aggregate improvement cannot
+   excuse a regression in an individual world or format.
+
 ### Test for regressions before finalizing every update plan (user, December 17, 2026)
 
-Apply this to each future agent update plan, including follow-up plans.
+Apply these checks to the [coverage and dependencies](#plan-every-update-across-worlds-and-task-formats)
+identified in each plan, including follow-up plans.
 
 1. Pin the working and frozen controls. Record the observed failure, its
    earliest demonstrated cause and a competing explanation. Trace the same

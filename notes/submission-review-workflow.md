@@ -17,6 +17,10 @@ work records, code and commit messages are in English.
 3. The user owns and finalizes the consolidated update plan. The assistant
    supports evidence assessment, proposed changes and documentation; a reviewer
    recommendation or a result alone does not become an approved implementation.
+   For every family, apply the [world and task coverage rules](../AGENTS.md#plan-every-update-across-worlds-and-task-formats)
+   from the initial investigation through the [regression review](../AGENTS.md#test-for-regressions-before-finalizing-every-update-plan-user-december-17-2026).
+   Check the plan's evidence for shared and separate causes, dependencies,
+   regressions and untested formats before deciding its scope.
 4. The designated implementer implements the user's finalized plan, then
    builds and validates the resulting exact bytes. Anthony held this role
    through the R17 build. From the R18 build on, Wesley holds it
