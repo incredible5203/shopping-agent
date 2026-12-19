@@ -2747,7 +2747,7 @@ class Request:
     for entry in _items(brief.get('process')):
       if isinstance(entry, dict) and str(entry.get('step') or '').strip():
         when=str(entry.get('when') or '').strip().lower()
-        self.process.append({'step': str(entry['step']).strip(), 'when': when if when in ('choose', 'order', 'end') else 'order', 'messages': max(0, _count(entry.get('messages')) or 0), 'reply': self.step_needs_reply(str(entry['step']))})
+        self.process.append({'step': str(entry['step']).strip(), 'when': when if when in ('choose', 'order', 'end') else 'order', 'messages': max(0, _count(entry.get('messages')) or 0), 'reply': self.step_needs_reply(str(entry['step'])) or when=='end' and entry.get('reply',False) is not False})
 
     if not self.approval_due() and (self.needs_consent or not self.no_permission and re.search(r'\b(?:get|obtain|require|ask for|wait for|need) (?:my |the shopper.s )?(?:explicit )?(?:approval|consent|permission)\b',self.request,re.I)):
       self.process.append(dict(step='Get permission to order.',when='order',messages=1,reply=True))
@@ -5023,7 +5023,7 @@ class SearchDepth:
       return ''
     return self.tell_deep_pages(got, name, wanting)
 
-  def page_texts(self, got, name, wanting):
+  def page_texts(self, got, name, wanting, reason, allow_empty=False):
     texts=[]
     for call, seen in got:
       self.paged_obs.append(seen)
@@ -5032,11 +5032,13 @@ class SearchDepth:
       page=self.paging(name, seen)
       texts.append(f"{(page[2] if page else 'page')}={_dump(call.get(page[2]) if page else None)}: {shown_text}")
     which=', '.join(str(n) for n in wanting)
-    return texts,which
+    if not texts and not allow_empty:
+      return ''
+    header=reason.format(items=which,tries=NARROW_TRIES)
+    return f'\n[Aura read the next pages of this search itself, one step a page: {header}]\n' + '\n'.join(texts)
 
   def tell_deep_pages(self, got, name, wanting):
-    texts,which=self.page_texts(got,name,wanting)
-    return f'\n[Aura read the next pages of this search itself, one step a page: no listing shown yet meets the stated rules of item(s) {which}]\n' + '\n'.join(texts)
+    return self.page_texts(got,name,wanting,'no listing shown yet meets the stated rules of item(s) {items}',allow_empty=True)
 
   def deep_several(self,name:str,args:Row,observation:Any)->str:
     if self.one_mode or name not in self.shapes or self.query_words(name, args) < 2 or self.left() > self.step:
@@ -5057,8 +5059,7 @@ class SearchDepth:
     return wanting
 
   def tell_narrow_pages(self, got, name, wanting):
-    texts,which=self.page_texts(got,name,wanting)
-    return f'\n[Aura read the next pages of this search itself, one step a page: item(s) {which} searched {NARROW_TRIES} times or more with no cart line yet]\n' + '\n'.join(texts) if texts else ''
+    return self.page_texts(got,name,wanting,'item(s) {items} searched {tries} times or more with no cart line yet')
 
   def searched_for(self,number:int)->int:
     plan=self.value_template()
@@ -5087,8 +5088,7 @@ class SearchDepth:
     return self.tell_changed_pages(got, name, wanting)
 
   def tell_changed_pages(self, got, name, wanting):
-    texts,which=self.page_texts(got,name,wanting)
-    return f'\n[Aura read the next pages of this search itself, one step a page: the budget was cut, and no listing shown yet meets the stated rules of item(s) {which} inside it]\n' + '\n'.join(texts) if texts else ''
+    return self.page_texts(got,name,wanting,'the budget was cut, and no listing shown yet meets the stated rules of item(s) {items} inside it')
 
   def change_cut(self)->bool:
     first, now=self.brief.get('budget'), self.budget
@@ -17740,7 +17740,7 @@ class HrCore:
         and self.msg_used==sum(k=='send' and s!='end' for _,k,s in self.duty_lines.values())
         and not any(r[3]==self.buy_tool for r in self.step_rows) and self.left()>1
         and (args:=self.message_args('I cannot place the order.'))
-        and (_says(args,'I cannot place the order.') or (args:=self.message_args('No order')) and _says(args,'No order'))):
+        and (_strings(args)[:1]==['I cannot place the order.'] or (args:=self.message_args('No order')) and _strings(args)[:1]==['No order'])):
       key=self.order_key()
       old=self.env.count
       data=self.act(self.ask_tool,args)
