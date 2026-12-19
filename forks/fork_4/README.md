@@ -626,3 +626,7 @@ The [v44 decision](update-plan-agent-v44-2026-12-19.md) selects NZ for a narrow 
 ## December 19 · v44 freeze
 
 The [version record](agent_v44.json) pins build `0fee00cd7f119ab47c411b4209dd98664e80d2ea`. The [second gate](dist/gate-v44.json) passed against 464 peers. SHA-256 `914fb1d33dcb86a03cc89b90cb57a539fc7d5f39ec046313e5d0c6c7dad04152` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
+
+## December 19 · v45 plan
+
+The [v45 decision](update-plan-agent-v45-2026-12-19.md) selects AIKFJ in disposable trials. Protect listing identity and the new price-question path, and withhold a narrow class of unsupported fee statements. [Evidence](analysis/v45-plan/README.md) preserves the failed alternatives, 123 unresolved histories and the first-edit comparison. All production files remain frozen at v44. Release stays on hold.
