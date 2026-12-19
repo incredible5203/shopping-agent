@@ -1,0 +1,12 @@
+# Questions for the v67 review
+
+December 19, 2026 in Berlin · [Coverage and trials](README.md) · [Frozen control](../../freeze-agent-v67-Codex-2026-12-19.md)
+
+Vary the shelf and the requested basket separately. Compare one and several lines, repeated units, mixed sellers, linked goods, mandatory evidence and waivers, verified and pending carts, early and late stock or fee revisions, deadlines, direct and shared endings and delivery conditions. Alternate shops within one loaded agent. Report the task-level effects of each intervention including existing successes, attempts, edits, corrected instructions, messages and receipts. Avoid inference about the frequency of a deliberate construction in live races.
+
+## Before selecting a rule
+
+1. A question about delivery after cancellation may be an information request or an agreed signal for staging. Recover both sides by varying only the prior agreement, which turn carried it, the price-event flag, prefilled cart, dispatch path, a later confirmation and a new order. Compare a broad stop, reuse of the early event branch and a history-limited stop. Test similar meanings with new words. A new missed preparation, silent write, loss of a valid purchase or unapproved restart excludes the trial.
+2. A buyer can include a delay with a positive opening. Distinguish that reply from a different payment method, explicit renewal, buyer-defined approval codes, quotations and a weaker contact-only rule. Test whether a time-limited refusal can share the narrowly scoped payment branch. Preserve any earlier term, earlier hold and the ability to ask when a contact remains. A broad interpretation may reject a usable correction.
+3. Identify separate intervention points for partially observed speakers, competing answers, quoted totals, changed stock and fees, per-item versus basket limits, corrections to a previous term and missing compatibility evidence. Check counterexamples before allowing these to affect other functions. A final refusal cannot erase an earlier edit or charge.
+4. Pin the installed bytes, compare each candidate independently and jointly to the entire appropriate baseline and protect individual histories. Check the original comparison programs and fresh adverse cases. Include an independent issue index, traces, full regression checks and capacity accounting. Distinguish a controlled state injection from a store run. No new paid calls.

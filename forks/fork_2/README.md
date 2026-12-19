@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v67 review](analysis/v68-plan/review-agent-v67-Codex.md)
+and [v68 decision](update-plan-agent-v68-Codex-2026-12-19.md) preserve cancellation
+during a delivery inquiry and honor a delayed-payment veto.
+[Offline comparisons](analysis/v68-plan/README.md) show 113 fewer prohibited
+purchases in 4,941 store visits and 16 fewer edits in 1,388 controlled
+conversations. Four additional simulated requests occur in a separate
+combined test. Frozen v67 stays installed for evaluation. Submission remains blocked.
+
 **December 19, 2026.** [Frozen v67](freeze-agent-v67-Codex-2026-12-19.md)
 matches the selected trial and both physical sources at 899,959 bytes.
 All 49 current checks pass. The comparison covers 105 peers and 354 public
