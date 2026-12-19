@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v60 review](analysis/v61-plan/review-agent-v60-Codex.md)
+shows how an optional contact or inactive notice can conceal a buyer veto.
+The [v61 decision](update-plan-agent-v61-Codex-2026-12-19.md) covers those
+refusals. [Controlled comparisons](analysis/v61-plan/README.md) recover six
+bakery and 28 ceramic decisions. The new price reader and automatic retry
+remain excluded. The working version remains frozen v60 for evaluation.
+
 **December 19, 2026.** [Frozen v60](freeze-agent-v60-Codex-2026-12-19.md)
 has 899,001 bytes. Its release check blocks submission while some changed
 prices, payment refusals and cart restrictions remain unresolved.

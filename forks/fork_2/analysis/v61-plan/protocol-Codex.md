@@ -1,0 +1,10 @@
+# Study design for the fork_2 v60 review
+
+December 19, 2026 in Berlin. Pin the [v60 evaluation freeze](../../freeze-agent-v60-Codex-2026-12-19.md) and its full history before selecting a change. Use existing decisions and failures as discovery data. Require a second set of inputs and an adverse alternative.
+
+| Variation | Evidence to collect | Rejection criteria |
+|---|---|---|
+| One world, mixed tasks, multiple categories, single and multiple lines | Bakery, art, outdoor and bookbinding orders, an independent inventory, reused IDs, changed order, packs, units, different request sizes, linked goods, hidden lines, ordinary and abbreviated scripts. | Loss of an earlier legal purchase, a new unauthorized edit, a missing line, an unsupported reason or evidence leaking between orders. |
+| Price disclosure | One approval, two unconditional duties, extra contacts, inactive, active and failed conditional notices. Vary declaration order, used and remaining slots, earlier optional question, wrong cart, unit, fee, third party, quoted text and correction. | Added grant, changed protected result, early end with work remaining, new message or new resource cost for a protected decision. Compare recognition and terminal handling separately and together. |
+| Bill change | An increase at notice or approval, valid increase inside a higher cap, decrease, stale number, foreign estimate, incomplete view and no time for another read. Test the same observation with opposite true bills. | Conflating a message with an authoritative receipt, losing a legal order, new unauthorized payment, exceeding any limit or consuming the last required step. Distinguish the price of an extra read from a free observation. |
+| General preservation | Compare the first changed state and actual terminal calls. Retain all keyed failures, estimates, action counts, historical disagreements and recorded replay divergences. Stop transcript reuse at the first changed request. | An aggregate gain cannot excuse any loss within a store or procedure. Isolate causes and roll back only the failing change. A passing scripted result cannot predict paid performance. |
