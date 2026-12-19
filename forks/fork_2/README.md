@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [U55 implementation](build-log-agent-v54-Codex.md)
+checks opening payment reservations and stops an exhausted local denial.
+[The independent garden shop](analysis/v54-build/README.md) kept all 90
+authorized purchases and prevented 80 prohibited charges. Cart and payment
+failures still block submission.
+
 **December 19, 2026.** The [v53 review](analysis/v54-plan/review-agent-v53-Codex.md)
 and [v54 decision](update-plan-agent-v54-Codex-2026-12-19.md) select a narrow
 opening payment restriction and its stopping rule for development. The

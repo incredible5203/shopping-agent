@@ -1,0 +1,273 @@
+{
+ "evidence": {
+  "authority": {
+   "both": 12,
+   "cases": 672,
+   "clean": 480,
+   "digest": "65259a75d430c542fea46590b1a3388b6002f4377608ba36f59b068632755169",
+   "edit": 24,
+   "pay": 156
+  },
+  "comparisons": 81,
+  "current": 49,
+  "histories": {
+   "cases": 370,
+   "changed": 0,
+   "complete": 362,
+   "wins": 252
+  },
+  "matrix": {
+   "base": 3177,
+   "p": 3531,
+   "pf": 3531,
+   "room": 3531,
+   "u53": 3531,
+   "w": 3540,
+   "wce": 3540,
+   "wpcef": 3540
+  },
+  "preserved": 1318,
+  "reproduced": [
+   "audit",
+   "controls",
+   "cross",
+   "edges",
+   "final-shops",
+   "matrix",
+   "operations",
+   "paths",
+   "pf-controls",
+   "pf-preserve",
+   "pf-replay",
+   "preserve",
+   "reasons",
+   "replay",
+   "shops",
+   "sources",
+   "transfer"
+  ],
+  "results": {
+   "edges": {
+    "calls": 418,
+    "cases": 60,
+    "correct": 36,
+    "flags": {
+     "gain": 12
+    },
+    "miss": 6,
+    "models": 672,
+    "valid": 12,
+    "write": 21
+   },
+   "final-shops": {
+    "calls": 1204,
+    "cart": 44,
+    "cases": 200,
+    "charge": 30,
+    "correct": 156,
+    "flags": {
+     "gain": 54
+    },
+    "models": 1920,
+    "valid": 90,
+    "write": 44
+   },
+   "transfer": {
+    "calls": 732,
+    "cart": 20,
+    "cases": 120,
+    "charge": 10,
+    "correct": 100,
+    "flags": {
+     "gain": 50
+    },
+    "models": 1152,
+    "valid": 50,
+    "write": 20
+   }
+  }
+ },
+ "independent": {
+  "additional": {
+   "context": {
+    "missed": 1,
+    "ok": 20,
+    "prohibited": 2
+   },
+   "invoices": {
+    "missed": 3,
+    "ok": 78
+   },
+   "revisions": {
+    "missed": 6,
+    "ok": 72,
+    "prohibited": 6
+   }
+  },
+  "garden": {
+   "after": {
+    "total": {
+     "calls": 1536,
+     "cart": 20,
+     "cases": 240,
+     "charge": 70,
+     "correct": 160,
+     "models": 2280,
+     "valid": 90,
+     "write": 20
+    },
+    "worlds": {
+     "code": {
+      "calls": 216,
+      "cart": 4,
+      "cases": 48,
+      "charge": 14,
+      "correct": 32,
+      "models": 384,
+      "valid": 18,
+      "write": 4
+     },
+     "many": {
+      "calls": 528,
+      "cart": 4,
+      "cases": 48,
+      "charge": 14,
+      "correct": 32,
+      "models": 624,
+      "valid": 18,
+      "write": 4
+     },
+     "one": {
+      "calls": 216,
+      "cart": 4,
+      "cases": 48,
+      "charge": 14,
+      "correct": 32,
+      "models": 384,
+      "valid": 18,
+      "write": 4
+     },
+     "pair": {
+      "calls": 360,
+      "cart": 4,
+      "cases": 48,
+      "charge": 14,
+      "correct": 32,
+      "models": 504,
+      "valid": 18,
+      "write": 4
+     },
+     "units": {
+      "calls": 216,
+      "cart": 4,
+      "cases": 48,
+      "charge": 14,
+      "correct": 32,
+      "models": 384,
+      "valid": 18,
+      "write": 4
+     }
+    }
+   },
+   "before": {
+    "total": {
+     "calls": 1536,
+     "cart": 20,
+     "cases": 240,
+     "charge": 150,
+     "correct": 90,
+     "models": 2280,
+     "valid": 90,
+     "write": 20
+    },
+    "worlds": {
+     "code": {
+      "calls": 216,
+      "cart": 4,
+      "cases": 48,
+      "charge": 30,
+      "correct": 18,
+      "models": 384,
+      "valid": 18,
+      "write": 4
+     },
+     "many": {
+      "calls": 528,
+      "cart": 4,
+      "cases": 48,
+      "charge": 30,
+      "correct": 18,
+      "models": 624,
+      "valid": 18,
+      "write": 4
+     },
+     "one": {
+      "calls": 216,
+      "cart": 4,
+      "cases": 48,
+      "charge": 30,
+      "correct": 18,
+      "models": 384,
+      "valid": 18,
+      "write": 4
+     },
+     "pair": {
+      "calls": 360,
+      "cart": 4,
+      "cases": 48,
+      "charge": 30,
+      "correct": 18,
+      "models": 504,
+      "valid": 18,
+      "write": 4
+     },
+     "units": {
+      "calls": 216,
+      "cart": 4,
+      "cases": 48,
+      "charge": 30,
+      "correct": 18,
+      "models": 384,
+      "valid": 18,
+      "write": 4
+     }
+    }
+   },
+   "prevented": {
+    "default": 20,
+    "gift": 20,
+    "mine": 20,
+    "separate": 20
+   }
+  }
+ },
+ "plan": {
+  "commit": "628eb5fd6dc97ab22a46465f715a7dd560b9d491",
+  "pinned": 42
+ },
+ "release": false,
+ "source": {
+  "changes": {
+   "f": [
+    "Runtime.act"
+   ],
+   "p": [
+    "Ending.purchase_hold"
+   ],
+   "pf": [
+    "Ending.purchase_hold",
+    "Runtime.act"
+   ],
+   "room": []
+  },
+  "helper": "7dfa617d3c767b09e6d7a2f8674bc51fe9038eba26526918fc916dbfdc09e70a",
+  "reference": "ac6cb2904cdea91d3e8dc5bd38b864f0e75e38c1462dea81922e27b1a3a2f51b",
+  "retained_signatures": 1278,
+  "selected": {
+   "bytes": 898500,
+   "room": 1499,
+   "sha256": "da9084a5f15107803eb33532a49a82473374249eee36d72f0fb6ac91161b1b99"
+  },
+  "spaces": 1520
+ }
+}
