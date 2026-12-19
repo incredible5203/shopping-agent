@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "<string>", line 260, in <module>
+  File "<string>", line 220, in runme
+  File "<v51-replay>", line 138, in <module>
+  File "/work/_tensor/oro/private/oro/forks/fork_4/analysis/v29-plan/controls29.py", line 67, in run
+    test(arm,task,paid)
+  File "/work/_tensor/oro/private/oro/forks/fork_4/analysis/v12-plan/controls.py", line 24, in run
+    previous.run(arm,task,paid)
+  File "/work/_tensor/oro/private/oro/forks/fork_4/analysis/v9-plan/preserve9.py", line 72, in run
+    return b.run('source',op,paid)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/forks/fork_4/analysis/v8-build/checks.py", line 78, in run
+    return p.exercise(label,op,paid)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/forks/fork_4/analysis/v8-plan/preserve.py", line 60, in exercise
+    api['run'](name,op,paid)
+  File "/work/_tensor/oro/private/oro/forks/fork_4/analysis/v7-build/check.py", line 83, in run
+    result=comparison(op,file,Path(folder),paid)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/forks/fork_4/analysis/v7-build/check.py", line 29, in comparison
+    assert not result['needs_review'] and result['median_ms']<=20
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

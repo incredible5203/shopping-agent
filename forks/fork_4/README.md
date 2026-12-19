@@ -730,3 +730,9 @@ The [version record](agent_v50.json) pins build `c80a4089bae7571e67dda042f875fe7
 [Decision, causes and safeguards](update-plan-agent-v51-2026-12-19.md) · [Evidence and reproduction](analysis/v51-plan/README.md) · [Manifest](analysis/v51-plan/out/verified.json)
 
 Select RSCY for local implementation only. The reader withholds 210 of 270 orders lacking approval in a 450-case panel, preserves 150 valid orders and retains 180 scored trajectories in the follow-up test. All 419 ordinary successes remain. Sixty unsafe outcomes persist in the concentrated panel. Keep deeper replies, replay identity, final-view ambiguity, ranking and product facts separate. Keep v50 frozen and release on hold.
+
+## December 19 · v51 implementation
+
+[Implementation and checks](analysis/v51-build/README.md) · [Verified files](analysis/v51-build/out/verified.json) · [Reproduction](analysis/v51-build/replay.md)
+
+Apply RSCY in CartGate.message_evidence. Source and distribution match the planned 899,706 bytes. The independent panel withholds 360 unauthorized orders while retaining all 510 valid purchases. There are still 405 inconsistent approvals on this panel. Ordinary results stay at 419 of 540. The build record includes the first timing failure and paired rechecks. Hold release.
