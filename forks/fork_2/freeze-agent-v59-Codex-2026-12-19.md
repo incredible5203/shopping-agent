@@ -1,0 +1,9 @@
+# fork_2 v59 freeze
+
+December 19, 2026 in Berlin · [Implementation](build-log-agent-v59-Codex.md) · [Frozen source](agent_v59.py) · [Metadata](agent_v59.json) · [Comparison](dist/gate-v59.json) · [Independent results](analysis/v59-build/README.md)
+
+**Evaluation only. Remaining unsafe purchases and edits block submission.** Source, distribution, corrected trial and version file contain the same 899,966 bytes. The SHA-256 is `18c26f49e829db492aae60e662458411b8fe289c0757f81e6eb03590558ea66a`. There are 33 bytes available below 900,000.
+
+The decision at `3c242506941bdb366b6a4a42a177a0c678695ce3` required an early approval test. The original trial caused six unsupported explanations when another optional contact remained. The implementation at `24fe1ffadbeb82b85290ab7ba2e1bd435d1c01ac` corrects both the transient marker and completion checks. The [controlled study](analysis/v59-build/early-Codex.json) and [independent art shop](analysis/v59-build/independent-Codex.json) preserve prior correct purchases. Correct decisions in the latter improved from 148 to 200 of 224. Eight charges after a price notice and sixteen after a fee change still fail.
+
+Development and the refreshed comparison each covered 91 peers. All 354 public sources were included in the [team check](analysis/v59-build/freeze-team-Codex.txt). All 49 current checks passed. The larger matrix retained 3,531 passes across 4,156 histories, with all 1,318 preservation cases unchanged. Recorded replay retained 252 wins, 362 completed histories and eight prior divergences in 370 attempts. The separate 672-dialogue study retains 132 unauthorized payments, 24 prohibited edits and 24 missed purchases. These overlapping studies do not measure race performance. No new paid evaluation, qualification, submission or live race was run.
