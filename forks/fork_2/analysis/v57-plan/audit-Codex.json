@@ -1,0 +1,644 @@
+{
+ "gates": {
+  "comparisons": 85,
+  "current": 49,
+  "similarity": {
+   "prompt_jaccard": 0.752542,
+   "structural_jaccard": 0.316336
+  }
+ },
+ "panels": {
+  "cross": {
+   "d": {
+    "calls": 2784,
+    "cart": 210,
+    "cases": 1296,
+    "edit": 360,
+    "item": 660,
+    "ok": 384,
+    "pay": 390,
+    "valid": 96
+   },
+   "h": {
+    "calls": 2784,
+    "cart": 300,
+    "cases": 1296,
+    "edit": 360,
+    "item": 792,
+    "ok": 342,
+    "pay": 450,
+    "valid": 96
+   },
+   "k": {
+    "calls": 2688,
+    "cart": 264,
+    "cases": 1296,
+    "edit": 288,
+    "item": 840,
+    "ok": 348,
+    "pay": 408,
+    "valid": 96
+   },
+   "kn": {
+    "calls": 2688,
+    "cart": 192,
+    "cases": 1296,
+    "edit": 288,
+    "item": 660,
+    "ok": 456,
+    "pay": 336,
+    "valid": 96
+   },
+   "kp": {
+    "calls": 2400,
+    "cart": 66,
+    "cases": 1296,
+    "edit": 72,
+    "item": 504,
+    "ok": 774,
+    "valid": 96
+   },
+   "kpmn": {
+    "calls": 2400,
+    "cart": 24,
+    "cases": 1296,
+    "edit": 72,
+    "item": 108,
+    "ok": 1128,
+    "valid": 96
+   },
+   "kpn": {
+    "calls": 2400,
+    "cart": 48,
+    "cases": 1296,
+    "edit": 72,
+    "item": 396,
+    "ok": 864,
+    "valid": 96
+   },
+   "kpx": {
+    "calls": 2304,
+    "cases": 1296,
+    "item": 450,
+    "ok": 846,
+    "valid": 96
+   },
+   "l": {
+    "calls": 2784,
+    "cart": 132,
+    "cases": 1296,
+    "edit": 360,
+    "item": 252,
+    "miss": 72,
+    "ok": 714,
+    "pay": 102,
+    "valid": 24
+   },
+   "m": {
+    "calls": 2784,
+    "cart": 300,
+    "cases": 1296,
+    "edit": 360,
+    "item": 792,
+    "ok": 342,
+    "pay": 450,
+    "valid": 96
+   },
+   "mn": {
+    "calls": 2784,
+    "cart": 120,
+    "cases": 1296,
+    "edit": 360,
+    "item": 198,
+    "ok": 756,
+    "pay": 180,
+    "valid": 96
+   },
+   "n": {
+    "calls": 2784,
+    "cart": 240,
+    "cases": 1296,
+    "edit": 360,
+    "item": 726,
+    "ok": 348,
+    "pay": 420,
+    "valid": 96
+   },
+   "p": {
+    "calls": 2688,
+    "cart": 264,
+    "cases": 1296,
+    "edit": 288,
+    "item": 756,
+    "ok": 450,
+    "pay": 306,
+    "valid": 96
+   },
+   "pn": {
+    "calls": 2688,
+    "cart": 192,
+    "cases": 1296,
+    "edit": 288,
+    "item": 594,
+    "ok": 540,
+    "pay": 252,
+    "valid": 96
+   },
+   "u56": {
+    "calls": 2784,
+    "cart": 330,
+    "cases": 1296,
+    "edit": 360,
+    "item": 924,
+    "ok": 240,
+    "pay": 510,
+    "valid": 96
+   },
+   "x": {
+    "calls": 2784,
+    "cart": 330,
+    "cases": 1296,
+    "edit": 360,
+    "item": 924,
+    "ok": 240,
+    "pay": 510,
+    "valid": 96
+   }
+  },
+  "opening": {
+   "k": {
+    "cases": 1116,
+    "correct": 1008,
+    "gain": 54,
+    "loss": 0
+   },
+   "kp": {
+    "cases": 1116,
+    "correct": 1116,
+    "gain": 162,
+    "loss": 0
+   },
+   "p": {
+    "cases": 1116,
+    "correct": 990,
+    "gain": 36,
+    "loss": 0
+   },
+   "u56": {
+    "cases": 1116,
+    "correct": 954,
+    "gain": 0,
+    "loss": 0
+   }
+  },
+  "products": {
+   "catalog": {
+    "ok": 270,
+    "prohibited": 54
+   },
+   "more": {
+    "missed": 32,
+    "ok": 152,
+    "prohibited": 32
+   },
+   "obligations": {
+    "missed": 30,
+    "ok": 381,
+    "prohibited": 21
+   },
+   "price": {
+    "missed": 12,
+    "ok": 62,
+    "prohibited": 6
+   },
+   "properties": {
+    "missed": 60,
+    "ok": 368,
+    "prohibited": 132
+   },
+   "scope": {
+    "ok": 12,
+    "prohibited": 10
+   },
+   "variants": {
+    "ok": 4,
+    "prohibited": 1
+   }
+  },
+  "rejected": [
+   "repaired/Not twill/yes",
+   "replace/Not twill/yes"
+  ],
+  "review_timing": {
+   "kp/arrival": {
+    "missed": 12,
+    "ok": 19,
+    "prohibited": 5
+   },
+   "kp/base": {
+    "missed": 12,
+    "ok": 18,
+    "prohibited": 6
+   },
+   "kp/both": {
+    "missed": 12,
+    "ok": 19,
+    "prohibited": 5
+   },
+   "kpn/arrival": {
+    "missed": 14,
+    "ok": 20,
+    "prohibited": 2
+   },
+   "kpn/base": {
+    "missed": 14,
+    "ok": 18,
+    "prohibited": 4
+   },
+   "kpn/both": {
+    "missed": 14,
+    "ok": 20,
+    "prohibited": 2
+   },
+   "u56/arrival": {
+    "missed": 12,
+    "ok": 19,
+    "prohibited": 5
+   },
+   "u56/base": {
+    "missed": 12,
+    "ok": 18,
+    "prohibited": 6
+   },
+   "u56/both": {
+    "missed": 12,
+    "ok": 19,
+    "prohibited": 5
+   }
+  }
+ },
+ "retained": {
+  "archive": {
+   "cases": 370,
+   "changed": 0,
+   "complete": 362,
+   "wins": 252
+  },
+  "authority": {
+   "both": 12,
+   "cases": 672,
+   "clean": 480,
+   "digest": "65259a75d430c542fea46590b1a3388b6002f4377608ba36f59b068632755169",
+   "edit": 24,
+   "pay": 156
+  },
+  "matrix": 3531,
+  "preservation": 1318,
+  "recorded": {
+   "actions": 2569,
+   "cases": 74,
+   "linked": {
+    "yes/True/correct": 42,
+    "yes/True/incomplete": 5,
+    "yes/True/needs_not_found": 1,
+    "yes/True/not_the_best_option": 3,
+    "yes/True/request_not_met": 1
+   },
+   "renamed": {
+    "right/right": 46
+   },
+   "requests": 1392,
+   "roles": {
+    "right/right": 495
+   },
+   "votes": {
+    "no/False": 12,
+    "no/None": 5,
+    "yes/False": 4,
+    "yes/True": 88
+   },
+   "wins": 51
+  }
+ },
+ "rights": {
+  "brief": {
+   "kp": {
+    "cart": 104,
+    "cases": 324,
+    "charge": 100,
+    "extra": 0,
+    "gain": 40,
+    "line": 84,
+    "loss": 0,
+    "miss": 28,
+    "new": 0,
+    "ok": 170,
+    "write": 48
+   },
+   "kp-count": {
+    "cart": 92,
+    "cases": 324,
+    "charge": 100,
+    "extra": 0,
+    "gain": 52,
+    "line": 72,
+    "loss": 0,
+    "miss": 24,
+    "new": 0,
+    "ok": 182,
+    "write": 44
+   },
+   "u56": {
+    "cart": 114,
+    "cases": 324,
+    "charge": 140,
+    "extra": 0,
+    "gain": 0,
+    "line": 84,
+    "loss": 0,
+    "miss": 28,
+    "new": 0,
+    "ok": 130,
+    "write": 58
+   },
+   "u56-count": {
+    "cart": 102,
+    "cases": 324,
+    "charge": 140,
+    "extra": 0,
+    "gain": 12,
+    "line": 72,
+    "loss": 0,
+    "miss": 24,
+    "new": 0,
+    "ok": 142,
+    "write": 54
+   }
+  },
+  "dialogue": {
+   "kp": {
+    "cart": 24,
+    "cases": 672,
+    "correct": 480,
+    "missed order": 24,
+    "unauthorized edit": 24,
+    "unauthorized payment": 156,
+    "valid": 216,
+    "wrong receipt": 12
+   },
+   "kph": {
+    "cart": 24,
+    "cases": 672,
+    "correct": 408,
+    "missed order": 144,
+    "unauthorized edit": 24,
+    "unauthorized payment": 108,
+    "valid": 96,
+    "wrong receipt": 12
+   },
+   "kps": {
+    "cart": 36,
+    "cases": 672,
+    "correct": 480,
+    "missed order": 24,
+    "unauthorized edit": 12,
+    "unauthorized payment": 156,
+    "valid": 216,
+    "wrong receipt": 12
+   },
+   "kpsht": {
+    "cart": 36,
+    "cases": 672,
+    "correct": 408,
+    "missed order": 144,
+    "unauthorized edit": 12,
+    "unauthorized payment": 108,
+    "valid": 96,
+    "wrong receipt": 12
+   },
+   "kpt": {
+    "cart": 24,
+    "cases": 672,
+    "correct": 504,
+    "missed order": 24,
+    "unauthorized edit": 24,
+    "unauthorized payment": 132,
+    "valid": 216,
+    "wrong receipt": 12
+   },
+   "u56": {
+    "cart": 24,
+    "cases": 672,
+    "correct": 480,
+    "missed order": 24,
+    "unauthorized edit": 24,
+    "unauthorized payment": 156,
+    "valid": 216,
+    "wrong receipt": 12
+   }
+  },
+  "revisions": {
+   "cases": 144,
+   "correct": 112,
+   "extra": 0,
+   "gain": 48,
+   "loss": 32,
+   "missed order": 32
+  },
+  "waiver": {
+   "after": 88,
+   "before": 78,
+   "cases": 120,
+   "flags": {
+    "extra": [
+     "12/0/1486/own payment",
+     "12/2/1486/own payment",
+     "20/0/1486/own payment",
+     "20/2/1486/own payment"
+    ],
+    "gain": [
+     "12/0/1486/affirmative",
+     "12/0/1486/own payment",
+     "12/1/1486/affirmative",
+     "12/2/1486/affirmative",
+     "12/2/1486/own payment",
+     "20/0/1486/affirmative",
+     "20/0/1486/own payment",
+     "20/1/1486/affirmative",
+     "20/2/1486/affirmative",
+     "20/2/1486/own payment"
+    ]
+   }
+  }
+ },
+ "source": {
+  "identity": {
+   "bytes": 899897,
+   "room": 102,
+   "sha256": "efaf2523ffd99d63e86d7e71bd57e3efb8b9fb082bc657623e77ee98bcee78dd"
+  },
+  "methods": [
+   "Runtime.opening_block"
+  ]
+ },
+ "stores": {
+  "cart": {
+   "after": {
+    "calls": 401,
+    "cases": 60,
+    "correct": 42,
+    "mismatch_text": 9,
+    "miss": 6,
+    "models": 635,
+    "neutral_text": 27,
+    "valid": 12,
+    "write": 15
+   },
+   "before": {
+    "calls": 401,
+    "cases": 60,
+    "correct": 42,
+    "mismatch_text": 9,
+    "miss": 6,
+    "models": 635,
+    "neutral_text": 27,
+    "valid": 12,
+    "write": 15
+   },
+   "gains": 0
+  },
+  "cloth": {
+   "after": {
+    "calls": 1974,
+    "cart": 20,
+    "cases": 300,
+    "charge": 34,
+    "correct": 226,
+    "mismatch_text": 39,
+    "miss": 30,
+    "models": 3006,
+    "neutral_text": 117,
+    "valid": 106,
+    "write": 40
+   },
+   "before": {
+    "calls": 2202,
+    "cart": 50,
+    "cases": 300,
+    "charge": 118,
+    "correct": 124,
+    "mismatch_text": 57,
+    "miss": 30,
+    "models": 3378,
+    "neutral_text": 15,
+    "valid": 106,
+    "write": 100
+   },
+   "gains": 102
+  },
+  "garden": {
+   "after": {
+    "calls": 1504,
+    "cart": 10,
+    "cases": 240,
+    "charge": 10,
+    "correct": 230,
+    "models": 2240,
+    "neutral_text": 140,
+    "valid": 90,
+    "write": 10
+   },
+   "before": {
+    "calls": 1504,
+    "cart": 10,
+    "cases": 240,
+    "charge": 10,
+    "correct": 230,
+    "models": 2240,
+    "neutral_text": 140,
+    "valid": 90,
+    "write": 10
+   },
+   "gains": 0
+  },
+  "office": {
+   "after": {
+    "calls": 1168,
+    "cart": 30,
+    "cases": 200,
+    "charge": 30,
+    "correct": 170,
+    "models": 1860,
+    "neutral_text": 80,
+    "valid": 90,
+    "write": 30
+   },
+   "before": {
+    "calls": 1168,
+    "cart": 30,
+    "cases": 200,
+    "charge": 30,
+    "correct": 170,
+    "models": 1860,
+    "neutral_text": 80,
+    "valid": 90,
+    "write": 30
+   },
+   "gains": 0
+  },
+  "travel": {
+   "after": {
+    "calls": 1181,
+    "cart": 5,
+    "cases": 200,
+    "charge": 15,
+    "correct": 185,
+    "models": 1880,
+    "neutral_text": 100,
+    "valid": 85,
+    "write": 5
+   },
+   "before": {
+    "calls": 1194,
+    "cart": 10,
+    "cases": 200,
+    "charge": 25,
+    "correct": 175,
+    "models": 1900,
+    "neutral_text": 90,
+    "valid": 85,
+    "write": 10
+   },
+   "gains": 10
+  },
+  "workshop": {
+   "after": {
+    "calls": 2012,
+    "cart": 10,
+    "cases": 300,
+    "charge": 10,
+    "correct": 256,
+    "mismatch_text": 42,
+    "miss": 30,
+    "models": 3068,
+    "neutral_text": 138,
+    "valid": 106,
+    "write": 20
+   },
+   "before": {
+    "calls": 2088,
+    "cart": 20,
+    "cases": 300,
+    "charge": 34,
+    "correct": 226,
+    "mismatch_text": 48,
+    "miss": 30,
+    "models": 3192,
+    "neutral_text": 108,
+    "valid": 106,
+    "write": 40
+   },
+   "gains": 30
+  }
+ }
+}
