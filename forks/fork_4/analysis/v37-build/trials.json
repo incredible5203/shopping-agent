@@ -1,0 +1,28 @@
+{
+  "A": [
+    [
+      "  def same_variant(self,row,owners):",
+      "  def grouped_reply(self,data):\n    return (self.env.grouped and not self.env.unused and not self.env.kept\n        and set(data)=={'step','observation','finished','replayed'} and data['finished'] is False\n        and type(data['step']) is int and data['step']==self.step==len(self.step_rows)<=self.max_steps\n        and self.step>self.env.count and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0))\n\n  def same_variant(self,row,owners):"
+    ],
+    [
+      "delivery.get('replayed') is False and self.current_supply_reply(delivery):",
+      "delivery.get('replayed') is False and (\n              self.current_supply_reply(delivery) or self.grouped_reply(delivery)\n              and len(self.step_rows)>1 and self.step_rows[-1][-1]==1 and self.step_rows[-2][0]+1==self.step):"
+    ],
+    [
+      "          or switched and self.env.grouped and not self.env.unused and not self.env.kept\n          and set(data)=={'step','observation','finished','replayed'} and data['finished'] is False\n          and type(data['step']) is int and data['step']==self.step==before+1==len(self.step_rows)<=self.max_steps\n          and self.step>self.env.count and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0))",
+      "          or switched and self.step==before+1 and self.grouped_reply(data))"
+    ]
+  ],
+  "B": [
+    [
+      "self.withdrawn(reply,current and obs=={'reply':words} and delivery)",
+      "self.withdrawn(reply,current and (obs=={'reply':words} or self.rejected_variant and obs in ({'answer':words},{'response':words})) and delivery)"
+    ]
+  ],
+  "U": [
+    [
+      "    lead='switch '+item.name.lower()+' to '",
+      "    reply=reply.removesuffix('.')\n    lead='switch '+item.name.lower()+' to '"
+    ]
+  ]
+}

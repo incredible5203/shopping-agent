@@ -518,3 +518,9 @@ The verified fork_4 build commit is `e757f94d404bebea448db8e6535ff06358aa583f`. 
 ## December 19 · v37 decision
 
 The [post-v36 investigation](update-plan-agent-v37-2026-12-19.md) separates wrong replacements, purchase recovery, contact capacity and payment. The [study](analysis/v37-plan/README.md) and [verification](analysis/v37-plan/out/verified.json) select a disposable 899,269-byte candidate. In the 342 scripted layouts it prevents 30 of 42 wrong orders, retains all 58 correct orders and recovers no additional purchase. The [replay](analysis/v37-plan/replay.md) includes repeated corrections, grouped transport, short messages and adverse controls. The working agent and distribution remain frozen v36. Release stays on hold.
+
+## December 19 · v37 implementation
+
+[Implementation evidence](analysis/v37-build/README.md) · [Verification](analysis/v37-build/out/verified.json) · [Replay](analysis/v37-build/replay.md)
+
+The planned rejection and end notices needed three corrections. The first implementation blocked 48 of 72 valid returns in a new panel and let 12 repeated requests through. The corrected build retains all 72 and blocks all 90 adverse cases. In the 342 scripted product cases, 58 correct orders remain and wrong orders fall from 42 to 12. Some reply-dependent endings still cannot complete. SHA-256 `4a407609cebd14bb64905ae9917d846b5ac697847535a9607491c82b9f2ead46`, 899,616 bytes. Keep release on hold.
