@@ -600,3 +600,7 @@ The [v42 physical build](analysis/v42-build/README.md) reproduces the selected [
 ## December 19 · v42 freeze
 
 The [version record](agent_v42.json) pins build `3c242506941bdb366b6a4a42a177a0c678695ce3`. The [second gate](dist/gate-v42.json) passed against 461 peers. SHA-256 `4e918c24291c42008d414045e047967279deb31640ebe4e449cf32936d7cd296` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
+
+## December 19 · v43 plan
+
+The [v43 decision](update-plan-agent-v43-2026-12-19.md) selects KVF to bind the order state across a permission question and its response. [Verification](analysis/v43-plan/out/verified.json) preserves 191 jobs and both history paths. A whole-row comparison loses 18 benign cases. A broad delivery veto changes supported retry behavior. The [pre-edit study](analysis/v43-plan/out/dispatch-KVF.json) completes 74 of 80 replacement histories in a controlled branch. [Interrupted delivery](analysis/v43-plan/out/interrupt-KVF.json) still threatens recovery evidence. Keep that branch separate. [Evidence and reproduction](analysis/v43-plan/README.md) include all three alternatives and their limits. The working version remains frozen v42. Release stays on hold.
