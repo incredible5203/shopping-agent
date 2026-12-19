@@ -50,8 +50,9 @@
 | [v33](agent_v33.py) · 2026-12-19 | `ea1392cf736ec3e83bd20287609b12bf36d9280c` · Preserve corroborated item conflicts and honor explicit instructions to await a shopper reply | 898,327 · `bb8755ebbc554e2e62f0c48e377e67da2c4bbc7be5d9da720470f08e1e6a6a3a` | [Gate](dist/gate-v33.json) · [verification](analysis/v33-build/out/verified.json) · [build](analysis/v33-build/README.md) · [record](agent_v33.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v34](agent_v34.py) · 2026-12-19 | `c6d814e14a7d2afd8caf4d306459fb6c1aab306d` · Refresh item evidence and respect explicit secondary holds | 898,637 · `a24724bcd7ef687d05240435938098128dc3e8c3022d6b56b049f6e3763e6143` | [Gate](dist/gate-v34.json) · [verification](analysis/v34-build/out/verified.json) · [build](analysis/v34-build/README.md) · [record](agent_v34.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v35](agent_v35.py) · 2026-12-19 | `d0a4501b0eb63d8cb69ef49414338aaf9f42dfcb` · Check actual revised quantities and verify bounded decline notices | 899,995 · `ad9fdaa6877e1e587d2d3b4a1b722a3ae32c7a13b38faca643a98fda3497a654` | [Gate](dist/gate-v35.json) · [verification](analysis/v35-build/out/verified.json) · [build](analysis/v35-build/README.md) · [record](agent_v35.json) | **Frozen. Hold release.** No paid evaluation or submission. |
+| [v36](agent_v36.py) · 2026-12-19 | `3666ed82b28138ff2f62d4d1407ae7b6a42a4f54` · Share page feedback and validate complete end notices and delivery evidence | 899,700 · `debbb44331b9c4aa0e0a606f1240e9175db417bdc5ee453951774944afbf88c5` | [Gate](dist/gate-v36.json) · [verification](analysis/v36-build/out/verified.json) · [build](analysis/v36-build/README.md) · [record](agent_v36.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 
-The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v35. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
+The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v36. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
 
 The internal limit is strictly below 900,000 bytes. The exact v0 copy needed at least 853 bytes removed. Its source and prompt comparisons both returned 1.0 against Hero. The builder's diagnostic similarity flag grants no originality clearance.
 
@@ -507,3 +508,9 @@ The next implementation should share the existing page formatter, check the exac
 ## December 19 · v36 implementation
 
 The [build study](analysis/v36-build/README.md) records the first rejected source and separate counterexamples for clipped messages, mandatory replies and three duplicated page wrappers. The corrected source and distribution are 899,700 bytes. See the [physical checks](analysis/v36-build/out/verified.json), [replay](analysis/v36-build/replay.md) and [gate](analysis/v36-build/out/gate.json). Release remains on hold.
+
+## December 19 · v36 freeze
+
+The [version record](agent_v36.json) pins build `3666ed82b28138ff2f62d4d1407ae7b6a42a4f54`. The [second gate](dist/gate-v36.json) passed against 450 peers. SHA-256 `debbb44331b9c4aa0e0a606f1240e9175db417bdc5ee453951774944afbf88c5` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
+
+The verified fork_4 build commit is `e757f94d404bebea448db8e6535ff06358aa583f`. The shared freeze command recorded the later repository HEAD `3666ed82b28138ff2f62d4d1407ae7b6a42a4f54` during concurrent work on another line. A Git comparison across the full fork_4 directory found no change between those revisions.
