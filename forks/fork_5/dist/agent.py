@@ -176,21 +176,21 @@ LINK_PICK = 'A shopping agent must find the listing that a requirement points at
 FOLLOW_WORDS = 5
 VALUE_FILL = frozenset((NOTE_STOP + ' ' + NOTE_POINTING + ' these any ones each items products listings pages seller sells shop store look taken value values listed lists list say says gives give chase up following every turn names name points point forwards forward exactly specifies whatever described description').split())
 
-def _codes(text: Any) -> list[str]:
+def _codes(text:Any)->list[str]:
     found = re.findall('\\b' + FIT_CODE + '\\b',str(text or ''))
     return [re.sub('[\\s-]+',' ',c).strip().lower() for c in found if not re.fullmatch('[A-Z][a-z]+ (?:19|20)\\d\\d',c)]
 
-def _code_hit(pattern: str,code: str) -> bool:
+def _code_hit(pattern:str,code:str)->bool:
     wide,plain = (re.sub('[\\s-]+','',pattern),re.sub('[\\s-]+','',code))
     stem = wide.rstrip('x')
     if stem != wide and stem[-1:].isdigit():
         return plain.startswith(stem) and len(plain) == len(wide)
     return wide == plain
 
-def _lead_pattern(lead: str) -> str:
+def _lead_pattern(lead:str)->str:
     return '\\s+'.join(re.escape(word) for word in lead.split())
 
-def _fit_marks(text: Any,leads: tuple[tuple[str,...],tuple[str,...]]=((),())) -> dict[str,Any]:
+def _fit_marks(text:Any,leads:tuple[tuple[str,...],tuple[str,...]]=((),()))->dict[str,Any]:
     text = str(text or '')
     own = re.search('[\\[(]\\s*(?:part\\s+)?(' + PART_CODE + ')\\s*[\\])]',text,re.I)
     codes: list[str] = []
@@ -217,9 +217,9 @@ def _marks_record(text,own,codes,works,bars):
     also = [(hit.group(1).upper(),_codes(hit.group(2))) for hit in re.finditer('\\bpart\\s+(' + PART_CODE + ')\\s+also fits\\s*:?\\s*([^.;]+)',text,re.I)]
     more = re.search('\\b(?:more|details|see|read)\\s+(?:on|at|under|about)?\\s*(?:the\\s+)?part\\s+(' + PART_CODE + ')',text,re.I)
     fam,named = _series_marks(text)
-    return {'own': own.group(1).upper() if own else '','codes': codes,'works': works,'bars': bars,'also': also,'more': more.group(1).upper() if more else '','fam': fam,'named': named}
+    return {'own':own.group(1).upper() if own else '','codes':codes,'works':works,'bars':bars,'also':also,'more':more.group(1).upper() if more else '','fam':fam,'named':named}
 
-def _stem_families(rows: list[set[str]]) -> set[str]:
+def _stem_families(rows:list[set[str]])->set[str]:
     stem = lambda code: re.match('[A-Za-z]*',code).group(0).upper()
     tagged = [fams for fams in rows if fams]
     counts: dict[str,int] = {}
@@ -233,7 +233,7 @@ def _stem_families(rows: list[set[str]]) -> set[str]:
         return set()
     return {f for fams in tagged for f in fams if stem(f) == best}
 
-def _series_marks(text: str) -> tuple[list[str],list[str]]:
+def _series_marks(text:str)->tuple[list[str],list[str]]:
     fam = {hit.upper() for hit in re.findall('\\b([A-Za-z]{1,5}\\d{1,3})-\\d{2,7}\\b',text)}
     rest = re.sub('\\b[A-Za-z]{1,5}\\d{1,3}-\\d{2,7}\\b',' ',text)
     rest = re.sub('(?i)\\b(?:except|excluding|but not|not for|not compatible with|does not (?:fit|take))\\b[^.;]*',' ',rest)
@@ -253,7 +253,7 @@ PAIR_KEY = 'name|key|label|attr|prop|field|spec|title|^k$'
 ID_FIELD = '(?:^|[_ -])(?:id|idx|sku|pid|ref|asin|ident\\w*)(?:$|[_ -])|^id(?-i:[A-Z0-9])|(?-i:Ident)|(?<![a-z])(?!(?:paid|valid|grid|solid|rigid|fluid|liquid|hybrid|rapid|void|acid|humid|android|said|laid)$)[a-z]*id$'
 _ID_NAMED: dict[str,bool] = {}
 
-def _id_named(name: str) -> bool:
+def _id_named(name:str)->bool:
     if type(name) is not str:
         return bool(re.search(ID_FIELD,name,re.I))
     known = _ID_NAMED.get(name)
@@ -267,7 +267,7 @@ def _id_named(name: str) -> bool:
 FAIL_KEY = 'error|fail|(?<!de)fault|trouble(?!shoot)|denied|refus|invalid'
 FAULT_NOTE = '(?:^|_)issues?(?:_|$)'
 
-def _failed(observation: Any) -> bool:
+def _failed(observation:Any)->bool:
     if not isinstance(observation,dict) or not 0 < len(observation) <= 3:
         return False
     if any(value and (re.search(FAIL_KEY,str(key),re.I) or re.search(FAULT_NOTE,str(key),re.I)) for key,value in observation.items()):
@@ -275,14 +275,14 @@ def _failed(observation: Any) -> bool:
     only = next(iter(observation.values()))
     return len(observation) == 1 and isinstance(only,str) and (0 < len(only) <= 40) and (' ' not in only)
 
-def _cart_refused(observation: Any) -> bool:
+def _cart_refused(observation:Any)->bool:
     if not isinstance(observation,dict) or not 0 < len(observation) <= 3:
         return False
     if not all(v is None or v is False or isinstance(v,str) or (isinstance(v,(int,float)) and (not isinstance(v,bool))) for v in observation.values()):
         return False
     return any(value and (re.search(FAIL_KEY,str(key),re.I) or re.search(FAULT_NOTE,str(key),re.I)) for key,value in observation.items())
 
-def _plain(text: str) -> Any:
+def _plain(text:str)->Any:
     bare = text.strip()
     low = bare.lower()
     if low in ('true','false'):
@@ -295,11 +295,11 @@ def _plain(text: str) -> Any:
         return int(number) if number.is_integer() and '.' not in money.group(1) else number
     return bare
 
-def _block_value(text: str) -> Any:
+def _block_value(text:str)->Any:
     found = _plain(text)
     return text.strip() if isinstance(found,bool) or (found is None and text.strip()) else found
 
-def _pair(text: str,mark: str) -> tuple[str,str] | None:
+def _pair(text:str,mark:str)->tuple[str,str] | None:
     head,found,rest = text.partition(mark)
     if not found and text.endswith(mark.strip()):
         head,found,rest = (text[:-len(mark.strip())],mark,'')
@@ -308,7 +308,7 @@ def _pair(text: str,mark: str) -> tuple[str,str] | None:
         return None
     return (name,rest.strip())
 
-def _split_fields(text: str,between: str,mark: str) -> tuple[list[tuple[str,str]],int]:
+def _split_fields(text:str,between:str,mark:str)->tuple[list[tuple[str,str]],int]:
     parts = [p for p in text.split(between) if p.strip()]
     fields: list[tuple[str,str]] = []
     named = 0
@@ -340,7 +340,7 @@ def _fields_of_parts(parts,between,heading,fields,named,mark):
             fields[-1] = (name,value + between + bare)
     return named
 
-def _attr_block(text: str) -> dict[str,Any] | None:
+def _attr_block(text:str)->dict[str,Any] | None:
     bare = text.strip()
     if len(bare) < 5:
         return None
@@ -380,7 +380,7 @@ def _listed_pairs(bare):
                 return {name: _plain(value) for name,value in pairs}
     return None
 
-def _record_text(text: str) -> dict[str,Any] | None:
+def _record_text(text:str)->dict[str,Any] | None:
     best = _widest_split(text)
     if best is None:
         return None
@@ -410,7 +410,7 @@ def _widest_split(text):
             break
     return best
 
-def _table_text(text: str) -> list[dict[str,Any]] | None:
+def _table_text(text:str)->list[dict[str,Any]] | None:
     lines = [line.strip().strip('|').strip() for line in text.splitlines() if line.strip() and (not re.fullmatch('[\\s|:+=-]+',line))]
     if len(lines) < 2:
         return None
@@ -427,7 +427,7 @@ def _table_of_lines(lines):
         return [{name: _plain(c) for name,c in zip(cells[0],row)} for row in cells[1:]]
     return None
 
-def _records_text(text: str) -> Any:
+def _records_text(text:str)->Any:
     bare = text.strip()
     if len(bare) < 12:
         return None
@@ -459,7 +459,7 @@ def _single_record(bare):
             return _record_text(spaced)
     return found
 
-def _block_text(text: str) -> Any:
+def _block_text(text:str)->Any:
     if len(text) < 5 or '=' not in text or (not re.search('; | \\| |\\n',text)):
         return text
     parts = [p for p in re.split(';\\s+|;$|\\s\\|\\s|\\n',text.strip()) if p.strip()]
@@ -467,7 +467,7 @@ def _block_text(text: str) -> Any:
         return text
     return _attr_block(text) or text
 
-def _pairs_block(rows: list[Any],in_record: bool) -> dict[str,Any] | None:
+def _pairs_block(rows:list[Any],in_record:bool)->dict[str,Any] | None:
     if len(rows) < 2:
         return None
     out: dict[str,Any] = {}
@@ -502,7 +502,7 @@ def _rows_as_pairs(first,rows,out,in_record):
         return out
     return None
 
-def _column_rows(node: dict[str,Any]) -> dict[str,Any]:
+def _column_rows(node:dict[str,Any])->dict[str,Any]:
     heads = [k for k,v in node.items() if isinstance(v,list) and len(v) >= 2 and all(isinstance(c,str) and re.fullmatch(FIELD_NAME,c) for c in v)]
     return _rows_named(heads,node)
 
@@ -516,12 +516,12 @@ def _rows_named(heads,node):
                 return out
     return node
 
-def _id_texts(record: dict[str,Any]) -> dict[str,Any]:
+def _id_texts(record:dict[str,Any])->dict[str,Any]:
     if not any(isinstance(v,str) and ' ' in v for v in record.values()):
         return record
     return {k: str(v) if isinstance(v,int) and (not isinstance(v,bool)) and _id_named(k) and (abs(v) >= 100) else v for k,v in record.items()}
 
-def _keyed_rows(node: dict[str,Any]) -> list[dict[str,Any]] | None:
+def _keyed_rows(node:dict[str,Any])->list[dict[str,Any]] | None:
     rows = list(node.values())
     if len(rows) < 2 or not all(isinstance(r,dict) and len(r) >= RECORD_FIELDS for r in rows) or (not all(re.search('\\d',str(k)) and ' ' not in str(k) for k in node)):
         return None
@@ -530,12 +530,12 @@ def _keyed_rows(node: dict[str,Any]) -> list[dict[str,Any]] | None:
 def _rows_with_ids(rows,node):
     if len(set(rows[0]).intersection(*rows[1:])) < RECORD_FIELDS:
         return None
-    return [r if any(_id_named(str(x)) for x in r) else {'id': str(k),**r} for k,r in node.items()]
+    return [r if any(_id_named(str(x)) for x in r) else {'id':str(k),**r} for k,r in node.items()]
 
-def _holds_id(node: dict[str,Any]) -> bool:
+def _holds_id(node:dict[str,Any])->bool:
     return any(_id_named(str(k)) for k in node)
 
-def _flat_block(node: dict[str,Any]) -> dict[str,Any]:
+def _flat_block(node:dict[str,Any])->dict[str,Any]:
     if not any(isinstance(v,dict) for v in node.values()):
         return node
     out: dict[str,Any] = {}
@@ -546,13 +546,13 @@ def _flat_block(node: dict[str,Any]) -> dict[str,Any]:
             out[key] = value
     return out
 
-def _restore_field(value: Any,depth: int,carded: bool,page: bool=True) -> Any:
+def _restore_field(value:Any,depth:int,carded:bool,page:bool=True)->Any:
     found = _restore(value,depth + 1,carded,page)
     if isinstance(value,str) and isinstance(found,dict) and (len(found) < NOTE_FIELDS) and (not _holds_id(found)) and (not any(_id_like(v) for v in found.values())):
         return value
     return found
 
-def _restore(value: Any,depth: int=0,in_record: bool=False,page: bool=True) -> Any:
+def _restore(value:Any,depth:int=0,in_record:bool=False,page:bool=True)->Any:
     if depth > 7:
         return value
     if isinstance(value,str):
@@ -588,7 +588,7 @@ def _flat_blocks(depth,node,out):
     return out
 _FIRST_SPELLING: dict[str,str] = {}
 
-def _join_twins(held: str,value: str) -> str:
+def _join_twins(held:str,value:str)->str:
     between = '(?<!\\d),|,(?!\\d)'
     have = {part.strip().lower() for part in re.split(between,held)}
     extra: list[str] = []
@@ -602,31 +602,31 @@ def _join_twins(held: str,value: str) -> str:
     _FIRST_SPELLING[joined] = _FIRST_SPELLING.get(held,held)
     return joined
 
-def _glued(text: str) -> str:
+def _glued(text:str)->str:
     return re.sub('(\\d)\\s+([a-z]{1,3})(?![a-z0-9])','\\1\\2',text.lower())
 
-def _id_rising(ids: list[str]) -> bool:
+def _id_rising(ids:list[str])->bool:
     tails = [re.search('([0-9a-f]{6,})$',str(i or '')) for i in ids]
     if len(ids) < 3 or None in tails:
         return False
     spots = [int(t.group(1),16) / 16 ** len(t.group(1)) for t in tails if t]
     return all(a < b for a,b in zip(spots,spots[1:]))
 
-def _text_words(text: str) -> set[str]:
+def _text_words(text:str)->set[str]:
     low = text.lower()
     return set(re.findall('[a-z0-9]+',low)) | set(re.findall('[a-z0-9]+',_glued(low)))
 
-def _screen_text(text: Any) -> str:
-    def one(m: Any) -> str:
+def _screen_text(text:Any)->str:
+    def one(m:Any)->str:
         wide,high = int(m.group(1)),int(m.group(2))
         return f'{high}p' if high and 1.2 <= wide / high <= 2.4 else m.group(0)
     return re.sub('(?<![0-9])([0-9]{3,4})\\s*[xX]\\s*([0-9]{3,4})(?![0-9])',one,str(text))
 
-def _value_tokens(value: str) -> list[str]:
+def _value_tokens(value:str)->list[str]:
     low = _glued(value)
     return re.findall('[a-z0-9]{3,}',low) or re.findall('[0-9]+[a-z]|[0-9]*[a-z][a-z0-9]+',low) or re.findall('[0-9]+',low)
 
-def _distinct_values(pairs: list[tuple[str,bool]]) -> list[tuple[str,bool]]:
+def _distinct_values(pairs:list[tuple[str,bool]])->list[tuple[str,bool]]:
     words = [set(value.lower().split()) for value,_ in pairs]
     out: list[tuple[str,bool]] = []
     for at,(value,told) in enumerate(pairs):
@@ -643,7 +643,7 @@ def _wider_values(words,at):
     wider = [j for j,other in enumerate(words) if j != at and words[at] <= other and (words[at] != other or j < at)]
     return wider
 
-def _fold_twins(node: Any,depth: int=0) -> Any:
+def _fold_twins(node:Any,depth:int=0)->Any:
     if depth > 5:
         return node
     if isinstance(node,list):
@@ -670,13 +670,13 @@ def _folded_keys(node,depth):
             out[key] = _fold_twins(value,depth + 1)
     return out
 
-def _dump(value: Any) -> str:
+def _dump(value:Any)->str:
     try:
         return json.dumps(value,ensure_ascii=False,separators=(',',':'))
     except (TypeError,ValueError):
         return str(value)
 
-def _clip(value: Any,limit: int,depth: int=0) -> Any:
+def _clip(value:Any,limit:int,depth:int=0)->Any:
     if depth > 7:
         return '...'
     if isinstance(value,str):
@@ -687,7 +687,7 @@ def _clip(value: Any,limit: int,depth: int=0) -> Any:
         return [_clip(v,limit,depth + 1) for v in value]
     return value
 
-def _json_obj(text: Any) -> dict[str,Any] | None:
+def _json_obj(text:Any)->dict[str,Any] | None:
     if not isinstance(text,str):
         return None
     text = text.strip()
@@ -711,7 +711,7 @@ def _braced_obj(text):
             return None
     return None
 
-def _reply_obj(text: Any) -> dict[str,Any] | None:
+def _reply_obj(text:Any)->dict[str,Any] | None:
     got = _json_obj(text)
     if got is not None or not isinstance(text,str):
         return got
@@ -731,7 +731,7 @@ _WORDS: dict[str,str] = {}
 _WORDS_KEY = 200
 _WORDS_CAP = 50000
 
-def _words(key: str) -> str:
+def _words(key:str)->str:
     text = str(key)
     known = _WORDS.get(text)
     if known is not None:
@@ -744,13 +744,13 @@ def _words(key: str) -> str:
         _WORDS[text] = words
     return words
 
-def _snake(key: str) -> str:
+def _snake(key:str)->str:
     return _words(key).replace(' ','_')
 
-def _singular(w: str) -> str:
+def _singular(w:str)->str:
     return w[:-1] if len(w) > 3 and w.endswith('s') else w
 
-def _one_edit(a: str,b: str) -> bool:
+def _one_edit(a:str,b:str)->bool:
     if abs(len(a) - len(b)) > 1:
         return False
     if len(a) == len(b):
@@ -758,14 +758,14 @@ def _one_edit(a: str,b: str) -> bool:
     short,long = (a,b) if len(a) < len(b) else (b,a)
     return any(long[:k] + long[k + 1:] == short for k in range(len(long)))
 
-def _same_property(a: str,b: str) -> bool:
+def _same_property(a:str,b:str)->bool:
     x,y = (_words(a).split(),_words(b).split())
     return bool(x) and len(x) == len(y) and all(p == q or (min(len(p),len(q)) >= 5 and p[:3] == q[:3] and _one_edit(p,q)) for p,q in zip(x,y))
 
-def _stem(text: str) -> frozenset[str]:
+def _stem(text:str)->frozenset[str]:
     return frozenset(_singular(w) for w in _words(text).split())
 
-def _roots(text: str) -> set[str]:
+def _roots(text:str)->set[str]:
     out = set()
     for w in _words(text).split():
         w = w[:-2] if re.search('(?:ch|sh|ss|x|z)es$',w) else w[:-1] if len(w) > 3 and w.endswith('s') and (not w.endswith('ss')) else w
@@ -780,11 +780,11 @@ NEAR_LINKED = '\\b(?:same as|unlike|good fit|fit for|fits|suits?|goes? with|go t
 NEAR_NEGATED = '^(?:not|no|never|anything but|anything except|other than)\\b'
 NEAR_YES_NO = ('yes','true','no','false')
 
-def _near_words(text: str,camel: bool=True) -> list[str]:
+def _near_words(text:str,camel:bool=True)->list[str]:
     text = (_words(str(text)) if camel else str(text).lower()).replace('&',' and ')
     return [_singular(w) for w in re.sub('[^a-z0-9.]+',' ',text).split() if w.strip('.') and w not in NEAR_SMALL]
 
-def _near_holds(want: str,have: str) -> bool:
+def _near_holds(want:str,have:str)->bool:
     forms = (_near_words(have),_near_words(have,False))
     h = set(forms[0]) | set(forms[1])
     return _words_held(want,h,forms)
@@ -799,7 +799,7 @@ def _words_held(want,h,forms):
             return True
     return False
 
-def _near_within(limit: str,value: str) -> bool | None:
+def _near_within(limit:str,value:str)->bool | None:
     mine = _limits(limit)
     if len(mine) != 1:
         return None
@@ -810,23 +810,23 @@ def _near_within(limit: str,value: str) -> bool | None:
     low = word in ('at least','over','above','minimum','more than')
     return any(x >= bound - 1e-09 if low else x <= bound + 1e-09 for x in seen)
 
-def _kind_set(text: Any) -> frozenset[str]:
+def _kind_set(text:Any)->frozenset[str]:
     return frozenset((w[:-1] if len(w) > 3 and w.endswith('s') and (not w.endswith('ss')) else w) for w in re.findall('[a-z]+',str(text or '').lower()))
 
-def _kind_near(word: str,held: frozenset[str]) -> bool:
+def _kind_near(word:str,held:frozenset[str])->bool:
     return word in held or (len(word) >= 4 and any(len(w) == len(word) and sum(x != y for x,y in zip(w,word)) == 1 for w in held))
 
-def _spelled(text: str) -> frozenset[str]:
+def _spelled(text:str)->frozenset[str]:
     return frozenset(re.sub('our$','or',w[:-1] if len(w) > 3 and w.endswith('s') and (not w.endswith('ss')) else w) for w in _words(text).split())
 
-def _title_states(title: str,value: str) -> bool:
+def _title_states(title:str,value:str)->bool:
     text = value.strip().lower()
     if not re.search('[a-z]',text):
         return False
     pattern = '[\\s_-]*'.join(re.escape(part) for part in re.split('[\\s_-]+',text) if part)
     return bool(re.search('(?<![a-z0-9])' + pattern + 's?(?![a-z0-9])',title.lower()))
 
-def _and_compound(held: str,value: str) -> bool:
+def _and_compound(held:str,value:str)->bool:
     text = _words(held)
     if re.search('[,/;|]',text):
         return False
@@ -837,24 +837,24 @@ def _and_compound(held: str,value: str) -> bool:
     same = [_spelled(p) == _spelled(want) for p in parts]
     return any(same) and (not all(same))
 
-def _rule_key(subject: frozenset[str],key: frozenset[str]) -> bool:
+def _rule_key(subject:frozenset[str],key:frozenset[str])->bool:
     return bool(key) and (key <= subject or _names(subject,key))
 
-def _names(prop: frozenset[str],key: frozenset[str]) -> bool:
+def _names(prop:frozenset[str],key:frozenset[str])->bool:
     if not prop or not key:
         return False
     return prop == key or prop <= key or (len(key) >= 2 and key <= prop)
 
-def _free_texts(props: dict[str,Any]) -> list[str]:
+def _free_texts(props:dict[str,Any])->list[str]:
     return [k for k,v in props.items() if isinstance(v,dict) and 'string' in _kinds(v) and ('enum' not in v)]
 
-def _kinds(schema: dict[str,Any]) -> list[str]:
+def _kinds(schema:dict[str,Any])->list[str]:
     kind = schema.get('type')
     if isinstance(kind,str):
         return [kind]
     return [k for k in kind or [] if isinstance(k,str)]
 
-def _fits_kind(value: Any,kind: str) -> bool:
+def _fits_kind(value:Any,kind:str)->bool:
     if kind == 'string':
         return isinstance(value,str)
     if kind == 'integer':
@@ -871,7 +871,7 @@ def _fits_kind(value: Any,kind: str) -> bool:
         return value is None
     return True
 
-def _cut_words(text: str,limit: int) -> str:
+def _cut_words(text:str,limit:int)->str:
     if len(text) <= limit:
         return text
     head = text[:limit]
@@ -880,7 +880,7 @@ def _cut_words(text: str,limit: int) -> str:
     space = head.rstrip().rfind(' ')
     return head[:space].rstrip() if space > 0 else head
 
-def _value_forms(value: str,floor: bool=False) -> list[str]:
+def _value_forms(value:str,floor:bool=False)->list[str]:
     low = ' '.join(value.lower().split())
     match = re.fullmatch('(\\d+) ?([a-z]+|")',low)
     if not match:
@@ -889,7 +889,7 @@ def _value_forms(value: str,floor: bool=False) -> list[str]:
     forms = [number + unit] if ' ' in low and unit.isalpha() and (len(unit) <= GLUE_MAX) and (unit != 'in') else []
     return forms + ([number] if floor and len(number) >= 2 else [])
 
-def _glued_forms(value: str,texts: list[str]) -> list[str]:
+def _glued_forms(value:str,texts:list[str])->list[str]:
     match = re.fullmatch('(\\d) ?([a-z]{2,})',' '.join(value.lower().split()))
     if not match:
         return []
@@ -914,7 +914,7 @@ def _page_notations(low,counts,unit,number):
             forms.add(number + letters if hit.group(1) else letters + number)
     return forms
 
-def _note_words(text: Any) -> set[str]:
+def _note_words(text:Any)->set[str]:
     out = set()
     stop = NOTE_STOP.split()
     for word in re.findall('[a-z0-9]+',str(text or '').lower()):
@@ -931,7 +931,7 @@ def _add_stem(word,out):
     out.add(word[:-1] if len(word) > 4 and word.endswith('e') else word)
     return word
 
-def _amounts(text: Any) -> list[tuple[float,str]]:
+def _amounts(text:Any)->list[tuple[float,str]]:
     low = re.sub('(?<=\\d),(?=\\d{3}(?!\\d))','',str(text or '').lower())
     out: list[tuple[float,str]] = []
     for hit in re.finditer('(?<![a-z0-9.])(\\d+(?:\\.\\d+)?)(?:/(\\d+))?(?:[ -]?([a-z]{1,8})(?![a-z]))?',low):
@@ -941,7 +941,7 @@ def _amounts(text: Any) -> list[tuple[float,str]]:
         out.append((value,next(iter(_note_words(hit.group(3) or '')),'')))
     return out
 
-def _amount_texts(text: Any) -> list[tuple[str,tuple[float,str]]]:
+def _amount_texts(text:Any)->list[tuple[str,tuple[float,str]]]:
     out: list[tuple[str,tuple[float,str]]] = []
     for hit in re.finditer('(?<![a-z0-9.])\\d+(?:\\.\\d+)?(?:/\\d+)?[ -]?[a-z]{1,8}(?![a-z])',str(text or '').lower()):
         got = _amounts(hit.group(0))
@@ -949,19 +949,19 @@ def _amount_texts(text: Any) -> list[tuple[str,tuple[float,str]]]:
             out.append((hit.group(0),got[0]))
     return out
 
-def _prefix_apart(unit: str,other: str) -> bool:
+def _prefix_apart(unit:str,other:str)->bool:
     if not unit or not other or unit == other or (max(len(unit),len(other)) > 3):
         return False
     return unit[1:] == other or other[1:] == unit or (len(unit) == len(other) and unit[1:] == other[1:])
 
-def _same_amount(one: tuple[float,str],other: tuple[float,str]) -> bool:
+def _same_amount(one:tuple[float,str],other:tuple[float,str])->bool:
     (a,unit),(b,other_unit) = (one,other)
     if _prefix_apart(unit,other_unit):
         low,high = sorted((abs(a),abs(b)))
         return low > 0 and any(abs(high / low - 1000.0 ** n) <= 0.025 * 1000.0 ** n for n in (1,2,3,4))
     return abs(a - b) <= 1e-09 * max(1.0,abs(a),abs(b))
 
-def _limits(text: Any,bare: bool=False,words: str=LIMIT) -> list[tuple[str,str,tuple[float,str],int,int]]:
+def _limits(text:Any,bare:bool=False,words:str=LIMIT)->list[tuple[str,str,tuple[float,str],int,int]]:
     text = str(text or '')
     out = []
     for hit in re.finditer('(?<![a-z0-9.])(?:(' + words + ')\\s+)' + ('?' if bare else '') + '(' + NUMBER + ')',text,re.I):
@@ -970,7 +970,7 @@ def _limits(text: Any,bare: bool=False,words: str=LIMIT) -> list[tuple[str,str,t
             out.append((' '.join((hit.group(1) or '').lower().split()),' '.join(hit.group(0).split()),amounts[0],hit.start(),hit.end()))
     return out
 
-def _reply_limit(need: str,replies: list[str]) -> str:
+def _reply_limit(need:str,replies:list[str])->str:
     prop,colon,value = need.partition(':')
     mine = _limits(value,True)
     if not colon or len(mine) != 1 or len(_amounts(value)) != 1:
@@ -985,13 +985,13 @@ def _limits_said(replies,amount):
     said = [(theirs,phrase,bool(re.search(DENIED,reply[:at],re.I))) for reply in replies for theirs,phrase,other,at,_ in _limits(reply,False,FIRM) if other == amount]
     return said
 
-def _sentences(text: Any) -> list[str]:
+def _sentences(text:Any)->list[str]:
     return [s.strip() for s in re.split('(?<=[.!?])\\s+(?=[A-Z])|;\\s+',str(text or '')) if s.strip()]
 
-def _mentions(text: Any,name: str) -> bool:
+def _mentions(text:Any,name:str)->bool:
     return bool(name) and bool(re.search('(?<![a-z0-9])' + re.escape(name.lower()) + '(?![a-z0-9])',str(text or '').lower()))
 
-def _item_number(value: Any) -> int | None:
+def _item_number(value:Any)->int | None:
     number = _count(value)
     if number is None and isinstance(value,str):
         found = re.fullmatch('\\s*(?:item\\s*)?#?\\s*(\\d+)\\s*',value,re.I)
@@ -999,7 +999,7 @@ def _item_number(value: Any) -> int | None:
     return number
 SOURCES = ('from the request','from the shopper','read from another listing')
 
-def _pair_partner(own: str,text: str,prop: str='') -> str:
+def _pair_partner(own:str,text:str,prop:str='')->str:
     said = lambda part: re.findall('[a-z0-9]+',part.lower())
     own_words,prop_words = (said(own),said(prop))
     if not own_words:
@@ -1031,14 +1031,14 @@ def _pair_partner(own: str,text: str,prop: str='') -> str:
             return ' '.join(words)
     return ''
 
-def _bare_need(value: Any) -> str:
+def _bare_need(value:Any)->str:
     text = str(value or '')
     for source in SOURCES:
         text = re.sub(re.escape(f'[{source}]'),' ',text,flags=re.I)
     text = re.sub('\\(the page it points at gives:[^)]*\\)',' ',text,flags=re.I)
     return ' '.join(re.findall('[a-z0-9]+',text.lower()))
 
-def _shape(value: Any,schema: Any,where: str,faults: list[str]) -> Any:
+def _shape(value:Any,schema:Any,where:str,faults:list[str])->Any:
     if not isinstance(schema,dict):
         return value
     kinds = _kinds(schema)
@@ -1106,14 +1106,14 @@ def _shape_inside(value,schema,faults,where):
         value = {k: _shape(v,props.get(k),f'{where}.{k}',faults) if k in props else v for k,v in value.items()}
     return value
 
-def _items(value: Any) -> list[Any]:
+def _items(value:Any)->list[Any]:
     if isinstance(value,list):
         return value
     if isinstance(value,(str,dict)) and value:
         return [value]
     return []
 
-def _count(value: Any) -> int | None:
+def _count(value:Any)->int | None:
     if isinstance(value,bool):
         return None
     if isinstance(value,int):
@@ -1124,12 +1124,12 @@ def _count(value: Any) -> int | None:
         return int(float(value))
     return None
 
-def _id_like(value: Any,named: bool=False) -> bool:
+def _id_like(value:Any,named:bool=False)->bool:
     if not isinstance(value,str) or not 3 <= len(value.strip()) <= 64 or ' ' in value.strip():
         return False
     return named or bool(re.search('\\d',value))
 
-def _learn_id(rows: list[dict[str,Any]]) -> str | None:
+def _learn_id(rows:list[dict[str,Any]])->str | None:
     best = None
     for key in rows[0]:
         values = [row.get(key) for row in rows]
@@ -1144,7 +1144,7 @@ def _learn_id(rows: list[dict[str,Any]]) -> str | None:
             best = (score,key)
     return best[1] if best else None
 
-def _in_rows(node: Any,ident: str,depth: int=0) -> bool:
+def _in_rows(node:Any,ident:str,depth:int=0)->bool:
     if depth > 5:
         return False
     if isinstance(node,list):
@@ -1153,7 +1153,7 @@ def _in_rows(node: Any,ident: str,depth: int=0) -> bool:
         return any(_in_rows(v,ident,depth + 1) for v in node.values())
     return False
 
-def _llm_within(seconds: float) -> ProxyClient:
+def _llm_within(seconds:float)->ProxyClient:
     if seconds >= 50:
         return _llm
     limit = max(5,int(seconds) // 5 * 5)
@@ -1161,7 +1161,7 @@ def _llm_within(seconds: float) -> ProxyClient:
         _llm_short[limit] = ProxyClient(timeout=limit,max_retries=1,retry_delay=1)
     return _llm_short[limit]
 
-def _fact_block(node: Any) -> dict[str,Any] | None:
+def _fact_block(node:Any)->dict[str,Any] | None:
     if not isinstance(node,dict):
         return None
     best = None
@@ -1172,7 +1172,7 @@ def _fact_block(node: Any) -> dict[str,Any] | None:
                 best = scalars
     return best
 
-def _row_verdicts(got: Any) -> dict[str,tuple[int,bool]] | None:
+def _row_verdicts(got:Any)->dict[str,tuple[int,bool]] | None:
     if not isinstance(got,dict):
         return None
     rows = got.get('rows')
@@ -1198,30 +1198,30 @@ def _compact_verdicts(got):
         out[str(ident)] = (0,True)
     return out
 
-def _soft(fallback: Any) -> Any:
+def _soft(fallback:Any)->Any:
 
-    def wrap(method: Any) -> Any:
+    def wrap(method:Any)->Any:
 
-        def guarded(self: Any,*args: Any,**kwargs: Any) -> Any:
+        def guarded(self:Any,*args:Any,**kwargs:Any)->Any:
             try:
                 return method(self,*args,**kwargs)
             except Exception as exc:
-                self.trace.append({'kind': 'soft_crash','where': method.__name__,'error': f'{type(exc).__name__}: {exc}'[:300]})
+                self.trace.append({'kind':'soft_crash','where':method.__name__,'error':f'{type(exc).__name__}: {exc}'[:300]})
                 return fallback() if callable(fallback) else fallback
         return guarded
     return wrap
 
 class _Stamped(list):
 
-    def __init__(self,clock: Any):
+    def __init__(self,clock:Any):
         super().__init__()
         self.clock = clock
 
-    def append(self,entry: dict[str,Any]) -> None:
+    def append(self,entry:dict[str,Any])->None:
         entry.setdefault('at',round(self.clock(),1))
         super().append(entry)
 
-def _filler(spec: dict[str,Any]) -> Any:
+def _filler(spec:dict[str,Any])->Any:
     if isinstance(spec.get('enum'),list) and spec['enum']:
         return spec['enum'][0]
     for word in ('const','default'):
@@ -1234,14 +1234,14 @@ def _filler(spec: dict[str,Any]) -> Any:
         return False
     return 'question'[:spec.get('maxLength') or 8] if 'string' in kinds else None
 
-def _strings(node: Any) -> list[str]:
+def _strings(node:Any)->list[str]:
     if isinstance(node,dict):
         return [s for v in node.values() for s in _strings(v)]
     if isinstance(node,list):
         return [s for v in node for s in _strings(v)]
     return [node] if isinstance(node,str) else []
 
-def _says(node: Any,text: str) -> bool:
+def _says(node:Any,text:str)->bool:
     if isinstance(node,dict):
         return any(_says(v,text) for v in node.values())
     if isinstance(node,list):
@@ -1250,7 +1250,7 @@ def _says(node: Any,text: str) -> bool:
 
 class Item:
 
-    def __init__(self,name: str,shelf: str,qty: int,musts: list[str]):
+    def __init__(self,name:str,shelf:str,qty:int,musts:list[str]):
         self.name = name
         self.shelf = shelf
         self.qty = qty
@@ -1261,7 +1261,7 @@ class Item:
 
 class _Hunt:
 
-    def __init__(self,number: int,tool: str,base: dict[str,Any],field: str,room: int,values: list[str],forms: dict[str,list[str]],tried: set[str]):
+    def __init__(self,number:int,tool:str,base:dict[str,Any],field:str,room:int,values:list[str],forms:dict[str,list[str]],tried:set[str]):
         self.number, self.tool, self.base, self.field, self.room = (number, tool, base, field, room)
         self.values = values
         self.forms = forms
@@ -1274,7 +1274,7 @@ class _Hunt:
 
 class _Cover:
 
-    def __init__(self,tool: str,args: dict[str,Any],mark: str):
+    def __init__(self,tool:str,args:dict[str,Any],mark:str):
         self.tool, self.args, self.mark = (tool, args, mark)
         self.count: int | None = None
         self.ids: list[str] = []
@@ -1290,20 +1290,20 @@ class _Cover:
         self.said = ''
         self.step = 0
 
-    def unread(self) -> int:
+    def unread(self)->int:
         return max(0,self.count - self.known) if self.count is not None else 0
 
-    def whole(self) -> bool:
+    def whole(self)->bool:
         return self.count is not None and self.known >= self.count
 
-    def pages_left(self) -> int:
+    def pages_left(self)->int:
         rest = max(0,(self.count or 0) - len(self.ids))
         return -(-rest // self.size) if self.size else rest
 LONG_TASK = 60
 
 class _Limits:
 
-    def __init__(self,steps: int=0) -> None:
+    def __init__(self,steps:int=0)->None:
         self.task_seconds = 300.0
         self.held_questions = 1
         self.held_min_questions = 2
@@ -1495,10 +1495,10 @@ class _Limits:
         self.values_shop_pages = 8
 MODEL_LANES = 4
 
-def _part(method: Any) -> Any:
+def _part(method:Any)->Any:
     name = method.__name__
 
-    def within(self: Any,*args: Any,**kwargs: Any) -> Any:
+    def within(self:Any,*args:Any,**kwargs:Any)->Any:
         self.scope.append(name)
         try:
             return method(self,*args,**kwargs)
@@ -1509,17 +1509,17 @@ def _part(method: Any) -> Any:
 
 class _Call:
 
-    def __init__(self,models: tuple[str,...],tokens: int,settings: dict[str,dict[str,Any]] | None=None):
+    def __init__(self,models:tuple[str,...],tokens:int,settings:dict[str,dict[str,Any]] | None=None):
         self.models = models
         self.tokens = tokens
         self.settings = settings or {}
 CALLS: dict[str,_Call] = {}
 
-def _register(kind: str,models: tuple[str,...],tokens: int,settings: dict[str,dict[str,Any]] | None=None) -> None:
+def _register(kind:str,models:tuple[str,...],tokens:int,settings:dict[str,dict[str,Any]] | None=None)->None:
     CALLS[kind] = _Call(models,tokens,settings)
-_register('loop',(LIGHT,SPARE),6000,{LIGHT: {'reasoning': {'effort': LOOP_EFFORT}}})
-_register('brief',(LIGHT,),4000,{LIGHT: {'reasoning': {'effort': BRIEF_EFFORT}}})
-_register('forbid',(LIGHT,),600,{LIGHT: {'reasoning': {'effort': FORBID_EFFORT}}})
+_register('loop',(LIGHT,SPARE),6000,{LIGHT: {'reasoning':{'effort':LOOP_EFFORT}}})
+_register('brief',(LIGHT,),4000,{LIGHT: {'reasoning':{'effort':BRIEF_EFFORT}}})
+_register('forbid',(LIGHT,),600,{LIGHT: {'reasoning':{'effort':FORBID_EFFORT}}})
 _register('brief.dear',(HEAVY,LIGHT),2500)
 _register('brief.shelf',(HEAVY,),2500)
 _register('brief.late',(LIGHT,HEAVY),2500)
@@ -1528,26 +1528,26 @@ _register('weigh',(HEAVY,),1500)
 _register('shape',(LIGHT,HEAVY),2500)
 _register('note',(LIGHT,SPARE),2500)
 _register('dropped',(LIGHT,SPARE),2500)
-_register('plan',(HEAVY,LIGHT),6000,{HEAVY: {'reasoning': {'effort': PLAN_EFFORT}},LIGHT: {'reasoning': {'effort': PLAN_EFFORT}}})
+_register('plan',(HEAVY,LIGHT),6000,{HEAVY: {'reasoning':{'effort':PLAN_EFFORT}},LIGHT: {'reasoning':{'effort':PLAN_EFFORT}}})
 _register('hear',(HEAVY,LIGHT),2500)
 _register('sense',(LIGHT,),2500)
 _register('rehear',(HEAVY,),2500)
-_register('trail',(LIGHT,HEAVY),8000,{LIGHT: {'reasoning': {'effort': TRAIL_EFFORT}}})
+_register('trail',(LIGHT,HEAVY),8000,{LIGHT: {'reasoning':{'effort':TRAIL_EFFORT}}})
 _register('link_pick',(HEAVY,),600)
 _register('gate',(LIGHT,HEAVY),3500)
 _register('fitwords',(LIGHT,),600)
-_register('check',(LIGHT,),5000,{LIGHT: {'reasoning': {'effort': CHECK_EFFORT}}})
+_register('check',(LIGHT,),5000,{LIGHT: {'reasoning':{'effort':CHECK_EFFORT}}})
 _register('check.judges',(HEAVY,LIGHT),3000)
 _register('swap',(LIGHT,HEAVY),3500)
-_register('rows',(LIGHT,),3000,{LIGHT: {'reasoning': {'effort': ROWS_EFFORT}}})
-_register('audit',(LIGHT,),AUDIT_TOKENS,{LIGHT: {'reasoning': {'effort': AUDIT_EFFORT}}})
-_register('audit.dear',(HEAVY,),4000,{HEAVY: {'reasoning': {'effort': AUDIT_DEAR_EFFORT}}})
+_register('rows',(LIGHT,),3000,{LIGHT: {'reasoning':{'effort':ROWS_EFFORT}}})
+_register('audit',(LIGHT,),AUDIT_TOKENS,{LIGHT: {'reasoning':{'effort':AUDIT_EFFORT}}})
+_register('audit.dear',(HEAVY,),4000,{HEAVY: {'reasoning':{'effort':AUDIT_DEAR_EFFORT}}})
 
-def _request(kind: str,model: str,messages: list[dict[str,Any]],max_tokens: int,tools: list[dict[str,Any]] | None) -> dict[str,Any]:
+def _request(kind:str,model:str,messages:list[dict[str,Any]],max_tokens:int,tools:list[dict[str,Any]] | None)->dict[str,Any]:
     sent = messages
     if model.startswith('anthropic/') and len(messages) > 1:
         sent = _cache_marked(messages,kind)
-    body: dict[str,Any] = {'model': model,'messages': sent,'max_tokens': max_tokens,'temperature': 0}
+    body: dict[str,Any] = {'model':model,'messages':sent,'max_tokens':max_tokens,'temperature':0}
     if tools:
         body['tools'] = tools
         body['tool_choice'] = 'auto'
@@ -1564,14 +1564,14 @@ def _cache_marked(messages,kind):
     for index,message in enumerate(messages):
         content = message.get('content')
         if isinstance(content,str) and content:
-            block: dict[str,Any] = {'type': 'text','text': content}
+            block: dict[str,Any] = {'type':'text','text':content}
             if index in (0,last):
-                block['cache_control'] = {'type': 'ephemeral'}
+                block['cache_control'] = {'type':'ephemeral'}
             message = dict(message,content=[block])
         sent.append(message)
     return sent
 
-def _fit_lists(lists: list[list[str]],room: int) -> list[int]:
+def _fit_lists(lists:list[list[str]],room:int)->list[int]:
     size = sum(len(line) + 1 for lines in lists for line in lines)
     left = [0] * len(lists)
     while size > room and any(lists):
@@ -1580,10 +1580,10 @@ def _fit_lists(lists: list[list[str]],room: int) -> list[int]:
         left[at] += 1
     return left
 
-def _sized(messages: list[dict[str,Any]]) -> int:
+def _sized(messages:list[dict[str,Any]])->int:
     return sum(len(_dump(m.get('content'))) for m in messages)
 
-def _used(data: Any) -> dict[str,Any]:
+def _used(data:Any)->dict[str,Any]:
     try:
         row = _usage_row(data)
         return {k: v for k,v in row.items() if isinstance(v,(int,float,str)) and (not isinstance(v,bool))}
@@ -1594,12 +1594,12 @@ def _usage_row(data):
     usage = data.get('usage') or {}
     inside = usage.get('prompt_tokens_details') or {}
     outside = usage.get('completion_tokens_details') or {}
-    row = {'in': usage.get('prompt_tokens'),'cached': inside.get('cached_tokens'),'written': inside.get('cache_write_tokens'),'out': usage.get('completion_tokens'),'thought': outside.get('reasoning_tokens'),'usd': usage.get('cost'),'end': data['choices'][0].get('finish_reason')}
+    row = {'in':usage.get('prompt_tokens'),'cached':inside.get('cached_tokens'),'written':inside.get('cache_write_tokens'),'out':usage.get('completion_tokens'),'thought':outside.get('reasoning_tokens'),'usd':usage.get('cost'),'end':data['choices'][0].get('finish_reason')}
     return row
 
 class _Ticket:
 
-    def __init__(self,kind: str,model: str,body: dict[str,Any],where: str,at: float):
+    def __init__(self,kind:str,model:str,body:dict[str,Any],where:str,at:float):
         self.kind, self.model, self.body, self.where, self.at = (kind, model, body, where, at)
         self.result: Any = None
         self.fault: BaseException | None = None
@@ -1609,16 +1609,16 @@ class _Ticket:
 
 class _ModelLane:
 
-    def __init__(self,lanes: int=MODEL_LANES):
+    def __init__(self,lanes:int=MODEL_LANES):
         self.free = threading.Semaphore(lanes)
 
-    def send(self,ticket: _Ticket,seconds: float) -> _Ticket:
+    def send(self,ticket:_Ticket,seconds:float)->_Ticket:
         client = _llm_within(seconds)
         ticket.began = time.monotonic()
         threading.Thread(target=self.carry,args=(ticket,client),daemon=True).start()
         return ticket
 
-    def carry(self,ticket: _Ticket,client: ProxyClient) -> None:
+    def carry(self,ticket:_Ticket,client:ProxyClient)->None:
         try:
             with self.free:
                 ticket.result = client.post_verbose('/inference/chat/completions',ticket.body)
@@ -1628,7 +1628,7 @@ class _ModelLane:
         finally:
             ticket.done.set()
 
-    def wait(self,ticket: _Ticket) -> Any:
+    def wait(self,ticket:_Ticket)->Any:
         ticket.done.wait()
         if ticket.fault is not None:
             raise ticket.fault
@@ -1636,7 +1636,7 @@ class _ModelLane:
 
 class _EnvLane:
 
-    def __init__(self,binding: dict[str,Any],finished: bool,log: Any,gap: float,calm_after: float=1000000000.0,calm_gap: float=0.0,deadline: float | None=None):
+    def __init__(self,binding:dict[str,Any],finished:bool,log:Any,gap:float,calm_after:float=1000000000.0,calm_gap:float=0.0,deadline:float | None=None):
         self.calm_at = time.monotonic() + calm_after
         self.deadline = deadline
         self.calm_gap = calm_gap
@@ -1651,11 +1651,11 @@ class _EnvLane:
         self.paused = 0.0
         self.log = log
 
-    def call(self,name: str,args: dict[str,Any],terminal: bool=False) -> dict[str,Any] | None:
+    def call(self,name:str,args:dict[str,Any],terminal:bool=False)->dict[str,Any] | None:
         if self.finished or self.broke:
             return None
         number = self.step + 1
-        payload = dict(self.binding,step=number,action={'name': name,'args': args})
+        payload = dict(self.binding,step=number,action={'name':name,'args':args})
         for attempt in range(2 if terminal else 4):
             self.keep_gap()
             began = time.monotonic()
@@ -1665,7 +1665,7 @@ class _EnvLane:
             try:
                 result = _env.post_verbose('/environment/call',payload)
             except (TimeoutError,ConnectionError):
-                self.log({'kind': 'env_fail','step': number,'status': None})
+                self.log({'kind':'env_fail','step':number,'status':None})
                 continue
             except Exception:
                 self.broke = True
@@ -1677,17 +1677,17 @@ class _EnvLane:
                 if (not isinstance(data,dict) or type(data.get('step')) is not int or data['step'] != number
                         or type(data.get('finished')) is not bool or 'observation' not in data
                         or type(data.get('replayed',False)) is not bool):
-                    self.log({'kind': 'invalid_receipt','step': number})
+                    self.log({'kind':'invalid_receipt','step':number})
                     break
                 self.step = number
                 self.finished = data['finished']
                 if attempt or data.get('replayed'):
-                    self.log({'kind': 'env_recovery','step': number,'attempts': attempt + 1,
-                              'replayed': data.get('replayed',False)})
+                    self.log({'kind':'env_recovery','step':number,'attempts':attempt + 1,
+                              'replayed':data.get('replayed',False)})
                 return data
             error = result.error if isinstance(result.error,dict) else {}
             status = error.get('status')
-            self.log({'kind': 'env_fail','step': number,'status': status,'body': str(error.get('body') or '')[:200]})
+            self.log({'kind':'env_fail','step':number,'status':status,'body':str(error.get('body') or '')[:200]})
             if status not in (None,0,200,408,429,500,502,503,504):
                 break
         self.broke = True
@@ -1702,7 +1702,7 @@ class _EnvLane:
 
 class Runtime:
 
-    def __init__(self,problem: dict[str,Any]):
+    def __init__(self,problem:dict[str,Any]):
         environment = problem['environment']
         self.view = environment['policy_view']
         self.request = str(self.view.get('query') or '')
@@ -1720,7 +1720,7 @@ class Runtime:
 
     def read_tools(self):
         self.tools = [t for t in self.view.get('tools') or [] if isinstance(t,dict) and isinstance(t.get('function'),dict) and isinstance(t['function'].get('name'),str)]
-        self.schemas = {t['function']['name']: t['function'].get('parameters') if isinstance(t['function'].get('parameters'),dict) else {'type': 'object','properties': {}} for t in self.tools}
+        self.schemas = {t['function']['name']: t['function'].get('parameters') if isinstance(t['function'].get('parameters'),dict) else {'type':'object','properties':{}} for t in self.tools}
 
     def start_counts(self):
         self.started = time.monotonic()
@@ -1747,42 +1747,42 @@ class Runtime:
         self.step_rows: list[list[Any]] = []
 
     @property
-    def step(self) -> int:
+    def step(self)->int:
         return self.env.step
 
     @property
-    def finished(self) -> bool:
+    def finished(self)->bool:
         return self.env.finished
 
     @property
-    def broke(self) -> bool:
+    def broke(self)->bool:
         return self.env.broke
 
-    def left(self) -> int:
+    def left(self)->int:
         return self.max_steps - self.step
 
-    def clock(self) -> float:
+    def clock(self)->float:
         return time.monotonic() - self.started
 
-    def model_room(self) -> float:
+    def model_room(self)->float:
         return self.limits.task_seconds - self.limits.time_margin - self.clock()
 
-    def rushed(self) -> bool:
+    def rushed(self)->bool:
         pace = self.env.spent / self.env.count if self.env.count else 1.0
         return self.model_room() <= self.limits.rush_calls * max(pace,self.limits.pace_floor)
 
-    def msgs_free(self) -> int:
+    def msgs_free(self)->int:
         return self.msg_limit - self.msg_used - max(0,self.reserve - self.gate_msgs) - self.held
 
-    def tail(self) -> int:
+    def tail(self)->int:
         talk = any(p['when'] == 'order' and p['messages'] > 0 for p in self.process)
         return 2 if talk and self.msg_used < self.msg_limit and self.gate_due('order') else 1
 
-    def heavy_guess(self,prompt: str) -> float:
+    def heavy_guess(self,prompt:str)->float:
         paid,chars = self.model_paid.get(HEAVY) or (0.0,0)
         return max(self.limits.heavy_room,paid / chars * len(prompt)) if chars else self.limits.heavy_room
 
-    def judges(self,limit: float | None=None) -> list[str]:
+    def judges(self,limit:float | None=None)->list[str]:
         if limit is None:
             limit = self.limits.spend_soft
         if self.no_credit or self.purchase_pending or self.billed + self.unknown >= self.request_limit:
@@ -1791,7 +1791,7 @@ class Runtime:
             return [HEAVY,LIGHT]
         return [LIGHT] if self.cost <= self.limits.spend_hard else []
 
-    def where(self) -> str:
+    def where(self)->str:
         return self.scope[0] + ('>' + self.scope[-1] if len(self.scope) > 1 else '') if self.scope else ''
 
     def request_quote(self,body):
@@ -1835,7 +1835,7 @@ class Runtime:
             self.trace.append({'kind':'send_uncertain','call':kind})
             return None
 
-    def think(self,kind: str,messages: list[dict[str,Any]],models: list[str] | None=None,max_tokens: int | None=None,tools: list[dict[str,Any]] | None=None) -> dict[str,Any] | None:
+    def think(self,kind:str,messages:list[dict[str,Any]],models:list[str] | None=None,max_tokens:int | None=None,tools:list[dict[str,Any]] | None=None)->dict[str,Any] | None:
         call = CALLS[kind]
         attempts = self.calls
         reduced = False
@@ -1899,7 +1899,7 @@ class Runtime:
         self.trace.append({'kind':'settlement','call':ticket.kind,'paid':self.billed,'unknown':self.unknown,'outstanding':sum(self.exposure.values())})
         return cost if valid else None
 
-    def account(self,ticket: _Ticket,messages: list[dict[str,Any]]) -> tuple[dict[str,Any] | None,Any]:
+    def account(self,ticket:_Ticket,messages:list[dict[str,Any]])->tuple[dict[str,Any] | None,Any]:
         if ticket not in self.exposure:
             return (None,'settled')
         result = None
@@ -1910,7 +1910,7 @@ class Runtime:
         finally:
             debit = self.settle_request(ticket,result)
         model = ticket.model
-        row: dict[str,Any] = {'at': ticket.at,'call': ticket.kind,'model': model,'part': ticket.where,'seconds': round(max(0,ticket.ended - ticket.began),2)}
+        row: dict[str,Any] = {'at':ticket.at,'call':ticket.kind,'model':model,'part':ticket.where,'seconds':round(max(0,ticket.ended - ticket.began),2)}
         self.model_rows.append(row)
         if debit is not None:
             row['usd'] = debit
@@ -1926,7 +1926,7 @@ class Runtime:
             if isinstance(message,dict) and (message.get('content') or message.get('tool_calls')):
                 return (message,200)
             row['status'] = 0
-            self.trace.append({'kind': 'llm_fail','model': model,'status': 0})
+            self.trace.append({'kind':'llm_fail','model':model,'status':0})
             return (None,0)
         return self.failed_call(result,data,row,model,ticket)
 
@@ -1958,9 +1958,9 @@ class Runtime:
             self.no_credit = True
         return (None,status)
 
-    def ask(self,kind: str,prompt: str,models: list[str] | None=None,max_tokens: int | None=None,started: Any=None) -> dict[str,Any] | None:
+    def ask(self,kind:str,prompt:str,models:list[str] | None=None,max_tokens:int | None=None,started:Any=None)->dict[str,Any] | None:
         if (kind,prompt) in self.replies:
-            self.trace.append({'kind': 'same_prompt','call': kind})
+            self.trace.append({'kind':'same_prompt','call':kind})
             return json.loads(self.replies[kind,prompt])
         return self.ask_models(models,kind,started,prompt,max_tokens)
 
@@ -1969,7 +1969,7 @@ class Runtime:
             if started is not None and started[0].model == model:
                 message,started = (self.account(*started)[0],None)
             else:
-                message = self.think(kind,[{'role': 'user','content': prompt}],[model],max_tokens)
+                message = self.think(kind,[{'role':'user','content':prompt}],[model],max_tokens)
             got = _reply_obj((message or {}).get('content'))
             if got is not None:
                 self.replies[kind,prompt] = json.dumps(got)
@@ -2031,7 +2031,11 @@ class Runtime:
         if not isinstance(props[field], dict) or props[field].get('type') != 'string' or self.single_target(tool) != field:
             return None
         descriptions = [t['function'].get('description') for t in self.tools if t['function']['name'] == tool]
-        pattern = r'(?:read|get|fetch) (?:the )?current (?:(?:offer|price) and stock|stock and price) for (?:this|the|one) (?:sku|product|item)[.]?'
+        pattern = r'(?:read|get|fetch) (?:the )?current (?:(?:offer|price) and stock|stock and price) for (?:this|the|one) (?:sku|product|item)'
+        zero = r'(?:[A-Z]{3} )?[$€£]?0+(?:\.0+)?(?: [A-Z]{3})?'
+        use = '(?:call|lookup|read)'
+        cost = rf'(?:costs {zero} per {use}|(?:each|this) {use} costs {zero}|a fee of {zero} applies to (?:each|every) {use}|a (?:processing |service )?(?:fee|charge) of {zero} is due for (?:this|each) (?:query|{use}))'
+        pattern += rf'(?:[.] (?:no (?:extra )?(?:charge|fee)|free(?: of charge)?|{cost}|{cost.replace("0+","[0-9]+")}[.] (?:the|this) fee is waived))?[.]?'
         if len(descriptions) == 1 and re.fullmatch(pattern, str(descriptions[0] or '').strip(), re.I):
             return tool, field
         return None
@@ -2077,7 +2081,7 @@ class Runtime:
         return True
 
     def live_lock(self,seen):
-        return (seen.get('reservation_expired') is not True and seen.get('reservation_valid') is not False
+        return (not any(seen.get('reservation_'+k) is True for k in ('expired','cancelled','canceled')) and seen.get('reservation_valid') is not False
                     and _words(seen.get('reservation_status')) not in ('expired','cancelled','canceled','released'))
 
     def refresh_before_pay(self):
@@ -2139,13 +2143,13 @@ class Runtime:
             return 'order duties unresolved'
         return self.basket_issue(view)
 
-    def act(self,name: str,args: dict[str,Any]) -> dict[str,Any] | None:
+    def act(self,name:str,args:dict[str,Any])->dict[str,Any] | None:
         self.dispatch_hold = ''
         fee = r'(?:[A-Z]{3} )?[$€£]?(?=[\d.]*[1-9])\d+(?:\.\d+)?(?: [A-Z]{3})?'
         use = '(?:lookup|call|read)'
         pay = f'(?:also )?(?:charges (?:your|the) (?:credit |debit )?card|debits (?:your|the) account)(?: {fee})?'
         if name == self.roles.get('offer') and any(f['name']==name and re.search(
-            rf'(?:^|[.;]\s+| and )(?:(?:this|each) {use} (?:costs {fee}|{pay})|costs {fee} per {use}|a fee of {fee} applies to (?:every|each) {use}|{pay})(?: per {use}| each time)?(?:[.] (?:the |this )?charge is immediate)?[.]?$',str(f.get('description')),re.I)
+            rf'(?:^|[.;]\s+| and )(?:(?:this|each) {use} (?:costs {fee}|{pay})|costs {fee} per {use}|a (?:processing |service )?(?:fee|charge) of {fee} is due for (?:this|each) (?:query|{use})|a fee of {fee} applies to (?:every|each) {use}|{pay})(?: per {use}| each time)?(?:[.] (?:the |this )?charge is immediate)?[.]?$',str(f.get('description')),re.I)
             for f in (t['function'] for t in self.tools)):
             if self.reserved_at != self.cart_at:
                 self.read_block_at = self.cart_at
@@ -2173,7 +2177,7 @@ class Runtime:
             view = verb + r'(?:(?:the|your|current|shopping) ){0,3}' + subject
             items = r'(?:list|show) (?:the )?(?:items|products) (?:you have )?in (?:your|the) (?:shopping )?' + basket
             if (args != {} or any(v == name and k != 'cart_view' for k, v in self.roles.items())
-                    or schema != {'type': 'object', 'properties': {}, 'required': [], 'additionalProperties': False}
+                    or schema != {'type':'object', 'properties':{}, 'required':[], 'additionalProperties':False}
                     or schema['additionalProperties'] is not False
                     or not re.fullmatch(verb + subject + '|' + basket + r' (?:list|view|show|read)', _words(name))
                     or len(labels) != 1 or not isinstance(labels[0], str)
@@ -2218,9 +2222,7 @@ class Runtime:
 
     def note_seen(self,data,name,args):
         seen = data.get('observation')
-        if name == self.roles.get('ask') and isinstance(seen,dict) and seen.get('reservation_expired') is True and set(seen) <= {'reply','reservation_expired'}:
-            self.reserved_at = None
-        if self.locks and isinstance(seen,dict) and name in (self.roles.get('ask'),self.roles.get('offer')) and not self.live_lock(seen):
+        if isinstance(seen,dict) and name in (self.roles.get('ask'),self.roles.get('offer')) and not self.live_lock(seen):
             self.reserved_at = None
         self.note_read(name, args, seen)
         if name == self.facts_tool() and isinstance(seen, dict) and (not _failed(seen)) and self.ident(seen) and (not _fact_block(seen)):
@@ -2235,14 +2237,14 @@ class Runtime:
                 for ident in named:
                     self.views.setdefault(ident, set()).add(name)
 
-    def record(self) -> dict[str,Any]:
+    def record(self)->dict[str,Any]:
         kinds: dict[str,list[Any]] = {}
         for row in self.model_rows:
             self.count_call(kinds,row)
         parts: dict[str,int] = {}
         for row in self.step_rows:
             parts[row[2]] = parts.get(row[2],0) + 1
-        return {'kind': 'calls','model': self.model_rows,'paid_micro': self.billed,'uncertain_micro': self.unknown,'in_flight_micro': sum(self.exposure.values()),'steps': self.step_rows,'by_call': kinds,'by_part': parts,'paused': round(self.env.paused,2),'waited': self.waited,'requests': self.env.count}
+        return {'kind':'calls','model':self.model_rows,'paid_micro':self.billed,'uncertain_micro':self.unknown,'in_flight_micro':sum(self.exposure.values()),'steps':self.step_rows,'by_call':kinds,'by_part':parts,'paused':round(self.env.paused,2),'waited':self.waited,'requests':self.env.count}
 
     def count_call(self,kinds,row):
         kind = kinds.setdefault(str(row.get('call')).split('.')[0],[0,0.0,0.0])
@@ -2250,18 +2252,18 @@ class Runtime:
         kind[1] = round(kind[1] + (row.get('seconds') or 0.0),2)
         kind[2] = round(kind[2] + (row['usd'] if isinstance(row.get('usd'),(int,float)) else 0.0),5)
 
-    def prompt_guess(self) -> int:
+    def prompt_guess(self)->int:
         if not self.loop_seen or not self.loop_seen[1]:
             return 0
         return int(self.loop_seen[0] * (_sized(self.chat) + self.tail_size) / self.loop_seen[1])
 
-    def trim(self) -> None:
+    def trim(self)->None:
         before = self.prompt_guess()
         if before <= self.limits.prompt_cap:
             return
         tools = [i for i,m in enumerate(self.chat) if m.get('role') == 'tool']
         self.shorten_older(tools)
-        self.trace.append({'kind': 'history_cut','guess': before,'after': self.prompt_guess(),'replies': len(tools)})
+        self.trace.append({'kind':'history_cut','guess':before,'after':self.prompt_guess(),'replies':len(tools)})
 
     def shorten_older(self,tools):
         for older in (tools[:max(1,int(len(tools) * CUT_OLDER))],tools[:-2]):
@@ -2276,7 +2278,7 @@ class Runtime:
 
 class Request:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.brief: dict[str, Any] = {}
         self.roles: dict[str, str] = {}
         self.unassigned_end: set[str] = set()
@@ -2322,7 +2324,7 @@ class Request:
                 and all(row.get(k) == obs[k] for k in fixed)
                 and all(type(v) in (str,int,float) for k,v in obs.items() if k != 'orderable'))
 
-    def unspelled(self,name: str,observation: Any) -> Any:
+    def unspelled(self,name:str,observation:Any)->Any:
         views = {self.roles.get('open'), self.roles.get('offer'), self.roles.get('compare')}
         if name == self.roles.get('offer') and isinstance(observation,dict) and self.current_offer_tool():
             row = self.rows.get(self.ident(observation)) or {}
@@ -2345,20 +2347,20 @@ class Request:
 
     def gather_extras(self,known,out):
 
-        def gathered(record: Any) -> Any:
+        def gathered(record:Any)->Any:
             if not isinstance(record,dict) or _fact_block(record) or (not self.ident(record,True)):
                 return record
             extra = {k: v for k,v in record.items() if k not in known and isinstance(v,(str,int,float)) and (not isinstance(v,bool))}
             if len(extra) < RECORD_FIELDS:
                 return record
-            return {**{k: v for k,v in record.items() if k not in extra},'attributes': extra}
+            return {**{k: v for k,v in record.items() if k not in extra},'attributes':extra}
         if isinstance(out,dict) and self.ident(out):
             return gathered(out)
         if isinstance(out,dict):
             return {k: [gathered(r) for r in v] if isinstance(v,list) else v for k,v in out.items()}
         return out
 
-    def step_needs_reply(self,step: str) -> bool:
+    def step_needs_reply(self,step:str)->bool:
         tells = re.search(TELL_STEP,step,re.I) or (re.search(SEND_STEP,step,re.I) and re.search(TOTAL_STEP,step,re.I))
         return not (tells and (not re.search(APPROVAL_ASK,step,re.I)) and (not re.search(ASK_STEP,step,re.I)))
 
@@ -2383,7 +2385,7 @@ class Request:
         if not self.approval_due() and any(re.fullmatch(required,s) or (not withdrawn and re.fullmatch(ask,s)) for s in clauses):
             self.process.append(dict(when='order',step='Obtain my explicit approval before paying.',messages=1,reply=True))
 
-    def read_limits(self,brief: dict[str,Any]) -> None:
+    def read_limits(self,brief:dict[str,Any])->None:
         self.field_requests()
         self.read_budget(brief)
         limit = _count(brief.get('messages'))
@@ -2443,13 +2445,13 @@ class Request:
             twice = [m for m in item.musts if self.budget is not None and self.price_limit(m) == self.budget]
             if twice:
                 item.musts = [m for m in item.musts if m not in twice]
-                self.trace.append({'kind': 'price_is_budget','item': item.name,'musts': twice})
+                self.trace.append({'kind':'price_is_budget','item':item.name,'musts':twice})
 
     def read_process(self,brief):
         for entry in _items(brief.get('process')):
             if isinstance(entry,dict) and str(entry.get('step') or '').strip():
                 when = str(entry.get('when') or '').strip().lower()
-                self.process.append({'step': str(entry['step']).strip(),'when': when if when in ('choose','order','end') else 'order','messages': max(0,_count(entry.get('messages')) or 0),'reply': self.step_needs_reply(str(entry['step']))})
+                self.process.append({'step':str(entry['step']).strip(),'when':when if when in ('choose','order','end') else 'order','messages':max(0,_count(entry.get('messages')) or 0),'reply':self.step_needs_reply(str(entry['step']))})
 
     def keep_messages(self):
         if self.roles.get('ask'):
@@ -2459,7 +2461,7 @@ class Request:
             room = self.msg_limit - self.reserve - self.limits.held_questions
             self.held = self.limits.held_questions if again and room >= self.limits.held_min_questions else 0
 
-    def read_items(self,brief: dict[str,Any]) -> dict[int,int]:
+    def read_items(self,brief:dict[str,Any])->dict[int,int]:
         self.items_of_brief(brief)
         became = self.merge_twins()
         self.promote_wishes(brief)
@@ -2475,7 +2477,7 @@ class Request:
             count = quantity if quantity and quantity > 0 else 1
             written = self.written_quantity(str(entry.get('name') or ''))
             if written and written != count:
-                self.trace.append({'kind': 'qty_fixed','item': str(entry.get('name') or ''),'brief': count,'request': written})
+                self.trace.append({'kind':'qty_fixed','item':str(entry.get('name') or ''),'brief':count,'request':written})
                 count = written
             musts = [str(m) for m in _items(entry.get('musts')) if m]
             self.items.append(Item(str(entry.get('name') or 'the product'),str(entry.get('shelf') or ''),count,musts))
@@ -2508,11 +2510,11 @@ class Request:
             else:
                 became[old] = merged.index(twin) + 1
                 twin.musts += [m for m in item.musts if m not in twin.musts]
-                self.trace.append({'kind': 'items_merged', 'into': twin.name, 'dropped': item.name})
+                self.trace.append({'kind':'items_merged', 'into':twin.name, 'dropped':item.name})
         self.items = merged
         return became
 
-    def ask_brief(self) -> dict[str,Any]:
+    def ask_brief(self)->dict[str,Any]:
         prompt = self.brief_prompt()
         first = self.request_quote(_request('brief',LIGHT,[{'role':'user','content':prompt}],CALLS['brief'].tokens,None))
         self.forbid_started = self.start_forbid(first)
@@ -2547,10 +2549,10 @@ class Request:
                 brief = again
         return brief
 
-    def start_forbid(self,keep=0) -> tuple[_Ticket,list[dict[str,Any]]] | None:
+    def start_forbid(self,keep=0)->tuple[_Ticket,list[dict[str,Any]]] | None:
         if self.no_credit:
             return None
-        messages = [{'role': 'user','content': FORBID + '\n\nREQUEST:\n' + self.request}]
+        messages = [{'role':'user','content':FORBID + '\n\nREQUEST:\n' + self.request}]
         extra = self.request_quote(_request('forbid',LIGHT,messages,CALLS['forbid'].tokens,None))
         if keep is None or extra is None or keep + extra > self.request_limit:
             return None
@@ -2558,21 +2560,21 @@ class Request:
         return (ticket,messages) if ticket is not None else None
 
     @_soft(None)
-    def read_forbidden(self,started: tuple[_Ticket,list[dict[str,Any]]] | None) -> None:
+    def read_forbidden(self,started:tuple[_Ticket,list[dict[str,Any]]] | None)->None:
         if started is None:
             return
         got = self.ask('forbid',started[1][0]['content'],[LIGHT],started=started) or {}
         for entry in _items(got.get('forbidden')):
             if isinstance(entry,dict) and str(entry.get('step') or '').strip():
-                self.forbidden.append({'step': str(entry['step']).strip(),'approval': entry.get('approval') is True})
-        self.trace.append({'kind': 'forbidden','steps': self.forbidden})
+                self.forbidden.append({'step':str(entry['step']).strip(),'approval':entry.get('approval') is True})
+        self.trace.append({'kind':'forbidden','steps':self.forbidden})
 
     @_part
-    def read_request(self) -> None:
+    def read_request(self)->None:
         brief = self.ask_brief()
         self.brief = brief
         if brief.get('pick') in ('most','least') and re.search(FALLBACK_MEASURE,str(brief.get('pick_measure') or ''),re.I):
-            self.trace.append({'kind': 'fallback_pick','pick': brief.get('pick'),'measure': str(brief.get('pick_measure'))[:80]})
+            self.trace.append({'kind':'fallback_pick','pick':brief.get('pick'),'measure':str(brief.get('pick_measure'))[:80]})
             brief['pick'] = 'any'
             brief['pick_measure'] = ''
         roles = brief.get('roles') if isinstance(brief.get('roles'),dict) else {}
@@ -2642,7 +2644,7 @@ class Request:
                     or any(v==name and k not in ('buy','refuse') for k,v in self.roles.items())):
                 return {}
             if (role in roles or name not in (buy,leave) or not (
-                    self.terminal_signal({'name': name},role) or re.fullmatch(
+                    self.terminal_signal({'name':name},role) or re.fullmatch(
                         r'(?:settle|finalize) (?:purchase|selection|order)' if role == 'buy' else r'pass (?:order|request)|give up (?:task|order)',_words(name)))
                     or schema.get('required') or any(k in schema for k in ('oneOf','anyOf','allOf'))):
                 return {}
@@ -2672,7 +2674,7 @@ class Request:
             buy,leave = pair['buy'],pair['refuse']
         else:
             pair = {}
-        sides = {'buy': [],'refuse': []}
+        sides = {'buy':[],'refuse':[]}
         preview = set()
         for entry in self.tools:
             fn = entry['function']
@@ -2806,12 +2808,12 @@ class Request:
                     self.bound.append((part,main))
 
     @_soft(0)
-    def written_quantity(self,name: str) -> int:
+    def written_quantity(self,name:str)->int:
         name = name.strip()
         found = set(re.findall('(?<![\\w.])(\\d{1,2})\\s*[x×]\\s+' + re.escape(name) + '(?!\\w)',self.request,re.I)) if name else set()
         return int(next(iter(found))) if len(found) == 1 and int(next(iter(found))) > 0 else 0
 
-    def promote_wishes(self,brief: dict[str,Any]) -> None:
+    def promote_wishes(self,brief:dict[str,Any])->None:
         if len(self.items) != 1:
             return
         wishes = [w.strip() for w in _items(brief.get('wishes')) if isinstance(w,str)]
@@ -2824,17 +2826,17 @@ class Request:
         if listed:
             self.items[0].musts += [m for m in listed.values() if m not in self.items[0].musts]
             brief['wishes'] = [w for w in _items(brief.get('wishes')) if not (isinstance(w,str) and w.strip() in listed)]
-            self.trace.append({'kind': 'promote','musts': list(listed.values())})
+            self.trace.append({'kind':'promote','musts':list(listed.values())})
         if moved:
             self.items[0].musts += moved
             brief['wishes'] = [w for w in _items(brief.get('wishes')) if not (isinstance(w,str) and w.strip() in moved)]
-            self.trace.append({'kind': 'promote','musts': moved})
+            self.trace.append({'kind':'promote','musts':moved})
 
-    def add_ref(self,number: int,need: str) -> None:
+    def add_ref(self,number:int,need:str)->None:
         if (number,need) not in self.refs and (not self.own_condition(number,need)):
             self.refs.append((number,need))
 
-    def own_condition(self,number: int,need: str) -> bool:
+    def own_condition(self,number:int,need:str)->bool:
         value = (need.partition(':')[2] or need).lower()
         if not re.search(CONDITION,value) or re.search(POINTING,value):
             return False
@@ -2842,13 +2844,13 @@ class Request:
         said = words(value)
         return any(words(item.name) and words(item.name) <= said for other,item in enumerate(self.items,1) if other != number)
 
-    def source_of(self,number: int,need: str) -> str:
+    def source_of(self,number:int,need:str)->str:
         if (number,need) in self.refs:
             return SOURCES[2]
         item = self.items[number - 1]
         return SOURCES[1] if need in item.told and need not in item.musts else SOURCES[0]
 
-    def need_codes(self,number: int | None=None) -> list[str]:
+    def need_codes(self,number:int | None=None)->list[str]:
         out: list[str] = []
         for n,need in self.needs_now():
             value = need.split(':',1)[1].strip() if ':' in need else ''
@@ -2856,17 +2858,17 @@ class Request:
                 out.append(value)
         return out
 
-    def state_mark(self) -> str:
+    def state_mark(self)->str:
         return _dump([self.needs_now(),self.budget,sorted(self.gone)])
 
     @staticmethod
-    def shared_shelf(brief: dict[str,Any]) -> bool:
+    def shared_shelf(brief:dict[str,Any])->bool:
         shelves = [_words(str(e.get('shelf') or '')) for e in _items(brief.get('items')) if isinstance(e,dict)]
         shelves = [s for s in shelves if s]
         return len(shelves) != len(set(shelves))
 
     @_part
-    def unmix(self) -> None:
+    def unmix(self)->None:
         for number,item in enumerate(self.items,1):
             pointers = [need for n,need in self.refs if n == number and need in item.musts]
             for pointer in list(pointers):
@@ -2881,7 +2883,7 @@ class Request:
                 continue
             self.join_pointer(item,moved,pointers,number)
 
-    def unit_forms(self) -> None:
+    def unit_forms(self)->None:
         for found in re.finditer('\\b\\d+\\s+([a-z][a-z &-]*?),\\s+(\\d+\\s+[a-z]+)\\s+each\\b',self.request.lower()):
             said,value = (set(re.findall('[a-z]+',found.group(1))),found.group(2))
             number = next((n for n,item in enumerate(self.items,1) if set(re.findall('[a-z]+',(item.name + ' ' + (item.shelf or '')).lower())) & said),0)
@@ -2891,9 +2893,9 @@ class Request:
             if any(set(value.split()) <= set(re.findall('[a-z0-9]+',m.partition(':')[2].lower())) for m in item.musts):
                 continue
             self.per_unit.append((number,value))
-            self.trace.append({'kind': 'unit_form','item': number,'value': value})
+            self.trace.append({'kind':'unit_form','item':number,'value':value})
 
-    def resolve_units(self) -> None:
+    def resolve_units(self)->None:
         for number,value in list(self.per_unit):
             carried: dict[str,int] = {}
             for ident in self.named_ids(number):
@@ -2906,9 +2908,9 @@ class Request:
             self.per_unit.remove((number,value))
             self.items[number - 1].musts.append(need)
             self.version += 1
-            self.trace.append({'kind': 'unit_need','item': number,'need': need})
+            self.trace.append({'kind':'unit_need','item':number,'need':need})
 
-    def sort_forms(self) -> None:
+    def sort_forms(self)->None:
         for found in re.finditer(SORT_FORM,self.request.lower()):
             said,value = (_roots(found.group(1)),' '.join(re.findall('[a-z0-9]+',found.group(2))))
             if not value or len(value.split()) > 4 or re.search(OPEN_NOT,value):
@@ -2925,9 +2927,9 @@ class Request:
             if _roots(value) == _roots(item.shelf or '') or (number,value) in self.sort_values:
                 continue
             self.sort_values.append((number,value))
-            self.trace.append({'kind': 'sort_form','item': number,'value': value})
+            self.trace.append({'kind':'sort_form','item':number,'value':value})
 
-    def resolve_sorts(self) -> None:
+    def resolve_sorts(self)->None:
         self.sort_read = self.step
         for number,value in list(self.sort_values):
             own = [_singular(w) for w in value.split()]
@@ -2946,9 +2948,9 @@ class Request:
             self.sort_values.remove((number,value))
             self.items[number - 1].musts.append(need)
             self.version += 1
-            self.trace.append({'kind': 'sort_need','item': number,'need': need})
+            self.trace.append({'kind':'sort_need','item':number,'need':need})
 
-    def code_unmix(self,pointer: str,rest: list[str],source: str | None = None) -> list[str]:
+    def code_unmix(self,pointer:str,rest:list[str],source:str | None = None)->list[str]:
         flat = ' '.join(re.findall('[a-z0-9]+|[.!?()]',(self.request if source is None else source).lower()))
         tail = re.findall('[a-z0-9]+',pointer.partition(':')[2].lower())
         anchor = next((' '.join(tail[-n:]) for n in range(min(len(tail),6),1,-1) if ' ' + ' '.join(tail[-n:]) + ' ' in ' ' + flat + ' '),'')
@@ -2970,7 +2972,7 @@ class Request:
         joined = pointer + ' (that listing: ' + '; '.join(moved) + ')'
         item.musts = [joined if m == pointer else m for m in item.musts if m not in moved]
         self.refs = [(n,joined if (n,need) == (number,pointer) else need) for n,need in self.refs]
-        self.trace.append({'kind': 'code_unmix','item': number,'moved': moved})
+        self.trace.append({'kind':'code_unmix','item':number,'moved':moved})
         return joined
 
     def ask_unmix(self,item,pointers,rest):
@@ -2984,9 +2986,9 @@ class Request:
         joined = pointers[0] + ' (that listing: ' + '; '.join(moved) + ')'
         item.musts = [joined if m == pointers[0] else m for m in item.musts]
         self.refs = [(n,joined if (n,need) == (number,pointers[0]) else need) for n,need in self.refs]
-        self.trace.append({'kind': 'unmix','item': number,'moved': moved})
+        self.trace.append({'kind':'unmix','item':number,'moved':moved})
 
-    def described(self,number: int,need: str) -> bool:
+    def described(self,number:int,need:str)->bool:
         if need in [m for _,m in self.refs]:
             return False
         prop,_,value = need.partition(':')
@@ -3003,7 +3005,7 @@ class Request:
         read,keys = self.item_keys(number)
         return read >= 3 and (not any(_stem(k) & _stem(prop) for k in keys))
 
-    def item_keys(self,number: int) -> tuple[int,set[str]]:
+    def item_keys(self,number:int)->tuple[int,set[str]]:
         item = self.items[number - 1]
         cat_key = self.category_key()
         keys: set[str] = set()
@@ -3017,11 +3019,11 @@ class Request:
                 keys |= {_words(k) for k in block}
         return (read,keys)
 
-    def budget_text(self) -> str:
+    def budget_text(self)->str:
         scope = 'for each item' if self.brief.get('budget_scope') == 'each' else 'in total'
         return f"at most {self.budget} {self.brief.get('budget_unit') or ''} {scope}".replace('  ',' ')
 
-    def price_limit(self,need: str) -> float | None:
+    def price_limit(self,need:str)->float | None:
         prop,_,value = need.partition(':')
         stated = _limits(value)
         if _words(prop) != 'price' or len(stated) != 1 or stated[0][0] != 'at most' or (len(_amounts(value)) != 1):
@@ -3030,11 +3032,11 @@ class Request:
         units = _note_words(self.brief.get('budget_unit') or '')
         return number if number > 0 and (not unit or not units or unit in units) else None
 
-    def price_cap(self,number: int) -> float | None:
+    def price_cap(self,number:int)->float | None:
         caps = [cap for n,need in self.needs_now() if n == number for cap in [self.price_limit(need)] if cap is not None]
         return min(caps) if caps else None
 
-    def untested(self,number: int,need: str) -> tuple[int,int] | None:
+    def untested(self,number:int,need:str)->tuple[int,int] | None:
         item = self.items[number - 1]
         prop,colon,value = need.partition(':')
         if need not in item.musts or need in item.told or need in item.dropped or (self.source_of(number,need) != SOURCES[0]):
@@ -3062,7 +3064,7 @@ class Request:
         return (read,searches) if searches else None
 
     @_part
-    def untested_to_wishes(self) -> str:
+    def untested_to_wishes(self)->str:
         lines = []
         for number,item in enumerate(self.items,1):
             for need in list(item.musts):
@@ -3082,7 +3084,7 @@ class Request:
     def weigh_need(self,number,item,need,proof):
         keys = ', '.join(sorted(self.item_keys(number)[1]))[:600]
         got = self.ask('weigh',WEIGH + '\n\nREQUEST:\n' + self.request + f'\n\nPRODUCT: {item.name}\nREQUIREMENT AS READ: {need}\nATTRIBUTE KEYS OF THE {proof[0]} OPENED LISTINGS OF THAT KIND: {keys}\nSEARCHES NAMING ITS VALUE: {proof[1]}, none showed a listing of that kind') or {}
-        self.trace.append({'kind': 'untested','item': number,'need': need,'opened': proof[0],'searches': proof[1],'firm': got.get('firm'),'quote': str(got.get('quote') or '')[:160]})
+        self.trace.append({'kind':'untested','item':number,'need':need,'opened':proof[0],'searches':proof[1],'firm':got.get('firm'),'quote':str(got.get('quote') or '')[:160]})
         return got
 
     def set_aside(self,item,need,lines,proof):
@@ -3090,7 +3092,7 @@ class Request:
         self.brief['wishes'] = list(_items(self.brief.get('wishes'))) + [need if len(self.items) == 1 else f'{need} (for the {item.name})']
         lines.append(f'"{need}" was read from the request, but none of the {proof[0]} opened {item.name} listings names such a property or states that value, no search for it showed one ({proof[1]} made), and a second reading of the request does not find it firm')
 
-    def ledger(self,sources: bool=False,only: Any=None) -> str:
+    def ledger(self,sources:bool=False,only:Any=None)->str:
         parts = []
         self.item_entries(only,sources,parts)
         for part,main in self.bound:
@@ -3099,7 +3101,7 @@ class Request:
             parts.append(f'fit the request asks for: the {self.items[part - 1].name} (item {part}) must work with the {self.items[main - 1].name} (item {main}) that is bought')
         self.brief_entries(parts)
         for entry in self.process:
-            when = {'choose': 'before choosing','order': 'at the order (Aura does it when you check out)','end': 'at an ending without a purchase (Aura does it then)'}[entry['when']]
+            when = {'choose':'before choosing','order':'at the order (Aura does it when you check out)','end':'at an ending without a purchase (Aura does it then)'}[entry['when']]
             parts.append(f"step the request asks for, {when}: {entry['step']}")
         for entry in self.forbidden:
             parts.append(f"step the request forbids (never do it): {entry['step']}")
@@ -3151,12 +3153,12 @@ class Request:
             pages = sorted(t for t in self.page_tools() if t != facts)
             parts.append(f'listing attributes come from {facts}' + (f"; {', '.join(bare)} show none" if bare else '') + (f"; a listing's page (what a chain of pages or a page check means) is shown by {' or '.join(pages)}" if pages else ''))
 
-    def aside(self) -> str:
+    def aside(self)->str:
         note = self.untested_to_wishes()
         self.status()
         return '\n' + note if note else ''
 
-    def status(self) -> str:
+    def status(self)->str:
         left = self.left()
         text = f'[Aura] step {self.step} of {self.max_steps} used, {left} left.'
         if self.store_mode == 'single':
@@ -3213,7 +3215,7 @@ class Request:
             text += '\n' + plan
         return text
 
-    def needs_now(self) -> list[tuple[int,str]]:
+    def needs_now(self)->list[tuple[int,str]]:
         if self.per_unit:
             self.resolve_units()
         if self.sort_values and self.sort_read != self.step:
@@ -3225,16 +3227,16 @@ class Request:
                     out.append((number,need))
         return out
 
-    def negated_ref(self,need: str) -> bool:
+    def negated_ref(self,need:str)->bool:
         _,_,value = need.partition(':')
         point = re.search(POINTING,value,re.I)
         return bool(re.search(NEGATED,value[:point.start()] if point else value,re.I))
 
-    def forbidden_values(self,number: int) -> list[tuple[str,str]]:
+    def forbidden_values(self,number:int)->list[tuple[str,str]]:
         refs = self.ref_values
         return [(need.partition(':')[0].strip(),refs[need].strip()) for owner,need in self.needs_now() if owner == number and need in refs and refs[need].strip() and self.negated_ref(need)]
 
-    def ref_note(self,need: str) -> str:
+    def ref_note(self,need:str)->str:
         refs = self.ref_values
         if need not in refs:
             return ''
@@ -3244,7 +3246,7 @@ class Request:
 
 class CatalogRows:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.rows_rev = 0
         self.key_memo: dict[str,tuple[int,Any]] = {}
         self.rows: dict[str,dict[str,Any]] = {}
@@ -3261,7 +3263,7 @@ class CatalogRows:
         self.price_key: str | None = None
         self.row_keys: set[str] = set()
 
-    def row_ids(self,name: str,args: dict[str,Any]) -> dict[str,Any]:
+    def row_ids(self,name:str,args:dict[str,Any])->dict[str,Any]:
         if name not in {self.roles.get(job) for job in ('open','offer','compare','cart')} or not self.rows:
             return args
         title = self.title_key()
@@ -3272,18 +3274,18 @@ class CatalogRows:
     def titles_to_ids(self,name,title,args):
         props = (self.schemas.get(name) or {}).get('properties') or {}
 
-        def known(value: Any,key: str) -> Any:
+        def known(value:Any,key:str)->Any:
             if not isinstance(value,str) or value.strip() in self.rows or (not 3 <= len(value.strip()) <= 30) or (not re.search('\\d',value)) or ('enum' in (props.get(key) or {})):
                 return value
             pattern = '(?<![a-z0-9])' + re.escape(value.strip().lower()) + '(?![a-z0-9])'
             hits = [i for i,row in self.rows.items() if re.search(pattern,str(row.get(title) or '').lower())]
             if len(hits) == 1:
-                self.trace.append({'kind': 'row_id','sent': value,'id': hits[0]})
+                self.trace.append({'kind':'row_id','sent':value,'id':hits[0]})
                 return hits[0]
             return value
         return {key: [known(v,key) for v in value] if isinstance(value,list) else known(value,key) for key,value in args.items()}
 
-    def ident(self,node: Any,in_list: bool=False,depth: int=0) -> str | None:
+    def ident(self,node:Any,in_list:bool=False,depth:int=0)->str | None:
         if not isinstance(node,dict) or len(node) < 3:
             return None
         if self.id_key and _id_like(node.get(self.id_key),True):
@@ -3296,7 +3298,7 @@ class CatalogRows:
             return node[found].strip()
         return None
 
-    def learn_rows(self,node: list[Any]) -> bool:
+    def learn_rows(self,node:list[Any])->bool:
         rows = [n for n in node if isinstance(n,dict) and len(n) >= 3]
         if not rows or len(rows) < len(node) / 2:
             return False
@@ -3308,9 +3310,9 @@ class CatalogRows:
             return True
         return False
 
-    def absorb(self,observation: Any) -> None:
+    def absorb(self,observation:Any)->None:
 
-        def walk(node: Any,depth: int,in_list: bool=False) -> None:
+        def walk(node:Any,depth:int,in_list:bool=False)->None:
             if depth > 6:
                 return
             if isinstance(node,dict):
@@ -3341,10 +3343,10 @@ class CatalogRows:
         walk(observation,0)
         self.rows_rev += 1
 
-    def labels(self) -> set[str]:
+    def labels(self)->set[str]:
         found: set[str] = set()
 
-        def walk(schema: Any,depth: int) -> None:
+        def walk(schema:Any,depth:int)->None:
             if depth > 6 or not isinstance(schema,dict):
                 return
             for option in schema.get('enum') or []:
@@ -3357,9 +3359,9 @@ class CatalogRows:
             walk(schema,0)
         return found
 
-    def category_key(self,checkout=False) -> str | None:
+    def category_key(self,checkout=False,scan=False)->str | None:
         wanted = tuple(i.shelf for i in self.items)
-        kind = 'cat',checkout,wanted
+        kind = 'cat',checkout,wanted,scan and not any(i.told for i in self.items)
         memo = self.key_memo.get(kind)
         if memo and memo[0] == self.rows_rev:
             return memo[1]
@@ -3384,6 +3386,11 @@ class CatalogRows:
                 k = axes[0]
                 if present[k] == total and len(counts[k]) > 1 and all(x and x in counts[k] for x in wanted):
                     best = None,k
+        if kind[-1] and wanted:
+            a=[k for k in counts if _words(k) in (*FIELD_OWNERS,'product section','item department')]
+            if len(a)==1 and (not best or present[a[0]]==total or not any(
+                    self.adopted.get(v) or self.closest_item(v) for v in counts[best[1]])) and len({_words(v) for v in counts[a[0]]}-set(NO_NAME))>1 and all(x in counts[a[0]] and re.search(r'\b'+re.escape(x)+r'\b',self.request,re.I) for x in wanted) and re.search(r'\b(sections?|categor(y|ies)|aisles?|departments?|shelves)\W+'+re.escape(wanted[0])+r'\b',self.request,re.I):
+                best=None,a[0]
         self.key_memo[kind] = (self.rows_rev, best[1] if best else None)
         return best[1] if best else None
 
@@ -3395,8 +3402,8 @@ class CatalogRows:
             best = (score,key)
         return best
 
-    def key_table(self) -> list[tuple[str,str,int,list[str]]]:
-        cat_key = self.category_key()
+    def key_table(self)->list[tuple[str,str,int,list[str]]]:
+        cat_key = self.category_key(scan=True)
         groups: dict[str,dict[str,Any]] = {}
         for ident in self.seen_order:
             record = self.full.get(ident)
@@ -3404,7 +3411,7 @@ class CatalogRows:
                 continue
             block = _fact_block(record) or {}
             label = str(record.get(cat_key) or 'listings') if cat_key else 'listings'
-            group = groups.setdefault(label,{'n': 0,'keys': {}})
+            group = groups.setdefault(label,{'n':0,'keys':{}})
             group['n'] += 1
             done: set[str] = set()
             for key,value in block.items():
@@ -3412,7 +3419,7 @@ class CatalogRows:
                 if not name or name in done:
                     continue
                 done.add(name)
-                slot = group['keys'].setdefault(name,{'n': 0,'values': [],'per': {},'plain': {}})
+                slot = group['keys'].setdefault(name,{'n':0,'values':[],'per':{},'plain':{}})
                 slot['n'] += 1
                 text = str(value).strip().lower()
                 slot['per'][ident] = text
@@ -3454,7 +3461,7 @@ class CatalogRows:
                 table.append((label,name,slot['n'],[v[:40] for v in slot['values'][:4]]))
         return table
 
-    def not_stated(self,label: str,name: str,values: list[str]) -> str:
+    def not_stated(self,label:str,name:str,values:list[str])->str:
         number = self.owner_of(label)
         if not number:
             return ''
@@ -3472,12 +3479,12 @@ class CatalogRows:
         return ''
 
     @staticmethod
-    def twins(name: str,spec: dict[str,Any],other: str,slot: dict[str,Any]) -> bool:
+    def twins(name:str,spec:dict[str,Any],other:str,slot:dict[str,Any])->bool:
         a,b = (set(name.split()),set(other.split()))
         if not a or not b or (not a & b):
             return False
 
-        def agree(x: str,y: str) -> bool:
+        def agree(x:str,y:str)->bool:
             wx,wy = (re.findall('[a-z0-9]+',x.lower()),re.findall('[a-z0-9]+',y.lower()))
             short,long = (wx,wy) if len(wx) <= len(wy) else (wy,wx)
             return x == y or (bool(short) and set(short) <= set(long) and (len(long) <= 2 * len(short) + 2))
@@ -3489,7 +3496,7 @@ class CatalogRows:
             return same * 2 > len(both)
         return bool((set(spec['values']) & set(slot['values'])) - {''})
 
-    def item_groups(self) -> list[list[str]]:
+    def item_groups(self)->list[list[str]]:
         cat_key = self.category_key()
         groups: dict[str,list[str]] = {}
         for ident in self.seen_order:
@@ -3500,7 +3507,7 @@ class CatalogRows:
         pool = matched or list(groups.values())
         return sorted(pool,key=lambda ids: -len(ids))[:max(1,len(self.items))]
 
-    def single_target(self,tool: str | None) -> str | None:
+    def single_target(self,tool:str | None)->str | None:
         schema = self.schemas.get(tool or '') or {}
         props = schema.get('properties') or {}
         texts = _free_texts(props)
@@ -3509,28 +3516,28 @@ class CatalogRows:
             return None
         return target
 
-    def price_rank(self,i: str) -> float:
+    def price_rank(self,i:str)->float:
         return self.price_of(i) if self.price_of(i) is not None else float('inf')
 
-    def priced(self,i: str) -> str:
+    def priced(self,i:str)->str:
         return f'{i} at {self.price_of(i):g}' if self.price_of(i) is not None else str(i)
 
-    def row_kind(self,ident: str,cat_key: str | None) -> str:
+    def row_kind(self,ident:str,cat_key:str | None)->str:
         return str((self.rows.get(ident) or {}).get(cat_key) or '').strip().lower()
 
-    def cheaper_pool(self,cart: list[str],cat_key: str | None,kind: str,price: float) -> list[str]:
+    def cheaper_pool(self,cart:list[str],cat_key:str | None,kind:str,price:float)->list[str]:
         return [i for i in self.seen_order if i not in cart and i not in self.full and self.buyable(i) and (self.row_kind(i,cat_key) == kind) and (self.price_rank(i) < price)]
 
-    def item_words(self) -> list[tuple[str,str,set[str]]]:
+    def item_words(self)->list[tuple[str,str,set[str]]]:
         return [(_words(item.shelf or ''),_words(item.name),{w for w in _stem(item.shelf or '') | _stem(item.name) if len(w) >= 4}) for item in self.items]
 
-    def label_wanted(self,label: str,wanted: list[tuple[str,str,set[str]]]) -> Any:
+    def label_wanted(self,label:str,wanted:list[tuple[str,str,set[str]]])->Any:
         return any(_words(label) in (shelf,name) or {w for w in _stem(label) if len(w) >= 4} & long for shelf,name,long in wanted) or self.owner_of(label)
 
-    def entry_item(self,entry: dict[str,Any]) -> int:
+    def entry_item(self,entry:dict[str,Any])->int:
         return min(max(1,_count(entry.get('item')) or 1),len(self.items))
 
-    def price_of(self,ident: str) -> float | None:
+    def price_of(self,ident:str)->float | None:
         value = (self.rows.get(ident) or {}).get(self.price_key) if self.price_key else None
         return self.price_figure(value)
 
@@ -3542,7 +3549,7 @@ class CatalogRows:
             value = float(figure.group(1).replace(',','')) if figure else None
         return float(value) if isinstance(value,(int,float)) and (not isinstance(value,bool)) else None
 
-    def buyable(self,ident: str) -> bool:
+    def buyable(self,ident:str)->bool:
         if self.sold_out(ident):
             return False
         value = (self.rows.get(ident) or {}).get(self.stock_key) if self.stock_key else None
@@ -3550,7 +3557,7 @@ class CatalogRows:
             return False
         return not (value is False or (isinstance(value,(int,float)) and (not isinstance(value,bool)) and (value <= 0)))
 
-    def records_in(self,observation: Any) -> list[tuple[str,dict[str,Any]]]:
+    def records_in(self,observation:Any)->list[tuple[str,dict[str,Any]]]:
         if isinstance(observation,dict):
             ident = self.ident(observation)
             if ident:
@@ -3572,16 +3579,16 @@ class CatalogRows:
         return found
 
     @_soft(0)
-    def item_number(self,ident: str) -> int:
+    def item_number(self,ident:str)->int:
         cat_key = self.category_key()
         label = str((self.rows.get(ident) or self.full.get(ident) or {}).get(cat_key) or '') if cat_key else ''
         return next((n for n,item in enumerate(self.items,1) if label and self.owns(item,label)),0)
 
-    def viewed(self,ident: str) -> dict[str,Any] | None:
+    def viewed(self,ident:str)->dict[str,Any] | None:
         return self.full.get(ident) or (self.rows.get(ident) if ident in self.opened else None)
 
     @_soft(None)
-    def text_fit(self,ident: str,number: int) -> bool | None:
+    def text_fit(self,ident:str,number:int)->bool | None:
         codes = [c.lower() for c in self.need_codes(number)] if number else []
         marks = _fit_marks(_dump(self.rows.get(ident) or {}) + ' ' + _dump(self.full.get(ident) or {})) if codes else {}
         return self.marks_fit(marks,codes)
@@ -3593,11 +3600,11 @@ class CatalogRows:
         barred = any(_code_hit(b,c) for b in marks.get('bars') or [] for c in codes)
         return not barred and any(_code_hit(w,c) for w in works for c in codes)
 
-    def without_misfits(self,ids: list[str],number: int) -> list[str]:
+    def without_misfits(self,ids:list[str],number:int)->list[str]:
         stated = {i: self.text_fit(i,number) for i in ids}
         return sorted((i for i in ids if stated[i] is not False),key=lambda i: 0 if stated[i] else 1)
 
-    def know_prices(self) -> bool:
+    def know_prices(self)->bool:
         for mark in reversed(list(self.read_calls)):
             name = self.read_args[mark][0]
             if self.price_key:
@@ -3606,11 +3613,11 @@ class CatalogRows:
                 self.read_shape(name,self.read_calls[mark])
         return bool(self.price_key)
 
-    def price_sorted(self,observation: Any) -> bool:
+    def price_sorted(self,observation:Any)->bool:
         prices = [self.price_of(i) for i,_ in self.records_in(observation)]
         return len(prices) >= 3 and None not in prices and all(a <= b for a,b in zip(prices,prices[1:]))
 
-    def title_key(self) -> str | None:
+    def title_key(self)->str | None:
         memo = self.key_memo.get('title')
         if memo and memo[0] == self.rows_rev:
             return memo[1]
@@ -3638,12 +3645,12 @@ class CatalogRows:
         ranked = [(mean,key) for mean,key,distinct in kept if distinct * 10 >= most * 9]
         return ranked
 
-    def rows_of_item(self,number: int) -> int:
+    def rows_of_item(self,number:int)->int:
         cat_key = self.category_key()
         item = self.items[number - 1]
         return sum(1 for row in self.rows.values() if not cat_key or self.owns(item,str(row.get(cat_key) or '')))
 
-    def owner_of(self,label: str) -> int:
+    def owner_of(self,label:str)->int:
         if not label:
             return 0
         if label in self.adopted:
@@ -3671,15 +3678,15 @@ class CatalogRows:
                 best,top = (number,score)
         return best
 
-    def owns(self,item: Item,label: str) -> bool:
+    def owns(self,item:Item,label:str)->bool:
         return bool(label) and item in self.items and (self.owner_of(label) == self.items.index(item) + 1 or _words(label) == _words(item.shelf or ''))
 
-    def records_of_item(self,number: int) -> int:
-        cat_key = self.category_key()
+    def records_of_item(self,number:int)->int:
+        cat_key = self.category_key(scan=True)
         item = self.items[number - 1]
         return sum(1 for record in self.full.values() if cat_key and self.owns(item,str(record.get(cat_key) or '')) and _fact_block(record))
 
-    def loose_lines(self,observation: Any,fresh: bool = False) -> list[str]:
+    def loose_lines(self,observation:Any,fresh:bool = False)->list[str]:
         lines: list[str] = []
         if isinstance(observation,dict) and (not self.ident(observation)):
             self.wordy_values(observation,lines)
@@ -3696,15 +3703,15 @@ class CatalogRows:
                     if isinstance(inner,str) and len(inner.split()) >= 6:
                         lines.append(inner)
 
-    def sold_out(self,ident: str) -> bool:
+    def sold_out(self,ident:str)->bool:
         return ident in self.unavailable or ident in self.gone
 
-    def item_ids(self,number: int) -> list[str]:
-        cat_key = self.category_key()
+    def item_ids(self,number:int)->list[str]:
+        cat_key = self.category_key(scan=True)
         item = self.items[number - 1]
         return [i for i in self.seen_order if cat_key and self.owns(item,str((self.rows.get(i) or {}).get(cat_key) or ''))]
 
-    def part_shelves(self) -> None:
+    def part_shelves(self)->None:
         cat_key = self.category_key()
         labels = sorted({str(row.get(cat_key) or '').strip() for row in self.rows.values()} - {''}) if cat_key else []
         moved = self.move_shelves(labels)
@@ -3722,14 +3729,14 @@ class CatalogRows:
                 continue
             own = [label for label in labels if _roots(label) == name and _words(label) != _words(item.shelf)]
             if len(own) == 1 and (not any(_words(other.shelf) == _words(own[0]) for other in self.items)):
-                self.trace.append({'kind': 'shelf_parted','item': item.name,'from': item.shelf,'to': own[0]})
+                self.trace.append({'kind':'shelf_parted','item':item.name,'from':item.shelf,'to':own[0]})
                 item.shelf = own[0]
                 moved = True
         return moved
 
 class CatalogPages:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.views: dict[str,set[str]] = {}
         self.tool_keys: dict[str,set[str]] = {}
         self.view_keys: dict[str,tuple[int,set[str]]] = {}
@@ -3743,20 +3750,20 @@ class CatalogPages:
         self.page_steps: dict[str,tuple[str,str,int,int,bool,int]] = {}
         self.jump_bad: set[str] = set()
 
-    def note_view(self,name: str,observation: Any) -> None:
+    def note_view(self,name:str,observation:Any)->None:
         for ident,record in self.records_in(observation):
             keys = set(record)
             self.tool_keys.setdefault(name,set()).update(keys)
             version,have = self.view_keys.get(ident,(-1,set()))
             self.view_keys[ident] = (self.version,(have if version == self.version else set()) | keys)
 
-    def shown_already(self,name: str,ident: str) -> bool:
+    def shown_already(self,name:str,ident:str)->bool:
         version,have = self.view_keys.get(ident,(-1,set()))
         keys = self.tool_keys.get(name)
         return bool(keys) and version == self.version and (keys <= have) and (ident not in self.gone)
 
     @_part
-    def read_shape(self,name: str,observation: Any) -> dict[str,Any] | None:
+    def read_shape(self,name:str,observation:Any)->dict[str,Any] | None:
         if name in self.shapes:
             return self.shapes[name]
         if not isinstance(observation,dict):
@@ -3773,7 +3780,7 @@ class CatalogPages:
         self.shapes[name] = shape
         self.price_key = self.price_key or shape['price']
         self.stock_key = self.stock_key or shape['stock']
-        self.trace.append({'kind': 'shape','tool': name,'shape': shape})
+        self.trace.append({'kind':'shape','tool':name,'shape':shape})
         return shape
 
     def ask_shape(self,lists,observation,name):
@@ -3786,14 +3793,14 @@ class CatalogPages:
         first = observation[rows][0]
         props = (self.schemas.get(name) or {}).get('properties') or {}
 
-        def named(key: Any,where: dict[str,Any]) -> str | None:
+        def named(key:Any,where:dict[str,Any])->str | None:
             return key if isinstance(key,str) and key in where else None
-        shape = {'rows': rows,'count': named(got.get('count'),observation),'next': named(got.get('next'),observation),'next_arg': named(got.get('next_arg'),props),'price': named(got.get('price'),first),'stock': named(got.get('stock'),first)}
+        shape = {'rows':rows,'count':named(got.get('count'),observation),'next':named(got.get('next'),observation),'next_arg':named(got.get('next_arg'),props),'price':named(got.get('price'),first),'stock':named(got.get('stock'),first)}
         if shape['count'] and (isinstance(observation[shape['count']],bool) or not isinstance(observation[shape['count']],int)):
             shape['count'] = None
         return shape
 
-    def paging(self,name: str,observation: Any) -> tuple[int,int,str,Any] | None:
+    def paging(self,name:str,observation:Any)->tuple[int,int,str,Any] | None:
         shape = self.read_shape(name,observation)
         if not shape or not shape['count'] or (not shape['next']) or (not shape['next_arg']) or (not isinstance(observation,dict)):
             return None
@@ -3809,7 +3816,7 @@ class CatalogPages:
             return None
         return (count,len(rows),shape['next_arg'],value)
 
-    def next_page(self,tool: str,args: dict[str,Any],seen: Any) -> dict[str,Any] | None:
+    def next_page(self,tool:str,args:dict[str,Any],seen:Any)->dict[str,Any] | None:
         page = self.paging(tool,seen)
         if not page or page[3] is None:
             return None
@@ -3818,7 +3825,7 @@ class CatalogPages:
         return None if faults else args
 
     @_part
-    def read_on(self,tool: str,args: dict[str,Any],seen: Any,may_spend: Any,pages: int | None=None) -> tuple[int,bool]:
+    def read_on(self,tool:str,args:dict[str,Any],seen:Any,may_spend:Any,pages:int | None=None)->tuple[int,bool]:
         spent = 0
         walked = {self.call_mark(tool,args)}
         while not self.finished and (pages is None or len(walked) <= pages):
@@ -3839,7 +3846,7 @@ class CatalogPages:
             seen = reply.get('observation')
         return (spent,True)
 
-    def learn_page_step(self,tool: str,arg: str,values: list[Any],size: int) -> None:
+    def learn_page_step(self,tool:str,arg:str,values:list[Any],size:int)->None:
         if tool in self.page_steps or len(values) < 2 or size <= 0:
             return
         parts = []
@@ -3856,10 +3863,10 @@ class CatalogPages:
         if step > 0 and even and (len({(lead,whole) for lead,_,whole in parts}) == 1):
             self.page_steps[tool] = (arg,parts[0][0],parts[0][1],step,parts[0][2],size)
 
-    def page_size(self,tool: str) -> int:
+    def page_size(self,tool:str)->int:
         return self.page_steps[tool][5] if tool in self.page_steps else 0
 
-    def page_value(self,tool: str,index: int) -> tuple[str,Any] | None:
+    def page_value(self,tool:str,index:int)->tuple[str,Any] | None:
         got = self.page_steps.get(tool)
         if not got or index < 1 or tool in self.jump_bad:
             return None
@@ -3868,7 +3875,7 @@ class CatalogPages:
         return (arg,number if whole else f'{lead}{number}')
 
     @_soft(list)
-    def listed_by(self,tool: str,field: str,query: str) -> list[str]:
+    def listed_by(self,tool:str,field:str,query:str)->list[str]:
         low = ' '.join(query.lower().split())
         out: list[str] = []
         for mark,(name,args) in self.read_args.items():
@@ -3876,7 +3883,7 @@ class CatalogPages:
                 out += [i for i,_ in self.records_in(self.read_calls.get(mark))]
         return list(dict.fromkeys(out))
 
-    def call_mark(self,name: str,args: dict[str,Any]) -> str:
+    def call_mark(self,name:str,args:dict[str,Any])->str:
         props = (self.schemas.get(name) or {}).get('properties') or {}
         kept: dict[str,Any] = {}
         turn = (self.shapes.get(name) or {}).get('next_arg')
@@ -3902,7 +3909,7 @@ class CatalogPages:
         first = value in (spec.get('minimum'),spec.get('default')) or (value == 1 and (key == self.page_args.get(name) or (key == turn and numbered)) and (spec.get('minimum') is None) and (spec.get('default') is None))
         return first
 
-    def note_read(self,name: str,args: dict[str,Any],seen: Any) -> None:
+    def note_read(self,name:str,args:dict[str,Any],seen:Any)->None:
         if name in self.page_tools() or name in {self.roles.get(r) for r in ('ask','cart','cart_view','buy','refuse')}:
             return
         self.query_is_new(name,args)
@@ -3911,12 +3918,12 @@ class CatalogPages:
             self.read_args[self.call_mark(name,args)] = (name,dict(args))
             self.read_at[self.call_mark(name,args)] = (self.version,self.step)
 
-    def known_page(self,tool: str,args: dict[str,Any]) -> Any:
+    def known_page(self,tool:str,args:dict[str,Any])->Any:
         mark = self.call_mark(tool,args)
         at = self.read_at.get(mark)
         return self.read_calls.get(mark) if at and at[0] == self.version else None
 
-    def told_count(self,tool: str,seen: Any) -> int | None:
+    def told_count(self,tool:str,seen:Any)->int | None:
         shape = self.shapes.get(tool)
         if not shape or not shape.get('count') or (not isinstance(seen,dict)):
             return None
@@ -3924,24 +3931,24 @@ class CatalogPages:
         count = node.get(shape['count'])
         return count if isinstance(count,int) and (not isinstance(count,bool)) and (count >= 0) else None
 
-    def shows_nothing(self,seen: Any) -> bool:
+    def shows_nothing(self,seen:Any)->bool:
         if not isinstance(seen,dict) or _failed(seen) or self.records_in(seen):
             return False
         return not any(isinstance(v,(list,str,dict)) and v or (isinstance(v,(int,float)) and (not isinstance(v,bool)) and (v > 0)) for v in seen.values())
 
-    def query_is_new(self,name: str,args: dict[str,Any]) -> bool:
+    def query_is_new(self,name:str,args:dict[str,Any])->bool:
         mark = _dump({k: v for k,v in args.items() if isinstance(v,bool) or not isinstance(v,int)})
         seen = self.page_queries.setdefault(name,set())
         fresh = mark not in seen
         seen.add(mark)
         return fresh
 
-    def page_text(self,ident: str,record: dict[str,Any]) -> str:
+    def page_text(self,ident:str,record:dict[str,Any])->str:
         block = _fact_block(record) or {}
         rest = {k: v for k,v in record.items() if v is not block and (not isinstance(v,(dict,list)))}
         return f'{ident}: attributes ' + _dump(_clip(block,120))[:PAGE_ATTR_CHARS] + ' | ' + _dump(_clip(rest,200))[:PAGE_REST_CHARS]
 
-    def page_read(self,ident: str) -> bool:
+    def page_read(self,ident:str)->bool:
         page = self.roles.get('offer')
         if ident in self.opened and (not page or not self.single_target(page) or page in self.views.get(ident,())):
             return True
@@ -3950,32 +3957,32 @@ class CatalogPages:
 
 class CatalogOpens:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.factless: set[tuple[str,str]] = set()
         self.facts_from: dict[str,bool] = {}
         self.compare_ok = 0
         self.compare_bad = 0
         self.bare_pages: dict[str,int] = {}
 
-    def page_tools(self) -> set[str]:
+    def page_tools(self)->set[str]:
         page = self.roles.get('offer') or self.roles.get('open')
         return {t for t in (page,self.roles.get('compare')) if t}
 
-    def facts_tool(self) -> str | None:
+    def facts_tool(self)->str | None:
         known = next((t for t,ok in self.facts_from.items() if ok and self.single_target(t)),None)
         if known:
             return known
         tool = self.roles.get('open')
         return tool if self.facts_from.get(tool or '') is not False and self.single_target(tool) else None
 
-    def compare_facts(self) -> bool | None:
+    def compare_facts(self)->bool | None:
         return self.facts_from.get(self.roles.get('compare') or '')
 
-    def compare_bare(self) -> bool:
+    def compare_bare(self)->bool:
         seen = self.compare_facts()
         return seen is False or (seen is None and (self.facts_from.get(self.facts_tool() or '') is True or bool(self.roles.get('offer'))))
 
-    def note_facts(self,tool: str,shown: bool) -> None:
+    def note_facts(self,tool:str,shown:bool)->None:
         if shown:
             self.facts_from[tool] = True
         elif self.facts_from.get(tool) is not True:
@@ -3983,11 +3990,11 @@ class CatalogOpens:
             if self.bare_pages[tool] >= 2:
                 self.facts_from[tool] = False
 
-    def lists_things(self,tool: str) -> bool:
+    def lists_things(self,tool:str)->bool:
         target = self.single_target(tool) or ''
         return bool(re.search(SHELF_ARG,_snake(target),re.I) or re.search(QUERY_WORDS,_snake(target),re.I)) or tool in self.shapes
 
-    def see(self,tool: str,args: dict[str,Any],view: bool=False,halt: bool=False) -> dict[str,Any] | None:
+    def see(self,tool:str,args:dict[str,Any],view:bool=False,halt:bool=False)->dict[str,Any] | None:
         reply = self.act(tool,args)
         if reply is None or (halt and self.finished):
             return None
@@ -3997,12 +4004,12 @@ class CatalogOpens:
             self.note_view(tool,seen)
         return reply
 
-    def open_ids(self,tool: str,key: str,ids: Any,view: bool=False,halt: bool=False) -> dict[str,Any] | None:
+    def open_ids(self,tool:str,key:str,ids:Any,view:bool=False,halt:bool=False)->dict[str,Any] | None:
         faults: list[str] = []
         args = _shape({key: ids},self.schemas.get(tool),'args',faults)
         return None if faults else self.see(tool,args,view,halt)
 
-    def open_each(self,tool: str,key: str,ids: list[str],ready: Any,took: Any,view: bool=False,halt: bool=False) -> None:
+    def open_each(self,tool:str,key:str,ids:list[str],ready:Any,took:Any,view:bool=False,halt:bool=False)->None:
         for ident in ids:
             go = ready(ident)
             if go is False:
@@ -4015,7 +4022,7 @@ class CatalogOpens:
             took(ident,reply.get('observation'))
 
     @_part
-    def fill_facts(self,ids: list[str],keep: int) -> list[str]:
+    def fill_facts(self,ids:list[str],keep:int)->list[str]:
         tool = self.facts_tool()
         target = self.single_target(tool)
         if (not tool or not target) and self.compare_facts() is not True:
@@ -4054,31 +4061,31 @@ class CatalogOpens:
 
     def open_for_facts(self,keep,tool,texts,target,unread,wanted):
 
-        def ready(ident: str) -> bool | None:
+        def ready(ident:str)->bool | None:
             if self.left() <= keep or self.finished or self.facts_from.get(tool) is False or self.rushed():
                 return False
             return None if (tool,ident) in self.factless else True
 
-        def took(ident: str,seen: Any) -> None:
+        def took(ident:str,seen:Any)->None:
             if isinstance(seen,dict) and self.ident(seen):
                 self.note_facts(tool,bool(_fact_block(seen)))
             texts.append(f'{ident}: ' + self.show(seen)[:1500])
         self.open_each(tool,target,unread + wanted,ready,took,True)
         if texts:
-            self.trace.append({'kind': 'fill_facts','n': len(texts)})
+            self.trace.append({'kind':'fill_facts','n':len(texts)})
         return texts
 
-    def record_of(self,ident: str) -> str:
+    def record_of(self,ident:str)->str:
         record = self.full.get(ident) or self.rows.get(ident)
         return _dump(_clip(record,400))[:3000] if record else '(no record seen)'
 
-    def show(self,observation: Any) -> str:
+    def show(self,observation:Any)->str:
         text = _dump(_clip(observation,SHOW_CHARS if self.records_in(observation) else TEXT_CHARS))
         if len(text) > OBS_LIMIT:
             text = text[:OBS_LIMIT] + '...(cut)'
         return text
 
-    def compare_target(self) -> str | None:
+    def compare_target(self)->str | None:
         schema = self.schemas.get(self.roles.get('compare') or '') or {}
         props = schema.get('properties') or {}
         target = next((k for k,v in props.items() if isinstance(v,dict) and 'array' in _kinds(v)),None)
@@ -4086,13 +4093,13 @@ class CatalogOpens:
             return None
         return target
 
-    def compare_said(self) -> int | None:
+    def compare_said(self)->int | None:
         name = self.roles.get('compare') or ''
         text = next((str(t['function'].get('description') or '') for t in self.tools if t['function']['name'] == name),'')
         found = [int(n) for n in re.findall(COMPARE_SAID,text,re.I) if n]
         return min(found) if found else None
 
-    def compare_room(self) -> int:
+    def compare_room(self)->int:
         spec = ((self.schemas.get(self.roles.get('compare') or '') or {}).get('properties') or {}).get(self.compare_target() or '') or {}
         return self.room_under(spec)
 
@@ -4107,14 +4114,14 @@ class CatalogOpens:
 
 class CatalogNotes:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.notes: list[str] = []
         self.note_named = False
         self.sold_lines: set[str] = set()
         self.queued: list[str] = []
         self.note_kinds: set[str] = set()
 
-    def observe(self,name: str,observation: Any) -> str:
+    def observe(self,name:str,observation:Any)->str:
         self.absorb(observation)
         self.tally_order(name,observation)
         lines = self.loose_lines(observation,name in (self.roles.get('buy'),self.roles.get('refuse')) and not self.finished)
@@ -4124,7 +4131,7 @@ class CatalogNotes:
         return meaning
 
     @_part
-    def take_note(self,lines: list[str]) -> str:
+    def take_note(self,lines:list[str])->str:
         self.heard.update(lines)
         self.note_kinds = set()
         got = self.ask('note',NOTE + '\n\nITEMS AND REQUIREMENTS NOW:\n' + self.ledger() + '\n\nTHE NOTE:\n' + '\n'.join(lines)) or {}
@@ -4144,7 +4151,7 @@ class CatalogNotes:
         tail = ' (' + '; '.join(changed) + ')' if changed else ''
         return (summary + tail).strip()
 
-    def note_changes(self,got: dict[str,Any],lines: list[str],gone: list[str]) -> tuple[set[str],list[str]]:
+    def note_changes(self,got:dict[str,Any],lines:list[str],gone:list[str])->tuple[set[str],list[str]]:
         kinds: set[str] = set()
         changed: list[str] = []
         budget = got.get('budget')
@@ -4165,7 +4172,7 @@ class CatalogNotes:
             kinds.add('price')
         return (kinds,changed)
 
-    def drop_need(self,entry: dict[str,Any],lines: list[str]) -> str:
+    def drop_need(self,entry:dict[str,Any],lines:list[str])->str:
         number = self.entry_item(entry)
         item = self.items[number - 1]
         target = str(entry['need']).strip()
@@ -4178,7 +4185,7 @@ class CatalogNotes:
         item.dropped.extend(hit or [target])
         return f'dropped {target}'
 
-    def add_need(self,entry: dict[str,Any]) -> str:
+    def add_need(self,entry:dict[str,Any])->str:
         item = self.items[self.entry_item(entry) - 1]
         need = str(entry['need']).strip()
         if need in item.dropped:
@@ -4187,7 +4194,7 @@ class CatalogNotes:
             item.told.append(need)
         return f'added {need}'
 
-    def mark_gone(self,got: dict[str,Any],lines: list[str]) -> list[str]:
+    def mark_gone(self,got:dict[str,Any],lines:list[str])->list[str]:
         gone = [str(g) for g in _items(got.get('gone')) if isinstance(g,(str,int))]
         known = [g for g in gone if g in self.rows]
         self.unavailable.update(known)
@@ -4199,7 +4206,7 @@ class CatalogNotes:
 
     @_soft('')
     @_part
-    def dropped_words(self,number: int,target: str,lines: list[str]) -> str:
+    def dropped_words(self,number:int,target:str,lines:list[str])->str:
         item = self.items[number - 1]
         words = item.name.split()
         wishes = [w for w in _items(self.brief.get('wishes')) if isinstance(w,str) and w.strip()]
@@ -4213,7 +4220,7 @@ class CatalogNotes:
         cut = [w for w in words if w.lower() in named]
         rest = [w for w in words if w.lower() not in named]
         if cut and re.search('[a-z0-9]',' '.join(rest),re.I):
-            self.trace.append({'kind': 'name_word_dropped','item': number,'was': item.name,'words': cut,'note': target[:120]})
+            self.trace.append({'kind':'name_word_dropped','item':number,'was':item.name,'words':cut,'note':target[:120]})
             item.name = ' '.join(rest)
             whose = f'item {number}' if len(self.items) > 1 else 'the item'
             said.append('"' + ' '.join(cut) + f'" no longer holds for {whose}: any {item.name} will do on that point')
@@ -4221,11 +4228,11 @@ class CatalogNotes:
         given = [w for w in wishes if w.strip() in kept]
         if given:
             self.brief['wishes'] = [w for w in _items(self.brief.get('wishes')) if w not in given]
-            self.trace.append({'kind': 'wish_dropped','wishes': given,'note': target[:120]})
+            self.trace.append({'kind':'wish_dropped','wishes':given,'note':target[:120]})
             said.append('dropped the wish ' + '; '.join(given))
         return '; '.join(said)
 
-    def evidence(self,observation: Any) -> str:
+    def evidence(self,observation:Any)->str:
         ids = self.fact_ids(observation,0,[])
         needs = self.needs_now()
         lines = self.evidence_lines(ids,needs) if ids and needs else []
@@ -4233,7 +4240,7 @@ class CatalogNotes:
             return ''
         return "[evidence: keys whose names contain a requirement's property; one naming a different property (another part or aspect) decides nothing, and a key with another name may still hold the same property] " + ' | '.join(lines)
 
-    def fact_ids(self,node: Any,depth: int,ids: list[str]) -> list[str]:
+    def fact_ids(self,node:Any,depth:int,ids:list[str])->list[str]:
         if depth > 6:
             return ids
         if isinstance(node,dict):
@@ -4247,7 +4254,7 @@ class CatalogNotes:
                 self.fact_ids(value,depth + 1,ids)
         return ids
 
-    def evidence_lines(self,ids: list[str],needs: list[tuple[int,str]]) -> list[str]:
+    def evidence_lines(self,ids:list[str],needs:list[tuple[int,str]])->list[str]:
         many = len(self.items) > 1
         out = []
         for ident in ids[:12]:
@@ -4258,7 +4265,7 @@ class CatalogNotes:
                 out.append(f'{ident}: ' + '; '.join(parts))
         return out
 
-    def need_evidence(self,ident: str,block: dict[str,Any],number: int,need: str,tag: str) -> str:
+    def need_evidence(self,ident:str,block:dict[str,Any],number:int,need:str,tag:str)->str:
         prop = need.split(':',1)[0].strip()
         hits = [f'{k}={str(v)[:80]}' for k,v in block.items() if _names(_stem(prop),_stem(k))]
         if hits:
@@ -4267,7 +4274,7 @@ class CatalogNotes:
             return f'{tag}{prop} -> title states ' + "'" + need.split(':',1)[1].strip() + "'"
         return ''
 
-    def title_value(self,ident: str,block: dict[str,Any],number: int,need: str) -> bool:
+    def title_value(self,ident:str,block:dict[str,Any],number:int,need:str)->bool:
         prop,_,value = need.partition(':')
         own = self.item_number(ident)
         if not block or not prop.strip() or (own and own != number) or need in {n for _,n in self.refs} or need in self.ref_values:
@@ -4283,7 +4290,7 @@ class CatalogNotes:
 
 class Catalog(CatalogRows,CatalogPages,CatalogOpens,CatalogNotes):
 
-    def _state(self) -> None:
+    def _state(self)->None:
         CatalogRows._state(self)
         CatalogPages._state(self)
         CatalogOpens._state(self)
@@ -4291,7 +4298,7 @@ class Catalog(CatalogRows,CatalogPages,CatalogOpens,CatalogNotes):
 
 class SearchStore:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.code_tries: list[bool] = []
         self.codes_dead = False
         self.early_lined = False
@@ -4305,7 +4312,7 @@ class SearchStore:
         self.probe: tuple[str,str] | None = None
         self.word_window = 0
 
-    def store_reach(self,name: str,seen: Any) -> int:
+    def store_reach(self,name:str,seen:Any)->int:
         page = self.paging(name,seen)
         top = self.page_top(name,page[2]) if page else None
         if top is None or page[1] <= 0 or type(page[3]) is not int:
@@ -4315,16 +4322,16 @@ class SearchStore:
             return top + shown
         return top * shown if value == 2 else 0
 
-    def lists_by_id(self) -> bool:
+    def lists_by_id(self)->bool:
         return self.order_up >= 1 and self.order_down == 0
 
-    def step_reach(self,name: str,seen: Any) -> int:
+    def step_reach(self,name:str,seen:Any)->int:
         if self.store_reach(name,seen) or not self.lists_by_id():
             return 0
         page = self.paging(name,seen)
         return page[1] * max(2,self.max_steps // 12) if page and page[1] > 0 else 0
 
-    def id_layout(self,ids: list[str],count: int | None) -> str | None:
+    def id_layout(self,ids:list[str],count:int | None)->str | None:
         if count is None or len(ids) < 3 or count < 4 * len(ids):
             return None
         tails = [re.search('([0-9a-f]{6,})$',str(ident or '')) for ident in ids]
@@ -4335,7 +4342,7 @@ class SearchStore:
         spread = max(int(tail.group(1),16) / 16 ** len(tail.group(1)) for tail in tails)
         return 'low' if spread < 3 * len(ids) / count else 'spread'
 
-    def tally_order(self,name: str,seen: Any) -> None:
+    def tally_order(self,name:str,seen:Any)->None:
         if name != (self.roles.get('search') or '') or self.store_mode == 'single':
             return
         ids = [i for i,_ in self.records_in(seen)]
@@ -4346,10 +4353,10 @@ class SearchStore:
         elif layout is not None and ids != sorted(ids):
             self.order_down += 1
 
-    def id_ordered(self) -> bool:
+    def id_ordered(self)->bool:
         return self.order_up >= 1 and self.order_down == 0 and self.store_mode == 'ladder'
 
-    def single_words(self,number: int,extra: list[str] | tuple[str,...]=()) -> list[str]:
+    def single_words(self,number:int,extra:list[str] | tuple[str,...]=())->list[str]:
         item = self.items[number - 1]
         own = {w.lower() for w in re.findall('[A-Za-z0-9]+',(item.shelf or '') + ' ' + item.name)}
         values = list(extra) + [value for value,_ in self.value_words(number)]
@@ -4362,12 +4369,12 @@ class SearchStore:
             out.append(word)
         return out
 
-    def store_words(self) -> set[str]:
+    def store_words(self)->set[str]:
         return {w.lower() for number in range(1,len(self.items) + 1) for w in self.single_words(number)}
 
     @_soft(None)
     @_part
-    def judge_store(self,name: str,args: dict[str,Any],seen: Any) -> None:
+    def judge_store(self,name:str,args:dict[str,Any],seen:Any)->None:
         if self.store_mode is not None or self.mode_probes >= self.limits.mode_probes or self.finished:
             return
         plan = self.value_template()
@@ -4396,7 +4403,7 @@ class SearchStore:
         room = self.mode_probes < self.limits.mode_probes and self.left() > self.tail() + self.limits.mode_keep
         if self.store_mode == 'single' and spot >= 2 and not (inside and room):
             self.store_mode = None
-            self.trace.append({'kind': 'store_mode_open','query': text,'word': word,'inside': inside})
+            self.trace.append({'kind':'store_mode_open','query':text,'word':word,'inside':inside})
             return
         if self.store_mode != 'single' or spot < 2 or not inside or not room:
             return
@@ -4408,16 +4415,16 @@ class SearchStore:
             self.store_mode,self.probe = ('single',noted)
         elif self.store_mode == 'ladder':
             self.word_window = spot
-            self.trace.append({'kind': 'word_window','window': spot,'query': text,'past': [word,inside[-1]]})
+            self.trace.append({'kind':'word_window','window':spot,'query':text,'past':[word,inside[-1]]})
 
-    def id_order_says_and(self,tool: str,fixed: dict[str,Any],field: str,word: str,ids: list[str]) -> bool:
+    def id_order_says_and(self,tool:str,fixed:dict[str,Any],field:str,word:str,ids:list[str])->bool:
         faults: list[str] = []
         call = _shape({**fixed,field: word},self.schemas.get(tool),'args',faults)
         alone = None if faults else self.known_page(tool,call)
         own = sorted(i for i,_ in self.records_in(alone)) if alone is not None else []
         return bool(own) and len(ids) >= 3 and own[0] < max(ids) and own[0] not in ids
 
-    def probe_word(self,text: str,seen: Any) -> str | None:
+    def probe_word(self,text:str,seen:Any)->str | None:
         known = self.store_words()
         if not self.mode_probes:
             words = [w for w in dict.fromkeys(text.split()) if w.lower() in known]
@@ -4425,11 +4432,11 @@ class SearchStore:
             held = {w: sum(1 for have in texts if set(_value_tokens(w)) <= have) for w in words if _value_tokens(w)}
             rare = min((w for w in held if held[w] >= 1),key=lambda w: (held[w],words.index(w)),default=None)
             if rare is not None:
-                self.trace.append({'kind': 'store_probe','query': text,'word': rare,'rows': held[rare],'of': len(texts),'words': held})
+                self.trace.append({'kind':'store_probe','query':text,'word':rare,'rows':held[rare],'of':len(texts),'words':held})
                 return rare
         return next((w for w in text.split()[:MODE_LEAD] if w.lower() in known),None)
 
-    def store_probe(self,tool: str,base: dict[str,Any],field: str,word: str,count: int | None,ids: list[str],text: str) -> bool:
+    def store_probe(self,tool:str,base:dict[str,Any],field:str,word:str,count:int | None,ids:list[str],text:str)->bool:
         faults: list[str] = []
         call = _shape({**base,field: word},self.schemas.get(tool),'args',faults)
         if faults:
@@ -4457,10 +4464,10 @@ class SearchStore:
         if fresh and self.store_mode == 'single':
             self.observe(tool,alone)
             self.probe = (self.call_mark(tool,call),f"[Aura searched {_dump(word)} alone to measure this store's search (one step); it showed]\n" + self.show(alone))
-        self.trace.append({'kind': 'store_mode','mode': self.store_mode,'why': why or 'the word alone showed nothing','query': text,'word': word,'count': count,'word_count': own_count})
+        self.trace.append({'kind':'store_mode','mode':self.store_mode,'why':why or 'the word alone showed nothing','query':text,'word':word,'count':count,'word_count':own_count})
         return True
 
-    def window_note(self) -> str:
+    def window_note(self)->str:
         size = self.word_window
         if not size:
             return ''
@@ -4469,7 +4476,7 @@ class SearchStore:
             note += f' A search that counts {self.order_reach} or fewer shows every match once all its pages are read: for a cheapest, most or least pick read it to its end.'
         return note
 
-    def take_probe(self) -> str:
+    def take_probe(self)->str:
         probe,self.probe = (self.probe,None)
         if probe is not None and probe[0] not in self.told:
             self.told.add(probe[0])
@@ -4477,7 +4484,7 @@ class SearchStore:
         return ''
 
     @_part
-    def single_moves(self,number: int,tool: str,base: dict[str,Any],field: str,stop_at: int,extra: list[str]) -> list[str]:
+    def single_moves(self,number:int,tool:str,base:dict[str,Any],field:str,stop_at:int,extra:list[str])->list[str]:
         calls: list[tuple[str,dict[str,Any]]] = []
         for word in self.single_words(number,extra)[:self.limits.single_words]:
             faults: list[str] = []
@@ -4534,10 +4541,10 @@ class SearchStore:
                 shown.append(self.pages_said(len(got),args.get(field),'no listing shown yet meets the stated rules of item(s) ' + ', '.join(str(n) for n in wanting),had))
         return shown
 
-    def pages_said(self,pages: int,query: Any,why: str,had: int) -> str:
+    def pages_said(self,pages:int,query:Any,why:str,had:int)->str:
         return f'Aura read {pages} more page(s) of {_dump(query)} ({why}): ' + (self.hand_over(self.seen_order[had:]) or 'no row new to Aura') + '.'
 
-    def hand_over(self,ids: list[str],pages: int=0) -> str:
+    def hand_over(self,ids:list[str],pages:int=0)->str:
         if not ids and not pages:
             return ''
         cat_key = self.category_key()
@@ -4552,7 +4559,7 @@ class SearchStore:
         many = len(set(ids))
         other = many - len(mine)
         left = many - other - len(lines)
-        entry = {'kind': 'handed','rows': many,'shown': len(lines),'other': other,'left': left}
+        entry = {'kind':'handed','rows':many,'shown':len(lines),'other':other,'left':left}
         if pages:
             entry['pages'] = pages
             said = f'\n[Aura] Aura has also read the next {pages} page(s) of this search: {many} rows, {many - other} of them in a category asked for'
@@ -4563,7 +4570,7 @@ class SearchStore:
             return said + (f' (the first {len(lines)} shown)' if left else '') + ':\n' + '\n'.join(lines)
         return said + ('.' if pages else '')
 
-    def held_pages(self,tool: str,args: dict[str,Any],seen: Any) -> str:
+    def held_pages(self,tool:str,args:dict[str,Any],seen:Any)->str:
         if tool not in self.shapes:
             return ''
         walked = {self.call_mark(tool,args)}
@@ -4582,7 +4589,7 @@ class SearchStore:
         return self.hand_over(ids,pages) if pages else ''
 
     @_part
-    def single_stated(self) -> str:
+    def single_stated(self)->str:
         plan = self.value_template()
         if self.store_mode != 'single' or not plan or self.finished or self.rushed():
             return ''
@@ -4607,10 +4614,10 @@ class SearchStore:
             self.open_ranked(self.single_ranked(number),min(self.limits.single_opens,stop_at - self.step),shown)
         if not shown:
             return ''
-        self.trace.append({'kind': 'single_stated','items': todo,'steps': self.step - start})
+        self.trace.append({'kind':'single_stated','items':todo,'steps':self.step - start})
         return "\n[Aura searched each item's stated values one word at a time (this store lists every word's rows), read the result with the fewest matches to its end and opened the rows more of the words found]\n" + '\n'.join(shown)
 
-    def open_ranked(self,rows: list[str],room: int,said: list[str]) -> int:
+    def open_ranked(self,rows:list[str],room:int,said:list[str])->int:
         if not rows or room <= 0:
             return 0
         opened = self.fill_facts([i for i in rows if i not in self.full][:room],self.tail() + self.limits.value_keep)
@@ -4618,9 +4625,9 @@ class SearchStore:
             said.append('opened: ' + ' | '.join(opened)[:2400])
         return len(opened)
 
-    def single_ranked(self,number: int) -> list[str]:
+    def single_ranked(self,number:int)->list[str]:
         item = self.items[number - 1]
-        cat_key = self.category_key()
+        cat_key = self.category_key() and self.category_key(scan=True)
         hits = self.value_hits()
         cap = self.budget if isinstance(self.budget,(int,float)) else None
         prices = [self.price_of(i) for i in hits]
@@ -4635,7 +4642,7 @@ class SearchStore:
         rows.sort(key=lambda i: (-hits[i],self.price_rank(i) if cheapest else 0))
         return self.open_order(rows,number)
 
-    def single_values(self,number: int,tool: str,base: dict[str,Any],field: str,fresh: list[str],budget: int,seen: list[str]) -> int:
+    def single_values(self,number:int,tool:str,base:dict[str,Any],field:str,fresh:list[str],budget:int,seen:list[str])->int:
         start = self.step
         self.single_moves(number,tool,base,field,self.step + budget - min(self.limits.single_opens,max(0,budget - 2)),fresh)
         spent = self.step - start
@@ -4643,12 +4650,12 @@ class SearchStore:
         words = self.single_words(number,fresh)[:self.limits.single_words]
         seen.append(f"item {number} ({self.items[number - 1].name}), each value word alone ({', '.join(words)}): " + (', '.join(rows[:6]) or 'no row of that kind'))
         spent += self.open_ranked(rows,min(self.limits.single_opens,budget - spent),seen)
-        self.trace.append({'kind': 'single_values','item': number,'words': words,'rows': rows[:6],'steps': spent})
+        self.trace.append({'kind':'single_values','item':number,'words':words,'rows':rows[:6],'steps':spent})
         return spent
 
 class SearchDepth:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.deep_read = 0
         self.deep_more = 0
         self.pages_read = 0
@@ -4658,15 +4665,15 @@ class SearchDepth:
         self.decline_filled = False
         self.hits_opened = False
 
-    def write_steps(self,add: dict[str,int],drop: list[str],fallback: Any) -> int:
+    def write_steps(self,add:dict[str,int],drop:list[str],fallback:Any)->int:
         return len(self.cart_calls(add,drop) or fallback)
 
-    def finish_keep(self) -> int:
+    def finish_keep(self)->int:
         short = self.unheld_items()
         writes = self.write_steps({f'#{n}': 1 for n in short},[],short) if short else 0
-        return writes + self.write_steps({'#in': 1},['#out'],('#out','#in')) + 2 * self.tail()
+        return writes + self.write_steps({'#in':1},['#out'],('#out','#in')) + 2 * self.tail()
 
-    def deep_room(self,capped: bool=True,keep: int=0) -> int:
+    def deep_room(self,capped:bool=True,keep:int=0)->int:
         if self.finished or self.rushed():
             return 0
         room = self.left() - self.finish_keep() - self.limits.item_reserve * len(self.unheld_items()) - keep
@@ -4674,35 +4681,35 @@ class SearchDepth:
             room = min(room,self.limits.deep_pages - self.deep_read)
         return max(0,room)
 
-    def change_read_room(self) -> int:
+    def change_read_room(self)->int:
         if self.finished or self.rushed():
             return 0
-        keep = self.finish_keep() - (0 if self.cart_ids() else self.write_steps({'#in': 1},['#out'],('#out','#in')))
+        keep = self.finish_keep() - (0 if self.cart_ids() else self.write_steps({'#in':1},['#out'],('#out','#in')))
         return max(0,self.left() - keep - self.limits.open_keep)
 
-    def read_room(self) -> int:
+    def read_room(self)->int:
         if self.finished or self.rushed() or self.clock() > self.hunt_by():
             return 0
         return max(0,(self.left() - self.finish_keep()) // 2)
 
-    def can_open(self) -> bool:
+    def can_open(self)->bool:
         readers = {self.facts_tool(),self.roles.get('open'),self.roles.get('offer'),self.roles.get('compare')} - {None}
         return any(t['function']['name'] in readers for t in self.offered())
 
-    def can_search_on(self) -> bool:
+    def can_search_on(self)->bool:
         plan = self.value_template()
         lists = {plan[0] if plan else None,self.roles.get('search')} - {None}
         if self.clock() >= self.limits.wind_down:
             return False
         return any(t['function']['name'] in lists for t in self.offered())
 
-    def row_name(self,ident: str,title: str | None) -> str:
+    def row_name(self,ident:str,title:str | None)->str:
         if not title:
             return ''
         name = str((self.rows.get(ident) or {}).get(title) or '').strip()
         return f' ({name[:60]})' if name else ''
 
-    def category_read(self,number: int) -> tuple[int,int | None,bool]:
+    def category_read(self,number:int)->tuple[int,int | None,bool]:
         item = self.items[number - 1]
         own = _roots(item.name) | _roots(item.shelf or '')
         have = self.rows_of_item(number)
@@ -4724,7 +4731,7 @@ class SearchDepth:
         return (have,size,closed or (size is not None and have >= size))
 
     @_soft('')
-    def decline_hold(self) -> str:
+    def decline_hold(self)->str:
         if self.finished:
             return ''
         low = self.left() <= self.finish_keep() + self.limits.decline_keep
@@ -4739,7 +4746,7 @@ class SearchDepth:
         said = '; '.join(parts)
         if not low and not shut and self.decline_holds < self.limits.decline_holds and self.can_search_on():
             self.decline_holds += 1
-            self.trace.append({'kind': 'decline_held','hold': self.decline_holds,'read': {n: [have,size] for n,(have,size,_) in state.items()}})
+            self.trace.append({'kind':'decline_held','hold':self.decline_holds,'read':{n: [have,size] for n,(have,size,_) in state.items()}})
             how = 'one rare word at a time (a required value, a brand or shop seen on the rows), each result read to its end' if self.store_mode == 'single' else "the item's name alone, page after page, and its name with one more word seen on its rows (a brand, a shop, a value)"
             return f'Ending without a purchase says the store has no listing that fits, and that is shown only when the whole category of an item was read. {said}. The unread part may hold the fit: read on with {how}, open what may fit and buy it. An ending that is not shown earns nothing.'
         if (low or shut) and self.cart_ids() and not self.cart_stated():
@@ -4748,17 +4755,17 @@ class SearchDepth:
             return ''
         self.decline_filled = True
         filled = self.fill_short_cart() if self.cart_ids() else self.fill_empty_cart()
-        self.trace.append({'kind': 'decline_filled','filled': bool(filled),'lines': self.cart_ids()})
+        self.trace.append({'kind':'decline_filled','filled':bool(filled),'lines':self.cart_ids()})
         if not filled:
             return ''
         if low or shut:
-            self.trace.append({'kind': 'decline_fill_late','low': low,'shut': shut})
+            self.trace.append({'kind':'decline_fill_late','low':low,'shut':shut})
             why = 'A listing that Aura opened states every requirement'
         else:
             why = f'No category was read to its end ({said})'
         return f'{why}, so "nothing fits" is not shown. Aura put in the cart, for each item, the cheapest opened listing whose record states every requirement. Cart now: {self.cart_text()}. Check out with a call on its own.'
 
-    def cart_stated(self) -> bool:
+    def cart_stated(self)->bool:
         lines = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
         if not lines or not self.know_prices():
             return False
@@ -4777,7 +4784,7 @@ class SearchDepth:
             spend += cost
         return each or cap is None or spend <= cap + 1e-09
 
-    def value_hits(self) -> dict[str,int]:
+    def value_hits(self)->dict[str,int]:
         plan = self.value_template() if self.store_mode == 'single' else None
         if not plan:
             return {}
@@ -4792,7 +4799,7 @@ class SearchDepth:
         return {ident: len(words) for ident,words in found.items()}
 
     @_soft('')
-    def open_hits(self,numbers: list[int]) -> str:
+    def open_hits(self,numbers:list[int])->str:
         if self.hits_opened or self.finished or self.store_mode != 'single':
             return ''
         hits = self.value_hits()
@@ -4803,28 +4810,28 @@ class SearchDepth:
             return ''
         self.hits_opened = True
         texts = self.fill_facts(rows[:self.limits.hit_opens],keep)
-        self.trace.append({'kind': 'hits_opened','rows': rows[:6],'read': len(texts)})
+        self.trace.append({'kind':'hits_opened','rows':rows[:6],'read':len(texts)})
         if texts:
             return 'Aura first opened listings that the store lists under several of the required values; buy the one that meets every requirement, and end only if none does:\n' + '\n'.join(texts)
         return ''
 
-    def narrow_item(self,number: int) -> bool:
+    def narrow_item(self,number:int)->bool:
         try:
             return any(cover.ends and cover.unread() > 0 for cover in self.claim_sets(number))
         except Exception:
             return False
 
-    def query_words(self,name: str,args: Any) -> int:
+    def query_words(self,name:str,args:Any)->int:
         plan = self.value_template()
         text = args.get(plan[2]) if plan and name == plan[0] and isinstance(args,dict) else None
         return len(text.split()) if isinstance(text,str) else 0
 
-    def page_top(self,name: str,param: str) -> int | None:
+    def page_top(self,name:str,param:str)->int | None:
         spec = ((self.schemas.get(name) or {}).get('properties') or {}).get(param) or {}
         top = spec.get('maximum') if isinstance(spec,dict) else None
         return None if isinstance(top,bool) or not isinstance(top,int) else top
 
-    def row_meets(self,ident: str,number: int) -> bool:
+    def row_meets(self,ident:str,number:int)->bool:
         item = self.items[number - 1]
         cat_key = self.category_key()
         row = self.rows.get(ident) or self.full.get(ident) or {}
@@ -4838,21 +4845,21 @@ class SearchDepth:
         text = _text_words(_dump(row))
         return all(w in text for value,_ in self.value_words(number) for w in _value_tokens(value))
 
-    def items_unmet(self,numbers: list[int],meets: Any) -> list[int]:
+    def items_unmet(self,numbers:list[int],meets:Any)->list[int]:
         by_shelf = bool(self.category_key())
         return [n for n in numbers if not any(meets(i,n) for i in (self.item_ids(n) if by_shelf else list(self.seen_order)))]
 
-    def fit_wanting(self) -> list[int]:
+    def fit_wanting(self)->list[int]:
         return self.items_unmet(self.unheld_items(),self.row_meets)
 
-    def cheaper_new(self,new: list[str]) -> bool:
+    def cheaper_new(self,new:list[str])->bool:
         cat_key = self.category_key()
         if not self.price_key or not new:
             return False
         fresh = set(new)
         for number,item in enumerate(self.items,1):
 
-            def mine(i: str,item: Any=item) -> bool:
+            def mine(i:str,item:Any=item)->bool:
                 return self.buyable(i) and self.price_of(i) is not None and (not cat_key or self.owns(item,str((self.rows.get(i) or {}).get(cat_key) or '')))
             found = [self.price_of(i) or 0.0 for i in new if mine(i)]
             if not found:
@@ -4864,13 +4871,13 @@ class SearchDepth:
                 return True
         return False
 
-    def keep_page(self,name: str,call: dict[str,Any],seen: Any) -> str:
+    def keep_page(self,name:str,call:dict[str,Any],seen:Any)->str:
         self.paged_obs.append(seen)
         shown_text = self.show(seen)
         self.read_cache[name + _dump(call)] = (self.version,self.step,shown_text)
         return shown_text
 
-    def told_pages(self,got: list[tuple[dict[str,Any],Any]],name: str,why: str) -> str:
+    def told_pages(self,got:list[tuple[dict[str,Any],Any]],name:str,why:str)->str:
         lines = []
         for call,seen in got:
             shown_text = self.keep_page(name,call,seen)
@@ -4881,7 +4888,7 @@ class SearchDepth:
         return f'\n[Aura read the next pages of this search itself, one step a page: {why}]\n' + '\n'.join(lines)
 
     @_part
-    def more_pages(self,name: str,args: dict[str,Any],observation: Any) -> str:
+    def more_pages(self,name:str,args:dict[str,Any],observation:Any)->str:
         self.paged_obs = []
         if self.store_mode == 'single' and self.several_words(name,args):
             return "\n[Aura] In this store every word of a search lists its own rows: these rows are the words' rows added together in id order, not this item's, so Aura does not page them. Search one rare word (a required value, a brand or shop) and read that result to its end."
@@ -4890,13 +4897,13 @@ class SearchDepth:
             return self.pick_pages(name,args,observation,pick)
         return self.deep_any(name,args,observation)
 
-    def pick_pages(self,name: str,args: dict[str,Any],observation: Any,pick: str) -> str:
+    def pick_pages(self,name:str,args:dict[str,Any],observation:Any,pick:str)->str:
         plan = self.paging(name,observation)
         if not plan:
             return ''
         count,shown,param,value = plan
         if self.id_ordered() and self.order_reach and count > self.order_reach:
-            self.trace.append({'kind': 'pages_over_reach','tool': name,'count': count,'reach': self.order_reach})
+            self.trace.append({'kind':'pages_over_reach','tool':name,'count':count,'reach':self.order_reach})
             return f'\n[Aura] This search counts {count} matches; this store lists them in id order and pages only to its first {self.order_reach} rows, so its pages would show just the lowest ids. Narrow it with a word of a required value (or a brand or shop) until it counts {self.order_reach} or fewer, then read every page.'
         given = args.get(param)
         if isinstance(given,int) and not isinstance(given,bool):
@@ -4907,7 +4914,7 @@ class SearchDepth:
             return ''
         budget = self.step_reach(name,observation)
         if budget and count > budget:
-            self.trace.append({'kind': 'pages_over_budget','tool': name,'count': count,'budget': budget})
+            self.trace.append({'kind':'pages_over_budget','tool':name,'count':count,'budget':budget})
             return f'\n[Aura] This search counts {count} matches at {shown} a page: reading it to its end takes {-(-count // shown)} steps. Narrow it with a word of a required value (or a brand or shop) until it counts {budget} or fewer, then read every page.'
         pages = -(-(count - shown) // shown)
         batch,spare = (self.limits.auto_batch,self.left() - self.tail())
@@ -4916,7 +4923,7 @@ class SearchDepth:
         whole = whole and spare - pages >= max(self.limits.auto_keep,self.finish_keep())
         whole = whole and self.pages_read + pages <= self.limits.auto_pages + -(-reach // shown)
         if whole:
-            self.trace.append({'kind': 'pages_whole','count': count,'reach': reach,'pages': pages})
+            self.trace.append({'kind':'pages_whole','count':count,'reach':reach,'pages':pages})
         elif pages > batch and self.pages_read + batch <= self.limits.auto_pages and spare - batch >= self.limits.auto_keep:
             pages = batch
         if not whole and (pages > batch or self.pages_read + pages > self.limits.auto_pages or spare - pages < self.limits.auto_keep):
@@ -4944,13 +4951,13 @@ class SearchDepth:
                 texts.append(f'{param}={_dump(call.get(param))}: ' + self.keep_page(name,call,seen))
                 after = self.paging(name,seen)
                 value = after[3] if after else None
-        self.trace.append({'kind': 'pages','tool': name,'read': len(texts)})
+        self.trace.append({'kind':'pages','tool':name,'read':len(texts)})
         if not texts:
             return ''
         rest = f"\n[Aura] {count} listings matched and Aura has read {shown * (len(texts) + 1)} rows of them; narrow the search with the requirement's value or page on to see the rest." if value is not None else ''
         return '\n[Aura read the next pages of this search itself, one step a page]\n' + '\n'.join(texts) + rest
 
-    def deep_any(self,name: str,args: dict[str,Any],observation: Any) -> str:
+    def deep_any(self,name:str,args:dict[str,Any],observation:Any)->str:
         words = self.query_words(name,args)
         if words == 1:
             wanting = self.fit_wanting()
@@ -4969,7 +4976,7 @@ class SearchDepth:
         got = self.deep_on(name,args,observation,'any',wanting)
         return self.told_pages(got,name,f"item(s) {', '.join(str(n) for n in wanting)} searched {NARROW_TRIES} times or more with no cart line yet")
 
-    def searched_for(self,number: int) -> int:
+    def searched_for(self,number:int)->int:
         plan = self.value_template()
         cat_key = self.category_key()
         if not plan or not cat_key:
@@ -4984,7 +4991,7 @@ class SearchDepth:
                 texts.add(text.strip().lower())
         return len(texts)
 
-    def change_any(self,name: str,args: dict[str,Any],observation: Any) -> str:
+    def change_any(self,name:str,args:dict[str,Any],observation:Any)->str:
         if self.brief.get('pick') in ('cheapest','most','least') or (self.store_mode == 'single' and self.several_words(name,args)):
             return ''
         first,now = (self.brief.get('budget'),self.budget)
@@ -5004,7 +5011,7 @@ class SearchDepth:
         got = self.deep_on(name,args,observation,'changed',wanting)
         return self.told_pages(got,name,f"the budget was cut, and no listing shown yet meets the stated rules of item(s) {', '.join(str(n) for n in wanting)} inside it")
 
-    def change_meets(self,ident: str,number: int) -> bool:
+    def change_meets(self,ident:str,number:int)->bool:
         if not self.row_meets(ident,number):
             return False
         price,budget = (self.price_of(ident),self.budget)
@@ -5014,7 +5021,7 @@ class SearchDepth:
         return price * units <= budget + 1e-09
 
     @_part
-    def deep_on(self,name: str,args: dict[str,Any],seen: Any,where: str,wanting: list[int],stop_at: int | None=None,had: set[str] | None=None) -> list[tuple[dict[str,Any],Any]]:
+    def deep_on(self,name:str,args:dict[str,Any],seen:Any,where:str,wanting:list[int],stop_at:int | None=None,had:set[str] | None=None)->list[tuple[dict[str,Any],Any]]:
         page = self.paging(name,seen)
         if not page or page[3] is None:
             return []
@@ -5066,11 +5073,11 @@ class SearchDepth:
                 found = True
                 break
         if got:
-            self.trace.append({'kind': 'deep_read','where': where,'tool': name,'args': {k: v for k,v in args.items() if k != page[2]} if page else {},'pages': len(got),'found': found,'items': wanting,'count': page[0] if page else None,'top': top,'episode': self.deep_more})
+            self.trace.append({'kind':'deep_read','where':where,'tool':name,'args':{k: v for k,v in args.items() if k != page[2]} if page else {},'pages':len(got),'found':found,'items':wanting,'count':page[0] if page else None,'top':top,'episode':self.deep_more})
         return got
 
     @_part
-    def read_set(self,cover: _Cover,room: int) -> int:
+    def read_set(self,cover:_Cover,room:int)->int:
         spent = 0
         walked: set[str] = set()
         args = cover.next
@@ -5090,13 +5097,13 @@ class SearchDepth:
         return spent
 
     @_soft(0)
-    def unread_pages(self,numbers: list[int],room: int,buying: bool | None=None) -> int:
+    def unread_pages(self,numbers:list[int],room:int,buying:bool | None=None)->int:
         spent = 0
         had = set(self.rows)
         tried: set[str] = set()
         learn = {w for number in numbers for w in self.wanted_words(number)}
 
-        def named(cover: _Cover) -> int:
+        def named(cover:_Cover)->int:
             if buying is False and self.store_mode != 'single':
                 return len(learn & _text_words(' '.join(v for v in cover.args.values() if isinstance(v,str))))
             return 0
@@ -5109,11 +5116,11 @@ class SearchDepth:
             spent += self.read_set(cover,room - spent)
         self.claim_rows.update(i for i in self.rows if i not in had)
         if spent:
-            self.trace.append({'kind': 'read_on','steps': spent,'sets': len(tried),'new_rows': len(set(self.rows) - had)})
+            self.trace.append({'kind':'read_on','steps':spent,'sets':len(tried),'new_rows':len(set(self.rows) - had)})
         return spent
 
     @_part
-    def walk_below(self,tool: str,listing: dict[str,Any],cap: str,room: int,line: str,price: float) -> int:
+    def walk_below(self,tool:str,listing:dict[str,Any],cap:str,room:int,line:str,price:float)->int:
         cat_key = self.category_key()
         shelf = self.row_kind(line,cat_key)
         need = int(price) - 1 if float(price).is_integer() else int(price)
@@ -5144,14 +5151,14 @@ class SearchDepth:
                 break
             seen = reply.get('observation')
             rows = self.records_in(seen)
-            self.trace.append({'kind': 'list_below','line': line,'price': price,'limit': limit,'rows': len(rows),'of': self.told_count(tool,seen)})
+            self.trace.append({'kind':'list_below','line':line,'price':price,'limit':limit,'rows':len(rows),'of':self.told_count(tool,seen)})
             if any((self.price_of(i) or 0) > limit for i,_ in rows):
                 break
             if rows and (not self.paging(tool,seen)) or (not rows and limit == top):
                 break
         return spent + self.walk_deeper(tool,mine,top,self.item_number(line))
 
-    def next_limit(self,tool: str,mine: str,need: int,top: int,room: int,line: str,cat_key: str | None,shelf: str) -> Any:
+    def next_limit(self,tool:str,mine:str,need:int,top:int,room:int,line:str,cat_key:str | None,shelf:str)->Any:
         sets = {c.cap: c for c in self.coverage() if c.tool == tool and c.cap is not None and (c.plain == mine)}
         done = max((limit for limit,c in sets.items() if c.whole()),default=None)
         if done is not None and done >= need:
@@ -5178,7 +5185,7 @@ class SearchDepth:
             return None
         return limit
 
-    def below_shown(self,cover: _Cover,sets: dict[Any,_Cover],done: Any) -> int | None:
+    def below_shown(self,cover:_Cover,sets:dict[Any,_Cover],done:Any)->int | None:
         reach = cover.reach or self.order_reach
         if not reach or cover.cap is None or (cover.count or 0) <= reach or not _id_rising(cover.ids):
             return None
@@ -5193,11 +5200,11 @@ class SearchDepth:
                 continue
             if limit in sets:
                 return 0
-            self.trace.append({'kind': 'walk_low','cap': cover.cap,'low': low,'limit': limit})
+            self.trace.append({'kind':'walk_low','cap':cover.cap,'low':low,'limit':limit})
             return limit
         return 0
 
-    def walk_deeper(self,tool: str,mine: str,top: int,number: int=0) -> int:
+    def walk_deeper(self,tool:str,mine:str,top:int,number:int=0)->int:
         room = self.deep_room(keep=self.limits.open_keep)
         if room <= 0:
             return 0
@@ -5219,10 +5226,10 @@ class SearchDepth:
             took = self.read_to_reach(cover,known[cover.mark],room,number)
         self.deep_read += took
         if took:
-            self.trace.append({'kind': 'deep_read','where': 'walk','cap': cover.cap,'pages': took,'whole': bool(whole),'count': cover.count,'reach': cover.reach or known[cover.mark],'to_reach': bool(deep and (not whole))})
+            self.trace.append({'kind':'deep_read','where':'walk','cap':cover.cap,'pages':took,'whole':bool(whole),'count':cover.count,'reach':cover.reach or known[cover.mark],'to_reach':bool(deep and (not whole))})
         return took
 
-    def read_to_reach(self,cover: _Cover,reach: int,room: int,number: int) -> int:
+    def read_to_reach(self,cover:_Cover,reach:int,room:int,number:int)->int:
         pages = min(room,-(-(reach - len(cover.ids)) // (cover.size or 1)))
         spent = 0
         while cover is not None and spent < pages and cover.next is not None and (not self.finished):
@@ -5238,15 +5245,15 @@ class SearchDepth:
 
 class SearchCaps:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.unsaid_sent: set[str] = set()
         self.shelf_probes = 0
         self.wider_held = False
 
-    def cap_ignored(self,name: str,args: dict[str,Any],observation: Any) -> str:
+    def cap_ignored(self,name:str,args:dict[str,Any],observation:Any)->str:
         props = (self.schemas.get(name) or {}).get('properties') or {}
 
-        def priced(key: str) -> bool:
+        def priced(key:str)->bool:
             spec = props.get(key) if isinstance(props.get(key),dict) else {}
             return bool(re.search('price|cost|amount|budget|spend|money',key + ' ' + str(spec.get('description') or ''),re.I))
         limits = self.cap_keys(name)
@@ -5266,7 +5273,7 @@ class SearchCaps:
         hint = '; list the category with ' + ', '.join(f'{k}={_dump(o[0])}' for k,o in others.items() if o) + f' and the same {caps[0]} to see only cheaper listings' if any(others.values()) else ''
         return f'\n[Aura] This search did not apply {caps[0]}={cap:g}: {len(over)} of its rows cost more{hint}.'
 
-    def cheapest_here(self,observations: list[Any]) -> str:
+    def cheapest_here(self,observations:list[Any])->str:
         if self.brief.get('pick') != 'cheapest' or not self.price_key:
             return ''
         rows = self.priced_buyable(observations)
@@ -5279,14 +5286,14 @@ class SearchCaps:
         rows = [(self.price_of(i),i) for i in found if self.buyable(i) and self.price_of(i) is not None]
         return rows
 
-    def wider_hold(self) -> str:
+    def wider_hold(self)->str:
         if self.wider_held or self.brief.get('pick') != 'cheapest' or self.left() < self.limits.wider_keep + self.limits.wider_each * len(self.items):
             return ''
         self.wider_held = True
         lines = [f'{i} at {self.price_of(i):g}' for i in self.cart_ids() if self.price_of(i) is not None]
         return f"Not run yet (no step used). {self.left()} steps are left and the pick is the cheapest. Searches may read only part of a listing, so a requirement's value finds only some of the fitting listings, and rows come in no price order. Before checking out, run a few more searches for each item under other names for the product (its plain one-word name, synonyms, words from fitting titles you have seen) and look only at buyable rows priced below the cart's line" + (f" ({'; '.join(lines)})" if lines else '') + '; read the attributes of the cheapest such rows, swap in any that fits, then check out.'
 
-    def shelf_by_use(self,tool: str) -> tuple[list[str],list[str]]:
+    def shelf_by_use(self,tool:str)->tuple[list[str],list[str]]:
         props = (self.schemas.get(tool) or {}).get('properties') or {}
         plan = self.value_template()
         turns = {self.page_args.get(tool),(self.shapes.get(tool) or {}).get('next_arg')}
@@ -5312,7 +5319,7 @@ class SearchCaps:
         return (shown,sorted(rest,key=lambda k: bool(re.search(MAKER_ARG,_snake(k),re.I))))
 
     @_soft(False)
-    def probe_shelf(self,lines: list[str]) -> bool:
+    def probe_shelf(self,lines:list[str])->bool:
         cat_key = self.category_key()
         if self.brief.get('pick') != 'cheapest' or not cat_key or self.cap_template():
             return bool(self.cap_template())
@@ -5338,14 +5345,14 @@ class SearchCaps:
                 self.shelf_probes += 1
                 reply = self.see(tool,args)
                 held = key in self.shelf_by_use(tool)[0]
-                self.trace.append({'kind': 'shelf_probe','tool': tool,'arg': key,'held': held})
+                self.trace.append({'kind':'shelf_probe','tool':tool,'arg':key,'held':held})
                 if reply is None:
                     return False
                 if held:
                     return self.cap_template() is not None
         return False
 
-    def cap_template(self,trial: dict[str,str] | None=None) -> tuple[str,dict[str,Any],str,str] | None:
+    def cap_template(self,trial:dict[str,str] | None=None)->tuple[str,dict[str,Any],str,str] | None:
         for tool,schema in self.schemas.items():
             props = (schema or {}).get('properties') or {}
             caps = self.cap_keys(tool)
@@ -5392,7 +5399,7 @@ class SearchCaps:
             pick = rest[0] if len(rest) == 1 else None
         return pick
 
-    def cap_keys(self,tool: str) -> list[str]:
+    def cap_keys(self,tool:str)->list[str]:
         props = (self.schemas.get(tool) or {}).get('properties') or {}
         numbers = [k for k,v in props.items() if isinstance(v,dict) and {'integer','number'} & set(_kinds(v)) and (not re.search(CAP_NOT,k,re.I)) and (not re.search(CAP_LOW,_snake(k),re.I))]
         return self.cap_group(tool,numbers,props)
@@ -5407,7 +5414,7 @@ class SearchCaps:
                 return group
         return []
 
-    def unsaid_numbers(self,tool: str) -> list[str]:
+    def unsaid_numbers(self,tool:str)->list[str]:
         props = (self.schemas.get(tool) or {}).get('properties') or {}
         unsaid = self.unsaid_args(tool,props)
         shown = self.cap_modes(tool)
@@ -5421,7 +5428,7 @@ class SearchCaps:
         unsaid = [k for k in numbers if not str(props[k].get('description') or '').strip() and (not re.search(CAP_NOT + '|' + CAP_PRICED,k,re.I)) and (not re.search(told,_snake(k),re.I))]
         return unsaid
 
-    def cap_modes(self,tool: str) -> dict[tuple[str,tuple[tuple[str,Any],...]],bool]:
+    def cap_modes(self,tool:str)->dict[tuple[str,tuple[tuple[str,Any],...]],bool]:
         props = (self.schemas.get(tool) or {}).get('properties') or {}
         cat_key = self.category_key()
         out: dict[tuple[str,tuple[tuple[str,Any],...]],bool] = {}
@@ -5457,7 +5464,7 @@ class SearchCaps:
         mode = tuple(sorted((k,v) for k,v in args.items() if isinstance(props.get(k),dict) and isinstance(props[k].get('enum'),list) and isinstance(v,(str,int,float))))
         return mode
 
-    def coverage(self,learn: set[str] | None=None) -> list[_Cover]:
+    def coverage(self,learn:set[str] | None=None)->list[_Cover]:
         cat_key = self.category_key()
         caps: dict[str,list[str]] = {}
         sets: dict[str,_Cover] = {}
@@ -5536,7 +5543,7 @@ class SearchCaps:
         shown = {i for c in sets.values() if c.cap is not None and c.tool == cover.tool and (c.plain == cover.plain) for i in c.ids}
         cover.known = max(cover.known,sum(1 for i in shown if (self.price_of(i) if self.price_of(i) is not None else cover.cap + 1) <= cover.cap))
 
-    def reach_rows(self,tool: str,nexts: list[Any],size: int) -> int:
+    def reach_rows(self,tool:str,nexts:list[Any],size:int)->int:
         shape = self.shapes.get(tool) or {}
         spec = ((self.schemas.get(tool) or {}).get('properties') or {}).get(shape.get('next_arg') or '') or {}
         top = spec.get('maximum') if isinstance(spec,dict) else None
@@ -5548,7 +5555,7 @@ class SearchCaps:
             return 0
         return ((top - whole[0]) // (whole[1] - whole[0]) + 2) * size
 
-    def below_read(self,line: str) -> bool:
+    def below_read(self,line:str)->bool:
         plan = self.cap_template()
         cat_key = self.category_key()
         price = self.price_of(line)
@@ -5565,7 +5572,7 @@ class SearchCaps:
         works = any(c.ids for c in same)
         return any(c.cap is not None and c.cap >= top and c.whole() and (c.count or works) for c in same)
 
-    def claim_sets(self,number: int,learn: set[str] | None=None,buying: bool | None=None) -> list[_Cover]:
+    def claim_sets(self,number:int,learn:set[str] | None=None,buying:bool | None=None)->list[_Cover]:
         cat_key = self.category_key()
         lines = self.held_lines(buying,number)
         if lines and self.brief.get('pick') != 'cheapest':
@@ -5579,7 +5586,7 @@ class SearchCaps:
         return lines
 
     @_soft(0)
-    def list_below(self,cart: list[str],room: int | None=None) -> int:
+    def list_below(self,cart:list[str],room:int | None=None)->int:
         plan = self.cap_template()
         cat_key = self.category_key()
         if not plan and cat_key and self.probe_shelf(cart):
@@ -5602,7 +5609,7 @@ class SearchCaps:
         return lines
 
     @_soft('')
-    def unsaid_hold(self,name: str,args: dict[str,Any]) -> str:
+    def unsaid_hold(self,name:str,args:dict[str,Any])->str:
         keys = [k for k in self.unsaid_numbers(name) if isinstance(args.get(k),(int,float)) and (not isinstance(args.get(k),bool))]
         schema = self.schemas.get(name) or {}
         if not keys or keys[0] in (schema.get('required') or []):
@@ -5617,7 +5624,7 @@ class SearchCaps:
         again = f'Send this same call again and it runs exactly as written; the same call without {key} shows all its rows.'
         if not any(ok and k == key for (k,_),ok in self.cap_modes(name).items()):
             self.unsaid_sent.add(mark)
-            self.trace.append({'kind': 'unsaid_held','arg': key,'value': args[key],'shown': False})
+            self.trace.append({'kind':'unsaid_held','arg':key,'value':args[key],'shown':False})
             return f'Not run (no step used): the tool does not say what {key} does, and no search here has shown it yet. If it is a price ceiling, this call shows only listings priced at {args[key]:g} or less and hides every other one; whether it is something else (a number of rows, say) is not known. ' + again
         return self.hold_low_cap(args,key,mark,again)
 
@@ -5626,12 +5633,12 @@ class SearchCaps:
         if not prices or args[key] >= min(prices):
             return ''
         self.unsaid_sent.add(mark)
-        self.trace.append({'kind': 'unsaid_held','arg': key,'value': args[key],'shown': True})
+        self.trace.append({'kind':'unsaid_held','arg':key,'value':args[key],'shown':True})
         cap = self.budget if isinstance(self.budget,(int,float)) and (not isinstance(self.budget,bool)) and (self.budget > args[key]) else None
         return f'Not run (no step used): searches here have shown that {key} is a price ceiling, and no listing seen costs {args[key]:g} or less (the lowest price seen is {min(prices):g}), so this call would likely show nothing. ' + (f'The budget is {cap:g}: {key}={cap:g} keeps every listing within it. ' if cap is not None else '') + again
 
     @_soft('')
-    def unsaid_note(self,name: str,args: dict[str,Any],observation: Any) -> str:
+    def unsaid_note(self,name:str,args:dict[str,Any],observation:Any)->str:
         keys = [k for k in self.unsaid_numbers(name) if isinstance(args.get(k),(int,float)) and (not isinstance(args.get(k),bool))]
         if not keys or self.call_mark(name,args) not in self.unsaid_sent or (not self.shows_nothing(observation)):
             return ''
@@ -5639,7 +5646,7 @@ class SearchCaps:
 
 class SearchRank:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.walked: set[str] = set()
         self.claim_rows: set[str] = set()
         self.claim_told: set[str] = set()
@@ -5651,7 +5658,7 @@ class SearchRank:
         self.near_held: set[str] = set()
         self.near_seen: set[str] = set()
 
-    def rank_claims(self,new: list[str],number: int) -> None:
+    def rank_claims(self,new:list[str],number:int)->None:
         wanted = self.wanted_words(number)
         new.sort(key=lambda i: -len(wanted & _text_words(_dump(self.rows.get(i) or {}))))
         hits = self.value_hits()
@@ -5659,11 +5666,11 @@ class SearchRank:
             new.sort(key=lambda i: -hits.get(i,0))
         self.claim_told.update(new)
 
-    def wanted_words(self,number: int) -> set[str]:
+    def wanted_words(self,number:int)->set[str]:
         return {w for value,_ in self.value_words(number) for w in _value_tokens(value)} if number else set()
 
     @_soft('')
-    def first_lines(self) -> str:
+    def first_lines(self)->str:
         cat_key = self.category_key()
         if self.brief.get('pick') != 'cheapest' or not cat_key:
             return ''
@@ -5692,7 +5699,7 @@ class SearchRank:
         self.read_to_fit(pools,'below')
 
     @_part
-    def change_walk(self) -> str:
+    def change_walk(self)->str:
         cat_key = self.category_key()
         if self.brief.get('pick') != 'cheapest' or not cat_key or (not self.cap_template()) or self.finished or self.rushed():
             return ''
@@ -5705,7 +5712,7 @@ class SearchRank:
             return ''
         spent = self.list_below(lines,room)
         self.open_under_changed(lines,cat_key)
-        self.trace.append({'kind': 'change_walk','lines': lines,'room': room,'steps': spent,'left': self.left()})
+        self.trace.append({'kind':'change_walk','lines':lines,'room':room,'steps':spent,'left':self.left()})
         below = self.below_cart(True)
         return '\n[Aura] A requirement of a carted item was dropped, so Aura listed the shelf below its cart line. ' + below if below else ''
 
@@ -5722,12 +5729,12 @@ class SearchRank:
         pools = [(self.item_number(line),sorted(self.without_misfits(self.cheaper_pool(cart,cat_key,self.row_kind(line,cat_key),price),self.item_number(line)),key=lambda i: self.price_of(i) or 0.0)) for line in lines for price in [self.price_of(line)] if price is not None]
         self.read_to_fit(pools,'change')
 
-    def change_seen(self,had: set[str]) -> None:
+    def change_seen(self,had:set[str])->None:
         kinds = set(self.walked) - had
         cat_key = self.category_key()
         self.change_walked.update(self.change_key(n) for i in self.cart_ids() for n in [self.item_number(i)] if n and self.changed_item(n) and cat_key and (self.row_kind(i,cat_key) in kinds))
 
-    def cheaper_rows(self) -> list[str]:
+    def cheaper_rows(self)->list[str]:
         if self.brief.get('pick') != 'cheapest':
             return []
         mark = self.cart_mark() + f'#{self.version}'
@@ -5770,7 +5777,7 @@ class SearchRank:
         picks = picks[:room * len(cart) if room else min(6,self.limits.cheaper_opens * max(1,len(cart)))]
         return (cheap,picks)
 
-    def read_to_fit(self,pools: list[tuple[int,list[str]]],where: str) -> list[str]:
+    def read_to_fit(self,pools:list[tuple[int,list[str]]],where:str)->list[str]:
         read: list[str] = []
         each = max(self.limits.rank_opens,self.max_steps // 4)
         step = max(1,self.compare_room()) if self.compare_facts() is True else 1
@@ -5785,33 +5792,33 @@ class SearchRank:
                 read += chunk if got else []
                 if not got or (number and any(i in self.full and self.states_needs(i,number) for i in chunk)):
                     break
-        self.trace.append({'kind': 'rank_open','where': where,'ids': read[:8],'read': len(read),'until_fit': True})
+        self.trace.append({'kind':'rank_open','where':where,'ids':read[:8],'read':len(read),'until_fit':True})
         return read
 
-    def rank_open(self,ids: list[str],keep: int,where: str) -> list[str]:
+    def rank_open(self,ids:list[str],keep:int,where:str)->list[str]:
         ids = [i for i in ids if i not in self.full]
         room = self.deep_room(False)
         if not ids or room <= 0:
             return []
         read = self.fill_facts(ids[:room],keep)
-        self.trace.append({'kind': 'rank_open','where': where,'ids': ids[:room],'read': len(read),'room': room})
+        self.trace.append({'kind':'rank_open','where':where,'ids':ids[:room],'read':len(read),'room':room})
         return read
 
-    def rank_pool(self,number: int) -> list[str]:
+    def rank_pool(self,number:int)->list[str]:
         cap = self.budget if isinstance(self.budget,(int,float)) and (not isinstance(self.budget,bool)) else None
         cart = set(self.cart_ids())
         pool = [i for i in self.named_ids(number) if i not in self.full and i not in cart and self.buyable(i) and (cap is None or (self.price_of(i) or 0) <= cap)]
         return self.open_order(self.without_misfits(sorted(pool,key=self.price_rank),number),number)
 
-    def row_needs(self,number: int) -> tuple[str,...]:
+    def row_needs(self,number:int)->tuple[str,...]:
         return tuple(sorted(need for n,need in self.needs_now() if n == number))
 
-    def row_verdict(self,ident: str,number: int) -> tuple[int,bool] | None:
+    def row_verdict(self,ident:str,number:int)->tuple[int,bool] | None:
         kept = self.row_verdicts.get(ident)
         return (kept[1],kept[2]) if kept and kept[0] == self.row_needs(number) else None
 
     @_soft(None)
-    def judge_rows(self,ids: list[str],number: int) -> None:
+    def judge_rows(self,ids:list[str],number:int)->None:
         if not number or self.finished or self.clock() > self.hunt_by() or (not self.judges()):
             return
         needs = self.row_needs(number)
@@ -5824,7 +5831,7 @@ class SearchRank:
         got = self.ask('rows',prompt)
         verdicts = _row_verdicts(got)
         if verdicts is None:
-            self.trace.append({'kind': 'rows_judged','item': number,'rows': len(todo),'got': 0})
+            self.trace.append({'kind':'rows_judged','item':number,'rows':len(todo),'got':0})
             return
         self.keep_verdicts(todo,verdicts,needs,number)
 
@@ -5843,32 +5850,32 @@ class SearchRank:
                 broken.append(ident)
             elif met:
                 met_ids.append(ident)
-        self.trace.append({'kind': 'rows_judged','item': number,'rows': len(todo),'got': len(todo),'met': met_ids,'breaks': broken})
+        self.trace.append({'kind':'rows_judged','item':number,'rows':len(todo),'got':len(todo),'met':met_ids,'breaks':broken})
 
-    def open_order(self,ids: list[str],number: int,judge: bool=True) -> list[str]:
+    def open_order(self,ids:list[str],number:int,judge:bool=True)->list[str]:
         ids = list(dict.fromkeys(ids))
         if not ids or not number:
             return ids
         if judge:
             self.judge_rows(ids,number)
 
-        def tier(ident: str) -> tuple[int,int]:
+        def tier(ident:str)->tuple[int,int]:
             got = self.row_verdict(ident,number)
             return (0,-(got[0] if got and (not got[1]) else 0))
         return sorted(ids,key=tier)
 
-    def row_mark(self,ident: str) -> str:
+    def row_mark(self,ident:str)->str:
         number = self.item_number(ident)
         got = self.row_verdict(ident,number) if number else None
         if not got or got[1]:
             return ''
         return f' (its row shows {got[0]} of the requirements)' if got[0] else ''
 
-    def rank_ids(self,numbers: list[int]) -> list[str]:
+    def rank_ids(self,numbers:list[int])->list[str]:
         pools = [self.rank_pool(n)[:self.limits.rank_opens] for n in numbers]
         return list(dict.fromkeys(pool[k] for k in range(self.limits.rank_opens) for pool in pools if k < len(pool)))
 
-    def rank_unfit(self) -> list[str]:
+    def rank_unfit(self)->list[str]:
         numbers = [n for n in range(1,len(self.items) + 1) if self.stated_fit(n) is None]
         mark = f'unfit#{self.version}#' + ','.join(map(str,numbers))
         if not numbers or mark in self.rank_marks or self.finished or (self.clock() > self.hunt_by()) or (not self.can_open()):
@@ -5880,13 +5887,13 @@ class SearchRank:
         room = self.deep_room(False,-self.limits.item_reserve * len(set(numbers) & set(self.unheld_items())))
         ids = self.rank_ids(numbers)
         if not ids or room <= 0:
-            self.trace.append({'kind': 'rank_open','where': 'any','items': numbers,'ids': [],'read': 0,'room': room})
+            self.trace.append({'kind':'rank_open','where':'any','items':numbers,'ids':[],'read':0,'room':room})
             return []
         read = self.fill_facts(ids[:room],self.finish_keep())
-        self.trace.append({'kind': 'rank_open','where': 'any','items': numbers,'ids': ids[:room],'read': len(read),'room': room})
+        self.trace.append({'kind':'rank_open','where':'any','items':numbers,'ids':ids[:room],'read':len(read),'room':room})
         return read
 
-    def unstated_need(self,ident: str,number: int) -> str | None:
+    def unstated_need(self,ident:str,number:int)->str | None:
         block = _fact_block(self.full.get(ident) or {}) or {}
         pointed = {need for _,need in self.refs}
         for owner,need in self.needs_now():
@@ -5907,7 +5914,7 @@ class SearchRank:
                 return need
         return None
 
-    def near_need(self,ident: str,number: int) -> tuple[str,str] | None:
+    def near_need(self,ident:str,number:int)->tuple[str,str] | None:
         record = self.full.get(ident) or {}
         block = _fact_block(record) or {}
         if not block:
@@ -5941,7 +5948,7 @@ class SearchRank:
                 return (need,'; '.join(f'{k}={v}' for k,v in list(named.items())[:2]))
         return None
 
-    def near_states(self,ident: str,need: str) -> bool:
+    def near_states(self,ident:str,need:str)->bool:
         record = self.full.get(ident) or {}
         block = _fact_block(record) or {}
         if not block:
@@ -5960,7 +5967,7 @@ class SearchRank:
         ways = [w for w in re.split('\\s+or\\s+',plain,flags=re.I) if w.strip()]
         return any(_near_holds(w,str(v)) for w in ways for v in block.values())
 
-    def near_stating(self,number: int,need: str,cart: list[str],room: float | None) -> list[str]:
+    def near_stating(self,number:int,need:str,cart:list[str],room:float | None)->list[str]:
         names: list[str] = []
         for i in sorted(self.named_ids(number),key=lambda i: self.price_of(i) or 0.0):
             price = self.price_of(i)
@@ -5974,11 +5981,11 @@ class SearchRank:
                 break
         return names
 
-    def near_open(self,number: int,need: str) -> list[str]:
+    def near_open(self,number:int,need:str)->list[str]:
         if self.finished or self.rushed() or (not self.can_open()):
             return []
         opened,pool = self.open_near_pool(number)
-        self.trace.append({'kind': 'near_open','item': number,'need': need,'rows': len(pool),'opened': opened,'left': self.left()})
+        self.trace.append({'kind':'near_open','item':number,'need':need,'rows':len(pool),'opened':opened,'left':self.left()})
         return opened
 
     def open_near_pool(self,number):
@@ -5990,19 +5997,19 @@ class SearchRank:
         opened = [i for i in pool if i in self.full and i not in before]
         return (opened,pool)
 
-    def near_gap(self,ident: str) -> tuple[str,str] | None:
+    def near_gap(self,ident:str)->tuple[str,str] | None:
         number = self.item_number(ident) if ident in self.full else 0
         return self.near_need(ident,number) if number else None
 
-    def near_lines(self,lines: list[str],where: str) -> dict[str,str]:
+    def near_lines(self,lines:list[str],where:str)->dict[str,str]:
         held = {i: gap[0] for i in lines for gap in [self.near_gap(i)] if gap}
         mark = where + '#' + ','.join(sorted(held))
         if held and mark not in self.near_seen:
             self.near_seen.add(mark)
-            self.trace.append({'kind': 'near_filter','where': where,'held': held})
+            self.trace.append({'kind':'near_filter','where':where,'held':held})
         return held
 
-    def near_hold(self) -> str:
+    def near_hold(self)->str:
         if len(self.near_held) >= self.limits.near_holds or self.finished or self.left() <= self.tail() + self.limits.hold_keep:
             return ''
         cart = self.cart_ids()
@@ -6021,7 +6028,7 @@ class SearchRank:
                 continue
             self.near_held.add(mark)
             names,opened = self.swap_names(line,number,cart,capped,each,need)
-            self.trace.append({'kind': 'near_hold','line': line,'item': number,'need': need,'says': says[:200],'names': names})
+            self.trace.append({'kind':'near_hold','line':line,'item':number,'need':need,'says':says[:200],'names':names})
             text = f'''Not checked out: the cart line {line}'s record does not state "{need}" in its own words; it says {says[:200]}. A different word, a neighbouring property or a bare "yes" under another key is another value, not this one.'''
             if opened:
                 text += f' Aura opened {len(opened)} more listings of this shelf, cheapest first, to look for one that states it.'
@@ -6040,7 +6047,7 @@ class SearchRank:
             names = self.near_stating(number,need,cart,room)
         return (names,opened)
 
-    def rank_unstated(self) -> list[str]:
+    def rank_unstated(self)->list[str]:
         if self.brief.get('pick') == 'cheapest' or self.finished or self.clock() > self.hunt_by() or (not self.can_open()):
             return []
         needs,numbers = self.unstated_lines()
@@ -6068,13 +6075,13 @@ class SearchRank:
         room = self.deep_room(False)
         ids = self.rank_ids(numbers)
         read = self.fill_facts(ids[:room],self.finish_keep()) if ids and room > 0 else []
-        self.trace.append({'kind': 'rank_open','where': 'unstated','items': numbers,'lines': needs,'ids': ids[:max(0,room)],'read': len(read),'room': room})
+        self.trace.append({'kind':'rank_open','where':'unstated','items':numbers,'lines':needs,'ids':ids[:max(0,room)],'read':len(read),'room':room})
         if not read:
             return []
         return [f"Aura opened {len(read)} more listings of the same shelf (one step each) because a cart line's record does not state a requirement (" + '; '.join(f'{line}: "{need}"' for line,need in needs.items()) + '):'] + read + ['If one of them states every requirement of its item where the cart line does not, swap the line for it; otherwise check out again.']
 
     @_soft('')
-    def below_cart(self,fresh: bool=False) -> str:
+    def below_cart(self,fresh:bool=False)->str:
         cat_key = self.category_key()
         cart = self.cart_ids()
         room = self.left() - self.finish_keep() if fresh else CHEAPER_SHOWN
@@ -6113,7 +6120,7 @@ class SearchRank:
         return 'Still unread and below a cart line: ' + ', '.join(lines) + '.' if lines else ''
 
     @_soft('')
-    def claim_note(self) -> str:
+    def claim_note(self)->str:
         room = self.left() - self.finish_keep()
         if room < 1 or self.clock() > self.hunt_by() or (not self.can_open()):
             return ''
@@ -6137,7 +6144,7 @@ class SearchRank:
 
 class SearchHunt:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.hunts = 0
         self.hunt_stem: dict[tuple[int,tuple[str,...]],str] = {}
         self.hunt_no_noun: set[int] = set()
@@ -6149,7 +6156,7 @@ class SearchHunt:
         self.dead_codes: set[str] = set()
         self.code_probed: set[str] = set()
 
-    def change_cap(self,line: str,cover: _Cover,floor: float,above: float,room: int,half: int) -> int:
+    def change_cap(self,line:str,cover:_Cover,floor:float,above:float,room:int,half:int)->int:
         number = self.item_number(line)
         size = cover.size or self.page_size(cover.tool)
         count = cover.count or 0
@@ -6162,10 +6169,10 @@ class SearchHunt:
         if rows >= count:
             return half
         lowered = max(int(floor) + 1,min(half,int(floor + (above - floor) * rows / count)))
-        self.trace.append({'kind': 'change_cap','line': line,'cap': above,'count': count,'rows': rows,'limit': lowered,'half': half})
+        self.trace.append({'kind':'change_cap','line':line,'cap':above,'count':count,'rows':rows,'limit':lowered,'half':half})
         return lowered
 
-    def hunt_words(self,number: int) -> tuple[str,list[str]]:
+    def hunt_words(self,number:int)->tuple[str,list[str]]:
         cat_key = self.category_key()
         item = self.items[number - 1]
         title = self.title_key()
@@ -6201,12 +6208,12 @@ class SearchHunt:
         words.sort(key=lambda w: (-counts[w],w))
         return (noun,words)
 
-    def query_limit(self,tool: str,field: str) -> int | None:
+    def query_limit(self,tool:str,field:str)->int | None:
         spec = ((self.schemas.get(tool) or {}).get('properties') or {}).get(field) or {}
         limit = spec.get('maxLength') if isinstance(spec,dict) else None
         return limit if isinstance(limit,int) and (not isinstance(limit,bool)) and (limit > 0) else None
 
-    def fit_query(self,tool: str,field: str,parts: list[str],optional: list[str] | tuple[str,...]=()) -> str:
+    def fit_query(self,tool:str,field:str,parts:list[str],optional:list[str] | tuple[str,...]=())->str:
         limit = self.query_limit(tool,field)
         parts = [p.strip() for p in parts if p and p.strip()]
         spare = [p for p in parts if p in [o.strip() for o in optional]]
@@ -6217,7 +6224,7 @@ class SearchHunt:
             parts = parts[:at] + parts[at + 1:]
         return ' '.join(parts)
 
-    def cut_note(self,name: str,asked: Any,sent: Any) -> str:
+    def cut_note(self,name:str,asked:Any,sent:Any)->str:
         if not isinstance(asked,dict) or not isinstance(sent,dict):
             return ''
         notes = self.cut_args(name,asked,sent)
@@ -6234,7 +6241,7 @@ class SearchHunt:
 
     @_soft(None)
     @_part
-    def probe_code(self,word: str) -> None:
+    def probe_code(self,word:str)->None:
         low = word.strip().lower()
         codes = [c.lower() for c in self.need_codes()]
         if low in self.code_probed or not any(low == c or _code_hit(low,c) or _code_hit(c,low) for c in codes):
@@ -6258,13 +6265,13 @@ class SearchHunt:
         rows = len(self.records_in(seen))
         if not rows and (not _failed(seen)):
             self.dead_codes.add(low)
-        self.trace.append({'kind': 'code_probe','word': word.strip(),'rows': rows,'dead': low in self.dead_codes})
+        self.trace.append({'kind':'code_probe','word':word.strip(),'rows':rows,'dead':low in self.dead_codes})
 
-    def probe_needs(self) -> None:
+    def probe_needs(self)->None:
         for code in self.need_codes():
             self.probe_code(code)
 
-    def wants_all(self,same: list[tuple[list[str],str]]) -> tuple[bool,int,str]:
+    def wants_all(self,same:list[tuple[list[str],str]])->tuple[bool,int,str]:
         counts: dict[str,int] = {}
         for _,mark in same:
             seen = self.read_calls.get(mark)
@@ -6294,7 +6301,7 @@ class SearchHunt:
         return (fewer,more,read)
 
     @_soft('')
-    def maker_misuse(self,name: str,args: dict[str,Any]) -> str:
+    def maker_misuse(self,name:str,args:dict[str,Any])->str:
         if name == self.roles.get('search'):
             return ''
         makers: set[str] = set()
@@ -6312,12 +6319,12 @@ class SearchHunt:
     def refuse_seller_as_maker(self,args,sellers,makers,name):
         for key,value in args.items():
             if isinstance(value,str) and re.search(MAKER_KEY,str(key)) and (value.strip().lower() in sellers - makers):
-                self.trace.append({'kind': 'maker_refused','tool': name,'arg': key,'value': value[:40]})
+                self.trace.append({'kind':'maker_refused','tool':name,'arg':key,'value':value[:40]})
                 return f'''Not run (no step used): "{value}" is a shop that sells listings (a seller on the rows), and the argument {key} filters by maker or brand, which no row shows as "{value}"; such a filter lists none of that shop's listings. Search the shop's name with the search tool instead.'''
         return ''
 
     @_soft('')
-    def same_view_page(self,name: str,args: dict[str,Any]) -> str:
+    def same_view_page(self,name:str,args:dict[str,Any])->str:
         if not self.lists_by_id():
             return ''
         for turn in dict.fromkeys(k for k in ((self.shapes.get(name) or {}).get('next_arg'),self.page_args.get(name)) if k):
@@ -6344,7 +6351,7 @@ class SearchHunt:
         return ''
 
     @_soft('')
-    def known_result(self,name: str,args: dict[str,Any]) -> str:
+    def known_result(self,name:str,args:dict[str,Any])->str:
         deep = self.deep_page_hold(name,args) or self.drop_word_hold(name,args)
         if deep:
             return deep
@@ -6352,7 +6359,7 @@ class SearchHunt:
         mark = self.call_mark(name,args)
         if seen is not None:
             at,note = self.read_before_note(mark,name,args)
-            self.trace.append({'kind': 'known_result','step': at})
+            self.trace.append({'kind':'known_result','step':at})
             return f'Not run (no step used): this same search was read at step {at} and nothing has changed since. It showed:\n' + self.show(seen) + self.held_pages(name,args,seen) + note
         twin = self.same_view_page(name,args)
         if twin:
@@ -6368,7 +6375,7 @@ class SearchHunt:
         return self.empty_narrower(same,empty,words)
 
     @_soft('')
-    def drop_word_hold(self,name: str,args: dict[str,Any]) -> str:
+    def drop_word_hold(self,name:str,args:dict[str,Any])->str:
         plan = self.value_template()
         text = args.get(plan[2]) if plan and name == plan[0] else None
         if not isinstance(text,str) or not any(item.dropped for item in self.items):
@@ -6387,12 +6394,12 @@ class SearchHunt:
             return ''
         held.add(key)
         why = '; '.join(n for n in dict.fromkeys(gone) if any(w in _value_tokens(n.partition(':')[2]) for w in stale))
-        self.trace.append({'kind': 'drop_word_held','query': text[:60],'words': stale[:3]})
+        self.trace.append({'kind':'drop_word_held','query':text[:60],'words':stale[:3]})
         return (f'Not run (no step used): "{" ".join(stale)}" in this search belongs to a requirement the shopper dropped ({why}). '
                 'Search again without it: the dropped value no longer narrows the pick, and the right listing (the cheapest one that '
                 'meets the requirements still in force) may carry another value.')
 
-    def deep_page_hold(self,name: str,args: dict[str,Any]) -> str:
+    def deep_page_hold(self,name:str,args:dict[str,Any])->str:
         turn = (self.shapes.get(name) or {}).get('next_arg') or self.page_args.get(name)
         if not turn or args.get(turn) in (None,'',0,1):
             return ''
@@ -6406,7 +6413,7 @@ class SearchHunt:
         if pages <= max(NARROW_PAGES,self.max_steps // 3):
             return ''
         held.add(key)
-        self.trace.append({'kind': 'deep_page_held','tool': name,'count': page[0],'pages': pages})
+        self.trace.append({'kind':'deep_page_held','tool':name,'count':page[0],'pages':pages})
         return f'Not run (no step used): this search counts {page[0]} matches at {page[1]} a page, so reading it takes {pages} steps of the {self.max_steps} this task allows, and its later pages are not its best fits. Narrow it instead: put a word of a required value (or a brand or shop) next to the product word so the search counts far fewer, then read that search to its end. Send this page call again only when no narrower search is possible.'
 
     def read_before_note(self,mark,name,args):
@@ -6433,12 +6440,12 @@ class SearchHunt:
             if max(map(len,other)) < min(shown):
                 continue
             if words[:len(other)] == other or (len(other) <= read and len(words) <= read and (set(other) <= set(words))):
-                self.trace.append({'kind': 'known_result','step': self.read_at[m][1],'empty': ' '.join(other)})
+                self.trace.append({'kind':'known_result','step':self.read_at[m][1],'empty':' '.join(other)})
                 return f'''Not run (no step used): this store's search shows only rows that hold every word ({proof}), and "{' '.join(other)}" showed no row at step {self.read_at[m][1]}, so the same words with more added can show none either. Search with fewer or other words.'''
         return ''
 
     @_soft(None)
-    def strip_dead(self,name: str,args: dict[str,Any]) -> tuple[dict[str,Any],str] | None:
+    def strip_dead(self,name:str,args:dict[str,Any])->tuple[dict[str,Any],str] | None:
         plan = self.value_template()
         text = args.get(plan[2]) if plan and plan[0] == name else None
         if not isinstance(text,str):
@@ -6460,16 +6467,16 @@ class SearchHunt:
         return (gone,rest)
 
     @_soft(0)
-    def seen_prefix(self,tool: str,field: str,stem: str,word: str) -> int:
+    def seen_prefix(self,tool:str,field:str,stem:str,word:str)->int:
         title = self.title_key()
         low = word.lower()
         return sum(1 for i in self.listed_by(tool,field,stem) if title and low in {w.lower() for w in re.findall("[A-Za-z][A-Za-z'-]{2,}",str((self.rows.get(i) or {}).get(title) or ''))})
 
-    def hunt_by(self) -> float:
+    def hunt_by(self)->float:
         return self.limits.hunt_after_refusal if self.refused_at >= 0 else self.limits.hunt_by
 
     @_soft('')
-    def hunt_cheaper(self) -> str:
+    def hunt_cheaper(self)->str:
         cart = self.cart_ids()
         mark = self.state_mark() + _dump(sorted(((i,self.price_of(i)) for i in cart),key=str))
         changed = [n for n in range(1,len(self.items) + 1) if self.changed_item(n) and self.change_key(n) not in self.changed_hunted]
@@ -6483,7 +6490,7 @@ class SearchHunt:
         numbers = list(range(1,len(self.items) + 1))
         if (room < 3 or self.hunts >= self.limits.hunt_rounds + (1 if self.refused_at >= 0 else 0)) and changed:
             room,numbers = (self.change_room(),changed)
-            self.trace.append({'kind': 'change_room','items': changed,'room': room,'left': self.left()})
+            self.trace.append({'kind':'change_room','items':changed,'room':room,'left':self.left()})
             if room < 1:
                 return ''
         elif room < 3:
@@ -6503,25 +6510,25 @@ class SearchHunt:
             used,gained = self.hunt_item(number,tool,base,field,min(share,room - spent))
             spent += used
             fresh_total += gained
-        self.trace.append({'kind': 'hunt','steps': spent,'new_rows': fresh_total,'cart': cart})
+        self.trace.append({'kind':'hunt','steps':spent,'new_rows':fresh_total,'cart':cart})
         if spent:
             self.wider_held = True
         return f'Aura ran {spent} more searches for the lowest price, one step each, and they showed {fresh_total} more rows.' if spent else ''
 
-    def changed_item(self,number: int) -> bool:
+    def changed_item(self,number:int)->bool:
         return bool(self.items[number - 1].dropped)
 
-    def change_key(self,number: int) -> str:
+    def change_key(self,number:int)->str:
         return f'{number}#' + '|'.join(sorted(self.items[number - 1].dropped))
 
-    def change_room(self) -> int:
+    def change_room(self)->int:
         return max(0,min(self.limits.hunt_steps,self.left() - self.finish_keep() - self.limits.open_keep))
 
-    def hunt_open(self,hunt: _Hunt) -> bool:
+    def hunt_open(self,hunt:_Hunt)->bool:
         return hunt.spent < hunt.room and (not hunt.refused) and (not self.finished) and (self.clock() <= self.hunt_by() + self.limits.hunt_grace)
 
     @_part
-    def read_through(self,hunt: _Hunt,query: str,whole: int | None=None,pages: int=0,holds: bool=True,deep: bool=False,start: int=0,dry_stop: int=0) -> bool:
+    def read_through(self,hunt:_Hunt,query:str,whole:int | None=None,pages:int=0,holds:bool=True,deep:bool=False,start:int=0,dry_stop:int=0)->bool:
         args,faults,low,whole = self.query_call(whole,query,hunt)
         if faults or hunt.spent >= hunt.room or self.finished:
             return False
@@ -6558,7 +6565,7 @@ class SearchHunt:
                 hunt.gained += new
                 if jump and len(walked) == 1 and _failed(seen):
                     self.jump_bad.add(hunt.tool)
-                    self.trace.append({'kind': 'jump_refused','tool': hunt.tool})
+                    self.trace.append({'kind':'jump_refused','tool':hunt.tool})
                     break
             found,page = self.note_page_rows(seen,found,valued,hunt)
             if not page:
@@ -6600,7 +6607,7 @@ class SearchHunt:
         page = self.paging(hunt.tool,seen)
         return (found,page)
 
-    def hunt_item(self,number: int,tool: str,base: dict[str,Any],field: str,room: int) -> tuple[int,int]:
+    def hunt_item(self,number:int,tool:str,base:dict[str,Any],field:str,room:int)->tuple[int,int]:
         hunt = _Hunt(number,tool,base,field,room,[value for value,_ in self.value_words(number)],self.value_forms(number),self.hunt_tried.setdefault(number,set()))
         if self.store_mode == 'single':
             self.hunt_single_words(number,hunt)
@@ -6611,7 +6618,7 @@ class SearchHunt:
         if not hunt.values and noun and self.changed_item(number):
             if self.hunt_open(hunt):
                 self.read_through(hunt,noun,holds=False,deep=True)
-            self.trace.append({'kind': 'changed_hunt','item': number,'steps': hunt.spent,'new_rows': hunt.gained,'store': self.store_mode})
+            self.trace.append({'kind':'changed_hunt','item':number,'steps':hunt.spent,'new_rows':hunt.gained,'store':self.store_mode})
             return (hunt.spent,hunt.gained)
         main = self.hunt_main(hunt,noun)
         if main is not None:
@@ -6627,7 +6634,7 @@ class SearchHunt:
             if word and word.lower() not in hunt.tried:
                 self.read_through(hunt,word,holds=False,deep=bare)
         if bare:
-            self.trace.append({'kind': 'changed_hunt','item': number,'steps': hunt.spent,'new_rows': hunt.gained})
+            self.trace.append({'kind':'changed_hunt','item':number,'steps':hunt.spent,'new_rows':hunt.gained})
 
     def hunt_from_stem(self,main,tool,field,hunt):
         stem,noun = main
@@ -6636,7 +6643,7 @@ class SearchHunt:
         self.hunt_values(hunt,alone)
         self.hunt_by_words(hunt,stem,noun)
 
-    def change_reads(self,hunt: _Hunt) -> None:
+    def change_reads(self,hunt:_Hunt)->None:
         words = {w.lower() for w in self.wanted_words(hunt.number)}
         if not words:
             return
@@ -6659,9 +6666,9 @@ class SearchHunt:
                 break
             self.read_through(hunt,cover.args[hunt.field],deep=True)
         if covers:
-            self.trace.append({'kind': 'change_reads','item': hunt.number,'queries': [c.args[hunt.field] for c in covers[:self.limits.change_reads]],'steps': hunt.spent - before})
+            self.trace.append({'kind':'change_reads','item':hunt.number,'queries':[c.args[hunt.field] for c in covers[:self.limits.change_reads]],'steps':hunt.spent - before})
 
-    def hunt_main(self,hunt: _Hunt,noun: str) -> tuple[str,str] | None:
+    def hunt_main(self,hunt:_Hunt,noun:str)->tuple[str,str] | None:
         key = (hunt.number,tuple(hunt.values))
         stem = self.hunt_stem.get(key)
         if stem is not None:
@@ -6687,7 +6694,7 @@ class SearchHunt:
         self.hunt_stem[key] = stem
         return (stem,noun)
 
-    def hunt_spellings(self,hunt: _Hunt,stem: str,noun: str,alone: list[str]) -> None:
+    def hunt_spellings(self,hunt:_Hunt,stem:str,noun:str,alone:list[str])->None:
         values,forms = (hunt.values,hunt.forms)
         tail = [noun] if noun and (not stem or noun.lower() in stem.lower().split()) else []
         fit = lambda parts: self.fit_query(hunt.tool,hunt.field,parts + tail,tail)
@@ -6706,7 +6713,7 @@ class SearchHunt:
         loose = [fit([(forms.get(v) or [v])[0] for v in rest]),fit(rest)] if rest and len(rest) < len(values) else []
         return (loose,spelled)
 
-    def hunt_values(self,hunt: _Hunt,alone: list[str]) -> None:
+    def hunt_values(self,hunt:_Hunt,alone:list[str])->None:
         for first_page in (True,False):
             for query in alone if first_page else sorted(alone,key=lambda q: hunt.counts.get(q.lower(),0)):
                 if not self.hunt_open(hunt):
@@ -6714,7 +6721,7 @@ class SearchHunt:
                 if first_page or hunt.counts.get(query.lower()) is not None or query.lower() not in hunt.tried:
                     self.read_through(hunt,query,self.limits.enum_rows,pages=1 if first_page else 0)
 
-    def hunt_by_words(self,hunt: _Hunt,stem: str,noun: str) -> None:
+    def hunt_by_words(self,hunt:_Hunt,stem:str,noun:str)->None:
         tool,field = (hunt.tool,hunt.field)
         parts = list(hunt.values) + ([noun] if noun and noun.lower() in stem.lower().split() else [])
         self.count_probe(hunt,stem,noun,parts)
@@ -6741,7 +6748,7 @@ class SearchHunt:
         return (lead,size)
 
     @_soft(None)
-    def count_probe(self,hunt: _Hunt,stem: str,noun: str,parts: list[str]) -> None:
+    def count_probe(self,hunt:_Hunt,stem:str,noun:str,parts:list[str])->None:
         reach = self.order_reach
         count = hunt.counts.get(stem.lower()) if stem else None
         if not self.id_ordered() or not reach or count is None or (count <= reach):
@@ -6783,13 +6790,13 @@ class SearchHunt:
             self.read_through(hunt,query,pages=1)
             got = hunt.counts.get(query.lower())
             fits = got is not None and 0 < got <= reach
-            self.trace.append({'kind': 'count_probe','item': hunt.number,'stem': stem,'count': count,'reach': reach,'query': query,'got': got,'fits': fits,'rows': len(fit)})
+            self.trace.append({'kind':'count_probe','item':hunt.number,'stem':stem,'count':count,'reach':reach,'query':query,'got':got,'fits':fits,'rows':len(fit)})
             if fits:
                 self.read_through(hunt,query,pages=self.limits.count_pages,deep=True)
                 break
 
     @_soft('')
-    def hunt_at_checkout(self,why: str) -> str:
+    def hunt_at_checkout(self,why:str)->str:
         if self.buy_hunted or self.finished or self.rushed() or (self.left() <= self.finish_keep() + self.limits.hunt_keep):
             return ''
         read = self.hunt_anew(why)
@@ -6804,12 +6811,12 @@ class SearchHunt:
         read = self.hunt_fits()
         self.fit_hunted = was
         opened = [i for i in self.full if i not in had]
-        self.trace.append({'kind': 'checkout_hunt','why': why,'opened': opened,'rows': len(set(self.rows) - rows),'left': self.left()})
+        self.trace.append({'kind':'checkout_hunt','why':why,'opened':opened,'rows':len(set(self.rows) - rows),'left':self.left()})
         return read
 
     @_soft(list)
     @_part
-    def hunt_fits(self) -> list[str]:
+    def hunt_fits(self)->list[str]:
         if self.fit_hunted or self.clock() > self.limits.hunt_by:
             return []
         plan = self.value_template()
@@ -6893,11 +6900,11 @@ class SearchHunt:
             if self.clock() > self.limits.hunt_by + self.limits.hunt_grace:
                 break
             read += self.fill_facts(picks[start:start + self.limits.hunt_fit_opens],keep)
-        self.trace.append({'kind': 'hunt_fits','pages': paged,'searches': spent,'opened': len(read)})
+        self.trace.append({'kind':'hunt_fits','pages':paged,'searches':spent,'opened':len(read)})
         return read
 
     @_soft(False)
-    def names_code(self,args: dict[str,Any]) -> bool:
+    def names_code(self,args:dict[str,Any])->bool:
         said = {c for v in args.values() if isinstance(v,str) for c in _codes(v)}
         if not said:
             return False
@@ -6909,12 +6916,12 @@ class SearchHunt:
 
 class SearchOpening:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         pass
 
     @_soft('')
     @_part
-    def last_page_first(self,name: str,args: dict[str,Any],observation: Any) -> str:
+    def last_page_first(self,name:str,args:dict[str,Any],observation:Any)->str:
         if name in self.page_args or not isinstance(observation,dict):
             return ''
         numeric,props = self.page_number_args(name,args)
@@ -6949,10 +6956,10 @@ class SearchOpening:
         if not isinstance(new,list) or len(new) < len(rows) or {i for i,_ in self.records_in(seen)} & {i for i,_ in self.records_in(observation)}:
             return ''
         self.page_args[name] = key
-        self.trace.append({'kind': 'page_arg','tool': name,'arg': key})
+        self.trace.append({'kind':'page_arg','tool':name,'arg':key})
         return f'\n[Aura] {key} is the page number of this search: the call above showed its last page. Page {low} of the same search:\n' + self.show(seen)
 
-    def first_look(self,name: str,args: dict[str,Any],fresh: bool) -> dict[str,Any]:
+    def first_look(self,name:str,args:dict[str,Any],fresh:bool)->dict[str,Any]:
         key = self.page_args.get(name)
         if not key or not fresh or (not isinstance(args.get(key),int)):
             return args
@@ -6962,7 +6969,7 @@ class SearchOpening:
 
     @_soft('')
     @_part
-    def shorter_search(self,name: str,args: dict[str,Any],observation: Any) -> str:
+    def shorter_search(self,name:str,args:dict[str,Any],observation:Any)->str:
         plan = self.value_template()
         if not plan or plan[0] != name or self.left() <= self.tail() + self.limits.short_keep or self.finished or (not isinstance(observation,dict)):
             return ''
@@ -6985,18 +6992,18 @@ class SearchOpening:
             return ''
         seen = self.known_page(name,call)
         if seen is not None:
-            self.trace.append({'kind': 'shorter','from': text,'to': short,'rows': len(self.records_in(seen)),'known': True})
+            self.trace.append({'kind':'shorter','from':text,'to':short,'rows':len(self.records_in(seen)),'known':True})
             return f'\n[Aura] Nothing has all those words; the same search with {short!r} was read before (no step used) and showed:\n' + self.show(seen)
         reply = self.see(name,call)
         if reply is None:
             return ''
         seen = reply.get('observation')
-        self.trace.append({'kind': 'shorter','from': text,'to': short,'rows': len(self.records_in(seen))})
+        self.trace.append({'kind':'shorter','from':text,'to':short,'rows':len(self.records_in(seen))})
         return f'\n[Aura] Nothing has all those words; the same search with {short!r} shows:\n' + self.show(seen)
 
     @_soft('')
     @_part
-    def first_moves(self) -> str:
+    def first_moves(self)->str:
         plan = self.value_template()
         if not plan or self.max_steps < self.limits.open_min_steps or len(self.items) < OPEN_ITEMS:
             return ''
@@ -7064,7 +7071,7 @@ class SearchOpening:
         tries = list(dict.fromkeys(([self.lead_query(tool,field,lead,noun)] if lead else []) + [noun]))
         return (edges,noun,tries,wanted)
 
-    def lead_query(self,tool: str,field: str,lead: list[str],noun: str) -> str:
+    def lead_query(self,tool:str,field:str,lead:list[str],noun:str)->str:
         limit = self.query_limit(tool,field)
         whole = ' '.join(lead + [noun])
         if limit is None or len(whole) <= limit:
@@ -7074,7 +7081,7 @@ class SearchOpening:
         for form in dict.fromkeys([part,' '.join(words[-2:]),words[-1] if words else '','']):
             query = ' '.join(lead + ([form] if form else []))
             if form != noun and len(query) <= limit:
-                self.trace.append({'kind': 'name_cut','name': noun,'query': query,'limit': limit})
+                self.trace.append({'kind':'name_cut','name':noun,'query':query,'limit':limit})
                 return query
         return self.fit_query(tool,field,lead + [noun],lead) or noun
 
@@ -7093,12 +7100,12 @@ class SearchOpening:
     def opening_report(self,shown):
         self.env.gap = self.limits.env_gap
         shown += self.code_rows()
-        self.trace.append({'kind': 'first_moves','rows': len(self.rows),'opened': len(self.full)})
+        self.trace.append({'kind':'first_moves','rows':len(self.rows),'opened':len(self.full)})
         shown += ['read in full: ' + self.page_text(ident,record) for ident,record in self.full.items()]
         proof = self.evidence(list(self.full.values()))
         return '\n'.join(shown + ([proof] if proof else []))
 
-    def edge_values(self,values: list[str]) -> list[str]:
+    def edge_values(self,values:list[str])->list[str]:
         out: list[str] = []
         for value in values:
             edge = re.fullmatch(EDGE,value.strip(),re.I) or re.fullmatch(EDGE_AFTER,value.strip(),re.I)
@@ -7109,7 +7116,7 @@ class SearchOpening:
         return wide[:1] if wide else out[:1]
 
     @_soft(lambda: ([],True))
-    def edge_pages(self,tool: str,edge: tuple[dict[str,Any],Any] | None,plain: Any,value: str,number: int,stop_at: int) -> tuple[list[str],bool]:
+    def edge_pages(self,tool:str,edge:tuple[dict[str,Any],Any] | None,plain:Any,value:str,number:int,stop_at:int)->tuple[list[str],bool]:
         tokens = set(_value_tokens(value))
         if not edge or not tokens:
             return ([],True)
@@ -7117,7 +7124,7 @@ class SearchOpening:
         states = lambda page: sum(1 for _,record in self.records_in(page) if tokens <= _text_words(_dump(record)))
         floor,first = (states(plain),states(seen))
         if first <= floor:
-            self.trace.append({'kind': 'edge_pages','item': number,'value': value,'edge': first,'noun': floor,'pages': 0})
+            self.trace.append({'kind':'edge_pages','item':number,'value':value,'edge':first,'noun':floor,'pages':0})
             return ([],True)
         budget = self.edge_budget(number)
         had = set(self.rows)
@@ -7130,7 +7137,7 @@ class SearchOpening:
                 break
             mark = _dump(call)
             if mark in walked:
-                self.trace.append({'kind': 'edge_loop','item': number,'pages': len(walked)})
+                self.trace.append({'kind':'edge_loop','item':number,'pages':len(walked)})
                 break
             walked.add(mark)
             page = self.known_page(tool,call)
@@ -7145,7 +7152,7 @@ class SearchOpening:
             if held[-1] <= floor:
                 break
         fresh = [i for i in self.seen_order if i not in had and self.item_number(i) == number]
-        self.trace.append({'kind': 'edge_pages','item': number,'value': value,'edge': first,'noun': floor,'pages': took,'stating': held,'rows': len(fresh),'budget': budget})
+        self.trace.append({'kind':'edge_pages','item':number,'value':value,'edge':first,'noun':floor,'pages':took,'stating':held,'rows':len(fresh),'budget':budget})
         if not took:
             return ([],True)
         return self.edge_line(fresh,took,value,budget)
@@ -7162,16 +7169,16 @@ class SearchOpening:
         line = f'[Aura] read {took} more pages of the search with the value {value!r} (one step each; its rows state the value more often than the plain search): {len(fresh)} more rows of this item' + (f'; the lowest-priced of them: {low}' if low else '') + '. Their attributes are not read yet.'
         return ([line],took < budget)
 
-    def parts_order(self) -> list[int]:
+    def parts_order(self)->list[int]:
         numbers = list(range(1,len(self.items) + 1))
         mains = {main for _,main in self.bound}
         parts = {part for part,_ in self.bound}
         order = sorted(numbers,key=lambda n: 0 if n in parts and n not in mains else 1)
         if order != numbers:
-            self.trace.append({'kind': 'parts_first','order': order})
+            self.trace.append({'kind':'parts_first','order':order})
         return order
 
-    def part_series(self,main: int) -> list[tuple[str,int]]:
+    def part_series(self,main:int)->list[tuple[str,int]]:
         index = self.fit_index()
         tallies: list[dict[str,int]] = []
         for part in [p for p,m in self.bound if m == main]:
@@ -7197,12 +7204,12 @@ class SearchOpening:
         return tally
 
     @_soft(list)
-    def parts_note(self,number: int) -> list[str]:
+    def parts_note(self,number:int)->list[str]:
         if number not in {main for _,main in self.bound} or not self.bound:
             return []
         series = self.part_series(number)[:self.limits.parts_series]
         parts = [p for p,m in self.bound if m == number]
-        self.trace.append({'kind': 'parts_series','main': number,'parts': parts,'series': series})
+        self.trace.append({'kind':'parts_series','main':number,'parts':parts,'series':series})
         if not series:
             return []
         names = ' and '.join(self.items[p - 1].name for p in parts)
@@ -7210,7 +7217,7 @@ class SearchOpening:
         return [f'[Aura] The {names} rows read so far that are in stock and not ruled out by their own text belong to these series: {said}. Choose the {self.items[number - 1].name} among those that take one of these series (its page names the series or models it takes), so its parts exist.']
 
     @_part
-    def more_rows_for_keys(self,tool: str,args: dict[str,Any],seen: Any,stop_at: int,number: int) -> list[str]:
+    def more_rows_for_keys(self,tool:str,args:dict[str,Any],seen:Any,stop_at:int,number:int)->list[str]:
         call = self.next_page(tool,args,seen)
         if call is None or self.rows_of_item(number) >= self.limits.open_each or self.finished or (self.step >= stop_at):
             return []
@@ -7220,7 +7227,7 @@ class SearchOpening:
         return ['next page: ' + self.show(reply.get('observation'))]
 
     @_soft(list)
-    def early_pages(self,tool: str,args: dict[str,Any],query: str,number: int,stop_at: int) -> list[str]:
+    def early_pages(self,tool:str,args:dict[str,Any],query:str,number:int,stop_at:int)->list[str]:
         if self.brief.get('pick') != 'cheapest' and (not self.need_codes(number)):
             return []
         if self.refs and self.max_steps - self.max_steps // self.limits.early_share < self.limits.follow_plan + self.limits.follow_min:
@@ -7231,12 +7238,12 @@ class SearchOpening:
         room = min(self.limits.early_pages,self.max_steps // self.limits.early_share // max(1,len(self.items)))
         budget,page = (self.step_reach(tool,seen),self.paging(tool,seen))
         if budget and page and page[0] > budget:
-            self.trace.append({'kind': 'early_pages_skipped','item': number,'count': page[0],'budget': budget})
+            self.trace.append({'kind':'early_pages_skipped','item':number,'count':page[0],'budget':budget})
             return []
         had = set(self.rows)
         read,_ = self.read_on(tool,args,seen,lambda n: n < room and self.step < stop_at)
         fresh = [i for i in self.seen_order if i not in had and self.item_number(i) == number and self.buyable(i) and (self.price_of(i) is not None)]
-        self.trace.append({'kind': 'early_pages','item': number,'pages': read,'rows': len(fresh)})
+        self.trace.append({'kind':'early_pages','item':number,'pages':read,'rows':len(fresh)})
         if not read or not fresh:
             return []
         return self.early_rows_line(fresh,read,query)
@@ -7247,7 +7254,7 @@ class SearchOpening:
         low = '; '.join(f"{i} at {self.price_of(i):g} ({str((self.rows.get(i) or {}).get(title) or '')[:60]})" for i in fresh[:EARLY_SHOWN])
         return [f'[Aura] read {read} more pages of "{query}" (one step each): {len(fresh)} more rows of this item; the lowest-priced of them: {low}. Their attributes are not read yet.']
 
-    def code_rows(self) -> list[str]:
+    def code_rows(self)->list[str]:
         out = []
         for number,item in enumerate(self.items,1):
             codes = self.need_codes(number)
@@ -7261,7 +7268,7 @@ class SearchOpening:
         return out
 
     @_part
-    def widen(self) -> None:
+    def widen(self)->None:
         tool = self.roles.get('compare')
         schema = self.schemas.get(tool or '') or {}
         props = schema.get('properties') or {}
@@ -7283,7 +7290,7 @@ class SearchOpening:
         reply = self.see(tool,args,True)
         if reply is not None:
             rows = self.note_compared(reply,tool,picks)
-            self.trace.append({'kind': 'widen','ids': picks,'opened': len(self.full) - before})
+            self.trace.append({'kind':'widen','ids':picks,'opened':len(self.full) - before})
             if rows and self.facts_from.get(tool) is False:
                 self.widen_singly()
                 return
@@ -7315,7 +7322,7 @@ class SearchOpening:
             self.compare_bad = min(self.compare_bad or 999,len(picks))
         return rows
 
-    def widen_singly(self) -> None:
+    def widen_singly(self)->None:
         tool = self.facts_tool()
         target = self.single_target(tool)
         if not tool or not target:
@@ -7346,7 +7353,7 @@ class SearchOpening:
         return (heads,lanes)
 
     @_part
-    def open_rows(self,rows: list[str]) -> bool:
+    def open_rows(self,rows:list[str])->bool:
         many,joiner = (self.compare_target(),self.roles.get('compare'))
         tool = self.facts_tool()
         target = self.single_target(tool)
@@ -7370,15 +7377,15 @@ class SearchOpening:
                 return False
             if self.see(name,args,False,True) is None:
                 break
-        self.trace.append({'kind': 'audit_open','rows': rows,'opened': len(self.full) - before})
+        self.trace.append({'kind':'audit_open','rows':rows,'opened':len(self.full) - before})
         return len(self.full) > before
 
 class SearchQuery:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.searched: list[dict[str,Any]] = []
 
-    def search_template(self) -> tuple[str,dict[str,Any],str] | None:
+    def search_template(self)->tuple[str,dict[str,Any],str] | None:
         tool = self.roles.get('search')
         schema = self.schemas.get(tool or '') or {}
         props = schema.get('properties') or {}
@@ -7423,7 +7430,7 @@ class SearchQuery:
                     best = max(used,key=used.count)
                     keep[k] = next(a[k] for a in worded if k in a and _dump(a[k]) == best)
 
-    def value_words(self,number: int) -> list[tuple[str,bool]]:
+    def value_words(self,number:int)->list[tuple[str,bool]]:
         out = []
         told = self.items[number - 1].told
         for n,need in self.needs_now():
@@ -7449,17 +7456,17 @@ class SearchQuery:
         if read and (not self.negated_ref(need)) and (read.lower() not in self.dead_codes) and (len(read.split()) <= 3):
             out.append((read,need in told))
 
-    def value_forms(self,number: int) -> dict[str,list[str]]:
+    def value_forms(self,number:int)->dict[str,list[str]]:
         floors = self.floor_values(number)
         return {value: _value_forms(value,value in floors) + self.glued_forms(value) for value,_ in self.value_words(number)}
 
-    def glued_forms(self,value: str) -> list[str]:
+    def glued_forms(self,value:str)->list[str]:
         if not re.fullmatch('\\d ?[a-z]{2,}',' '.join(value.lower().split())):
             return []
         texts = [_dump(record) for record in self.full.values()] + [_dump(row) for ident,row in self.rows.items() if ident not in self.full]
         return _glued_forms(value,texts)
 
-    def trail_glued(self,before: dict[str,str]) -> dict[int,dict[str,str]]:
+    def trail_glued(self,before:dict[str,str])->dict[int,dict[str,str]]:
         out: dict[int,dict[str,str]] = {}
         for number,need in self.refs:
             read = self.ref_values.get(need)
@@ -7468,13 +7475,13 @@ class SearchQuery:
             forms = self.glued_forms(read)
             if forms:
                 out.setdefault(number,{})[read] = forms[0]
-                self.trace.append({'kind': 'glued_value','item': number,'value': read,'form': forms[0]})
+                self.trace.append({'kind':'glued_value','item':number,'value':read,'form':forms[0]})
         return out
 
-    def floor_values(self,number: int) -> set[str]:
+    def floor_values(self,number:int)->set[str]:
         return {edge.group(1).strip() for n,need in self.needs_now() if n == number and ':' in need for edge in [re.search(FLOOR,need.split(':',1)[1].strip(),re.I)] if edge}
 
-    def value_template(self) -> tuple[str,dict[str,Any],str] | None:
+    def value_template(self)->tuple[str,dict[str,Any],str] | None:
         plan = self.search_template()
         tool = self.roles.get('search')
         if plan or not tool:
@@ -7517,7 +7524,7 @@ class SearchQuery:
         return (tool,base,named[0])
 
     @_part
-    def value_search(self,numbers: list[int],swap: dict[int,dict[str,str]] | None=None) -> str:
+    def value_search(self,numbers:list[int],swap:dict[int,dict[str,str]] | None=None)->str:
         plan = self.value_template()
         if not plan or self.left() < self.tail() + self.limits.value_room:
             return ''
@@ -7565,7 +7572,7 @@ class SearchQuery:
                     break
         if not seen:
             return ''
-        self.trace.append({'kind': 'value_search','seen': [s[:200] for s in seen]})
+        self.trace.append({'kind':'value_search','seen':[s[:200] for s in seen]})
         if self.store_mode == 'single':
             return "[Aura searched each such item's requirement values one word at a time, read the result with the fewest matches to its end and opened the rows more of the words found] " + '\n'.join(seen)
         return "[Aura searched each such item's requirement values together and read the first fitting-kind rows] " + '\n'.join(seen)
@@ -7588,7 +7595,7 @@ class SearchQuery:
             cover = next((c for c in self.coverage() if c.mark == self.call_mark(tool,args)),None)
             found = list(cover.ids) if cover else found
             whole = f' (read {len(found)} of its {page[0]} rows, the cheapest first)'
-            self.trace.append({'kind': 'value_pages','pages': took,'rows': len(found),'of': page[0]})
+            self.trace.append({'kind':'value_pages','pages':took,'rows':len(found),'of':page[0]})
         return (budget,found,whole)
 
     def rows_to_open(self,found,cat_key,item,cheapest,number):
@@ -7605,7 +7612,7 @@ class SearchQuery:
         rows = self.open_order(rows,number)
         return rows
 
-    def several_words(self,name: str,args: Any) -> bool:
+    def several_words(self,name:str,args:Any)->bool:
         if self.store_mode != 'single' or not isinstance(args,dict):
             return False
         plan = self.value_template()
@@ -7616,7 +7623,7 @@ class SearchQuery:
 
 class Search(SearchStore,SearchDepth,SearchCaps,SearchRank,SearchHunt,SearchOpening,SearchQuery):
 
-    def _state(self) -> None:
+    def _state(self)->None:
         SearchStore._state(self)
         SearchDepth._state(self)
         SearchCaps._state(self)
@@ -7627,7 +7634,7 @@ class Search(SearchStore,SearchDepth,SearchCaps,SearchRank,SearchHunt,SearchOpen
 
 class Interview:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.asked = False
         self.late_asked = False
         self.lanes: dict[int,list[str]] = {}
@@ -7651,7 +7658,7 @@ class Interview:
         self.lists_heard = 0
         self.lists_proved = 0
 
-    def ready_to_ask(self) -> bool:
+    def ready_to_ask(self)->bool:
         if self.asked or not self.roles.get('ask') or self.msgs_free() <= 0:
             return False
         if self.left() <= self.limits.ask_keep or self.clock() > self.limits.ask_by:
@@ -7661,13 +7668,13 @@ class Interview:
             return False
         return len(self.full) > 3 * len(self.items) or self.step >= max(self.limits.ask_after,self.max_steps // self.limits.ask_share)
 
-    def plan_count(self,free: int) -> int:
+    def plan_count(self,free:int)->int:
         if self.one_by_one:
             return free
         return max(free,LIST_SIZE if len(self.items) == 1 else LIST_MIXED)
 
     @_part
-    def interview(self) -> str:
+    def interview(self)->str:
         self.asked = True
         if self.msgs_free() <= 0:
             return ''
@@ -7678,14 +7685,14 @@ class Interview:
         sent = list(self.question_rounds(told))
         return self.interview_summary(told,sent)
 
-    def question_rounds(self,told: list[str]):
+    def question_rounds(self,told:list[str]):
         while self.msgs_free() > 0 and not self.finished and self.left() > self.limits.question_keep and self.clock() < self.limits.question_by:
             batch = self.ask_next(told)
             if not batch:
                 return
             yield from batch
 
-    def interview_summary(self,told: list[str],sent: list[tuple[int,str,str]]) -> str:
+    def interview_summary(self,told:list[str],sent:list[tuple[int,str,str]])->str:
         found = sorted(self.revealing)
         before = dict(self.ref_values)
         chain = self.early_trail()
@@ -7703,13 +7710,13 @@ class Interview:
             self.queued = []
         return '\n'.join(parts)
 
-    def pointed_note(self,told: list[str],tail: str) -> str:
+    def pointed_note(self,told:list[str],tail:str)->str:
         pointed = [need for _,need in self.refs if any(need in t for t in told)]
         if not pointed:
             return ''
         return ' These take their value from another listing: ' + ' | '.join(pointed) + '. Find that listing, open its page in full, and open every listing its page refers to; the last page gives the value' + tail + '.'
 
-    def late_question(self) -> str:
+    def late_question(self)->str:
         if self.late_asked or not self.roles.get('ask') or self.msg_used >= self.msg_limit or self.duty_keeps_message():
             return ''
         held = bool(self.held) and self.approval_due()
@@ -7717,10 +7724,10 @@ class Interview:
         if self.left() >= steps and self.clock() <= by and self.judges():
             return self.ask_late()
         if held:
-            self.trace.append({'kind': 'held_unspent','left': self.left(),'clock': round(self.clock(),1)})
+            self.trace.append({'kind':'held_unspent','left':self.left(),'clock':round(self.clock(),1)})
         return ''
 
-    def duty_keeps_message(self) -> bool:
+    def duty_keeps_message(self)->bool:
         if not any(p['when'] == 'order' and p['messages'] > 0 for p in self.process):
             return False
         if not self.held:
@@ -7728,7 +7735,7 @@ class Interview:
         if self.notes:
             if not self.spare_kept:
                 self.spare_kept = True
-                self.trace.append({'kind': 'spare_kept','notes': len(self.notes)})
+                self.trace.append({'kind':'spare_kept','notes':len(self.notes)})
             return True
         if self.msg_limit - self.msg_used <= self.reserve:
             return True
@@ -7739,10 +7746,10 @@ class Interview:
             if all(n != item for n,_ in self.done_labels):
                 return False
             self.held_kept = True
-            self.trace.append({'kind': 'held_kept','item': self.late_item(),'left': self.left()})
+            self.trace.append({'kind':'held_kept','item':self.late_item(),'left':self.left()})
         return True
 
-    def ask_late(self) -> str:
+    def ask_late(self)->str:
         self.late_asked = True
         self.held = 0
         if not self.lanes:
@@ -7752,12 +7759,12 @@ class Interview:
         had = [len(item.told) for item in self.items]
         batch = self.ask_next(told,self.limits.late_steps - 2)
         if not batch:
-            self.trace.append({'kind': 'late_ask','skipped': 'no property left to ask or no message sent'})
+            self.trace.append({'kind':'late_ask','skipped':'no property left to ask or no message sent'})
             return ''
         if self.budget != budget:
             told.append(f'budget now {self.budget}')
         number,question,answer = batch[0]
-        self.trace.append({'kind': 'late_ask','q': question,'a': answer[:200],'told': told})
+        self.trace.append({'kind':'late_ask','q':question,'a':answer[:200],'told':told})
         if not told:
             return ''
         self.version += 1
@@ -7767,7 +7774,7 @@ class Interview:
         return summary + ('\n' + searched if searched else '')
 
     @_soft('')
-    def late_value_search(self,had: list[int],asked: int = 0) -> str:
+    def late_value_search(self,had:list[int],asked:int = 0)->str:
         cart = self.cart_ids()
         numbers: list[int] = []
         for number,(item,size) in enumerate(zip(self.items,had),1):
@@ -7779,14 +7786,14 @@ class Interview:
             if not (texts and tokens and any(all(t <= words for t in tokens) for words in texts)):
                 numbers.append(number)
         unheld = self.unheld_items()
-        self.trace.append({'kind': 'late_value_search','items': numbers,'asked': asked,'held': [n for n in range(1,len(self.items) + 1) if n not in unheld]})
+        self.trace.append({'kind':'late_value_search','items':numbers,'asked':asked,'held':[n for n in range(1,len(self.items) + 1) if n not in unheld]})
         return self.value_search(numbers) if numbers else ''
 
-    def late_item(self) -> int:
+    def late_item(self)->int:
         queued = next((n for n,labels,_ in self.follow_up if not self.told_about(n,labels[0])),None)
         return self.lane_pick()[0] if queued is None else queued
 
-    def home_label(self,number: int) -> str:
+    def home_label(self,number:int)->str:
         cat_key = self.category_key()
         if not cat_key:
             return ''
@@ -7801,13 +7808,13 @@ class Interview:
                 return max(dict.fromkeys(homes),key=homes.count)
         return ''
 
-    def name_parts(self,number: int) -> list[str]:
+    def name_parts(self,number:int)->list[str]:
         name = self.items[number - 1].name
         parts = [p.strip() for p in re.split('\\s*(?:,|\\band\\b)\\s*',name,flags=re.I) if p.strip()] if re.search('\\band\\b',name,re.I) else []
         plural = all(re.search('[a-z]{3}(?<![su])s$',p,re.I) for p in parts)
         return parts if len(parts) >= 2 and plural else []
 
-    def item_said(self,number: int) -> str:
+    def item_said(self,number:int)->str:
         item = self.items[number - 1]
         parts = self.name_parts(number)
         if not parts:
@@ -7819,25 +7826,25 @@ class Interview:
         seen = [_roots(text) for text in texts]
         return max(parts,key=lambda p: (sum(1 for words in seen if _roots(p.split()[-1]) & words),-parts.index(p)))
 
-    def told_about(self,number: int,label: str) -> bool:
+    def told_about(self,number:int,label:str)->bool:
         mine = _spelled(label)
         return any(_names(mine,_spelled(need.split(':',1)[0])) for need in self.items[number - 1].told)
 
-    def set_lanes(self,lanes: dict[int,list[str]]) -> None:
+    def set_lanes(self,lanes:dict[int,list[str]])->None:
         self.lanes = lanes
         self.lane_spent = dict.fromkeys(lanes,0)
         self.done_labels = set()
         self.revealing = set()
 
     @_part
-    def plan_lanes(self,count: int) -> dict[int,list[str]]:
+    def plan_lanes(self,count:int)->dict[int,list[str]]:
         self.adopt_labels()
         table = self.key_table()
         plan = self.ask('plan',self.plan_prompt(count,table)) or {}
         lanes,hinted = self.read_plan(plan)
         return self.lanes_in_order(lanes,table,hinted,plan)
 
-    def plan_prompt(self,count: int,table: list[tuple[str,str,int,list[str]]]) -> str:
+    def plan_prompt(self,count:int,table:list[tuple[str,str,int,list[str]]])->str:
         settled = '\n'.join(f'item {n}: {item.name} - settled by the request: ' + ('; '.join(item.musts) or 'nothing') for n,item in enumerate(self.items,1))
         heads = [None] + [row[0] for row in table]
         keys: list[str] = []
@@ -7853,7 +7860,7 @@ class Interview:
         parts.append('ATTRIBUTE KEYS SEEN:\n' + ('\n'.join(keys) or '(no full listing records yet)'))
         return '\n\n'.join(parts)
 
-    def read_plan(self,plan: dict[str,Any]) -> tuple[dict[int,list[str]],dict[int,set[str]]]:
+    def read_plan(self,plan:dict[str,Any])->tuple[dict[int,list[str]],dict[int,set[str]]]:
         count = len(self.items)
         lanes: dict[int,list[str]] = {n: [] for n in range(1,count + 1)}
         hinted: dict[int,set[str]] = {n: set() for n in lanes}
@@ -7872,14 +7879,14 @@ class Interview:
                     self.hinted_first.append(number)
         return (lanes,hinted)
 
-    def keyed_first(self,lane: list[str],keys: list[str],marked: set[str],free: Any = None) -> list[str]:
+    def keyed_first(self,lane:list[str],keys:list[str],marked:set[str],free:Any = None)->list[str]:
         asked = _spelled(self.request)
         off = [x for x in lane if _words(x) not in marked and not any(_names(_stem(x),_stem(k)) or _names(_stem(k),_stem(x)) for k in keys) and not _spelled(x) <= asked]
         if len(keys) < 3 or not off:
             return lane
         kept = [x for x in lane if x not in off]
         held = {_words(x) for x in kept}
-        self.trace.append({'kind': 'lane_offkey','labels': off[:4]})
+        self.trace.append({'kind':'lane_offkey','labels':off[:4]})
         front = list(keys if free is None else free)[:3]
         return kept + [k for k in front if _words(k) not in held] + off
 
@@ -7904,10 +7911,10 @@ class Interview:
                     lane.append(key)
             last = [x for x in lane if re.search(CATCH_ALL,_words(x)) and _words(x) not in marked]
             lanes[number] = self.lane_unique([x for x in lane if x not in last] + last)
-        self.trace.append({'kind': 'plan','ask': _clip(plan.get('ask'),120),'lanes': {n: v[:8] for n,v in lanes.items()}})
+        self.trace.append({'kind':'plan','ask':_clip(plan.get('ask'),120),'lanes':{n: v[:8] for n,v in lanes.items()}})
         return lanes
 
-    def duty_free(self,lane: list[str],table: list[tuple[str,str,int,list[str]]]) -> list[str]:
+    def duty_free(self,lane:list[str],table:list[tuple[str,str,int,list[str]]])->list[str]:
         steps = [_spelled(p['step']) for p in self.process if str(p.get('step') or '').strip() and p.get('when') in ('order','end') and not p.get('reply',True)]
         keys = list(dict.fromkeys(row[1] for row in table))
         if not steps or not keys:
@@ -7915,24 +7922,24 @@ class Interview:
         named = lambda x: any(_names(_stem(x),_stem(k)) or _names(_stem(k),_stem(x)) or _spelled(x) == _spelled(k) for k in keys)
         out = [x for x in lane if named(x) or len(_words(x).split()) < 3 or not any(_spelled(x) <= s for s in steps)]
         if len(out) < len(lane):
-            self.trace.append({'kind': 'duty_label','dropped': [x for x in lane if x not in out][:4]})
+            self.trace.append({'kind':'duty_label','dropped':[x for x in lane if x not in out][:4]})
         return out
 
-    def lane_unique(self,lane: list[str]) -> list[str]:
+    def lane_unique(self,lane:list[str])->list[str]:
         out: list[str] = []
         same = lambda a,b: _spelled(a) == _spelled(b) or all(len(w) <= 2 for w in _spelled(a) ^ _spelled(b)) and bool(_spelled(a) & _spelled(b))
         for label in lane:
             if all(not same(label,other) for other in out):
                 out.append(label)
         if len(out) < len(lane):
-            self.trace.append({'kind': 'lane_folded','dropped': [x for x in lane if x not in out][:4]})
+            self.trace.append({'kind':'lane_folded','dropped':[x for x in lane if x not in out][:4]})
         return out
 
-    def value_settled(self,number: int,table: list[tuple[str,str,int,list[str]]]) -> set[str]:
+    def value_settled(self,number:int,table:list[tuple[str,str,int,list[str]]])->set[str]:
         told = [_kind_set(m.split(':',1)[1]) for m in self.items[number - 1].musts if ':' in m and (not re.search('\\d',m.split(':',1)[1])) and any(len(w) >= 4 for w in _kind_set(m.split(':',1)[1]))]
         return {r[1] for r in table if self.owner_of(r[0]) == number or len(self.items) == 1 if any(t <= _kind_set(v) for t in told for v in r[3])}
 
-    def lane_keys(self,number: int,table: list[tuple[str,str,int,list[str]]]) -> list[str]:
+    def lane_keys(self,number:int,table:list[tuple[str,str,int,list[str]]])->list[str]:
         measured: dict[str,bool] = {}
         for _,key,_,values in table:
             measured[key] = sum(1 for v in values if re.match('^\\s*[\\d.,/x -]+\\s*[a-z]{0,6}\\s*$',v)) * 2 > len(values)
@@ -7945,7 +7952,7 @@ class Interview:
         plain = [k for k in every if not re.search(NOT_PROPERTY,k) or re.search('\\w[ _]models?\\b',k)]
         return [k for k in plain if not re.search(CATCH_ALL,k)] + [k for k in plain if re.search(CATCH_ALL,k)] + [k for k in every if k not in plain]
 
-    def own_keys(self,number: int,table: list[tuple[str,str,int,list[str]]]) -> tuple[dict[str,float],frozenset[str]]:
+    def own_keys(self,number:int,table:list[tuple[str,str,int,list[str]]])->tuple[dict[str,float],frozenset[str]]:
         item = self.items[number - 1]
         read = max(1,self.records_of_item(number))
         own: dict[str,float] = {}
@@ -7956,7 +7963,7 @@ class Interview:
                 named |= _spelled(label)
         return (own,named)
 
-    def store_spelling(self,label: str,own: dict[str,float],named: frozenset[str]) -> str:
+    def store_spelling(self,label:str,own:dict[str,float],named:frozenset[str])->str:
         fold = lambda text: re.sub('our\\b','or',re.sub('(?<=[a-z]{3})s\\b','',_words(text)))
         target = fold(label)
         for key in own:
@@ -7966,12 +7973,12 @@ class Interview:
         wider = [k for k in own if mine and mine < _spelled(k) and _spelled(k) - mine <= named]
         return wider[0] if len(wider) == 1 else label
 
-    def key_share(self,label: str,own: dict[str,float]) -> float:
+    def key_share(self,label:str,own:dict[str,float])->float:
         if _words(label) in own:
             return own[_words(label)]
         return max((s for k,s in own.items() if _names(_stem(label),_stem(k)) or _names(_stem(k),_stem(label))),default=0.0)
 
-    def guard_lane(self,lane: list[str],keys: list[str],own: dict[str,float],marked: set[str]) -> list[str]:
+    def guard_lane(self,lane:list[str],keys:list[str],own:dict[str,float],marked:set[str])->list[str]:
         strong = [k for k in keys if own.get(k,0.0) >= GUARD_SHARE and not re.search(CATCH_ALL,k)][:GUARD_KEYS]
         for key in strong:
             word = _words(key)
@@ -7993,7 +8000,7 @@ class Interview:
             lane = placed
         return lane
 
-    def adopt_labels(self) -> None:
+    def adopt_labels(self)->None:
         cat_key = self.category_key()
         if len(self.items) < 2 or not cat_key:
             return
@@ -8005,9 +8012,9 @@ class Interview:
         orphans = [n for n in range(1,len(self.items) + 1) if n not in homed]
         if strays and len(orphans) == 1:
             self.adopted.update(dict.fromkeys(strays,orphans[0]))
-            self.trace.append({'kind': 'adopted','item': orphans[0],'labels': strays})
+            self.trace.append({'kind':'adopted','item':orphans[0],'labels':strays})
 
-    def ask_next(self,told: list[str],floor: int = 6) -> list[tuple[int,str,str]]:
+    def ask_next(self,told:list[str],floor:int = 6)->list[tuple[int,str,str]]:
         question = self.next_question()
         if question is None:
             return []
@@ -8017,7 +8024,7 @@ class Interview:
             self.hear_answer(number,labels,apart,batch,told)
         return batch
 
-    def next_question(self) -> tuple[int,list[str],bool,str] | None:
+    def next_question(self)->tuple[int,list[str],bool,str] | None:
         for _ in range(LIST_SIZE):
             self.follow_up = [f for f in self.follow_up if not self.told_about(f[0],f[1][0])]
             if self.follow_up:
@@ -8046,10 +8053,10 @@ class Interview:
             if fitted:
                 return (number,fitted,apart,text)
             self.done_labels.add((number,_words(labels[0])))
-            self.trace.append({'kind': 'ask_too_long','item': number,'label': labels[0]})
+            self.trace.append({'kind':'ask_too_long','item':number,'label':labels[0]})
         return None
 
-    def lane_pick(self) -> tuple[int,list[str]]:
+    def lane_pick(self)->tuple[int,list[str]]:
         rank = {n: i for i,n in enumerate(self.hinted_first)}
         for number in sorted(self.lanes,key=lambda n: (n in self.revealing,self.lane_spent.get(n,0),rank.get(n,len(rank) + n))):
             left = [label for label in self.lanes[number] if (number,_words(label)) not in self.done_labels and not self.told_about(number,label)]
@@ -8058,7 +8065,7 @@ class Interview:
                 return (number,self.old_tail(number,left,width))
         return (0,[])
 
-    def message_width(self,number: int) -> int:
+    def message_width(self,number:int)->int:
         if self.msgs_free() + self.msg_used >= self.limits.list_roomy and not self.late_asked:
             if self.lists_heard and self.msgs_free() <= 1:
                 return self.limits.list_wide
@@ -8071,7 +8078,7 @@ class Interview:
             return self.limits.list_wide if self.lists_proved else self.limits.list_pair
         return self.last_width() if free <= 1 else self.limits.list_pair
 
-    def unmix_heard(self,batch: list[tuple[int,str,str]],had: list[int]) -> None:
+    def unmix_heard(self,batch:list[tuple[int,str,str]],had:list[int])->None:
         text = ' '.join(str(answer) for _,_,answer in batch)
         for n,item in enumerate(self.items,1):
             fresh = item.told[had[n - 1]:]
@@ -8083,14 +8090,14 @@ class Interview:
                 item.told = [joined if m == pointer else m for m in item.told if m not in moved]
                 self.refs = [(k,joined if (k,need) == (n,pointer) else need) for k,need in self.refs]
                 fresh = [joined if m == pointer else m for m in fresh if m not in moved]
-                self.trace.append({'kind': 'heard_unmix','item': n,'moved': moved})
+                self.trace.append({'kind':'heard_unmix','item':n,'moved':moved})
 
-    def last_width(self) -> int:
+    def last_width(self)->int:
         if not self.lists_proved:
             return self.limits.list_pair
         return self.limits.list_wide if self.reply_kind in ('read','lost') else self.limits.list_last
 
-    def old_tail(self,number: int,left: list[str],width: int) -> list[str]:
+    def old_tail(self,number:int,left:list[str],width:int)->list[str]:
         if width <= self.limits.list_last:
             return left[:width]
         fresh = {_words(label) for label in left}
@@ -8098,7 +8105,7 @@ class Interview:
         old = old[:self.limits.list_old]
         return left[:max(1,width - len(old))] + old
 
-    def compose(self,number: int,labels: list[str],apart: bool) -> tuple[list[str],str]:
+    def compose(self,number:int,labels:list[str],apart:bool)->tuple[list[str],str]:
         said = self.item_said(number)
         if apart:
             others = ' and the '.join(self.twin_partners(number,labels[0]))
@@ -8114,7 +8121,7 @@ class Interview:
                 return (part,text)
         return ([],'')
 
-    def hear_answer(self,number: int,labels: list[str],apart: bool,batch: list[tuple[int,str,str]],told: list[str]) -> None:
+    def hear_answer(self,number:int,labels:list[str],apart:bool,batch:list[tuple[int,str,str]],told:list[str])->None:
         self.lane_spent[number] = self.lane_spent.get(number,0) + 1
         had = [len(item.told) for item in self.items]
         heard = self.hear(batch,len(labels))
@@ -8139,7 +8146,7 @@ class Interview:
         if not new and not crowded:
             self.retire_offkey(labels)
 
-    def retire_offkey(self,labels: list[str]) -> None:
+    def retire_offkey(self,labels:list[str])->None:
         keys = list(dict.fromkeys(row[1] for row in self.key_table()))
         if not keys:
             return
@@ -8151,9 +8158,9 @@ class Interview:
                     self.done_labels.add((number,_words(label)))
                     gone.append(label)
         if gone:
-            self.trace.append({'kind': 'offkey_retired','labels': list(dict.fromkeys(gone))[:4]})
+            self.trace.append({'kind':'offkey_retired','labels':list(dict.fromkeys(gone))[:4]})
 
-    def settle(self,number: int,labels: list[str],apart: bool,new: list[str],crowded: bool) -> None:
+    def settle(self,number:int,labels:list[str],apart:bool,new:list[str],crowded:bool)->None:
         if len(labels) == 1:
             self.settle_one(number,labels[0],apart,bool(new),crowded)
             return
@@ -8166,11 +8173,11 @@ class Interview:
             return
         if not crowded and len(labels) <= self.limits.list_short and (self.one_by_one or not new):
             self.done_labels.update((number,_words(label)) for label in labels)
-            self.trace.append({'kind': 'list_settled','item': number,'done': list(labels),'next': [],'short': True})
+            self.trace.append({'kind':'list_settled','item':number,'done':list(labels),'next':[],'short':True})
             return
         self.reorder_lane(new,labels,number)
 
-    def settle_one(self,number: int,label: str,apart: bool,revealed: bool,crowded: bool) -> None:
+    def settle_one(self,number:int,label:str,apart:bool,revealed:bool,crowded:bool)->None:
         self.done_labels.add((number,_words(label)))
         if not revealed and not crowded:
             self.rest_of_list(number)
@@ -8183,12 +8190,12 @@ class Interview:
             return
         if number not in self.split_named and self.name_parts(number):
             self.split_named.add(number)
-            self.trace.append({'kind': 'one_product','item': number,'said': self.item_said(number)})
+            self.trace.append({'kind':'one_product','item':number,'said':self.item_said(number)})
             self.follow_up.insert(0,(number,[label],False))
         elif not apart:
             self.twin_reask(number,label)
 
-    def rest_of_list(self,number: int) -> None:
+    def rest_of_list(self,number:int)->None:
         rest = [label for label in self.list_rest.pop(number,[]) if (number,_words(label)) not in self.done_labels and not self.told_about(number,label)]
         unasked = self.spare_message(number) if rest else None
         if unasked is None:
@@ -8196,13 +8203,13 @@ class Interview:
         self.follow_up.insert(0,(number,rest[:1],False))
         if len(rest) > 1:
             self.list_rest[number] = rest[1:]
-        self.trace.append({'kind': 'list_rest','item': number,'label': rest[0],'unasked': unasked})
+        self.trace.append({'kind':'list_rest','item':number,'label':rest[0],'unasked':unasked})
 
-    def spare_message(self,number: int) -> list[int] | None:
+    def spare_message(self,number:int)->list[int] | None:
         unasked = [n for n in self.lanes if n != number and not self.lane_spent.get(n)]
         return unasked if self.msgs_free() > len(unasked) else None
 
-    def twin_reask(self,number: int,label: str) -> None:
+    def twin_reask(self,number:int,label:str)->None:
         if (number,_words(label)) in self.twin_tried:
             return
         partners = self.twin_partners(number,label)
@@ -8211,13 +8218,13 @@ class Interview:
             return
         self.twin_tried.add((number,_words(label)))
         self.follow_up.insert(0,(number,[label],True))
-        self.trace.append({'kind': 'twin_ask','item': number,'label': label,'apart': partners})
+        self.trace.append({'kind':'twin_ask','item':number,'label':label,'apart':partners})
 
-    def twin_room(self,number: int) -> bool:
+    def twin_room(self,number:int)->bool:
         silent = [n for n in self.lanes if n != number and n not in self.revealing]
         return self.msgs_free() > 2 * len(silent)
 
-    def twin_partners(self,number: int,label: str) -> list[str]:
+    def twin_partners(self,number:int,label:str)->list[str]:
         mine = _spelled(label)
         cat_key = self.category_key()
         item = self.items[number - 1]
@@ -8235,19 +8242,19 @@ class Interview:
                 partners.append(key)
         return partners
 
-    def go_single(self,number: int) -> None:
+    def go_single(self,number:int)->None:
         if not self.one_by_one:
             self.one_by_one = True
-            self.trace.append({'kind': 'lists_off','item': number})
+            self.trace.append({'kind':'lists_off','item':number})
         if not self.unanswered:
             return
         fresh = {(n,_words(label)) for n,labels in self.unanswered for label in labels} - self.done_labels
         self.done_labels |= fresh
         self.follow_up = [f for f in self.follow_up if (f[0],_words(f[1][0])) not in self.done_labels]
-        self.trace.append({'kind': 'quiet_cleared','lists': len(self.unanswered),'labels': len(fresh)})
+        self.trace.append({'kind':'quiet_cleared','lists':len(self.unanswered),'labels':len(fresh)})
         self.unanswered = []
 
-    def reorder_lane(self,new: list[str],labels: list[str],number: int) -> None:
+    def reorder_lane(self,new:list[str],labels:list[str],number:int)->None:
         hit = self.answered_label(labels,new) if new else -1
         if not self.one_by_one:
             self.unanswered.append((number,labels[:hit] + labels[hit + 1:] if hit >= 0 else list(labels)))
@@ -8262,9 +8269,9 @@ class Interview:
             self.lanes[number] = others + ahead
         else:
             self.lanes[number] = ahead + others
-        self.trace.append({'kind': 'list_settled','item': number,'done': labels[:hit + 1],'next': ahead[:4]})
+        self.trace.append({'kind':'list_settled','item':number,'done':labels[:hit + 1],'next':ahead[:4]})
 
-    def answered_label(self,labels: list[str],new: list[str]) -> int:
+    def answered_label(self,labels:list[str],new:list[str])->int:
         shown: dict[str,set[str]] = {}
         for _,key,_,values in self.key_table():
             shown.setdefault(_words(key),set()).update(w for v in values for w in _roots(v))
@@ -8278,7 +8285,7 @@ class Interview:
                     break
         return best if best < len(labels) else -1
 
-    def message_args(self,text: str) -> dict[str,Any] | None:
+    def message_args(self,text:str)->dict[str,Any] | None:
         schema = self.schemas.get(self.roles.get('ask') or '') or {}
         props = schema.get('properties') or {}
         required = schema.get('required') or []
@@ -8294,7 +8301,7 @@ class Interview:
         args = _shape(args,schema,'args',faults)
         return None if faults else args
 
-    def carry_text(self,props: dict[str,Any],required: list[str],text: str) -> dict[str,Any]:
+    def carry_text(self,props:dict[str,Any],required:list[str],text:str)->dict[str,Any]:
         plain = [k for k,v in props.items() if isinstance(v,dict) and 'string' in _kinds(v) and 'enum' not in v and 'const' not in v]
         pool = [k for k in required if k in plain] or plain
         if pool:
@@ -8310,7 +8317,7 @@ class Interview:
         return {}
 
     @_part
-    def send(self,questions: list[tuple[int,str,str]],floor: int = 6,stage: str = "order") -> list[tuple[int,str,str]]:
+    def send(self,questions:list[tuple[int,str,str]],floor:int = 6,stage:str = "order")->list[tuple[int,str,str]]:
         tool = self.roles['ask']
         sent: list[tuple[int, str, str]] = []
         for number, field, text in questions:
@@ -8355,7 +8362,7 @@ class Interview:
             sent.append((number, text, words))
             self.done_log.append(f'step {self.step}: message to the shopper {text!r} -> reply {words[:300]!r} (cart then: {self.cart_mark()})')
             self.done_steps.append(self.step)
-            self.trace.append({'kind': 'ask', 'q': text, 'a': words[:300]})
+            self.trace.append({'kind':'ask', 'q':text, 'a':words[:300]})
             self.keep_receipt(before, tool, args, answer, text)
             self.bind_field(answer, before)
             self.revise_total(answer, before)
@@ -8379,16 +8386,16 @@ class Interview:
         self.invalidate_terms(before)
         self.total_bound = amount,self.total_bound[1]
 
-    def reply_pushes(self,tool: str,answer: Any) -> None:
+    def reply_pushes(self,tool:str,answer:Any)->None:
         if not isinstance(answer,dict):
             return
         pushed = [s for v in answer.values() if isinstance(v,list) for s in v if isinstance(s,str) and len(s.split()) >= 3 and s not in self.heard]
         meaning = self.take_note(pushed) if pushed else ''
         if meaning:
             self.queued.append(f'(seen on {tool}) {meaning}')
-            self.trace.append({'kind': 'reply_note','note': meaning[:200]})
+            self.trace.append({'kind':'reply_note','note':meaning[:200]})
 
-    def spoken(self,observation: Any) -> str:
+    def spoken(self,observation:Any)->str:
         if isinstance(observation,str):
             return observation
         found: list[str] = []
@@ -8406,9 +8413,9 @@ class Interview:
         return ' '.join(found)[:800] if found else _dump(observation)[:400]
 
     @_part
-    def hear(self,sent: list[tuple[int,str,str]],size: int = 1) -> dict[str,Any]:
+    def hear(self,sent:list[tuple[int,str,str]],size:int = 1)->dict[str,Any]:
         if size <= 1 and self.quiet_reply(sent):
-            self.trace.append({'kind': 'quiet_reply','a': sent[0][2][:80]})
+            self.trace.append({'kind':'quiet_reply','a':sent[0][2][:80]})
             return {}
         self.heard_once = True
         tail = self.hear_tail(sent,size)
@@ -8416,7 +8423,7 @@ class Interview:
         checked = self.check_heard(sent,tail,heard)
         return self.keep_negation(sent,self.drop_chatter(checked if isinstance(checked,dict) else heard,[answer for _,_,answer in sent]),tail)
 
-    def keep_negation(self,sent: list[tuple[int,str,str]],heard: dict[str,Any],asked: str = '') -> dict[str,Any]:
+    def keep_negation(self,sent:list[tuple[int,str,str]],heard:dict[str,Any],asked:str = '')->dict[str,Any]:
         replies = [str(answer) for _,_,answer in sent]
         parts = _items(heard.get('needs'))
         if (len(sent) == len(parts) == len(self.items) == 1 and sent[0][0] == 1
@@ -8465,11 +8472,11 @@ class Interview:
                     held = self.negation_holds(entry,negated,asked)
                     if held:
                         entry['need'] = negated
-                    self.trace.append({'kind': 'heard_negation','need': negated[:120],'kept': held})
+                    self.trace.append({'kind':'heard_negation','need':negated[:120],'kept':held})
                     break
         return heard
 
-    def negation_holds(self,entry: dict[str,Any],need: str,asked: str) -> bool:
+    def negation_holds(self,entry:dict[str,Any],need:str,asked:str)->bool:
         if not asked or LIGHT not in self.judges() or self.no_credit:
             return False
         text = (f'(item {self.entry_item(entry)}) ' if len(self.items) > 1 else '') + need
@@ -8479,7 +8486,7 @@ class Interview:
                 return check.get('accepts_meets') is True and check.get('accepts_breaks') is False
         return False
 
-    def hear_tail(self,sent: list[tuple[int,str,str]],size: int) -> str:
+    def hear_tail(self,sent:list[tuple[int,str,str]],size:int)->str:
         products = '\n'.join(f'item {n}: {it.name}' for n,it in enumerate(self.items,1))
         budget = self.budget_text() if self.budget is not None else 'none stated'
         width = f'; the message asked about {size} things at once' if size > 1 else ''
@@ -8489,7 +8496,7 @@ class Interview:
             pairs.append(f'{i}. ({about}{width}) Q: {q}\nA: {a}')
         return '\n\nITEMS:\n' + products + '\n\nBUDGET NOW:\n' + budget + '\n\nQUESTIONS AND ANSWERS:\n' + '\n'.join(pairs)
 
-    def anchor_words(self) -> set[str]:
+    def anchor_words(self)->set[str]:
         texts: list[str] = [str(self.request or '')]
         for item in self.items:
             texts += [item.name,item.shelf or ''] + list(item.musts)
@@ -8502,7 +8509,7 @@ class Interview:
             known |= _spelled(' '.join(re.findall('[A-Za-z0-9]+',text)))
         return known
 
-    def drop_chatter(self,heard: dict[str,Any],replies: Any = ()) -> dict[str,Any]:
+    def drop_chatter(self,heard:dict[str,Any],replies:Any = ())->dict[str,Any]:
         needs = _items(heard.get('needs'))
         if not needs or not _items(heard.get('free')):
             return heard
@@ -8519,14 +8526,14 @@ class Interview:
                 continue
             words = {w for w in _spelled(' '.join(re.findall('[A-Za-z0-9]+',value))) if len(w) >= QUIET_WORD}
             if isinstance(entry,dict) and entry.get('points') is not True and words and not re.search('\\d',value) and not words & known:
-                self.trace.append({'kind': 'heard_chatter','need': str(entry.get('need'))[:80]})
+                self.trace.append({'kind':'heard_chatter','need':str(entry.get('need'))[:80]})
                 continue
             kept.append(entry)
-        return {**heard,'needs': kept} if len(kept) < len(needs) else heard
+        return {**heard,'needs':kept} if len(kept) < len(needs) else heard
 
     @_soft(None)
     @_part
-    def check_heard(self,sent: list[tuple[int,str,str]],asked: str,heard: dict[str,Any]) -> dict[str,Any]:
+    def check_heard(self,sent:list[tuple[int,str,str]],asked:str,heard:dict[str,Any])->dict[str,Any]:
         replies = [answer for _,_,answer in sent]
         doubtful = [e for e in self.letter_limits(heard.get('needs'),replies) if re.search(HEARD_NOT,str(e['need']).partition(':')[2],re.I)]
         doubts = self.second_look(doubtful,asked) if doubtful and LIGHT in self.judges() else []
@@ -8535,13 +8542,13 @@ class Interview:
         again = self.ask('rehear',REHEAR + HEAR + asked + '\n\nSECOND LOOK:\n' + '\n'.join(doubts)) if HEAVY in self.judges() and not self.no_credit else None
         needs = again.get('needs') if isinstance(again,dict) else None
         settled = [str(e.get('need')) for e in needs if isinstance(e,dict)] if isinstance(needs,list) else None
-        self.trace.append({'kind': 'heard_doubt','a': ' | '.join(replies)[:200],'doubts': doubts,'settled': settled})
+        self.trace.append({'kind':'heard_doubt','a':' | '.join(replies)[:200],'doubts':doubts,'settled':settled})
         if settled is None:
             return heard
         self.letter_limits(needs,replies)
-        return {**heard,'needs': needs}
+        return {**heard,'needs':needs}
 
-    def letter_limits(self,needs: Any,replies: list[str]) -> list[dict[str,Any]]:
+    def letter_limits(self,needs:Any,replies:list[str])->list[dict[str,Any]]:
         rest: list[dict[str,Any]] = []
         for entry in _items(needs):
             text = str(entry.get('need') or '').strip() if isinstance(entry,dict) else ''
@@ -8551,11 +8558,11 @@ class Interview:
             if not fixed:
                 rest.append(entry)
                 continue
-            self.trace.append({'kind': 'heard_letters','a': ' | '.join(replies)[:200],'heard': text,'now': fixed})
+            self.trace.append({'kind':'heard_letters','a':' | '.join(replies)[:200],'heard':text,'now':fixed})
             entry['need'] = fixed
         return rest
 
-    def second_look(self,doubtful: list[dict[str,Any]],asked: str) -> list[str]:
+    def second_look(self,doubtful:list[dict[str,Any]],asked:str)->list[str]:
         many = len(self.items) > 1
         listed = [(f'(item {self.entry_item(e)}) ' if many else '') + str(e['need']).strip() for e in doubtful]
         numbered = '\n'.join(f'{n}. {text}' for n,text in enumerate(listed,1))
@@ -8573,11 +8580,11 @@ class Interview:
             meet_text = str(check.get('meets') or '')[:80]
             break_text = str(check.get('breaks') or '')[:80]
             doubts.append(f'- the first reader wrote "{listed[n - 1]}"; asked about it, a second reader said the shopper would {would_meet}accept a listing with "{meet_text}" and would {would_break}accept one with "{break_text}"')
-        self.trace.append({'kind': 'heard_sense','needs': listed,'doubts': len(doubts)})
+        self.trace.append({'kind':'heard_sense','needs':listed,'doubts':len(doubts)})
         return doubts
 
     @_soft(False)
-    def quiet_reply(self,sent: list[tuple[int,str,str]]) -> bool:
+    def quiet_reply(self,sent:list[tuple[int,str,str]])->bool:
         if not self.heard_once:
             return False
         texts: list[str] = []
@@ -8599,7 +8606,7 @@ class Interview:
                 return False
         return True
 
-    def take_heard(self,heard: dict[str,Any],told: list[str]) -> None:
+    def take_heard(self,heard:dict[str,Any],told:list[str])->None:
         many = len(self.items) > 1
         for entry in _items(heard.get('needs')):
             said = str(entry.get('need') or '').strip() if isinstance(entry,dict) else ''
@@ -8625,13 +8632,13 @@ class Interview:
         if isinstance(budget,(int,float)) and not isinstance(budget,bool) and budget > 0:
             self.budget = budget
 
-    def give_up(self,item: Any,pool: list[str],prop: str,told: list[str]) -> None:
+    def give_up(self,item:Any,pool:list[str],prop:str,told:list[str])->None:
         gone = prop.split(':')[0]
         hit = [m for m in pool if m not in item.dropped and _same_property(m.split(':')[0],gone)]
         item.dropped.extend(hit)
         told.extend(f'dropped {m}' for m in hit)
 
-    def store_form(self,need: str) -> str:
+    def store_form(self,need:str)->str:
         prop,sep,value = need.partition(':')
         words = re.findall('[A-Za-z]+',value)
         if not sep or len(words) < 2 or re.search('\\d',value) or any(re.search(rule,value,re.I) for rule in (LIMIT,NEGATED,POINTING)):
@@ -8661,12 +8668,12 @@ class Interview:
                    and have.strip().casefold() == kept.casefold()
                    for record in self.full.values() for key,have in (_fact_block(record) or {}).items()):
             return need
-        self.trace.append({'kind': 'store_form','heard': need,'kept': kept})
+        self.trace.append({'kind':'store_form','heard':need,'kept':kept})
         return f'{prop.strip()}: {kept}'
 
 class Chains:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.link_tried: set[str] = set()
         self.trail_room: int | None = None
         self.ref_values: dict[str,str] = {}
@@ -8687,7 +8694,7 @@ class Chains:
         self.denied: set[str] = set()
 
     @_part
-    def show_links(self,ids: list[str],keep: int) -> None:
+    def show_links(self,ids:list[str],keep:int)->None:
         plan = self.value_template()
         if not plan or (len(self.items) < 2 and len(ids) < 2):
             return
@@ -8709,15 +8716,15 @@ class Chains:
             marks = self.fill_shown(ident,code,keep)
 
     def fill_shown(self,ident,code,keep):
-        self.trace.append({'kind': 'show_link','line': ident,'code': code})
+        self.trace.append({'kind':'show_link','line':ident,'code':code})
         marks = self.fit_index()['marks']
         self.fill_facts([i for i,mark in marks.items() if mark.get('own') == code],max(keep,self.tail() + self.limits.chain_facts_keep))
         return marks
 
-    def open_refs(self,live: Any) -> list[str]:
+    def open_refs(self,live:Any)->list[str]:
         return [need for _,need in self.refs if need in live and need not in self.ref_values]
 
-    def refuse_trail(self) -> str:
+    def refuse_trail(self)->str:
         live = {need for _,need in self.needs_now()}
         if self.refuse_trailed or self.left() < self.limits.trail_room or self.clock() > self.limits.hunt_by or (not self.open_refs(live)):
             return ''
@@ -8727,7 +8734,7 @@ class Chains:
         self.hold_mark = kept
         return text + 'Search for those values now and buy what fits; end without a purchase only if nothing does.' if text else ''
 
-    def early_trail(self) -> str:
+    def early_trail(self)->str:
         live = {need for _,need in self.needs_now()}
         if self.left() < self.limits.trail_room or self.clock() > self.limits.hunt_by or (not self.open_refs(live)):
             return ''
@@ -8737,34 +8744,34 @@ class Chains:
             text,_ = self.trail(self.limits.hunt_by)
         finally:
             (self.trails,self.trail_blocks,self.hold_mark),self.trail_room = (kept,None)
-        self.trace.append({'kind': 'early_trail','left': self.left(),'values': list(self.ref_values.values())[:3]})
+        self.trace.append({'kind':'early_trail','left':self.left(),'values':list(self.ref_values.values())[:3]})
         return text
 
-    def finish_steps(self) -> int:
+    def finish_steps(self)->int:
         return len(self.unheld_items()) + self.tail() + 3
 
-    def chain_room(self) -> int:
+    def chain_room(self)->int:
         live = {need for _,need in self.needs_now()}
         open_items = set(self.unheld_items()) | {number for number,need in self.refs if need in live and need not in self.ref_values}
         return self.left() - self.finish_steps() - 2 * len(open_items)
 
-    def chain_waits(self) -> bool:
+    def chain_waits(self)->bool:
         live = {need for _,need in self.needs_now()}
         return not self.cart_ids() and bool(self.open_refs(live))
 
-    def chain_mark(self) -> tuple[int,int,int,int]:
+    def chain_mark(self)->tuple[int,int,int,int]:
         return (len(self.rows),sum(len(tools) for tools in self.views.values()),len(self.link_notes),self.link_news)
 
-    def trail_due(self) -> bool:
+    def trail_due(self)->bool:
         mark = self.chain_mark()
         if mark == self.trail_mark:
             return False
         return self.trail_spare() or (mark[:2] != self.trail_seen and self.cost < self.limits.spend_soft and (self.clock() <= self.limits.wind_down))
 
-    def trail_spare(self) -> bool:
+    def trail_spare(self)->bool:
         return self.trails < min(self.limits.trail_cap if self.left() > self.limits.trail_cap_steps else self.limits.trail_cap_tight,self.trail_room or self.limits.trail_cap)
 
-    def trail_text(self,seen: list[str],asked: bool,lost: list[str],pending: list[str]) -> tuple[str,bool]:
+    def trail_text(self,seen:list[str],asked:bool,lost:list[str],pending:list[str])->tuple[str,bool]:
         text = ''
         if seen:
             text += '[Aura opened the pages a requirement points at]\n' + '\n'.join(seen[-6:]) + '\n'
@@ -8780,14 +8787,14 @@ class Chains:
         spare = self.left() - self.finish_steps()
         hold = bool(pending) and state != self.hold_mark and (spare > 0) and (self.clock() <= self.limits.wind_down)
         if pending:
-            self.trace.append({'kind': 'chain_open','needs': [p[:80] for p in pending[:3]],'left': self.left(),'spare': spare,'room': self.chain_room(),'asked': asked,'held': hold})
+            self.trace.append({'kind':'chain_open','needs':[p[:80] for p in pending[:3]],'left':self.left(),'spare':spare,'room':self.chain_room(),'asked':asked,'held':hold})
         if hold:
             self.trail_blocks += 1
             self.hold_mark = state
             text += 'The order counts only after every page a requirement points at has been opened in full (a search row is not enough), following each page that refers to a further listing. Still to find and open: ' + ' | '.join(lost[:3] or pending[:3]) + ". Search for it by its shop's name together with the values its description gives (the shop's other listings of that kind are not it), open the row of that shop whose page shows those values, apply the value its page gives, then check out."
         return (text,hold)
 
-    def trail_chains(self,got: dict[str,Any],pending: list[str],tool: str | None,target: str | None,mark: Any,stop: float | None) -> tuple[list[str],bool,list[str]]:
+    def trail_chains(self,got:dict[str,Any],pending:list[str],tool:str | None,target:str | None,mark:Any,stop:float | None)->tuple[list[str],bool,list[str]]:
         reach: list[str] = []
         again = False
         lost = []
@@ -8828,7 +8835,7 @@ class Chains:
                 if ids[-1] not in self.link_dead.get(need,[]):
                     self.dead_end(need,links,ids,note)
                     lost.append(said)
-                    self.trace.append({'kind': 'chain_doubt','need': need[:80],'last': ids[-1]})
+                    self.trace.append({'kind':'chain_doubt','need':need[:80],'last':ids[-1]})
                     continue
             doubt = self.recheck_links(need,links,ids,stop)
             if doubt is not None:
@@ -8845,12 +8852,12 @@ class Chains:
                     self.version += 1
                 else:
                     lost.append(said)
-                    self.trace.append({'kind': 'chain_doubt','need': need[:80],'last': ids[-1]})
+                    self.trace.append({'kind':'chain_doubt','need':need[:80],'last':ids[-1]})
                 continue
             reach = self.closed_or_lost(ids,reach,lost,need,about,words)
         return (reach,again,lost)
 
-    def paired_value(self,need: str,ids: list[str],value: str) -> str:
+    def paired_value(self,need:str,ids:list[str],value:str)->str:
         if not value or not ids or self.negated_ref(need) or re.search('\\b(?:any|anything)\\s+but\\b',need,re.I):
             return value
         record = self.full.get(ids[-1]) or {}
@@ -8862,7 +8869,7 @@ class Chains:
         partner = _pair_partner(value,' '.join(s for s in _strings(record) if len(s.split()) >= 4),prop)
         if not partner or partner.lower() == value.lower():
             return value
-        self.trace.append({'kind': 'paired_value','need': need[:80],'own': value,'partner': partner})
+        self.trace.append({'kind':'paired_value','need':need[:80],'own':value,'partner':partner})
         return partner
 
     def chain_hole(self,gap,links,chain,on):
@@ -8893,7 +8900,7 @@ class Chains:
         return reach
 
     @_soft('')
-    def walk_kept(self,need: str,chain: dict[str,Any],ids: list[str]) -> str:
+    def walk_kept(self,need:str,chain:dict[str,Any],ids:list[str])->str:
         walk = self.walks.get(need)
         if not walk or walk.end != 'done' or (not walk.ids) or (len(walk.shops) != len(walk.ids)) or (len(walk.said) != len(walk.ids)):
             return ''
@@ -8923,10 +8930,10 @@ class Chains:
         later = _sentences(self.shop_note(last,shop))[1:]
         if any(_mentions(s,prop) or _mentions(s,values[0]) for s in later):
             return ''
-        self.trace.append({'kind': 'trail_kept','need': need[:80],'ids': list(walk.ids),'set_aside': at,'value': values[0]})
+        self.trace.append({'kind':'trail_kept','need':need[:80],'ids':list(walk.ids),'set_aside':at,'value':values[0]})
         return values[0]
 
-    def walk_page_holds(self,page: str,shop: str,said: str,prop: str) -> bool:
+    def walk_page_holds(self,page:str,shop:str,said:str,prop:str)->bool:
         seen = [i for i in self.shop_ids(self.shop_key or '',shop) if self.viewed(i)]
         if not self.note_fit(page,said,shop,seen,prop):
             return False
@@ -8946,16 +8953,16 @@ class Chains:
         wanted = {w for w in _note_words(tail) & vocab if self.value_word(w)} - plain
         return wanted
 
-    def opened_line(self,ident: str,record: dict[str,Any]) -> str:
+    def opened_line(self,ident:str,record:dict[str,Any])->str:
         line = _dump(_clip(record,300))[:1400]
         note = self.shop_note(ident)
         if not note or _dump(_clip(note,300))[1:-1][:60] in line:
             return line
-        lead = {k: v for k,v in record.items() if v == note} or {'note': note}
+        lead = {k: v for k,v in record.items() if v == note} or {'note':note}
         return _dump(_clip({**lead,**{k: v for k,v in record.items() if k not in lead}},300))[:1400]
 
     @_soft(list)
-    def pair_notes(self,pending: list[str]) -> list[str]:
+    def pair_notes(self,pending:list[str])->list[str]:
         lines: list[str] = []
         for need in pending:
             prop = need.partition(':')[0].strip()
@@ -8978,7 +8985,7 @@ class Chains:
         if said:
             lines.append(f"{ident} (property {prop}; the page's own value: {', '.join(dict.fromkeys(values[:2])) or 'not stated'}): " + ' | '.join(s[:PAIR_CHARS] for s in said))
 
-    def trail_prompt(self,pending: list[str]) -> str:
+    def trail_prompt(self,pending:list[str])->str:
         records = self.trail_records(pending)
         prompt = TRAIL + '\n\nREQUIREMENTS WITH A VALUE ON ANOTHER LISTING:\n' + '\n'.join(pending)
         if self.request:
@@ -8986,7 +8993,7 @@ class Chains:
         pairs = self.pair_notes(pending)
         if pairs:
             prompt += TRAIL_PAIRS + '\n'.join(pairs)
-            self.trace.append({'kind': 'trail_pairs','lines': len(pairs),'ids': [p.split(' ',1)[0] for p in pairs]})
+            self.trace.append({'kind':'trail_pairs','lines':len(pairs),'ids':[p.split(' ',1)[0] for p in pairs]})
         if self.link_notes:
             prompt += '\n\nCODE CHECKS OF EARLIER LINKS:\n' + '\n'.join(self.link_notes[-4:])
         followed = self.follow_notes(pending)
@@ -9010,15 +9017,15 @@ class Chains:
                 records.append('ROW ' + (_dump(_clip(self.full[ident],120))[:700] if ident in self.full else _dump(_clip(self.rows.get(ident),80))[:300]))
         return records
 
-    def trail_models(self,prompt: str) -> list[str]:
+    def trail_models(self,prompt:str)->list[str]:
         guess = self.heavy_guess(prompt)
         if self.cost + guess <= self.limits.spend_hard:
             return [LIGHT,HEAVY]
-        self.trace.append({'kind': 'dear_trail_skipped','guess': round(guess,4),'cost': round(self.cost,4)})
+        self.trace.append({'kind':'dear_trail_skipped','guess':round(guess,4),'cost':round(self.cost,4)})
         return [LIGHT]
 
     @_part
-    def trail(self,stop: float | None=None,read_by: float | None=None) -> tuple[str,bool]:
+    def trail(self,stop:float | None=None,read_by:float | None=None)->tuple[str,bool]:
         live = {need for _,need in self.needs_now()}
         pending = self.open_refs(live)
         tool = self.roles.get('offer') or self.roles.get('open')
@@ -9044,38 +9051,38 @@ class Chains:
         self.trail_seen = mark[:2]
         prompt = self.trail_prompt(pending)
         got = self.ask('trail',prompt,self.trail_models(prompt)) or {}
-        self.trace.append({'kind': 'trail','pending': pending,'got': _clip(got,150)})
+        self.trace.append({'kind':'trail','pending':pending,'got':_clip(got,150)})
         reach,again,lost = self.trail_chains(got,pending,tool,target,mark,stop)
         pending = [p for p in pending if p not in self.ref_values]
         if again:
             self.link_news += 1
         return (asked,lost,mark,pending,reach)
 
-    def not_maker_keys(self) -> tuple[Any,...]:
+    def not_maker_keys(self)->tuple[Any,...]:
         return (self.id_key,self.category_key(),self.title_key())
 
-    def name_fields(self,ident: str) -> list[tuple[str,str]]:
+    def name_fields(self,ident:str)->list[tuple[str,str]]:
         not_names = self.not_maker_keys()
         row = self.rows.get(ident) or {}
         return [(k,v.strip()) for k,v in row.items() if isinstance(v,str) and 2 < len(v.strip()) <= 40 and (k not in not_names) and (v.strip().lower() not in NO_NAME)]
 
-    def names_in(self,ident: str,about: str) -> bool:
+    def names_in(self,ident:str,about:str)->bool:
         return any(_mentions(about,value) for _,value in self.name_fields(ident))
 
-    def shop_rows(self,about: str,ids: list[str]) -> list[str]:
+    def shop_rows(self,about:str,ids:list[str])->list[str]:
         return [i for i in ids if i not in self.opened and self.names_in(i,about)]
 
-    def opened_shop(self,about: str) -> list[str]:
+    def opened_shop(self,about:str)->list[str]:
         first = {i: n for n,i in enumerate(self.seen_order)}
         return [i for i in sorted(self.opened,key=lambda i: (first.get(i,len(first)),i)) if self.names_in(i,about)]
 
-    def link_parts(self,about: str) -> list[str]:
+    def link_parts(self,about:str)->list[str]:
         text = re.sub('\\s+',' ',(about or '').lower())
         text = re.sub('\\b(?:or|and) the listing (?:that|its) page points? (?:you )?(?:on )?to\\b.*$','',text)
         parts = [p.strip(' .;:()') for p in re.split(',|;|\\bwith\\b|\\band\\b|\\bwhere\\b',text)]
         return [p for p in parts if re.search('[a-z]{3,}|\\d',p)]
 
-    def link_values(self,ident: str) -> list[str]:
+    def link_values(self,ident:str)->list[str]:
         record = self.full.get(ident) or self.rows.get(ident) or {}
         out: list[str] = []
         title = self.title_key()
@@ -9091,14 +9098,14 @@ class Chains:
             if 2 <= len(piece) <= 40 and piece not in NO_NAME and (piece not in ('yes','no','true','false','new')):
                 out.append(piece)
 
-    def link_fit(self,ident: str,about: str) -> tuple[int,int,list[str]]:
+    def link_fit(self,ident:str,about:str)->tuple[int,int,list[str]]:
         parts = self.link_parts(about)
         values = self.link_values(ident)
         missing = [part for part in parts if not any(_mentions(part,value) for value in values)]
         return (len(parts) - len(missing),len(parts),missing)
 
     @_soft('')
-    def link_said(self,need: str,ids: list[str],at: int) -> str:
+    def link_said(self,need:str,ids:list[str],at:int)->str:
         if at <= 0:
             return need.split(':',1)[1] if ':' in need else need
         return self.note_naming(ids,at)
@@ -9111,7 +9118,7 @@ class Chains:
         return ' '.join(s for s in _sentences(note) if any(_mentions(s,n) for n in names))
 
     @_soft(list)
-    def link_check(self,ident: str,said: str,wanted: str) -> list[str]:
+    def link_check(self,ident:str,said:str,wanted:str)->list[str]:
         roots = lambda text: [root for root in (next(iter(_note_words(word)),'') for word in re.findall('[a-z0-9]+',str(text).lower())) if root]
         block = _fact_block(self.full.get(ident) or {}) or {}
         want = _spelled(wanted)
@@ -9145,16 +9152,16 @@ class Chains:
                     out.append(f'the description says "{part[:80]}", this record shows {key}: {value[:60]}')
         return out
 
-    def recheck_links(self,need: str,links: list[dict[str,Any]],ids: list[str],stop: float | None) -> tuple[bool,list[str]] | None:
+    def recheck_links(self,need:str,links:list[dict[str,Any]],ids:list[str],stop:float | None)->tuple[bool,list[str]] | None:
         spare = lambda: self.link_checks.get(need,0) < self.limits.link_checks
 
-        def noted(text: str) -> None:
+        def noted(text:str)->None:
             self.link_checks[need] = self.link_checks.get(need,0) + 1
             self.link_notes.append(text)
         other = self.follow_check(need,ids) if spare() else None
         if other:
             noted(f'Code check: {other[0]} is not a link of this chain; {other[1]} is the listing of that shop whose own note restates the description, so {other[1]} is the link.')
-            self.trace.append({'kind': 'follow_check','named': other[0],'link': other[1]})
+            self.trace.append({'kind':'follow_check','named':other[0],'link':other[1]})
             return (True,[])
         if self.follow_adopt(need,ids):
             self.follow_chains([need],stop)
@@ -9176,11 +9183,11 @@ class Chains:
             if lines:
                 self.link_told.update(f'{need}|{ident}|{line}' for line in lines)
                 self.link_notes.append(f'Code check of {ident}, for you to weigh: ' + '; '.join(lines[:3]) + f'. Whether {ident} is the listing meant is yours to say: name it again when it is, another listing or "find" when it is not.')
-                self.trace.append({'kind': 'link_check','named': ident,'shows': lines[:3]})
+                self.trace.append({'kind':'link_check','named':ident,'shows':lines[:3]})
                 told = True
         return (True,[]) if told else None
 
-    def link_known(self,need: str,about: str,words: str,on: set[str]) -> str:
+    def link_known(self,need:str,about:str,words:str,on:set[str])->str:
         values = self.search_values(about,words)
         for ident in self.opened_shop(about):
             if ident in on or f'known|{need}|{ident}' in self.link_told:
@@ -9196,7 +9203,7 @@ class Chains:
             if values and all(re.search('(?<![a-z0-9])' + re.escape(v) + '(?![a-z0-9])',text) for v in values):
                 self.link_told.add(f'known|{need}|{ident}')
                 self.link_notes.append(f'Code check: {ident} is an opened page of a shop this description names, and its record holds every word of your search ("{words[:120]}"). When it is the listing meant, give its id for that link; when it is not, give "find" again and the search is run.')
-                self.trace.append({'kind': 'link_known','id': ident})
+                self.trace.append({'kind':'link_known','id':ident})
                 return ident
         return ''
 
@@ -9206,14 +9213,14 @@ class Chains:
         values = {w for w in re.findall('[a-z0-9]+',(words or about).lower()) if len(w) >= 3 or w.isdigit()} - named - {'the','and','with','from','that','comes','listing','page','its','for','of'}
         return values
 
-    def link_shop(self,about: str,words: str,skip: set[str]) -> str:
+    def link_shop(self,about:str,words:str,skip:set[str])->str:
         for text in (words,about):
             found = self.shop_named(text,skip)
             if found:
                 return found[1]
         return next(iter(self.shop_words('find ' + words,skip)),'')
 
-    def unit_kin(self,unit: str,other: str) -> bool | None:
+    def unit_kin(self,unit:str,other:str)->bool | None:
         under = self.units_by_key()
         if any(unit in units and other in units for units in under.values()):
             return True
@@ -9227,7 +9234,7 @@ class Chains:
                 under.setdefault(frozenset(_note_words(_words(str(key)))),set()).update(u for _,u in _amounts(value) if u)
         return under
 
-    def link_spellings(self,words: str,texts: list[str]) -> list[str]:
+    def link_spellings(self,words:str,texts:list[str])->list[str]:
         low = ' '.join(words.lower().split())
         out: list[str] = []
         for written,amount in _amount_texts(low):
@@ -9244,7 +9251,7 @@ class Chains:
             forms += [other for other,got in _amount_texts(text) if other != written and _same_amount(amount,got) and (got[1] == amount[1] or (_prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False))]
         return forms
 
-    def link_drops(self,words: str,keep: str) -> list[str]:
+    def link_drops(self,words:str,keep:str)->list[str]:
         tokens = self.amount_tokens(words)
         rows = [_text_words(_dump(row)) for row in self.rows.values()]
         held = [sum(1 for have in rows if set(re.findall('[a-z0-9]+',token.lower())) <= have) for token in tokens]
@@ -9261,7 +9268,7 @@ class Chains:
                 tokens.append(part)
         return tokens
 
-    def pages_seen(self,tool: str,args: dict[str,Any],seen: Any) -> tuple[list[str],bool]:
+    def pages_seen(self,tool:str,args:dict[str,Any],seen:Any)->tuple[list[str],bool]:
         ids = [i for i,_ in self.records_in(seen)]
         walked = {self.call_mark(tool,args)}
         while True:
@@ -9275,7 +9282,7 @@ class Chains:
             args,seen = (more,self.read_calls[mark])
             ids += [i for i,_ in self.records_in(seen) if i not in ids]
 
-    def link_query(self,query: str,shop_on: bool=False) -> tuple[list[str],int | None,bool] | None:
+    def link_query(self,query:str,shop_on:bool=False)->tuple[list[str],int | None,bool] | None:
         plan = self.value_template()
         if not plan or not query.strip():
             return None
@@ -9299,11 +9306,11 @@ class Chains:
 
     def read_shop_on(self,query,page,tool,args,seen):
         cap,keep = (self.limits.link_shop_pages,self.limits.link_shop_keep)
-        event = {'kind': 'link_shop_on','words': query[:80],'count': page[0] if page else None,'room': self.chain_room()}
+        event = {'kind':'link_shop_on','words':query[:80],'count':page[0] if page else None,'room':self.chain_room()}
         self.trace.append(event)
         took,_ = self.read_on(tool,args,seen,lambda spent: spent < cap and self.chain_room() > keep and (not self.rushed()))
         ids,whole = self.pages_seen(tool,args,seen)
-        event.update({'read': len(ids),'pages': took,'whole': whole})
+        event.update({'read':len(ids),'pages':took,'whole':whole})
         return (ids,whole)
 
     def read_further(self,page,first,tool,args,seen,query):
@@ -9313,11 +9320,11 @@ class Chains:
         took,_ = self.read_on(tool,args,seen,lambda spent: (fits or spent < deeper) and (not self.rushed()))
         if deeper:
             self.deep_read += took
-            self.trace.append({'kind': 'link_pages','words': query[:80],'count': page[0] if page else None,'more': more,'room': deeper,'pages': took})
+            self.trace.append({'kind':'link_pages','words':query[:80],'count':page[0] if page else None,'more':more,'room':deeper,'pages':took})
         ids,whole = self.pages_seen(tool,args,seen)
         return (ids,page[0] if page else None,whole)
 
-    def link_try(self,entry: dict[str,Any],query: str,on: set[str],way: str) -> list[str]:
+    def link_try(self,entry:dict[str,Any],query:str,on:set[str],way:str)->list[str]:
         got = self.link_query(query,way == 'shop')
         if got is None:
             return []
@@ -9328,18 +9335,18 @@ class Chains:
         key = ' '.join(query.lower().split())
         fresh = [i for i in ids if i not in on and i not in entry['ids'] and (not self.page_read(i))]
         if key not in entry['tries']:
-            self.trace.append({'kind': 'link_search','words': query[:80],'rows': ids[:4],'found': count,'read': len(ids),'way': way})
+            self.trace.append({'kind':'link_search','words':query[:80],'rows':ids[:4],'found':count,'read':len(ids),'way':way})
         entry['tries'][key] = (count if isinstance(count,int) else len(ids),len(ids),whole)
         entry['ids'] += fresh
         return fresh
 
     @_soft(lambda: ([],False))
-    def find_link(self,need: str,at: int,about: str,words: str,chain: list[str]) -> tuple[list[str],bool]:
+    def find_link(self,need:str,at:int,about:str,words:str,chain:list[str])->tuple[list[str],bool]:
         if not self.value_template() or need in self.link_gone:
             return ([],False)
         entry = self.link_rows.get(need)
         if not entry or entry['at'] != at:
-            entry = self.link_rows[need] = {'at': at,'about': about,'tries': {},'ids': []}
+            entry = self.link_rows[need] = {'at':at,'about':about,'tries':{},'ids':[]}
         entry['about'] = about or entry['about']
         on = set(chain) | set(self.link_dead.get(need,[]))
         had = (len(entry['tries']),len(entry['ids']))
@@ -9350,7 +9357,7 @@ class Chains:
         if single:
             if f'single|{need}|{name}' not in self.link_told:
                 self.link_told.add(f'single|{need}|{name}')
-                self.trace.append({'kind': 'link_shop_named','need': need[:80],'shop': name,'words': words[:80]})
+                self.trace.append({'kind':'link_shop_named','need':need[:80],'shop':name,'words':words[:80]})
             fresh,last = (self.link_try(entry,name,on,'shop'),name)
         else:
             fresh,last = (self.link_try(entry,words,on,'named'),words)
@@ -9358,7 +9365,7 @@ class Chains:
         news = (len(entry['tries']),len(entry['ids'])) != had
         if news:
             self.link_news += 1
-            self.trace.append({'kind': 'link_rank','about': about[:120],'ranked': [(i,self.link_fit(i,about)[0]) for i in self.link_order([i for i in entry['ids'] if not self.page_read(i)],about + ' ' + need)[:4]]})
+            self.trace.append({'kind':'link_rank','about':about[:120],'ranked':[(i,self.link_fit(i,about)[0]) for i in self.link_order([i for i in entry['ids'] if not self.page_read(i)],about + ' ' + need)[:4]]})
         shown = entry['tries'].get(' '.join(last.lower().split()))
         return ([fresh[0]] if len(fresh) == 1 and shown is not None and shown[2] else [],news)
 
@@ -9388,7 +9395,7 @@ class Chains:
         return (fresh,last)
 
     @_soft(None)
-    def dead_end(self,need: str,links: list[dict[str,Any]],ids: list[str],note: str) -> None:
+    def dead_end(self,need:str,links:list[dict[str,Any]],ids:list[str],note:str)->None:
         last,at = (ids[-1],len(ids) - 1)
         tried = self.link_dead.setdefault(need,[])
         if last in tried:
@@ -9401,7 +9408,7 @@ class Chains:
         about = str(links[-1].get('about') or '').strip()
         entry = self.link_rows.get(need)
         if not entry or entry['at'] != at:
-            entry = self.link_rows[need] = {'at': at,'about': about,'tries': {},'ids': []}
+            entry = self.link_rows[need] = {'at':at,'about':about,'tries':{},'ids':[]}
         on = set(ids) | set(tried) | set(self.followed(need))
         said = self.link_said(need,ids,at) + ' ' + about
         for key,name in [(k,v) for k,v in self.name_fields(last) if _mentions(said,v)][:1]:
@@ -9410,15 +9417,15 @@ class Chains:
             entry['ids'] = [i for i in entry['ids'] if i in mine] + [i for i in mine if i not in entry['ids']]
         self.link_news += 1
 
-    def link_order(self,ids: list[str],said: str) -> list[str]:
+    def link_order(self,ids:list[str],said:str)->list[str]:
         return sorted(ids,key=lambda i: (0 if self.same_amounts(said,i) else 1,-self.link_fit(i,said)[0]))
 
-    def same_amounts(self,said: str,ident: str) -> list[tuple[str,str]]:
+    def same_amounts(self,said:str,ident:str)->list[tuple[str,str]]:
         text = _dump(self.rows.get(ident) or {})
         return [(written,other) for written,amount in _amount_texts(said) for other,got in _amount_texts(text) if other != written and _same_amount(amount,got) and (got[1] == amount[1] or (_prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False))]
 
     @_soft('')
-    def rows_note(self,pending: list[str],room: int) -> str:
+    def rows_note(self,pending:list[str],room:int)->str:
         heads: list[str] = []
         lists: list[list[str]] = []
         for need in pending:
@@ -9430,7 +9437,7 @@ class Chains:
             return ''
         left = _fit_lists(lists,room - len(TRAIL_ROWS) - len(TRAIL_PICK) - sum(len(head) + 60 for head in heads))
         if any(left):
-            self.trace.append({'kind': 'trail_rows_left_off','rows': left})
+            self.trace.append({'kind':'trail_rows_left_off','rows':left})
         blocks = [head + '\n' + '\n'.join(lines + ([f'({gone} more rows were found and are not listed here)'] if gone else [])) for head,lines,gone in zip(heads,lists,left)]
         return TRAIL_ROWS + '\n'.join(blocks) + TRAIL_PICK
 
@@ -9449,7 +9456,7 @@ class Chains:
 
 class _Shop:
 
-    def __init__(self) -> None:
+    def __init__(self)->None:
         self.next: Any = ''
         self.pages = 0
         self.total: int | None = None
@@ -9460,12 +9467,12 @@ class _Shop:
         self.live: set[str] = set()
 
     @property
-    def ended(self) -> bool:
+    def ended(self)->bool:
         return self.next is None and (not self.blind)
 
 class _Walk:
 
-    def __init__(self,need: str) -> None:
+    def __init__(self,need:str)->None:
         self.pointer = need
         self.ids: list[str] = []
         self.shops: list[str] = []
@@ -9476,7 +9483,7 @@ class _Walk:
 
 class _Sweep:
 
-    def __init__(self,pointer: str,about: str,name: str,key: str,shop: _Shop,keep: int,lean: bool,start: int,hold: int):
+    def __init__(self,pointer:str,about:str,name:str,key:str,shop:_Shop,keep:int,lean:bool,start:int,hold:int):
         self.pointer, self.about, self.name, self.key, self.shop = (pointer, about, name, key, shop)
         self.keep, self.lean, self.start, self.hold = (keep, lean, start, hold)
         self.clear_reads()
@@ -9505,7 +9512,7 @@ class _Sweep:
 
 class Follow:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.walks: dict[str,_Walk] = {}
         self.walk_links = -1
         self.pointer_checked: set[str] = set()
@@ -9519,14 +9526,14 @@ class Follow:
         self.unit_cache: tuple[int,dict[str,list[float]]] = (-1,{})
         self.values_widen = False
 
-    def record_words(self,kind: str) -> set[str]:
+    def record_words(self,kind:str)->set[str]:
         if kind == 'units':
             return set(self.unit_sizes())
         if self.word_cache[0] != len(self.full):
             self.word_cache = (len(self.full),set().union(*(_note_words(' '.join(str(k).replace('_',' ') for k in _fact_block(record) or {})) for record in self.full.values())))
         return self.word_cache[1]
 
-    def unit_sizes(self) -> dict[str,list[float]]:
+    def unit_sizes(self)->dict[str,list[float]]:
         if self.unit_cache[0] != len(self.full):
             sizes: dict[str,list[float]] = {}
             for record in self.full.values():
@@ -9537,30 +9544,30 @@ class Follow:
             self.unit_cache = (len(self.full),sizes)
         return self.unit_cache[1]
 
-    def unit_up(self,unit: str) -> str:
+    def unit_up(self,unit:str)->str:
         sizes = self.unit_sizes()
         middle = lambda numbers: sorted(numbers)[len(numbers) // 2]
         larger = [u for u in sizes if _prefix_apart(u,unit) and (unit not in sizes or middle(sizes[u]) < middle(sizes[unit]))]
         return min(larger,key=lambda u: (middle(sizes[u]),u)) if larger else ''
 
-    def amount_word(self,word: str) -> bool:
+    def amount_word(self,word:str)->bool:
         hit = re.fullmatch('\\d+([a-z]*)',word)
         return bool(hit) and (not hit.group(1) or bool(_note_words(hit.group(1)) & self.record_words('units')))
 
-    def value_word(self,word: str) -> bool:
+    def value_word(self,word:str)->bool:
         return len(word) > 1 and (not self.amount_word(word)) and (word not in self.record_words('units'))
 
-    def fact_text(self,ident: str) -> str:
+    def fact_text(self,ident:str)->str:
         return ' '.join(str(v) for v in (_fact_block(self.viewed(ident) or {}) or {}).values())
 
-    def fact_words(self,ident: str) -> set[str]:
+    def fact_words(self,ident:str)->set[str]:
         return _note_words(self.fact_text(ident))
 
-    def label_words(self,ident: str) -> set[str]:
+    def label_words(self,ident:str)->set[str]:
         cat_key = self.category_key()
         return _note_words((self.rows.get(ident) or {}).get(cat_key) or '') if cat_key else set()
 
-    def shop_note(self,ident: str,name: str='') -> str:
+    def shop_note(self,ident:str,name:str='')->str:
         record = self.viewed(ident)
         if not isinstance(record,dict):
             return ''
@@ -9568,7 +9575,7 @@ class Follow:
         skip = set(self.not_maker_keys()) | set(self.row_keys)
         texts: list[str] = []
 
-        def walk(node: Any,depth: int) -> None:
+        def walk(node:Any,depth:int)->None:
             if isinstance(node,dict) and depth < 4:
                 for key,value in node.items():
                     if depth or key not in skip:
@@ -9581,7 +9588,7 @@ class Follow:
         walk(record,0)
         return next((t for t in texts if any(_mentions(t,n) for n in names)),'')
 
-    def note_self(self,note: str,shop: str) -> str:
+    def note_self(self,note:str,shop:str)->str:
         kept: list[str] = []
         skip = {shop.lower()}
         for at,sentence in enumerate(_sentences(note)):
@@ -9591,7 +9598,7 @@ class Follow:
                 kept.append(re.sub("(?i)\\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\\b|n't)[^,.;]*",' ',sentence))
         return ' '.join(kept)
 
-    def said_of(self,pointer: str,shop: str) -> str:
+    def said_of(self,pointer:str,shop:str)->str:
         low = pointer.lower()
         if not shop or shop.lower() not in low:
             return ' , ' + pointer
@@ -9607,7 +9614,7 @@ class Follow:
             words = words[:-2]
         return ' '.join(words) + ' , ' + after
 
-    def note_match(self,ident: str,pointer: str,shop: str,ids: list[str],about: str) -> dict[str,Any] | None:
+    def note_match(self,ident:str,pointer:str,shop:str,ids:list[str],about:str)->dict[str,Any] | None:
         note = self.shop_note(ident,shop)
         if not note:
             return None
@@ -9622,7 +9629,7 @@ class Follow:
         near = [hit or any(_same_amount(a,b) for b in facts if b[1] or not a[1]) for a,hit in zip(amounts,met)]
         stated,theirs,told = self.own_stated(about,text,block,ident,plain,said,amounts)
         ranks = any(w in NOTE_COUNTS.split() for w in re.findall('[a-z]+',tail.lower()))
-        return {'given': given,'held': given & have,'amounts': amounts,'met': met,'near': near,'ranks': ranks,'cover': told / (len(stated) + len(theirs)) if stated or theirs else 1.0}
+        return {'given':given,'held':given & have,'amounts':amounts,'met':met,'near':near,'ranks':ranks,'cover':told / (len(stated) + len(theirs)) if stated or theirs else 1.0}
 
     def given_words(self,shop,ident,ids,said):
         values = set(self.shop_lists[shop.lower()].live if shop.lower() in self.shop_lists else ())
@@ -9643,7 +9650,7 @@ class Follow:
         told = len(stated & said) + sum(1 for b in theirs if any(_same_amount(a,b) for a in amounts))
         return (stated,theirs,told)
 
-    def note_denies(self,ident: str,pointer: str,shop: str) -> set[str]:
+    def note_denies(self,ident:str,pointer:str,shop:str)->set[str]:
         note = self.shop_note(ident,shop)
         if not note:
             return set()
@@ -9655,7 +9662,7 @@ class Follow:
         out = self.facts_denied(tail,ident,said,out)
         if out and ident not in self.denied:
             self.denied.add(ident)
-            self.trace.append({'kind': 'note_denies','id': ident,'shop': shop,'words': sorted(out)[:6]})
+            self.trace.append({'kind':'note_denies','id':ident,'shop':shop,'words':sorted(out)[:6]})
         return out
 
     def spans_denied(self,shop,note,said,plain):
@@ -9676,7 +9683,7 @@ class Follow:
                 out |= words
         return out
 
-    def note_fit(self,ident: str,pointer: str,shop: str,ids: list[str],about: str) -> bool:
+    def note_fit(self,ident:str,pointer:str,shop:str,ids:list[str],about:str)->bool:
         if self.note_denies(ident,pointer,shop):
             return False
         got = self.note_match(ident,pointer,shop,ids,about)
@@ -9684,7 +9691,7 @@ class Follow:
             return False
         return got['held'] == got['given'] and all(got['near']) and (got['cover'] >= NOTE_COVER)
 
-    def note_sure(self,ident: str,pointer: str,shop: str) -> bool:
+    def note_sure(self,ident:str,pointer:str,shop:str)->bool:
         note = self.shop_note(ident,shop)
         if not note or self.note_denies(ident,pointer,shop):
             return False
@@ -9694,7 +9701,7 @@ class Follow:
         return bool(said) and said <= _note_words(self.note_self(note,shop))
 
     @staticmethod
-    def link_about(pointer: str,shop: str) -> str:
+    def link_about(pointer:str,shop:str)->str:
         at = pointer.find(shop)
         if at < 0:
             at = pointer.lower().find(shop.lower())
@@ -9709,7 +9716,7 @@ class Follow:
         return (pre[cut:] + pointer[at:at + len(shop)] + (rest[:hit.start()] if hit else rest)).strip(' ,.-–')
 
     @_soft(None)
-    def link_pick(self,pointer: str,shop: str,key: str,need: str) -> str | None:
+    def link_pick(self,pointer:str,shop:str,key:str,need:str)->str | None:
         viewed = [i for i in self.shop_ids(key,shop) if self.viewed(i) and self.shop_note(i,shop)][:self.limits.link_pick_rows]
         if not viewed or self.cost >= self.limits.spend_hard or self.rushed():
             return None
@@ -9720,7 +9727,7 @@ class Follow:
         got = self.ask('link_pick',prompt) or {}
         pick = str(got.get('id') or '').strip()
         pick = pick if pick in viewed else ''
-        self.trace.append({'kind': 'link_pick','shop': shop,'rows': len(viewed),'pick': pick,'why': str(got.get('why') or '')[:120]})
+        self.trace.append({'kind':'link_pick','shop':shop,'rows':len(viewed),'pick':pick,'why':str(got.get('why') or '')[:120]})
         return pick
 
     def listing_lines(self,viewed,shop):
@@ -9729,10 +9736,10 @@ class Follow:
         for ident in viewed:
             record = self.viewed(ident) or {}
             row = self.rows.get(ident) or {}
-            lines.append(_dump({'id': ident,'title': str(row.get(title) or '')[:160] if title else '','category': row.get(label) if label else '','facts': _fact_block(record) or {},'seller_note': self.shop_note(ident,shop)})[:1500])
+            lines.append(_dump({'id':ident,'title':str(row.get(title) or '')[:160] if title else '','category':row.get(label) if label else '','facts':_fact_block(record) or {},'seller_note':self.shop_note(ident,shop)})[:1500])
         return lines
 
-    def note_pick(self,ids: list[str],pointer: str,shop: str,about: str,wide: bool=False) -> tuple[list[str],list[str]]:
+    def note_pick(self,ids:list[str],pointer:str,shop:str,about:str,wide:bool=False)->tuple[list[str],list[str]]:
         noted = [i for i in ids if self.shop_note(i,shop) and (not self.note_denies(i,pointer,shop))]
         if len(noted) <= 1:
             return (list(noted),noted)
@@ -9756,7 +9763,7 @@ class Follow:
         score = {i: round(sum(1.0 / counts[w] for w in sorted(has[i])),6) for i in noted}
         return (got,score)
 
-    def note_holds(self,ident: str,shop: str,forms: list[str]) -> bool:
+    def note_holds(self,ident:str,shop:str,forms:list[str])->bool:
         text = self.note_self(self.shop_note(ident,shop),shop) + ' ' + self.fact_text(ident)
         words,amounts = (_note_words(text),_amounts(text))
         for form in forms:
@@ -9765,12 +9772,12 @@ class Follow:
                 return True
         return False
 
-    def next_pointer(self,note: str,skip: set[str],about: str='') -> str:
+    def next_pointer(self,note:str,skip:set[str],about:str='')->str:
         named = [s for s in _sentences(note) if self.shop_named(s,skip) or self.shop_words(s,skip)]
         wanted = _note_words(about)
         return next((s for s in named if wanted and wanted <= _note_words(s)),named[0] if named else '')
 
-    def same_pointer(self,note: str,shop: str) -> str:
+    def same_pointer(self,note:str,shop:str)->str:
         pointing = _note_words(NOTE_POINTING)
         for at,sentence in enumerate(_sentences(note)):
             kept = re.sub("(?i)\\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\\b|n't)[^,.;]*",' ',sentence)
@@ -9778,7 +9785,7 @@ class Follow:
                 return sentence
         return ''
 
-    def same_link(self,walk: _Walk,page: str,shop: str,key: str,about: str) -> str:
+    def same_link(self,walk:_Walk,page:str,shop:str,key:str,about:str)->str:
         pointer = self.same_pointer(self.shop_note(page,shop),shop)
         if not pointer:
             return ''
@@ -9787,7 +9794,7 @@ class Follow:
         steps = self.step - start
         self.follow_spent += steps
         onward = self.take_same_link(link,walk,shop,pointer,about)
-        self.trace.append({'kind': 'next_pointer','shop': shop,'from': page,'link': link,'steps': steps,'onward': bool(onward),'pointer': pointer[:120]})
+        self.trace.append({'kind':'next_pointer','shop':shop,'from':page,'link':link,'steps':steps,'onward':bool(onward),'pointer':pointer[:120]})
         return onward
 
     def settle_same_link(self,shop,key,walk,page,pointer,about,start):
@@ -9827,7 +9834,7 @@ class Follow:
             walk.end,walk.pointer = ('lost',pointer)
         return onward
 
-    def shop_named(self,text: str,skip: set[str]) -> tuple[str,str] | None:
+    def shop_named(self,text:str,skip:set[str])->tuple[str,str] | None:
         low = str(text or '').lower()
         best: tuple[int,int,str,str] | None = None
         for ident in self.seen_order:
@@ -9840,7 +9847,7 @@ class Follow:
                     best = rank if best is None or rank[:2] < best[:2] else best
         return (best[2],best[3]) if best else None
 
-    def shop_words(self,text: str,skip: set[str]) -> list[str]:
+    def shop_words(self,text:str,skip:set[str])->list[str]:
         plain = self.plain_names()
         stop = NOTE_STOP.split()
         found: list[tuple[int,int,str]] = []
@@ -9870,11 +9877,11 @@ class Follow:
         cued = text[hit.end():hit.end() + 2] == "'s" or last[-1:] in (['from'],['by']) or (len(last) == 2 and last[0] in ('from','by') and (last[1] not in stop) and last[1].isalpha())
         return (cued,starts)
 
-    def shop_ids(self,key: str,value: str) -> list[str]:
+    def shop_ids(self,key:str,value:str)->list[str]:
         return [i for i in self.seen_order if str((self.rows.get(i) or {}).get(key) or '').strip().lower() == value.lower()]
 
     @_part
-    def shop_search(self,query: str,page: tuple[str,Any] | None=None) -> tuple[Any,dict[str,Any] | None]:
+    def shop_search(self,query:str,page:tuple[str,Any] | None=None)->tuple[Any,dict[str,Any] | None]:
         plan = self.value_template()
         if not plan or not query.strip():
             return (None,None)
@@ -9895,7 +9902,7 @@ class Follow:
         seen = reply.get('observation')
         return (seen,args)
 
-    def shop_page(self,name: str,shop: _Shop) -> list[str]:
+    def shop_page(self,name:str,shop:_Shop)->list[str]:
         plan = self.value_template()
         seen,args = self.shop_search(name,shop.next or None)
         if seen is None or args is None:
@@ -9914,21 +9921,21 @@ class Follow:
         shop.reach = (self.store_reach(plan[0],seen) if plan else 0) or shop.reach
         shop.next = (page[2],page[3]) if page and page[3] is not None and rows else None
 
-    def chain_keep(self) -> int:
+    def chain_keep(self)->int:
         return max(1,self.left() - self.tail() - self.chain_room())
 
-    def sweep_caps(self,sweep: _Sweep | None) -> tuple[int,int,int]:
+    def sweep_caps(self,sweep:_Sweep | None)->tuple[int,int,int]:
         if sweep is not None and getattr(sweep,'vdone',False):
             return (self.limits.values_shop_steps,self.limits.values_follow_steps,self.limits.values_shop_pages)
         return (self.limits.shop_steps,self.limits.follow_steps,self.limits.shop_pages)
 
-    def follow_room(self,spent: int,keep: int | None=None,sweep: _Sweep | None=None) -> int:
+    def follow_room(self,spent:int,keep:int | None=None,sweep:_Sweep | None=None)->int:
         if keep is None:
             keep = self.chain_keep()
         shop_steps,follow_steps,_ = self.sweep_caps(sweep)
         return min(shop_steps - spent,follow_steps - self.follow_spent,self.left() - self.tail() - keep)
 
-    def side_room(self) -> int:
+    def side_room(self)->int:
         side,many = (self.roles.get('compare'),self.compare_target())
         if not side or not many or self.compare_facts() is False:
             return 1
@@ -9938,7 +9945,7 @@ class Follow:
         return max(1,self.compare_room())
 
     @_part
-    def view_one(self,tool: str | None,ident: str,keep: int) -> Any:
+    def view_one(self,tool:str | None,ident:str,keep:int)->Any:
         target = self.single_target(tool) if tool else None
         if not tool or not target or self.left() <= keep or self.finished:
             return None
@@ -9948,13 +9955,13 @@ class Follow:
         seen = reply.get('observation')
         return seen if seen is not None else {}
 
-    def page_view(self,ident: str,keep: int | None=None) -> bool:
+    def page_view(self,ident:str,keep:int | None=None)->bool:
         tool = self.roles.get('offer') or self.roles.get('open')
         if not tool or tool in self.views.get(ident,()) or ident not in self.rows:
             return False
         return self.view_one(tool,ident,self.tail() + 2 if keep is None else keep) is not None
 
-    def facts_view(self,ident: str,keep: int) -> bool:
+    def facts_view(self,ident:str,keep:int)->bool:
         tool = self.facts_tool()
         if not tool or tool == (self.roles.get('offer') or self.roles.get('open')) or _fact_block(self.viewed(ident) or {}) or ((tool,ident) in self.factless):
             return False
@@ -9964,7 +9971,7 @@ class Follow:
         return seen is not None
 
     @_part
-    def view_batch(self,ids: list[str],keep: int) -> int:
+    def view_batch(self,ids:list[str],keep:int)->int:
         before = self.step
         room = self.side_room()
         batch = [i for i in ids if i in self.rows][:room]
@@ -9989,12 +9996,12 @@ class Follow:
             self.page_view(batch[0],keep)
         return self.step - before
 
-    def row_rank(self,ids: list[str],pointer: str) -> list[str]:
+    def row_rank(self,ids:list[str],pointer:str)->list[str]:
         said = _note_words(pointer)
         score = {i: len(said & _note_words(' '.join(str(v) for v in (self.rows.get(i) or {}).values() if isinstance(v,str)))) for i in ids}
         return sorted(ids,key=lambda i: -score[i])
 
-    def ask_plan(self,pointer: str,name: str,key: str,about: str) -> list[tuple[int,int,list[str]]]:
+    def ask_plan(self,pointer:str,name:str,key:str,about:str)->list[tuple[int,int,list[str]]]:
         tail = self.said_of(pointer,name)
         labels,mine,titles,values = self.shop_word_sets(key,name)
         keys,units,stop = (self.record_words('keys'),self.record_words('units'),NOTE_STOP.split())
@@ -10048,7 +10055,7 @@ class Follow:
                 out.append((rank,place,forms))
         return out
 
-    def shop_sweep(self,pointer: str,skip: set[str],about: str,keep: int | None=None,lean: bool=False) -> dict[str,Any] | None:
+    def shop_sweep(self,pointer:str,skip:set[str],about:str,keep:int | None=None,lean:bool=False)->dict[str,Any] | None:
         if keep is None:
             keep = self.chain_keep()
         start = self.step
@@ -10078,8 +10085,8 @@ class Follow:
                 self.shop_key = key
             steps = self.step - start
             self.follow_spent += steps
-            got = {'shop': name,'key': key,'best': best,'noted': noted,'passed': bool(passed),'all': ended and listed,'sure': bool(passed) and ended and listed,'steps': steps,'picked': sweep.picked,'judged': sweep.judged}
-            self.trace.append({'kind': 'shop_sweep',**got,'best': best[:3],'noted': noted[:6],'listings': len(ids),'total': state.total,'viewed': len(viewed),'whole': bool(sweep.whole),'asked': sweep.asked,'words': sweep.query[:4]})
+            got = {'shop':name,'key':key,'best':best,'noted':noted,'passed':bool(passed),'all':ended and listed,'sure':bool(passed) and ended and listed,'steps':steps,'picked':sweep.picked,'judged':sweep.judged}
+            self.trace.append({'kind':'shop_sweep',**got,'best':best[:3],'noted':noted[:6],'listings':len(ids),'total':state.total,'viewed':len(viewed),'whole':bool(sweep.whole),'asked':sweep.asked,'words':sweep.query[:4]})
             return got
         self.follow_spent += self.step - start
         return None
@@ -10094,19 +10101,19 @@ class Follow:
         best,noted = (passed,[i for i in ids if self.shop_note(i,name)]) if passed else self.note_pick(viewed,pointer,name,about,True)
         return (best,noted,passed)
 
-    def sweep_room(self,sweep: _Sweep) -> int:
+    def sweep_room(self,sweep:_Sweep)->int:
         spent = self.step - sweep.start
         return min(self.follow_room(spent,sweep.keep,sweep),self.limits.fix_steps - spent if sweep.lean else self.sweep_caps(sweep)[0])
 
-    def walk_keep(self) -> int:
+    def walk_keep(self)->int:
         return max(0,self.finish_keep() + self.limits.item_reserve * len(self.unheld_items()) - self.tail())
 
-    def walk_room(self,sweep: _Sweep,low: bool) -> int:
+    def walk_room(self,sweep:_Sweep,low:bool)->int:
         spent = self.step - sweep.start
         keep = min(sweep.keep,self.walk_keep()) if low and (not sweep.lean) and (self.walk_links >= 1) else sweep.keep
         return min(self.follow_room(spent,keep,sweep),self.limits.fix_steps - spent if sweep.lean else self.sweep_caps(sweep)[0] - spent)
 
-    def note_unread(self,ids: list[str],name: str) -> list[str]:
+    def note_unread(self,ids:list[str],name:str)->list[str]:
         tool = self.roles.get('offer') or self.roles.get('open')
         if not tool or not self.single_target(tool):
             return []
@@ -10114,7 +10121,7 @@ class Follow:
         read = {i for t,i in self.facts_seen if t not in shown}
         return [i for i in ids if i in read and i in self.rows and (not self.views.get(i,set()) & shown) and (not self.shop_note(i,name))]
 
-    def walk_cost(self,sweep: _Sweep) -> int | None:
+    def walk_cost(self,sweep:_Sweep)->int | None:
         shop = sweep.shop
         if shop.blind:
             return None
@@ -10131,23 +10138,23 @@ class Follow:
             return None
         return pages + -(-max(0,total - len(seen)) // max(1,self.side_room()))
 
-    def walk_start(self,sweep: _Sweep,why: str) -> bool:
+    def walk_start(self,sweep:_Sweep,why:str)->bool:
         if self.side_room() > 1 and why != 'listed':
             return True
         cost = self.walk_cost(sweep)
         room = self.walk_room(sweep,why != 'listed')
         fits = cost is not None and cost >= 1 and (cost * self.limits.follow_ahead <= room if why == 'listed' else cost <= room)
-        self.trace.append({'kind': 'walk_start' if why == 'listed' else 'walk_cost','shop': sweep.name,'why': why,'cost': cost,'room': room,'fits': fits,'left': self.left()})
+        self.trace.append({'kind':'walk_start' if why == 'listed' else 'walk_cost','shop':sweep.name,'why':why,'cost':cost,'room':room,'fits':fits,'left':self.left()})
         return fits
 
-    def walk_on(self,sweep: _Sweep) -> bool:
+    def walk_on(self,sweep:_Sweep)->bool:
         low = self.walk_keep()
         if sweep.on or sweep.lean or sweep.keep <= low or self.finished or self.rushed():
             return False
         guard = 'passed' if sweep.passed else 'first link' if self.walk_links < 1 else ''
         if guard:
             sweep.on = 'guard'
-            self.trace.append({'kind': 'steps_guard','shop': sweep.name,'why': guard,'left': self.left()})
+            self.trace.append({'kind':'steps_guard','shop':sweep.name,'why':guard,'left':self.left()})
             return False
         return self.walk_under_reserve(sweep,low)
 
@@ -10155,13 +10162,13 @@ class Follow:
         room = self.walk_room(sweep,True)
         cost = self.walk_cost(sweep) if sweep.whole else 2
         sweep.on = 'on' if cost is not None and 1 <= cost <= room else 'short'
-        self.trace.append({'kind': 'walk_on','shop': sweep.name,'mode': str(sweep.whole),'cost': cost,'room': room,'keep': low,'on': sweep.on == 'on','left': self.left()})
+        self.trace.append({'kind':'walk_on','shop':sweep.name,'mode':str(sweep.whole),'cost':cost,'room':room,'keep':low,'on':sweep.on == 'on','left':self.left()})
         if sweep.on != 'on':
             return False
         sweep.keep,sweep.hold = (low,self.tail() + low - 1)
         return True
 
-    def reopen_note(self,sweep: _Sweep,ids: list[str]) -> bool:
+    def reopen_note(self,sweep:_Sweep,ids:list[str])->bool:
         if sweep.lean or sweep.reopened >= self.limits.reopen_notes or self.sweep_room(sweep) < 1:
             return False
         best,hits = self.best_bare_row(ids,sweep)
@@ -10170,7 +10177,7 @@ class Follow:
         sweep.reopened += 1
         sweep.shop.tried.add(best)
         done = self.page_view(best,sweep.hold)
-        self.trace.append({'kind': 'reopen_note','shop': sweep.name,'row': best,'hits': hits[best],'done': done,'left': self.left()})
+        self.trace.append({'kind':'reopen_note','shop':sweep.name,'row':best,'hits':hits[best],'done':done,'left':self.left()})
         return done
 
     def best_bare_row(self,ids,sweep):
@@ -10181,7 +10188,7 @@ class Follow:
         best = max(bare,key=lambda i: hits[i],default='')
         return (best,hits)
 
-    def sweep_look(self,sweep: _Sweep) -> bool:
+    def sweep_look(self,sweep:_Sweep)->bool:
         name,shop = (sweep.name,sweep.shop)
         room = self.side_room()
         ids = self.shop_ids(sweep.key,name)
@@ -10201,7 +10208,7 @@ class Follow:
             return self.sweep_values(sweep,ids)
         if sweep.whole is None and self.store_mode == 'single' and (not shop.blind) and (not complete) and self.walk_start(sweep,'single'):
             sweep.whole = 'first'
-            self.trace.append({'kind': 'sweep_first','shop': name,'listed': len(ids),'total': total,'reach': shop.reach})
+            self.trace.append({'kind':'sweep_first','shop':name,'listed':len(ids),'total':total,'reach':shop.reach})
         self.mode_by_cost(sweep,total,ids,shop,seen,room,complete)
         if sweep.passed and (complete or sweep.whole == 'first') or (self.sweep_room(sweep) < 1 and (not self.walk_on(sweep))):
             return False
@@ -10218,10 +10225,10 @@ class Follow:
     def first_mode(self,sweep,shop,room,name,ids,total):
         if sweep.whole is None and (not sweep.lean) and (not shop.blind) and (room > 1):
             sweep.whole = 'first'
-            self.trace.append({'kind': 'sweep_first','shop': name,'why': 's1','listed': len(ids),'total': total,'reach': shop.reach})
+            self.trace.append({'kind':'sweep_first','shop':name,'why':'s1','listed':len(ids),'total':total,'reach':shop.reach})
         if sweep.whole is None and (not sweep.lean) and (not shop.blind) and (room <= 1) and self.limits.values_first and (not sweep.vdone):
             sweep.whole = 'values'
-            self.trace.append({'kind': 'sweep_first','shop': name,'why': 'values','listed': len(ids),'total': total,'reach': shop.reach})
+            self.trace.append({'kind':'sweep_first','shop':name,'why':'values','listed':len(ids),'total':total,'reach':shop.reach})
 
     def mode_by_cost(self,sweep,total,ids,shop,seen,room,complete):
         if sweep.whole is None:
@@ -10232,7 +10239,7 @@ class Follow:
             if not sweep.whole and (not sweep.lean) and (room == 1) and (self.store_mode != 'single') and (not self.id_ordered()) and shop.ended and (not complete) and self.walk_start(sweep,'listed'):
                 sweep.whole = 'first'
 
-    def values_query(self,sweep: _Sweep) -> str:
+    def values_query(self,sweep:_Sweep)->str:
         name = sweep.name
         words = self.about_words(name,sweep)
         cat = self.category_key()
@@ -10268,7 +10275,7 @@ class Follow:
         vals = vals[:self.limits.values_words]
         return (kind,vals)
 
-    def sweep_values(self,sweep: _Sweep,ids: list[str]) -> bool:
+    def sweep_values(self,sweep:_Sweep,ids:list[str])->bool:
         name,shop = (sweep.name,sweep.shop)
         fresh = lambda i: not self.viewed(i) and i not in shop.tried
         why = 'read'
@@ -10276,7 +10283,7 @@ class Follow:
             sweep.vq,why = ('','widens' if self.values_widen else 'single')
         elif sweep.vq is None:
             sweep.vq = self.values_query(sweep)
-            self.trace.append({'kind': 'values_query','shop': name,'words': sweep.vq[:100]})
+            self.trace.append({'kind':'values_query','shop':name,'words':sweep.vq[:100]})
             why = 'none'
         if sweep.vq:
             todo = [i for i in sweep.vrows if fresh(i)]
@@ -10288,9 +10295,9 @@ class Follow:
                     return True
                 why = 'stop' if seen is not None else 'no read'
                 if seen is not None:
-                    self.trace.append({'kind': 'values_stop','shop': name,'rows': len(rows)})
+                    self.trace.append({'kind':'values_stop','shop':name,'rows':len(rows)})
         sweep.vq,sweep.vdone,sweep.whole = ('',True,None)
-        self.trace.append({'kind': 'values_end','shop': name,'why': why,'opened': len([i for i in sweep.vrows if self.viewed(i)])})
+        self.trace.append({'kind':'values_end','shop':name,'why':why,'opened':len([i for i in sweep.vrows if self.viewed(i)])})
         return True
 
     def values_page(self,sweep,name,shop):
@@ -10305,23 +10312,23 @@ class Follow:
         widen = isinstance(shop.total,int) and count > shop.total and (len(rows) >= 3) and (rows == sorted(rows)) and (len(own) < len(rows))
         if widen:
             self.values_widen,sweep.vnext = (True,None)
-            self.trace.append({'kind': 'values_widen','shop': name,'count': count,'total': shop.total,'own': len(own)})
+            self.trace.append({'kind':'values_widen','shop':name,'count':count,'total':shop.total,'own':len(own)})
         return (own,rows,seen)
 
-    def values_open(self,sweep: _Sweep,ident: str) -> bool:
+    def values_open(self,sweep:_Sweep,ident:str)->bool:
         sweep.shop.tried.add(ident)
         if not self.view_batch([ident],sweep.hold):
             return False
         self.values_judge(sweep,ident)
         return True
 
-    def values_judge(self,sweep: _Sweep,ident: str) -> None:
+    def values_judge(self,sweep:_Sweep,ident:str)->None:
         name,pointer = (sweep.name,sweep.pointer)
         opened = [i for i in self.shop_ids(sweep.key,name) if self.viewed(i)]
         fits = self.note_fit(ident,pointer,name,opened,sweep.about)
         if fits and self.note_sure(ident,pointer,name):
             sweep.sure = ident
-            self.trace.append({'kind': 'values_sure','shop': name,'id': ident})
+            self.trace.append({'kind':'values_sure','shop':name,'id':ident})
             return
         return self.ask_pick(ident,name,pointer,fits,sweep)
 
@@ -10329,7 +10336,7 @@ class Follow:
         if not self.shop_note(ident,name) or self.note_denies(ident,pointer,name):
             return
         if not fits and len(self.pick_rows(name,sweep.key)) < 2:
-            self.trace.append({'kind': 'values_wait','shop': name,'id': ident})
+            self.trace.append({'kind':'values_wait','shop':name,'id':ident})
             return
         pick = self.link_pick(pointer,name,sweep.key,f'{sweep.about}: ' if sweep.about else '')
         if pick:
@@ -10337,15 +10344,15 @@ class Follow:
         elif pick == '':
             sweep.judged = self.pick_rows(name,sweep.key)
 
-    def pick_rows(self,shop: str,key: str) -> tuple[str,...]:
+    def pick_rows(self,shop:str,key:str)->tuple[str,...]:
         return tuple([i for i in self.shop_ids(key,shop) if self.viewed(i) and self.shop_note(i,shop)][:self.limits.link_pick_rows])
 
-    def pointed_rows(self,ids: list[str],pointer: str) -> list[str]:
+    def pointed_rows(self,ids:list[str],pointer:str)->list[str]:
         said = _note_words(pointer)
         named = [i for i in ids if self.label_words(i) and self.label_words(i) <= said]
         return named if any(self.label_words(i) for i in ids) else list(ids)
 
-    def sweep_first(self,sweep: _Sweep,unread: list[str],room: int) -> bool:
+    def sweep_first(self,sweep:_Sweep,unread:list[str],room:int)->bool:
         shop = sweep.shop
         more = shop.next is not None and shop.pages < self.sweep_caps(sweep)[2]
         batch,rest = self.first_batch(unread,sweep,room,more)
@@ -10366,7 +10373,7 @@ class Follow:
             batch += rest[:room - len(batch)]
         return (batch,rest)
 
-    def sweep_whole(self,sweep: _Sweep,unread: list[str],room: int,complete: bool) -> bool:
+    def sweep_whole(self,sweep:_Sweep,unread:list[str],room:int,complete:bool)->bool:
         shop = sweep.shop
         more = shop.next is not None and shop.pages < self.sweep_caps(sweep)[2]
         if unread and (len(unread) >= room or not more):
@@ -10380,7 +10387,7 @@ class Follow:
         sweep.whole = False
         return True
 
-    def sweep_cheap(self,sweep: _Sweep,ids: list[str],seen: list[str],unread: list[str],room: int) -> bool:
+    def sweep_cheap(self,sweep:_Sweep,ids:list[str],seen:list[str],unread:list[str],room:int)->bool:
         name,shop,pointer = (sweep.name,sweep.shop,sweep.pointer)
         if sweep.asks is None and (sweep.passed or sweep.learnt or seen):
             sweep.asks = self.ask_plan(pointer,name,sweep.key,sweep.about)
@@ -10431,7 +10438,7 @@ class Follow:
         shop.tried.update(pool[:room])
         return bool(self.view_batch(pool[:room],sweep.hold))
 
-    def sweep_ask(self,sweep: _Sweep) -> None:
+    def sweep_ask(self,sweep:_Sweep)->None:
         name,shop = (sweep.name,sweep.shop)
         sweep.asked += 1
         rank,place,forms = sweep.asks.pop(0)
@@ -10469,17 +10476,17 @@ class Follow:
     def union_store(self,sweep,sized,count,shop,found,name):
         if sweep.whole is not True and sweep.whole != 'first' and sized and (count > shop.total) and (len(found) >= 3) and (found == sorted(found)) and self.walk_start(sweep,'union'):
             sweep.whole = 'first'
-            self.trace.append({'kind': 'sweep_first','shop': name,'why': 'union','count': count,'total': shop.total})
+            self.trace.append({'kind':'sweep_first','shop':name,'why':'union','count':count,'total':shop.total})
 
-    def followed(self,need: str,with_open: bool=False) -> list[str]:
+    def followed(self,need:str,with_open:bool=False)->list[str]:
         walk = self.walks.get(need)
         return walk.ids + (walk.open if with_open else []) if walk else []
 
-    def walked_names(self,walk: _Walk) -> set[str]:
+    def walked_names(self,walk:_Walk)->set[str]:
         return {s.lower() for s in walk.shops} | {v.lower() for ident in walk.ids for _,v in self.name_fields(ident)}
 
     @_soft(None)
-    def follow_chains(self,pending: list[str],stop: float | None=None) -> None:
+    def follow_chains(self,pending:list[str],stop:float | None=None)->None:
         for need in pending:
             if need in self.link_gone:
                 continue
@@ -10518,7 +10525,7 @@ class Follow:
                     walk.end = walk.end or 'done'
                     break
                 walk.pointer = onward
-            self.trace.append({'kind': 'follow','need': need[:80],'ids': list(walk.ids),'end': walk.end,'open': walk.open[:4],'spent': self.follow_spent})
+            self.trace.append({'kind':'follow','need':need[:80],'ids':list(walk.ids),'end':walk.end,'open':walk.open[:4],'spent':self.follow_spent})
 
     def judge_link(self,settled,got,walk,need):
         if not (settled and self.note_sure(got['best'][0],walk.pointer,got['shop'])):
@@ -10529,13 +10536,13 @@ class Follow:
             else:
                 chosen = self.link_pick(walk.pointer,got['shop'],got['key'],need)
             if chosen:
-                got = {**got,'best': [chosen],'passed': True}
+                got = {**got,'best':[chosen],'passed':True}
                 settled = True
             elif chosen == '':
                 settled = False
                 if got['all']:
                     self.link_gone.add(need)
-                    self.trace.append({'kind': 'link_gone','need': need[:80],'shop': got['shop']})
+                    self.trace.append({'kind':'link_gone','need':need[:80],'shop':got['shop']})
         return (got,settled)
 
     def take_link(self,got,walk,skip,about):
@@ -10544,14 +10551,14 @@ class Follow:
         if not self.page_read(page):
             self.page_view(page)
         else:
-            self.trace.append({'kind': 'compare_read','id': page})
+            self.trace.append({'kind':'compare_read','id':page})
         walk.sure.append(bool(got['sure']))
         walk.said.append(walk.pointer)
         onward = self.next_pointer(self.shop_note(page,got['shop']),skip | {got['shop'].lower()} | {v.lower() for _,v in self.name_fields(page)},about)
         return (onward,page)
 
     @_soft(False)
-    def follow_adopt(self,need: str,ids: list[str]) -> bool:
+    def follow_adopt(self,need:str,ids:list[str])->bool:
         walk = self.walks.get(need)
         if not walk or walk.end not in ('tie','none','unread','lost') or len(ids) <= len(walk.ids) or (ids[:len(walk.ids)] != walk.ids):
             return False
@@ -10570,11 +10577,11 @@ class Follow:
         walk.said.append(walk.pointer)
         onward = self.next_pointer(note,self.walked_names(walk),need.split(':',1)[0])
         walk.pointer,walk.end,walk.open = (onward or walk.pointer,'' if onward else 'done',[])
-        self.trace.append({'kind': 'follow_adopt','need': need[:80],'link': ident,'end': walk.end})
+        self.trace.append({'kind':'follow_adopt','need':need[:80],'link':ident,'end':walk.end})
         return True
 
     @_soft(None)
-    def follow_check(self,need: str,ids: list[str]) -> tuple[str,str] | None:
+    def follow_check(self,need:str,ids:list[str])->tuple[str,str] | None:
         walk = self.walks.get(need)
         about = need.split(':',1)[0] if ':' in need else ''
         for ident in ids if walk and walk.ids else []:
@@ -10586,7 +10593,7 @@ class Follow:
         return None
 
     @_soft(list)
-    def follow_notes(self,pending: list[str]) -> list[str]:
+    def follow_notes(self,pending:list[str])->list[str]:
         lines = []
         for need in pending:
             walk = self.walks.get(need)
@@ -10610,7 +10617,7 @@ class Follow:
         return line
 
     @_soft('')
-    def link_fix(self,need: str,links: list[dict[str,Any]],ids: list[str]) -> str:
+    def link_fix(self,need:str,links:list[dict[str,Any]],ids:list[str])->str:
         about = need.split(':',1)[0] if ':' in need else ''
         skip: set[str] = set()
         pointer = need
@@ -10635,7 +10642,7 @@ class Follow:
                 passed = [i for i in seen if self.note_fit(i,pointer,name,seen,about)]
                 if len(passed) == 1 and ident not in passed and (mark not in self.fix_tried):
                     self.fix_tried.add(mark)
-                    self.trace.append({'kind': 'link_fix','named': ident,'shop': name,'noted': True,'best': passed,'steps': 0})
+                    self.trace.append({'kind':'link_fix','named':ident,'shop':name,'noted':True,'best':passed,'steps':0})
                     return f"Code check: of {name}'s opened listings {passed[0]} is the one whose own note restates the description ({pointer[:160]}); the note of {ident} states other values. {passed[0]} is that link, and the chain goes on from its page."
                 skip |= own | {name.lower()}
                 pointer,at = (self.next_pointer(self.shop_note(ident,name),skip,about) or later,at + 1)
@@ -10667,12 +10674,12 @@ class Follow:
         if mark not in self.fix_tried and self.follow_room(0,self.limits.fix_keep) >= 3:
             self.fix_tried.add(mark)
             got = self.shop_sweep(pointer,skip,about,self.limits.fix_keep,True)
-            self.trace.append({'kind': 'link_fix','named': ident,'shop': name,'noted': False,'best': (got or {}).get('best',[])[:3],'passed': bool((got or {}).get('passed')),'all': bool((got or {}).get('all')),'steps': (got or {}).get('steps',0)})
+            self.trace.append({'kind':'link_fix','named':ident,'shop':name,'noted':False,'best':(got or {}).get('best',[])[:3],'passed':bool((got or {}).get('passed')),'all':bool((got or {}).get('all')),'steps':(got or {}).get('steps',0)})
         return got
 
 class CartGate:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.read_block_at = None
         self.recheck_due = False
         self.suggested_edits = set()
@@ -11218,10 +11225,13 @@ class CartGate:
                 choices = [i for i in bag if labels[i] == shelf]
                 if not choices:
                     choices = [i for i in bag if self.owns(item,labels[i])]
-                if not same and not self.msg_used and len(item.musts)==1:
-                    k,_,v=item.musts[0].lower().partition(': ')
-                    if v.isalpha() and all(m.startswith(k+':') for x in self.items for m in x.musts) and re.fullmatch(r'(?:buy|get|order) (?:\d+ \w+(?: [\w-]+){1,2} and )?'+re.escape(f'{item.qty} {v} {item.name}')+r'(?: and \d+ \w+(?: [\w-]+){1,2})?(?:\. my total budget is [\d.]+ \w{3})?\.?',self.request,re.I):
-                        choices=[i for i in choices if all(any(v==w or 3<len(v)<32 and _one_edit(v,w) for w in re.findall(r'\w+',t)) and not re.search(r'^not \w+$|\b(?:or|random)\b|\b(?:not|except) '+v+r'\b',t) for b in FIELD_GROUPS if isinstance(r:=self.rows[i].get(b),dict) and isinstance(y:=r.get(k),str) and len(t:=_words(y))>2)]
+                if not same and not self.msg_used and len(item.musts)<=1:
+                    k,_,v=(item.musts or [''])[0].lower().partition(': ')
+                    subject=f'{item.qty} '+(v+' ' if v else '')+item.name
+                    if re.fullmatch(r'(?:buy|get|order) (?:\d+(?: [\w-]+){1,3} and )?'+re.escape(subject)+r'(?: and \d+(?: [\w-]+){1,3})?(?:\. my total budget is [\d.]+ \w{3})?\.?',self.request,re.I):
+                        choices=[i for i in choices if not re.fullmatch(re.escape(_words(item.name))+r' (?:cover|case|holder|strap)',_words(self.rows[i].get('title')))]
+                        if re.fullmatch(r'[^\W\d_]+\d*',v) and all(m.startswith(k+':') for x in self.items for m in x.musts):
+                            choices=[i for i in choices if all((any(v==w or 3<len(v)<32 and _one_edit(v,w) and (not (v+w).isascii() or len(v)!=len(w) or len(v)>4 and v[:3]==w[:3] or re.sub('[aeiouy]','',v)==re.sub('[aeiouy]','',w)) for w in re.findall(r'\w+',t)) if v.isalpha() else not re.fullmatch('[a-z]+[0-9]+',t) or v==t) and not re.search(r'^not \w+$|\b(?:or|random)\b|\b(?:not|except) '+v+r'\b',t) for b in FIELD_GROUPS if isinstance(r:=self.rows[i].get(b),dict) and isinstance(y:=r.get(k),str) and len(t:=re.sub(r'^\w+ (?:stripes?|spots?|dots?|trim) on ','',_words(y)))>(2 if v.isalpha() else 1))]
                 if same and (item.musts or item.told):
                     choices = [i for i in choices if i in self.full and self.states_needs(i,n)]
                 candidates[n] = choices
@@ -11288,21 +11298,21 @@ class CartGate:
                       total,unit,sorted(set(issues)),self.duties('order'),budget,
                       self.brief.get('budget_scope'),[i.qty for i in self.items],self.needs_now()])
 
-    def cart_mark(self) -> str:
+    def cart_mark(self)->str:
         return _dump(sorted(self.cart_lines.items()))
 
-    def gate_key(self,stage: str) -> tuple[str,str]:
+    def gate_key(self,stage:str)->tuple[str,str]:
         if stage == 'order':
             return (stage,self.order_signature(self.order_view()))
         return (stage,_dump([self.order_signature(self.order_view()),self.duties(stage)]))
 
-    def duties(self,stage: str) -> list[dict[str,Any]]:
+    def duties(self,stage:str)->list[dict[str,Any]]:
         return [p for p in self.process if p['when'] == stage]
 
-    def gate_due(self,stage: str) -> bool:
+    def gate_due(self,stage:str)->bool:
         return bool(self.duties(stage)) and self.gate_key(stage) not in self.gate_ok
 
-    def approval_due(self) -> bool:
+    def approval_due(self)->bool:
         return any(self.approval_step(p) for p in self.duties('order'))
 
     def approval_step(self,duty):
@@ -11427,6 +11437,8 @@ class CartGate:
                 elif isinstance(value,str) and value.strip():
                     if label in ('reply','value','response','answer','customer reply','shopper reply','shopper message'):
                         replies.append(value.strip())
+                    elif field=='reservation_status' and seen.keys()=={'reply',field} and not self.live_lock(seen) and self.current_offer_tool():
+                        self.recheck_due = True
                     elif label not in ('id','timestamp','message id','tool','step'):
                         return None
                 elif label in ('change','changes','updated','updates','new requirements') and value:
@@ -11543,27 +11555,27 @@ class CartGate:
         return any(re.fullmatch('(?:' + stop + subject + '|' + bare + ')' + BEFORE_CHARGE,s.strip(),re.I)
                    for s in re.split(r'[.!?\n]+',self.request))
 
-    def forbids_message(self,text: str) -> str:
+    def forbids_message(self,text:str)->str:
         barred = [] if self.approval_due() else [f['step'] for f in self.forbidden if f['approval']]
         low = ' '.join(str(text or '').lower().split())
         if barred and re.search(APPROVAL_ASK,low) and re.search(APPROVAL_OF,low):
             return barred[0]
         return ''
 
-    def report_steps(self,steps: list[dict[str,Any]]) -> list[dict[str,Any]]:
+    def report_steps(self,steps:list[dict[str,Any]])->list[dict[str,Any]]:
         return [p for p in steps if p['messages'] > 0 and not p.get('reply',True) and re.search(TOTAL_STEP,p['step'],re.I)]
 
-    def cart_total(self) -> float | None:
+    def cart_total(self)->float | None:
         view = self.order_view()
         return None if view[4] else view[2]
 
-    def told_total(self,steps: list[dict[str,Any]]) -> bool:
+    def told_total(self,steps:list[dict[str,Any]])->bool:
         total = self.cart_total()
         if not steps or len(self.report_steps(steps)) != len(steps) or total is None:
             return False
         return self.total_told == (self.gate_key('order')[1],total)
 
-    def say_once(self,text: str,stage: str = "order") -> str:
+    def say_once(self,text:str,stage:str = "order")->str:
         if text not in _strings(self.message_args(text)):
             return ''
         batch = self.send([(1,'',text)],1,stage)
@@ -11573,7 +11585,7 @@ class CartGate:
         return f'Q: {text}\nA: {batch[0][2]}'
 
     @_soft('')
-    def tell_total(self,steps: list[dict[str,Any]]) -> str:
+    def tell_total(self,steps:list[dict[str,Any]])->str:
         if not self.report_steps(steps) or not self.roles.get('ask') or self.msg_used >= self.msg_limit or self.left() < self.limits.gate_steps:
             return ''
         total = self.cart_total()
@@ -11590,7 +11602,7 @@ class CartGate:
         said = self.say_once(text)
         if said and len(self.done_log) in self.receipts and all(d['step'] in self.receipts[len(self.done_log)][1] for d in self.report_steps(steps)):
             self.total_told = (self.gate_key('order')[1],total)
-            self.trace.append({'kind': 'total_told','total': total,'again': again,'left': self.left()})
+            self.trace.append({'kind':'total_told','total':total,'again':again,'left':self.left()})
         return said
 
     def recover_notice(self,steps,said,proposal):
@@ -11635,7 +11647,7 @@ class CartGate:
         if not tool or tool in self.unassigned_end or any(v == tool and k != 'cart_view' for k,v in self.roles.items()):
             return
         schema = self.schemas.get(tool) or {}
-        if schema != {'type': 'object','properties': {},'required': [],'additionalProperties': False}:
+        if schema != {'type':'object','properties':{},'required':[],'additionalProperties':False}:
             return
         labels = [t['function'].get('description') for t in self.tools if t['function']['name'] == tool]
         read = r'(?:(?:get|view|show|read) )?'
@@ -11673,7 +11685,7 @@ class CartGate:
             self.cart_view,self.cart_seen_at = data,self.step
 
     @_part
-    def gate(self,stage: str) -> tuple[bool,str]:
+    def gate(self,stage:str)->tuple[bool,str]:
         steps = self.duties(stage)
         if stage == 'order':
             self.verify_echo(steps)
@@ -11720,14 +11732,14 @@ class CartGate:
             told: list[str] = []
             hold = ''
             if said:
-                self.take_heard({'needs': got.get('needs')},told)
+                self.take_heard({'needs':got.get('needs')},told)
             if said or stage == 'order':
                 hold = str(got.get('hold') or '').strip()
             call = got.get('call') if isinstance(got.get('call'),dict) else None
             if call and stage == 'order' and self.told_total(steps):
-                self.trace.append({'kind': 'total_call_dropped','tool': str(call.get('tool') or '')[:40]})
+                self.trace.append({'kind':'total_call_dropped','tool':str(call.get('tool') or '')[:40]})
                 call = None
-            self.trace.append({'kind': 'gate','stage': stage,'call': _clip(call,200),'steps': _clip(got.get('steps'),120),'hold': hold[:200],'told': told})
+            self.trace.append({'kind':'gate','stage':stage,'call':_clip(call,200),'steps':_clip(got.get('steps'),120),'hold':hold[:200],'told':told})
             if told or hold:
                 reason = self.gate_change(stage,said,told,hold,had)
                 if stage == 'order' and not told:
@@ -11740,7 +11752,7 @@ class CartGate:
         if stage == 'end' and self.gate_due(stage):
             self.recover_notice(steps,said,got)
             if self.gate_due(stage):
-                self.trace.append({'kind': 'end_wait','reason': 'Missing evidence for declining.'})
+                self.trace.append({'kind':'end_wait','reason':'Missing evidence for declining.'})
                 return False,''
         if stage == 'order' and self.gate_due(stage):
             if self.told_total(steps) and not self.order_cancelled:
@@ -11749,13 +11761,13 @@ class CartGate:
                 return self.pause_order('Required order evidence is incomplete.')
         return (True,'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) if said else '')
 
-    def gate_change(self,stage: str,said: list[str],told: list[str],hold: str,had: list[int]) -> str:
+    def gate_change(self,stage:str,said:list[str],told:list[str],hold:str,had:list[int])->str:
         self.version += 1
         searched = self.late_value_search(had) if told and stage == 'order' else ''
         done = 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) + '\n' if said else ''
         return done + "The shopper's reply changes the task: " + '; '.join(told + ([hold] if hold else [])) + '. Fix the cart for it, then check out again.' + ('\n' + searched if searched else '')
 
-    def gate_step(self,got: dict[str,Any],call: dict[str,Any] | None,stage: str,steps: list[dict[str,Any]],ending: set[str],said: list[str],nudged: bool) -> str:
+    def gate_step(self,got:dict[str,Any],call:dict[str,Any] | None,stage:str,steps:list[dict[str,Any]],ending:set[str],said:list[str],nudged:bool)->str:
         ask = self.roles.get('ask')
         talk = stage == 'order' and any(p['messages'] > 0 for p in steps)
         proof = {n for n in range(1,len(self.done_log) + 1) if not talk or (n <= len(self.done_steps) and self.done_steps[n - 1] > self.cart_at)}
@@ -11765,7 +11777,7 @@ class CartGate:
         if not proven:
             unproven = unproven or steps
         if stage == 'order' and not call and unproven and not said and not nudged and ask and self.msg_used < self.msg_limit and self.left() >= self.limits.gate_steps:
-            self.trace.append({'kind': 'gate_unproven','steps': _clip(unproven,120)})
+            self.trace.append({'kind':'gate_unproven','steps':_clip(unproven,120)})
             self.done_log.append(f'(Aura: no line made since the cart last changed at step {self.cart_at} shows ' + '; '.join(str(e.get('step') or '') for e in unproven)[:200] + f' done, and {self.msg_limit - self.msg_used} message(s) and {self.left()} steps are left: give the call that does it)')
             self.done_steps.append(-1)
             return 'nudge'
@@ -11910,11 +11922,11 @@ class CartGate:
         return bool(offer and unit and total is not None and offer[2].casefold() == unit.casefold()
                     and abs(float(offer[1]) - total) <= 1e-8 and self.quote_matches(text,True))
 
-    def gate_message(self,args: dict[str,Any],stage: str) -> str:
+    def gate_message(self,args:dict[str,Any],stage:str)->str:
         text = max(_strings(args),key=len,default='')
         barred = self.forbids_message(text) if text else ''
         if barred:
-            self.trace.append({'kind': 'forbidden_message','where': 'gate','step': barred,'text': text[:200]})
+            self.trace.append({'kind':'forbidden_message','where':'gate','step':barred,'text':text[:200]})
             self.done_log.append(f'(Aura did not send it: the request says not to: {barred})')
             self.done_steps.append(-1)
             return ''
@@ -11928,7 +11940,7 @@ class CartGate:
             return ''
         return self.say_once(text,stage) if text else ''
 
-    def gate_act(self,name: str,args: dict[str,Any],stage: str) -> str:
+    def gate_act(self,name:str,args:dict[str,Any],stage:str)->str:
         before = self.gate_key(stage)
         reply = self.act(name,args)
         if reply is None:
@@ -11940,7 +11952,7 @@ class CartGate:
         self.keep_receipt(before,name,args,seen)
         return f'{name} {_dump(args)} -> {self.show(seen)[:400]}'
 
-    def gate_prompt(self,stage: str,steps: list[dict[str,Any]],tools: list[str]) -> str:
+    def gate_prompt(self,stage:str,steps:list[dict[str,Any]],tools:list[str])->str:
         record = '\n'.join(f'{n}. {line}' for n,line in enumerate(self.done_log,1)) or '(nothing yet)'
         parts = [GATE.replace('STAGE','place the order' if stage == 'order' else 'end without a purchase'),
                  'REQUEST:\n' + self.request,
@@ -11959,7 +11971,7 @@ class CartGate:
         parts += [f'MESSAGES LEFT: {max(0,self.msg_limit - self.msg_used)}   STEPS LEFT: {self.left()} (the {what} itself takes one)','TOOLS:\n' + '\n'.join(tools)]
         return '\n\n'.join(parts)
 
-    def approved_note(self) -> str:
+    def approved_note(self)->str:
         if not self.approval_due() or self.gate_key('order') not in self.gate_ok:
             return ''
         if self.msg_limit - self.msg_used > 0:
@@ -11968,7 +11980,7 @@ class CartGate:
 
 class CartLines:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.cart_touched = False
         self.cart_at = -1
         self.cart_seen_at = -1
@@ -11983,13 +11995,13 @@ class CartLines:
         self.units_key = ''
         self.units_pool: set[str] | None = None
 
-    def cart_text(self) -> str:
+    def cart_text(self)->str:
         if self.cart_view is not None and self.cart_seen_at >= self.cart_at:
             return _dump(_clip(self.cart_view,300))[:3000]
         return "lines by Aura's record of the cart calls (listing: units): " + _dump(self.cart_lines)
 
     @_soft('')
-    def cart_account(self) -> str:
+    def cart_account(self)->str:
         ids = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
         if not ids:
             return ''
@@ -12035,7 +12047,7 @@ class CartLines:
             text += ', sold out'
         return (priced,text,total)
 
-    def held_units(self,ident: str) -> int:
+    def held_units(self,ident:str)->int:
         if self.cart_view is not None and self.cart_seen_at >= self.cart_at:
             stack: list[Any] = [self.cart_view]
             while stack:
@@ -12060,7 +12072,7 @@ class CartLines:
                   and re.search(r'\b(?:qty|quantity|count|units?)\b',_words(k))]
         return counts
 
-    def learn_units(self,lines: list[tuple[str,int | None]],seen: Any) -> None:
+    def learn_units(self,lines:list[tuple[str,int | None]],seen:Any)->None:
         sent = {i: c for i,c in lines if isinstance(c,int) and c > 0}
         pool: set[str] | None = None
         stack: list[Any] = [seen] if sent else []
@@ -12086,13 +12098,13 @@ class CartLines:
         if len(pool) == 1:
             self.units_key = next(iter(pool))
 
-    def cart_ids(self) -> list[str]:
+    def cart_ids(self)->list[str]:
         if self.cart_view is not None and self.cart_seen_at >= self.cart_at:
             text = _dump(self.cart_view)
             return [i for i in self.rows if i in text]
         return list(self.cart_lines)
 
-    def cheaper_read(self,cart: list[str]) -> list[str]:
+    def cheaper_read(self,cart:list[str])->list[str]:
         if self.brief.get('pick') != 'cheapest':
             return []
         out: list[str] = []
@@ -12113,16 +12125,16 @@ class CartLines:
         stated = self.line_stated_needs(line,number)
         return [i for i in pool if self.states_all(i,stated,number)] if stated else pool
 
-    def line_stated_needs(self,line: str,number: int) -> list[str]:
+    def line_stated_needs(self,line:str,number:int)->list[str]:
         pointed = {need for _,need in self.refs}
         plain = [need for owner,need in self.needs_now() if owner == number and need not in pointed and need not in self.ref_values and self.price_limit(need) is None and (not re.search(NEGATED,need,re.I))]
         return [need for need in plain if self.states_all(line,[need],number)]
 
-    def states_all(self,ident: str,needs: list[str],number: int) -> bool:
+    def states_all(self,ident:str,needs:list[str],number:int)->bool:
         block = _fact_block(self.full.get(ident) or {}) or {}
         return bool(block) and all(self.near_states(ident,need) or self.title_value(ident,block,number,need) for need in needs)
 
-    def others(self,skip: list[str],limit: int=30,first: list[str] | None=None) -> str:
+    def others(self,skip:list[str],limit:int=30,first:list[str] | None=None)->str:
         lines = []
         head,order = self.showing_order(first)
         for ident in head + [i for i in order if i not in head]:
@@ -12142,7 +12154,7 @@ class CartLines:
         return (head,order)
 
     @_part
-    def set_cart(self,lines: dict[str,int],keep: int) -> bool:
+    def set_cart(self,lines:dict[str,int],keep:int)->bool:
         cart = self.roles.get('cart') or ''
         calls = self.cart_calls(lines,[]) if cart else None
         if not calls or len(calls) + keep > self.left():
@@ -12158,7 +12170,7 @@ class CartLines:
                 return False
         return True
 
-    def count_fixes(self) -> list[tuple[str,int,int]]:
+    def count_fixes(self)->list[tuple[str,int,int]]:
         cat_key = self.category_key()
         if not cat_key:
             return []
@@ -12176,7 +12188,7 @@ class CartLines:
         return (mine,owners)
 
     @_part
-    def fix_counts(self,wrong: list[tuple[str,int,int]]) -> list[str]:
+    def fix_counts(self,wrong:list[tuple[str,int,int]])->list[str]:
         name = self.roles.get('cart') or ''
         schema = self.schemas.get(name) or {}
         props = schema.get('properties') or {}
@@ -12219,10 +12231,10 @@ class CartLines:
             self.cart_said = _dump(reply.get('observation'))
             self.observe(name,reply.get('observation'))
             done.append(_dump(args) + ' -> ' + self.show(reply.get('observation'))[:300])
-        self.trace.append({'kind': 'count_fix','calls': done})
+        self.trace.append({'kind':'count_fix','calls':done})
         return done
 
-    def cart_calls(self,lines: dict[str,int],drop: list[str]) -> list[dict[str,Any]] | None:
+    def cart_calls(self,lines:dict[str,int],drop:list[str])->list[dict[str,Any]] | None:
         name = self.roles.get('cart') or ''
         schema = self.schemas.get(name) or {}
         props = schema.get('properties') or {}
@@ -12268,14 +12280,14 @@ class CartLines:
             calls.append({target: ident,**({mode: props[mode]['enum'][0]} if mode else {}),**({count: want} if count else {})})
         return calls
 
-    def resolve_ids(self,name: str,args: dict[str,Any]) -> tuple[dict[str,Any],str]:
+    def resolve_ids(self,name:str,args:dict[str,Any])->tuple[dict[str,Any],str]:
         if name not in {self.roles.get(r) for r in ('cart','open','offer','compare')} - {None} or not self.id_key:
             return (args,'')
         free = self.free_id_keys(name)
         if len(free) != 1 or (name != self.roles.get('cart') and (name,free[0]) not in self.id_args):
             return (args,'')
 
-        def fix(value: Any) -> tuple[Any,str]:
+        def fix(value:Any)->tuple[Any,str]:
             if isinstance(value,str) and value.strip() in self.rows:
                 return (value.strip(),'')
             if not isinstance(value,str) or _id_like(value,True) or len(value.strip()) < 8:
@@ -12306,13 +12318,13 @@ class CartLines:
             out[key] = [v for v,_ in fixed] if isinstance(args[key],list) else fixed[0][0]
         return (out,'')
 
-    def cart_sets(self,name: str) -> bool:
+    def cart_sets(self,name:str)->bool:
         props = self.schemas.get(name,{}).get('properties') or {}
         if any(isinstance(s,dict) and isinstance(s.get('enum'),list) and (len(s['enum']) >= 2) for s in props.values()):
             return False
         return any(isinstance(s,dict) and 'integer' in _kinds(s) and (s.get('minimum') == 0) for s in props.values())
 
-    def whole_removal(self,name: str,args: dict[str,Any]) -> dict[str,Any]:
+    def whole_removal(self,name:str,args:dict[str,Any])->dict[str,Any]:
         spec = self.schemas.get(name,{}).get('properties') or {}
         count = next((k for k,v in spec.items() if isinstance(v,dict) and 'integer' in _kinds(v)),None)
         removal = any(isinstance((spec.get(k) or {}).get('enum'),list) and v in spec[k]['enum'][1:] for k,v in args.items())
@@ -12331,10 +12343,10 @@ class CartLines:
         old = self.order_view()
         return not old[4] and old[2] is not None and snapshot[0] == old[0] and snapshot[2] == old[2]
 
-    def note_cart(self,name: str,args: dict[str,Any],seen: Any=None) -> None:
+    def note_cart(self,name:str,args:dict[str,Any],seen:Any=None)->None:
         if _cart_refused(seen) or (isinstance(seen,dict) and (seen.get('error') or seen.get('partial') is True or
                 seen.get('ok') is False or seen.get('success') is False or seen.get('applied') is False)):
-            self.trace.append({'kind': 'cart_refused','tool': name,'reply': _clip(seen,200)})
+            self.trace.append({'kind':'cart_refused','tool':name,'reply':_clip(seen,200)})
             receipt = seen
             if not self.field_terms and seen.get('applied') is False and seen.get('ok') is False:
                 receipt = {k: v for k,v in seen.items() if k not in ('ok','applied')}
@@ -12444,7 +12456,7 @@ class CartLines:
             self.cart_lines.pop(ident,None)
             self.dropped_from[self.item_number(ident)] = (ident,self.step)
 
-    def second_line(self,name: str,args: dict[str,Any]) -> str:
+    def second_line(self,name:str,args:dict[str,Any])->str:
         spec = (self.schemas.get(name) or {}).get('properties') or {}
         if any(isinstance((spec.get(k) or {}).get('enum'),list) and value in (spec.get(k) or {}).get('enum')[1:] for k,value in args.items()):
             return ''
@@ -12458,10 +12470,10 @@ class CartLines:
         if not held:
             return ''
         self.lesser_warned.add((number,new))
-        self.trace.append({'kind': 'second_line','item': number,'held': held[0],'new': new})
+        self.trace.append({'kind':'second_line','item':number,'held':held[0],'new':new})
         return f'Not run (no step used): item {number} ({self.items[number - 1].name}) is already in the cart as {held[0]} at its quantity {self.items[number - 1].qty}, and each item must be ONE cart line. If {new} should replace it, take {held[0]} off first, then add {new}.\nCart now: ' + self.cart_text()
 
-    def swap_onto_lesser(self,name: str,args: dict[str,Any]) -> str:
+    def swap_onto_lesser(self,name:str,args:dict[str,Any])->str:
         spec = (self.schemas.get(name) or {}).get('properties') or {}
         if any(isinstance((spec.get(k) or {}).get('enum'),list) and value in (spec.get(k) or {}).get('enum')[1:] for k,value in args.items()):
             return ''
@@ -12475,23 +12487,23 @@ class CartLines:
         if not missing:
             return ''
         self.lesser_warned.add((old,new))
-        self.trace.append({'kind': 'swap_onto_lesser','old': old,'new': new,'missing': missing})
+        self.trace.append({'kind':'swap_onto_lesser','old':old,'new':new,'missing':missing})
         return f"Not run (no step used): {new}'s record does not state {'; '.join(missing)}, which {old} (taken off the cart at step {at}) states, and the order is judged on each record's own attributes. Put {old} back, or add a listing whose record states them; send this add again only if you are sure."
 
 class CartFit:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.fit_cached: tuple[Any,dict[str,Any]] | None = None
         self.fit_leads: tuple[tuple[str,...],tuple[str,...]] = ((),())
         self.fit_asked: set[tuple[int,int]] = set()
         self.bound: list[tuple[int,int]] = []
 
-    def fit_index(self) -> dict[str,Any]:
+    def fit_index(self)->dict[str,Any]:
         state = (len(self.seen_order),len(self.full),sum(len(v) for v in self.views.values()),self.fit_leads)
         if self.fit_cached and self.fit_cached[0] == state:
             return self.fit_cached[1]
         marks,notes = self.read_fit_marks()
-        self.fit_cached = (state,{'marks': marks,'notes': notes})
+        self.fit_cached = (state,{'marks':marks,'notes':notes})
         return self.fit_cached[1]
 
     def read_fit_marks(self):
@@ -12503,14 +12515,14 @@ class CartFit:
                 notes.setdefault(part,set()).update(codes)
         return (marks,notes)
 
-    def fit_text(self,ident: str) -> str:
+    def fit_text(self,ident:str)->str:
         record = self.full.get(ident) or self.rows.get(ident) or {}
         text = ' '.join(str(v) for v in record.values() if isinstance(v,str))
         return text + ' ' + '. '.join(f'{k} {v}' for block in record.values() if isinstance(block,dict) for k,v in block.items() if isinstance(v,str))
 
     @_soft(None)
     @_part
-    def learn_fit_words(self) -> None:
+    def learn_fit_words(self)->None:
         for part,main in self.bound:
             if (part,main) in self.fit_asked or self.finished:
                 continue
@@ -12530,11 +12542,11 @@ class CartFit:
             kept = self.kept_leads(got,shown)
             if len(kept) == 2:
                 self.fit_leads = (self.fit_leads[0] + (kept['device'],),self.fit_leads[1] + (kept['part'],))
-            self.trace.append({'kind': 'fit_words','pair': [part,main],'got': {k: str(got.get(k) or '')[:60] for k in ('device','part')},'kept': kept if len(kept) == 2 else {}})
+            self.trace.append({'kind':'fit_words','pair':[part,main],'got':{k: str(got.get(k) or '')[:60] for k in ('device','part')},'kept':kept if len(kept) == 2 else {}})
 
     def fit_words_prompt(self,devices,parts,main,part):
         pick = lambda ids: sorted(ids,key=lambda i: (i not in self.full,ids.index(i)))[:FIT_SAMPLES]
-        shown = {'device': pick(devices),'part': pick(parts)}
+        shown = {'device':pick(devices),'part':pick(parts)}
         prompt = FITWORDS + f'\n\nDEVICE RECORDS ({self.items[main - 1].name}):\n' + '\n'.join('- ' + self.fit_text(i)[:FIT_SAMPLE_CHARS] for i in shown['device'])
         prompt += f'\n\nPART RECORDS ({self.items[part - 1].name}):\n' + '\n'.join('- ' + self.fit_text(i)[:FIT_SAMPLE_CHARS] for i in shown['part'])
         return (prompt,shown)
@@ -12549,14 +12561,14 @@ class CartFit:
                 kept[kind] = lead
         return kept
 
-    def fit_set(self,ident: str,index: dict[str,Any]) -> set[str]:
+    def fit_set(self,ident:str,index:dict[str,Any])->set[str]:
         mark = index['marks'].get(ident) or {}
         found = set(mark.get('works') or [])
         if mark.get('own'):
             found |= index['notes'].get(mark['own'],set())
         return found
 
-    def link_system(self,part: int,main: int,index: dict[str,Any]) -> tuple[int,int,set[str]] | None:
+    def link_system(self,part:int,main:int,index:dict[str,Any])->tuple[int,int,set[str]] | None:
         marks = index['marks']
         for carrier,namer in ((part,main),(main,part)):
             rows = self.item_ids(carrier)
@@ -12570,12 +12582,12 @@ class CartFit:
                 return (carrier,namer,families)
         return None
 
-    def link_holds(self,carried: str,namer: str,families: set[str],index: dict[str,Any]) -> bool | None:
+    def link_holds(self,carried:str,namer:str,families:set[str],index:dict[str,Any])->bool | None:
         own = set((index['marks'].get(carried) or {}).get('fam') or []) & families
         named = set((index['marks'].get(namer) or {}).get('named') or []) & families
         return bool(own & named) if own and named else None
 
-    def link_faults(self,part: int,main: int,device: str,lines: list[str],index: dict[str,Any]) -> list[str]:
+    def link_faults(self,part:int,main:int,device:str,lines:list[str],index:dict[str,Any])->list[str]:
         system = self.link_system(part,main,index)
         if not system:
             return []
@@ -12594,7 +12606,7 @@ class CartFit:
         good = [i for i in self.item_ids(carrier) if set(marks[i].get('fam') or []) & wanted and (not self.sold_out(i)) and (i != carried)][:4]
         faults.append(f"{carried} is of series {', '.join(sorted(set(marks[carried].get('fam') or []) & families))}, while {namer} takes {', '.join(sorted(wanted))}" + (f"; seen listings of that series: {', '.join(good)}" if good else f"; search that series with the item's words, or take another {self.items[main - 1].name} whose series the wanted lines carry"))
 
-    def series_for(self,number: int,exist: list[str] | tuple[str,...]=()) -> list[str]:
+    def series_for(self,number:int,exist:list[str] | tuple[str,...]=())->list[str]:
         index = self.fit_index()
         marks = index['marks']
         counts,held,opened = self.count_series(number,index,marks)
@@ -12621,11 +12633,11 @@ class CartFit:
                             opened.append(family)
         return (counts,held,opened)
 
-    def exist_series(self,number: int) -> list[str]:
+    def exist_series(self,number:int)->list[str]:
         mains = {main for part,main in self.bound if number in (part,main)}
         return list(dict.fromkeys(code for main in sorted(mains) for code,_ in self.part_series(main)))
 
-    def fit_faults(self,lines: list[str] | None=None) -> list[str]:
+    def fit_faults(self,lines:list[str] | None=None)->list[str]:
         if not self.bound:
             return []
         self.learn_fit_words()
@@ -12636,7 +12648,7 @@ class CartFit:
             faults += self.pair_links(part,main,cart,index)[1]
         return faults
 
-    def pair_links(self,part: int,main: int,lines: list[str],index: dict[str,Any]) -> tuple[str,list[str]]:
+    def pair_links(self,part:int,main:int,lines:list[str],index:dict[str,Any])->tuple[str,list[str]]:
         devices = [i for i in lines if i in self.item_ids(main)]
         parts = [i for i in lines if i in self.item_ids(part)]
         if len(devices) != 1 or not parts:
@@ -12666,14 +12678,14 @@ class CartFit:
                 faults.append(f"{line} ({self.items[part - 1].name}) works with {', '.join(sorted(fits)[:4])}, not with {device} ({', '.join(sorted(codes))})" + (f"; seen parts of that kind that work with it: {', '.join(good)}" if good else '; no seen part of that kind works with it, so look for one or switch the device: ' + self.fit_plan(short=True)))
         return ('fail',faults) if faults else ('ok' if known else 'unknown',[])
 
-    def link_state(self,lines: list[str]) -> dict[tuple[int,int],str]:
+    def link_state(self,lines:list[str])->dict[tuple[int,int],str]:
         if not self.bound:
             return {}
         self.learn_fit_words()
         index = self.fit_index()
         return {(part,main): self.pair_links(part,main,list(lines),index)[0] for part,main in self.bound}
 
-    def fit_unread(self,ids: list[str]) -> list[str]:
+    def fit_unread(self,ids:list[str])->list[str]:
         self.learn_fit_words()
         index = self.fit_index()
         marks = index['marks']
@@ -12699,10 +12711,10 @@ class CartFit:
             known = bool((marks.get(device) or {}).get('codes')) and bool(self.fit_set(line,index))
         return known
 
-    def faulty_cart(self,lines: list[str],missing: list[str]) -> bool:
+    def faulty_cart(self,lines:list[str],missing:list[str])->bool:
         return self.verdicts.get(self.check_key(lines)) is False or bool(self.fit_faults(lines))
 
-    def fit_plan(self,short: bool=False) -> str:
+    def fit_plan(self,short:bool=False)->str:
         if not self.bound:
             return ''
         self.learn_fit_words()
@@ -12745,7 +12757,7 @@ class CartFit:
         return text
 
     @_soft('')
-    def cheapest_sets(self,main: int,parts: list[int],index: dict[str,Any]) -> str:
+    def cheapest_sets(self,main:int,parts:list[int],index:dict[str,Any])->str:
         options = []
         systems = {part: self.link_system(part,main,index) for part in parts}
         shelves = self.priced_shelves(index,parts)
@@ -12779,7 +12791,7 @@ class CartFit:
         fitting = next((i for _,i,fits,bars in shelves[part] if any(_code_hit(p,c) for p in fits for c in codes) and (not any(_code_hit(p,c) for p in bars for c in codes)) or (system and system[0] == part and (self.link_holds(i,device,system[2],index) is True))),None)
         return fitting
 
-    def missing_items(self) -> list[int]:
+    def missing_items(self)->list[int]:
         cat_key = self.category_key()
         ids = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
         if not cat_key or len(ids) >= len(self.items):
@@ -12791,15 +12803,15 @@ class CartFit:
         held = [str((self.rows.get(i) or {}).get(cat_key) or '') for i in ids]
         return [n for n,item in enumerate(self.items,1) if any(self.owns(item,label) for label in labels) and (not any(self.owns(item,label) for label in held))]
 
-    def unheld_items(self) -> list[int]:
+    def unheld_items(self)->list[int]:
         return self.missing_items() if self.cart_ids() else list(range(1,len(self.items) + 1))
 
-    def names_item(self,number: int,label: str) -> bool:
+    def names_item(self,number:int,label:str)->bool:
         item = self.items[number - 1]
         words = _words(label)
         return bool(words) and (words in {_words(item.shelf or ''),_words(item.name)} - {''} or (bool(_roots(item.name)) and _roots(label) == _roots(item.name)))
 
-    def kind_family(self,number: int,word: str) -> frozenset[str]:
+    def kind_family(self,number:int,word:str)->frozenset[str]:
         memo = self.__dict__.setdefault('kind_memo',{})
         ids = [i for i in self.named_ids(number) if i in self.full]
         key = (number,word,len(ids))
@@ -12821,7 +12833,7 @@ class CartFit:
         memo[key] = frozenset(name for name,n in found.items() if n * 2 >= best)
         return memo[key]
 
-    def kind_fault(self,ident: str,number: int) -> str:
+    def kind_fault(self,ident:str,number:int)->str:
         item = self.items[number - 1] if 0 < number <= len(self.items) else None
         block = _fact_block(self.full.get(ident) or {}) or {}
         if item is None or not block or re.search('\\bor\\b',str(item.name or '').lower()):
@@ -12837,8 +12849,8 @@ class CartFit:
                 return f'the request names a {word} {item.name}, and its "{says[0]}" names another kind'
         return ''
 
-    def named_ids(self,number: int) -> list[str]:
-        cat_key = self.category_key()
+    def named_ids(self,number:int)->list[str]:
+        cat_key = self.category_key(scan=True)
         ids = self.item_ids(number)
         exact = [i for i in ids if cat_key and self.names_item(number,str((self.rows.get(i) or {}).get(cat_key) or ''))]
         return exact or ids
@@ -12847,6 +12859,11 @@ class CartFit:
         if (not re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
                 or not re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)):
             return None
+        cost=re.fullmatch(r'[a-z-]+ (?:only )?if (under|below|at most) (\d{1,8}(?:\.\d{1,2})?) (us cents|[a-z]{3})',raw)
+        if cost and ident and re.search(r'\bspend at most \d+(?:\.\d+)? '+cost[3]+r'\b',self.request,re.I):
+            p=self.price_of(ident)
+            if p is not None and (p>float(cost[2]) or p==float(cost[2]) and cost[1]!='at most'):
+                return False
         if raw.endswith(' if free') and (self.price_of(ident) if ident else None):
             return False
         reading = value.strip().casefold()
@@ -12870,7 +12887,7 @@ class CartFit:
             return reading in (raw,*pair.groups()) and actual in pair.groups()
         return None
 
-    def stated_fit(self,number: int,taken: Any=()) -> str | None:
+    def stated_fit(self,number:int,taken:Any=())->str | None:
         ids = self.named_ids(number)
         if (not ids and number == 1 and len(self.items) == self.msg_used == 1 and self.first_choice
                 and self.items[0].shelf and not self.items[0].musts and not self.items[0].dropped
@@ -12913,11 +12930,11 @@ class CartFit:
         fits = [i for i in ids if i in self.full and i not in taken and self.buyable(i) and (self.price_of(i) is not None) and self.states_needs(i, number)]
         return min(fits, key=lambda i: self.price_of(i) or 0.0) if fits else None
 
-    def value_fit(self,number: int,taken: Any=()) -> str | None:
+    def value_fit(self,number:int,taken:Any=())->str | None:
         fits = [i for i in self.named_ids(number) if i in self.full and i not in taken and self.buyable(i) and (self.price_of(i) is not None) and self.states_needs(i,number,True)]
         return min(fits,key=lambda i: self.price_of(i) or 0.0) if fits else None
 
-    def states_needs(self,ident: str,number: int,anykey: bool = False) -> bool:
+    def states_needs(self,ident:str,number:int,anykey:bool = False)->bool:
         item = self.items[number-1]
         if (self.failed_choice and len(self.items) == self.msg_used == 1 and number == 1
                 and item.told and not item.musts and not item.dropped):
@@ -13015,7 +13032,7 @@ class CartFit:
                     return False
         return True
 
-    def states_value(self,ident: str,prop: str,value: str) -> bool | None:
+    def states_value(self,ident:str,prop:str,value:str)->bool | None:
         block = _fact_block(self.full.get(ident) or {}) or {}
         split = lambda text: set(re.sub('[,/;|]',' ',_words(_screen_text(text))).split())
         want = split(value)
@@ -13024,7 +13041,7 @@ class CartFit:
             return None
         return any(want <= split(str(v)) for v in held)
 
-    def fuller_label(self,number: int,label: str) -> str:
+    def fuller_label(self,number:int,label:str)->str:
         cat_key = self.category_key()
         mine = _roots(self.items[number - 1].name)
         if len(mine) < 2 or mine <= _roots(label) or (not cat_key) or (self.items[number - 1].shelf and _roots(label) == _roots(self.items[number - 1].shelf)):
@@ -13034,7 +13051,7 @@ class CartFit:
     def label_holding(self,cat_key,mine):
         return next((seen for seen in sorted({str(r.get(cat_key) or '') for r in self.rows.values()}) if seen and mine <= _roots(seen)),'')
 
-    def named_label(self,number: int,label: str) -> str:
+    def named_label(self,number:int,label:str)->str:
         item = self.items[number - 1]
         cat_key = self.category_key()
         wanted = _words(item.shelf or '')
@@ -13049,7 +13066,7 @@ class CartFit:
         here = next((str(r.get(cat_key)) for r in self.rows.values() if _words(str(r.get(cat_key) or '')) == wanted),'')
         return here
 
-    def line_faults(self,pointers: bool=False) -> list[str]:
+    def line_faults(self,pointers:bool=False)->list[str]:
         self.adopt_labels()
         cat_key = self.category_key()
         ids = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
@@ -13113,7 +13130,7 @@ class CartFit:
                     faults.append(f'the total is {total:g}, over the budget of {self.budget:g}')
         return faults
 
-    def pointer_faults(self,ids: list[str],owner: dict[str,list[int]]) -> list[str]:
+    def pointer_faults(self,ids:list[str],owner:dict[str,list[int]])->list[str]:
         pages = {i for walk in self.walks.values() for i in walk.ids}
         faults: list[str] = []
         loose = STATED_LOOSE | {'not','no','same','as','different','least','most','under','over','unlike'}
@@ -13134,19 +13151,19 @@ class CartFit:
                 faults.append(f'{i} is a page the pointer chain went through, and its record does not state {prop.strip()} "{value.strip()}", which item {n} ({self.items[n - 1].name}) needs: a pointer page is a line only when it meets the stated rules; take a listing that states it')
                 if i not in self.pointer_checked:
                     self.pointer_checked.add(i)
-                    self.trace.append({'kind': 'pointer_cart_check','line': i,'item': n,'need': need[:80]})
+                    self.trace.append({'kind':'pointer_cart_check','line':i,'item':n,'need':need[:80]})
 
 class CartCheck:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.checked: set[str] = set()
         self.offer_seen: dict[str,int] = {}
         self.gone: dict[str,int] = {}
 
-    def check_key(self,ids: list[str]) -> str:
+    def check_key(self,ids:list[str])->str:
         return '|'.join(sorted(ids)) + f'#{self.version}'
 
-    def rule_points(self,ids: list[str]) -> list[str]:
+    def rule_points(self,ids:list[str])->list[str]:
         points: list[str] = []
         for rule,numbers,prop,value in self.rule_needs():
             for ident in ids:
@@ -13162,7 +13179,7 @@ class CartCheck:
                 points.append(f'''{ident}, rule "{rule.strip()}": the attribute states {key}={held[:60]}, a value of its own that covers both sides, not "{value}" alone, so this line does not meet the rule's "{value}". The rule's condition reads the other way: a line whose attribute names a condition value among others (one element of a list, or one side of an "A and B" value) meets the condition, so the rule applies when another line of the cart states its condition that way''')
                 break
 
-    def rule_needs(self) -> list[tuple[str,set[int],frozenset[str],str]]:
+    def rule_needs(self)->list[tuple[str,set[int],frozenset[str],str]]:
         out = []
         names = [(n,{w for w in _spelled(item.name) if len(w) >= 3}) for n,item in enumerate(self.items,1)]
         for rule in _items(self.brief.get('rules')):
@@ -13189,7 +13206,7 @@ class CartCheck:
         if prop:
             out.append((rule,numbers,prop,value))
 
-    def check_points(self,ids: list[str]) -> list[str]:
+    def check_points(self,ids:list[str])->list[str]:
         points: list[str] = self.rule_points(ids)
         pointed = {need for _,need in self.refs}
         tokens = lambda text: {_singular(w) for w in re.findall('[a-z0-9]+',str(text).lower())}
@@ -13217,7 +13234,7 @@ class CartCheck:
             elif named and plain and (not any(wanted & tokens(v) for v in named.values())):
                 points.append(f'{ident}, requirement "{need.strip()}": the attribute states ' + ', '.join(f'{k}={str(v)[:60]}' for k,v in list(named.items())[:3]))
 
-    def changes_in_force(self) -> list[str]:
+    def changes_in_force(self)->list[str]:
         lines: list[str] = []
         many = len(self.items) > 1
         for number,item in enumerate(self.items,1):
@@ -13248,7 +13265,7 @@ class CartCheck:
         return lines
 
     @_part
-    def check_cart(self,ids: list[str] | None=None,limit: float | None=None) -> str:
+    def check_cart(self,ids:list[str] | None=None,limit:float | None=None)->str:
         if limit is None:
             limit = self.limits.spend_soft
         lead = ids is not None
@@ -13259,13 +13276,13 @@ class CartCheck:
         self.checked.add(key)
         points,prompt = self.check_prompt(lead,ids)
         got = self.judged_check(limit,lead,prompt)
-        self.trace.append({'kind': 'check','cart': ids,'got': got,'points': len(points)})
+        self.trace.append({'kind':'check','cart':ids,'got':got,'points':len(points)})
         ok = got.get('ok') if got else None
         if isinstance(ok,str):
-            ok = {'true': True,'false': False}.get(ok.strip().lower())
+            ok = {'true':True,'false':False}.get(ok.strip().lower())
         if not got or not isinstance(ok,bool):
             if got:
-                self.trace.append({'kind': 'check_unread','ok': _clip(got.get('ok'),40)})
+                self.trace.append({'kind':'check_unread','ok':_clip(got.get('ok'),40)})
             self.checked.discard(key)
             return ''
         self.verdicts[key] = ok
@@ -13313,7 +13330,7 @@ class CartCheck:
             got = (self.ask('check',prompt,judges) if judges == [LIGHT] else self.ask('check.judges',prompt,judges)) or got
         return got
 
-    def code_checks(self,ids: list[str]) -> str:
+    def code_checks(self,ids:list[str])->str:
         lines = []
         if self.bound:
             lines_of = self.cart_ids() if set(ids) == set(self.cart_ids()) else list(ids)
@@ -13341,11 +13358,11 @@ class CartCheck:
             said += ('; ' if said else '') + 'the code did not test ' + '; '.join(f'{self.items[p - 1].name} with {self.items[m - 1].name}' for p,m in untested) + ' (these lines do not hold one line of the device and a line of the part), so judge that fit from the records'
         return said
 
-    def offer_tool(self) -> str | None:
+    def offer_tool(self)->str | None:
         return self.roles.get('offer') or self.roles.get('open')
 
     @_part
-    def read_cart_facts(self) -> None:
+    def read_cart_facts(self)->None:
         facts = self.facts_tool()
         offer = self.offer_tool()
         target = self.single_target(facts)
@@ -13365,10 +13382,10 @@ class CartCheck:
             if reply is None or self.finished:
                 break
             read += 1
-        self.trace.append({'kind': 'cart_facts','ids': unread,'read': read})
+        self.trace.append({'kind':'cart_facts','ids':unread,'read':read})
 
     @_part
-    def reread_offers(self) -> str:
+    def reread_offers(self)->str:
         tool = self.offer_tool()
         target = self.single_target(tool)
         if not tool or not target:
@@ -13388,7 +13405,7 @@ class CartCheck:
             if reply is None or self.finished:
                 break
             self.note_offer_change(reply,ident,tool,before,lines)
-        self.trace.append({'kind': 'reread','ids': stale,'changed': len(lines)})
+        self.trace.append({'kind':'reread','ids':stale,'changed':len(lines)})
         if lines:
             self.version += 1
         return '\n'.join(lines)
@@ -13405,7 +13422,7 @@ class CartCheck:
         if moved:
             lines.append(f"{ident} changed ({', '.join(moved[:4])}): {_dump(_clip(observation,300))[:900]}")
 
-    def swap_hint(self) -> str:
+    def swap_hint(self)->str:
         lost = [i for i in self.cart_ids() if i not in self.gone and self.sold_out(i)]
         if not lost:
             return ''
@@ -13426,7 +13443,7 @@ class CartCheck:
             return text + f" Listings already read that appear to fit that item instead: {', '.join(picks)}. In this turn take the sold-out line out of the cart and add {picks[0]} at the requested quantity, then check out."
         return text + ' Remove that line from the cart and add the best other listing that fits; search for one if none you have read fits.'
 
-    def find_sold(self) -> str:
+    def find_sold(self)->str:
         ids = [i for i in self.cart_ids() if i not in self.gone]
         if any(self.sold_out(i) for i in ids):
             return ''
@@ -13436,7 +13453,7 @@ class CartCheck:
         return self.reread_offers() if ids else ''
 
     @_part
-    def replacements(self,lost: list[str]) -> list[str]:
+    def replacements(self,lost:list[str])->list[str]:
         if not self.judges():
             return []
         records = []
@@ -13454,7 +13471,7 @@ class CartCheck:
         for entry in _items((got or {}).get('fits')):
             ident = self.take_fit(entry,lost,fits)
         ranked = [i for _,i in sorted(fits,key=lambda f: f[0])] if self.brief.get('pick') == 'cheapest' else [i for _,i in fits]
-        self.trace.append({'kind': 'swap','lost': lost,'fits': fits})
+        self.trace.append({'kind':'swap','lost':lost,'fits':fits})
         return ranked[:4]
 
     def swap_prompt(self,lost,records):
@@ -13472,23 +13489,23 @@ class CartCheck:
 
 class CartFill:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.refused_at = -1
         self.built: list[str] = []
         self.dropped: set[str] = set()
         self.verdicts: dict[str,bool] = {}
         self.buys = 0
 
-    def money_cap(self) -> float | None:
+    def money_cap(self)->float | None:
         cap = self.budget
         return cap if isinstance(cap,(int,float)) and not isinstance(cap,bool) else None
 
-    def basket_cost(self,lines: dict[str,int]) -> float:
+    def basket_cost(self,lines:dict[str,int])->float:
         if self.brief.get('budget_scope') == 'each':
             return max([self.price_of(i) or 0.0 for i in lines] or [0.0])
         return sum((self.price_of(i) or 0.0) * n for i,n in lines.items())
 
-    def desc_only(self,line: str,number: int) -> list[str]:
+    def desc_only(self,line:str,number:int)->list[str]:
         record = self.full.get(line) or {}
         block = _fact_block(record) or {}
         if not record or not block:
@@ -13507,7 +13524,7 @@ class CartFill:
                 out.append(prop.strip())
         return out
 
-    def fact_gap_hold(self) -> str:
+    def fact_gap_hold(self)->str:
         if self.__dict__.get('fact_gap_held') or self.finished or not self.roles.get('cart'):
             return ''
         cart = {i: self.held_units(i) or 1 for i in self.basket_lines()}
@@ -13528,12 +13545,12 @@ class CartFill:
             return ''
         self.fact_gap_held = True
         done = self.cart_writes(calls)
-        self.trace.append({'kind': 'fact_gap_swap','drop': drop,'plan': plan,'done': bool(done)})
+        self.trace.append({'kind':'fact_gap_swap','drop':drop,'plan':plan,'done':bool(done)})
         if done is None or self.finished:
             return ''
         return 'Not run yet (no checkout step used). ' + '; '.join(notes[:3]) + '. Aura swapped those lines in the cart (same count). Check out now.\nCart now: ' + self.cart_text()
 
-    def swap_fits(self) -> list[tuple[str,str,int]]:
+    def swap_fits(self)->list[tuple[str,str,int]]:
         cat_key = self.category_key()
         if self.brief.get('pick') != 'cheapest' or self.bound or self.finished or not cat_key or not self.roles.get('cart'):
             return []
@@ -13559,7 +13576,7 @@ class CartFill:
         return out
 
     @_soft('')
-    def code_swap(self,where: str) -> str:
+    def code_swap(self,where:str)->str:
         tried = self.__dict__.setdefault('code_swapped',set())
         swaps = [s for s in self.swap_fits() if (s[0],s[1]) not in tried]
         if not swaps or self.rushed():
@@ -13590,19 +13607,19 @@ class CartFill:
         tried.update((line,new) for line,new,_ in swaps)
         notes = [f'{new} at {self.price_of(new):g} in place of {line} at {self.price_of(line):g} (item {self.item_number(new)})' for line,new,_ in swaps]
         done = self.cart_writes(calls)
-        self.trace.append({'kind': 'code_swap','where': where,'swaps': swaps,'memo': unread})
+        self.trace.append({'kind':'code_swap','where':where,'swaps':swaps,'memo':unread})
         if done is None or self.finished:
             return ''
         return 'The pick is the cheapest listing that fits: Aura read cheaper listings whose own fields state every requirement of their item and swapped them into the cart (same count): ' + '; '.join(notes) + '. Check out now.\nCart now: ' + self.cart_text()
 
-    def over_budget(self,lines: dict[str,int]) -> bool:
+    def over_budget(self,lines:dict[str,int])->bool:
         cap = self.money_cap()
         return cap is not None and self.basket_cost(lines) > cap + 1e-09
 
-    def basket_lines(self) -> list[str]:
+    def basket_lines(self)->list[str]:
         return [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
 
-    def stated_basket(self) -> dict[str,int] | None:
+    def stated_basket(self)->dict[str,int] | None:
         picks: dict[str,int] = {}
         for number,item in enumerate(self.items,1):
             pick = self.stated_fit(number,picks)
@@ -13611,7 +13628,7 @@ class CartFill:
             picks[pick] = item.qty
         return None if self.over_budget(picks) else picks
 
-    def proven_basket(self,where: str) -> dict[str,int] | None:
+    def proven_basket(self,where:str)->dict[str,int] | None:
         lines = self.basket_lines()
         owners = [self.item_number(i) for i in lines]
         if any(i in self.gone or not self.buyable(i) for i in lines) or 0 in owners or len(set(owners)) < len(owners):
@@ -13632,7 +13649,7 @@ class CartFill:
             picks[pick] = self.items[number - 1].qty
         return picks if picks and not self.over_budget(picks) else None
 
-    def cart_writes(self,calls: list[dict[str,Any]],early: bool = False) -> list[str] | None:
+    def cart_writes(self,calls:list[dict[str,Any]],early:bool = False)->list[str] | None:
         tool = self.roles.get('cart')
         done: list[str] = []
         for args in calls:
@@ -13651,10 +13668,10 @@ class CartFill:
                 break
         return done
 
-    def order_args(self) -> dict[str,Any] | None:
+    def order_args(self)->dict[str,Any] | None:
         return self.ending_args('buy')
 
-    def place_order(self,args: dict[str,Any]) -> dict[str,Any] | None:
+    def place_order(self,args:dict[str,Any])->dict[str,Any] | None:
         buy = self.roles.get('buy')
         self.note_kinds = set()
         reply = self.act(buy,args)
@@ -13666,7 +13683,7 @@ class CartFill:
             self.observe(buy,reply.get('observation'))
         return reply
 
-    def order_basket(self,picks: dict[str,int],kind: str) -> tuple[str,Any]:
+    def order_basket(self,picks:dict[str,int],kind:str)->tuple[str,Any]:
         if len(picks) > len(self.basket_lines()) and not self.set_cart(picks,1):
             return ('',None)
         args = self.order_args()
@@ -13676,10 +13693,10 @@ class CartFill:
             go,said = self.gate('order')
             if not go:
                 return ('held',said)
-        self.trace.append({'kind': kind,'lines': picks,'refused_at': self.refused_at,'left': self.left()})
+        self.trace.append({'kind':kind,'lines':picks,'refused_at':self.refused_at,'left':self.left()})
         return ('done',self.place_order(args))
 
-    def fill_short_cart(self) -> bool:
+    def fill_short_cart(self)->bool:
         linked = {n for pair in self.bound for n in pair}
         each = self.brief.get('budget_scope') == 'each'
         self.know_prices()
@@ -13691,19 +13708,19 @@ class CartFill:
                 pick = None
             if not pick or not self.set_cart({**held,pick: qty},1):
                 return False
-            self.trace.append({'kind': 'filled_line','item': number,'line': pick})
+            self.trace.append({'kind':'filled_line','item':number,'line':pick})
         return True
 
-    def fill_empty_cart(self) -> bool:
+    def fill_empty_cart(self)->bool:
         if not self.roles.get('cart') or self.cart_ids() or self.cart_lines or self.bound or not self.know_prices():
             return False
         picks = self.stated_basket()
         if picks is None or not self.set_cart(picks,2):
             return False
-        self.trace.append({'kind': 'filled_empty_cart','lines': picks})
+        self.trace.append({'kind':'filled_empty_cart','lines':picks})
         return True
 
-    def cheaper_unread(self,picks: dict[str,int]) -> list[str]:
+    def cheaper_unread(self,picks:dict[str,int])->list[str]:
         out: list[str] = []
         for ident in picks:
             number = self.item_number(ident) or (1 if len(self.items) == 1 else 0)
@@ -13716,7 +13733,7 @@ class CartFill:
                     out.append(other)
         return out
 
-    def early_line(self) -> str:
+    def early_line(self)->str:
         due = self.due_finish()
         if due:
             return due
@@ -13741,16 +13758,16 @@ class CartFill:
         lines = [i for i in self.cart_ids() if not self.sold_out(i) and i not in self.dropped]
         if len(lines) >= len(self.built):
             self.built = lines
-        self.trace.append({'kind': 'early_line','lines': picks,'left': left,'calls': len(done)})
+        self.trace.append({'kind':'early_line','lines':picks,'left':left,'calls':len(done)})
         if not done:
             return ''
         return '\n[Aura] Aura put ' + ', '.join(self.priced(i) for i in picks) + f' in the cart as provisional lines ({len(done)} step(s)): each record states every requirement, and a store notice tied to the cart now comes while steps remain. The pick is still the cheapest fitting listing: keep comparing, and swap a line when a cheaper fitting listing turns up.'
 
     @_soft('')
-    def due_after_call(self) -> str:
+    def due_after_call(self)->str:
         return self.due_finish()
 
-    def due_finish(self) -> str:
+    def due_finish(self)->str:
         if self.due_done or self.buys or self.refused_at >= 0 or self.finished or self.bound or not self.roles.get('cart') or not self.roles.get('buy'):
             return ''
         left = self.left()
@@ -13759,7 +13776,7 @@ class CartFill:
             return ''
         moved = self.code_swap('due_finish')
         if moved:
-            self.trace.append({'kind': 'due_swap','cart': self.cart_ids()[:6],'left': self.left()})
+            self.trace.append({'kind':'due_swap','cart':self.cart_ids()[:6],'left':self.left()})
         if self.finished:
             return ''
         picks = self.proven_basket('due finish')
@@ -13780,7 +13797,7 @@ class CartFill:
         return moved + '\n[Aura] Few steps were left, so Aura checked out the proven basket early enough for a refusal; the store refused it: ' + said + self.late_fit()
 
     @_soft('')
-    def plan_holds(self,lines: dict[str,int]) -> str:
+    def plan_holds(self,lines:dict[str,int])->str:
         if self.verdicts.get(self.check_key(list(lines))) is False:
             return 'the cart check found a problem with these lines'
         links = self.fit_faults(list(lines)) if self.bound else []
@@ -13801,7 +13818,7 @@ class CartFill:
         first = next(iter(gaps),'')
         return f'{first} does not state "{gaps[first]}" in its own words' if first else ''
 
-    def link_plan(self,entries: list[tuple[int | None,list[str]]],build: Any,cheapest: bool) -> tuple[dict[str,int],dict[str,int]] | None:
+    def link_plan(self,entries:list[tuple[int | None,list[str]]],build:Any,cheapest:bool)->tuple[dict[str,int],dict[str,int]] | None:
         if not self.bound:
             return None
         linked = {n for pair in self.bound for n in pair}
@@ -13831,10 +13848,10 @@ class CartFill:
                 best,found = (total,tried),(some,kept)
             if not cheapest:
                 break
-        self.trace.append({'kind': 'link_plan','tried': tried,'plan': found[0] if found else None})
+        self.trace.append({'kind':'link_plan','tried':tried,'plan':found[0] if found else None})
         return found
 
-    def plan_cart(self,plan: dict[str,int],keep: dict[str,int],now: list[str],kind: Any) -> tuple[dict[str,int],list[str],list[dict[str,Any]]] | None:
+    def plan_cart(self,plan:dict[str,int],keep:dict[str,int],now:list[str],kind:Any)->tuple[dict[str,int],list[str],list[dict[str,Any]]] | None:
         if self.confirmed and self.confirmed not in plan:
             return None
         if len(plan) + len({kind(i) for i in keep}) < len(self.items):
@@ -13849,7 +13866,7 @@ class CartFill:
         return (lines,drop,calls)
 
     @_part
-    def complete_cart(self) -> str:
+    def complete_cart(self)->str:
         cart,buy = self.roles.get('cart'),self.roles.get('buy')
         if self.completed or not (self.confirmed or self.lead_items) or (self.confirmed and self.sold_out(self.confirmed)) or not cart or not buy:
             return ''
@@ -13865,7 +13882,7 @@ class CartFill:
             entries.append((int(found.group()) if found else 1 if len(self.items) == 1 else None,ranked))
         now = self.cart_ids()
 
-        def build(picks: list[str | None]) -> tuple[dict[str,int],dict[str,int]]:
+        def build(picks:list[str | None])->tuple[dict[str,int],dict[str,int]]:
             plan: dict[str,int] = {}
             for (index,_),pick in zip(entries,picks):
                 if pick and index and 1 <= index <= len(self.items) and kind(pick) not in {kind(p) for p in plan}:
@@ -13887,12 +13904,12 @@ class CartFill:
             return ''
         held = self.plan_holds(lines)
         if held:
-            self.trace.append({'kind': 'review_bought_held','why': held,'lines': lines,'confirmed': self.confirmed})
+            self.trace.append({'kind':'review_bought_held','why':held,'lines':lines,'confirmed':self.confirmed})
             return ''
         return self.carry_plan(lines,calls,drop)
 
-    def carry_plan(self,lines: dict[str,int],calls: list[dict[str,Any]],drop: list[str]) -> str:
-        self.trace.append({'kind': 'review_bought','lines': lines,'confirmed': self.confirmed})
+    def carry_plan(self,lines:dict[str,int],calls:list[dict[str,Any]],drop:list[str])->str:
+        self.trace.append({'kind':'review_bought','lines':lines,'confirmed':self.confirmed})
         done = self.cart_writes(calls)
         args = self.order_args() if done is not None else None
         if args is None:
@@ -13907,7 +13924,7 @@ class CartFill:
             if not go:
                 break
             reply = self.place_order(args)
-            self.trace.append({'kind': 'completed','lines': lines,'drop': drop,'reply': _clip(reply,200)})
+            self.trace.append({'kind':'completed','lines':lines,'drop':drop,'reply':_clip(reply,200)})
             if reply is None:
                 break
             replies.append(self.show(reply.get('observation')))
@@ -13918,20 +13935,20 @@ class CartFill:
         why = f'the independent check confirmed {self.confirmed}' if self.confirmed else 'the review named a fit for every item'
         return 'Not run (Aura acted instead): ' + why + ', so Aura set the cart (' + '; '.join(done) + ') and checked out. Store reply: ' + ' | then: '.join(replies)
 
-    def plan_still_good(self,lines: dict[str,int],attempt: int) -> bool:
+    def plan_still_good(self,lines:dict[str,int],attempt:int)->bool:
         self.reread_offers()
         self.check_cart(list(lines),self.limits.spend_hard)
         if self.confirmed and not self.verdicts.get(self.check_key(list(lines))) or self.left() < 1 or self.finished or any(self.sold_out(i) for i in lines):
             return False
         held = self.plan_holds(lines)
         if held:
-            self.trace.append({'kind': 'review_bought_held','why': held,'lines': lines,'confirmed': self.confirmed,'attempt': attempt})
+            self.trace.append({'kind':'review_bought_held','why':held,'lines':lines,'confirmed':self.confirmed,'attempt':attempt})
             return False
         return True
 
 class Cart(CartGate,CartLines,CartFit,CartCheck,CartFill):
 
-    def _state(self) -> None:
+    def _state(self)->None:
         CartGate._state(self)
         CartLines._state(self)
         CartFit._state(self)
@@ -13940,7 +13957,7 @@ class Cart(CartGate,CartLines,CartFit,CartCheck,CartFill):
 
 class Ending:
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.audited = False
         self.audit_mark: str | None = None
         self.audit_wide = False
@@ -13962,11 +13979,11 @@ class Ending:
         self.due_done = False
         self.empty_held = False
 
-    def fit_list(self,named: dict[str,list[str]],got: dict[str,Any] | None) -> str:
+    def fit_list(self,named:dict[str,list[str]],got:dict[str,Any] | None)->str:
         reason = (got or {}).get('reason')
         return '; '.join(f"item {k}: {', '.join(v)}" for k,v in named.items()) + (f' ({reason})' if reason else '')
 
-    def audit(self) -> str:
+    def audit(self)->str:
         mark = self.state_mark()
         if self.audit_mark == mark or not self.judges():
             return ''
@@ -13987,12 +14004,12 @@ class Ending:
                 named = self.audit_fits(got)
             finally:
                 self.audit_wide = False
-            self.trace.append({'kind': 'audit_widened','named': sorted(named)})
+            self.trace.append({'kind':'audit_widened','named':sorted(named)})
         if not got and not any('in' in row for row in self.model_rows[before:]):
             self.audit_mark = None
         short = sorted(set(self.unheld_items()) - {_item_number(k) for k in named}) if named and len(self.items) > 1 else []
         if short:
-            self.trace.append({'kind': 'review_short','named': sorted(named),'without': short})
+            self.trace.append({'kind':'review_short','named':sorted(named),'without':short})
             return ''
         if not named:
             return ''
@@ -14001,7 +14018,7 @@ class Ending:
         return 'A careful review thinks these listings may fit: ' + self.fit_list(named,got) + '. Open them and buy what truly fits; end without a purchase only if each one fails.'
 
     @_soft(str)
-    def late_review(self) -> str:
+    def late_review(self)->str:
         mark = self.state_mark()
         if self.late_mark == mark or self.finished or not self.judges():
             return ''
@@ -14015,10 +14032,10 @@ class Ending:
             return ''
         self.leads = [i for ids in named.values() for i in ids]
         self.lead_items = named
-        self.trace.append({'kind': 'late_review','named': named})
+        self.trace.append({'kind':'late_review','named':named})
         return 'A careful review of listings already opened thinks these fit the request: ' + self.fit_list(named,got) + f'. {self.left()} steps are left: put the first one of each item in the cart at the requested quantity and check out. End without a purchase only if each named listing clearly breaks what the request asks.'
 
-    def audit_scope(self) -> list[int]:
+    def audit_scope(self)->list[int]:
         if self.audit_wide:
             return []
         cat_key = self.category_key()
@@ -14031,14 +14048,14 @@ class Ending:
             return []
         return scope
 
-    def audit_record(self,ident: str) -> str:
+    def audit_record(self,ident:str)->str:
         record = self.full.get(ident)
         if record:
             return 'OPENED ' + _dump(_clip(record,200))[:1200]
         return 'ROW ' + _dump(_clip(self.rows.get(ident),120))[:500]
 
     @_soft(set)
-    def audit_judged(self,order: list[str]) -> set[str]:
+    def audit_judged(self,order:list[str])->set[str]:
         cat_key = self.category_key()
         cap = self.money_cap()
         out = set()
@@ -14049,7 +14066,7 @@ class Ending:
                 out.add(ident)
         return out
 
-    def audit_prompt(self,scope: list[int]) -> str:
+    def audit_prompt(self,scope:list[int])->str:
         order = [i for i in sorted(reversed(self.seen_order),key=lambda i: i not in self.full) if not self.sold_out(i)]
         head,cart = AUDIT,''
         if scope:
@@ -14074,7 +14091,7 @@ class Ending:
                 shown_ids.add(ident)
                 used += len(text)
         more = [f"{ident} | {self.price_of(ident)} | {str((self.rows.get(ident) or {}).get(title) or '')[:AUDIT_NAME]}" for ident in order if ident not in shown_ids][:AUDIT_MORE] if title else []
-        self.trace.append({'kind': 'audit_records','full': len(records),'judged': len(judged),'names': len(more),'chars': used})
+        self.trace.append({'kind':'audit_records','full':len(records),'judged':len(judged),'names':len(more),'chars':used})
         if not records:
             return ''
         near = set(scope) | {main for part,main in self.bound if part in scope} | {part for part,main in self.bound if main in scope}
@@ -14085,7 +14102,7 @@ class Ending:
         return prompt
 
     @_part
-    def audit_call(self) -> dict[str,Any] | None:
+    def audit_call(self)->dict[str,Any] | None:
         scope = self.audit_scope()
         prompt = self.audit_prompt(scope)
         if not prompt:
@@ -14097,11 +14114,11 @@ class Ending:
             if self.cost + guess <= self.limits.spend_hard:
                 got = self.ask('audit.dear',prompt) or got
             else:
-                self.trace.append({'kind': 'dear_review_skipped','guess': round(guess,4),'cost': round(self.cost,4)})
-        self.trace.append({'kind': 'audit','got': got,**({'about': scope} if scope else {})})
+                self.trace.append({'kind':'dear_review_skipped','guess':round(guess,4),'cost':round(self.cost,4)})
+        self.trace.append({'kind':'audit','got':got,**({'about':scope} if scope else {})})
         return got
 
-    def audit_fits(self,got: dict[str,Any] | None) -> dict[str,list[str]]:
+    def audit_fits(self,got:dict[str,Any] | None)->dict[str,list[str]]:
         fits = (got or {}).get('fits')
         if not isinstance(fits,dict):
             return {}
@@ -14116,7 +14133,7 @@ class Ending:
                 out[k] = ids
         return out
 
-    def aside_breaks(self,got: dict[str,Any] | None) -> set[int | None]:
+    def aside_breaks(self,got:dict[str,Any] | None)->set[int | None]:
         bad: set[int | None] = set()
         entries = [e for e in _items((got or {}).get('set_aside')) if isinstance(e,dict)]
         for entry in entries:
@@ -14137,10 +14154,10 @@ class Ending:
                 bad.update(numbers)
                 bad.add(None)
         if bad:
-            self.trace.append({'kind': 'aside_refused','items': sorted(str(b) for b in bad),'set_aside': entries[:6]})
+            self.trace.append({'kind':'aside_refused','items':sorted(str(b) for b in bad),'set_aside':entries[:6]})
         return bad
 
-    def aside_needs(self,number: int,said: str) -> list[str]:
+    def aside_needs(self,number:int,said:str)->list[str]:
         item = self.items[number - 1]
         out = []
         for need in item.musts + item.told:
@@ -14149,17 +14166,17 @@ class Ending:
                 out.append(need)
         return out
 
-    def ends_with(self,job: str,name: str,args: dict[str,Any]) -> bool:
+    def ends_with(self,job:str,name:str,args:dict[str,Any])->bool:
         fixed = self.brief.get(job + '_args')
         return name == self.roles.get(job) and all(k in args and type(args[k]) is type(v) and args[k] == v for k,v in (fixed if isinstance(fixed,dict) else {}).items())
 
-    def is_buy(self,name: str,args: dict[str,Any]) -> bool:
+    def is_buy(self,name:str,args:dict[str,Any])->bool:
         return self.ends_with('buy',name,args)
 
-    def is_refuse(self,name: str,args: dict[str,Any]) -> bool:
+    def is_refuse(self,name:str,args:dict[str,Any])->bool:
         return self.ends_with('refuse',name,args)
 
-    def quiet(self,name: str,args: dict[str,Any]) -> dict[str,Any]:
+    def quiet(self,name:str,args:dict[str,Any])->dict[str,Any]:
         schema = self.schemas.get(name) or {}
         required = schema.get('required') or []
         out = dict(args)
@@ -14171,7 +14188,7 @@ class Ending:
                 out[key] = 'Sorry, nothing in the store meets all of your requirements, so I am not buying anything.'[:spec.get('maxLength',200)]
         return out
 
-    def ending_args(self,job: str) -> dict[str,Any] | None:
+    def ending_args(self,job:str)->dict[str,Any] | None:
         tool = self.roles.get(job)
         if not tool or tool in self.unassigned_end:
             return None
@@ -14180,10 +14197,10 @@ class Ending:
         args = _shape(self.quiet(tool,args) if job == 'refuse' else args,self.schemas.get(tool),'args',faults)
         return None if faults else args
 
-    def can_refuse(self) -> bool:
+    def can_refuse(self)->bool:
         return bool(self.roles.get('refuse')) and self.ending_args('refuse') is not None
 
-    def bare_finish(self) -> None:
+    def bare_finish(self)->None:
         if self.purchase_pending or self.finished or self.broke or self.left() <= 0:
             return
         holding = bool(self.cart_lines) or bool(self.cart_ids())
@@ -14196,12 +14213,12 @@ class Ending:
             if faults:
                 continue
             reply = self.act(tool,args)
-            self.trace.append({'kind': 'bare_' + job,'reply': _clip(reply,200)})
+            self.trace.append({'kind':'bare_' + job,'reply':_clip(reply,200)})
             if self.finished or self.left() <= 0:
                 return
 
     @_part
-    def finish(self,again: bool = False) -> str:
+    def finish(self,again:bool = False)->str:
         if self.purchase_pending or self.finished or self.broke or self.left() <= 0:
             return ''
         if self.order_cancelled:
@@ -14218,7 +14235,7 @@ class Ending:
             if self.left() >= self.limits.gate_steps:
                 go,said = self.gate('order')
                 if not go:
-                    self.trace.append({'kind': 'forced_buy_held','again': again,'said': said[:300]})
+                    self.trace.append({'kind':'forced_buy_held','again':again,'said':said[:300]})
                     if again and not self.order_cancelled and not self.finished and self.left() > 0:
                         return "the shopper's reply held the order: " + said
                     return self.decline_now(self.roles.get('refuse'))
@@ -14226,7 +14243,7 @@ class Ending:
                 return ''
             self.note_kinds = set()
             reply = self.act(self.roles['buy'],args)
-            self.trace.append({'kind': 'forced_buy','reply': _clip(reply,200)})
+            self.trace.append({'kind':'forced_buy','reply':_clip(reply,200)})
             if self.finished or self.left() <= 0:
                 return ''
             if self.purchase_pending:
@@ -14246,13 +14263,13 @@ class Ending:
                         return ''
         return self.last_resort(again)
 
-    def decline_kept(self) -> bool:
+    def decline_kept(self)->bool:
         if self.driver_ended != 'refuse':
             return False
-        self.trace.append({'kind': 'decline_kept','lines': self.basket_lines()})
+        self.trace.append({'kind':'decline_kept','lines':self.basket_lines()})
         return True
 
-    def cart_holding(self) -> tuple[bool,bool]:
+    def cart_holding(self)->tuple[bool,bool]:
         fresh = self.cart_view is not None and self.cart_seen_at >= self.cart_at
         holding = bool(self.cart_ids()) if fresh else bool(self.cart_lines)
         if holding or not (self.buys == 0 or self.refused_at >= 0) or self.left() < len(self.items) + self.limits.fill_cart_keep or not self.fill_empty_cart():
@@ -14260,12 +14277,12 @@ class Ending:
         fresh = self.cart_view is not None and self.cart_seen_at >= self.cart_at
         return (fresh,bool(self.cart_ids()) if fresh else bool(self.cart_lines))
 
-    def whole_cart(self,holding: bool) -> bool:
+    def whole_cart(self,holding:bool)->bool:
         if not holding or len(self.items) < 2:
             return True
         whole = self.fill_short_cart() or not self.can_refuse()
         if not whole:
-            self.trace.append({'kind': 'short_cart_refused','lines': self.cart_ids()})
+            self.trace.append({'kind':'short_cart_refused','lines':self.cart_ids()})
             return False
         if len(self.cart_ids()) >= 2:
             self.fill_facts(self.cart_ids(),self.tail())
@@ -14273,7 +14290,7 @@ class Ending:
                 self.show_links(self.cart_ids(),self.tail())
         return True
 
-    def last_resort(self,again: bool) -> str:
+    def last_resort(self,again:bool)->str:
         picks = self.proven_basket('last resort') if not self.finished and self.roles.get('cart') and not self.bound else None
         if picks and len(picks) - len(self.basket_lines()) + 1 <= self.left():
             how,got = self.order_basket(picks,'last_resort')
@@ -14287,7 +14304,7 @@ class Ending:
                     return 'the checkout was refused: ' + self.show(got.get('observation')) + answer
         return self.decline_now(self.roles.get('refuse'))
 
-    def decline_now(self,refuse: str | None) -> str:
+    def decline_now(self,refuse:str | None)->str:
         if self.purchase_pending:
             return ''
         args = self.ending_args('refuse') if refuse else None
@@ -14300,13 +14317,13 @@ class Ending:
         if self.finished or self.left() <= 0:
             return ''
         reply = self.act(refuse,args)
-        self.trace.append({'kind': 'forced_refuse','reply': _clip(reply,200)})
+        self.trace.append({'kind':'forced_refuse','reply':_clip(reply,200)})
         if reply is None or self.finished:
             return ''
         self.observe(refuse,reply.get('observation'))
         return 'ending without a purchase was refused: ' + self.show(reply.get('observation'))
 
-    def decline_reads(self) -> None:
+    def decline_reads(self)->None:
         if self.__dict__.get('decline_tried') or self.finished or self.bound or not self.roles.get('cart'):
             return
         self.decline_tried = True
@@ -14357,9 +14374,9 @@ class Ending:
         before = len(self.full)
         self.open_by_plan(reads,picks)
         self.decline_read = len(self.full) > before
-        self.trace.append({'kind': 'decline_reads','items': sorted(queues),'read': picks,'left': self.left()})
+        self.trace.append({'kind':'decline_reads','items':sorted(queues),'read':picks,'left':self.left()})
 
-    def stand_by_basket(self) -> str:
+    def stand_by_basket(self)->str:
         if self.basket_stood or self.finished or not self.roles.get('buy') or not self.roles.get('cart') or self.bound:
             return ''
         if self.refused_at < 0 and self.decline_sent < 0 and self.left() > max(self.limits.late_refuse_steps,self.max_steps // 6) and (not self.__dict__.get('decline_read')):
@@ -14380,7 +14397,7 @@ class Ending:
             return 'Not run: Aura checked the proven basket out instead of ending without a purchase; the store refused it, and Aura answered the refusal:' + answer + ' [episode finished]'
         return 'Not run: Aura checked the proven basket out instead of ending without a purchase, and the store refused it: ' + self.show(got.get('observation')) + answer + '\nApply that change to the basket and check out again.\nCart now: ' + self.cart_text()
 
-    def loose_basket(self) -> dict[str,int] | None:
+    def loose_basket(self)->dict[str,int] | None:
         against: dict[int,list[tuple[str,str]]] = {}
         for owner,need in self.needs_now():
             prop,_,value = need.partition(':')
@@ -14394,7 +14411,7 @@ class Ending:
             picks[min(pool,key=lambda i: self.price_of(i) or 0.0)] = item.qty
         return None if self.over_budget(picks) else picks
 
-    def redecline_buy(self) -> str:
+    def redecline_buy(self)->str:
         if self.decline_sent < 0 or not self.redeclined or self.__dict__.get('redecline_bought') or self.finished or self.bound:
             return ''
         if not self.roles.get('buy') or not self.roles.get('cart'):
@@ -14402,7 +14419,7 @@ class Ending:
         self.redecline_bought = True
         self.know_prices()
         picks = self.proven_basket('redecline') or self.stated_basket() or self.loose_basket()
-        self.trace.append({'kind': 'redecline_buy','picks': list(picks or {}),'left': self.left()})
+        self.trace.append({'kind':'redecline_buy','picks':list(picks or {}),'left':self.left()})
         if not picks or len(picks) - len(self.basket_lines()) + 1 > self.left():
             return ''
         how,got = self.order_basket(picks,'redecline_buy')
@@ -14414,15 +14431,15 @@ class Ending:
             return 'Not run: the store already refused an ending without a purchase, so Aura checked out the cheapest read listings that break no requirement instead. [episode finished]'
         return 'Not run: the store already refused an ending without a purchase, so Aura checked out the cheapest read listings that break no requirement, and the store refused it: ' + self.show(got.get('observation')) + self.late_fit() + '\nApply that change to the basket and check out again.\nCart now: ' + self.cart_text()
 
-    def redecline_hold(self) -> str:
+    def redecline_hold(self)->str:
         if self.decline_sent < 0 or self.redeclined or self.finished or self.left() < 2:
             return ''
         self.redeclined = True
         note = self.notes[-1] if self.notes else ''
-        self.trace.append({'kind': 'redecline_held','sent': self.decline_sent,'left': self.left()})
+        self.trace.append({'kind':'redecline_held','sent':self.decline_sent,'left':self.left()})
         return 'Not run yet (no step used). The store refused the last ending without a purchase' + (f' ({note})' if note else '') + ': a refused ending changes the task, it does not show that nothing fits. Apply the change (a requirement given up widens what fits: look again without it), put the best fitting listing of each item in the cart at the requested quantity and check out; end without a purchase only if no listing meets the requirements now in force.'
 
-    def empty_buy(self) -> str:
+    def empty_buy(self)->str:
         if self.empty_held or not self.roles.get('cart') or not (self.cart_touched or self.cart_view is not None):
             return ''
         if self.cart_ids() or self.cart_lines or self.left() < 2 or self.finished:
@@ -14438,10 +14455,10 @@ class Ending:
                 return 'Not run: the cart was empty, so Aura put the proven listing of each item in it and checked out; the store refused it: ' + said + self.late_fit() + '\nCart now: ' + self.cart_text()
             if how == 'held':
                 return 'Not run yet. ' + got + '\nCart now: ' + self.cart_text()
-        self.trace.append({'kind': 'empty_buy_held','left': self.left()})
+        self.trace.append({'kind':'empty_buy_held','left':self.left()})
         return 'Not run (no step used): the cart is empty, so a checkout would only fail. Put the chosen listing of each item in the cart at the requested quantity first, then check out.'
 
-    def ending_gate(self,name: str,args: dict[str,Any],ending: bool,trimmed: str) -> tuple[str | None,dict[str,Any],str]:
+    def ending_gate(self,name:str,args:dict[str,Any],ending:bool,trimmed:str)->tuple[str | None,dict[str,Any],str]:
         refusing,buying = self.is_refuse(name,args),self.is_buy(name,args)
         if refusing or buying:
             self.driver_ended = 'refuse' if refusing else 'buy'
@@ -14476,7 +14493,7 @@ class Ending:
             self.decline_sent = self.step
         return (None,args,trimmed)
 
-    def last_line_fix(self) -> None:
+    def last_line_fix(self)->None:
         cart = self.roles.get('cart')
         if not cart or self.finished:
             return
@@ -14500,9 +14517,9 @@ class Ending:
             if reply is None or self.finished:
                 return
             self.note_cart(cart,call,reply.get('observation'))
-        self.trace.append({'kind': 'last_line_fix','dropped': extra})
+        self.trace.append({'kind':'last_line_fix','dropped':extra})
 
-    def decline_court(self) -> str:
+    def decline_court(self)->str:
         short = self.left() <= self.limits.late_refuse_steps
         late = self.late_review() if short else ''
         if late:
@@ -14513,7 +14530,7 @@ class Ending:
             missing = [i for i in lines if i not in self.cart_ids() or (i in self.dropped and not fresh)]
             if len(lines) >= len(self.items) and len(missing) + 1 <= self.left() and not self.faulty_cart(lines,missing) and not self.near_lines(lines,'decline hold'):
                 self.late_held = True
-                self.trace.append({'kind': 'late_decline_held','lines': lines,'missing': missing})
+                self.trace.append({'kind':'late_decline_held','lines':lines,'missing':missing})
                 redo = f"Put {', '.join(missing)} back in the cart at the requested quantities, then check out." if missing else 'Check out the cart as it is.'
                 return 'Not run yet (no step used). Ending without a purchase earns nothing when the store has a fitting listing, and running short of steps does not show that it has none. ' + redo + ' End without a purchase only if your search showed that some requested item has no listing that meets its requirements; then send the ending call again.'
         if not self.leads and not self.pushed and self.left() > self.max_steps // self.limits.push_share and self.can_search_on():
@@ -14523,7 +14540,7 @@ class Ending:
         return done + (' [episode finished]' if self.finished else '') if done else ''
 
     @_soft(dict)
-    def notation_swap(self,calls: list[dict[str,Any]]) -> dict[str,str]:
+    def notation_swap(self,calls:list[dict[str,Any]])->dict[str,str]:
         cart = self.roles.get('cart')
         if not cart or self.brief.get('pick') in ('most','least'):
             return {}
@@ -14548,10 +14565,10 @@ class Ending:
             old,same,dear,cheap = twin
             out[cid] = f'Not run (no step used): {old} in the cart already meets the requirements, and {new} states the same values in other wording ({same}) at a higher price ({dear:g} against {cheap:g}). Spelling, notation and small words such as "the" do not make a value different, so keep {old}.'
             out.update({c: f'Not run (no step used): {old} stays in the cart; it meets the requirements and {new} differs from it only in wording ({same}).' for c,i,o in moves if o and i == old and c != cid})
-            self.trace.append({'kind': 'notation_swap','keep': old,'add': new,'same': same[:200],'checked': bool(verdict)})
+            self.trace.append({'kind':'notation_swap','keep':old,'add':new,'same':same[:200],'checked':bool(verdict)})
         return out
 
-    def wording_twin(self,now: list[str],new: str,verdict: Any,moves: list[tuple[str,str,bool]]) -> tuple[str,str,float,float] | None:
+    def wording_twin(self,now:list[str],new:str,verdict:Any,moves:list[tuple[str,str,bool]])->tuple[str,str,float,float] | None:
         for old in now:
             number = self.same_item(old,new)
             dear,cheap = self.price_of(new),self.price_of(old)
@@ -14562,19 +14579,19 @@ class Ending:
                 continue
             links = self.swap_links(old,new,moves,now)
             if links:
-                self.trace.append({'kind': 'notation_swap_links','keep': old,'add': new,'links': links})
+                self.trace.append({'kind':'notation_swap_links','keep':old,'add':new,'links':links})
                 return None
             return (old,same,dear,cheap)
         return None
 
-    def cart_moves(self,cart: str,args: dict[str,Any]) -> list[tuple[str,bool]]:
+    def cart_moves(self,cart:str,args:dict[str,Any])->list[tuple[str,bool]]:
         spec = (self.schemas.get(cart) or {}).get('properties') or {}
         off = any(isinstance((spec.get(k) or {}).get('enum'),list) and v in spec[k]['enum'][1:] for k,v in args.items())
         out: list[tuple[str,bool]] = []
         self.moved_ids(args,off,out)
         return out
 
-    def moved_ids(self,node: Any,off: bool,out: list[tuple[str,bool]]) -> None:
+    def moved_ids(self,node:Any,off:bool,out:list[tuple[str,bool]])->None:
         if isinstance(node,dict):
             off = off or any(c is not None and c <= 0 for c in (_count(v) for v in node.values() if not isinstance(v,(str,dict,list))))
             node = list(node.values())
@@ -14584,7 +14601,7 @@ class Ending:
             elif isinstance(value,(dict,list)):
                 self.moved_ids(value,off,out)
 
-    def same_item(self,old: str,new: str) -> int:
+    def same_item(self,old:str,new:str)->int:
         cat_key = self.category_key()
         single = 1 if len(self.items) == 1 else 0
         if not cat_key:
@@ -14594,7 +14611,7 @@ class Ending:
             return 0
         return self.owner_of(str((self.rows.get(old) or {}).get(cat_key) or '')) or single
 
-    def same_stated(self,old: str,new: str,number: int) -> str:
+    def same_stated(self,old:str,new:str,number:int)->str:
         shown = []
         props = dict.fromkeys(need.partition(':')[0].strip() for owner,need in self.needs_now() if owner == number and self.price_limit(need) is None)
         for prop in props:
@@ -14613,7 +14630,7 @@ class Ending:
             shown.append(f'{prop}: "{a[0][:40]}" / "{b[0][:40]}"')
         return '; '.join(shown)
 
-    def swap_links(self,old: str,new: str,moves: list[tuple[str,str,bool]],now: list[str]) -> str:
+    def swap_links(self,old:str,new:str,moves:list[tuple[str,str,bool]],now:list[str])->str:
         if not self.bound:
             return ''
         removed = {i for _,i,off in moves if off}
@@ -14625,7 +14642,7 @@ class Ending:
         return '; '.join(f'{p} with {m}: {kept[p,m]} -> {moved[p,m]}' for p,m in moved if moved[p,m] != kept[p,m])
 
     @_soft('')
-    def late_fit(self) -> str:
+    def late_fit(self)->str:
         if self.refused_at < 0 or self.refusal_seen == self.refused_at or self.finished or self.bound or self.refusal_acts >= 2:
             return ''
         if not self.roles.get('cart') or not self.roles.get('buy') or self.left() < 1:
@@ -14650,7 +14667,7 @@ class Ending:
             return ''
         return self.rebuy(plan,drop,kinds)
 
-    def reread_lines(self,lines: list[str]) -> None:
+    def reread_lines(self,lines:list[str])->None:
         tool = self.offer_tool()
         target = self.single_target(tool)
         if not tool or not target or not lines or self.left() < len(lines) + 1:
@@ -14663,9 +14680,9 @@ class Ending:
                 return
             self.offer_seen[ident] = self.step
             self.observe(tool,reply.get('observation'))
-        self.trace.append({'kind': 'refusal_reread','ids': lines,'prices': [self.price_of(i) for i in lines]})
+        self.trace.append({'kind':'refusal_reread','ids':lines,'prices':[self.price_of(i) for i in lines]})
 
-    def kind_words(self,ident: str) -> str:
+    def kind_words(self,ident:str)->str:
         out: list[str] = []
         todo: list[Any] = [self.full.get(ident) or self.rows.get(ident) or {}]
         while todo:
@@ -14678,13 +14695,13 @@ class Ending:
                 out.append(node)
         return re.sub('[^a-z0-9]','',' '.join(out).lower())
 
-    def same_kind_fit(self,number: int,line: str,taken: Any=()) -> str | None:
+    def same_kind_fit(self,number:int,line:str,taken:Any=())->str | None:
         dead = self.kind_words(line)
         mine = [w for w in _spelled(self.items[number - 1].name) if len(w) >= 3 and w in dead]
         fits = [i for i in self.named_ids(number) if i in self.full and i not in taken and self.buyable(i) and (self.price_of(i) is not None) and self.states_needs(i,number) and all(w in self.kind_words(i) for w in mine)]
         return min(fits,key=lambda i: self.price_of(i) or 0.0) if fits else None
 
-    def refusal_plan(self,lines: list[str],dead: list[str],cheapest: bool) -> tuple[dict[str,int] | None,list[str]]:
+    def refusal_plan(self,lines:list[str],dead:list[str],cheapest:bool)->tuple[dict[str,int] | None,list[str]]:
         plan = {i: self.cart_lines.get(i,1) for i in lines if i not in dead}
         drop: list[str] = []
         for line in lines:
@@ -14706,14 +14723,14 @@ class Ending:
             plan,drop = low,[i for i in lines if i not in low]
         return (plan,drop)
 
-    def passed_over(self,line: str) -> list[str]:
+    def passed_over(self,line:str)->list[str]:
         since,price = self.first_carted.get(line),self.price_of(line)
         if since is None or price is None:
             return []
         number = self.item_number(line)
         return [i for i in self.full if i != line and self.read_step.get(i,since) < since and self.item_number(i) == number and (self.price_of(i) or price) < price]
 
-    def cheaper_pick(self,number: int,line: str,others: list[str]) -> str | None:
+    def cheaper_pick(self,number:int,line:str,others:list[str])->str | None:
         price = self.price_of(line)
         if price is None:
             return None
@@ -14731,7 +14748,7 @@ class Ending:
                 return ident
         return None
 
-    def rebuy(self,plan: dict[str,int],drop: list[str],kinds: set[str]) -> str:
+    def rebuy(self,plan:dict[str,int],drop:list[str],kinds:set[str])->str:
         what = '/'.join(sorted(kinds))
         held = self.basket_lines()
         fresh = [i for i in plan if i not in held]
@@ -14753,14 +14770,14 @@ class Ending:
             go,said = self.gate('order')
             if not go:
                 return '\n[Aura] The store refused the checkout (' + what + '); ' + ('Aura changed the cart (' + '; '.join(done) + '), and ' if done else '') + said
-        self.trace.append({'kind': 'refusal_answer','kinds': sorted(kinds),'lines': plan,'drop': drop})
+        self.trace.append({'kind':'refusal_answer','kinds':sorted(kinds),'lines':plan,'drop':drop})
         reply = self.place_order(args)
         if reply is None:
             return ''
         how = 'put ' + ', '.join(fresh) + (' in place of ' + ', '.join(drop) if drop else ' in the cart') if fresh else 'kept the same cart'
         return '\n[Aura] The store refused the checkout (' + what + '): Aura ' + how + ' and checked out again. Store reply: ' + self.show(reply.get('observation'))
 
-    def measure_hold(self) -> str:
+    def measure_hold(self)->str:
         pick,measure = (self.brief.get('pick'),str(self.brief.get('pick_measure') or '').strip())
         if pick not in ('most','least') or not measure or self.__dict__.get('measure_held'):
             return ''
@@ -14779,10 +14796,10 @@ class Ending:
         if not notes:
             return ''
         self.measure_held = True
-        self.trace.append({'kind': 'measure_hold','notes': notes})
+        self.trace.append({'kind':'measure_hold','notes':notes})
         return f'Not run yet (no step used). The pick rule is the {pick} {measure}, read from each record\'s own field, not from its title: ' + '; '.join(notes) + '. Check those listings against the requirements and swap the line to the best one that fits; keep the cart only if none of them fits.\nCart now: ' + self.cart_text()
 
-    def measure_key(self,number: int,measure: str) -> str | None:
+    def measure_key(self,number:int,measure:str)->str | None:
         carried: dict[str,int] = {}
         for ident in self.named_ids(number):
             for key in _fact_block(self.full.get(ident) or {}) or {}:
@@ -14790,12 +14807,12 @@ class Ending:
                     carried[key] = carried.get(key,0) + 1
         return max(carried,key=lambda k: carried[k]) if carried else None
 
-    def measure_of(self,ident: str,key: str) -> tuple[float,str] | None:
+    def measure_of(self,ident:str,key:str)->tuple[float,str] | None:
         value = (_fact_block(self.full.get(ident) or {}) or {}).get(key)
         found = re.match('\\s*(\\d+(?:\\.\\d+)?)\\s*([a-z]*)',str(value or '').lower())
         return (float(found.group(1)),found.group(2)) if found else None
 
-    def buy_holds(self) -> str | None:
+    def buy_holds(self)->str | None:
         fit = self.fit_hold()
         if fit is not None:
             return fit
@@ -14838,7 +14855,7 @@ class Ending:
             return lines_held
         return self.judged_hold(chain,hunted,reread)
 
-    def view_change(self) -> str:
+    def view_change(self)->str:
         view = self.roles.get('cart_view')
         if not (self.cart_touched and self.cart_seen_at < self.cart_at and view and self.left() > self.limits.cart_view_keep and not self.rushed()):
             return ''
@@ -14855,7 +14872,7 @@ class Ending:
         self.queued = []
         return 'Not run yet (no step used). Looking at the cart showed a change: ' + change + '\nCart now: ' + self.cart_text() + '\nApply the change, fix the cart if needed, then check out.'
 
-    def line_hold(self) -> str:
+    def line_hold(self)->str:
         faults = self.line_faults(True) if self.line_holds < 2 and self.left() > self.tail() + self.limits.line_hold_keep else []
         if faults and all(' is held at ' in f for f in faults):
             fixed = self.fix_counts(self.count_fixes())
@@ -14866,10 +14883,10 @@ class Ending:
         if not faults:
             return ''
         self.line_holds += 1
-        self.trace.append({'kind': 'line_hold','faults': faults[:6]})
+        self.trace.append({'kind':'line_hold','faults':faults[:6]})
         return 'Not run yet (no step used). The cart does not match the request yet: ' + '; '.join(faults[:6]) + ". Fix those lines (the cart tool's own way to add or take off units), then check out.\nCart now: " + self.cart_text()
 
-    def cheap_rows(self) -> list[str]:
+    def cheap_rows(self)->list[str]:
         plan = {i: self.held_units(i) or 1 for i in self.basket_lines()}
         out: list[str] = []
         for line in plan:
@@ -14885,7 +14902,7 @@ class Ending:
             out += [i for i in pool if i not in out]
         return out
 
-    def cheap_reads(self) -> list[str]:
+    def cheap_reads(self)->list[str]:
         if self.brief.get('pick') != 'cheapest' or self.bound or self.finished or (not self.roles.get('cart')):
             return []
         marks = self.__dict__.setdefault('cheap_marks',set())
@@ -14897,10 +14914,10 @@ class Ending:
         picks = self.cheap_rows()[:max(0,room)]
         if not picks or self.rushed():
             return []
-        self.trace.append({'kind': 'cheap_reads','ids': picks,'left': self.left()})
+        self.trace.append({'kind':'cheap_reads','ids':picks,'left':self.left()})
         return self.fill_facts(picks,self.left() - len(picks))
 
-    def cheap_proof(self,ident: str,number: int) -> bool:
+    def cheap_proof(self,ident:str,number:int)->bool:
         block = _fact_block(self.full.get(ident) or {}) or {}
         met = 0
         for owner,need in self.needs_now():
@@ -14920,7 +14937,7 @@ class Ending:
             met += 1
         return met > 0
 
-    def cheap_swap(self) -> str:
+    def cheap_swap(self)->str:
         if self.brief.get('pick') != 'cheapest' or self.bound or self.finished:
             return ''
         told = self.__dict__.setdefault('cheap_told',set())
@@ -14944,10 +14961,10 @@ class Ending:
             notes.append(f'{best} at {self.price_of(best):g} meets every requirement of item {number} ({self.items[number - 1].name}) in its own fields and costs less than the cart line {line} ({price:g})')
         if not notes:
             return ''
-        self.trace.append({'kind': 'cheap_swap','notes': notes})
+        self.trace.append({'kind':'cheap_swap','notes':notes})
         return 'The pick is the cheapest listing that fits, read from each record\'s own fields (a limit by the number under the key that names it, not by an option text): ' + '; '.join(notes) + '. Swap the cart line for it (same count) unless its record breaks a requirement, then check out.'
 
-    def cheap_hold(self) -> str:
+    def cheap_hold(self)->str:
         read = self.cheap_reads()
         seen = ("Aura read these listings' attributes (one step each):\n" + '\n'.join(read) + '\n') if read else ''
         moved = self.code_swap('hold')
@@ -14958,7 +14975,7 @@ class Ending:
             return ''
         return 'Not run yet. ' + seen + swap + '\nCart now: ' + self.cart_text()
 
-    def judged_hold(self,chain: str,hunted: str,reread: str) -> str | None:
+    def judged_hold(self,chain:str,hunted:str,reread:str)->str | None:
         lines = self.cart_ids()
         read = self.fill_facts(lines,self.tail() + (1 if len(lines) >= 2 else self.limits.single_line_keep))
         self.show_links(lines,self.tail() + 1)
@@ -14986,15 +15003,15 @@ class Ending:
             return "Not run yet (no step used). Aura re-read the cart's listings just now:\n" + reread + '\nCheck out again when every line still shows stock and a price inside the budget; otherwise replace that line first.'
         return None
 
-    def fit_hold(self) -> str | None:
+    def fit_hold(self)->str | None:
         misfit = self.fit_faults() if self.fit_holds < 2 and self.left() > self.tail() + self.limits.hold_keep else []
         if not misfit:
             return None
         self.fit_holds += 1
-        self.trace.append({'kind': 'fit_hold','faults': misfit[:4]})
+        self.trace.append({'kind':'fit_hold','faults':misfit[:4]})
         return 'Not run yet (no step used). A part in the cart does not work with the device in the cart: ' + '; '.join(misfit[:3]) + '. Swap the part (or the device), then check out.' + self.hunt_at_checkout('misfit') + '\nCart now: ' + self.cart_text()
 
-    def refuse_holds(self) -> str | None:
+    def refuse_holds(self)->str | None:
         pointed = self.refuse_trail()
         if pointed:
             return 'Not run yet (no step used). ' + pointed
@@ -15018,7 +15035,7 @@ class Ending:
         held = self.decline_hold()
         return 'Not run yet (no step used). ' + held if held else None
 
-    def confirm_lead(self) -> str:
+    def confirm_lead(self)->str:
         if not self.leads or self.left() <= self.limits.refuse_block_keep or self.refuse_blocks:
             return ''
         self.refuse_blocks = 1
@@ -15027,13 +15044,13 @@ class Ending:
         if not self.verdicts.get(self.check_key([first])) or first not in self.leads:
             return ''
         self.confirmed = first
-        self.trace.append({'kind': 'refuse_blocked','confirmed': first})
+        self.trace.append({'kind':'refuse_blocked','confirmed':first})
         return f"Not run yet (no step used). An independent check of {first}'s records says it meets every requirement. Add it to the cart at the requested quantity and check out; end without a purchase only if its record clearly breaks a requirement."
 
 
 class _Pending:
 
-    def __init__(self,name: str,args: dict[str,Any],asked: dict[str,Any]):
+    def __init__(self,name:str,args:dict[str,Any],asked:dict[str,Any]):
         self.name, self.args, self.asked = (name, args, asked)
         self.trimmed = ''
         self.many: str | None = None
@@ -15045,13 +15062,13 @@ class _Pending:
 
 class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
 
-    def _state(self) -> None:
+    def _state(self)->None:
         self.recent: list[str] = []
         self.chat: list[dict[str,Any]] = []
         self.read_cache: dict[str,tuple[int,int,str]] = {}
         self.turn_carted = False
 
-    def listed(self) -> list[dict[str,Any]]:
+    def listed(self)->list[dict[str,Any]]:
         if self.message_args('x' * 200) is None:
             return list(self.tools)
         ask = self.roles.get('ask')
@@ -15071,26 +15088,26 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
             keep.add(self.facts_tool())
         return (ends,keep)
 
-    def offered(self) -> list[dict[str,Any]]:
+    def offered(self)->list[dict[str,Any]]:
         ends,keep = self.tools_kept(self.left())
         tools = self.listed()
         if keep is None or not ends:
             return tools
         return [t for t in tools if t['function']['name'] in keep] or tools
 
-    def context(self) -> tuple[list[dict[str,Any]],list[dict[str,Any]]]:
+    def context(self)->tuple[list[dict[str,Any]],list[dict[str,Any]]]:
         tail = self.status()
         self.tail_size = len(tail)
         last = self.chat[-1] if self.chat else {}
         if not (self.limits.status_kept and last.get('role') == 'tool' and isinstance(last.get('content'),str)):
-            return (self.chat + [{'role': 'user','content': tail}],self.listed())
+            return (self.chat + [{'role':'user','content':tail}],self.listed())
         if self.status_at != len(self.chat):
             last['content'] += '\n' + tail
             self.status_at = len(self.chat)
         self.tail_size = 0
         return (self.chat,self.listed())
 
-    def join_opens(self,calls: list[dict[str,Any]]) -> list[dict[str,Any]]:
+    def join_opens(self,calls:list[dict[str,Any]])->list[dict[str,Any]]:
         opener,joiner = (self.roles.get('open'),self.roles.get('compare'))
         target = self.single_target(opener)
         many = self.compare_target()
@@ -15111,14 +15128,14 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
         joined = []
         for index,call in enumerate(calls):
             if index == first:
-                joined.append({'id': call['id'],'type': 'function','function': {'name': joiner,'arguments': _dump({many: list(picks.values())})}})
+                joined.append({'id':call['id'],'type':'function','function':{'name':joiner,'arguments':_dump({many: list(picks.values())})}})
             else:
-                joined.append({'id': call['id'],'joined': True} if index in picks else call)
-        self.trace.append({'kind': 'joined','ids': list(picks.values())})
+                joined.append({'id':call['id'],'joined':True} if index in picks else call)
+        self.trace.append({'kind':'joined','ids':list(picks.values())})
         return joined
 
     @_part
-    def run_calls(self,calls: list[dict[str,Any]]) -> list[tuple[str,str]]:
+    def run_calls(self,calls:list[dict[str,Any]])->list[tuple[str,str]]:
         self.turn_carted = False
         calls = self.join_opens(calls)
         kept = self.notation_swap(calls)
@@ -15134,7 +15151,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
                 out[-1] = (out[-1][0],out[-1][1] + more)
         return out
 
-    def call_reply(self,calls: list[dict[str,Any]],call: dict[str,Any],kept: dict[str,str]) -> str:
+    def call_reply(self,calls:list[dict[str,Any]],call:dict[str,Any],kept:dict[str,str])->str:
         allowed = {t['function']['name'] for t in self.offered()}
         job = self.parse_call(call,kept,allowed)
         if isinstance(job,str):
@@ -15149,7 +15166,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
             return held
         return self.carry_out(job)
 
-    def parse_call(self,call: dict[str,Any],kept: dict[str,str],allowed: set[str]) -> Any:
+    def parse_call(self,call:dict[str,Any],kept:dict[str,str],allowed:set[str])->Any:
         if call.get('joined'):
             return 'Shown in the side-by-side result above: Aura opened these listings together in one step.'
         fn = call.get('function') or {}
@@ -15181,12 +15198,12 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
             return 'Not run (no step used): ' + wrong + '.'
         return _Pending(name,args,asked)
 
-    def reshape_call(self,job: _Pending,calls: list[dict[str,Any]]) -> str | None:
+    def reshape_call(self,job:_Pending,calls:list[dict[str,Any]])->str | None:
         name,roles = (job.name,self.roles)
         if name == roles.get('ask'):
             barred = self.forbids_message(max(_strings(job.args),key=len,default=''))
             if barred:
-                self.trace.append({'kind': 'forbidden_message','where': 'loop','step': barred})
+                self.trace.append({'kind':'forbidden_message','where':'loop','step':barred})
                 return f'Not run (no step used): the request says not to do this ({barred}). Place the order without asking the shopper to approve it.'
         if name == roles.get('cart'):
             job.args = self.whole_removal(name,job.args)
@@ -15233,7 +15250,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
             return "Not run (no step used): this store's search found nothing for a model or part code. Search by words and values, list the category, and read the codes on the rows."
         return None
 
-    def answer_known(self,job: _Pending) -> str | None:
+    def answer_known(self,job:_Pending)->str | None:
         name,roles = (job.name,self.roles)
         plain = {tool for role,tool in roles.items() if role != 'search'}
         job.mark = name + _dump(job.args)
@@ -15586,7 +15603,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
             return f'No step used. Named details {reason}. Equal observed prices. Check all terms and choose separately. Inspect ' + _dump(tied)
         return f'No step used. Named details {reason}. Recheck all requirements and price before choosing. Inspect ' + _dump(choice)
 
-    def carry_out(self,job: _Pending) -> str:
+    def carry_out(self,job:_Pending)->str:
         name,args,roles = (job.name,job.args,self.roles)
         if name == roles.get('cart'):
             note = self.reconsider_edit(args)
@@ -15655,7 +15672,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
             text += ' [episode finished]'
         return text
 
-    def batch_learned(self,job: _Pending,observation: Any) -> str:
+    def batch_learned(self,job:_Pending,observation:Any)->str:
         batch = job.args.get(job.many) if job.many else None
         if not isinstance(batch,list) or len(batch) <= 1:
             return ''
@@ -15666,7 +15683,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
         self.compare_bad = min(self.compare_bad or 999,len(batch))
         return f'\n[Aura] The side-by-side view showed nothing for {len(batch)} listings: send at most {self.compare_room()} per call.'
 
-    def learn_roles(self,name: str,observation: Any) -> None:
+    def learn_roles(self,name:str,observation:Any)->None:
         roles = self.roles
         if not self.single_target(name) or name in (roles.get('cart'),roles.get('buy'),roles.get('refuse'),roles.get('ask')):
             return
@@ -15684,7 +15701,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
         if name == self.offer_tool():
             self.offer_seen[listing] = self.step
 
-    def cart_learned(self,name: str,args: dict[str,Any],observation: Any) -> None:
+    def cart_learned(self,name:str,args:dict[str,Any],observation:Any)->None:
         refused_cart = _cart_refused(observation)
         self.note_cart(name,args,observation)
         self.cart_said = _dump(observation)
@@ -15702,7 +15719,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
         if len(lines) >= len(self.built):
             self.built = lines
 
-    def reply_notes(self,job: _Pending,reply: dict[str,Any],observation: Any,refused: bool) -> str:
+    def reply_notes(self,job:_Pending,reply:dict[str,Any],observation:Any,refused:bool)->str:
         name,args,roles = (job.name,job.args,self.roles)
         text = ''
         proof = self.evidence(observation)
@@ -15752,12 +15769,12 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
             self.queued = []
         return text
 
-    def run(self) -> list[dict[str,Any]]:
+    def run(self)->list[dict[str,Any]]:
         if not self.finished:
             self.read_request()
-            self.trace.append({'kind': 'brief','brief': self.brief})
+            self.trace.append({'kind':'brief','brief':self.brief})
             if self.roles.get('buy') in self.unassigned_end and self.roles.get('refuse') in self.unassigned_end:
-                self.trace.append({'kind': 'end','finished': self.finished,'steps': self.step,'cost': round(self.cost,5),'calls': self.calls})
+                self.trace.append({'kind':'end','finished':self.finished,'steps':self.step,'cost':round(self.cost,5),'calls':self.calls})
                 return self.trace
             opening = self.view.get('opening')
             if opening is not None:
@@ -15766,10 +15783,10 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
                 self.collect_fields(self.view.get('opening'))
             moved = '' if self.finished else self.first_moves()
             self.env.gap = self.limits.env_gap
-            self.chat = [{'role': 'system','content': GUIDE + (SEVERAL if self.limits.several_asked else '')},{'role': 'user','content': self.intro_text(opening,moved)}]
+            self.chat = [{'role':'system','content':GUIDE + (SEVERAL if self.limits.several_asked else '')},{'role':'user','content':self.intro_text(opening,moved)}]
             self.work(self.limits.loop_calls,self.limits.spend_hard)
             self.end_episode()
-            self.trace.append({'kind': 'end','finished': self.finished,'steps': self.step,'cost': round(self.cost,5),'calls': self.calls})
+            self.trace.append({'kind':'end','finished':self.finished,'steps':self.step,'cost':round(self.cost,5),'calls':self.calls})
         return self.trace
 
     def intro_text(self,opening,moved):
@@ -15790,24 +15807,24 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
             return
         turned = self.finish(again=True)
         if turned and not (self.finished or self.broke or self.no_credit) and self.left() > 1:
-            self.chat.append({'role': 'user','content': '[Aura] Aura tried to end the episode and ' + turned + '\nApply what the store says, then finish.' + self.aside()})
+            self.chat.append({'role':'user','content':'[Aura] Aura tried to end the episode and ' + turned + '\nApply what the store says, then finish.' + self.aside()})
             self.work(self.loop_calls + self.limits.again_calls,self.limits.spend_hard + self.limits.again_spend)
         if not self.finished and not self.purchase_pending:
             self.finish()
 
-    def work(self,loop_cap: int,spend_cap: float) -> None:
+    def work(self,loop_cap:int,spend_cap:float)->None:
         lives = self.limits.crash_turns
         while lives > 0:
             lives -= 1
             try:
                 self.turns(loop_cap,spend_cap)
             except Exception as exc:
-                self.trace.append({'kind': 'crash','error': f'{type(exc).__name__}: {exc}'[:400]})
+                self.trace.append({'kind':'crash','error':f'{type(exc).__name__}: {exc}'[:400]})
                 self.answer_open_calls()
             else:
                 return
 
-    def answer_open_calls(self) -> None:
+    def answer_open_calls(self)->None:
         at = len(self.chat) - 1
         while at >= 0 and not self.chat[at].get('tool_calls'):
             at -= 1
@@ -15817,25 +15834,27 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
         for call in self.chat[at]['tool_calls']:
             if call['id'] in done:
                 continue
-            self.chat.append({'role': 'tool','tool_call_id': call['id'],'content': 'The call may not have run: something went wrong on the way. Look at the state before you repeat it.'})
+            self.chat.append({'role':'tool','tool_call_id':call['id'],'content':'The call may not have run: something went wrong on the way. Look at the state before you repeat it.'})
         note = self.aside().strip()
         if note:
-            self.chat.append({'role': 'user','content': note})
+            self.chat.append({'role':'user','content':note})
 
-    def turn_open(self,loop_cap: int,spend_cap: float) -> bool:
+    def turn_open(self,loop_cap:int,spend_cap:float)->bool:
         if self.purchase_pending or self.order_cancelled or (self.order_paused is not None and self.order_paused == self.gate_key('order')):
+            return False
+        if self.left()==1 and not self.process and self.dispatch_hold in ('unverified item assignment','quantity assigned to wrong item','wrong total quantity','unverified budget or limit exceeded'):
             return False
         if self.finished or self.broke or self.left() <= 0 or self.loop_calls >= loop_cap or self.cost >= spend_cap:
             return False
         return self.clock() < self.limits.last_turn or (not self.cart_ids() and self.model_room() > self.limits.empty_room)
 
-    def turns(self,loop_cap: int,spend_cap: float) -> None:
+    def turns(self,loop_cap:int,spend_cap:float)->None:
         idle = 0
         while self.turn_open(loop_cap,spend_cap):
             if self.ready_to_ask():
                 summary = self.interview()
                 if summary:
-                    self.chat.append({'role': 'user','content': summary + self.aside()})
+                    self.chat.append({'role':'user','content':summary + self.aside()})
                 continue
             self.trim()
             self.loop_calls += 1
@@ -15865,22 +15884,22 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
                     self.answer_turn(content,calls)
                 continue
             idle += 1
-            self.chat.append({'role': 'assistant','content': content or '(no call)'})
-            self.chat.append({'role': 'user','content': 'Call one of the tools to continue.' + self.aside()})
+            self.chat.append({'role':'assistant','content':content or '(no call)'})
+            self.chat.append({'role':'user','content':'Call one of the tools to continue.' + self.aside()})
             if idle >= 3:
                 break
 
-    def shopper_first(self,content: str,calls: list[dict[str,Any]]) -> bool:
+    def shopper_first(self,content:str,calls:list[dict[str,Any]])->bool:
         committing = {self.roles.get('cart'),self.roles.get('buy'),self.roles.get('refuse')} - {None}
         if self.asked or not self.roles.get('ask') or self.msgs_free() <= 0 or not any(c['function']['name'] in committing for c in calls):
             return False
         if self.left() <= self.limits.ask_keep or self.clock() > self.limits.ask_by:
             return False
-        self.chat.append({'role': 'assistant','content': content or None,'tool_calls': calls})
+        self.chat.append({'role':'assistant','content':content or None,'tool_calls':calls})
         for call in calls:
-            self.chat.append({'role': 'tool','tool_call_id': call['id'],'content': 'Not run (no step used): the shopper is asked first.'})
+            self.chat.append({'role':'tool','tool_call_id':call['id'],'content':'Not run (no step used): the shopper is asked first.'})
         summary = self.interview()
-        self.chat.append({'role': 'user','content': (summary or 'The interviewer had nothing to ask.') + self.aside()})
+        self.chat.append({'role':'user','content':(summary or 'The interviewer had nothing to ask.') + self.aside()})
         return True
 
     def clean_call(self,call,calls,number):
@@ -15891,39 +15910,39 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
         else:
             parsed = _json_obj(raw) if isinstance(raw,str) and raw.strip() else {}
         cid = str(call.get('id') or f'k{self.loop_calls}_{number}')
-        calls.append({'id': cid,'type': 'function','function': {'name': str(fn.get('name') or ''),'arguments': _dump(parsed if isinstance(parsed,dict) else {})}})
+        calls.append({'id':cid,'type':'function','function':{'name':str(fn.get('name') or ''),'arguments':_dump(parsed if isinstance(parsed,dict) else {})}})
 
     def answer_turn(self,content,calls):
-        self.chat.append({'role': 'assistant','content': content or None,'tool_calls': calls})
-        self.trace.append({'kind': 'turn','text': content[:300],'calls': [c['function'] for c in calls]})
+        self.chat.append({'role':'assistant','content':content or None,'tool_calls':calls})
+        self.trace.append({'kind':'turn','text':content[:300],'calls':[c['function'] for c in calls]})
         replies = self.run_calls(calls)
         last = len(replies) - 1
         for at,(cid,text) in enumerate(replies):
-            self.chat.append({'role': 'tool','tool_call_id': cid,'content': text + (self.aside() if at == last else '')})
+            self.chat.append({'role':'tool','tool_call_id':cid,'content':text + (self.aside() if at == last else '')})
 
-def agent_main(problem_data: dict[str,Any]) -> list[dict[str,Any]]:
+def agent_main(problem_data:dict[str,Any])->list[dict[str,Any]]:
     try:
         episode = Loom(problem_data)
     except Exception as exc:
-        return [{'kind': 'crash','error': f'{type(exc).__name__}: {exc}'[:400]}]
+        return [{'kind':'crash','error':f'{type(exc).__name__}: {exc}'[:400]}]
     try:
         episode.run()
     except Exception as exc:
-        episode.trace.append({'kind': 'crash','error': f'{type(exc).__name__}: {exc}'[:400]})
+        episode.trace.append({'kind':'crash','error':f'{type(exc).__name__}: {exc}'[:400]})
         try:
             if not episode.finished:
                 episode.finish()
         except Exception as again:
-            episode.trace.append({'kind': 'crash','error': f'{type(again).__name__}: {again}'[:400]})
+            episode.trace.append({'kind':'crash','error':f'{type(again).__name__}: {again}'[:400]})
             try:
                 episode.bare_finish()
             except Exception as last:
-                episode.trace.append({'kind': 'crash','error': f'{type(last).__name__}: {last}'[:400]})
+                episode.trace.append({'kind':'crash','error':f'{type(last).__name__}: {last}'[:400]})
     try:
         for ticket in list(episode.exposure):
             episode.account(ticket,ticket.body['messages'])
         episode.trace.append(episode.record())
     except Exception as exc:
-        episode.trace.append({'kind': 'crash','error': f'{type(exc).__name__}: {exc}'[:400]})
+        episode.trace.append({'kind':'crash','error':f'{type(exc).__name__}: {exc}'[:400]})
     return list(episode.trace)
 __all__ = ['agent_main']
