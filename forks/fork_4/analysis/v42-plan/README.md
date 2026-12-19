@@ -1,0 +1,25 @@
+# fork_4 v42 evidence guide
+
+December 19, 2026 · [decision](../../update-plan-agent-v42-2026-12-19.md) · [replay](replay.md) · [manifest](out/verified.json) · [frozen v41](../../agent_v41.json)
+
+**The selected experiment is KUFG.** The working source and distribution remain byte-identical to v41. The study spends no model credit and makes no submission. Proposal tests supply a question at the order gate, use the actual controller, message dispatch and simulator, and attempt a purchase only on successful gate exit. A simulated shop may approve an irrelevant question or accept a correct cart after a misleading message. Inspect the sent text as well as the terminal verdict. A suppressed proposal leaves the scripted task unfinished. The independent ownership experiment disables payment.
+
+## Where to start
+
+| Question | Records |
+| --- | --- |
+| What did v41 change and how do we know? | [Physical build](../v41-build/README.md), [ordinary histories](../v41-build/out/integrated-source.json), [direct observations](../v41-build/out/history-source.json) and [fresh tests](../v41-build/out/unseen-source.json) |
+| What remains in each world and task format? | [Coverage](out/coverage.json) joins 540 tasks, 18 families, six race groups and 816 overlapping combinations to the frozen results. [Traces](out/anatomy.json) include 123 unresolved and nine recovered examples. [Earlier swaps](../v40-plan/out/nonempty.json) supply the later counterfactual split. |
+| Why do line assignments disappear? | [Owner selection](out/allocation-base.json), [current trial](out/allocation-KUFG.json), [scoped proof](out/owners-KUFG.json) and [historical comparison](out/fieldmap.json). The read-only intervention never runs a purchase. |
+| Could the controller repair the question? | [v41](out/intent-base.json), [broad rule](out/intent-KB.json), [lost disclosure](out/intent-KQRCSL.json), [precise rewrite](out/intent-KQRSLMZT.json), [injected disagreement](out/extra-KQRSLMZT.json) and [selected veto](out/extra-KUFG.json). The paired cases include rejected groups. |
+| What can a narrow amount check do? | [Supplied proposals](out/intent-KUFG.json), [new product and authority controls](out/challenge-KUFG.json), [wording](out/amounts-KUFG.json), [number forms](out/formats-KUFG.json), [one to three lines](out/mixed-KUFG.json) and [task order](out/reordered-KUFG.json). Each stem has a `-base` control apart from the order check, which compares the complete challenge map. |
+| What else could change? | [History pairs](out/history-KUFG.json), [nine panels](out/continuity-KUFG.json), [archived inputs](out/receipts-KUFG.json), [job identities](out/jobs-KUFG.json), [34 inherited comparisons and 11 controls](out/controls-KUFG.json), [changed fingerprint pairs](out/deltas.json) and [discarded alternatives](out/discarded.json) |
+| Is the exact trial buildable? | [Sizes and hashes](out/capacity.json), [origin](out/origin-KUFG.json) and [public comparison](out/scan-KUFG.json). All temporary copies were outside the working program. |
+
+## Reading the experiments
+
+K and KT vary only continued-line spacing. B broadens authority and N changes the shared price parser. Q adds an initial outbound check and T tightens a numeric trigger in the Q series. R rewrites a question with quantity and price, C shortens it, S checks the view and L requires sequence agreement. M changes the confirmation key and Z adjusts how the quantity is introduced. U tests explicit amounts and units without rewriting the question. F interprets numeric presentation and G tests additional clauses. Each name denotes the exact source in [the generator](replay.md#L437). Only the ordered K, U, F, G composition is selected.
+
+In `jobs`, a row with `reviewed` retains the original expected digest as well as the measured one. The initial strict comparison reported differences. For every such family the replay recomputes both maps, verifies the historical digest and enforces a closed list of permitted field changes. The selected trial has 32 changed observations in four overlapping families. Each removed an incorrect pre-order message and one scripted model request. The 42 and 60 changes in the internal confirmation diagnostic belong to rejected trials only. No historical fixture or expected result was edited. Resource timings, public peer counts and other-fork metadata can vary on regeneration. Preserve the committed observations for the comparison.
+
+Preliminary trials ran against the committed v41 source while the second public gate was being computed. Some inherited readers require a frozen path. They were rerun after it existed. The final generator reconstructs all 24 temporary alternatives from the archive and confirms the same byte identities. The frozen v41 traces and the v41 control questions were repeated after the freeze. [Replay instructions](replay.md) separate verification of saved evidence from full regeneration. Use a clean workspace for regeneration so that no raw historical evidence is overwritten.

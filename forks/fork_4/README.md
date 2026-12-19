@@ -587,3 +587,7 @@ The [v41 plan](update-plan-agent-v41-2026-12-19.md) and [physical comparisons](a
 ## December 19 · v41 freeze
 
 The [version record](agent_v41.json) pins build `26adf6ab5a26817e8d2fe07e8c7af701dbf205c5`. The [second gate](dist/gate-v41.json) passed against 459 peers. SHA-256 `c5e4652feb69a7b55fb4fada896be8bf7b153e6bb9f2ab02360ddf039dc3671a` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
+
+## December 19 · v42 plan
+
+The [v42 decision](update-plan-agent-v42-2026-12-19.md) selects KUFG for implementation in a later update. The [v41 traces](analysis/v42-plan/out/anatomy.json) distinguish 80 replacements, 20 equal-cart misses, ten incomplete assignments, seven empty-cart misses and six unfinished paths. The selected [disposable study](analysis/v42-plan/README.md) keeps the 417 correct results out of 540 and checks explicit permission amounts at dispatch. In [38 histories with one to three lines](analysis/v42-plan/out/mixed-KUFG.json), it keeps 76 correct messages and stops 76 inconsistent ones. The proposed approval rewrite was rejected after [independent contradictions](analysis/v42-plan/out/extra-KQRSLMZT.json). See [scope and rollback](update-plan-agent-v42-2026-12-19.md), [replay](analysis/v42-plan/replay.md) and [manifest](analysis/v42-plan/out/verified.json). The working and frozen version remains v41. No paid run or submission. Release remains on hold.
