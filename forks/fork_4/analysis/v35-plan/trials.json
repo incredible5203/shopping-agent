@@ -1,0 +1,82 @@
+{
+  "A": [
+    [
+      "      for (n,k),v in self.revised_fields.items():\n        if n in matches and row.get(k)!=v:\n          matches.remove(n)",
+      "      for (owner,k),v in self.revised_fields.items():\n        if owner in matches and row.get(k)!=v:\n          matches.remove(owner)"
+    ]
+  ],
+  "F": [
+    [
+      "        n -= moved\n    return True\n\n  def swap_room",
+      "        n -= moved\n    return not any(need)\n\n  def swap_room"
+    ]
+  ],
+  "N": [
+    [
+      "      for (n,k),v in self.revised_fields.items():\n        if n in matches and row.get(k)!=v:\n          matches.remove(n)",
+      ""
+    ]
+  ],
+  "T": [
+    [
+      "    held=[{} for _ in need]\n    def place",
+      "    if self.revised_fields:return True\n    held=[{} for _ in need]\n    def place"
+    ]
+  ],
+  "D": [
+    [
+      "      for (n,k),v in self.revised_fields.items():\n        if n in matches and row.get(k)!=v:\n          matches.remove(n)",
+      "      for (owner,k),v in self.revised_fields.items():\n        if owner in matches and row.get(k)!=v:\n          matches.remove(owner)"
+    ],
+    [
+      "    held=[{} for _ in need]\n    def place(i,n,seen):\n      for j in available[i][0]:\n        if j in seen:\n          continue\n        seen.add(j)\n        if need[j]:\n          take=min(need[j],n)\n          need[j] -= take\n        else:\n          for k,v in held[j].items():\n            take=v and place(k,min(n,v),seen)\n            if take:\n              held[j][k]-=take\n              break\n          else:\n            continue\n        held[j][i]=held[j].get(i,0)+take\n        return take\n      return 0\n    for i,(_,n) in enumerate(available):\n      while n:\n        moved=place(i,n,set())\n        if not moved:\n          return False\n        n -= moved\n    return True",
+      "    def fits(need,units):\n      held=[{} for _ in need]\n      def place(i,n,seen):\n        for j in available[i][0]:\n          if j in seen:\n            continue\n          seen.add(j)\n          if need[j]:\n            take=min(need[j],n)\n            need[j] -= take\n          else:\n            for k,v in held[j].items():\n              take=v and place(k,min(n,v),seen)\n              if take:\n                held[j][k]-=take\n                break\n            else:\n              continue\n          held[j][i]=held[j].get(i,0)+take\n          return take\n        return 0\n      for i,n in enumerate(units):\n        while n:\n          moved=place(i,n,set())\n          if not moved:\n            return False\n          n -= moved\n      return True\n    if self.revised_fields:\n      last=next(reversed(self.revised_fields))[0]\n      if not fits(need[:],[last]*len(available)):return False\n    return fits(need,[n for _,n in available])"
+    ]
+  ],
+  "S": [
+    [
+      "    held=[{} for _ in need]",
+      "    if self.revised_fields and len(need)>1:\n      capacity=[0]*len(need)\n      for qty,(owners,_) in zip(self.cart_lines.values(),available):\n        for j in owners:capacity[j]+=qty\n      if any(x<y for x,y in zip(capacity,need)):return False\n    held=[{} for _ in need]"
+    ]
+  ],
+  "C": [
+    [
+      "current and row is obs and self.named_rows.get(ident)==(cat,terms[cat][1])",
+      "current and row is obs and (ident not in self.named_rows or self.named_rows[ident]==(cat,terms[cat][1]))"
+    ]
+  ],
+  "J": [
+    [
+      "      for (n,k),v in self.revised_fields.items():\n        if n in matches and row.get(k)!=v:\n          matches.remove(n)",
+      "      for (owner,k),v in self.revised_fields.items():\n        if owner in matches and row.get(k)!=v:\n          matches.remove(owner)"
+    ],
+    [
+      "    held=[{} for _ in need]\n    def place(i,n,seen):\n      for j in available[i][0]:\n        if j in seen:\n          continue\n        seen.add(j)\n        if need[j]:\n          take=min(need[j],n)\n          need[j] -= take\n        else:\n          for k,v in held[j].items():\n            take=v and place(k,min(n,v),seen)\n            if take:\n              held[j][k]-=take\n              break\n          else:\n            continue\n        held[j][i]=held[j].get(i,0)+take\n        return take\n      return 0\n    for i,(_,n) in enumerate(available):\n      while n:\n        moved=place(i,n,set())\n        if not moved:\n          return False\n        n -= moved\n    return True",
+      "    def fits(need,units):\n      held=[{} for _ in need]\n      def place(i,n,seen):\n        for j in available[i][0]:\n          if j in seen:\n            continue\n          seen.add(j)\n          if need[j]:\n            take=min(need[j],n)\n            need[j] -= take\n          else:\n            for k,v in held[j].items():\n              take=v and place(k,min(n,v),seen)\n              if take:\n                held[j][k]-=take\n                break\n            else:\n              continue\n          held[j][i]=held[j].get(i,0)+take\n          return take\n        return 0\n      for i,n in enumerate(units):\n        while n:\n          moved=place(i,n,set())\n          if not moved:\n            return False\n          n -= moved\n      return True\n    if self.revised_fields:\n      # Preserve the previous veto until a revised purchase can be revalidated.\n      last=next(reversed(self.revised_fields))[0]\n      if not fits(need[:],[last]*len(available)):return False\n    return fits(need,[n for _,n in available])"
+    ]
+  ],
+  "W": [
+    [
+      "  def amend(self,reply):",
+      "  def revision_row(self,row):\n    return {**row['facts'],**row} if isinstance(row.get('facts'),dict) else row\n\n  def amend(self,reply):"
+    ],
+    [
+      "for k,old in self.rows[i].items():",
+      "for k,old in self.revision_row(self.rows[i]).items():"
+    ],
+    [
+      "values={row.get(k) for row in self.rows.values() if isinstance(row.get(k),str)}",
+      "values={self.revision_row(row).get(k) for row in self.rows.values() if isinstance(self.revision_row(row).get(k),str)}"
+    ],
+    [
+      "in matches and row.get(k)!=v:",
+      "in matches and self.revision_row(row).get(k)!=v:"
+    ]
+  ],
+  "G": [
+    [
+      "or k not in ('color','colour','size','material','style','finish','pattern'):",
+      "or k in ('id','sku','name','brand','category','aisle_name','currency'):"
+    ]
+  ]
+}

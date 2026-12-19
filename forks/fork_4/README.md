@@ -479,3 +479,9 @@ The build reproduces Q and I at 898,637 bytes. Only attributable product changes
 [Source archive](agent_v34.py), working source and distribution match the [immutable record](agent_v34.json) at 898,637 bytes, SHA-256 `a24724bcd7ef687d05240435938098128dc3e8c3022d6b56b049f6e3763e6143`. The [fresh freeze gate](dist/gate-v34.json) passed 446 peer comparisons. No paid evaluation, external registration or submission. Release remains on hold.
 
 The shared gate finished before an audit helper name collision interrupted the record writer. The [corrected verification command](analysis/v34-build/replay.md) keeps the gate filename separate from the result reader. Resumed from the successful second gate after matching its digest, rechecking the changed peer distribution and verifying the complete build audit again. Only the peer count differed from the 445-peer implementation gate. Both reports have the same maximum unpublished similarities.
+
+## December 19 · v35 plan across store and race formats
+
+[Decision and dependencies](update-plan-agent-v35-2026-12-19.md) · [Study](analysis/v35-plan/README.md) · [Offline verification](analysis/v35-plan/replay.md)
+
+The study separates race composition, inventory, requested lines, quantities and customer duties. It finds 17 previously correct baskets lost to later edits. The selected quantity check prevented 57 wrong orders in controlled flows. Two now lack an end action under adverse proposals. Keep the freeze on v34 and resolve the end-duty cases before promotion. Broader purchase recovery and attribute recognition remain independent experiments.
