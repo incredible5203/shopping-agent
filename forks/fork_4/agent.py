@@ -10636,7 +10636,12 @@ class CartGate:
         and self.step>self.env.count and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0))
 
   def same_variant(self,row,owners):
-    return len(owners)==1 and owners[0] in self.rejected_variant and self.rejected_variant[owners[0]][1]=={k:v for k,v in row.items() if k!='id'}
+    if len(owners)!=1 or owners[0] not in self.rejected_variant:return False
+    old=self.rejected_variant[owners[0]][1]
+    copy={k:v for k,v in row.items() if k!='id'}
+    if not any(self.options.values()) and self.price_key=='price' and all(type(x.get('price')) in (int,float) and 0<x['price']<float('inf') for x in (old,copy)):
+      copy['price']=old['price']
+    return old==copy
 
   def switched_variant(self,n,item,current,reply):
     reply=reply.removesuffix('.')
