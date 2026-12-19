@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [U52 implementation](build-log-agent-v51-Codex.md)
+preserves an applicable price ceiling when the buyer requires one scheduled
+approval and stops a blocked attempt when that contact is exhausted.
+The [new shop](analysis/v51-build/README.md) removes twelve over-limit
+charges in 96 local histories without losing a successful purchase. Eight
+valid orders remain missed. Known payment and edit defects still block
+a submission recommendation.
+
 **December 19, 2026.** The [Race 58 review](analysis/v51-race58/review-race58-Codex.md)
 and [new offline comparisons](analysis/v51-race58/README.md) confirm the
 [v51 development scope](update-plan-agent-v51-Codex-2026-12-19.md#final-decision-after-race-58).
