@@ -461,3 +461,9 @@ The [freeze check](analysis/v26-build/freeze.py) recorded [v26](agent_v26.json) 
 [Decision and dependency analysis](update-plan-agent-v34-2026-12-19.md) · [Study](analysis/v34-plan/README.md) · [Evidence](analysis/v34-plan/out/verified.json) · [Replay](analysis/v34-plan/replay.md)
 
 Select Q and I for the next implementation. Require an attributable fresh detail before recording a repeated adverse change and respect explicit secondary holds. The disposable candidate prevents 54 wrong orders in 16,598 overlapping comparisons and retains the measured valid purchases. A direct-only alternative loses a valid purchase on a flagless response. The historical 540-task boundary shows no purchase recovery. Keep the end-duty, first-contact, payment and catalog coverage work separate. The active frozen version remains [v33](agent_v33.json). Release and submission remain on hold.
+
+## December 19 · v34 reconsidered after Suite 160 Race 58
+
+[Revised v34 decision](update-plan-agent-v34-2026-12-19.md) · [Failure analysis and dependency map](analysis/v34-race58/README.md) · [Verified comparisons](analysis/v34-race58/out/verified.json) · [Offline replay](analysis/v34-race58/replay.md)
+
+The entrant was local v11. The compound-unit notice failure reproduces on frozen v33 and QI. Two narrow fixes each enable 14 valid orders and 12 errors on 33 controlled cases. Keep Q and I as the implementation scope. Add the nine new panels and test disclosure together with cheaper alternatives, required questions and end duties before any purchase recovery. Keep the independent payment and catalog investigations open. The [v33 freeze](agent_v33.json) is unchanged. Release and submission remain on hold.

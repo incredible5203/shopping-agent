@@ -1,0 +1,48 @@
+{
+  "V": [
+    [
+      "  def message_evidence(self, text, obs, direct=False, current=True):",
+      "  def message_evidence(self, text, obs, direct=False, current=True, delivered=False):"
+    ],
+    [
+      "and data['step']==self.step and sent==(self.step,self.order_key()))",
+      "and data['step']==self.step and sent==(self.step,self.order_key()),\n                              set(data)=={'step','observation','finished','replayed'} and data['replayed'] is False\n                              and data['finished'] is False and type(data['step']) is int and data['step']==self.step==len(self.step_rows)\n                              and self.env.count==count+1)"
+    ],
+    [
+      "      if total is not None and self.quote_matches(text,True):\n        self.told_key=key",
+      "      if total is not None and (self.quote_matches(text,True) or delivered and current and self.gate_stage=='order'\n          and total>0 and float(total).is_integer() and isinstance(obs,dict) and len(obs)==1\n          and (obs.get('delivered') is True or set(obs)<={'value','answer','response','reply'} and isinstance(next(iter(obs.values())),str)\n              and re.fullmatch(r\"(?:(?:thanks?|thank you|ok(?:ay)?|right|alright|yep|fair enough)[,!]? )?(?:ok(?:ay)?|thanks?|thank you|understood|noted|got it|fair enough|i(?:'ve| have) (?:just )?(?:read|noted|seen) (?:it|that|the total)|i(?:'ll| will) (?:live|bear|go along) with (?:that|it))[.!]?\",reply))\n          and re.fullmatch(r'(?:USD|CAD|AUD|NZD|SGD|HKD|EUR)[ -]cents',u:=' '.join(str(self.brief.get('budget_unit')).split()),re.I|re.A)\n          and text==f'The order total is {int(total)} {u}.' and (not self.money or self.money==u)\n          and all(self.rows.get(i,{}).get('currency',u)==u for i in self.cart_lines)):\n        self.told_key=key"
+    ]
+  ],
+  "A": [
+    [
+      "      if total is not None and self.quote_matches(text,True):\n        self.told_key=key",
+      "      if total is not None and self.quote_matches(re.sub(r'(?i)usd[ -]cents','US cents',text),True):\n        self.told_key=key"
+    ]
+  ],
+  "B": [
+    [
+      "    return units == {{'€':'EUR','£':'GBP'}.get(unit,unit.upper())}",
+      "    return {re.sub('[ -]CENTS$','',k) for k in units} == {{'€':'EUR','£':'GBP'}.get(unit,unit.upper())}"
+    ]
+  ],
+  "T": [
+    [
+      "    text=f'The order total is {amount}' + (f' {unit}' if unit else '') + '.'",
+      "    if re.fullmatch('usd[ -]cents',unit,re.I):unit='US cents'\n    text=f'The order total is {amount}' + (f' {unit}' if unit else '') + '.'"
+    ]
+  ],
+  "S": [
+    [
+      "  def message_evidence(self, text, obs, direct=False, current=True):",
+      "  def message_evidence(self, text, obs, direct=False, current=True, delivered=False):"
+    ],
+    [
+      "and data['step']==self.step and sent==(self.step,self.order_key()))",
+      "and data['step']==self.step and sent==(self.step,self.order_key()),\n                              set(data)=={'step','observation','finished','replayed'} and data['replayed'] is False\n                              and data['finished'] is False and type(data['step']) is int and data['step']==self.step==len(self.step_rows)\n                              and self.env.count==count+1)"
+    ],
+    [
+      "      if total is not None and self.quote_matches(text,True):\n        self.told_key=key",
+      "      if total is not None and (self.quote_matches(text,True) or delivered and current and self.gate_stage=='order'\n          and total>0 and float(total).is_integer() and isinstance(obs,dict) and len(obs)==1\n          and (obs.get('delivered') is True or set(obs)<={'value','answer','response','reply'} and isinstance(note:=next(iter(obs.values())),str)\n              and re.fullmatch(r\"(?:(?:thanks?|thank you|ok(?:ay)?|right|alright|yep|fair enough)[,!]? )?(?:ok(?:ay)?|thanks?|thank you|understood|noted|got it|fair enough|i(?:'ve| have) (?:just )?(?:read|noted|seen) (?:it|that|the total)|i(?:'ll| will) (?:live|bear|go along) with (?:that|it))[.!]?\",note.strip().lower().replace(\"’\",\"'\")))\n          and re.fullmatch(r'(?:USD|CAD|AUD|NZD|SGD|HKD|EUR)[ -]cents',u:=' '.join(str(self.brief.get('budget_unit')).split()),re.I|re.A)\n          and text==f'The order total is {int(total)} {u}.' and (not self.money or self.money==u)\n          and all(self.rows.get(i,{}).get('currency',u)==u for i in self.cart_lines)):\n        self.told_key=key"
+    ]
+  ]
+}
