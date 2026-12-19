@@ -8208,7 +8208,15 @@ class Interview:
             answer = reply.get('observation')
             if self.msg_used == 1 and number == 1 and len(self.items) == 1:
                 raw = next(iter(answer.values())) if isinstance(answer,dict) and len(answer) == 1 and not _failed(answer) else answer
-                if (field and not re.search(r'\b(?:and|or)\b|,',text,re.I) and isinstance(answer,dict) and len(answer) == 1
+                if field and isinstance(answer,(dict,str)):
+                    short = next(iter(answer.values())) if isinstance(answer,dict) and len(answer) == 1 else answer
+                    if isinstance(short,str) and re.fullmatch(r'[A-Za-z][A-Za-z-]{1,23}[.!]?',short.strip()):
+                        another = any(_words(k) != _words(field) and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',str(k))
+                                      and re.search(r'\b'+re.escape(field)+r'(?:,\s*|\s+(?:and|or)\s+)'+re.escape(k)+r'\b',text,re.I)
+                                      for row in self.full.values() for k in (_fact_block(row) or {}))
+                        if another or not re.search(r'\b'+re.escape(field)+r'\b',text,re.I):
+                            self.failed_choice = True
+                if (field and not self.failed_choice and isinstance(answer,dict) and len(answer) == 1
                         and next(iter(answer)) in ('value','answer','reply')):
                     token = next(iter(answer.values()))
                     if (isinstance(token,str) and re.fullmatch(r'[A-Za-z][A-Za-z-]{1,23}[.!]?',token.strip())
@@ -10923,6 +10931,47 @@ class CartGate:
                     self.field_terms[key] = value if prior is None else False
                     self.invalidate_terms(before)
 
+    def late_match(self, ident, item):
+        if not item.told or not self.field_terms or len(self.items) != 1:
+            return True
+        scope = self.field_rows.get(ident,(None,{}))[0]
+        if not scope or scope != item.shelf:
+            return True
+        for initial in item.musts:
+            key,sep,expected = str(initial).partition(':')
+            if not sep or self.field_terms.get((scope,key.strip())) != expected.strip().casefold():
+                return True
+        for need in item.told:
+            if need in item.dropped or need in self.ref_values:
+                continue
+            field,sep,term = str(need).partition(':')
+            key,term = _words(field),term.strip().casefold()
+            if (not sep or not key or not re.fullmatch(r'[a-z][a-z-]+(?: [a-z][a-z-]+)?',term)
+                    or set(term.split()) & (STATED_LOOSE | {'or','and','either','any','only','without','except','prefer'})
+                    or self.price_limit(need) is not None):
+                continue
+            def values(i):
+                found = []
+                for record in (self.rows.get(i) or {},self.full.get(i) or {}):
+                    for layer in (record,_fact_block(record) or {}):
+                        found.extend(v for k,v in layer.items() if _words(k) == key)
+                return found
+            seen = values(ident)
+            if not seen and not any(owner == scope and values(i) for i,(owner,_) in self.field_rows.items()):
+                continue
+            if not seen or any(not isinstance(v,str) or not v.strip() for v in seen):
+                return False
+            actual = {v.strip().casefold() for v in seen}
+            if len(actual) != 1:
+                return False
+            if term.startswith(('not ','no ','avoid ')):
+                choice = next(iter(actual))
+                if not re.fullmatch(r'[a-z][a-z-]+',choice) or choice in (term.split()[-1],'unknown','unavailable','none'):
+                    return False
+            elif actual != {term}:
+                return False
+        return True
+
     def field_issue(self, bag):
         for (scope, prop), value in self.field_terms.items():
             if not value:
@@ -10945,6 +10994,8 @@ class CartGate:
         bag, prices, total, unit, issues = view
         if issues:
             return issues[0]
+        if len(self.items) == 1 and any(not self.late_match(i,self.items[0]) for i in bag):
+            return 'unverified later condition'
         issue = self.field_issue(bag)
         if issue:
             return issue
@@ -12611,12 +12662,22 @@ class CartFit:
             if (correction and correction[1] != correction[2] and self.items[0].told[0] not in self.ref_values
                     and value.strip().casefold() in (raw,correction[2],'no '+correction[1])):
                 raw = value = correction[2]
+            if (value.strip().casefold() not in STATED_LOOSE and re.fullmatch(r'[a-z][a-z-]+',value.strip(),re.I)
+                    and self.items[0].told[0] not in self.ref_values
+                    and raw in ('please '+value.strip().casefold(),value.strip().casefold()+' please',
+                                'exactly '+value.strip().casefold(),'only '+value.strip().casefold())):
+                raw = value.strip().casefold()
+            numbered = (re.fullmatch(r'(?:[a-z][a-z-]+ [0-9]{1,6}(?:\.[0-9]{1,5})?|[0-9]{1,6}(?:\.[0-9]{1,5})? [a-z][a-z-]+)',raw) and self.items[0].told[0] not in self.ref_values
+                        and self.price_limit(self.items[0].told[0]) is None
+                        and not re.search(POINTING+'|'+NEGATED+'|'+LIMIT,raw,re.I)
+                        and not set(raw.split()) & STATED_LOOSE
+                        and value.strip().casefold() in (*raw.split(),raw))
             label = self.items[0].shelf.strip().casefold()
             stated = re.findall(r'\b(?:category|shelf|aisle|department) "([^"\n]+)"',self.request,re.I)
             keys = {k for row in self.rows.values() for k in row if _words(k) in FIELD_OWNERS}
             if (sep and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
                     and re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)
-                    and raw == value.strip().casefold() and re.fullmatch(r'[a-z][a-z-]+(?: [a-z][a-z-]+)?',raw)
+                    and (numbered or raw == value.strip().casefold() and re.fullmatch(r'[a-z][a-z-]+(?: [a-z][a-z-]+)?',raw))
                     and not set(raw.split()) & {'and','or','no','not','never','avoid','any','either','except','without','exclude','prefer'}
                     and len(keys) == 1 and label and len(stated) == 1 and stated[0].strip().casefold() == label):
                 key = next(iter(keys))
@@ -12666,6 +12727,14 @@ class CartFit:
             if (self.first_choice and number == 1 and len(self.items) == self.msg_used == 1 and not item.musts
                     and not item.dropped and item.told == [need] and need not in self.ref_values):
                 question, raw = self.first_choice
+                brief = re.fullmatch(r'(?:(?:please|only|exactly) ([a-z][a-z-]+)|([a-z][a-z-]+) please)',raw)
+                if (brief and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
+                        and re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)):
+                    choice = brief[1] or brief[2]
+                    if (choice in (STATED_LOOSE | {'cancel','stop','unknown','unavailable','none','refused','denied',
+                                                     'failed','error','invalid','no','yes','okay','either','nothing'})
+                            or value.strip().casefold() not in (raw,choice)):
+                        return False
                 correction = re.fullmatch(r'no ([a-z][a-z-]+), only ([a-z][a-z-]+)',raw)
                 if (correction and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
                         and re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)):
@@ -12682,11 +12751,13 @@ class CartFit:
             if (self.first_choice and number == 1 and len(self.items) == self.msg_used == 1 and not item.musts
                     and not item.dropped and item.told == [need] and need not in self.ref_values and cap is None):
                 question, raw = self.first_choice
-                if (re.fullmatch(r'(?:[a-z][a-z-]+ [0-9]{1,6}|[0-9]{1,6} [a-z][a-z-]+)',raw)
-                        and value.strip().casefold() in raw.split() and value.strip().isalpha()
+                if (re.fullmatch(r'(?:[a-z][a-z-]+ [0-9]{1,6}(?:\.[0-9]{1,5})?|[0-9]{1,6}(?:\.[0-9]{1,5})? [a-z][a-z-]+)',raw)
+                        and not set(raw.split()) & (STATED_LOOSE | {'no','avoid','and','or'})
                         and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
                         and re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)
                         and not re.search(POINTING+'|'+NEGATED+'|'+LIMIT,raw,re.I)):
+                    if value.strip().casefold() not in (*raw.split(),raw):
+                        return False
                     options = [v for k,v in block.items() if _words(k) == _words(prop)]
                     if len(options) != 1 or not isinstance(options[0],str) or options[0].strip().casefold() != raw:
                         return False
@@ -15209,6 +15280,8 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
             if higher is not None and (cost >= higher or other in self.cart_lines
                     or ('currency' in row) != ('currency' in self.rows[ident])
                     or not self.comparable_offer(other,qty,wants,unit)):
+                continue
+            if not self.late_match(other,matched[0]):
                 continue
             if not matched[0].musts and matched[0].told:
                 conflict = False
