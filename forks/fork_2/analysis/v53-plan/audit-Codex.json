@@ -1,0 +1,191 @@
+{
+ "decision": "A and S for development",
+ "outcomes": {
+  "independent": {
+   "calls": 1272,
+   "cases": 144,
+   "correct": 132,
+   "missed": 12,
+   "models": 1824,
+   "valid": 48
+  },
+  "order": {
+   "ordinary": {
+    "after": 15,
+    "cases": 20,
+    "charges": 0,
+    "gains": 10,
+    "losses": 0,
+    "prior": 5
+   },
+   "other": {
+    "after": 15,
+    "cases": 20,
+    "charges": 0,
+    "gains": 10,
+    "losses": 0,
+    "prior": 5
+   },
+   "packs": {
+    "after": 15,
+    "cases": 20,
+    "charges": 0,
+    "gains": 10,
+    "losses": 0,
+    "prior": 5
+   },
+   "tools": {
+    "after": 15,
+    "cases": 20,
+    "charges": 0,
+    "gains": 10,
+    "losses": 0,
+    "prior": 5
+   }
+  },
+  "terms": {
+   "a": {
+    "calls": 2398,
+    "cases": 270,
+    "correct": 160,
+    "miss": 70,
+    "models": 3632,
+    "unauthorized": 40,
+    "valid": 50
+   },
+   "ap": {
+    "calls": 2348,
+    "cases": 270,
+    "correct": 250,
+    "models": 3422,
+    "unauthorized": 20,
+    "valid": 120
+   },
+   "as": {
+    "calls": 2398,
+    "cases": 270,
+    "correct": 180,
+    "miss": 70,
+    "models": 3632,
+    "unauthorized": 20,
+    "valid": 50
+   },
+   "p": {
+    "calls": 2348,
+    "cases": 270,
+    "correct": 220,
+    "models": 3422,
+    "unauthorized": 50,
+    "valid": 120
+   },
+   "room": {
+    "calls": 2398,
+    "cases": 270,
+    "correct": 130,
+    "miss": 70,
+    "models": 3632,
+    "unauthorized": 70,
+    "valid": 50
+   },
+   "s": {
+    "calls": 2398,
+    "cases": 270,
+    "correct": 150,
+    "miss": 70,
+    "models": 3632,
+    "unauthorized": 50,
+    "valid": 50
+   },
+   "u52": {
+    "calls": 2398,
+    "cases": 270,
+    "correct": 130,
+    "miss": 70,
+    "models": 3632,
+    "unauthorized": 70,
+    "valid": 50
+   }
+  }
+ },
+ "release": false,
+ "replays": {
+  "cases": 370,
+  "changed": 0,
+  "complete": 362,
+  "wins": 252
+ },
+ "risks": {
+  "authority": {
+   "contexts": {
+    "changed_good": 0,
+    "gains": 0,
+    "losses": 0,
+    "missed": 1,
+    "new_charge": 0,
+    "ok": 20,
+    "prohibited": 2
+   },
+   "original": {
+    "changed_good": 0,
+    "gains": 1,
+    "losses": 0,
+    "missed": 3,
+    "new_charge": 0,
+    "ok": 78
+   },
+   "revisions": {
+    "changed_good": 10,
+    "gains": 10,
+    "losses": 0,
+    "missed": 6,
+    "new_charge": 0,
+    "ok": 72,
+    "prohibited": 6
+   },
+   "typed": {
+    "changed_good": 0,
+    "gains": 2,
+    "losses": 0,
+    "new_charge": 0,
+    "ok": 81
+   }
+  },
+  "methods": 126,
+  "opening": {
+   "ap": {
+    "ok": 7,
+    "prohibited": 8
+   },
+   "as": {
+    "missed": 2,
+    "ok": 13
+   },
+   "u52": {
+    "missed": 2,
+    "ok": 13
+   }
+  },
+  "rejected_conversion": {
+   "cases": 95,
+   "correct": 75,
+   "forbidden charge": 15,
+   "forbidden edit": 5,
+   "miss": 5,
+   "valid": 35
+  }
+ },
+ "sources": {
+  "comparisons": 78,
+  "control": "6b740174b35e234b89927021e1f383bae91fbc212053003d7befc6ecb4a0e163",
+  "current": 49,
+  "methods": [
+   "CartGate.tell_total",
+   "Interview.note_reply"
+  ],
+  "trial": {
+   "bytes": 898613,
+   "room": 1386,
+   "sha256": "ac6cb2904cdea91d3e8dc5bd38b864f0e75e38c1462dea81922e27b1a3a2f51b"
+  }
+ }
+}

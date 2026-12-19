@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v52 review](analysis/v53-plan/review-agent-v52-Codex.md)
+traces payment, cart, product and dialogue errors across
+[store and task formats](analysis/v53-plan/README.md#coverage-by-store-and-request).
+The [v53 decision](update-plan-agent-v53-Codex-2026-12-19.md) selects two
+payment safeguards for development. [Controlled experiments](analysis/v53-plan/README.md)
+prevented 50 prohibited charges in 270 targeted histories. Work on
+cart permissions and affordable orders remains separate. Submission stays blocked.
+
 **December 19, 2026.** [Frozen v52](freeze-agent-v52-Codex-2026-12-19.md)
 is available for evaluation. The [frozen checks](analysis/v52-build/README.md)
 match the implementation. Remaining unauthorized payments and cart changes
