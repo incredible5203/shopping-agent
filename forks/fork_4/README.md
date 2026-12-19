@@ -544,3 +544,9 @@ Select only the price comparison with the option guard for a later implementatio
 ## December 19 · v38 freeze
 
 The [version record](agent_v38.json) pins build `71736ba4012394143c251949549adfeab81ec86e`. The [second gate](dist/gate-v38.json) passed against 455 peers. SHA-256 `84c666ea18a2e4b1ce9c09f0c3fe6ee4d8f63bc80f1e7b653e3ca8ca4822c143` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
+
+## December 19 · v39 decision after frozen v38
+
+[Plan and function-level decision rules](update-plan-agent-v39-2026-12-19.md) · [evidence](analysis/v39-plan/README.md) · [verified results](analysis/v39-plan/out/verified.json)
+
+Select an optional recovery attempt before an empty-cart decline, contingent on current product proof, bounded reads, a fresh basket receipt and every due approval. In 70 labelled reviews the model alone was right four times and the local screen alone five times. Both agreed incorrectly nine times. In a separate controlled exercise, 37 of 38 supplied recovery sequences passed with two spare steps on both transports. No live score inference. Defer the cache replacement and nonempty-cart edits. Keep v38 frozen and release on hold.

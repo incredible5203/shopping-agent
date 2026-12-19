@@ -1,0 +1,32 @@
+{
+  "Z": [
+    [
+      "return '|'.join(sorted(ids)) + f'#{self.version}'",
+      "return _dump([self.version,sorted(ids)])"
+    ]
+  ],
+  "Q": [
+    [
+      "return '|'.join(sorted(ids)) + f'#{self.version}'",
+      "return _dump([self.version,sorted(ids),self.order_key()])"
+    ]
+  ],
+  "D": [
+    [
+      "return '|'.join(sorted(ids)) + f'#{self.version}'",
+      "return _dump([self.version,ids])"
+    ]
+  ],
+  "H": [
+    [
+      "return '|'.join(sorted(ids)) + f'#{self.version}'",
+      "return _dump([self.version,sorted(ids),self.step])"
+    ]
+  ],
+  "N": [
+    [
+      "return '|'.join(sorted(ids)) + f'#{self.version}'",
+      "return _dump(sorted(ids))"
+    ]
+  ]
+}
