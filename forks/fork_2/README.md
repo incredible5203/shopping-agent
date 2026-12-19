@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v65 review](analysis/v66-plan/review-agent-v65-Codex.md)
+traces the remaining payment, cancellation, quote and product-fit failures.
+The [v66 plan](update-plan-agent-v66-Codex-2026-12-19.md) selects two final
+reply checks and a narrow cancellation rule. The [comparisons](analysis/v66-plan/README.md)
+show why a whole-phrase check lost legitimate preparations. Frozen v65
+remains installed for evaluation. Submission is blocked.
+
 **December 19, 2026.** [Frozen v65](freeze-agent-v65-Codex-2026-12-19.md)
 has 899,886 bytes. The evaluation freeze retains the submission block for
 unsafe purchases and cart changes.
