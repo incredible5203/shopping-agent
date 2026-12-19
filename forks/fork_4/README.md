@@ -559,3 +559,7 @@ The [decision](update-plan-agent-v39-2026-12-19.md) and [physical checks](analys
 ## December 19 · v39 freeze
 
 The [version record](agent_v39.json) pins build `6115d9f82aef4c27a4a5415a3aa2a780fee8f345`. The [second gate](dist/gate-v39.json) passed against 457 peers. SHA-256 `caf102e2318400447e2ad639bc2d4d7db6da4cf34aaa4b3468bbb563a496313c` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
+
+## December 19 · v40 plan
+
+The [decision and function map](update-plan-agent-v40-2026-12-19.md), [experiment index](analysis/v40-plan/README.md), [replay](analysis/v40-plan/replay.md) and [verified evidence](analysis/v40-plan/out/verified.json) follow v39 freeze `d258227500343cba40a3a4bae612830eec89104f`. The selected disposable trial restores six observer-path purchases while preserving the original 37 direct recoveries. Broken receipts stop safely but can leave an open transaction. Nonempty-cart replacement remains a separate experiment. V39 remains frozen. Release, paid evaluation and submission remain on hold.
