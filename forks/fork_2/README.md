@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v66 implementation](build-log-agent-v66-Codex.md)
+addresses final refusals and a cancelled order followed by a preference or
+withdrawal. The [independent tests](analysis/v66-build/README.md) caught a
+lost preparation right before freeze. The revised condition keeps all 16
+affected preparations. Submission remains blocked.
+
 **December 19, 2026.** The [v65 review](analysis/v66-plan/review-agent-v65-Codex.md)
 traces the remaining payment, cancellation, quote and product-fit failures.
 The [v66 plan](update-plan-agent-v66-Codex-2026-12-19.md) selects two final
