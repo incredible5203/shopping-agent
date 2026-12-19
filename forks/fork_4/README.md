@@ -503,3 +503,7 @@ The [version record](agent_v35.json) pins build `d0a4501b0eb63d8cb69ef49414338aa
 [Plan and risk review](update-plan-agent-v36-2026-12-19.md) · [Data and limitations](analysis/v36-plan/README.md) · [Verification](analysis/v36-plan/out/verified.json) · [Reproduction](analysis/v36-plan/replay.md)
 
 The next implementation should share the existing page formatter, check the exact outgoing decline text after schema shaping and accept delivery evidence only for an informational duty. The disposable candidate removes 140 truncated sends in 330 contract probes. It retains all 16 previously complete endings, repairs 16 and adds 16. Twelve old terminal actions with just “I” remain open on too-short fields. Keep the v35 freeze and hold release. The evidence supports no new purchase permission. A separate nested-field veto failed when the shopper changed back.
+
+## December 19 · v36 implementation
+
+The [build study](analysis/v36-build/README.md) records the first rejected source and separate counterexamples for clipped messages, mandatory replies and three duplicated page wrappers. The corrected source and distribution are 899,700 bytes. See the [physical checks](analysis/v36-build/out/verified.json), [replay](analysis/v36-build/replay.md) and [gate](analysis/v36-build/out/gate.json). Release remains on hold.

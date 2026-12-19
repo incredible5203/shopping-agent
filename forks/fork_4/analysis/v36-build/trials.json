@@ -1,0 +1,36 @@
+{
+  "X": [
+    [
+      "(_says(args,'I cannot place the order.') or (args:=self.message_args('No order')) and _says(args,'No order'))",
+      "(_strings(args)[:1]==['I cannot place the order.'] or (args:=self.message_args('No order')) and _strings(args)[:1]==['No order'])"
+    ]
+  ],
+  "Y": [
+    [
+      "'reply': self.step_needs_reply(str(entry['step']))",
+      "'reply': self.step_needs_reply(str(entry['step'])) or when=='end' and entry.get('reply',False) is not False"
+    ]
+  ],
+  "Z": [
+    [
+      "def page_texts(self, got, name, wanting):",
+      "def page_texts(self, got, name, wanting, reason, allow_empty=False):"
+    ],
+    [
+      "    return texts,which\n\n  def tell_deep_pages",
+      "    if not texts and not allow_empty:\n      return ''\n    header=reason.format(items=which,tries=NARROW_TRIES)\n    return f'\\n[Aura read the next pages of this search itself, one step a page: {header}]\\n' + '\\n'.join(texts)\n\n  def tell_deep_pages"
+    ],
+    [
+      "  def tell_deep_pages(self, got, name, wanting):\n    texts,which=self.page_texts(got,name,wanting)\n    return f'\\n[Aura read the next pages of this search itself, one step a page: no listing shown yet meets the stated rules of item(s) {which}]\\n' + '\\n'.join(texts)",
+      "  def tell_deep_pages(self, got, name, wanting):\n    return self.page_texts(got,name,wanting,'no listing shown yet meets the stated rules of item(s) {items}',allow_empty=True)"
+    ],
+    [
+      "  def tell_narrow_pages(self, got, name, wanting):\n    texts,which=self.page_texts(got,name,wanting)\n    return f'\\n[Aura read the next pages of this search itself, one step a page: item(s) {which} searched {NARROW_TRIES} times or more with no cart line yet]\\n' + '\\n'.join(texts) if texts else ''",
+      "  def tell_narrow_pages(self, got, name, wanting):\n    return self.page_texts(got,name,wanting,'item(s) {items} searched {tries} times or more with no cart line yet')"
+    ],
+    [
+      "  def tell_changed_pages(self, got, name, wanting):\n    texts,which=self.page_texts(got,name,wanting)\n    return f'\\n[Aura read the next pages of this search itself, one step a page: the budget was cut, and no listing shown yet meets the stated rules of item(s) {which} inside it]\\n' + '\\n'.join(texts) if texts else ''",
+      "  def tell_changed_pages(self, got, name, wanting):\n    return self.page_texts(got,name,wanting,'the budget was cut, and no listing shown yet meets the stated rules of item(s) {items} inside it')"
+    ]
+  ]
+}
