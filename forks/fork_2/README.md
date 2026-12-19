@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v69 implementation](build-log-agent-v69-Codex.md)
+preserves holds, price terms and cancellation through scoped delivery inquiries
+and rejects specific payment delays and conflicting approvals. The
+[independent fountain store](analysis/v69-build/README.md) gains 89 correct
+refusals and keeps 102 valid purchases. Prohibited actions remain.
+
 **December 19, 2026.** The [v68 review](analysis/v69-plan/review-agent-v68-Codex.md)
 traces lost payment restrictions, edits after cancellation and conflicting approvals.
 The [v69 decision](update-plan-agent-v69-Codex-2026-12-19.md) selects an evaluation
