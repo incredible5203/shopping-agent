@@ -455,3 +455,9 @@ The [freeze check](analysis/v26-build/freeze.py) recorded [v26](agent_v26.json) 
 ## December 19 · v33 freeze
 
 [Source archive](agent_v33.py), working source and distribution match the [immutable record](agent_v33.json) at 898,327 bytes. The [fresh freeze gate](dist/gate-v33.json) passed 445 peer comparisons. Release and submission remain on hold.
+
+## December 19 · v34 planning after v33 freeze
+
+[Decision and dependency analysis](update-plan-agent-v34-2026-12-19.md) · [Study](analysis/v34-plan/README.md) · [Evidence](analysis/v34-plan/out/verified.json) · [Replay](analysis/v34-plan/replay.md)
+
+Select Q and I for the next implementation. Require an attributable fresh detail before recording a repeated adverse change and respect explicit secondary holds. The disposable candidate prevents 54 wrong orders in 16,598 overlapping comparisons and retains the measured valid purchases. A direct-only alternative loses a valid purchase on a flagless response. The historical 540-task boundary shows no purchase recovery. Keep the end-duty, first-contact, payment and catalog coverage work separate. The active frozen version remains [v33](agent_v33.json). Release and submission remain on hold.

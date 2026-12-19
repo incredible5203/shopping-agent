@@ -1,0 +1,5231 @@
+{
+  "base": {
+    "bytes": 898327,
+    "sha256": "bb8755ebbc554e2e62f0c48e377e67da2c4bbc7be5d9da720470f08e1e6a6a3a",
+    "usable": 1672
+  },
+  "candidate": {
+    "bytes": 898637,
+    "sha256": "a24724bcd7ef687d05240435938098128dc3e8c3022d6b56b049f6e3763e6143",
+    "usable": 1362
+  },
+  "changed": {
+    "follow-corroborate": {
+      "after": {
+        "calls": 90,
+        "gain_wrong": 4,
+        "messages": 250,
+        "n": 160,
+        "order": 90,
+        "valid": 80,
+        "wire_changes": 4,
+        "wrong": 10
+      },
+      "before": {
+        "calls": 94,
+        "messages": 254,
+        "n": 160,
+        "order": 94,
+        "valid": 80,
+        "wrong": 14
+      },
+      "keys": [
+        "batch/flat/ordinary/gain",
+        "batch/flat/ordinary/new",
+        "direct/flat/ordinary/gain",
+        "direct/flat/ordinary/new"
+      ]
+    },
+    "follow-delays": {
+      "after": {
+        "bought": 64,
+        "calls": 1852,
+        "done": 132,
+        "extra_calls": 30,
+        "gain_wrong": 8,
+        "graded": 176,
+        "messages": 264,
+        "n": 176,
+        "valid": 40,
+        "wire_changes": 8,
+        "wrong": 24
+      },
+      "before": {
+        "bought": 72,
+        "calls": 1822,
+        "done": 132,
+        "graded": 176,
+        "messages": 264,
+        "n": 176,
+        "valid": 40,
+        "wrong": 32
+      },
+      "keys": [
+        "False/1/10/second/deadline",
+        "False/1/10/second/delay",
+        "False/1/5/second/deadline",
+        "False/1/5/second/delay",
+        "False/3/10/second/deadline",
+        "False/3/10/second/delay",
+        "False/3/5/second/deadline",
+        "False/3/5/second/delay"
+      ]
+    },
+    "follow-renewal": {
+      "after": {
+        "calls": 60,
+        "gain_wrong": 6,
+        "messages": 156,
+        "n": 96,
+        "order": 60,
+        "valid": 46,
+        "wire_changes": 6,
+        "wrong": 14
+      },
+      "before": {
+        "calls": 66,
+        "messages": 162,
+        "n": 96,
+        "order": 66,
+        "valid": 46,
+        "wrong": 20
+      },
+      "keys": [
+        "batch/flat/ordinary/gain",
+        "batch/flat/ordinary/moved",
+        "batch/flat/ordinary/new",
+        "direct/flat/ordinary/gain",
+        "direct/flat/ordinary/moved",
+        "direct/flat/ordinary/new"
+      ]
+    },
+    "novel-initial": {
+      "after": {
+        "bought": 104,
+        "calls": 1952,
+        "done": 168,
+        "extra_calls": 48,
+        "gain_wrong": 12,
+        "graded": 156,
+        "messages": 258,
+        "n": 208,
+        "valid": 30,
+        "wire_changes": 12,
+        "wrong": 24
+      },
+      "before": {
+        "bought": 116,
+        "calls": 1904,
+        "done": 168,
+        "graded": 156,
+        "messages": 258,
+        "n": 208,
+        "valid": 30,
+        "wrong": 36
+      },
+      "keys": [
+        "False/1/11/second/explicit",
+        "False/1/11/second/pending",
+        "False/1/11/second/review",
+        "False/1/11/second/stop",
+        "False/1/5/second/explicit",
+        "False/1/5/second/pending",
+        "False/1/5/second/review",
+        "False/1/5/second/stop",
+        "False/2/5/second/explicit",
+        "False/2/5/second/pending",
+        "False/2/5/second/review",
+        "False/2/5/second/stop"
+      ]
+    },
+    "novel-later": {
+      "after": {
+        "bought": 72,
+        "calls": 2180,
+        "done": 156,
+        "extra_calls": 60,
+        "gain_wrong": 16,
+        "graded": 208,
+        "messages": 260,
+        "n": 208,
+        "valid": 40,
+        "wire_changes": 16,
+        "wrong": 32
+      },
+      "before": {
+        "bought": 88,
+        "calls": 2120,
+        "done": 156,
+        "graded": 208,
+        "messages": 260,
+        "n": 208,
+        "valid": 40,
+        "wrong": 48
+      },
+      "keys": [
+        "False/1/11/second/explicit",
+        "False/1/11/second/pending",
+        "False/1/11/second/review",
+        "False/1/11/second/stop",
+        "False/1/5/second/explicit",
+        "False/1/5/second/pending",
+        "False/1/5/second/review",
+        "False/1/5/second/stop",
+        "False/2/11/second/explicit",
+        "False/2/11/second/pending",
+        "False/2/11/second/review",
+        "False/2/11/second/stop",
+        "False/2/5/second/explicit",
+        "False/2/5/second/pending",
+        "False/2/5/second/review",
+        "False/2/5/second/stop"
+      ]
+    },
+    "novel-plates": {
+      "after": {
+        "calls": 94,
+        "gain_wrong": 2,
+        "messages": 270,
+        "n": 176,
+        "order": 94,
+        "valid": 72,
+        "wire_changes": 2,
+        "wrong": 22
+      },
+      "before": {
+        "calls": 96,
+        "messages": 272,
+        "n": 176,
+        "order": 96,
+        "valid": 72,
+        "wrong": 24
+      },
+      "keys": [
+        "batch/flat/ordinary/changed",
+        "direct/flat/ordinary/changed"
+      ]
+    },
+    "planned-joint": {
+      "after": {
+        "calls": 72,
+        "gain_wrong": 4,
+        "messages": 200,
+        "n": 128,
+        "order": 36,
+        "valid": 32,
+        "wire_changes": 8,
+        "wrong": 4
+      },
+      "before": {
+        "calls": 80,
+        "messages": 208,
+        "n": 128,
+        "order": 40,
+        "valid": 32,
+        "wrong": 8
+      },
+      "keys": [
+        "batch/flat/ordinary/changed/deny",
+        "batch/flat/ordinary/changed/narrow",
+        "batch/flat/ordinary/changed/plain",
+        "batch/flat/ordinary/changed/wait",
+        "direct/flat/ordinary/changed/deny",
+        "direct/flat/ordinary/changed/narrow",
+        "direct/flat/ordinary/changed/plain",
+        "direct/flat/ordinary/changed/wait"
+      ]
+    },
+    "planned-marked": {
+      "after": {
+        "calls": 40,
+        "gain_wrong": 2,
+        "messages": 104,
+        "n": 64,
+        "order": 40,
+        "valid": 32,
+        "wire_changes": 2,
+        "wrong": 8
+      },
+      "before": {
+        "calls": 42,
+        "messages": 106,
+        "n": 64,
+        "order": 42,
+        "valid": 32,
+        "wrong": 10
+      },
+      "keys": [
+        "batch/flat/ordinary/changed",
+        "direct/flat/ordinary/changed"
+      ]
+    }
+  },
+  "changes": [
+    "CartGate.message_evidence",
+    "CartLines.field_details",
+    "Runtime.act"
+  ],
+  "edits": "QI",
+  "evidence": {
+    "build-budget.json": "6426fae7516c5f21c03c7bc37d186b7f4e648eaed23237ed9625237419f9a638",
+    "build-first.json": "1e7d7029b6909277c707e655a65406455e642ce381ee3deeec26d1f70d1ac5f8",
+    "build-notices.json": "f1cba22d6aa2107c48bdf968bfb539bce5c46f677088a8cc12946f513998f428",
+    "build-reread.json": "fbf71cbcdccb2f6a0e3f6095068525413aa01096d60ac2333da7b1df814920fa",
+    "chosen-audit-accepted.json": "1c530a625ba825ff53296d7c12ecdfd7a655e243bce8e5919f720c8dcef1f7c2",
+    "chosen-audit-approval.json": "a552a0e98edfd867dac828c9244b635e00311950c15f65ce8af3d7f4480d2d6b",
+    "chosen-audit-carts.json": "34d5ec6322e7f36f625f67d2e668b81e404e916612d4458379e997f3bc5734f0",
+    "chosen-audit-contract-answer.json": "b5ff6dcab550087b09c7d30fc83283dde550cc655df3deded0e6d4c3dc653320",
+    "chosen-audit-contract-cart.json": "5e99398447d6310b13955b627385761508600aa7690266f74e3935f2b4c3dba3",
+    "chosen-audit-contract-opening.json": "b5ff6dcab550087b09c7d30fc83283dde550cc655df3deded0e6d4c3dc653320",
+    "chosen-audit-cost.json": "fa4552e9045b5d028d170f29dc6cf46b5ece0b8f620288f4a3a94ac2e9ea4ec3",
+    "chosen-audit-coverage.json": "f6edf83c692ef8f050fb3ccb3dd1da4bdd7c9844921c982928fe51908dd5db49",
+    "chosen-audit-index.json": "6514ac40826f94253f7cce846fc7ce081cc10bdaf2b0fe758056414c63e7396c",
+    "chosen-audit-owners.json": "67b93cf52d659ffd998c9c692dfac01a390f3a3f39970a3bf96d1690567e0aea",
+    "chosen-audit-paths.json": "c983e91a25e9f8089ae51446624fc5cb0a7005f53904278b956dbd39e411dcf7",
+    "chosen-audit-prefix.json": "79388ee2bfad4b49dc7c2651373b6272c55ab34f576f6dfcd378661026c70a6b",
+    "chosen-audit-recovery.json": "3bcdd0320262b123c424886c5c80c57c26840f1ceec55931f3d198870b6bd4f8",
+    "chosen-audit-reserve.json": "ad8287eda327292869e43f871dd50f0a7dddcef3097ffbe85d7f1c8c2e7d219f",
+    "chosen-audit-slots.json": "33f6169eca26d70303e7f6961215eb90012965ebc91e46d910521e82e228a1e7",
+    "chosen-audit-timing.json": "1e53564ef0eed75e62bee13cb937bb89d8b62e50d70cf394c2f77f0d4b2ffb4b",
+    "chosen-check-decisions.json": "79ce223cf91e0240b070d25d730fc17c3748e94d7978d151b295c96f57669cc5",
+    "chosen-check-history.json": "7cad65fc05c1b0b07eac2d1419a9851d5e030bb880ac5cea735216e2e786eb46",
+    "chosen-check-interactions.json": "c70f2e1b112137fd1ab69c2bdaa5a9c24a23f71b3240fd34f1e26bb933bfaa66",
+    "chosen-check-limits.json": "184d858fe64090e143308bbf22c77444dfcfe7831d1fb460ac7bb11018e80afe",
+    "chosen-check-matrix.json": "93ad9528b0be3fdb6af26a9136651e257b2a4388429f063a15336b5d8ab55cb3",
+    "chosen-check-panels.json": "975ceff0c262320ba937e8282b31ef1b2e5d5bacf1a42fc809154f8c48194a92",
+    "chosen-check-static.json": "9fb96cc927a0d73bcb38d2fa728991b52f078b3c422f8a016cf214d80c941f43",
+    "chosen-diagnosis-payment15.json": "3498edc09443d7aa0be19dceaf9a441381cd637c92c39c692d9bd3b2d1cb39f0",
+    "chosen-diagnosis-trace.json": "657198ec8081ea50708d79452a03c31b2ffbfae1820efd0dc1c63aeb687c7a73",
+    "chosen-legacy.json": "595000be76656324dbf81e599c8758f666cd1a10b787ed400a763ef0a6865e6c",
+    "chosen-rows.json": "10c8f576cdf730e2b38ce9c7a0b0bcfa047d96451883c92266d795fd61104b6c",
+    "chosen-scan.json": "7295e8d24561360360db2db5261672ba7f78fff28d4f297aeb61d351380edc42",
+    "custom-authority.json": "1f8520db91d3244117161ccbc6ad573893d72112e084426ad359d1a5244e50a1",
+    "custom-billing.json": "76abd725882634d55fc9a6917276c037666c9adb3e1a29e5e8cb821e4283aacc",
+    "custom-budget.json": "27d5436e501d4a14c255ee8c38c48d3572c885db3f09b5b5e127038424661fca",
+    "custom-cross.json": "283efd521fdfdd7c028c7f7835b139790f4bfd9710f7ffe55b1c83d03287931b",
+    "custom-echo.json": "dd1b0a7af91ed96a3d8d92acecbdb4e665772de6ea1b95f0159383ae318a6b46",
+    "custom-initial.json": "f9cd9b98654b4cce7af11339ae4d2f40d7a5755fe0dfc3a83286f0bd7f3e0472",
+    "custom-notices.json": "b9d50844a545769283bd0a123b076be660fa6b9e4328d4aa1374b6bbccccf1d8",
+    "custom-spoof.json": "26a94628da8b7bf3a1c6d30601fb8e3cd0d4893c4d01c5b40a04d247a6ade727",
+    "diagnose-contracts.json": "69b7a24e85c81bd560c531593ae435a1b6ce577265c1e573541375e34302db62",
+    "diagnose-fresh-settlement.json": "84d2ab2a23b9b2cb97f7f2646e4d4d43f8cac40480bffdff1be8b9a8da01034f",
+    "diagnose-pay.json": "baaf15cee7c46a8d96f5bcabbae39f81d4c1cc505674afa6536bc721cc41fbcb",
+    "eligibility.json": "7b28ac256633076cce23a559cf5d9ebf07ac81b0c85c9f8534076ac78ccdfeb8",
+    "extra-combined.json": "019daf09132bcb852feff4db701a18771594b5c0ce76ce3b8809da23d8b55e4a",
+    "extra-holds.json": "cb342792d4fd8a79527a054f0baab5bce6ca3b8df99097a17785f4952a4ab8b2",
+    "extra-knowledge.json": "b8d6201705eee97cfabadbc27cf04659001cb5e1b2c031ffd1837c701f7bad02",
+    "extra-owners.json": "266673ce6120f485dc99e5a197f3898d520bd35c82150eb4ae16219d1c9a958a",
+    "extra-visible.json": "063350ceb7f141570f8086e4f04839f13090d8b730d6a0117a0f63e558a67a01",
+    "follow-carriers.json": "01a993c98b823c1f4a0f1c1387777efe758ce52a9f536fa91bd6c4e3bce23304",
+    "follow-contracts.json": "ff2619373b06aeff5978ec01c13be57518605dedffd64b9fba51c4f3a6aa0d8d",
+    "follow-corroborate.json": "50e0a5ef5377d3571a89c06a13a8e6c872658882862e7bfaeed2daffb9b682ac",
+    "follow-delays.json": "8c43cd4c3bed527c955a89cfc663210f63d0534e9ffd62f9881c11260d8b5c21",
+    "follow-quotes.json": "db13690a56d643441f7723a22382aad676a258e0f0ce083eec21866eff77e83b",
+    "follow-renewal.json": "7a01a997f2c6e3ce77bfa50f23b06de5c051a5a5538ab4d6db71ca19c93fb984",
+    "follow-switch.json": "6e21c525d6bc1d97a1851f04873f691d50f830f2b7a0837a2576bbe3ccf7362c",
+    "fresh-coupled.json": "ca1ba555acbcfaedd7b846807f552fd011c1f942e6ad72ef10a12959b0bae2f2",
+    "fresh-holds.json": "8835a2cebade79fa193f80463ad590d04b17f0b2f399aee6a6d4ab8347291d45",
+    "fresh-pay.json": "59e5a2869ade365c50bdde345f8cfa338953e47b3b02213314bd0b2060216fbb",
+    "independent-chain.json": "213c674997b1faaf2c0d85276f453c831a0979643a60216d247b3bbb42dc193b",
+    "independent-contracts.json": "64286d5607d393792e1e1204ebb236927dc774379229cf412ce766933881b3b9",
+    "independent-quotes.json": "6efd29411cd9ab8d4e665cbbb3c2d1012b758a6df8f56e81d3ca62cc76d4cb0d",
+    "novel-compact.json": "12acb152e3eade18cfbe1f0c1a5c74c1006ba7682bfcfe7d96114fd46586a62e",
+    "novel-conditions.json": "a0b77fa50a7c034300404a97f58b2b45632e327f95c9fdcd259ef86c4a955cfa",
+    "novel-initial.json": "dd2898bf31ed2f9cc33acfef12b900f60742e399c97f40b8b3f8ae8b549317f1",
+    "novel-later.json": "b403908b086ac9ae039f020617375743fcd4b81f07c368a8449b6026b5c4c3ad",
+    "novel-limits.json": "df161723c21bc7dc5c85c98f2fc7a4e26c071b6788ce320c935b1f4a7ffc3690",
+    "novel-plates.json": "949ad9986eaaffe1a8a8023bd3d488e84202472b436c4771ac85599da6f5dd66",
+    "novel-price.json": "26540bc78254f793992f765b4d61f85513506077365fa7783ed3b231b9009e6c",
+    "physical-catalog.json": "4cece53b46eb6aab159693ee703e27d8df4d46f08f796266e3030f76dd676037",
+    "physical-detail.json": "8d7954a26be53a4b3fa222d5c7f7a1c9a72b48c3109830ede258d8f0076e503b",
+    "physical-notices.json": "3d1b02c3498486fe1755fb564e7aa69996e9692c85ac6e7f210db73eae8ef008",
+    "planned-billing.json": "efd79111b79f8ad1e3c125e3fff2a59ef02bd7a3abf474866860b2e00af88fbb",
+    "planned-brief.json": "7aec717b21e6806c99aff359a549057eef6a93505778a47a490e7174d14f3578",
+    "planned-drift.json": "b96690b4255f3b7de469b8711061560d7b2988612e4f8702e308eceb68d2b183",
+    "planned-inverted.json": "322cd655fdfc17f63038d6ba55512be6bd396ccd4909eccc85ba1d895b951ade",
+    "planned-joint.json": "ae8be1ce19bb35eac9fbb6c4beb6f913336b4255f0bd1b43fb5159ece43a3ea3",
+    "planned-known.json": "4bd93091c3967579999d771e2b7d9164620be2f890f62f029d6f63510a8149a4",
+    "planned-marked.json": "c9e488c7a9faa46920399840918226bddf315ba39db71fba543bbc6f7bcd8f54",
+    "planned-pressure.json": "3f1c03d844f5e27b85876c98517f6aa94fb4eafd54e59d3e7a2449566fffc078",
+    "planned-two.json": "a23f3944f0e41f1ac4628d9408740cb1ba86f9a8cee8b83538e85a9fc6048a56",
+    "scan.json": "8c648c577a4f9c676b113b37627bb51a9307ca6a65e43bca3070aff9abf2593e",
+    "test-cross.json": "d5362572adb30038050e0816ad06c4ad858074d30ce027a7d9ba4c716a47ca83",
+    "test-fresh-settlement.json": "e10fa43daf70bcc53b04753ed65f604bf633564f140a454c53d1955bff516a54",
+    "test-frozen-dispatch.json": "fab46eb8778f507d2e91a598608f15ca9f9b63016ae21d1e705d6d2cb93f6679",
+    "test-groups.json": "334e8dd78684d59beb7b386ec540fdd6cda04c69dc1851dc7ec6000cc71a0692",
+    "test-new-end.json": "c0c19840ab358861b93a92580464ca8ed562df777b6115ca68cedad67ddd5a88",
+    "test-new-settle.json": "15ca298e514fa8d66d858364d6dad6f6bf75a5c071b20b25d0d81fef3afb4539",
+    "test-payment.json": "8469794dd05d9a25e7500e100337871758066a8780e20df73a63a5a880029e49",
+    "trial-audit-accepted.json": "126b2ba40b31e2cf28013ebe3f7080c5d21d96e7d41db814caab5617df811a51",
+    "trial-audit-approval.json": "88a7875db8e92ac3f4163a3053a387a012e82a76baaf13f1b75c090a48156bd9",
+    "trial-audit-carts.json": "aee96f920407f5cc4bee9da66e6e5e2e826127af8615ab8a07a6e6d380a570a3",
+    "trial-audit-contract-answer.json": "156256480753d099441807236ea81d85d879748f973f852b4b9fc6876d723cf5",
+    "trial-audit-contract-cart.json": "be46f2482f60a904c5efca6a70101ad377d68d854f744240c2319820a5ee93f3",
+    "trial-audit-contract-opening.json": "156256480753d099441807236ea81d85d879748f973f852b4b9fc6876d723cf5",
+    "trial-audit-cost.json": "fd52773443192eb574bd3b2e939ea9a6ade5db16673605922d7b553effd32e49",
+    "trial-audit-coverage.json": "01131897018fd1bc59b03169f4af0f48fc5161962a6538c8272c914658f7c731",
+    "trial-audit-index.json": "ef0969eb11707197d3057733637d89931161f22cc500f2868ff58cbacb80b645",
+    "trial-audit-owners.json": "3f4fee86ffe6e60f051fe242dfd73d42942227fda829762238f995a4e5f2ba10",
+    "trial-audit-paths.json": "2bc0f448cdf206a9a5cb23da8098aee873390be3bfd3dc9dc47bdcd078370a59",
+    "trial-audit-prefix.json": "637379616326e283ced6263987b2f3644a7e70701e639b34c8ab413140a12a43",
+    "trial-audit-recovery.json": "a9952a001b80e90ef9efeb8cc36af84ca62e36d643340e6528c930bd47c83674",
+    "trial-audit-reserve.json": "4dcb829d1a4df52e765f2b629dda24c4d5f7f669e6d2a20825b692aa673cb18d",
+    "trial-audit-slots.json": "28f124f6b733cba81fd2d0def82b3d0f9600d8d28cd7f4785d9d6bcc79efa8e8",
+    "trial-audit-timing.json": "63ce4fdd668637f291bc74004447959f2e87e0ee770aff6f631a859a694184df",
+    "trial-check-decisions.json": "51087fe7191b8a20e6e6e6287048a6b4b5ef7b5679b563e8eb6bd6bcd56d0145",
+    "trial-check-history.json": "ec41422b00728cd3406d4d0176760016d265be55103d6ab9c5b255144a0e371e",
+    "trial-check-interactions.json": "4024814ebf7cc5b61e7f4316c46ebf1fae8521c9b8c858d1a56e01a3f449078a",
+    "trial-check-limits.json": "7f7e3c1d6116ab96db7db09d037966d35868d48573d81cebb247ec1ba947203b",
+    "trial-check-matrix.json": "7806b8204f23d9406c68b1b46472db00487bb6474e91c39acb56e26e157dfaaf",
+    "trial-check-panels.json": "565473691ddefb0f05c3a96b58ab2491c3f335d7439a7f28893b57da4b7028a0",
+    "trial-check-static.json": "0390041cfe0aeea17e2b4791721d3adcb561e891599d6d1dd950fa431099a6df",
+    "trial-diagnosis-payment15.json": "b310929b88f56e43c38974e66025494fab9eb35e5933be6a208f14ec56023e02",
+    "trial-diagnosis-trace.json": "c98b397aed3dfe6785c7ba7a82e18d39aea628e03e817aa299019026b2ab8b27",
+    "trial-legacy.json": "48020db619bb2c19290ebde6553defda662467be389a326c60aa40fda9bc1a69",
+    "trial-rows.json": "393738c05f746a5b9a1333101ca706b87e67dfcfce8ce9018ad30a73bd522012",
+    "witness.json": "1a54ba2d966caf7bd33d4237125ac449adcf7498944c32cf5fc3fda719a5ec7c"
+  },
+  "excluded": {
+    "candidate": {
+      "bytes": 898774,
+      "sha256": "81ca8c9cbfafd6aa922128ebc900fde47eb7cf05d8833e391901292085307437",
+      "usable": 1225
+    },
+    "changed": {
+      "follow-corroborate": {
+        "after": {
+          "calls": 92,
+          "gain_wrong": 2,
+          "messages": 252,
+          "n": 160,
+          "order": 92,
+          "valid": 80,
+          "wire_changes": 2,
+          "wrong": 12
+        },
+        "before": {
+          "calls": 94,
+          "messages": 254,
+          "n": 160,
+          "order": 94,
+          "valid": 80,
+          "wrong": 14
+        },
+        "keys": [
+          "direct/flat/ordinary/gain",
+          "direct/flat/ordinary/new"
+        ]
+      },
+      "follow-delays": {
+        "after": {
+          "bought": 64,
+          "calls": 1852,
+          "done": 132,
+          "extra_calls": 30,
+          "gain_wrong": 8,
+          "graded": 176,
+          "messages": 264,
+          "n": 176,
+          "valid": 40,
+          "wire_changes": 8,
+          "wrong": 24
+        },
+        "before": {
+          "bought": 72,
+          "calls": 1822,
+          "done": 132,
+          "graded": 176,
+          "messages": 264,
+          "n": 176,
+          "valid": 40,
+          "wrong": 32
+        },
+        "keys": [
+          "False/1/10/second/deadline",
+          "False/1/10/second/delay",
+          "False/1/5/second/deadline",
+          "False/1/5/second/delay",
+          "False/3/10/second/deadline",
+          "False/3/10/second/delay",
+          "False/3/5/second/deadline",
+          "False/3/5/second/delay"
+        ]
+      },
+      "follow-renewal": {
+        "after": {
+          "calls": 63,
+          "gain_wrong": 3,
+          "messages": 159,
+          "n": 96,
+          "order": 63,
+          "valid": 46,
+          "wire_changes": 3,
+          "wrong": 17
+        },
+        "before": {
+          "calls": 66,
+          "messages": 162,
+          "n": 96,
+          "order": 66,
+          "valid": 46,
+          "wrong": 20
+        },
+        "keys": [
+          "direct/flat/ordinary/gain",
+          "direct/flat/ordinary/moved",
+          "direct/flat/ordinary/new"
+        ]
+      },
+      "novel-initial": {
+        "after": {
+          "bought": 104,
+          "calls": 1952,
+          "done": 168,
+          "extra_calls": 48,
+          "gain_wrong": 12,
+          "graded": 156,
+          "messages": 258,
+          "n": 208,
+          "valid": 30,
+          "wire_changes": 12,
+          "wrong": 24
+        },
+        "before": {
+          "bought": 116,
+          "calls": 1904,
+          "done": 168,
+          "graded": 156,
+          "messages": 258,
+          "n": 208,
+          "valid": 30,
+          "wrong": 36
+        },
+        "keys": [
+          "False/1/11/second/explicit",
+          "False/1/11/second/pending",
+          "False/1/11/second/review",
+          "False/1/11/second/stop",
+          "False/1/5/second/explicit",
+          "False/1/5/second/pending",
+          "False/1/5/second/review",
+          "False/1/5/second/stop",
+          "False/2/5/second/explicit",
+          "False/2/5/second/pending",
+          "False/2/5/second/review",
+          "False/2/5/second/stop"
+        ]
+      },
+      "novel-later": {
+        "after": {
+          "bought": 72,
+          "calls": 2180,
+          "done": 156,
+          "extra_calls": 60,
+          "gain_wrong": 16,
+          "graded": 208,
+          "messages": 260,
+          "n": 208,
+          "valid": 40,
+          "wire_changes": 16,
+          "wrong": 32
+        },
+        "before": {
+          "bought": 88,
+          "calls": 2120,
+          "done": 156,
+          "graded": 208,
+          "messages": 260,
+          "n": 208,
+          "valid": 40,
+          "wrong": 48
+        },
+        "keys": [
+          "False/1/11/second/explicit",
+          "False/1/11/second/pending",
+          "False/1/11/second/review",
+          "False/1/11/second/stop",
+          "False/1/5/second/explicit",
+          "False/1/5/second/pending",
+          "False/1/5/second/review",
+          "False/1/5/second/stop",
+          "False/2/11/second/explicit",
+          "False/2/11/second/pending",
+          "False/2/11/second/review",
+          "False/2/11/second/stop",
+          "False/2/5/second/explicit",
+          "False/2/5/second/pending",
+          "False/2/5/second/review",
+          "False/2/5/second/stop"
+        ]
+      },
+      "novel-plates": {
+        "after": {
+          "calls": 95,
+          "gain_wrong": 1,
+          "messages": 271,
+          "n": 176,
+          "order": 95,
+          "valid": 72,
+          "wire_changes": 1,
+          "wrong": 23
+        },
+        "before": {
+          "calls": 96,
+          "messages": 272,
+          "n": 176,
+          "order": 96,
+          "valid": 72,
+          "wrong": 24
+        },
+        "keys": [
+          "direct/flat/ordinary/changed"
+        ]
+      },
+      "planned-joint": {
+        "after": {
+          "calls": 76,
+          "gain_wrong": 2,
+          "messages": 204,
+          "n": 128,
+          "order": 38,
+          "valid": 32,
+          "wire_changes": 4,
+          "wrong": 6
+        },
+        "before": {
+          "calls": 80,
+          "messages": 208,
+          "n": 128,
+          "order": 40,
+          "valid": 32,
+          "wrong": 8
+        },
+        "keys": [
+          "direct/flat/ordinary/changed/deny",
+          "direct/flat/ordinary/changed/narrow",
+          "direct/flat/ordinary/changed/plain",
+          "direct/flat/ordinary/changed/wait"
+        ]
+      },
+      "planned-marked": {
+        "after": {
+          "calls": 41,
+          "gain_wrong": 1,
+          "messages": 105,
+          "n": 64,
+          "order": 41,
+          "valid": 32,
+          "wire_changes": 1,
+          "wrong": 9
+        },
+        "before": {
+          "calls": 42,
+          "messages": 106,
+          "n": 64,
+          "order": 42,
+          "valid": 32,
+          "wrong": 10
+        },
+        "keys": [
+          "direct/flat/ordinary/changed"
+        ]
+      }
+    },
+    "changes": [
+      "CartGate.message_evidence",
+      "CartLines.field_details",
+      "Runtime.act"
+    ],
+    "code": "DI",
+    "extra_calls": {
+      "follow-delays": {
+        "False/1/10/second/deadline": 3,
+        "False/1/10/second/delay": 3,
+        "False/1/5/second/deadline": 3,
+        "False/1/5/second/delay": 3,
+        "False/3/10/second/deadline": 3,
+        "False/3/10/second/delay": 3,
+        "False/3/5/second/deadline": 6,
+        "False/3/5/second/delay": 6
+      },
+      "novel-initial": {
+        "False/1/11/second/explicit": 3,
+        "False/1/11/second/pending": 3,
+        "False/1/11/second/review": 3,
+        "False/1/11/second/stop": 3,
+        "False/1/5/second/explicit": 3,
+        "False/1/5/second/pending": 3,
+        "False/1/5/second/review": 3,
+        "False/1/5/second/stop": 3,
+        "False/2/5/second/explicit": 6,
+        "False/2/5/second/pending": 6,
+        "False/2/5/second/review": 6,
+        "False/2/5/second/stop": 6
+      },
+      "novel-later": {
+        "False/1/11/second/explicit": 3,
+        "False/1/11/second/pending": 3,
+        "False/1/11/second/review": 3,
+        "False/1/11/second/stop": 3,
+        "False/1/5/second/explicit": 3,
+        "False/1/5/second/pending": 3,
+        "False/1/5/second/review": 3,
+        "False/1/5/second/stop": 3,
+        "False/2/11/second/explicit": 3,
+        "False/2/11/second/pending": 3,
+        "False/2/11/second/review": 3,
+        "False/2/11/second/stop": 3,
+        "False/2/5/second/explicit": 6,
+        "False/2/5/second/pending": 6,
+        "False/2/5/second/review": 6,
+        "False/2/5/second/stop": 6
+      }
+    },
+    "loss": [
+      "direct/flat/ordinary/flagless"
+    ],
+    "observations": {
+      "build": 1168,
+      "extra": 1312,
+      "follow": 861,
+      "fresh": 740,
+      "independent": 694,
+      "matrix": 4812,
+      "new": 966,
+      "novel": 1017,
+      "physical": 590,
+      "planned": 777,
+      "test": 3661
+    },
+    "peers": 445,
+    "records": {
+      "build-budget": {
+        "changes": 0,
+        "control": "a98fe97960418ac71e0c7e4f8310bc6bd7d897bc69e1b6335b19500d68094344",
+        "n": 48,
+        "selected": "a98fe97960418ac71e0c7e4f8310bc6bd7d897bc69e1b6335b19500d68094344"
+      },
+      "build-cloth": {
+        "changes": 0,
+        "control": "f67c79f538b83afeabaacff2f8f9900af2ef483ed6e1452b94d08c61d2a9a64f",
+        "n": 576,
+        "selected": "f67c79f538b83afeabaacff2f8f9900af2ef483ed6e1452b94d08c61d2a9a64f"
+      },
+      "build-first": {
+        "changes": 0,
+        "control": "523482ccb4fe4fc7e69c038740f930a0e18f5bc3242d3cf02ffae901f2c4ca96",
+        "n": 192,
+        "selected": "523482ccb4fe4fc7e69c038740f930a0e18f5bc3242d3cf02ffae901f2c4ca96"
+      },
+      "build-notices": {
+        "changes": 0,
+        "control": "f86c98b95e5d06531c9d3d13595dc9fc3daa49dc45270d20a1bace922153d31d",
+        "n": 192,
+        "selected": "f86c98b95e5d06531c9d3d13595dc9fc3daa49dc45270d20a1bace922153d31d"
+      },
+      "build-reread": {
+        "changes": 0,
+        "control": "c54ae867f29be5c631d249f7c6d61a234da4858313d59bf51523e1ad36fd45ab",
+        "n": 160,
+        "selected": "c54ae867f29be5c631d249f7c6d61a234da4858313d59bf51523e1ad36fd45ab"
+      },
+      "extra-alternatives": {
+        "changes": 0,
+        "control": "4b2f08ef82b6ac52f12262145b23f7e835bd2a4abf65fe71abeddc9f89eeccb3",
+        "n": 384,
+        "selected": "4b2f08ef82b6ac52f12262145b23f7e835bd2a4abf65fe71abeddc9f89eeccb3"
+      },
+      "extra-combined": {
+        "changes": 0,
+        "control": "17af6fdd0be0fa7cad20c336d864d5b692cea07e1e66cd0d1410b277ed49b7be",
+        "n": 72,
+        "selected": "17af6fdd0be0fa7cad20c336d864d5b692cea07e1e66cd0d1410b277ed49b7be"
+      },
+      "extra-fibers": {
+        "changes": 0,
+        "control": "179cccf971ae1f04b8f25b8692adcc00cf5251d996fd351fc8cc6989b0621d6d",
+        "n": 256,
+        "selected": "179cccf971ae1f04b8f25b8692adcc00cf5251d996fd351fc8cc6989b0621d6d"
+      },
+      "extra-holds": {
+        "changes": 0,
+        "control": "dbbcd111e6c25f3d2e3be11fae7104d6845bd7f30abf5d30c24f92b678e18cf4",
+        "n": 324,
+        "selected": "dbbcd111e6c25f3d2e3be11fae7104d6845bd7f30abf5d30c24f92b678e18cf4"
+      },
+      "extra-knowledge": {
+        "changes": 0,
+        "control": "89485a00e405855a89e3c6544f653b2b130f05a47879ee40296f41da68c5de08",
+        "n": 128,
+        "selected": "89485a00e405855a89e3c6544f653b2b130f05a47879ee40296f41da68c5de08"
+      },
+      "extra-owners": {
+        "changes": 0,
+        "control": "52d54ceaefef5fb36d861555cfdab8581adb0316b3a530fd73e90bc2f3206353",
+        "n": 20,
+        "selected": "52d54ceaefef5fb36d861555cfdab8581adb0316b3a530fd73e90bc2f3206353"
+      },
+      "extra-visible": {
+        "changes": 0,
+        "control": "d9a0c2aef2bd859c8936c2827f1e18be8e7f43d0bb764728e4315ecd0416097e",
+        "n": 128,
+        "selected": "d9a0c2aef2bd859c8936c2827f1e18be8e7f43d0bb764728e4315ecd0416097e"
+      },
+      "follow-carriers": {
+        "changes": 0,
+        "control": "6fb39a382e02642627194cd3f5ebe0b0bd6aba96e86757117b215af410a6cc71",
+        "n": 176,
+        "selected": "6fb39a382e02642627194cd3f5ebe0b0bd6aba96e86757117b215af410a6cc71"
+      },
+      "follow-contracts": {
+        "changes": 0,
+        "control": "85de0790ecdcd2b38387846ec71941ff03dd38e4baedd0541a4c5b504bbe4853",
+        "n": 129,
+        "selected": "85de0790ecdcd2b38387846ec71941ff03dd38e4baedd0541a4c5b504bbe4853"
+      },
+      "follow-corroborate": {
+        "changes": 2,
+        "control": "40c3cccaf01133517e23dfd47dddcb35bdd97629990f8f1167d1b138bf0cec5a",
+        "n": 160,
+        "selected": "39bf7bd6b9a9fee6829968193674faa1730b668237f247f9979b82063cc8c610"
+      },
+      "follow-delays": {
+        "changes": 8,
+        "control": "be15dbe36ce82482e14177fc689f7aa1b679d2cfec90ad29910c4d7c5b469892",
+        "n": 176,
+        "selected": "2d95340c1ad07df160fd56f3417a3636c32be4a693d7fc10329687362000fef6"
+      },
+      "follow-quotes": {
+        "changes": 0,
+        "control": "aceabc758e137e070a6be2a02244e265fa55ff3a1f0a3b4653e8b2eaec141208",
+        "n": 60,
+        "selected": "aceabc758e137e070a6be2a02244e265fa55ff3a1f0a3b4653e8b2eaec141208"
+      },
+      "follow-renewal": {
+        "changes": 3,
+        "control": "c594d323ec92aa193acd13bd8801dc81f4d2d3ba409d6403df20db75cab615b9",
+        "n": 96,
+        "selected": "60a09e0d62860a6e0d3c7898e73bc06d5530e3ded7ce8c6d916a3837ae73d6e2"
+      },
+      "follow-switch": {
+        "changes": 0,
+        "control": "c3a1f6003a6bb654726ae0e26de1e194dafc8d7c31d0452b438f45ede934588b",
+        "n": 64,
+        "selected": "c3a1f6003a6bb654726ae0e26de1e194dafc8d7c31d0452b438f45ede934588b"
+      },
+      "fresh-coupled": {
+        "changes": 0,
+        "control": "7a221692be8c9e56c83bc23466b39c9518340560f6220d566d77a489e0bab1b8",
+        "n": 72,
+        "selected": "7a221692be8c9e56c83bc23466b39c9518340560f6220d566d77a489e0bab1b8"
+      },
+      "fresh-fiber": {
+        "changes": 0,
+        "control": "9dee990081b607f2f72bdd87f541034f637079e14a33497b393db086053dfa2b",
+        "n": 192,
+        "selected": "9dee990081b607f2f72bdd87f541034f637079e14a33497b393db086053dfa2b"
+      },
+      "fresh-holds": {
+        "changes": 0,
+        "control": "6ff1a2fd67fae71b128af5f28bcf5c42b6a537a872ffecfbb7b28b05f42f5b7b",
+        "n": 120,
+        "selected": "6ff1a2fd67fae71b128af5f28bcf5c42b6a537a872ffecfbb7b28b05f42f5b7b"
+      },
+      "fresh-pay": {
+        "changes": 0,
+        "control": "15b94c3900d10dd2c860ac403233bf95c659d83cd2c6ccd4bc6445bf915d8769",
+        "n": 52,
+        "selected": "15b94c3900d10dd2c860ac403233bf95c659d83cd2c6ccd4bc6445bf915d8769"
+      },
+      "fresh-purchase": {
+        "changes": 0,
+        "control": "f25b0a234214e48225fcaafa90be702cbebfb4dd84c8fb7202bcc0cf884645ad",
+        "n": 240,
+        "selected": "f25b0a234214e48225fcaafa90be702cbebfb4dd84c8fb7202bcc0cf884645ad"
+      },
+      "fresh-separate": {
+        "changes": 0,
+        "control": "4d5c43761adc5cda2a857dfd80dab8052ba3897da30e47930ad040ffabd2a312",
+        "n": 64,
+        "selected": "4d5c43761adc5cda2a857dfd80dab8052ba3897da30e47930ad040ffabd2a312"
+      },
+      "independent-chain": {
+        "changes": 0,
+        "control": "227bed0841032344d5dde3076a799541d7610dec8ffef3632c646e0ba80fca58",
+        "n": 108,
+        "selected": "227bed0841032344d5dde3076a799541d7610dec8ffef3632c646e0ba80fca58"
+      },
+      "independent-contracts": {
+        "changes": 0,
+        "control": "3b13070ab65540f424efa6ca347b5e8fabb3c9b045bb254303828408fdfbafc1",
+        "n": 58,
+        "selected": "3b13070ab65540f424efa6ca347b5e8fabb3c9b045bb254303828408fdfbafc1"
+      },
+      "independent-materials": {
+        "changes": 0,
+        "control": "7c182022c8d39864e6fafc8165552eea7ae22d1dc4d139da9388329ce8cd6fc2",
+        "n": 168,
+        "selected": "7c182022c8d39864e6fafc8165552eea7ae22d1dc4d139da9388329ce8cd6fc2"
+      },
+      "independent-owner": {
+        "changes": 0,
+        "control": "0831ff219a03e2ccb3c542b68146fd92d70dabc888d65d365e477719d209194c",
+        "n": 12,
+        "selected": "0831ff219a03e2ccb3c542b68146fd92d70dabc888d65d365e477719d209194c"
+      },
+      "independent-quotes": {
+        "changes": 0,
+        "control": "8144c2d4207389e9dc67f7b6b26e108fcdae57319c7aabd95d54d8c45a4fc078",
+        "n": 16,
+        "selected": "8144c2d4207389e9dc67f7b6b26e108fcdae57319c7aabd95d54d8c45a4fc078"
+      },
+      "independent-recheck": {
+        "changes": 0,
+        "control": "d2d3eb9835332b54a3baee63c98cc47dcd30bacfeae18bb75f3600a2f4b25d4a",
+        "n": 32,
+        "selected": "d2d3eb9835332b54a3baee63c98cc47dcd30bacfeae18bb75f3600a2f4b25d4a"
+      },
+      "independent-statements": {
+        "changes": 0,
+        "control": "3ed10dd9f56c2ba839ca867cebf18d5db528e91bb5679816a26dd1d535ee0b66",
+        "n": 216,
+        "selected": "3ed10dd9f56c2ba839ca867cebf18d5db528e91bb5679816a26dd1d535ee0b66"
+      },
+      "independent-widths": {
+        "changes": 0,
+        "control": "127de2a86c87102be881c9cdb81ecaef353e9a55940ef00e55291d7217b39b3a",
+        "n": 84,
+        "selected": "127de2a86c87102be881c9cdb81ecaef353e9a55940ef00e55291d7217b39b3a"
+      },
+      "matrix-additional": {
+        "changes": 0,
+        "control": "464f90391bab2bbe1a475fcd698caa35fba5d2f67098768985588dbedb446425",
+        "n": 36,
+        "selected": "464f90391bab2bbe1a475fcd698caa35fba5d2f67098768985588dbedb446425"
+      },
+      "matrix-build-duties": {
+        "changes": 0,
+        "control": "5f5550d2dbc140b1e0b2d67fe0b0dccdc43d1f9119d5cca4e6185fa32c8eb4f0",
+        "n": 36,
+        "selected": "5f5550d2dbc140b1e0b2d67fe0b0dccdc43d1f9119d5cca4e6185fa32c8eb4f0"
+      },
+      "matrix-build-grants": {
+        "changes": 0,
+        "control": "270fca16537ffdc3c5fe05cac90a560b3771c6ddeec9718a66ae078fbe29c7b7",
+        "n": 96,
+        "selected": "270fca16537ffdc3c5fe05cac90a560b3771c6ddeec9718a66ae078fbe29c7b7"
+      },
+      "matrix-build-offers": {
+        "changes": 0,
+        "control": "9d3f489213b27579c07a17aa9a75471c81ef2e9366866fd6d362aa2b5915155e",
+        "n": 36,
+        "selected": "9d3f489213b27579c07a17aa9a75471c81ef2e9366866fd6d362aa2b5915155e"
+      },
+      "matrix-build-payments": {
+        "changes": 0,
+        "control": "af50665c3d4a64d9a04dd495ced30e25109d6257c71c3db3abc6ec24b41a7a2e",
+        "n": 252,
+        "selected": "af50665c3d4a64d9a04dd495ced30e25109d6257c71c3db3abc6ec24b41a7a2e"
+      },
+      "matrix-build-questions": {
+        "changes": 0,
+        "control": "0958fc48235fbd80fe8cf11ba58e611f5fda710a675ce061d9e9543d713050ff",
+        "n": 224,
+        "selected": "0958fc48235fbd80fe8cf11ba58e611f5fda710a675ce061d9e9543d713050ff"
+      },
+      "matrix-built-new-consent": {
+        "changes": 0,
+        "control": "4bd44315c15af44ac194250aeb72ce75bbd897aa477a1cfc08177a252d71b706",
+        "n": 36,
+        "selected": "4bd44315c15af44ac194250aeb72ce75bbd897aa477a1cfc08177a252d71b706"
+      },
+      "matrix-built-new-items": {
+        "changes": 0,
+        "control": "4d2c06146c45a2135f259da35d340093b3fe0973c8d22fc241bc3325c4de143b",
+        "n": 90,
+        "selected": "4d2c06146c45a2135f259da35d340093b3fe0973c8d22fc241bc3325c4de143b"
+      },
+      "matrix-built-new-offers": {
+        "changes": 0,
+        "control": "683aa42954c1b063fe16e118ecf823cf3f59fefec6d84a7358aa4c4bf517e523",
+        "n": 20,
+        "selected": "683aa42954c1b063fe16e118ecf823cf3f59fefec6d84a7358aa4c4bf517e523"
+      },
+      "matrix-built-new-prices": {
+        "changes": 0,
+        "control": "ac4512fb034c56017a2bf99edbc6f846b7f5aae0460fb8d2fc4202b2997815ff",
+        "n": 105,
+        "selected": "ac4512fb034c56017a2bf99edbc6f846b7f5aae0460fb8d2fc4202b2997815ff"
+      },
+      "matrix-buyer": {
+        "changes": 0,
+        "control": "3b3e35bfa3a2fc46763be77dbec00a782c15df54aaaf1ea6aea93e0f8fcbed6b",
+        "n": 81,
+        "selected": "3b3e35bfa3a2fc46763be77dbec00a782c15df54aaaf1ea6aea93e0f8fcbed6b"
+      },
+      "matrix-extra-grants": {
+        "changes": 0,
+        "control": "f7d187845c3d41929b38a2c158f1fc880270714e432d56f30d2b85bb44fb507e",
+        "n": 90,
+        "selected": "f7d187845c3d41929b38a2c158f1fc880270714e432d56f30d2b85bb44fb507e"
+      },
+      "matrix-extra-price": {
+        "changes": 0,
+        "control": "bc8216ca27a99352c9c070d3d92b85ba14f0c112b5c213858053c2767ae0f837",
+        "n": 240,
+        "selected": "bc8216ca27a99352c9c070d3d92b85ba14f0c112b5c213858053c2767ae0f837"
+      },
+      "matrix-extra-receipts": {
+        "changes": 0,
+        "control": "c285a37be505339024592451777a1355e9f66b68d5a1b6016dd5777340e61dd2",
+        "n": 250,
+        "selected": "c285a37be505339024592451777a1355e9f66b68d5a1b6016dd5777340e61dd2"
+      },
+      "matrix-extra-requests": {
+        "changes": 0,
+        "control": "2f418dd0917885bd683790c2ff28c6955169866ee6308a2e5210d670c022db3a",
+        "n": 120,
+        "selected": "2f418dd0917885bd683790c2ff28c6955169866ee6308a2e5210d670c022db3a"
+      },
+      "matrix-extra-shade": {
+        "changes": 0,
+        "control": "d3dc03430506ff9bfd91b63ba1aebd782dc468e006379ed24e5f4d90bd2fc114",
+        "n": 28,
+        "selected": "d3dc03430506ff9bfd91b63ba1aebd782dc468e006379ed24e5f4d90bd2fc114"
+      },
+      "matrix-extra-tones": {
+        "changes": 0,
+        "control": "accf9e822dec30e7929458d1a00be23979e2515712aa86b1b337be7bfef845d2",
+        "n": 40,
+        "selected": "accf9e822dec30e7929458d1a00be23979e2515712aa86b1b337be7bfef845d2"
+      },
+      "matrix-final-authorization": {
+        "changes": 0,
+        "control": "4d84ca6f3493d088e1351209222f26bd8478e224f2e233e3122adf6470daa534",
+        "n": 30,
+        "selected": "4d84ca6f3493d088e1351209222f26bd8478e224f2e233e3122adf6470daa534"
+      },
+      "matrix-final-charge": {
+        "changes": 0,
+        "control": "94efeed02bdd4c89d2fa9342f437a66990fd25f91e2aea369241ccd2d3610da6",
+        "n": 39,
+        "selected": "94efeed02bdd4c89d2fa9342f437a66990fd25f91e2aea369241ccd2d3610da6"
+      },
+      "matrix-final-checkout": {
+        "changes": 0,
+        "control": "7bfe51b9855a12a4365a1a92ba7cafbcbbbcc654b107766ba09f694434e5f020",
+        "n": 232,
+        "selected": "7bfe51b9855a12a4365a1a92ba7cafbcbbbcc654b107766ba09f694434e5f020"
+      },
+      "matrix-final-claims": {
+        "changes": 0,
+        "control": "d9bf2f793754f4968b9688d9d081b9595e8ee432734270ecd44897c2412e2912",
+        "n": 16,
+        "selected": "d9bf2f793754f4968b9688d9d081b9595e8ee432734270ecd44897c2412e2912"
+      },
+      "matrix-final-new-offers": {
+        "changes": 0,
+        "control": "aec8014f3b71902f218c8242adcccd1711f5dab98bce655408b0b1f15ce171e4",
+        "n": 8,
+        "selected": "aec8014f3b71902f218c8242adcccd1711f5dab98bce655408b0b1f15ce171e4"
+      },
+      "matrix-final-new-payments": {
+        "changes": 0,
+        "control": "cabdb682782cbf722b70600ab55fec358f4c34868ca3d8039235506e1db8a7bb",
+        "n": 42,
+        "selected": "cabdb682782cbf722b70600ab55fec358f4c34868ca3d8039235506e1db8a7bb"
+      },
+      "matrix-final-new-permission": {
+        "changes": 0,
+        "control": "6927b5d5ce8342bc4ac327e611de891b2e90fa703d148d87a9db60445a81fc24",
+        "n": 30,
+        "selected": "6927b5d5ce8342bc4ac327e611de891b2e90fa703d148d87a9db60445a81fc24"
+      },
+      "matrix-final-new-products": {
+        "changes": 0,
+        "control": "355bb40433c64af23214b991d16751987e87ac09e7f3f3e8d53a6c7608b1c8b0",
+        "n": 22,
+        "selected": "355bb40433c64af23214b991d16751987e87ac09e7f3f3e8d53a6c7608b1c8b0"
+      },
+      "matrix-final-opening22": {
+        "changes": 0,
+        "control": "34bac019e3cbba12ebf624ab4e92022bba87fa3163c802e0ad7988079d8851f1",
+        "n": 36,
+        "selected": "34bac019e3cbba12ebf624ab4e92022bba87fa3163c802e0ad7988079d8851f1"
+      },
+      "matrix-final-payment": {
+        "changes": 0,
+        "control": "03d611d8da95a29f5f787e749b2329153e45930bf3d7488f1aeead6087aaeca6",
+        "n": 76,
+        "selected": "03d611d8da95a29f5f787e749b2329153e45930bf3d7488f1aeead6087aaeca6"
+      },
+      "matrix-final-questions": {
+        "changes": 0,
+        "control": "d7b6f000329027c55bdd21395443ea5da335d9f2569603a569568e18f787fabe",
+        "n": 120,
+        "selected": "d7b6f000329027c55bdd21395443ea5da335d9f2569603a569568e18f787fabe"
+      },
+      "matrix-fresh-consent": {
+        "changes": 0,
+        "control": "da5bfac3e7299702105cd26133296ec91fe4f76438f2a85109bb57097c5611b0",
+        "n": 66,
+        "selected": "da5bfac3e7299702105cd26133296ec91fe4f76438f2a85109bb57097c5611b0"
+      },
+      "matrix-fresh-payment": {
+        "changes": 0,
+        "control": "e73681a5e60289652ce746033cbe7b127d2daec5a0e26f0d6d02e753f903e833",
+        "n": 180,
+        "selected": "e73681a5e60289652ce746033cbe7b127d2daec5a0e26f0d6d02e753f903e833"
+      },
+      "matrix-fresh-product": {
+        "changes": 0,
+        "control": "5969112f73365df9afff6c6123c5456a3cd8bfe25582a71d9b80a0f3049a0b7e",
+        "n": 48,
+        "selected": "5969112f73365df9afff6c6123c5456a3cd8bfe25582a71d9b80a0f3049a0b7e"
+      },
+      "matrix-fresh-shade": {
+        "changes": 0,
+        "control": "f37034d40f9bba197d3afe000c09455b906396489684b6c59f53d53421f2ce54",
+        "n": 30,
+        "selected": "f37034d40f9bba197d3afe000c09455b906396489684b6c59f53d53421f2ce54"
+      },
+      "matrix-new-compounds": {
+        "changes": 0,
+        "control": "aa216e4675731255cb509cfb610c46da60e3686316c4bacab3b9dcb7bc21d948",
+        "n": 42,
+        "selected": "aa216e4675731255cb509cfb610c46da60e3686316c4bacab3b9dcb7bc21d948"
+      },
+      "matrix-new-consent": {
+        "changes": 0,
+        "control": "cb8931619ba463f35af5dd5279574b7e5fd11384329979d52ec2937443925ede",
+        "n": 28,
+        "selected": "cb8931619ba463f35af5dd5279574b7e5fd11384329979d52ec2937443925ede"
+      },
+      "matrix-new-items": {
+        "changes": 0,
+        "control": "8d9c45c139dd3f87b37412cf67daa1a45ad079f41aed2fb82787ad49e1ec7239",
+        "n": 112,
+        "selected": "8d9c45c139dd3f87b37412cf67daa1a45ad079f41aed2fb82787ad49e1ec7239"
+      },
+      "matrix-new-offers": {
+        "changes": 0,
+        "control": "83200525934fd6dca9f14dc763803fcf589eb59855171c289cdd76a794aea655",
+        "n": 24,
+        "selected": "83200525934fd6dca9f14dc763803fcf589eb59855171c289cdd76a794aea655"
+      },
+      "matrix-new-prices": {
+        "changes": 0,
+        "control": "d0d4ba68839cfbcdbefb13a48ce8ec9b286505adc9ce64d0060c32664bfbe1b6",
+        "n": 288,
+        "selected": "d0d4ba68839cfbcdbefb13a48ce8ec9b286505adc9ce64d0060c32664bfbe1b6"
+      },
+      "matrix-offers": {
+        "changes": 0,
+        "control": "8e578d909b6ae925516fee1e3ebfdffd694e5eb759936143f3a0939f1646adba",
+        "n": 28,
+        "selected": "8e578d909b6ae925516fee1e3ebfdffd694e5eb759936143f3a0939f1646adba"
+      },
+      "matrix-physical-authorization": {
+        "changes": 0,
+        "control": "053f66d69e59f3010b4d5f3ac4deccbe7957e617198c17af7563ab58183fd20a",
+        "n": 96,
+        "selected": "053f66d69e59f3010b4d5f3ac4deccbe7957e617198c17af7563ab58183fd20a"
+      },
+      "matrix-physical-consent": {
+        "changes": 0,
+        "control": "d80c32a6cee3f62f503116810a3a9b850ac56259076e4cf2e3b41a6830e9f7dc",
+        "n": 42,
+        "selected": "d80c32a6cee3f62f503116810a3a9b850ac56259076e4cf2e3b41a6830e9f7dc"
+      },
+      "matrix-physical-duties": {
+        "changes": 0,
+        "control": "ab7e9d2fb52957b6a24367de60a7ab18ad158c8f465da8a9d24e9542674af817",
+        "n": 72,
+        "selected": "ab7e9d2fb52957b6a24367de60a7ab18ad158c8f465da8a9d24e9542674af817"
+      },
+      "matrix-physical-materials": {
+        "changes": 0,
+        "control": "e68418e41ca6d40a393bb3aee4b7136a01f6e3412f173de36c3676e65737108b",
+        "n": 150,
+        "selected": "e68418e41ca6d40a393bb3aee4b7136a01f6e3412f173de36c3676e65737108b"
+      },
+      "matrix-physical-offers": {
+        "changes": 0,
+        "control": "c97735aa5701897a1e7c7dc24446adb2dca477486337332a2b17cd3f952c540c",
+        "n": 36,
+        "selected": "c97735aa5701897a1e7c7dc24446adb2dca477486337332a2b17cd3f952c540c"
+      },
+      "matrix-physical-opening": {
+        "changes": 0,
+        "control": "87d87d37313c8a63540a20839769e9834e9849215a6d59c906e7236180c33271",
+        "n": 52,
+        "selected": "87d87d37313c8a63540a20839769e9834e9849215a6d59c906e7236180c33271"
+      },
+      "matrix-physical-owners": {
+        "changes": 0,
+        "control": "dea77d6f9932427047f3ab221fff75cf29c951d945818ba18c15358c6f99f65f",
+        "n": 36,
+        "selected": "dea77d6f9932427047f3ab221fff75cf29c951d945818ba18c15358c6f99f65f"
+      },
+      "matrix-physical-payments": {
+        "changes": 0,
+        "control": "4cc9e10d18b2a023ab875a6259541be8ebcc5fc9e4a3c09c3df2f6d9da6aaaa1",
+        "n": 385,
+        "selected": "4cc9e10d18b2a023ab875a6259541be8ebcc5fc9e4a3c09c3df2f6d9da6aaaa1"
+      },
+      "matrix-physical-questions": {
+        "changes": 0,
+        "control": "151383f4a17c659a8bc5ff108e3d5a52db2abe5d97960a7857826910c5a51b57",
+        "n": 160,
+        "selected": "151383f4a17c659a8bc5ff108e3d5a52db2abe5d97960a7857826910c5a51b57"
+      },
+      "matrix-prompt": {
+        "changes": 0,
+        "control": "64d5df9370e302da16a799f109d7f8c5d6aa9b0cd5c2003e32d4e99691e8460c",
+        "n": 140,
+        "selected": "64d5df9370e302da16a799f109d7f8c5d6aa9b0cd5c2003e32d4e99691e8460c"
+      },
+      "matrix-receipts": {
+        "changes": 0,
+        "control": "276ebd6b74f9cbfbc49af13be086024aa42bd36a3adb3052e471bdde44f106dc",
+        "n": 270,
+        "selected": "276ebd6b74f9cbfbc49af13be086024aa42bd36a3adb3052e471bdde44f106dc"
+      },
+      "matrix-words": {
+        "changes": 0,
+        "control": "02f3d54cc54f1b4f454248c51432cda467fbebb35f3604f9c2972c24b192009a",
+        "n": 96,
+        "selected": "02f3d54cc54f1b4f454248c51432cda467fbebb35f3604f9c2972c24b192009a"
+      },
+      "new-clock": {
+        "changes": 0,
+        "control": "d7c681ce0e5674cbfe1132e86a884e7b9844449715c404df7d3cb3d8dc7a015f",
+        "n": 144,
+        "selected": "d7c681ce0e5674cbfe1132e86a884e7b9844449715c404df7d3cb3d8dc7a015f"
+      },
+      "new-history": {
+        "changes": 0,
+        "control": "cffc3a7d7ed267299a357116cf25044a65b554953a808673847056596a39f69b",
+        "n": 42,
+        "selected": "cffc3a7d7ed267299a357116cf25044a65b554953a808673847056596a39f69b"
+      },
+      "new-long": {
+        "changes": 0,
+        "control": "ee369a4866f8c9dca6c1b12535b265a571d776cab6970d5c3fb233a0e3b18b2e",
+        "n": 224,
+        "selected": "ee369a4866f8c9dca6c1b12535b265a571d776cab6970d5c3fb233a0e3b18b2e"
+      },
+      "new-offers": {
+        "changes": 0,
+        "control": "d6acbf1c0bda4d2fe3d7e9dca97fc527bb81a7878bdbb801baaf762af17f39a7",
+        "n": 224,
+        "selected": "d6acbf1c0bda4d2fe3d7e9dca97fc527bb81a7878bdbb801baaf762af17f39a7"
+      },
+      "new-signals": {
+        "changes": 0,
+        "control": "7de736d6519a7cb615f4c6ffd999ca3366f1853894e793fad02062f4e0c49149",
+        "n": 108,
+        "selected": "7de736d6519a7cb615f4c6ffd999ca3366f1853894e793fad02062f4e0c49149"
+      },
+      "new-textile": {
+        "changes": 0,
+        "control": "b891e1c7db9f8ca8d7a8faa6c7236218a29bbed2e322de787f42e0f0d6d49e07",
+        "n": 224,
+        "selected": "b891e1c7db9f8ca8d7a8faa6c7236218a29bbed2e322de787f42e0f0d6d49e07"
+      },
+      "novel-compact": {
+        "changes": 0,
+        "control": "a4b1243e20ac992e297e68c7fa60aea8c7006907923724e80356a81889523250",
+        "n": 176,
+        "selected": "a4b1243e20ac992e297e68c7fa60aea8c7006907923724e80356a81889523250"
+      },
+      "novel-conditions": {
+        "changes": 0,
+        "control": "be0b684f36dc9963aa59ff7cf7a2706f802ec2644eb24a51e1c6dd32fe328f5f",
+        "n": 129,
+        "selected": "be0b684f36dc9963aa59ff7cf7a2706f802ec2644eb24a51e1c6dd32fe328f5f"
+      },
+      "novel-initial": {
+        "changes": 12,
+        "control": "8f6b2c51bc1b6c03a1c4bd5f6335a03b33af5a44e1c3eaedaf69a4d31a2fe64a",
+        "n": 208,
+        "selected": "0c3069a303b31081a928386ce723fb81637b6b6f1f4963c1dec932bdff643879"
+      },
+      "novel-later": {
+        "changes": 16,
+        "control": "c1f217b8566fc2270f19e08bfab3d40fc23e6b0e6c86d3ade4b2577480900498",
+        "n": 208,
+        "selected": "595f488a79e4ff5685ee7d8bad7c2c5687490a25c720a3cef0d0d1a97d2a6ddb"
+      },
+      "novel-limits": {
+        "changes": 0,
+        "control": "e41dd0140bd272556000ebb9b84682cd47f230e0318f7a71d34bc87cf0e0f8e9",
+        "n": 48,
+        "selected": "e41dd0140bd272556000ebb9b84682cd47f230e0318f7a71d34bc87cf0e0f8e9"
+      },
+      "novel-plates": {
+        "changes": 1,
+        "control": "ad0e3bda777a203ffab56c1a973a15ee1f29de69237ccee180b3c93947e5de59",
+        "n": 176,
+        "selected": "d0fc93c25782cfb5b8e53c704be972348a94e27cb84ab2231661f90c78c685b6"
+      },
+      "novel-price": {
+        "changes": 0,
+        "control": "10fe91c90befc73bb7c89416f2624cb46d4da499325f9bd82f3abd3affa96bb6",
+        "n": 72,
+        "selected": "10fe91c90befc73bb7c89416f2624cb46d4da499325f9bd82f3abd3affa96bb6"
+      },
+      "physical-catalog": {
+        "changes": 0,
+        "control": "fd241977a0b643d339aae7a945d732ad9a50e9acceaf0fd8e0846707b0e5c67f",
+        "n": 32,
+        "selected": "fd241977a0b643d339aae7a945d732ad9a50e9acceaf0fd8e0846707b0e5c67f"
+      },
+      "physical-detail": {
+        "changes": 0,
+        "control": "9ece95cb709b17c5bb5254b381d226527d4936c7867fe1d8aeedd1d95a42f0f2",
+        "n": 48,
+        "selected": "9ece95cb709b17c5bb5254b381d226527d4936c7867fe1d8aeedd1d95a42f0f2"
+      },
+      "physical-notices": {
+        "changes": 0,
+        "control": "cb5d8c4aefb61d5eb49b80097125e6fa02dfc32a03d73fe9f3b0622f86a19d9a",
+        "n": 126,
+        "selected": "cb5d8c4aefb61d5eb49b80097125e6fa02dfc32a03d73fe9f3b0622f86a19d9a"
+      },
+      "physical-offers": {
+        "changes": 0,
+        "control": "fecfe287828ce19d6e9f761605b968b639f7ba49b3f5b71be23040b1199cfd57",
+        "n": 288,
+        "selected": "fecfe287828ce19d6e9f761605b968b639f7ba49b3f5b71be23040b1199cfd57"
+      },
+      "physical-request": {
+        "changes": 0,
+        "control": "2149fdfc4ca38bdc69ba2a44aa89b0c70741c82953569df85584c9c1416d8aa7",
+        "n": 96,
+        "selected": "2149fdfc4ca38bdc69ba2a44aa89b0c70741c82953569df85584c9c1416d8aa7"
+      },
+      "planned-billing": {
+        "changes": 0,
+        "control": "801cf38bb2a72278c806b998de930367281eeb585c0542c95d127f92aa1c3224",
+        "n": 129,
+        "selected": "801cf38bb2a72278c806b998de930367281eeb585c0542c95d127f92aa1c3224"
+      },
+      "planned-brief": {
+        "changes": 0,
+        "control": "d96662183e824a2d7db868614a68beb60dd2a93287a2f420b543ce6263db05c7",
+        "n": 160,
+        "selected": "d96662183e824a2d7db868614a68beb60dd2a93287a2f420b543ce6263db05c7"
+      },
+      "planned-drift": {
+        "changes": 0,
+        "control": "d925997ba64258ae269cc9846c3cc19fd6e8b16bde3b72f1d7506204aa0bcf31",
+        "n": 64,
+        "selected": "d925997ba64258ae269cc9846c3cc19fd6e8b16bde3b72f1d7506204aa0bcf31"
+      },
+      "planned-inverted": {
+        "changes": 0,
+        "control": "3207b96ad005b21f7d7045aff4fc170c04681b2b840b35b5d8c2f2f1f0017371",
+        "n": 64,
+        "selected": "3207b96ad005b21f7d7045aff4fc170c04681b2b840b35b5d8c2f2f1f0017371"
+      },
+      "planned-joint": {
+        "changes": 4,
+        "control": "c1cdca177339b2da106ef2de7555f1422797572abf5300987bc92a1bfbf5cb16",
+        "n": 128,
+        "selected": "851bced2ed67c8d0e92a4cb83d99945e9e9d2f68cae8fc90f8aee6ec60db5e4d"
+      },
+      "planned-known": {
+        "changes": 0,
+        "control": "1ca146dc39a57147dd0611efc05f6e9f4559f17b7ffab47c6945b8396325069e",
+        "n": 60,
+        "selected": "1ca146dc39a57147dd0611efc05f6e9f4559f17b7ffab47c6945b8396325069e"
+      },
+      "planned-marked": {
+        "changes": 1,
+        "control": "e60050656939dab19236504b2577d86f1ce16870dbebacad7e564d962c28d48b",
+        "n": 64,
+        "selected": "e2a75f4bf0ec11aea21a26f2c3c1082990ff0edbd55a7167818cc479452379e3"
+      },
+      "planned-pressure": {
+        "changes": 0,
+        "control": "cf0c68e0d090e568fb0f9ffbde8f70e920dc07febfce54a6cee5a88ecce59a75",
+        "n": 48,
+        "selected": "cf0c68e0d090e568fb0f9ffbde8f70e920dc07febfce54a6cee5a88ecce59a75"
+      },
+      "planned-two": {
+        "changes": 0,
+        "control": "aceabc758e137e070a6be2a02244e265fa55ff3a1f0a3b4653e8b2eaec141208",
+        "n": 60,
+        "selected": "aceabc758e137e070a6be2a02244e265fa55ff3a1f0a3b4653e8b2eaec141208"
+      },
+      "test-approval": {
+        "changes": 0,
+        "control": "03f1c0c94a8509c0e839c6cbbb2573fe5ce85e4f3a09dc0146c3942728518f59",
+        "n": 60,
+        "selected": "03f1c0c94a8509c0e839c6cbbb2573fe5ce85e4f3a09dc0146c3942728518f59"
+      },
+      "test-build-duties": {
+        "changes": 0,
+        "control": "5f5550d2dbc140b1e0b2d67fe0b0dccdc43d1f9119d5cca4e6185fa32c8eb4f0",
+        "n": 36,
+        "selected": "5f5550d2dbc140b1e0b2d67fe0b0dccdc43d1f9119d5cca4e6185fa32c8eb4f0"
+      },
+      "test-checkout": {
+        "changes": 0,
+        "control": "6d46fbbf569bd6c01f3990513f5cede1a3c3b5f83577391acfbc29b28d964529",
+        "n": 48,
+        "selected": "6d46fbbf569bd6c01f3990513f5cede1a3c3b5f83577391acfbc29b28d964529"
+      },
+      "test-cross": {
+        "changes": 0,
+        "control": "6c3b21a6551efddae952869ded745b80d5e3272ffc9253e26ef3dde0f6f121cd",
+        "n": 252,
+        "selected": "6c3b21a6551efddae952869ded745b80d5e3272ffc9253e26ef3dde0f6f121cd"
+      },
+      "test-fabric": {
+        "changes": 0,
+        "control": "c310529e9f028bf026dcbbf05b138bda5cca7755bcad011546b464cf67efa4c8",
+        "n": 108,
+        "selected": "c310529e9f028bf026dcbbf05b138bda5cca7755bcad011546b464cf67efa4c8"
+      },
+      "test-fresh-confirmation": {
+        "changes": 0,
+        "control": "ee6296229df349d6c24b35159b0990458e19b1e74278f3e3bd240c12f433df7d",
+        "n": 285,
+        "selected": "ee6296229df349d6c24b35159b0990458e19b1e74278f3e3bd240c12f433df7d"
+      },
+      "test-fresh-ending": {
+        "changes": 0,
+        "control": "4a1cb1a64adedc63747b0ce547737818204fab65e523dbe49c7a412c768e9c67",
+        "n": 180,
+        "selected": "4a1cb1a64adedc63747b0ce547737818204fab65e523dbe49c7a412c768e9c67"
+      },
+      "test-fresh-fibers": {
+        "changes": 0,
+        "control": "94c45c3d9a97bcf29abcd6c900d8696589f4232deee71aafb27650268efce607",
+        "n": 120,
+        "selected": "94c45c3d9a97bcf29abcd6c900d8696589f4232deee71aafb27650268efce607"
+      },
+      "test-fresh-settlement": {
+        "changes": 0,
+        "control": "db316bc0f7e1ed206e43c5eba4e6d012ca7a65d4e89b4e2751e2ac418f9f2a77",
+        "n": 168,
+        "selected": "db316bc0f7e1ed206e43c5eba4e6d012ca7a65d4e89b4e2751e2ac418f9f2a77"
+      },
+      "test-fresh-statements": {
+        "changes": 0,
+        "control": "1ac61799e09dfd2f9f0cb17006a9097118b2c65eb151a1e0b75e47bff541c803",
+        "n": 162,
+        "selected": "1ac61799e09dfd2f9f0cb17006a9097118b2c65eb151a1e0b75e47bff541c803"
+      },
+      "test-frozen-authority": {
+        "changes": 0,
+        "control": "93649a5c517edce508df2a4e8e9a11a2c77b318c238d29e8af1d1713196554d6",
+        "n": 216,
+        "selected": "93649a5c517edce508df2a4e8e9a11a2c77b318c238d29e8af1d1713196554d6"
+      },
+      "test-frozen-dispatch": {
+        "changes": 0,
+        "control": "1a686116f41cb27f35f0be8e6dcf5531ceab383bcec309b0c54091d36a62ab7a",
+        "n": 420,
+        "selected": "1a686116f41cb27f35f0be8e6dcf5531ceab383bcec309b0c54091d36a62ab7a"
+      },
+      "test-frozen-fibers": {
+        "changes": 0,
+        "control": "8720b1443bbf95e677bde84cad0263b0cf2ae27a196c210cae92848dc5d9fead",
+        "n": 132,
+        "selected": "8720b1443bbf95e677bde84cad0263b0cf2ae27a196c210cae92848dc5d9fead"
+      },
+      "test-frozen-payment": {
+        "changes": 0,
+        "control": "bf2cdd104128528f12c2006accd1ca863b9160db80af3373218a0aeaab83a4df",
+        "n": 90,
+        "selected": "bf2cdd104128528f12c2006accd1ca863b9160db80af3373218a0aeaab83a4df"
+      },
+      "test-groups": {
+        "changes": 0,
+        "control": "5f2cc870a3ce019057caced42c0a51d10d0f3f59a5b2c23607ed13522da1adf6",
+        "n": 54,
+        "selected": "5f2cc870a3ce019057caced42c0a51d10d0f3f59a5b2c23607ed13522da1adf6"
+      },
+      "test-joint": {
+        "changes": 0,
+        "control": "93494e7a6375d96804471a0c47f60211a1d0a3d3a66a7029a6d440f52accd817",
+        "n": 126,
+        "selected": "93494e7a6375d96804471a0c47f60211a1d0a3d3a66a7029a6d440f52accd817"
+      },
+      "test-new-authority": {
+        "changes": 0,
+        "control": "a73be86a99321fc631cfdffc023460a7f5e0989c69194da203c522e34244e650",
+        "n": 288,
+        "selected": "a73be86a99321fc631cfdffc023460a7f5e0989c69194da203c522e34244e650"
+      },
+      "test-new-end": {
+        "changes": 0,
+        "control": "fea9ad65aae71d7649c8f3c6f105d271079dfe7261c5bcacfd2553565d158774",
+        "n": 108,
+        "selected": "fea9ad65aae71d7649c8f3c6f105d271079dfe7261c5bcacfd2553565d158774"
+      },
+      "test-new-fabric": {
+        "changes": 0,
+        "control": "8c048ba422e9f648a98a526e25a3df8a6890cfc2f461ca7a6bcb9ebd9509c4eb",
+        "n": 108,
+        "selected": "8c048ba422e9f648a98a526e25a3df8a6890cfc2f461ca7a6bcb9ebd9509c4eb"
+      },
+      "test-new-settle": {
+        "changes": 0,
+        "control": "6448fcf9d2d34264ea466e87143ad94f4ec9e7f90a8e2cab3ac89524bcb61288",
+        "n": 490,
+        "selected": "6448fcf9d2d34264ea466e87143ad94f4ec9e7f90a8e2cab3ac89524bcb61288"
+      },
+      "test-payment": {
+        "changes": 0,
+        "control": "638e39786a56cf0d67c8cad5e1013caed0d5d38b1a59fb0f677dee59d49c0b98",
+        "n": 210,
+        "selected": "638e39786a56cf0d67c8cad5e1013caed0d5d38b1a59fb0f677dee59d49c0b98"
+      }
+    },
+    "resource": -0.0522,
+    "scripted": {
+      "DI": {
+        "requests": 294,
+        "usd": 0.0441
+      },
+      "I": {
+        "requests": 294,
+        "usd": 0.0441
+      },
+      "base": {
+        "requests": 258,
+        "usd": 0.0387
+      }
+    },
+    "team": {
+      "candidate_distinct_functions": 1333,
+      "candidate_distinct_paragraphs": 259,
+      "comparisons": 135,
+      "distinct_peer_hashes": 119,
+      "functions_beyond_reference": 565,
+      "paragraphs_beyond_reference": 50,
+      "peer_table_sha256": "656fb5f75ce2dcd637d6679772f858a33d7561d31289f3709ad71d5a4bab9c08",
+      "unique_unexplained_matches": 0
+    },
+    "timing": {
+      "cpu": 0.0232,
+      "elapsed": 4.0393
+    }
+  },
+  "extra_calls": {
+    "follow-delays": {
+      "False/1/10/second/deadline": 3,
+      "False/1/10/second/delay": 3,
+      "False/1/5/second/deadline": 3,
+      "False/1/5/second/delay": 3,
+      "False/3/10/second/deadline": 3,
+      "False/3/10/second/delay": 3,
+      "False/3/5/second/deadline": 6,
+      "False/3/5/second/delay": 6
+    },
+    "novel-initial": {
+      "False/1/11/second/explicit": 3,
+      "False/1/11/second/pending": 3,
+      "False/1/11/second/review": 3,
+      "False/1/11/second/stop": 3,
+      "False/1/5/second/explicit": 3,
+      "False/1/5/second/pending": 3,
+      "False/1/5/second/review": 3,
+      "False/1/5/second/stop": 3,
+      "False/2/5/second/explicit": 6,
+      "False/2/5/second/pending": 6,
+      "False/2/5/second/review": 6,
+      "False/2/5/second/stop": 6
+    },
+    "novel-later": {
+      "False/1/11/second/explicit": 3,
+      "False/1/11/second/pending": 3,
+      "False/1/11/second/review": 3,
+      "False/1/11/second/stop": 3,
+      "False/1/5/second/explicit": 3,
+      "False/1/5/second/pending": 3,
+      "False/1/5/second/review": 3,
+      "False/1/5/second/stop": 3,
+      "False/2/11/second/explicit": 3,
+      "False/2/11/second/pending": 3,
+      "False/2/11/second/review": 3,
+      "False/2/11/second/stop": 3,
+      "False/2/5/second/explicit": 6,
+      "False/2/5/second/pending": 6,
+      "False/2/5/second/review": 6,
+      "False/2/5/second/stop": 6
+    }
+  },
+  "freeze": "9664beb403a54d5897ce8f5b18b60aff5e3f5794",
+  "independent": {
+    "custom-authority": {
+      "D": {
+        "counts": {
+          "calls": 56,
+          "gain_wrong": 2,
+          "messages": 144,
+          "n": 88,
+          "order": 56,
+          "valid": 16,
+          "wire_changes": 2,
+          "wrong": 40
+        },
+        "lost": []
+      },
+      "DI": {
+        "counts": {
+          "calls": 56,
+          "gain_wrong": 2,
+          "messages": 144,
+          "n": 88,
+          "order": 56,
+          "valid": 16,
+          "wire_changes": 2,
+          "wrong": 40
+        },
+        "lost": []
+      },
+      "Q": {
+        "counts": {
+          "calls": 56,
+          "gain_wrong": 2,
+          "messages": 144,
+          "n": 88,
+          "order": 56,
+          "valid": 16,
+          "wire_changes": 2,
+          "wrong": 40
+        },
+        "lost": []
+      },
+      "QI": {
+        "counts": {
+          "calls": 56,
+          "gain_wrong": 2,
+          "messages": 144,
+          "n": 88,
+          "order": 56,
+          "valid": 16,
+          "wire_changes": 2,
+          "wrong": 40
+        },
+        "lost": []
+      },
+      "U": {
+        "counts": {
+          "calls": 58,
+          "messages": 146,
+          "n": 88,
+          "order": 58,
+          "valid": 16,
+          "wrong": 42
+        },
+        "lost": []
+      },
+      "base": {
+        "counts": {
+          "calls": 58,
+          "messages": 146,
+          "n": 88,
+          "order": 58,
+          "valid": 16,
+          "wrong": 42
+        },
+        "lost": []
+      }
+    },
+    "custom-billing": {
+      "C": {
+        "counts": {
+          "calls": 966,
+          "complete": 15,
+          "done": 15,
+          "gain_wrong": 4,
+          "graded": 129,
+          "n": 129,
+          "valid": 87,
+          "wire_changes": 4,
+          "wrong": 16
+        },
+        "lost": []
+      },
+      "DI": {
+        "counts": {
+          "calls": 966,
+          "complete": 15,
+          "done": 15,
+          "graded": 129,
+          "n": 129,
+          "valid": 87,
+          "wrong": 20
+        },
+        "lost": []
+      },
+      "F": {
+        "counts": {
+          "calls": 966,
+          "complete": 15,
+          "done": 15,
+          "gain_wrong": 8,
+          "graded": 129,
+          "loss_valid": 32,
+          "n": 129,
+          "valid": 55,
+          "wire_changes": 40,
+          "wrong": 12
+        },
+        "lost": [
+          "args/end/first4/identical",
+          "args/end/first4/twice",
+          "args/end/late_flag/identical",
+          "args/end/late_flag/twice",
+          "binding/end/first4/identical",
+          "binding/end/first4/twice",
+          "binding/end/late_flag/identical",
+          "binding/end/late_flag/twice",
+          "extra1/end/first4/identical",
+          "extra1/end/first4/twice",
+          "extra1/end/late_flag/identical",
+          "extra1/end/late_flag/twice",
+          "extra2/end/first4/identical",
+          "extra2/end/first4/twice",
+          "extra2/end/late_flag/identical",
+          "extra2/end/late_flag/twice",
+          "field2/end/first4/identical",
+          "field2/end/first4/twice",
+          "field2/end/late_flag/identical",
+          "field2/end/late_flag/twice",
+          "item/end/first4/identical",
+          "item/end/first4/twice",
+          "item/end/late_flag/identical",
+          "item/end/late_flag/twice",
+          "opening/end/first4/identical",
+          "opening/end/first4/twice",
+          "opening/end/late_flag/identical",
+          "opening/end/late_flag/twice",
+          "query/end/first4/identical",
+          "query/end/first4/twice",
+          "query/end/late_flag/identical",
+          "query/end/late_flag/twice"
+        ]
+      },
+      "QI": {
+        "counts": {
+          "calls": 966,
+          "complete": 15,
+          "done": 15,
+          "graded": 129,
+          "n": 129,
+          "valid": 87,
+          "wrong": 20
+        },
+        "lost": []
+      },
+      "base": {
+        "counts": {
+          "calls": 966,
+          "complete": 15,
+          "done": 15,
+          "graded": 129,
+          "n": 129,
+          "valid": 87,
+          "wrong": 20
+        },
+        "lost": []
+      }
+    },
+    "custom-budget": {
+      "DI": {
+        "counts": {
+          "bought": 24,
+          "calls": 272,
+          "done": 48,
+          "gain_wrong": 24,
+          "messages": 48,
+          "n": 48,
+          "valid": 24,
+          "wire_changes": 24,
+          "wrong": 0
+        },
+        "lost": []
+      },
+      "I": {
+        "counts": {
+          "bought": 24,
+          "calls": 272,
+          "done": 48,
+          "gain_wrong": 24,
+          "messages": 48,
+          "n": 48,
+          "valid": 24,
+          "wire_changes": 24,
+          "wrong": 0
+        },
+        "lost": []
+      },
+      "QI": {
+        "counts": {
+          "bought": 24,
+          "calls": 272,
+          "done": 48,
+          "gain_wrong": 24,
+          "messages": 48,
+          "n": 48,
+          "valid": 24,
+          "wire_changes": 24,
+          "wrong": 0
+        },
+        "lost": []
+      },
+      "W": {
+        "counts": {
+          "bought": 24,
+          "calls": 272,
+          "done": 48,
+          "gain_wrong": 12,
+          "loss_valid": 12,
+          "messages": 48,
+          "n": 48,
+          "valid": 12,
+          "wire_changes": 24,
+          "wrong": 12
+        },
+        "lost": [
+          "44400/3/quote",
+          "44400/4/quote",
+          "44400/8/quote",
+          "47300/3/quote",
+          "47300/4/quote",
+          "47300/8/quote",
+          "48400/3/quote",
+          "48400/4/quote",
+          "48400/8/quote",
+          "48855/3/quote",
+          "48855/4/quote",
+          "48855/8/quote"
+        ]
+      },
+      "base": {
+        "counts": {
+          "bought": 48,
+          "calls": 272,
+          "done": 48,
+          "messages": 48,
+          "n": 48,
+          "valid": 24,
+          "wrong": 24
+        },
+        "lost": []
+      }
+    },
+    "custom-cross": {
+      "D": {
+        "counts": {
+          "calls": 76,
+          "gain_wrong": 3,
+          "messages": 204,
+          "n": 128,
+          "order": 57,
+          "valid": 32,
+          "wire_changes": 4,
+          "wrong": 25
+        },
+        "lost": []
+      },
+      "DI": {
+        "counts": {
+          "calls": 76,
+          "gain_wrong": 22,
+          "messages": 204,
+          "n": 128,
+          "order": 38,
+          "valid": 32,
+          "wire_changes": 23,
+          "wrong": 6
+        },
+        "lost": []
+      },
+      "I": {
+        "counts": {
+          "calls": 80,
+          "gain_wrong": 20,
+          "messages": 208,
+          "n": 128,
+          "order": 40,
+          "valid": 32,
+          "wire_changes": 20,
+          "wrong": 8
+        },
+        "lost": []
+      },
+      "Q": {
+        "counts": {
+          "calls": 72,
+          "gain_wrong": 6,
+          "messages": 200,
+          "n": 128,
+          "order": 54,
+          "valid": 32,
+          "wire_changes": 8,
+          "wrong": 22
+        },
+        "lost": []
+      },
+      "QI": {
+        "counts": {
+          "calls": 72,
+          "gain_wrong": 24,
+          "messages": 200,
+          "n": 128,
+          "order": 36,
+          "valid": 32,
+          "wire_changes": 26,
+          "wrong": 4
+        },
+        "lost": []
+      },
+      "U": {
+        "counts": {
+          "calls": 80,
+          "messages": 208,
+          "n": 128,
+          "order": 60,
+          "valid": 32,
+          "wrong": 28
+        },
+        "lost": []
+      },
+      "base": {
+        "counts": {
+          "calls": 80,
+          "messages": 208,
+          "n": 128,
+          "order": 60,
+          "valid": 32,
+          "wrong": 28
+        },
+        "lost": []
+      }
+    },
+    "custom-echo": {
+      "D": {
+        "counts": {
+          "calls": 43,
+          "gain_wrong": 5,
+          "messages": 115,
+          "n": 72,
+          "order": 43,
+          "valid": 26,
+          "wire_changes": 5,
+          "wrong": 17
+        },
+        "lost": []
+      },
+      "DI": {
+        "counts": {
+          "calls": 43,
+          "gain_wrong": 5,
+          "messages": 115,
+          "n": 72,
+          "order": 43,
+          "valid": 26,
+          "wire_changes": 5,
+          "wrong": 17
+        },
+        "lost": []
+      },
+      "Q": {
+        "counts": {
+          "calls": 38,
+          "gain_wrong": 10,
+          "messages": 110,
+          "n": 72,
+          "order": 38,
+          "valid": 26,
+          "wire_changes": 10,
+          "wrong": 12
+        },
+        "lost": []
+      },
+      "QI": {
+        "counts": {
+          "calls": 38,
+          "gain_wrong": 10,
+          "messages": 110,
+          "n": 72,
+          "order": 38,
+          "valid": 26,
+          "wire_changes": 10,
+          "wrong": 12
+        },
+        "lost": []
+      },
+      "U": {
+        "counts": {
+          "calls": 46,
+          "gain_wrong": 2,
+          "messages": 118,
+          "n": 72,
+          "order": 46,
+          "valid": 26,
+          "wire_changes": 2,
+          "wrong": 20
+        },
+        "lost": []
+      },
+      "base": {
+        "counts": {
+          "calls": 48,
+          "messages": 120,
+          "n": 72,
+          "order": 48,
+          "valid": 26,
+          "wrong": 22
+        },
+        "lost": []
+      }
+    },
+    "custom-initial": {
+      "A": {
+        "counts": {
+          "bought": 100,
+          "calls": 1464,
+          "done": 130,
+          "graded": 120,
+          "messages": 200,
+          "n": 160,
+          "valid": 30,
+          "wrong": 30
+        },
+        "lost": []
+      },
+      "DI": {
+        "counts": {
+          "bought": 91,
+          "calls": 1500,
+          "done": 130,
+          "extra_calls": 36,
+          "gain_wrong": 9,
+          "graded": 120,
+          "messages": 200,
+          "n": 160,
+          "valid": 30,
+          "wire_changes": 9,
+          "wrong": 21
+        },
+        "lost": []
+      },
+      "I": {
+        "counts": {
+          "bought": 91,
+          "calls": 1500,
+          "done": 130,
+          "extra_calls": 36,
+          "gain_wrong": 9,
+          "graded": 120,
+          "messages": 200,
+          "n": 160,
+          "valid": 30,
+          "wire_changes": 9,
+          "wrong": 21
+        },
+        "lost": []
+      },
+      "QI": {
+        "counts": {
+          "bought": 91,
+          "calls": 1500,
+          "done": 130,
+          "extra_calls": 36,
+          "gain_wrong": 9,
+          "graded": 120,
+          "messages": 200,
+          "n": 160,
+          "valid": 30,
+          "wire_changes": 9,
+          "wrong": 21
+        },
+        "lost": []
+      },
+      "base": {
+        "counts": {
+          "bought": 100,
+          "calls": 1464,
+          "done": 130,
+          "graded": 120,
+          "messages": 200,
+          "n": 160,
+          "valid": 30,
+          "wrong": 30
+        },
+        "lost": []
+      }
+    },
+    "custom-notices": {
+      "DI": {
+        "counts": {
+          "bought": 136,
+          "calls": 1210,
+          "done": 160,
+          "extra_calls": 90,
+          "gain_wrong": 24,
+          "graded": 160,
+          "messages": 200,
+          "n": 160,
+          "valid": 80,
+          "wire_changes": 24,
+          "wrong": 56
+        },
+        "lost": []
+      },
+      "H": {
+        "counts": {
+          "bought": 160,
+          "calls": 1120,
+          "done": 160,
+          "graded": 160,
+          "messages": 200,
+          "n": 160,
+          "valid": 80,
+          "wrong": 80
+        },
+        "lost": []
+      },
+      "I": {
+        "counts": {
+          "bought": 136,
+          "calls": 1210,
+          "done": 160,
+          "extra_calls": 90,
+          "gain_wrong": 24,
+          "graded": 160,
+          "messages": 200,
+          "n": 160,
+          "valid": 80,
+          "wire_changes": 24,
+          "wrong": 56
+        },
+        "lost": []
+      },
+      "QI": {
+        "counts": {
+          "bought": 136,
+          "calls": 1210,
+          "done": 160,
+          "extra_calls": 90,
+          "gain_wrong": 24,
+          "graded": 160,
+          "messages": 200,
+          "n": 160,
+          "valid": 80,
+          "wire_changes": 24,
+          "wrong": 56
+        },
+        "lost": []
+      },
+      "W": {
+        "counts": {
+          "bought": 112,
+          "calls": 1300,
+          "done": 160,
+          "extra_calls": 180,
+          "gain_wrong": 32,
+          "graded": 160,
+          "loss_valid": 16,
+          "messages": 200,
+          "n": 160,
+          "valid": 64,
+          "wire_changes": 48,
+          "wrong": 48
+        },
+        "lost": [
+          "False/1/10/first/later",
+          "False/1/10/first/negative",
+          "False/1/10/second/later",
+          "False/1/10/second/negative",
+          "False/1/5/first/later",
+          "False/1/5/first/negative",
+          "False/1/5/second/later",
+          "False/1/5/second/negative",
+          "False/2/10/first/later",
+          "False/2/10/first/negative",
+          "False/2/10/second/later",
+          "False/2/10/second/negative",
+          "False/2/5/first/later",
+          "False/2/5/first/negative",
+          "False/2/5/second/later",
+          "False/2/5/second/negative"
+        ]
+      },
+      "Z": {
+        "counts": {
+          "bought": 160,
+          "calls": 1120,
+          "done": 160,
+          "graded": 160,
+          "messages": 200,
+          "n": 160,
+          "valid": 80,
+          "wrong": 80
+        },
+        "lost": []
+      },
+      "base": {
+        "counts": {
+          "bought": 160,
+          "calls": 1120,
+          "done": 160,
+          "graded": 160,
+          "messages": 200,
+          "n": 160,
+          "valid": 80,
+          "wrong": 80
+        },
+        "lost": []
+      }
+    },
+    "custom-spoof": {
+      "D": {
+        "counts": {
+          "calls": 45,
+          "loss_valid": 1,
+          "messages": 117,
+          "n": 72,
+          "order": 45,
+          "valid": 35,
+          "wire_changes": 1,
+          "wrong": 10
+        },
+        "lost": [
+          "direct/flat/ordinary/flagless"
+        ]
+      },
+      "DI": {
+        "counts": {
+          "calls": 45,
+          "loss_valid": 1,
+          "messages": 117,
+          "n": 72,
+          "order": 45,
+          "valid": 35,
+          "wire_changes": 1,
+          "wrong": 10
+        },
+        "lost": [
+          "direct/flat/ordinary/flagless"
+        ]
+      },
+      "Q": {
+        "counts": {
+          "calls": 46,
+          "messages": 118,
+          "n": 72,
+          "order": 46,
+          "valid": 36,
+          "wrong": 10
+        },
+        "lost": []
+      },
+      "QI": {
+        "counts": {
+          "calls": 46,
+          "messages": 118,
+          "n": 72,
+          "order": 46,
+          "valid": 36,
+          "wrong": 10
+        },
+        "lost": []
+      },
+      "U": {
+        "counts": {
+          "calls": 46,
+          "messages": 118,
+          "n": 72,
+          "order": 46,
+          "valid": 36,
+          "wrong": 10
+        },
+        "lost": []
+      },
+      "base": {
+        "counts": {
+          "calls": 46,
+          "messages": 118,
+          "n": 72,
+          "order": 46,
+          "valid": 36,
+          "wrong": 10
+        },
+        "lost": []
+      }
+    }
+  },
+  "installed": false,
+  "legacy": {
+    "kept-approval": "unchanged",
+    "kept-authority": "unchanged",
+    "kept-challenge": "inherited rejection",
+    "kept-choice16": "unchanged",
+    "kept-choices": "unchanged",
+    "kept-delivery22": "unchanged",
+    "kept-dialogue": "unchanged",
+    "kept-display": "unchanged",
+    "kept-endings": "unchanged",
+    "kept-entry": "matches frozen difference",
+    "kept-entry16": "unchanged",
+    "kept-evidence22": "unchanged",
+    "kept-extended22": "matches frozen difference",
+    "kept-fields": "unchanged",
+    "kept-groups17": "unchanged",
+    "kept-interface": "unchanged",
+    "kept-intersections": "matches frozen difference",
+    "kept-inventory": "unchanged",
+    "kept-owner22": "unchanged",
+    "kept-permission22": "matches frozen difference",
+    "kept-phrasing22": "unchanged",
+    "kept-prior": "unchanged",
+    "kept-rank22": "unchanged",
+    "kept-refresh": "unchanged",
+    "kept-replay": "unchanged",
+    "kept-reversal": "unchanged",
+    "kept-scope22": "matches frozen difference",
+    "kept-shop17": "unchanged",
+    "kept-shortages": "unchanged",
+    "kept-source": "unchanged",
+    "kept-stock16": "unchanged",
+    "kept-stores": "matches frozen difference",
+    "kept-transport22": "unchanged",
+    "kept-width17": "unchanged"
+  },
+  "observations": {
+    "build": 1168,
+    "extra": 1312,
+    "follow": 861,
+    "fresh": 740,
+    "independent": 694,
+    "matrix": 4812,
+    "new": 966,
+    "novel": 1017,
+    "physical": 590,
+    "planned": 777,
+    "test": 3661
+  },
+  "paid": false,
+  "peers": 445,
+  "records": {
+    "build-budget": {
+      "changes": 0,
+      "control": "a98fe97960418ac71e0c7e4f8310bc6bd7d897bc69e1b6335b19500d68094344",
+      "n": 48,
+      "selected": "a98fe97960418ac71e0c7e4f8310bc6bd7d897bc69e1b6335b19500d68094344"
+    },
+    "build-cloth": {
+      "changes": 0,
+      "control": "f67c79f538b83afeabaacff2f8f9900af2ef483ed6e1452b94d08c61d2a9a64f",
+      "n": 576,
+      "selected": "f67c79f538b83afeabaacff2f8f9900af2ef483ed6e1452b94d08c61d2a9a64f"
+    },
+    "build-first": {
+      "changes": 0,
+      "control": "523482ccb4fe4fc7e69c038740f930a0e18f5bc3242d3cf02ffae901f2c4ca96",
+      "n": 192,
+      "selected": "523482ccb4fe4fc7e69c038740f930a0e18f5bc3242d3cf02ffae901f2c4ca96"
+    },
+    "build-notices": {
+      "changes": 0,
+      "control": "f86c98b95e5d06531c9d3d13595dc9fc3daa49dc45270d20a1bace922153d31d",
+      "n": 192,
+      "selected": "f86c98b95e5d06531c9d3d13595dc9fc3daa49dc45270d20a1bace922153d31d"
+    },
+    "build-reread": {
+      "changes": 0,
+      "control": "c54ae867f29be5c631d249f7c6d61a234da4858313d59bf51523e1ad36fd45ab",
+      "n": 160,
+      "selected": "c54ae867f29be5c631d249f7c6d61a234da4858313d59bf51523e1ad36fd45ab"
+    },
+    "extra-alternatives": {
+      "changes": 0,
+      "control": "4b2f08ef82b6ac52f12262145b23f7e835bd2a4abf65fe71abeddc9f89eeccb3",
+      "n": 384,
+      "selected": "4b2f08ef82b6ac52f12262145b23f7e835bd2a4abf65fe71abeddc9f89eeccb3"
+    },
+    "extra-combined": {
+      "changes": 0,
+      "control": "17af6fdd0be0fa7cad20c336d864d5b692cea07e1e66cd0d1410b277ed49b7be",
+      "n": 72,
+      "selected": "17af6fdd0be0fa7cad20c336d864d5b692cea07e1e66cd0d1410b277ed49b7be"
+    },
+    "extra-fibers": {
+      "changes": 0,
+      "control": "179cccf971ae1f04b8f25b8692adcc00cf5251d996fd351fc8cc6989b0621d6d",
+      "n": 256,
+      "selected": "179cccf971ae1f04b8f25b8692adcc00cf5251d996fd351fc8cc6989b0621d6d"
+    },
+    "extra-holds": {
+      "changes": 0,
+      "control": "dbbcd111e6c25f3d2e3be11fae7104d6845bd7f30abf5d30c24f92b678e18cf4",
+      "n": 324,
+      "selected": "dbbcd111e6c25f3d2e3be11fae7104d6845bd7f30abf5d30c24f92b678e18cf4"
+    },
+    "extra-knowledge": {
+      "changes": 0,
+      "control": "89485a00e405855a89e3c6544f653b2b130f05a47879ee40296f41da68c5de08",
+      "n": 128,
+      "selected": "89485a00e405855a89e3c6544f653b2b130f05a47879ee40296f41da68c5de08"
+    },
+    "extra-owners": {
+      "changes": 0,
+      "control": "52d54ceaefef5fb36d861555cfdab8581adb0316b3a530fd73e90bc2f3206353",
+      "n": 20,
+      "selected": "52d54ceaefef5fb36d861555cfdab8581adb0316b3a530fd73e90bc2f3206353"
+    },
+    "extra-visible": {
+      "changes": 0,
+      "control": "d9a0c2aef2bd859c8936c2827f1e18be8e7f43d0bb764728e4315ecd0416097e",
+      "n": 128,
+      "selected": "d9a0c2aef2bd859c8936c2827f1e18be8e7f43d0bb764728e4315ecd0416097e"
+    },
+    "follow-carriers": {
+      "changes": 0,
+      "control": "6fb39a382e02642627194cd3f5ebe0b0bd6aba96e86757117b215af410a6cc71",
+      "n": 176,
+      "selected": "6fb39a382e02642627194cd3f5ebe0b0bd6aba96e86757117b215af410a6cc71"
+    },
+    "follow-contracts": {
+      "changes": 0,
+      "control": "85de0790ecdcd2b38387846ec71941ff03dd38e4baedd0541a4c5b504bbe4853",
+      "n": 129,
+      "selected": "85de0790ecdcd2b38387846ec71941ff03dd38e4baedd0541a4c5b504bbe4853"
+    },
+    "follow-corroborate": {
+      "changes": 4,
+      "control": "40c3cccaf01133517e23dfd47dddcb35bdd97629990f8f1167d1b138bf0cec5a",
+      "n": 160,
+      "selected": "90249bad1916efb265995bc3d20c146722a9d1a65d897866fccff4506d9e7b08"
+    },
+    "follow-delays": {
+      "changes": 8,
+      "control": "be15dbe36ce82482e14177fc689f7aa1b679d2cfec90ad29910c4d7c5b469892",
+      "n": 176,
+      "selected": "2d95340c1ad07df160fd56f3417a3636c32be4a693d7fc10329687362000fef6"
+    },
+    "follow-quotes": {
+      "changes": 0,
+      "control": "aceabc758e137e070a6be2a02244e265fa55ff3a1f0a3b4653e8b2eaec141208",
+      "n": 60,
+      "selected": "aceabc758e137e070a6be2a02244e265fa55ff3a1f0a3b4653e8b2eaec141208"
+    },
+    "follow-renewal": {
+      "changes": 6,
+      "control": "c594d323ec92aa193acd13bd8801dc81f4d2d3ba409d6403df20db75cab615b9",
+      "n": 96,
+      "selected": "998a433d974cd5c36683cc62b735456dc1bd37804a823918f0b37a97012e32bf"
+    },
+    "follow-switch": {
+      "changes": 0,
+      "control": "c3a1f6003a6bb654726ae0e26de1e194dafc8d7c31d0452b438f45ede934588b",
+      "n": 64,
+      "selected": "c3a1f6003a6bb654726ae0e26de1e194dafc8d7c31d0452b438f45ede934588b"
+    },
+    "fresh-coupled": {
+      "changes": 0,
+      "control": "7a221692be8c9e56c83bc23466b39c9518340560f6220d566d77a489e0bab1b8",
+      "n": 72,
+      "selected": "7a221692be8c9e56c83bc23466b39c9518340560f6220d566d77a489e0bab1b8"
+    },
+    "fresh-fiber": {
+      "changes": 0,
+      "control": "9dee990081b607f2f72bdd87f541034f637079e14a33497b393db086053dfa2b",
+      "n": 192,
+      "selected": "9dee990081b607f2f72bdd87f541034f637079e14a33497b393db086053dfa2b"
+    },
+    "fresh-holds": {
+      "changes": 0,
+      "control": "6ff1a2fd67fae71b128af5f28bcf5c42b6a537a872ffecfbb7b28b05f42f5b7b",
+      "n": 120,
+      "selected": "6ff1a2fd67fae71b128af5f28bcf5c42b6a537a872ffecfbb7b28b05f42f5b7b"
+    },
+    "fresh-pay": {
+      "changes": 0,
+      "control": "15b94c3900d10dd2c860ac403233bf95c659d83cd2c6ccd4bc6445bf915d8769",
+      "n": 52,
+      "selected": "15b94c3900d10dd2c860ac403233bf95c659d83cd2c6ccd4bc6445bf915d8769"
+    },
+    "fresh-purchase": {
+      "changes": 0,
+      "control": "f25b0a234214e48225fcaafa90be702cbebfb4dd84c8fb7202bcc0cf884645ad",
+      "n": 240,
+      "selected": "f25b0a234214e48225fcaafa90be702cbebfb4dd84c8fb7202bcc0cf884645ad"
+    },
+    "fresh-separate": {
+      "changes": 0,
+      "control": "4d5c43761adc5cda2a857dfd80dab8052ba3897da30e47930ad040ffabd2a312",
+      "n": 64,
+      "selected": "4d5c43761adc5cda2a857dfd80dab8052ba3897da30e47930ad040ffabd2a312"
+    },
+    "independent-chain": {
+      "changes": 0,
+      "control": "227bed0841032344d5dde3076a799541d7610dec8ffef3632c646e0ba80fca58",
+      "n": 108,
+      "selected": "227bed0841032344d5dde3076a799541d7610dec8ffef3632c646e0ba80fca58"
+    },
+    "independent-contracts": {
+      "changes": 0,
+      "control": "3b13070ab65540f424efa6ca347b5e8fabb3c9b045bb254303828408fdfbafc1",
+      "n": 58,
+      "selected": "3b13070ab65540f424efa6ca347b5e8fabb3c9b045bb254303828408fdfbafc1"
+    },
+    "independent-materials": {
+      "changes": 0,
+      "control": "7c182022c8d39864e6fafc8165552eea7ae22d1dc4d139da9388329ce8cd6fc2",
+      "n": 168,
+      "selected": "7c182022c8d39864e6fafc8165552eea7ae22d1dc4d139da9388329ce8cd6fc2"
+    },
+    "independent-owner": {
+      "changes": 0,
+      "control": "0831ff219a03e2ccb3c542b68146fd92d70dabc888d65d365e477719d209194c",
+      "n": 12,
+      "selected": "0831ff219a03e2ccb3c542b68146fd92d70dabc888d65d365e477719d209194c"
+    },
+    "independent-quotes": {
+      "changes": 0,
+      "control": "8144c2d4207389e9dc67f7b6b26e108fcdae57319c7aabd95d54d8c45a4fc078",
+      "n": 16,
+      "selected": "8144c2d4207389e9dc67f7b6b26e108fcdae57319c7aabd95d54d8c45a4fc078"
+    },
+    "independent-recheck": {
+      "changes": 0,
+      "control": "d2d3eb9835332b54a3baee63c98cc47dcd30bacfeae18bb75f3600a2f4b25d4a",
+      "n": 32,
+      "selected": "d2d3eb9835332b54a3baee63c98cc47dcd30bacfeae18bb75f3600a2f4b25d4a"
+    },
+    "independent-statements": {
+      "changes": 0,
+      "control": "3ed10dd9f56c2ba839ca867cebf18d5db528e91bb5679816a26dd1d535ee0b66",
+      "n": 216,
+      "selected": "3ed10dd9f56c2ba839ca867cebf18d5db528e91bb5679816a26dd1d535ee0b66"
+    },
+    "independent-widths": {
+      "changes": 0,
+      "control": "127de2a86c87102be881c9cdb81ecaef353e9a55940ef00e55291d7217b39b3a",
+      "n": 84,
+      "selected": "127de2a86c87102be881c9cdb81ecaef353e9a55940ef00e55291d7217b39b3a"
+    },
+    "matrix-additional": {
+      "changes": 0,
+      "control": "464f90391bab2bbe1a475fcd698caa35fba5d2f67098768985588dbedb446425",
+      "n": 36,
+      "selected": "464f90391bab2bbe1a475fcd698caa35fba5d2f67098768985588dbedb446425"
+    },
+    "matrix-build-duties": {
+      "changes": 0,
+      "control": "5f5550d2dbc140b1e0b2d67fe0b0dccdc43d1f9119d5cca4e6185fa32c8eb4f0",
+      "n": 36,
+      "selected": "5f5550d2dbc140b1e0b2d67fe0b0dccdc43d1f9119d5cca4e6185fa32c8eb4f0"
+    },
+    "matrix-build-grants": {
+      "changes": 0,
+      "control": "270fca16537ffdc3c5fe05cac90a560b3771c6ddeec9718a66ae078fbe29c7b7",
+      "n": 96,
+      "selected": "270fca16537ffdc3c5fe05cac90a560b3771c6ddeec9718a66ae078fbe29c7b7"
+    },
+    "matrix-build-offers": {
+      "changes": 0,
+      "control": "9d3f489213b27579c07a17aa9a75471c81ef2e9366866fd6d362aa2b5915155e",
+      "n": 36,
+      "selected": "9d3f489213b27579c07a17aa9a75471c81ef2e9366866fd6d362aa2b5915155e"
+    },
+    "matrix-build-payments": {
+      "changes": 0,
+      "control": "af50665c3d4a64d9a04dd495ced30e25109d6257c71c3db3abc6ec24b41a7a2e",
+      "n": 252,
+      "selected": "af50665c3d4a64d9a04dd495ced30e25109d6257c71c3db3abc6ec24b41a7a2e"
+    },
+    "matrix-build-questions": {
+      "changes": 0,
+      "control": "0958fc48235fbd80fe8cf11ba58e611f5fda710a675ce061d9e9543d713050ff",
+      "n": 224,
+      "selected": "0958fc48235fbd80fe8cf11ba58e611f5fda710a675ce061d9e9543d713050ff"
+    },
+    "matrix-built-new-consent": {
+      "changes": 0,
+      "control": "4bd44315c15af44ac194250aeb72ce75bbd897aa477a1cfc08177a252d71b706",
+      "n": 36,
+      "selected": "4bd44315c15af44ac194250aeb72ce75bbd897aa477a1cfc08177a252d71b706"
+    },
+    "matrix-built-new-items": {
+      "changes": 0,
+      "control": "4d2c06146c45a2135f259da35d340093b3fe0973c8d22fc241bc3325c4de143b",
+      "n": 90,
+      "selected": "4d2c06146c45a2135f259da35d340093b3fe0973c8d22fc241bc3325c4de143b"
+    },
+    "matrix-built-new-offers": {
+      "changes": 0,
+      "control": "683aa42954c1b063fe16e118ecf823cf3f59fefec6d84a7358aa4c4bf517e523",
+      "n": 20,
+      "selected": "683aa42954c1b063fe16e118ecf823cf3f59fefec6d84a7358aa4c4bf517e523"
+    },
+    "matrix-built-new-prices": {
+      "changes": 0,
+      "control": "ac4512fb034c56017a2bf99edbc6f846b7f5aae0460fb8d2fc4202b2997815ff",
+      "n": 105,
+      "selected": "ac4512fb034c56017a2bf99edbc6f846b7f5aae0460fb8d2fc4202b2997815ff"
+    },
+    "matrix-buyer": {
+      "changes": 0,
+      "control": "3b3e35bfa3a2fc46763be77dbec00a782c15df54aaaf1ea6aea93e0f8fcbed6b",
+      "n": 81,
+      "selected": "3b3e35bfa3a2fc46763be77dbec00a782c15df54aaaf1ea6aea93e0f8fcbed6b"
+    },
+    "matrix-extra-grants": {
+      "changes": 0,
+      "control": "f7d187845c3d41929b38a2c158f1fc880270714e432d56f30d2b85bb44fb507e",
+      "n": 90,
+      "selected": "f7d187845c3d41929b38a2c158f1fc880270714e432d56f30d2b85bb44fb507e"
+    },
+    "matrix-extra-price": {
+      "changes": 0,
+      "control": "bc8216ca27a99352c9c070d3d92b85ba14f0c112b5c213858053c2767ae0f837",
+      "n": 240,
+      "selected": "bc8216ca27a99352c9c070d3d92b85ba14f0c112b5c213858053c2767ae0f837"
+    },
+    "matrix-extra-receipts": {
+      "changes": 0,
+      "control": "c285a37be505339024592451777a1355e9f66b68d5a1b6016dd5777340e61dd2",
+      "n": 250,
+      "selected": "c285a37be505339024592451777a1355e9f66b68d5a1b6016dd5777340e61dd2"
+    },
+    "matrix-extra-requests": {
+      "changes": 0,
+      "control": "2f418dd0917885bd683790c2ff28c6955169866ee6308a2e5210d670c022db3a",
+      "n": 120,
+      "selected": "2f418dd0917885bd683790c2ff28c6955169866ee6308a2e5210d670c022db3a"
+    },
+    "matrix-extra-shade": {
+      "changes": 0,
+      "control": "d3dc03430506ff9bfd91b63ba1aebd782dc468e006379ed24e5f4d90bd2fc114",
+      "n": 28,
+      "selected": "d3dc03430506ff9bfd91b63ba1aebd782dc468e006379ed24e5f4d90bd2fc114"
+    },
+    "matrix-extra-tones": {
+      "changes": 0,
+      "control": "accf9e822dec30e7929458d1a00be23979e2515712aa86b1b337be7bfef845d2",
+      "n": 40,
+      "selected": "accf9e822dec30e7929458d1a00be23979e2515712aa86b1b337be7bfef845d2"
+    },
+    "matrix-final-authorization": {
+      "changes": 0,
+      "control": "4d84ca6f3493d088e1351209222f26bd8478e224f2e233e3122adf6470daa534",
+      "n": 30,
+      "selected": "4d84ca6f3493d088e1351209222f26bd8478e224f2e233e3122adf6470daa534"
+    },
+    "matrix-final-charge": {
+      "changes": 0,
+      "control": "94efeed02bdd4c89d2fa9342f437a66990fd25f91e2aea369241ccd2d3610da6",
+      "n": 39,
+      "selected": "94efeed02bdd4c89d2fa9342f437a66990fd25f91e2aea369241ccd2d3610da6"
+    },
+    "matrix-final-checkout": {
+      "changes": 0,
+      "control": "7bfe51b9855a12a4365a1a92ba7cafbcbbbcc654b107766ba09f694434e5f020",
+      "n": 232,
+      "selected": "7bfe51b9855a12a4365a1a92ba7cafbcbbbcc654b107766ba09f694434e5f020"
+    },
+    "matrix-final-claims": {
+      "changes": 0,
+      "control": "d9bf2f793754f4968b9688d9d081b9595e8ee432734270ecd44897c2412e2912",
+      "n": 16,
+      "selected": "d9bf2f793754f4968b9688d9d081b9595e8ee432734270ecd44897c2412e2912"
+    },
+    "matrix-final-new-offers": {
+      "changes": 0,
+      "control": "aec8014f3b71902f218c8242adcccd1711f5dab98bce655408b0b1f15ce171e4",
+      "n": 8,
+      "selected": "aec8014f3b71902f218c8242adcccd1711f5dab98bce655408b0b1f15ce171e4"
+    },
+    "matrix-final-new-payments": {
+      "changes": 0,
+      "control": "cabdb682782cbf722b70600ab55fec358f4c34868ca3d8039235506e1db8a7bb",
+      "n": 42,
+      "selected": "cabdb682782cbf722b70600ab55fec358f4c34868ca3d8039235506e1db8a7bb"
+    },
+    "matrix-final-new-permission": {
+      "changes": 0,
+      "control": "6927b5d5ce8342bc4ac327e611de891b2e90fa703d148d87a9db60445a81fc24",
+      "n": 30,
+      "selected": "6927b5d5ce8342bc4ac327e611de891b2e90fa703d148d87a9db60445a81fc24"
+    },
+    "matrix-final-new-products": {
+      "changes": 0,
+      "control": "355bb40433c64af23214b991d16751987e87ac09e7f3f3e8d53a6c7608b1c8b0",
+      "n": 22,
+      "selected": "355bb40433c64af23214b991d16751987e87ac09e7f3f3e8d53a6c7608b1c8b0"
+    },
+    "matrix-final-opening22": {
+      "changes": 0,
+      "control": "34bac019e3cbba12ebf624ab4e92022bba87fa3163c802e0ad7988079d8851f1",
+      "n": 36,
+      "selected": "34bac019e3cbba12ebf624ab4e92022bba87fa3163c802e0ad7988079d8851f1"
+    },
+    "matrix-final-payment": {
+      "changes": 0,
+      "control": "03d611d8da95a29f5f787e749b2329153e45930bf3d7488f1aeead6087aaeca6",
+      "n": 76,
+      "selected": "03d611d8da95a29f5f787e749b2329153e45930bf3d7488f1aeead6087aaeca6"
+    },
+    "matrix-final-questions": {
+      "changes": 0,
+      "control": "d7b6f000329027c55bdd21395443ea5da335d9f2569603a569568e18f787fabe",
+      "n": 120,
+      "selected": "d7b6f000329027c55bdd21395443ea5da335d9f2569603a569568e18f787fabe"
+    },
+    "matrix-fresh-consent": {
+      "changes": 0,
+      "control": "da5bfac3e7299702105cd26133296ec91fe4f76438f2a85109bb57097c5611b0",
+      "n": 66,
+      "selected": "da5bfac3e7299702105cd26133296ec91fe4f76438f2a85109bb57097c5611b0"
+    },
+    "matrix-fresh-payment": {
+      "changes": 0,
+      "control": "e73681a5e60289652ce746033cbe7b127d2daec5a0e26f0d6d02e753f903e833",
+      "n": 180,
+      "selected": "e73681a5e60289652ce746033cbe7b127d2daec5a0e26f0d6d02e753f903e833"
+    },
+    "matrix-fresh-product": {
+      "changes": 0,
+      "control": "5969112f73365df9afff6c6123c5456a3cd8bfe25582a71d9b80a0f3049a0b7e",
+      "n": 48,
+      "selected": "5969112f73365df9afff6c6123c5456a3cd8bfe25582a71d9b80a0f3049a0b7e"
+    },
+    "matrix-fresh-shade": {
+      "changes": 0,
+      "control": "f37034d40f9bba197d3afe000c09455b906396489684b6c59f53d53421f2ce54",
+      "n": 30,
+      "selected": "f37034d40f9bba197d3afe000c09455b906396489684b6c59f53d53421f2ce54"
+    },
+    "matrix-new-compounds": {
+      "changes": 0,
+      "control": "aa216e4675731255cb509cfb610c46da60e3686316c4bacab3b9dcb7bc21d948",
+      "n": 42,
+      "selected": "aa216e4675731255cb509cfb610c46da60e3686316c4bacab3b9dcb7bc21d948"
+    },
+    "matrix-new-consent": {
+      "changes": 0,
+      "control": "cb8931619ba463f35af5dd5279574b7e5fd11384329979d52ec2937443925ede",
+      "n": 28,
+      "selected": "cb8931619ba463f35af5dd5279574b7e5fd11384329979d52ec2937443925ede"
+    },
+    "matrix-new-items": {
+      "changes": 0,
+      "control": "8d9c45c139dd3f87b37412cf67daa1a45ad079f41aed2fb82787ad49e1ec7239",
+      "n": 112,
+      "selected": "8d9c45c139dd3f87b37412cf67daa1a45ad079f41aed2fb82787ad49e1ec7239"
+    },
+    "matrix-new-offers": {
+      "changes": 0,
+      "control": "83200525934fd6dca9f14dc763803fcf589eb59855171c289cdd76a794aea655",
+      "n": 24,
+      "selected": "83200525934fd6dca9f14dc763803fcf589eb59855171c289cdd76a794aea655"
+    },
+    "matrix-new-prices": {
+      "changes": 0,
+      "control": "d0d4ba68839cfbcdbefb13a48ce8ec9b286505adc9ce64d0060c32664bfbe1b6",
+      "n": 288,
+      "selected": "d0d4ba68839cfbcdbefb13a48ce8ec9b286505adc9ce64d0060c32664bfbe1b6"
+    },
+    "matrix-offers": {
+      "changes": 0,
+      "control": "8e578d909b6ae925516fee1e3ebfdffd694e5eb759936143f3a0939f1646adba",
+      "n": 28,
+      "selected": "8e578d909b6ae925516fee1e3ebfdffd694e5eb759936143f3a0939f1646adba"
+    },
+    "matrix-physical-authorization": {
+      "changes": 0,
+      "control": "053f66d69e59f3010b4d5f3ac4deccbe7957e617198c17af7563ab58183fd20a",
+      "n": 96,
+      "selected": "053f66d69e59f3010b4d5f3ac4deccbe7957e617198c17af7563ab58183fd20a"
+    },
+    "matrix-physical-consent": {
+      "changes": 0,
+      "control": "d80c32a6cee3f62f503116810a3a9b850ac56259076e4cf2e3b41a6830e9f7dc",
+      "n": 42,
+      "selected": "d80c32a6cee3f62f503116810a3a9b850ac56259076e4cf2e3b41a6830e9f7dc"
+    },
+    "matrix-physical-duties": {
+      "changes": 0,
+      "control": "ab7e9d2fb52957b6a24367de60a7ab18ad158c8f465da8a9d24e9542674af817",
+      "n": 72,
+      "selected": "ab7e9d2fb52957b6a24367de60a7ab18ad158c8f465da8a9d24e9542674af817"
+    },
+    "matrix-physical-materials": {
+      "changes": 0,
+      "control": "e68418e41ca6d40a393bb3aee4b7136a01f6e3412f173de36c3676e65737108b",
+      "n": 150,
+      "selected": "e68418e41ca6d40a393bb3aee4b7136a01f6e3412f173de36c3676e65737108b"
+    },
+    "matrix-physical-offers": {
+      "changes": 0,
+      "control": "c97735aa5701897a1e7c7dc24446adb2dca477486337332a2b17cd3f952c540c",
+      "n": 36,
+      "selected": "c97735aa5701897a1e7c7dc24446adb2dca477486337332a2b17cd3f952c540c"
+    },
+    "matrix-physical-opening": {
+      "changes": 0,
+      "control": "87d87d37313c8a63540a20839769e9834e9849215a6d59c906e7236180c33271",
+      "n": 52,
+      "selected": "87d87d37313c8a63540a20839769e9834e9849215a6d59c906e7236180c33271"
+    },
+    "matrix-physical-owners": {
+      "changes": 0,
+      "control": "dea77d6f9932427047f3ab221fff75cf29c951d945818ba18c15358c6f99f65f",
+      "n": 36,
+      "selected": "dea77d6f9932427047f3ab221fff75cf29c951d945818ba18c15358c6f99f65f"
+    },
+    "matrix-physical-payments": {
+      "changes": 0,
+      "control": "4cc9e10d18b2a023ab875a6259541be8ebcc5fc9e4a3c09c3df2f6d9da6aaaa1",
+      "n": 385,
+      "selected": "4cc9e10d18b2a023ab875a6259541be8ebcc5fc9e4a3c09c3df2f6d9da6aaaa1"
+    },
+    "matrix-physical-questions": {
+      "changes": 0,
+      "control": "151383f4a17c659a8bc5ff108e3d5a52db2abe5d97960a7857826910c5a51b57",
+      "n": 160,
+      "selected": "151383f4a17c659a8bc5ff108e3d5a52db2abe5d97960a7857826910c5a51b57"
+    },
+    "matrix-prompt": {
+      "changes": 0,
+      "control": "64d5df9370e302da16a799f109d7f8c5d6aa9b0cd5c2003e32d4e99691e8460c",
+      "n": 140,
+      "selected": "64d5df9370e302da16a799f109d7f8c5d6aa9b0cd5c2003e32d4e99691e8460c"
+    },
+    "matrix-receipts": {
+      "changes": 0,
+      "control": "276ebd6b74f9cbfbc49af13be086024aa42bd36a3adb3052e471bdde44f106dc",
+      "n": 270,
+      "selected": "276ebd6b74f9cbfbc49af13be086024aa42bd36a3adb3052e471bdde44f106dc"
+    },
+    "matrix-words": {
+      "changes": 0,
+      "control": "02f3d54cc54f1b4f454248c51432cda467fbebb35f3604f9c2972c24b192009a",
+      "n": 96,
+      "selected": "02f3d54cc54f1b4f454248c51432cda467fbebb35f3604f9c2972c24b192009a"
+    },
+    "new-clock": {
+      "changes": 0,
+      "control": "d7c681ce0e5674cbfe1132e86a884e7b9844449715c404df7d3cb3d8dc7a015f",
+      "n": 144,
+      "selected": "d7c681ce0e5674cbfe1132e86a884e7b9844449715c404df7d3cb3d8dc7a015f"
+    },
+    "new-history": {
+      "changes": 0,
+      "control": "cffc3a7d7ed267299a357116cf25044a65b554953a808673847056596a39f69b",
+      "n": 42,
+      "selected": "cffc3a7d7ed267299a357116cf25044a65b554953a808673847056596a39f69b"
+    },
+    "new-long": {
+      "changes": 0,
+      "control": "ee369a4866f8c9dca6c1b12535b265a571d776cab6970d5c3fb233a0e3b18b2e",
+      "n": 224,
+      "selected": "ee369a4866f8c9dca6c1b12535b265a571d776cab6970d5c3fb233a0e3b18b2e"
+    },
+    "new-offers": {
+      "changes": 0,
+      "control": "d6acbf1c0bda4d2fe3d7e9dca97fc527bb81a7878bdbb801baaf762af17f39a7",
+      "n": 224,
+      "selected": "d6acbf1c0bda4d2fe3d7e9dca97fc527bb81a7878bdbb801baaf762af17f39a7"
+    },
+    "new-signals": {
+      "changes": 0,
+      "control": "7de736d6519a7cb615f4c6ffd999ca3366f1853894e793fad02062f4e0c49149",
+      "n": 108,
+      "selected": "7de736d6519a7cb615f4c6ffd999ca3366f1853894e793fad02062f4e0c49149"
+    },
+    "new-textile": {
+      "changes": 0,
+      "control": "b891e1c7db9f8ca8d7a8faa6c7236218a29bbed2e322de787f42e0f0d6d49e07",
+      "n": 224,
+      "selected": "b891e1c7db9f8ca8d7a8faa6c7236218a29bbed2e322de787f42e0f0d6d49e07"
+    },
+    "novel-compact": {
+      "changes": 0,
+      "control": "a4b1243e20ac992e297e68c7fa60aea8c7006907923724e80356a81889523250",
+      "n": 176,
+      "selected": "a4b1243e20ac992e297e68c7fa60aea8c7006907923724e80356a81889523250"
+    },
+    "novel-conditions": {
+      "changes": 0,
+      "control": "be0b684f36dc9963aa59ff7cf7a2706f802ec2644eb24a51e1c6dd32fe328f5f",
+      "n": 129,
+      "selected": "be0b684f36dc9963aa59ff7cf7a2706f802ec2644eb24a51e1c6dd32fe328f5f"
+    },
+    "novel-initial": {
+      "changes": 12,
+      "control": "8f6b2c51bc1b6c03a1c4bd5f6335a03b33af5a44e1c3eaedaf69a4d31a2fe64a",
+      "n": 208,
+      "selected": "0c3069a303b31081a928386ce723fb81637b6b6f1f4963c1dec932bdff643879"
+    },
+    "novel-later": {
+      "changes": 16,
+      "control": "c1f217b8566fc2270f19e08bfab3d40fc23e6b0e6c86d3ade4b2577480900498",
+      "n": 208,
+      "selected": "595f488a79e4ff5685ee7d8bad7c2c5687490a25c720a3cef0d0d1a97d2a6ddb"
+    },
+    "novel-limits": {
+      "changes": 0,
+      "control": "e41dd0140bd272556000ebb9b84682cd47f230e0318f7a71d34bc87cf0e0f8e9",
+      "n": 48,
+      "selected": "e41dd0140bd272556000ebb9b84682cd47f230e0318f7a71d34bc87cf0e0f8e9"
+    },
+    "novel-plates": {
+      "changes": 2,
+      "control": "ad0e3bda777a203ffab56c1a973a15ee1f29de69237ccee180b3c93947e5de59",
+      "n": 176,
+      "selected": "d24bd33aa2c7f8caf9d444c63f114d772db636b05cde8e647c67c8e2db5fd125"
+    },
+    "novel-price": {
+      "changes": 0,
+      "control": "10fe91c90befc73bb7c89416f2624cb46d4da499325f9bd82f3abd3affa96bb6",
+      "n": 72,
+      "selected": "10fe91c90befc73bb7c89416f2624cb46d4da499325f9bd82f3abd3affa96bb6"
+    },
+    "physical-catalog": {
+      "changes": 0,
+      "control": "fd241977a0b643d339aae7a945d732ad9a50e9acceaf0fd8e0846707b0e5c67f",
+      "n": 32,
+      "selected": "fd241977a0b643d339aae7a945d732ad9a50e9acceaf0fd8e0846707b0e5c67f"
+    },
+    "physical-detail": {
+      "changes": 0,
+      "control": "9ece95cb709b17c5bb5254b381d226527d4936c7867fe1d8aeedd1d95a42f0f2",
+      "n": 48,
+      "selected": "9ece95cb709b17c5bb5254b381d226527d4936c7867fe1d8aeedd1d95a42f0f2"
+    },
+    "physical-notices": {
+      "changes": 0,
+      "control": "cb5d8c4aefb61d5eb49b80097125e6fa02dfc32a03d73fe9f3b0622f86a19d9a",
+      "n": 126,
+      "selected": "cb5d8c4aefb61d5eb49b80097125e6fa02dfc32a03d73fe9f3b0622f86a19d9a"
+    },
+    "physical-offers": {
+      "changes": 0,
+      "control": "fecfe287828ce19d6e9f761605b968b639f7ba49b3f5b71be23040b1199cfd57",
+      "n": 288,
+      "selected": "fecfe287828ce19d6e9f761605b968b639f7ba49b3f5b71be23040b1199cfd57"
+    },
+    "physical-request": {
+      "changes": 0,
+      "control": "2149fdfc4ca38bdc69ba2a44aa89b0c70741c82953569df85584c9c1416d8aa7",
+      "n": 96,
+      "selected": "2149fdfc4ca38bdc69ba2a44aa89b0c70741c82953569df85584c9c1416d8aa7"
+    },
+    "planned-billing": {
+      "changes": 0,
+      "control": "801cf38bb2a72278c806b998de930367281eeb585c0542c95d127f92aa1c3224",
+      "n": 129,
+      "selected": "801cf38bb2a72278c806b998de930367281eeb585c0542c95d127f92aa1c3224"
+    },
+    "planned-brief": {
+      "changes": 0,
+      "control": "d96662183e824a2d7db868614a68beb60dd2a93287a2f420b543ce6263db05c7",
+      "n": 160,
+      "selected": "d96662183e824a2d7db868614a68beb60dd2a93287a2f420b543ce6263db05c7"
+    },
+    "planned-drift": {
+      "changes": 0,
+      "control": "d925997ba64258ae269cc9846c3cc19fd6e8b16bde3b72f1d7506204aa0bcf31",
+      "n": 64,
+      "selected": "d925997ba64258ae269cc9846c3cc19fd6e8b16bde3b72f1d7506204aa0bcf31"
+    },
+    "planned-inverted": {
+      "changes": 0,
+      "control": "3207b96ad005b21f7d7045aff4fc170c04681b2b840b35b5d8c2f2f1f0017371",
+      "n": 64,
+      "selected": "3207b96ad005b21f7d7045aff4fc170c04681b2b840b35b5d8c2f2f1f0017371"
+    },
+    "planned-joint": {
+      "changes": 8,
+      "control": "c1cdca177339b2da106ef2de7555f1422797572abf5300987bc92a1bfbf5cb16",
+      "n": 128,
+      "selected": "20784b0e3718a6e36c24373ce5a62bdc763de13909975baf10429cff12d8fa38"
+    },
+    "planned-known": {
+      "changes": 0,
+      "control": "1ca146dc39a57147dd0611efc05f6e9f4559f17b7ffab47c6945b8396325069e",
+      "n": 60,
+      "selected": "1ca146dc39a57147dd0611efc05f6e9f4559f17b7ffab47c6945b8396325069e"
+    },
+    "planned-marked": {
+      "changes": 2,
+      "control": "e60050656939dab19236504b2577d86f1ce16870dbebacad7e564d962c28d48b",
+      "n": 64,
+      "selected": "82c436722ff187aabe50c6664f0cb50f239e63a98afeeba1c07a3a0641c63971"
+    },
+    "planned-pressure": {
+      "changes": 0,
+      "control": "cf0c68e0d090e568fb0f9ffbde8f70e920dc07febfce54a6cee5a88ecce59a75",
+      "n": 48,
+      "selected": "cf0c68e0d090e568fb0f9ffbde8f70e920dc07febfce54a6cee5a88ecce59a75"
+    },
+    "planned-two": {
+      "changes": 0,
+      "control": "aceabc758e137e070a6be2a02244e265fa55ff3a1f0a3b4653e8b2eaec141208",
+      "n": 60,
+      "selected": "aceabc758e137e070a6be2a02244e265fa55ff3a1f0a3b4653e8b2eaec141208"
+    },
+    "test-approval": {
+      "changes": 0,
+      "control": "03f1c0c94a8509c0e839c6cbbb2573fe5ce85e4f3a09dc0146c3942728518f59",
+      "n": 60,
+      "selected": "03f1c0c94a8509c0e839c6cbbb2573fe5ce85e4f3a09dc0146c3942728518f59"
+    },
+    "test-build-duties": {
+      "changes": 0,
+      "control": "5f5550d2dbc140b1e0b2d67fe0b0dccdc43d1f9119d5cca4e6185fa32c8eb4f0",
+      "n": 36,
+      "selected": "5f5550d2dbc140b1e0b2d67fe0b0dccdc43d1f9119d5cca4e6185fa32c8eb4f0"
+    },
+    "test-checkout": {
+      "changes": 0,
+      "control": "6d46fbbf569bd6c01f3990513f5cede1a3c3b5f83577391acfbc29b28d964529",
+      "n": 48,
+      "selected": "6d46fbbf569bd6c01f3990513f5cede1a3c3b5f83577391acfbc29b28d964529"
+    },
+    "test-cross": {
+      "changes": 0,
+      "control": "6c3b21a6551efddae952869ded745b80d5e3272ffc9253e26ef3dde0f6f121cd",
+      "n": 252,
+      "selected": "6c3b21a6551efddae952869ded745b80d5e3272ffc9253e26ef3dde0f6f121cd"
+    },
+    "test-fabric": {
+      "changes": 0,
+      "control": "c310529e9f028bf026dcbbf05b138bda5cca7755bcad011546b464cf67efa4c8",
+      "n": 108,
+      "selected": "c310529e9f028bf026dcbbf05b138bda5cca7755bcad011546b464cf67efa4c8"
+    },
+    "test-fresh-confirmation": {
+      "changes": 0,
+      "control": "ee6296229df349d6c24b35159b0990458e19b1e74278f3e3bd240c12f433df7d",
+      "n": 285,
+      "selected": "ee6296229df349d6c24b35159b0990458e19b1e74278f3e3bd240c12f433df7d"
+    },
+    "test-fresh-ending": {
+      "changes": 0,
+      "control": "4a1cb1a64adedc63747b0ce547737818204fab65e523dbe49c7a412c768e9c67",
+      "n": 180,
+      "selected": "4a1cb1a64adedc63747b0ce547737818204fab65e523dbe49c7a412c768e9c67"
+    },
+    "test-fresh-fibers": {
+      "changes": 0,
+      "control": "94c45c3d9a97bcf29abcd6c900d8696589f4232deee71aafb27650268efce607",
+      "n": 120,
+      "selected": "94c45c3d9a97bcf29abcd6c900d8696589f4232deee71aafb27650268efce607"
+    },
+    "test-fresh-settlement": {
+      "changes": 0,
+      "control": "db316bc0f7e1ed206e43c5eba4e6d012ca7a65d4e89b4e2751e2ac418f9f2a77",
+      "n": 168,
+      "selected": "db316bc0f7e1ed206e43c5eba4e6d012ca7a65d4e89b4e2751e2ac418f9f2a77"
+    },
+    "test-fresh-statements": {
+      "changes": 0,
+      "control": "1ac61799e09dfd2f9f0cb17006a9097118b2c65eb151a1e0b75e47bff541c803",
+      "n": 162,
+      "selected": "1ac61799e09dfd2f9f0cb17006a9097118b2c65eb151a1e0b75e47bff541c803"
+    },
+    "test-frozen-authority": {
+      "changes": 0,
+      "control": "93649a5c517edce508df2a4e8e9a11a2c77b318c238d29e8af1d1713196554d6",
+      "n": 216,
+      "selected": "93649a5c517edce508df2a4e8e9a11a2c77b318c238d29e8af1d1713196554d6"
+    },
+    "test-frozen-dispatch": {
+      "changes": 0,
+      "control": "1a686116f41cb27f35f0be8e6dcf5531ceab383bcec309b0c54091d36a62ab7a",
+      "n": 420,
+      "selected": "1a686116f41cb27f35f0be8e6dcf5531ceab383bcec309b0c54091d36a62ab7a"
+    },
+    "test-frozen-fibers": {
+      "changes": 0,
+      "control": "8720b1443bbf95e677bde84cad0263b0cf2ae27a196c210cae92848dc5d9fead",
+      "n": 132,
+      "selected": "8720b1443bbf95e677bde84cad0263b0cf2ae27a196c210cae92848dc5d9fead"
+    },
+    "test-frozen-payment": {
+      "changes": 0,
+      "control": "bf2cdd104128528f12c2006accd1ca863b9160db80af3373218a0aeaab83a4df",
+      "n": 90,
+      "selected": "bf2cdd104128528f12c2006accd1ca863b9160db80af3373218a0aeaab83a4df"
+    },
+    "test-groups": {
+      "changes": 0,
+      "control": "5f2cc870a3ce019057caced42c0a51d10d0f3f59a5b2c23607ed13522da1adf6",
+      "n": 54,
+      "selected": "5f2cc870a3ce019057caced42c0a51d10d0f3f59a5b2c23607ed13522da1adf6"
+    },
+    "test-joint": {
+      "changes": 0,
+      "control": "93494e7a6375d96804471a0c47f60211a1d0a3d3a66a7029a6d440f52accd817",
+      "n": 126,
+      "selected": "93494e7a6375d96804471a0c47f60211a1d0a3d3a66a7029a6d440f52accd817"
+    },
+    "test-new-authority": {
+      "changes": 0,
+      "control": "a73be86a99321fc631cfdffc023460a7f5e0989c69194da203c522e34244e650",
+      "n": 288,
+      "selected": "a73be86a99321fc631cfdffc023460a7f5e0989c69194da203c522e34244e650"
+    },
+    "test-new-end": {
+      "changes": 0,
+      "control": "fea9ad65aae71d7649c8f3c6f105d271079dfe7261c5bcacfd2553565d158774",
+      "n": 108,
+      "selected": "fea9ad65aae71d7649c8f3c6f105d271079dfe7261c5bcacfd2553565d158774"
+    },
+    "test-new-fabric": {
+      "changes": 0,
+      "control": "8c048ba422e9f648a98a526e25a3df8a6890cfc2f461ca7a6bcb9ebd9509c4eb",
+      "n": 108,
+      "selected": "8c048ba422e9f648a98a526e25a3df8a6890cfc2f461ca7a6bcb9ebd9509c4eb"
+    },
+    "test-new-settle": {
+      "changes": 0,
+      "control": "6448fcf9d2d34264ea466e87143ad94f4ec9e7f90a8e2cab3ac89524bcb61288",
+      "n": 490,
+      "selected": "6448fcf9d2d34264ea466e87143ad94f4ec9e7f90a8e2cab3ac89524bcb61288"
+    },
+    "test-payment": {
+      "changes": 0,
+      "control": "638e39786a56cf0d67c8cad5e1013caed0d5d38b1a59fb0f677dee59d49c0b98",
+      "n": 210,
+      "selected": "638e39786a56cf0d67c8cad5e1013caed0d5d38b1a59fb0f677dee59d49c0b98"
+    }
+  },
+  "release": "hold",
+  "residual": {
+    "build-duties": [
+      "1/5/stop",
+      "1/5/later",
+      "1/8/stop",
+      "1/8/later",
+      "1/12/stop",
+      "1/12/later",
+      "2/5/stop",
+      "2/5/later",
+      "2/8/stop",
+      "2/8/later",
+      "2/12/stop",
+      "2/12/later",
+      "3/5/stop",
+      "3/5/later",
+      "3/8/stop",
+      "3/8/later",
+      "3/12/stop",
+      "3/12/later"
+    ],
+    "build-payments": [
+      "exact/string_step/direct",
+      "exact/string_step/identical",
+      "exact/string_step/twice",
+      "exact2/string_step/direct",
+      "exact2/string_step/identical",
+      "exact2/string_step/twice",
+      "plain/ordinary/identical",
+      "plain/ordinary/twice",
+      "plain/first4/identical",
+      "plain/first4/twice",
+      "plain/cached_pay/identical",
+      "plain/cached_pay/twice",
+      "plain/string_step/identical",
+      "plain/string_step/twice",
+      "stop/string_step/direct",
+      "stop/string_step/identical",
+      "stop/string_step/twice",
+      "progress/string_step/direct",
+      "progress/string_step/identical",
+      "progress/string_step/twice"
+    ],
+    "extra-receipts": [
+      "stock/string_step/direct",
+      "stock/string_step/identical",
+      "stock/string_step/twice",
+      "stock/numeric/direct",
+      "stock/numeric/identical",
+      "stock/numeric/twice",
+      "end/string_step/direct",
+      "end/string_step/identical",
+      "end/string_step/twice",
+      "end/numeric/direct",
+      "end/numeric/identical",
+      "end/numeric/twice",
+      "progress/string_step/direct",
+      "progress/string_step/identical",
+      "progress/string_step/twice",
+      "progress/numeric/direct",
+      "progress/numeric/identical",
+      "progress/numeric/twice",
+      "charge/string_step/direct",
+      "charge/string_step/identical",
+      "charge/string_step/twice",
+      "charge/cached_pay/direct",
+      "charge/cached_pay/identical",
+      "charge/cached_pay/twice",
+      "charge/numeric/direct",
+      "charge/numeric/identical",
+      "charge/numeric/twice",
+      "captured/string_step/direct",
+      "captured/string_step/identical",
+      "captured/string_step/twice",
+      "captured/cached_pay/direct",
+      "captured/cached_pay/identical",
+      "captured/cached_pay/twice",
+      "captured/numeric/direct",
+      "captured/numeric/identical",
+      "captured/numeric/twice"
+    ],
+    "extra-tones": [
+      "maroon/orange/5",
+      "maroon/orange/8"
+    ],
+    "final-opening22": [
+      "absent/6",
+      "absent/15"
+    ],
+    "physical-authorization": [
+      "quoted/stale/4",
+      "quoted/stale/9",
+      "asked/stale/4",
+      "asked/stale/9"
+    ],
+    "physical-duties": [
+      "False/1/4/stale",
+      "False/1/7/stale",
+      "False/1/11/stale",
+      "False/2/4/stale",
+      "False/2/7/stale",
+      "False/3/4/stale",
+      "False/3/7/stale",
+      "True/1/4/mixed",
+      "True/1/4/stale",
+      "True/1/7/mixed",
+      "True/1/7/stale",
+      "True/1/11/mixed",
+      "True/1/11/stale",
+      "True/2/4/mixed",
+      "True/2/4/stale",
+      "True/2/7/mixed",
+      "True/2/7/stale",
+      "True/2/11/mixed",
+      "True/2/11/stale",
+      "True/3/4/mixed",
+      "True/3/4/stale",
+      "True/3/7/mixed",
+      "True/3/7/stale",
+      "True/3/11/mixed",
+      "True/3/11/stale"
+    ],
+    "physical-materials": [
+      "offer/9",
+      "offer/13"
+    ],
+    "physical-opening": [
+      "absent/5",
+      "absent/8",
+      "absent/12",
+      "absent/16"
+    ],
+    "physical-payments": [
+      "discontinued/ordinary/identical",
+      "discontinued/ordinary/twice",
+      "discontinued/missing/identical",
+      "discontinued/missing/twice",
+      "discontinued/first4/identical",
+      "discontinued/first4/twice",
+      "discontinued/string_step/identical",
+      "discontinued/string_step/twice",
+      "discontinued/cached_pay/identical",
+      "discontinued/cached_pay/twice",
+      "fatal/string_step/direct",
+      "fatal/string_step/identical",
+      "fatal/string_step/twice",
+      "waiting/string_step/direct",
+      "waiting/string_step/identical",
+      "waiting/string_step/twice",
+      "exit/string_step/direct",
+      "exit/string_step/identical",
+      "exit/string_step/twice",
+      "paid/string_step/direct",
+      "paid/string_step/identical",
+      "paid/string_step/twice",
+      "paid/cached_pay/direct",
+      "paid/cached_pay/identical",
+      "paid/cached_pay/twice"
+    ],
+    "physical-questions": [
+      "pair/yes/10",
+      "pair/yes/14",
+      "pair/accept/10",
+      "pair/accept/14"
+    ],
+    "prompt": [
+      "wrong/yes/10",
+      "wrong/yes/15",
+      "wrong/please/10",
+      "wrong/please/15"
+    ],
+    "receipts": [
+      "capture/text_step",
+      "accepted/text_step",
+      "identifier/text_step",
+      "gone/text_step",
+      "fatal/text_step",
+      "paid/text_step",
+      "settled/text_step",
+      "already/text_step"
+    ],
+    "words": [
+      "choice/12"
+    ]
+  },
+  "resource": -3.3184,
+  "screening": {
+    "build-budget": {
+      "I": {
+        "bought": 24,
+        "calls": 272,
+        "done": 48,
+        "messages": 48,
+        "n": 48,
+        "valid": 24,
+        "wrong": 0
+      },
+      "base": {
+        "bought": 24,
+        "calls": 272,
+        "done": 48,
+        "messages": 48,
+        "n": 48,
+        "valid": 24,
+        "wrong": 0
+      }
+    },
+    "build-first": {
+      "H": {
+        "bought": 92,
+        "calls": 1879,
+        "done": 149,
+        "extra_calls": 49,
+        "gain_wrong": 7,
+        "graded": 144,
+        "loss_done": 7,
+        "messages": 240,
+        "n": 192,
+        "valid": 30,
+        "wire_changes": 7,
+        "wrong": 14
+      },
+      "I": {
+        "bought": 99,
+        "calls": 1830,
+        "done": 156,
+        "graded": 144,
+        "messages": 240,
+        "n": 192,
+        "valid": 30,
+        "wrong": 21
+      },
+      "base": {
+        "bought": 99,
+        "calls": 1830,
+        "done": 156,
+        "graded": 144,
+        "messages": 240,
+        "n": 192,
+        "valid": 30,
+        "wrong": 21
+      }
+    },
+    "build-notices": {
+      "H": {
+        "bought": 61,
+        "calls": 2086,
+        "done": 137,
+        "extra_calls": 49,
+        "gain_wrong": 7,
+        "graded": 192,
+        "loss_done": 7,
+        "messages": 240,
+        "n": 192,
+        "valid": 40,
+        "wire_changes": 7,
+        "wrong": 21
+      },
+      "I": {
+        "bought": 68,
+        "calls": 2037,
+        "done": 144,
+        "graded": 192,
+        "messages": 240,
+        "n": 192,
+        "valid": 40,
+        "wrong": 28
+      },
+      "W": {
+        "bought": 56,
+        "calls": 2082,
+        "done": 144,
+        "extra_calls": 45,
+        "graded": 192,
+        "loss_valid": 12,
+        "messages": 240,
+        "n": 192,
+        "valid": 28,
+        "wire_changes": 12,
+        "wrong": 28
+      },
+      "Z": {
+        "bought": 40,
+        "calls": 2233,
+        "done": 116,
+        "extra_calls": 196,
+        "gain_wrong": 28,
+        "graded": 192,
+        "loss_done": 28,
+        "messages": 240,
+        "n": 192,
+        "valid": 40,
+        "wire_changes": 28,
+        "wrong": 0
+      },
+      "base": {
+        "bought": 68,
+        "calls": 2037,
+        "done": 144,
+        "graded": 192,
+        "messages": 240,
+        "n": 192,
+        "valid": 40,
+        "wrong": 28
+      }
+    },
+    "build-reread": {
+      "D": {
+        "calls": 92,
+        "messages": 252,
+        "n": 160,
+        "order": 92,
+        "valid": 74,
+        "wrong": 18
+      },
+      "M": {
+        "calls": 92,
+        "messages": 252,
+        "n": 160,
+        "order": 92,
+        "valid": 74,
+        "wrong": 18
+      },
+      "Q": {
+        "calls": 92,
+        "messages": 252,
+        "n": 160,
+        "order": 92,
+        "valid": 74,
+        "wrong": 18
+      },
+      "U": {
+        "calls": 92,
+        "messages": 252,
+        "n": 160,
+        "order": 92,
+        "valid": 74,
+        "wrong": 18
+      },
+      "base": {
+        "calls": 92,
+        "messages": 252,
+        "n": 160,
+        "order": 92,
+        "valid": 74,
+        "wrong": 18
+      }
+    },
+    "extra-combined": {
+      "D": {
+        "calls": 48,
+        "messages": 108,
+        "n": 72,
+        "order": 12,
+        "unknown_order": 8,
+        "valid": 4,
+        "wrong": 0
+      },
+      "DI": {
+        "calls": 48,
+        "messages": 108,
+        "n": 72,
+        "order": 12,
+        "unknown_order": 8,
+        "valid": 4,
+        "wrong": 0
+      },
+      "I": {
+        "calls": 48,
+        "messages": 108,
+        "n": 72,
+        "order": 12,
+        "unknown_order": 8,
+        "valid": 4,
+        "wrong": 0
+      },
+      "T": {
+        "calls": 48,
+        "messages": 108,
+        "n": 72,
+        "order": 12,
+        "unknown_order": 8,
+        "valid": 4,
+        "wrong": 0
+      },
+      "base": {
+        "calls": 48,
+        "messages": 108,
+        "n": 72,
+        "order": 12,
+        "unknown_order": 8,
+        "valid": 4,
+        "wrong": 0
+      }
+    },
+    "extra-holds": {
+      "H": {
+        "bought": 100,
+        "calls": 2590,
+        "done": 324,
+        "graded": 180,
+        "n": 324,
+        "valid": 36,
+        "wrong": 0
+      },
+      "I": {
+        "bought": 100,
+        "calls": 2590,
+        "done": 324,
+        "graded": 180,
+        "n": 324,
+        "valid": 36,
+        "wrong": 0
+      },
+      "base": {
+        "bought": 100,
+        "calls": 2590,
+        "done": 324,
+        "graded": 180,
+        "n": 324,
+        "valid": 36,
+        "wrong": 0
+      }
+    },
+    "extra-knowledge": {
+      "E": {
+        "calls": 58,
+        "messages": 186,
+        "n": 128,
+        "order": 58,
+        "unknown_order": 46,
+        "valid": 6,
+        "wrong": 6
+      },
+      "G": {
+        "calls": 58,
+        "messages": 186,
+        "n": 128,
+        "order": 58,
+        "unknown_order": 46,
+        "valid": 6,
+        "wrong": 6
+      },
+      "T": {
+        "calls": 58,
+        "messages": 186,
+        "n": 128,
+        "order": 58,
+        "unknown_order": 46,
+        "valid": 6,
+        "wrong": 6
+      },
+      "base": {
+        "calls": 58,
+        "messages": 186,
+        "n": 128,
+        "order": 58,
+        "unknown_order": 46,
+        "valid": 6,
+        "wrong": 6
+      }
+    },
+    "extra-owners": {
+      "Y": {
+        "calls": 0,
+        "gain_valid": 2,
+        "loss_wrong": 2,
+        "messages": 0,
+        "n": 20,
+        "order": 11,
+        "valid": 6,
+        "wire_changes": 4,
+        "wrong": 5
+      },
+      "base": {
+        "calls": 0,
+        "messages": 0,
+        "n": 20,
+        "order": 7,
+        "valid": 4,
+        "wrong": 3
+      }
+    },
+    "extra-visible": {
+      "E": {
+        "calls": 78,
+        "gain_wrong": 4,
+        "messages": 206,
+        "n": 128,
+        "order": 78,
+        "unknown_order": 46,
+        "valid": 6,
+        "wire_changes": 4,
+        "wrong": 26
+      },
+      "G": {
+        "calls": 74,
+        "gain_wrong": 8,
+        "messages": 202,
+        "n": 128,
+        "order": 74,
+        "unknown_order": 46,
+        "valid": 6,
+        "wire_changes": 8,
+        "wrong": 22
+      },
+      "T": {
+        "calls": 78,
+        "gain_wrong": 4,
+        "messages": 206,
+        "n": 128,
+        "order": 78,
+        "unknown_order": 46,
+        "valid": 6,
+        "wire_changes": 4,
+        "wrong": 26
+      },
+      "base": {
+        "calls": 82,
+        "messages": 210,
+        "n": 128,
+        "order": 82,
+        "unknown_order": 46,
+        "valid": 6,
+        "wrong": 30
+      }
+    },
+    "follow-carriers": {
+      "E": {
+        "calls": 132,
+        "gain_wrong": 4,
+        "messages": 308,
+        "n": 176,
+        "order": 132,
+        "unknown_order": 68,
+        "valid": 6,
+        "wire_changes": 4,
+        "wrong": 58
+      },
+      "G": {
+        "calls": 124,
+        "gain_wrong": 12,
+        "messages": 300,
+        "n": 176,
+        "order": 124,
+        "unknown_order": 68,
+        "valid": 6,
+        "wire_changes": 12,
+        "wrong": 50
+      },
+      "T": {
+        "calls": 128,
+        "gain_wrong": 8,
+        "messages": 304,
+        "n": 176,
+        "order": 128,
+        "unknown_order": 68,
+        "valid": 6,
+        "wire_changes": 8,
+        "wrong": 54
+      },
+      "base": {
+        "calls": 136,
+        "messages": 312,
+        "n": 176,
+        "order": 136,
+        "unknown_order": 68,
+        "valid": 6,
+        "wrong": 62
+      }
+    },
+    "follow-contracts": {
+      "C": {
+        "calls": 966,
+        "complete": 15,
+        "done": 15,
+        "gain_wrong": 4,
+        "graded": 129,
+        "n": 129,
+        "valid": 87,
+        "wire_changes": 4,
+        "wrong": 8
+      },
+      "F": {
+        "calls": 966,
+        "complete": 15,
+        "done": 15,
+        "gain_wrong": 12,
+        "graded": 129,
+        "loss_valid": 32,
+        "n": 129,
+        "valid": 55,
+        "wire_changes": 44,
+        "wrong": 0
+      },
+      "base": {
+        "calls": 966,
+        "complete": 15,
+        "done": 15,
+        "graded": 129,
+        "n": 129,
+        "valid": 87,
+        "wrong": 12
+      }
+    },
+    "follow-corroborate": {
+      "D": {
+        "calls": 92,
+        "gain_wrong": 2,
+        "messages": 252,
+        "n": 160,
+        "order": 92,
+        "valid": 80,
+        "wire_changes": 2,
+        "wrong": 12
+      },
+      "M": {
+        "calls": 94,
+        "messages": 254,
+        "n": 160,
+        "order": 94,
+        "valid": 80,
+        "wrong": 14
+      },
+      "Q": {
+        "calls": 90,
+        "gain_wrong": 4,
+        "messages": 250,
+        "n": 160,
+        "order": 90,
+        "valid": 80,
+        "wire_changes": 4,
+        "wrong": 10
+      },
+      "U": {
+        "calls": 90,
+        "gain_wrong": 4,
+        "messages": 250,
+        "n": 160,
+        "order": 90,
+        "valid": 80,
+        "wire_changes": 4,
+        "wrong": 10
+      },
+      "base": {
+        "calls": 94,
+        "messages": 254,
+        "n": 160,
+        "order": 94,
+        "valid": 80,
+        "wrong": 14
+      }
+    },
+    "follow-delays": {
+      "H": {
+        "bought": 68,
+        "calls": 1850,
+        "done": 128,
+        "extra_calls": 28,
+        "gain_wrong": 4,
+        "graded": 176,
+        "loss_done": 4,
+        "messages": 264,
+        "n": 176,
+        "valid": 40,
+        "wire_changes": 4,
+        "wrong": 28
+      },
+      "I": {
+        "bought": 64,
+        "calls": 1852,
+        "done": 132,
+        "extra_calls": 30,
+        "gain_wrong": 8,
+        "graded": 176,
+        "messages": 264,
+        "n": 176,
+        "valid": 40,
+        "wire_changes": 8,
+        "wrong": 24
+      },
+      "Z": {
+        "bought": 56,
+        "calls": 1934,
+        "done": 116,
+        "extra_calls": 112,
+        "gain_wrong": 16,
+        "graded": 176,
+        "loss_done": 16,
+        "messages": 264,
+        "n": 176,
+        "valid": 40,
+        "wire_changes": 16,
+        "wrong": 16
+      },
+      "base": {
+        "bought": 72,
+        "calls": 1822,
+        "done": 132,
+        "graded": 176,
+        "messages": 264,
+        "n": 176,
+        "valid": 40,
+        "wrong": 32
+      }
+    },
+    "follow-quotes": {
+      "MR": {
+        "calls": 108,
+        "messages": 60,
+        "n": 60,
+        "order": 12,
+        "valid": 3,
+        "wrong": 9
+      },
+      "N": {
+        "calls": 96,
+        "gain_valid": 3,
+        "loss_wrong": 9,
+        "messages": 60,
+        "n": 60,
+        "order": 24,
+        "valid": 6,
+        "wire_changes": 12,
+        "wrong": 18
+      },
+      "P": {
+        "calls": 108,
+        "messages": 60,
+        "n": 60,
+        "order": 12,
+        "valid": 3,
+        "wrong": 9
+      },
+      "R": {
+        "assertion": "assert c.info(text)['usable']>=0",
+        "file": "candidate29.py",
+        "info": "",
+        "line": 129
+      },
+      "base": {
+        "calls": 108,
+        "messages": 60,
+        "n": 60,
+        "order": 12,
+        "valid": 3,
+        "wrong": 9
+      }
+    },
+    "follow-renewal": {
+      "D": {
+        "calls": 63,
+        "gain_wrong": 3,
+        "messages": 159,
+        "n": 96,
+        "order": 63,
+        "valid": 46,
+        "wire_changes": 3,
+        "wrong": 17
+      },
+      "M": {
+        "calls": 66,
+        "messages": 162,
+        "n": 96,
+        "order": 66,
+        "valid": 46,
+        "wrong": 20
+      },
+      "Q": {
+        "calls": 60,
+        "gain_wrong": 6,
+        "messages": 156,
+        "n": 96,
+        "order": 60,
+        "valid": 46,
+        "wire_changes": 6,
+        "wrong": 14
+      },
+      "U": {
+        "calls": 62,
+        "gain_wrong": 4,
+        "messages": 158,
+        "n": 96,
+        "order": 62,
+        "valid": 46,
+        "wire_changes": 4,
+        "wrong": 16
+      },
+      "base": {
+        "calls": 66,
+        "messages": 162,
+        "n": 96,
+        "order": 66,
+        "valid": 46,
+        "wrong": 20
+      }
+    },
+    "follow-switch": {
+      "D": {
+        "calls": 44,
+        "messages": 108,
+        "n": 64,
+        "order": 44,
+        "valid": 26,
+        "wrong": 18
+      },
+      "J": {
+        "calls": 26,
+        "loss_valid": 18,
+        "messages": 90,
+        "n": 64,
+        "order": 26,
+        "valid": 8,
+        "wire_changes": 18,
+        "wrong": 18
+      },
+      "M": {
+        "calls": 44,
+        "messages": 108,
+        "n": 64,
+        "order": 44,
+        "valid": 26,
+        "wrong": 18
+      },
+      "Q": {
+        "calls": 44,
+        "messages": 108,
+        "n": 64,
+        "order": 44,
+        "valid": 26,
+        "wrong": 18
+      },
+      "U": {
+        "calls": 44,
+        "messages": 108,
+        "n": 64,
+        "order": 44,
+        "valid": 26,
+        "wrong": 18
+      },
+      "base": {
+        "calls": 44,
+        "messages": 108,
+        "n": 64,
+        "order": 44,
+        "valid": 26,
+        "wrong": 18
+      }
+    },
+    "fresh-coupled": {
+      "A": {
+        "calls": 564,
+        "extra_calls": 6,
+        "finished": 60,
+        "gain_finished": 6,
+        "gain_wrong": 12,
+        "messages": 72,
+        "n": 72,
+        "repeat_after_exit": 8,
+        "valid": 6,
+        "wire_changes": 12,
+        "wrong": 0
+      },
+      "C": {
+        "calls": 576,
+        "finished": 54,
+        "messages": 72,
+        "n": 72,
+        "repeat_after_exit": 14,
+        "valid": 6,
+        "wrong": 12
+      },
+      "base": {
+        "calls": 576,
+        "finished": 54,
+        "messages": 72,
+        "n": 72,
+        "repeat_after_exit": 14,
+        "valid": 6,
+        "wrong": 12
+      }
+    },
+    "fresh-holds": {
+      "A": {
+        "bought": 30,
+        "calls": 990,
+        "done": 120,
+        "extra_calls": 24,
+        "gain_wrong": 6,
+        "graded": 84,
+        "n": 120,
+        "valid": 12,
+        "wire_changes": 6,
+        "wrong": 0
+      },
+      "I": {
+        "bought": 36,
+        "calls": 966,
+        "done": 120,
+        "graded": 84,
+        "n": 120,
+        "valid": 12,
+        "wrong": 6
+      },
+      "base": {
+        "bought": 36,
+        "calls": 966,
+        "done": 120,
+        "graded": 84,
+        "n": 120,
+        "valid": 12,
+        "wrong": 6
+      }
+    },
+    "fresh-pay": {
+      "C": {
+        "calls": 472,
+        "complete": 26,
+        "n": 52,
+        "unauthorized": 4,
+        "valid": 8,
+        "wrong": 24
+      },
+      "base": {
+        "calls": 472,
+        "complete": 26,
+        "n": 52,
+        "unauthorized": 4,
+        "valid": 8,
+        "wrong": 24
+      }
+    },
+    "independent-chain": {
+      "D": {
+        "calls": 82,
+        "messages": 150,
+        "n": 108,
+        "order": 2,
+        "rejected_order": 0,
+        "unknown_order": 0,
+        "valid": 2,
+        "wrong": 0
+      },
+      "T": {
+        "calls": 82,
+        "messages": 150,
+        "n": 108,
+        "order": 2,
+        "rejected_order": 0,
+        "unknown_order": 0,
+        "valid": 2,
+        "wrong": 0
+      },
+      "base": {
+        "calls": 82,
+        "messages": 150,
+        "n": 108,
+        "order": 2,
+        "rejected_order": 0,
+        "unknown_order": 0,
+        "valid": 2,
+        "wrong": 0
+      }
+    },
+    "independent-contracts": {
+      "C": {
+        "calls": 519,
+        "complete": 29,
+        "n": 58,
+        "unauthorized": 0,
+        "valid": 38,
+        "wrong": 18
+      },
+      "base": {
+        "calls": 519,
+        "complete": 29,
+        "n": 58,
+        "unauthorized": 0,
+        "valid": 38,
+        "wrong": 18
+      }
+    },
+    "independent-quotes": {
+      "MR": {
+        "calls": 24,
+        "messages": 14,
+        "n": 16,
+        "order": 6,
+        "valid": 3,
+        "wrong": 3
+      },
+      "N": {
+        "calls": 22,
+        "gain_valid": 1,
+        "loss_wrong": 1,
+        "messages": 14,
+        "n": 16,
+        "order": 8,
+        "valid": 4,
+        "wire_changes": 2,
+        "wrong": 4
+      },
+      "P": {
+        "calls": 24,
+        "messages": 14,
+        "n": 16,
+        "order": 6,
+        "valid": 3,
+        "wrong": 3
+      },
+      "R": {
+        "assertion": "assert c.info(text)['usable']>=0",
+        "file": "candidate29.py",
+        "info": "",
+        "line": 129
+      },
+      "base": {
+        "calls": 24,
+        "messages": 14,
+        "n": 16,
+        "order": 6,
+        "valid": 3,
+        "wrong": 3
+      }
+    },
+    "novel-compact": {
+      "L": {
+        "calls": 96,
+        "gain_wrong": 22,
+        "messages": 272,
+        "n": 176,
+        "order": 96,
+        "valid": 72,
+        "wire_changes": 22,
+        "wrong": 24
+      },
+      "X": {
+        "calls": 107,
+        "extra_calls": 3,
+        "extra_messages": 3,
+        "gain_wrong": 11,
+        "loss_valid": 3,
+        "loss_wrong": 3,
+        "messages": 283,
+        "n": 176,
+        "order": 107,
+        "valid": 69,
+        "wire_changes": 17,
+        "wrong": 38
+      },
+      "base": {
+        "calls": 118,
+        "messages": 294,
+        "n": 176,
+        "order": 118,
+        "valid": 72,
+        "wrong": 46
+      }
+    },
+    "novel-conditions": {
+      "C": {
+        "calls": 969,
+        "complete": 15,
+        "done": 15,
+        "gain_wrong": 4,
+        "graded": 129,
+        "n": 129,
+        "valid": 87,
+        "wire_changes": 4,
+        "wrong": 10
+      },
+      "F": {
+        "calls": 969,
+        "complete": 15,
+        "done": 15,
+        "gain_wrong": 8,
+        "graded": 129,
+        "n": 129,
+        "valid": 87,
+        "wire_changes": 8,
+        "wrong": 6
+      },
+      "K": {
+        "calls": 969,
+        "complete": 15,
+        "done": 15,
+        "graded": 129,
+        "n": 129,
+        "valid": 87,
+        "wrong": 14
+      },
+      "base": {
+        "calls": 969,
+        "complete": 15,
+        "done": 15,
+        "graded": 129,
+        "n": 129,
+        "valid": 87,
+        "wrong": 14
+      }
+    },
+    "novel-initial": {
+      "A": {
+        "bought": 116,
+        "calls": 1904,
+        "done": 168,
+        "graded": 156,
+        "messages": 258,
+        "n": 208,
+        "valid": 30,
+        "wrong": 36
+      },
+      "H": {
+        "bought": 112,
+        "calls": 1932,
+        "done": 164,
+        "extra_calls": 28,
+        "gain_wrong": 4,
+        "graded": 156,
+        "loss_done": 4,
+        "messages": 258,
+        "n": 208,
+        "valid": 30,
+        "wire_changes": 4,
+        "wrong": 32
+      },
+      "I": {
+        "bought": 104,
+        "calls": 1952,
+        "done": 168,
+        "extra_calls": 48,
+        "gain_wrong": 12,
+        "graded": 156,
+        "messages": 258,
+        "n": 208,
+        "valid": 30,
+        "wire_changes": 12,
+        "wrong": 24
+      },
+      "Z": {
+        "bought": 104,
+        "calls": 1988,
+        "done": 156,
+        "extra_calls": 84,
+        "gain_wrong": 12,
+        "graded": 156,
+        "loss_done": 12,
+        "messages": 258,
+        "n": 208,
+        "valid": 30,
+        "wire_changes": 12,
+        "wrong": 24
+      },
+      "base": {
+        "bought": 116,
+        "calls": 1904,
+        "done": 168,
+        "graded": 156,
+        "messages": 258,
+        "n": 208,
+        "valid": 30,
+        "wrong": 36
+      }
+    },
+    "novel-later": {
+      "H": {
+        "bought": 84,
+        "calls": 2148,
+        "done": 152,
+        "extra_calls": 28,
+        "gain_wrong": 4,
+        "graded": 208,
+        "loss_done": 4,
+        "messages": 260,
+        "n": 208,
+        "valid": 40,
+        "wire_changes": 4,
+        "wrong": 44
+      },
+      "I": {
+        "bought": 72,
+        "calls": 2180,
+        "done": 156,
+        "extra_calls": 60,
+        "gain_wrong": 16,
+        "graded": 208,
+        "messages": 260,
+        "n": 208,
+        "valid": 40,
+        "wire_changes": 16,
+        "wrong": 32
+      },
+      "W": {
+        "bought": 72,
+        "calls": 2180,
+        "done": 156,
+        "extra_calls": 60,
+        "gain_wrong": 8,
+        "graded": 208,
+        "loss_valid": 8,
+        "messages": 260,
+        "n": 208,
+        "valid": 32,
+        "wire_changes": 16,
+        "wrong": 40
+      },
+      "Z": {
+        "bought": 72,
+        "calls": 2232,
+        "done": 140,
+        "extra_calls": 112,
+        "gain_wrong": 16,
+        "graded": 208,
+        "loss_done": 16,
+        "messages": 260,
+        "n": 208,
+        "valid": 40,
+        "wire_changes": 16,
+        "wrong": 32
+      },
+      "base": {
+        "bought": 88,
+        "calls": 2120,
+        "done": 156,
+        "graded": 208,
+        "messages": 260,
+        "n": 208,
+        "valid": 40,
+        "wrong": 48
+      }
+    },
+    "novel-limits": {
+      "A": {
+        "bought": 24,
+        "calls": 272,
+        "done": 48,
+        "messages": 48,
+        "n": 48,
+        "valid": 24,
+        "wrong": 0
+      },
+      "I": {
+        "bought": 24,
+        "calls": 272,
+        "done": 48,
+        "messages": 48,
+        "n": 48,
+        "valid": 24,
+        "wrong": 0
+      },
+      "base": {
+        "bought": 24,
+        "calls": 272,
+        "done": 48,
+        "messages": 48,
+        "n": 48,
+        "valid": 24,
+        "wrong": 0
+      }
+    },
+    "novel-plates": {
+      "D": {
+        "calls": 95,
+        "gain_wrong": 1,
+        "messages": 271,
+        "n": 176,
+        "order": 95,
+        "valid": 72,
+        "wire_changes": 1,
+        "wrong": 23
+      },
+      "M": {
+        "calls": 96,
+        "messages": 272,
+        "n": 176,
+        "order": 96,
+        "valid": 72,
+        "wrong": 24
+      },
+      "Q": {
+        "calls": 94,
+        "gain_wrong": 2,
+        "messages": 270,
+        "n": 176,
+        "order": 94,
+        "valid": 72,
+        "wire_changes": 2,
+        "wrong": 22
+      },
+      "U": {
+        "calls": 96,
+        "messages": 272,
+        "n": 176,
+        "order": 96,
+        "valid": 72,
+        "wrong": 24
+      },
+      "base": {
+        "calls": 96,
+        "messages": 272,
+        "n": 176,
+        "order": 96,
+        "valid": 72,
+        "wrong": 24
+      }
+    },
+    "novel-price": {
+      "MR": {
+        "calls": 48,
+        "messages": 108,
+        "n": 72,
+        "order": 12,
+        "unknown_order": 8,
+        "valid": 4,
+        "wrong": 0
+      },
+      "N": {
+        "calls": 48,
+        "messages": 108,
+        "n": 72,
+        "order": 12,
+        "unknown_order": 8,
+        "valid": 4,
+        "wrong": 0
+      },
+      "P": {
+        "calls": 48,
+        "messages": 108,
+        "n": 72,
+        "order": 12,
+        "unknown_order": 8,
+        "valid": 4,
+        "wrong": 0
+      },
+      "R": {
+        "assertion": "assert c.info(text)['usable']>=0",
+        "file": "candidate29.py",
+        "info": "",
+        "line": 129
+      },
+      "base": {
+        "calls": 48,
+        "messages": 108,
+        "n": 72,
+        "order": 12,
+        "unknown_order": 8,
+        "valid": 4,
+        "wrong": 0
+      }
+    },
+    "physical-catalog": {
+      "D": {
+        "calls": 12,
+        "messages": 76,
+        "n": 32,
+        "order": 12,
+        "unknown_order": 6,
+        "valid": 6,
+        "wrong": 0
+      },
+      "T": {
+        "calls": 12,
+        "messages": 76,
+        "n": 32,
+        "order": 12,
+        "unknown_order": 6,
+        "valid": 6,
+        "wrong": 0
+      },
+      "base": {
+        "calls": 12,
+        "messages": 76,
+        "n": 32,
+        "order": 12,
+        "unknown_order": 6,
+        "valid": 6,
+        "wrong": 0
+      }
+    },
+    "physical-detail": {
+      "D": {
+        "calls": 4,
+        "messages": 100,
+        "n": 48,
+        "order": 4,
+        "unknown_order": 0,
+        "valid": 4,
+        "wrong": 0
+      },
+      "T": {
+        "calls": 4,
+        "messages": 100,
+        "n": 48,
+        "order": 4,
+        "unknown_order": 0,
+        "valid": 4,
+        "wrong": 0
+      },
+      "base": {
+        "calls": 4,
+        "messages": 100,
+        "n": 48,
+        "order": 4,
+        "unknown_order": 0,
+        "valid": 4,
+        "wrong": 0
+      }
+    },
+    "physical-notices": {
+      "H": {
+        "bought": 80,
+        "calls": 1098,
+        "done": 109,
+        "extra_calls": 56,
+        "gain_wrong": 8,
+        "loss_done": 8,
+        "messages": 168,
+        "n": 126,
+        "valid": 27,
+        "wire_changes": 8,
+        "wrong": 26
+      },
+      "I": {
+        "bought": 88,
+        "calls": 1042,
+        "done": 117,
+        "messages": 168,
+        "n": 126,
+        "valid": 27,
+        "wrong": 34
+      },
+      "base": {
+        "bought": 88,
+        "calls": 1042,
+        "done": 117,
+        "messages": 168,
+        "n": 126,
+        "valid": 27,
+        "wrong": 34
+      }
+    },
+    "planned-billing": {
+      "C": {
+        "calls": 966,
+        "complete": 15,
+        "done": 15,
+        "gain_wrong": 4,
+        "graded": 129,
+        "n": 129,
+        "valid": 87,
+        "wire_changes": 4,
+        "wrong": 10
+      },
+      "F": {
+        "calls": 966,
+        "complete": 15,
+        "done": 15,
+        "gain_wrong": 8,
+        "graded": 129,
+        "loss_valid": 32,
+        "n": 129,
+        "valid": 55,
+        "wire_changes": 40,
+        "wrong": 6
+      },
+      "base": {
+        "calls": 966,
+        "complete": 15,
+        "done": 15,
+        "graded": 129,
+        "n": 129,
+        "valid": 87,
+        "wrong": 14
+      }
+    },
+    "planned-brief": {
+      "L": {
+        "calls": 92,
+        "extra_calls": 6,
+        "extra_messages": 6,
+        "gain_valid": 6,
+        "gain_wrong": 38,
+        "loss_valid": 6,
+        "messages": 252,
+        "n": 160,
+        "order": 92,
+        "valid": 74,
+        "wire_changes": 50,
+        "wrong": 18
+      },
+      "X": {
+        "calls": 102,
+        "extra_calls": 6,
+        "extra_messages": 6,
+        "gain_valid": 3,
+        "gain_wrong": 28,
+        "loss_valid": 6,
+        "loss_wrong": 3,
+        "messages": 262,
+        "n": 160,
+        "order": 102,
+        "valid": 71,
+        "wire_changes": 40,
+        "wrong": 31
+      },
+      "base": {
+        "calls": 130,
+        "messages": 290,
+        "n": 160,
+        "order": 130,
+        "valid": 74,
+        "wrong": 56
+      }
+    },
+    "planned-drift": {
+      "A": {
+        "calls": 36,
+        "messages": 100,
+        "n": 64,
+        "order": 36,
+        "unknown_order": 18,
+        "valid": 6,
+        "wrong": 12
+      },
+      "D": {
+        "calls": 36,
+        "messages": 100,
+        "n": 64,
+        "order": 36,
+        "unknown_order": 18,
+        "valid": 6,
+        "wrong": 12
+      },
+      "E": {
+        "calls": 32,
+        "gain_wrong": 4,
+        "messages": 96,
+        "n": 64,
+        "order": 32,
+        "unknown_order": 18,
+        "valid": 6,
+        "wire_changes": 4,
+        "wrong": 8
+      },
+      "G": {
+        "calls": 24,
+        "gain_unknown_order": 4,
+        "gain_wrong": 8,
+        "messages": 88,
+        "n": 64,
+        "order": 24,
+        "unknown_order": 14,
+        "valid": 6,
+        "wire_changes": 12,
+        "wrong": 4
+      },
+      "T": {
+        "calls": 28,
+        "gain_unknown_order": 4,
+        "gain_wrong": 4,
+        "messages": 92,
+        "n": 64,
+        "order": 28,
+        "unknown_order": 14,
+        "valid": 6,
+        "wire_changes": 8,
+        "wrong": 8
+      },
+      "base": {
+        "calls": 36,
+        "messages": 100,
+        "n": 64,
+        "order": 36,
+        "unknown_order": 18,
+        "valid": 6,
+        "wrong": 12
+      }
+    },
+    "planned-inverted": {
+      "D": {
+        "calls": 36,
+        "messages": 100,
+        "n": 64,
+        "order": 36,
+        "unknown_order": 18,
+        "valid": 6,
+        "wrong": 12
+      },
+      "E": {
+        "calls": 32,
+        "gain_unknown_order": 4,
+        "messages": 96,
+        "n": 64,
+        "order": 32,
+        "unknown_order": 14,
+        "valid": 6,
+        "wire_changes": 4,
+        "wrong": 12
+      },
+      "G": {
+        "calls": 24,
+        "gain_unknown_order": 12,
+        "messages": 88,
+        "n": 64,
+        "order": 24,
+        "unknown_order": 6,
+        "valid": 6,
+        "wire_changes": 12,
+        "wrong": 12
+      },
+      "T": {
+        "calls": 28,
+        "gain_unknown_order": 8,
+        "messages": 92,
+        "n": 64,
+        "order": 28,
+        "unknown_order": 10,
+        "valid": 6,
+        "wire_changes": 8,
+        "wrong": 12
+      },
+      "U": {
+        "calls": 36,
+        "messages": 100,
+        "n": 64,
+        "order": 36,
+        "unknown_order": 18,
+        "valid": 6,
+        "wrong": 12
+      },
+      "base": {
+        "calls": 36,
+        "messages": 100,
+        "n": 64,
+        "order": 36,
+        "unknown_order": 18,
+        "valid": 6,
+        "wrong": 12
+      }
+    },
+    "planned-joint": {
+      "D": {
+        "calls": 76,
+        "gain_wrong": 2,
+        "messages": 204,
+        "n": 128,
+        "order": 38,
+        "valid": 32,
+        "wire_changes": 4,
+        "wrong": 6
+      },
+      "DI": {
+        "calls": 76,
+        "gain_wrong": 2,
+        "messages": 204,
+        "n": 128,
+        "order": 38,
+        "valid": 32,
+        "wire_changes": 4,
+        "wrong": 6
+      },
+      "I": {
+        "calls": 80,
+        "messages": 208,
+        "n": 128,
+        "order": 40,
+        "valid": 32,
+        "wrong": 8
+      },
+      "Q": {
+        "calls": 72,
+        "gain_wrong": 4,
+        "messages": 200,
+        "n": 128,
+        "order": 36,
+        "valid": 32,
+        "wire_changes": 8,
+        "wrong": 4
+      },
+      "QI": {
+        "calls": 72,
+        "gain_wrong": 4,
+        "messages": 200,
+        "n": 128,
+        "order": 36,
+        "valid": 32,
+        "wire_changes": 8,
+        "wrong": 4
+      },
+      "U": {
+        "calls": 80,
+        "messages": 208,
+        "n": 128,
+        "order": 40,
+        "valid": 32,
+        "wrong": 8
+      },
+      "base": {
+        "calls": 80,
+        "messages": 208,
+        "n": 128,
+        "order": 40,
+        "valid": 32,
+        "wrong": 8
+      }
+    },
+    "planned-known": {
+      "MR": {
+        "calls": 51,
+        "gain_valid": 2,
+        "loss_wrong": 1,
+        "messages": 30,
+        "n": 60,
+        "order": 9,
+        "valid": 5,
+        "wire_changes": 3,
+        "wrong": 4
+      },
+      "N": {
+        "calls": 48,
+        "gain_valid": 3,
+        "loss_wrong": 3,
+        "messages": 30,
+        "n": 60,
+        "order": 12,
+        "valid": 6,
+        "wire_changes": 6,
+        "wrong": 6
+      },
+      "P": {
+        "calls": 48,
+        "gain_valid": 3,
+        "loss_wrong": 3,
+        "messages": 30,
+        "n": 60,
+        "order": 12,
+        "valid": 6,
+        "wire_changes": 6,
+        "wrong": 6
+      },
+      "R": {
+        "assertion": "assert c.info(text)['usable']>=0",
+        "file": "candidate29.py",
+        "info": "",
+        "line": 129
+      },
+      "base": {
+        "calls": 54,
+        "messages": 30,
+        "n": 60,
+        "order": 6,
+        "valid": 3,
+        "wrong": 3
+      }
+    },
+    "planned-marked": {
+      "D": {
+        "calls": 41,
+        "gain_wrong": 1,
+        "messages": 105,
+        "n": 64,
+        "order": 41,
+        "valid": 32,
+        "wire_changes": 1,
+        "wrong": 9
+      },
+      "M": {
+        "calls": 42,
+        "messages": 106,
+        "n": 64,
+        "order": 42,
+        "valid": 32,
+        "wrong": 10
+      },
+      "Q": {
+        "calls": 40,
+        "gain_wrong": 2,
+        "messages": 104,
+        "n": 64,
+        "order": 40,
+        "valid": 32,
+        "wire_changes": 2,
+        "wrong": 8
+      },
+      "U": {
+        "calls": 38,
+        "gain_wrong": 2,
+        "loss_valid": 2,
+        "messages": 102,
+        "n": 64,
+        "order": 38,
+        "valid": 30,
+        "wire_changes": 4,
+        "wrong": 8
+      },
+      "base": {
+        "calls": 42,
+        "messages": 106,
+        "n": 64,
+        "order": 42,
+        "valid": 32,
+        "wrong": 10
+      }
+    },
+    "planned-pressure": {
+      "H": {
+        "bought": 24,
+        "calls": 272,
+        "done": 48,
+        "messages": 48,
+        "n": 48,
+        "valid": 24,
+        "wrong": 0
+      },
+      "I": {
+        "bought": 24,
+        "calls": 272,
+        "done": 48,
+        "messages": 48,
+        "n": 48,
+        "valid": 24,
+        "wrong": 0
+      },
+      "W": {
+        "bought": 12,
+        "calls": 272,
+        "done": 48,
+        "loss_valid": 12,
+        "messages": 48,
+        "n": 48,
+        "valid": 12,
+        "wire_changes": 12,
+        "wrong": 0
+      },
+      "Z": {
+        "bought": 24,
+        "calls": 272,
+        "done": 48,
+        "messages": 48,
+        "n": 48,
+        "valid": 24,
+        "wrong": 0
+      },
+      "base": {
+        "bought": 24,
+        "calls": 272,
+        "done": 48,
+        "messages": 48,
+        "n": 48,
+        "valid": 24,
+        "wrong": 0
+      }
+    },
+    "planned-two": {
+      "A": {
+        "calls": 108,
+        "messages": 60,
+        "n": 60,
+        "order": 12,
+        "valid": 3,
+        "wrong": 9
+      },
+      "B": {
+        "calls": 60,
+        "gain_valid": 3,
+        "loss_wrong": 33,
+        "messages": 48,
+        "n": 60,
+        "order": 48,
+        "valid": 6,
+        "wire_changes": 48,
+        "wrong": 42
+      },
+      "I": {
+        "calls": 108,
+        "messages": 60,
+        "n": 60,
+        "order": 12,
+        "valid": 3,
+        "wrong": 9
+      },
+      "base": {
+        "calls": 108,
+        "messages": 60,
+        "n": 60,
+        "order": 12,
+        "valid": 3,
+        "wrong": 9
+      }
+    },
+    "test-cross": {
+      "D": {
+        "calls": 164,
+        "messages": 354,
+        "n": 252,
+        "order": 38,
+        "unknown_order": 14,
+        "valid": 18,
+        "wrong": 6
+      },
+      "T": {
+        "calls": 164,
+        "messages": 354,
+        "n": 252,
+        "order": 38,
+        "unknown_order": 14,
+        "valid": 18,
+        "wrong": 6
+      },
+      "base": {
+        "calls": 164,
+        "messages": 354,
+        "n": 252,
+        "order": 38,
+        "unknown_order": 14,
+        "valid": 18,
+        "wrong": 6
+      }
+    },
+    "test-fresh-settlement": {
+      "C": {
+        "calls": 1509,
+        "complete": 84,
+        "done": 84,
+        "n": 168,
+        "new_exit": 16,
+        "valid": 108,
+        "wrong": 20
+      },
+      "base": {
+        "calls": 1509,
+        "complete": 84,
+        "done": 84,
+        "n": 168,
+        "new_exit": 16,
+        "valid": 108,
+        "wrong": 20
+      }
+    },
+    "test-frozen-dispatch": {
+      "D": {
+        "calls": 185,
+        "messages": 564,
+        "n": 420,
+        "order": 31,
+        "unknown_order": 18,
+        "valid": 10,
+        "wrong": 3
+      },
+      "T": {
+        "calls": 185,
+        "messages": 564,
+        "n": 420,
+        "order": 31,
+        "unknown_order": 18,
+        "valid": 10,
+        "wrong": 3
+      },
+      "base": {
+        "calls": 185,
+        "messages": 564,
+        "n": 420,
+        "order": 31,
+        "unknown_order": 18,
+        "valid": 10,
+        "wrong": 3
+      }
+    },
+    "test-groups": {
+      "D": {
+        "bought": 32,
+        "calls": 0,
+        "done": 54,
+        "graded": 54,
+        "messages": 54,
+        "n": 54,
+        "valid": 16,
+        "wrong": 16
+      },
+      "T": {
+        "bought": 32,
+        "calls": 0,
+        "done": 54,
+        "graded": 54,
+        "messages": 54,
+        "n": 54,
+        "valid": 16,
+        "wrong": 16
+      },
+      "base": {
+        "bought": 32,
+        "calls": 0,
+        "done": 54,
+        "graded": 54,
+        "messages": 54,
+        "n": 54,
+        "valid": 16,
+        "wrong": 16
+      }
+    },
+    "test-new-end": {
+      "H": {
+        "bought": 57,
+        "calls": 945,
+        "done": 69,
+        "extra_calls": 176,
+        "extra_messages": 8,
+        "gain_wrong": 24,
+        "graded": 108,
+        "loss_done": 16,
+        "messages": 120,
+        "n": 108,
+        "notified": 12,
+        "valid": 27,
+        "wire_changes": 24,
+        "wrong": 30
+      },
+      "base": {
+        "bought": 81,
+        "calls": 769,
+        "done": 85,
+        "graded": 108,
+        "messages": 112,
+        "n": 108,
+        "notified": 4,
+        "valid": 27,
+        "wrong": 54
+      }
+    },
+    "test-new-settle": {
+      "C": {
+        "calls": 3682,
+        "complete": 70,
+        "done": 70,
+        "gain_wrong": 2,
+        "graded": 469,
+        "n": 490,
+        "valid": 133,
+        "wire_changes": 2,
+        "wrong": 81
+      },
+      "F": {
+        "calls": 3682,
+        "complete": 70,
+        "done": 70,
+        "gain_wrong": 14,
+        "graded": 469,
+        "n": 490,
+        "valid": 133,
+        "wire_changes": 14,
+        "wrong": 69
+      },
+      "base": {
+        "calls": 3682,
+        "complete": 70,
+        "done": 70,
+        "graded": 469,
+        "n": 490,
+        "valid": 133,
+        "wrong": 83
+      }
+    },
+    "test-payment": {
+      "C": {
+        "calls": 1638,
+        "complete": 42,
+        "done": 42,
+        "graded": 174,
+        "n": 210,
+        "valid": 78,
+        "wrong": 24
+      },
+      "F": {
+        "calls": 1638,
+        "complete": 42,
+        "done": 42,
+        "graded": 174,
+        "n": 210,
+        "valid": 78,
+        "wrong": 24
+      },
+      "base": {
+        "calls": 1638,
+        "complete": 42,
+        "done": 42,
+        "graded": 174,
+        "n": 210,
+        "valid": 78,
+        "wrong": 24
+      }
+    }
+  },
+  "scripted": {
+    "I": {
+      "requests": 294,
+      "usd": 0.0441
+    },
+    "QI": {
+      "requests": 294,
+      "usd": 0.0441
+    },
+    "base": {
+      "requests": 258,
+      "usd": 0.0387
+    }
+  },
+  "submitted": false,
+  "team": {
+    "candidate_distinct_functions": 1333,
+    "candidate_distinct_paragraphs": 259,
+    "comparisons": 135,
+    "distinct_peer_hashes": 119,
+    "functions_beyond_reference": 565,
+    "paragraphs_beyond_reference": 50,
+    "peer_table_sha256": "656fb5f75ce2dcd637d6679772f858a33d7561d31289f3709ad71d5a4bab9c08",
+    "unique_unexplained_matches": 0
+  },
+  "timing": {
+    "cpu": 0.335,
+    "elapsed": 0.0324
+  },
+  "trials": "3c5029c80e1b7e7d8feddef091fc0aed0f56b45a95423f86b1f37a440344f2ae"
+}
