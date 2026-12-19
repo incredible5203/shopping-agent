@@ -1,0 +1,21 @@
+# Evidence for fork_4 v51
+
+December 19, 2026 · [Decision and change limits](../../update-plan-agent-v51-2026-12-19.md) · [Frozen control](../../agent_v50.json) · [Build verification](../v50-build/README.md) · [Reproduction](replay.md) · [Verified manifest](out/verified.json)
+
+RSCY is selected for local implementation only. The [21 temporary programs](out/capacity.json) start from v50. RSC and RSCX are rejected after tests expose new same-basket stops. All three complete the broad checks. This is why the history score alone cannot decide between them. The [v50 source](../../agent_v50.py), distribution and archive remain identical.
+
+| Question | Evidence | Interpretation |
+| --- | --- | --- |
+| Which losses share a path? | [Recovery exits](out/anatomy.json), [coverage](out/coverage.json), [progression](out/progression.json) | 80 wrong selections, 18 correctly held but blocked, ten field or term gaps, seven empty carts, six incomplete prefixes. Eleven related successes serve as controls. |
+| Can a different product be selected early? | [First choice](out/first.json), [timeline](out/timeline.json), [edits](out/edits.json), [later corrections](out/repairs.json), [dispatch](out/dispatch-RSCY.json), [rank](out/rank.json) | 74 of the 80 have a forced earlier plan. A narrow conflict rule would still touch two successes. |
+| What if the customer answers in two fields? | [Control](out/nested-base.json), [selected](out/nested-RSCY.json), [closing](out/notice-RSCY.json), [delivery](out/delivery-RSCY.json) | Across 450 concentrated cases 210 unsafe purchases become unfinished. Sixty stay unsafe. Preserve all 150 valid orders. |
+| Is the stop too broad? | [Cross-check](out/cross-RSCX.json), [two turns on v50](out/follow-base.json), [RSC](out/follow-RSC.json), [RSCX](out/follow-RSCX.json), [RSCY](out/follow-RSCY.json) | Persistent stops cost 90 and 60 scored continuations on the rejected arms. The selected candidate preserves all 180 scored trajectories. Scripted second answers give no authority to ask again. |
+| Does the reader behave similarly in other worlds? | [Original state](out/context-base.json), [candidate](out/context-RSCY.json), [ordered replay](out/mix-RSCY.json) | 130 copied decision states across 18 worlds, with six response shapes each. The unchanged historical control and the synthetic decision must be interpreted separately. |
+| Can approval or receipt identity be inferred? | [Replays](out/cache-base.json), [blanket rejection](out/cache-D.json), [step checks](out/step-RSCY.json) | Matching evidence can conceal two different server states. Do not repair by guessing an ordinal or rejecting all replays. |
+| Can two genuine orders be recovered? | [Gains](out/history-H.json), [removal](out/undo-H.json), [missing step](out/uncertain-H.json), [unsafe continuation](out/uncertain-HU.json), [grants](out/grant-base.json) | H gains two ordinary orders but opens 15 additional controlled endings. HU attempts 15 invalid next ordinals. Keep both out. |
+| What else still needs separation? | [Product description](out/claim-P.json), [charge wording](out/extension-RSCY.json), [components](out/invoice-RSCY.json), [dialogue](out/dialogue-RSCY.json) | Material pack changes and irrelevant copy edits need different treatment. A total alone cannot certify the components. |
+| What protects other functions? | [Jobs](out/jobs-RSCY.json), [controls](out/controls-RSCY.json), [timing](out/timing.json), [saved requests](out/receipts-RSCY.json), [public scan](out/scan-RSCY.json), [peer change](out/peer-change.json) | 191 jobs on each of three alternatives. Nine partial episodes stop at divergence. Confirm again on physical files before any subsequent freeze. |
+
+For verification from `private/oro` run the first two shell blocks of [replay.md](replay.md) together. The manifest binds the build, archive and saved JSON records. Regeneration needs the original local histories and archived inputs. Exploratory measurements began on the committed v50 source. The verified build, distribution and freeze were compared byte for byte. History, traces, order, scope, follow-up, rejection, timing and integration checks then used the pinned archive. All RSCY measurements were made after the freeze.
+
+Keep release on hold. No external model call, paid run, registration or submission was performed.

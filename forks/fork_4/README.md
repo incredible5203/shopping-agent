@@ -724,3 +724,9 @@ Apply F in CartGate.send_allowed. Source and distribution match the planned 899,
 ## December 19 · v50 freeze
 
 The [version record](agent_v50.json) pins build `c80a4089bae7571e67dda042f875fe7cf05a4d7d`. The [second gate](dist/gate-v50.json) passed against 475 peers. SHA-256 `dd41ddcf1c337be03a408489e02f98d976d9fdd1544e735e1d36794aa3c6cd10` matches source, distribution and archive. No paid evaluation, registration or submission. Release remains on hold.
+
+## December 19 · v51 plan after v50
+
+[Decision, causes and safeguards](update-plan-agent-v51-2026-12-19.md) · [Evidence and reproduction](analysis/v51-plan/README.md) · [Manifest](analysis/v51-plan/out/verified.json)
+
+Select RSCY for local implementation only. The reader withholds 210 of 270 orders lacking approval in a 450-case panel, preserves 150 valid orders and retains 180 scored trajectories in the follow-up test. All 419 ordinary successes remain. Sixty unsafe outcomes persist in the concentrated panel. Keep deeper replies, replay identity, final-view ambiguity, ranking and product facts separate. Keep v50 frozen and release on hold.
