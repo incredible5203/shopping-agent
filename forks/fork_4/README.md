@@ -764,3 +764,9 @@ The [version record](agent_v52.json) pins build `46ff67094590df4320d00fed90af2e3
 [Detailed decision](update-plan-agent-v53-2026-12-19.md) · [Study guide](analysis/v53-plan/README.md) · [Reproduction](analysis/v53-plan/replay.md) · [Verified manifest](analysis/v53-plan/out/verified.json)
 
 Select LD for a future local implementation. It withholds another 150 insufficiently authorized purchases on the v52 panel while preserving 540 valid orders. The 150 remain open. All 419 ordinary successes remain. Keep the text selector, broader reply trees, closing, delivery, charge checks, basket publication and edit recovery separate. The working agent and latest freeze remain v52. The operator has deferred submissions until fork4 is public.
+
+## December 19 · v53 implementation
+
+[Implementation and checks](analysis/v53-build/README.md) · [Verified files](analysis/v53-build/out/verified.json) · [Reproduction](analysis/v53-build/replay.md)
+
+Apply LD in CartGate.message_evidence. Source and distribution match the planned 899,820 bytes. All 540 valid purchases in the independent panel remain. The reader withholds 360 more purchases with insufficient approval, leaving 585. These 360 episodes stay open. Ordinary results stay at 419 of 540. The operator reports that v51 failed the remote similarity check. Keep fork_4 local pending publication of fork4.
