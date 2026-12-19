@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v54 review](analysis/v55-plan/review-agent-v54-Codex.md)
+and [v55 decision](update-plan-agent-v55-Codex-2026-12-19.md) select a narrow
+opening payment and cart guard with a separate refusal wording change.
+[Paired comparisons](analysis/v55-plan/README.md) preserved legitimate purchases
+and exposed twelve lost checkouts under blanket edit blocking. V54 remains
+frozen for evaluation. Unsafe actions still block submission.
+
 **December 19, 2026.** [Frozen v54](freeze-agent-v54-Codex-2026-12-19.md)
 is the current evaluation version. The [frozen checks](analysis/v54-build/README.md)
 match the installed pair. Outstanding unsafe payments and edits block submission.

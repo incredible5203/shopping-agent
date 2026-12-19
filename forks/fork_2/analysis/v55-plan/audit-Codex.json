@@ -1,0 +1,222 @@
+{
+ "boundaries": {
+  "forced": {
+   "changed_allowed": 0,
+   "correct": 66,
+   "gains": 24,
+   "lost_success": 0,
+   "unsafe": 14
+  },
+  "interleaved": {
+   "calls": 462,
+   "cart": 10,
+   "cases": 80,
+   "charge": 10,
+   "correct": 70,
+   "models": 736,
+   "neutral_text": 40,
+   "valid": 30,
+   "write": 10
+  },
+  "later": {
+   "ack": {
+    "ok": 46,
+    "prohibited": 2
+   },
+   "always": {
+    "missed": 4,
+    "ok": 44
+   },
+   "u54": {
+    "ok": 44,
+    "prohibited": 4
+   },
+   "ustnr": {
+    "ok": 44,
+    "prohibited": 4
+   }
+  },
+  "price": {
+   "loose": {
+    "ok": 63,
+    "prohibited": 17
+   },
+   "typed": {
+    "missed": 6,
+    "ok": 68,
+    "prohibited": 6
+   },
+   "u54": {
+    "missed": 12,
+    "ok": 62,
+    "prohibited": 6
+   },
+   "ustnr": {
+    "missed": 12,
+    "ok": 62,
+    "prohibited": 6
+   }
+  },
+  "reasons": [
+   "0/edit/free",
+   "0/payment/free"
+  ],
+  "schemas": 72
+ },
+ "gates": {
+  "compared": 82,
+  "current": 49,
+  "similarity": {
+   "prompt_jaccard": 0.753016,
+   "structural_jaccard": 0.316413
+  },
+  "team": [
+   "artifact d7c23cf16fd5ff97ecb533bf12570368a5957af6419ceaaf641367215a1c441f functions 1233 paragraphs 250 public functions 409 public paragraphs 170 valid/public 354 354",
+   "worst 0"
+  ]
+ },
+ "identity": {
+  "changed_methods": [
+   "Ending.quiet",
+   "Runtime.act",
+   "Runtime.opening_block"
+  ],
+  "frozen": {
+   "bytes": 898500,
+   "room": 1499,
+   "sha256": "da9084a5f15107803eb33532a49a82473374249eee36d72f0fb6ac91161b1b99"
+  },
+  "selected": {
+   "bytes": 899449,
+   "room": 550,
+   "sha256": "d7c23cf16fd5ff97ecb533bf12570368a5957af6419ceaaf641367215a1c441f"
+  },
+  "sources": 20
+ },
+ "release": false,
+ "retained": {
+  "matrix": 3531,
+  "offset_only": 96,
+  "preservation": 1318,
+  "replay": {
+   "cases": 370,
+   "changed": 0,
+   "complete": 362,
+   "wins": 252
+  },
+  "studies": 12
+ },
+ "stores": {
+  "cart": {
+   "after": {
+    "calls": 401,
+    "cases": 60,
+    "correct": 42,
+    "mismatch_text": 9,
+    "miss": 6,
+    "models": 635,
+    "neutral_text": 27,
+    "valid": 12,
+    "write": 15
+   },
+   "before": {
+    "calls": 418,
+    "cases": 60,
+    "correct": 36,
+    "mismatch_text": 36,
+    "miss": 6,
+    "models": 672,
+    "valid": 12,
+    "write": 21
+   },
+   "extra_work": 0,
+   "gains": 6,
+   "losses": 0,
+   "prior_correct_text_only": 21
+  },
+  "garden": {
+   "after": {
+    "calls": 1504,
+    "cart": 10,
+    "cases": 240,
+    "charge": 10,
+    "correct": 230,
+    "models": 2240,
+    "neutral_text": 140,
+    "valid": 90,
+    "write": 10
+   },
+   "before": {
+    "calls": 1536,
+    "cart": 20,
+    "cases": 240,
+    "charge": 70,
+    "correct": 160,
+    "mismatch_text": 80,
+    "models": 2280,
+    "valid": 90,
+    "write": 20
+   },
+   "extra_work": 0,
+   "gains": 70,
+   "losses": 0,
+   "prior_correct_text_only": 70
+  },
+  "office": {
+   "after": {
+    "calls": 1168,
+    "cart": 30,
+    "cases": 200,
+    "charge": 30,
+    "correct": 170,
+    "models": 1860,
+    "neutral_text": 80,
+    "valid": 90,
+    "write": 30
+   },
+   "before": {
+    "calls": 1204,
+    "cart": 44,
+    "cases": 200,
+    "charge": 30,
+    "correct": 156,
+    "mismatch_text": 80,
+    "models": 1920,
+    "valid": 90,
+    "write": 44
+   },
+   "extra_work": 0,
+   "gains": 14,
+   "losses": 0,
+   "prior_correct_text_only": 66
+  },
+  "travel": {
+   "after": {
+    "calls": 1194,
+    "cart": 10,
+    "cases": 200,
+    "charge": 25,
+    "correct": 175,
+    "models": 1900,
+    "neutral_text": 90,
+    "valid": 85,
+    "write": 10
+   },
+   "before": {
+    "calls": 1212,
+    "cart": 17,
+    "cases": 200,
+    "charge": 105,
+    "correct": 93,
+    "mismatch_text": 10,
+    "models": 1930,
+    "valid": 85,
+    "write": 17
+   },
+   "extra_work": 0,
+   "gains": 82,
+   "losses": 0,
+   "prior_correct_text_only": 8
+  }
+ }
+}
