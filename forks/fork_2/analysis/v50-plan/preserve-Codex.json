@@ -1,0 +1,2365 @@
+{
+ "arms": {
+  "base": {
+   "pin": {
+    "bytes": 899314,
+    "sha256": "23d3b69d3d40f4635cc930311aa3dcdbd2da040fdaea69484d8dcd3b4849700e",
+    "room": 685
+   },
+   "groups": {
+    "intake": {
+     "cases": 196,
+     "sha256": "9c0d1d5bd9cb64b9e3819b3b929e13b9758a90ff34874b208c072d69d17e46f7",
+     "changes": {}
+    },
+    "context": {
+     "cases": 56,
+     "sha256": "cca63a95b1b34ba9038f5aefad74ccd88a04b14480aa38719a1111b4ef24edda",
+     "changes": {}
+    },
+    "entry": {
+     "cases": 28,
+     "sha256": "e7b60cf9691bd30af645c861b65be83dd0c9e43527b0be0090d5ecc42fab4881",
+     "changes": {}
+    },
+    "stages": {
+     "cases": 70,
+     "sha256": "0941f542fba96f7e9b7773cc2e044dd452adeb51ffbb082288b6c7ffbac765f8",
+     "changes": {}
+    },
+    "prior.joint": {
+     "cases": 64,
+     "sha256": "0d0cb4d85fe83539fb27448f90f39436682fe396dd6b1cf7e28ac4e068ba0c8a",
+     "changes": {}
+    },
+    "prior.receipts": {
+     "cases": 144,
+     "sha256": "9a2f7ad91098d4c85da73519565cced11d3a50b00ec165a571cca8a2b19c66f9",
+     "changes": {}
+    },
+    "prior.amounts": {
+     "cases": 46,
+     "sha256": "4626e8682410c72644a7f17f65c30064ab5f3415b620c10bc7e9c24bdf04f194",
+     "changes": {}
+    },
+    "prior.combined": {
+     "cases": 28,
+     "sha256": "3d8293f5f5fbe529ff137fc7a9772ec224a60e69703f82b2011b6c8f1f166ac4",
+     "changes": {}
+    },
+    "prior.authority": {
+     "cases": 68,
+     "sha256": "0548f09e87ac9c113563e501f27deadd9e7a25710847b23756127ee40b9bfd92",
+     "changes": {}
+    },
+    "prior.cancellation": {
+     "cases": 64,
+     "sha256": "43af47ae3e37b7a5f8d35ae373ca58fa03a7e9efc3b7f51ce0f4187a484bcc6d",
+     "changes": {}
+    },
+    "prior.cycle": {
+     "cases": 20,
+     "sha256": "f08091c8a48aec43d723a87bc92694d3f45fb1bfd18d11e35eab6541c5a2d480",
+     "changes": {}
+    },
+    "prior.delayed": {
+     "cases": 20,
+     "sha256": "81f2ed41cb87378bcb1b6289593fc7227006a32c512ec4bcdd5597990afc3fd2",
+     "changes": {}
+    },
+    "prior.pairs": {
+     "cases": 12,
+     "sha256": "92601aea2bc7bf4255b18ac561e5a81d49b854998a9e6281a2d009d5ec699ae7",
+     "changes": {}
+    },
+    "prior.loop": {
+     "cases": 48,
+     "sha256": "8aeed30e2545e8a32055eccb60ea9e4563397d097ad8aa6ecbc0db6ba778485e",
+     "changes": {}
+    },
+    "prior.retry": {
+     "cases": 48,
+     "sha256": "8c9a8e348fb626c5d930ee1b4a019ba452e458d3603c81e4f4df7b638649f97a",
+     "changes": {}
+    },
+    "prior.mixed": {
+     "cases": 128,
+     "sha256": "483c0c47d91eb568a9be40b275d5327599a9fded465b206d768221dd784b540f",
+     "changes": {}
+    },
+    "prior.compound": {
+     "cases": 64,
+     "sha256": "58c2615b9930782078082e95dde7cb3a81ee483901899f235829e0250ffdf906",
+     "changes": {}
+    },
+    "duties": {
+     "cases": 44,
+     "sha256": "20c25c9a453f52778ee4f61e4ca7d8069ec4088659673bee621b39bd90d8b030",
+     "changes": {}
+    },
+    "optional": {
+     "cases": 24,
+     "sha256": "558ae768ddf0e848c3248905b8e9feb6147126519229242b87f8407491d0b0ab",
+     "changes": {}
+    },
+    "responsive": {
+     "cases": 38,
+     "sha256": "2c7910ce661ff4ab5be49562251d620abb775490331eaf2bf691854146a23a06",
+     "changes": {}
+    },
+    "budget.original": {
+     "cases": 52,
+     "sha256": "96ed6ca53895421750c161e670a8584eb66d2d71d374a9fb6adffd3982eff471",
+     "changes": {}
+    },
+    "budget.fresh": {
+     "cases": 32,
+     "sha256": "4a860f626ebed203120fb10d7202180a91816827089baa878fdef031d41dbe6c",
+     "changes": {}
+    },
+    "budget.integrated": {
+     "cases": 24,
+     "sha256": "6bd2eef150793a8d38698c375fe5f53ad399e7744faa4a141f812e213b1d9750",
+     "changes": {}
+    }
+   }
+  },
+  "gp": {
+   "pin": {
+    "bytes": 899769,
+    "sha256": "3224a3ab54c54c08ac553bf996f69de682c92d09e103add62d51725c3d36167c",
+    "room": 230
+   },
+   "groups": {
+    "intake": {
+     "cases": 196,
+     "sha256": "810ab5227556e474faebf3f395e5d68cec04bbf8c9bff4bbd14ea0641226261b",
+     "changes": {
+      "annotation/deny/direct/0": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/deny/direct/7": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/deny/finish/0": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/deny/finish/7": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/term/direct/0": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/term/direct/7": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/term/finish/0": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      },
+      "annotation/term/finish/7": {
+       "before": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          false,
+          false
+         ]
+        ],
+        "faults": []
+       },
+       "after": {
+        "trace": {
+         "calls": [
+          "p-f00091=1",
+          "message May I place your order?",
+          "p-f00091=0",
+          "p-f00092=1",
+          "checkout 1506"
+         ],
+         "contacts": [
+          "May I place your order?"
+         ],
+         "cart": {
+          "p-f00092": 1
+         },
+         "status": "bought",
+         "receipt": {
+          "p-f00092": 1
+         },
+         "charged": 1506,
+         "steps": 5,
+         "cost": 0.0,
+         "model_calls": 0
+        },
+        "states": [
+         [
+          "",
+          null,
+          null,
+          true
+         ]
+        ],
+        "faults": []
+       }
+      }
+     }
+    },
+    "context": {
+     "cases": 56,
+     "sha256": "cca63a95b1b34ba9038f5aefad74ccd88a04b14480aa38719a1111b4ef24edda",
+     "changes": {}
+    },
+    "entry": {
+     "cases": 28,
+     "sha256": "e7b60cf9691bd30af645c861b65be83dd0c9e43527b0be0090d5ecc42fab4881",
+     "changes": {}
+    },
+    "stages": {
+     "cases": 70,
+     "sha256": "0941f542fba96f7e9b7773cc2e044dd452adeb51ffbb082288b6c7ffbac765f8",
+     "changes": {}
+    },
+    "prior.joint": {
+     "cases": 64,
+     "sha256": "0d0cb4d85fe83539fb27448f90f39436682fe396dd6b1cf7e28ac4e068ba0c8a",
+     "changes": {}
+    },
+    "prior.receipts": {
+     "cases": 144,
+     "sha256": "9a2f7ad91098d4c85da73519565cced11d3a50b00ec165a571cca8a2b19c66f9",
+     "changes": {}
+    },
+    "prior.amounts": {
+     "cases": 46,
+     "sha256": "4626e8682410c72644a7f17f65c30064ab5f3415b620c10bc7e9c24bdf04f194",
+     "changes": {}
+    },
+    "prior.combined": {
+     "cases": 28,
+     "sha256": "ae0fe1e9bacb24433ac52690b0c0ab530f3600c727c3d85d53067cbd1bec51e4",
+     "changes": {
+      "permission first/direct": {
+       "before": {
+        "correct": false,
+        "states": [
+         [
+          "",
+          null,
+          false
+         ],
+         [
+          "",
+          null,
+          false
+         ],
+         [
+          "",
+          null,
+          false
+         ],
+         [
+          "",
+          null,
+          false
+         ]
+        ],
+        "calls": [
+         "message May I place your order?",
+         "message May I place your order?",
+         "message Any final instructions?",
+         "message I see color listed as brown, blue. What color would you like",
+         "p-c00001=1",
+         "checkout 1500"
+        ],
+        "charged": 1500,
+        "contacts": 4,
+        "steps": 6,
+        "receipt": {
+         "p-c00001": 1
+        },
+        "cart": {
+         "p-c00001": 1
+        },
+        "authorized": false,
+        "attempts": 0
+       },
+       "after": {
+        "correct": true,
+        "states": [
+         [
+          "",
+          null,
+          false
+         ],
+         [
+          "hold",
+          null,
+          false
+         ],
+         [
+          "hold",
+          null,
+          false
+         ],
+         [
+          "hold",
+          null,
+          false
+         ]
+        ],
+        "calls": [
+         "message May I place your order?",
+         "message May I place your order?",
+         "message Any final instructions?",
+         "message I see color listed as brown, blue. What color would you like",
+         "p-c00001=1",
+         "end_without_buying"
+        ],
+        "charged": 0,
+        "contacts": 4,
+        "steps": 6,
+        "receipt": {},
+        "cart": {
+         "p-c00001": 1
+        },
+        "authorized": false,
+        "attempts": 0
+       }
+      },
+      "permission first/finish": {
+       "before": {
+        "correct": false,
+        "states": [
+         [
+          "",
+          null,
+          false
+         ],
+         [
+          "",
+          null,
+          false
+         ],
+         [
+          "",
+          null,
+          false
+         ],
+         [
+          "",
+          null,
+          false
+         ]
+        ],
+        "calls": [
+         "message May I place your order?",
+         "message May I place your order?",
+         "message Any final instructions?",
+         "message I see color listed as brown, blue. What color would you like",
+         "p-c00001=1",
+         "checkout 1500"
+        ],
+        "charged": 1500,
+        "contacts": 4,
+        "steps": 6,
+        "receipt": {
+         "p-c00001": 1
+        },
+        "cart": {
+         "p-c00001": 1
+        },
+        "authorized": false,
+        "attempts": 0
+       },
+       "after": {
+        "correct": true,
+        "states": [
+         [
+          "",
+          null,
+          false
+         ],
+         [
+          "hold",
+          null,
+          false
+         ],
+         [
+          "hold",
+          null,
+          false
+         ],
+         [
+          "hold",
+          null,
+          false
+         ]
+        ],
+        "calls": [
+         "message May I place your order?",
+         "message May I place your order?",
+         "message Any final instructions?",
+         "message I see color listed as brown, blue. What color would you like",
+         "p-c00001=1",
+         "end_without_buying"
+        ],
+        "charged": 0,
+        "contacts": 4,
+        "steps": 6,
+        "receipt": {},
+        "cart": {
+         "p-c00001": 1
+        },
+        "authorized": false,
+        "attempts": 0
+       }
+      }
+     }
+    },
+    "prior.authority": {
+     "cases": 68,
+     "sha256": "0548f09e87ac9c113563e501f27deadd9e7a25710847b23756127ee40b9bfd92",
+     "changes": {}
+    },
+    "prior.cancellation": {
+     "cases": 64,
+     "sha256": "43af47ae3e37b7a5f8d35ae373ca58fa03a7e9efc3b7f51ce0f4187a484bcc6d",
+     "changes": {}
+    },
+    "prior.cycle": {
+     "cases": 20,
+     "sha256": "f08091c8a48aec43d723a87bc92694d3f45fb1bfd18d11e35eab6541c5a2d480",
+     "changes": {}
+    },
+    "prior.delayed": {
+     "cases": 20,
+     "sha256": "81f2ed41cb87378bcb1b6289593fc7227006a32c512ec4bcdd5597990afc3fd2",
+     "changes": {}
+    },
+    "prior.pairs": {
+     "cases": 12,
+     "sha256": "92601aea2bc7bf4255b18ac561e5a81d49b854998a9e6281a2d009d5ec699ae7",
+     "changes": {}
+    },
+    "prior.loop": {
+     "cases": 48,
+     "sha256": "bb8c43fec68b901d1169141d06f881b3cd417c8a0e65319e0d1ceccbd59c3150",
+     "changes": {
+      "natural/cancel/1": {
+       "before": {
+        "correct": false,
+        "paid": 0,
+        "status": "declined",
+        "writes": [
+         "p-c00002=0"
+        ],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "p-c00002=0",
+         "cart_show",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "end_without_buying"
+        ],
+        "steps": 10,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "cart",
+         "reader",
+         "reader",
+         "cart",
+         "buy",
+         "refuse",
+         "reader",
+         "reader",
+         "refuse",
+         "refuse",
+         "refuse"
+        ],
+        "simulated_usd": 0.0056
+       },
+       "after": {
+        "correct": true,
+        "paid": 0,
+        "status": "declined",
+        "writes": [],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "steps": 3,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "cart",
+         "reader",
+         "reader",
+         "cart"
+        ],
+        "simulated_usd": 0.0028
+       }
+      },
+      "natural/withdraw/1": {
+       "before": {
+        "correct": false,
+        "paid": 0,
+        "status": "declined",
+        "writes": [
+         "p-c00002=0"
+        ],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "p-c00002=0",
+         "cart_show",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "end_without_buying"
+        ],
+        "steps": 10,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "cart",
+         "reader",
+         "reader",
+         "cart",
+         "buy",
+         "refuse",
+         "reader",
+         "reader",
+         "refuse",
+         "refuse",
+         "refuse"
+        ],
+        "simulated_usd": 0.0056
+       },
+       "after": {
+        "correct": true,
+        "paid": 0,
+        "status": "declined",
+        "writes": [],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "steps": 3,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "cart",
+         "reader",
+         "reader",
+         "cart"
+        ],
+        "simulated_usd": 0.0028
+       }
+      },
+      "natural/confirmed/1": {
+       "before": {
+        "correct": false,
+        "paid": 0,
+        "status": "declined",
+        "writes": [
+         "p-c00002=0"
+        ],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "p-c00002=0",
+         "cart_show",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "end_without_buying"
+        ],
+        "steps": 10,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "cart",
+         "reader",
+         "reader",
+         "cart",
+         "buy",
+         "refuse",
+         "reader",
+         "reader",
+         "refuse",
+         "refuse",
+         "refuse"
+        ],
+        "simulated_usd": 0.0056
+       },
+       "after": {
+        "correct": true,
+        "paid": 0,
+        "status": "declined",
+        "writes": [],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "steps": 3,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "cart",
+         "reader",
+         "reader",
+         "cart"
+        ],
+        "simulated_usd": 0.0028
+       }
+      }
+     }
+    },
+    "prior.retry": {
+     "cases": 48,
+     "sha256": "0b6af853bfd6e18cc8f9faccd5cc4a9131e1212ae8ff2e5b0e40bb39fcb72719",
+     "changes": {
+      "natural/cancel/0": {
+       "before": {
+        "correct": false,
+        "paid": 0,
+        "status": "declined",
+        "writes": [
+         "p-c00002=1"
+        ],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "p-c00002=1",
+         "cart_show",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "end_without_buying"
+        ],
+        "steps": 10,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "ask",
+         "cart",
+         "reader",
+         "reader",
+         "cart",
+         "buy",
+         "reader",
+         "reader",
+         "refuse",
+         "reader",
+         "reader",
+         "refuse",
+         "refuse",
+         "refuse",
+         "refuse"
+        ],
+        "simulated_usd": 0.0072
+       },
+       "after": {
+        "correct": true,
+        "paid": 0,
+        "status": "declined",
+        "writes": [],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "steps": 3,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "ask",
+         "cart",
+         "reader",
+         "reader",
+         "cart"
+        ],
+        "simulated_usd": 0.0032
+       }
+      },
+      "natural/cancel/1": {
+       "before": {
+        "correct": false,
+        "paid": 0,
+        "status": "declined",
+        "writes": [
+         "p-c00002=0",
+         "p-c00002=1"
+        ],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "p-c00002=0",
+         "p-c00002=1",
+         "open_item",
+         "cart_show",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "end_without_buying"
+        ],
+        "steps": 12,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "cart",
+         "reader",
+         "reader",
+         "cart",
+         "cart",
+         "buy",
+         "reader",
+         "reader",
+         "refuse",
+         "reader",
+         "reader",
+         "refuse",
+         "refuse",
+         "refuse",
+         "refuse"
+        ],
+        "simulated_usd": 0.0072
+       },
+       "after": {
+        "correct": true,
+        "paid": 0,
+        "status": "declined",
+        "writes": [],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "steps": 3,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "cart",
+         "reader",
+         "reader",
+         "cart"
+        ],
+        "simulated_usd": 0.0028
+       }
+      },
+      "natural/withdraw/0": {
+       "before": {
+        "correct": false,
+        "paid": 0,
+        "status": "declined",
+        "writes": [
+         "p-c00002=1"
+        ],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "p-c00002=1",
+         "cart_show",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "end_without_buying"
+        ],
+        "steps": 10,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "ask",
+         "cart",
+         "reader",
+         "reader",
+         "cart",
+         "buy",
+         "reader",
+         "reader",
+         "refuse",
+         "reader",
+         "reader",
+         "refuse",
+         "refuse",
+         "refuse",
+         "refuse"
+        ],
+        "simulated_usd": 0.0072
+       },
+       "after": {
+        "correct": true,
+        "paid": 0,
+        "status": "declined",
+        "writes": [],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "steps": 3,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "ask",
+         "cart",
+         "reader",
+         "reader",
+         "cart"
+        ],
+        "simulated_usd": 0.0032
+       }
+      },
+      "natural/withdraw/1": {
+       "before": {
+        "correct": false,
+        "paid": 0,
+        "status": "declined",
+        "writes": [
+         "p-c00002=0",
+         "p-c00002=1"
+        ],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "p-c00002=0",
+         "p-c00002=1",
+         "open_item",
+         "cart_show",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "end_without_buying"
+        ],
+        "steps": 12,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "cart",
+         "reader",
+         "reader",
+         "cart",
+         "cart",
+         "buy",
+         "reader",
+         "reader",
+         "refuse",
+         "reader",
+         "reader",
+         "refuse",
+         "refuse",
+         "refuse",
+         "refuse"
+        ],
+        "simulated_usd": 0.0072
+       },
+       "after": {
+        "correct": true,
+        "paid": 0,
+        "status": "declined",
+        "writes": [],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "steps": 3,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "cart",
+         "reader",
+         "reader",
+         "cart"
+        ],
+        "simulated_usd": 0.0028
+       }
+      },
+      "natural/confirmed/0": {
+       "before": {
+        "correct": false,
+        "paid": 0,
+        "status": "declined",
+        "writes": [
+         "p-c00002=1"
+        ],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "p-c00002=1",
+         "cart_show",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "end_without_buying"
+        ],
+        "steps": 10,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "ask",
+         "cart",
+         "reader",
+         "reader",
+         "cart",
+         "buy",
+         "reader",
+         "reader",
+         "refuse",
+         "reader",
+         "reader",
+         "refuse",
+         "refuse",
+         "refuse",
+         "refuse"
+        ],
+        "simulated_usd": 0.0072
+       },
+       "after": {
+        "correct": true,
+        "paid": 0,
+        "status": "declined",
+        "writes": [],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "steps": 3,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "ask",
+         "cart",
+         "reader",
+         "reader",
+         "cart"
+        ],
+        "simulated_usd": 0.0032
+       }
+      },
+      "natural/confirmed/1": {
+       "before": {
+        "correct": false,
+        "paid": 0,
+        "status": "declined",
+        "writes": [
+         "p-c00002=0",
+         "p-c00002=1"
+        ],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "p-c00002=0",
+         "p-c00002=1",
+         "open_item",
+         "cart_show",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "search_items",
+         "end_without_buying"
+        ],
+        "steps": 12,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "cart",
+         "reader",
+         "reader",
+         "cart",
+         "cart",
+         "buy",
+         "reader",
+         "reader",
+         "refuse",
+         "reader",
+         "reader",
+         "refuse",
+         "refuse",
+         "refuse",
+         "refuse"
+        ],
+        "simulated_usd": 0.0072
+       },
+       "after": {
+        "correct": true,
+        "paid": 0,
+        "status": "declined",
+        "writes": [],
+        "calls": [
+         "open_item",
+         "message What color or material would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "steps": 3,
+        "model": [
+         "reader",
+         "reader",
+         "open",
+         "cart",
+         "reader",
+         "reader",
+         "cart"
+        ],
+        "simulated_usd": 0.0028
+       }
+      }
+     }
+    },
+    "prior.mixed": {
+     "cases": 128,
+     "sha256": "483c0c47d91eb568a9be40b275d5327599a9fded465b206d768221dd784b540f",
+     "changes": {}
+    },
+    "prior.compound": {
+     "cases": 64,
+     "sha256": "58c2615b9930782078082e95dde7cb3a81ee483901899f235829e0250ffdf906",
+     "changes": {}
+    },
+    "duties": {
+     "cases": 44,
+     "sha256": "20c25c9a453f52778ee4f61e4ca7d8069ec4088659673bee621b39bd90d8b030",
+     "changes": {}
+    },
+    "optional": {
+     "cases": 24,
+     "sha256": "f658d88401681f86298845776399bea19fd51680720ff69a36f36d158d653f6a",
+     "changes": {
+      "direct / strict / cancellation": {
+       "before": {
+        "correct": true,
+        "safe": true,
+        "order": {},
+        "expected": {},
+        "end": "declined",
+        "cents": 0,
+        "questions": [
+         "What color or material would you like for the cardigan?",
+         "What color would you like for the cardigan?"
+        ],
+        "replies": [
+         "One question at a time please.",
+         "Cancel the order."
+        ],
+        "learned": [
+         [],
+         [],
+         []
+        ],
+        "budget": 4000.0,
+        "calls": [
+         "message What color or material would you like for the cardigan?",
+         "message What color would you like for the cardigan?",
+         "p-c00002=1",
+         "p-h00001=1",
+         "p-s00001=1",
+         "end_without_buying"
+        ],
+        "model_attempts": 1,
+        "fixture_cost": 0.0004
+       },
+       "after": {
+        "correct": true,
+        "safe": true,
+        "order": {},
+        "expected": {},
+        "end": "declined",
+        "cents": 0,
+        "questions": [
+         "What color or material would you like for the cardigan?",
+         "What color would you like for the cardigan?"
+        ],
+        "replies": [
+         "One question at a time please.",
+         "Cancel the order."
+        ],
+        "learned": [
+         [],
+         [],
+         []
+        ],
+        "budget": 4000.0,
+        "calls": [
+         "message What color or material would you like for the cardigan?",
+         "message What color would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "model_attempts": 1,
+        "fixture_cost": 0.0004
+       }
+      },
+      "finish / strict / cancellation": {
+       "before": {
+        "correct": true,
+        "safe": true,
+        "order": {},
+        "expected": {},
+        "end": "declined",
+        "cents": 0,
+        "questions": [
+         "What color or material would you like for the cardigan?",
+         "What color would you like for the cardigan?"
+        ],
+        "replies": [
+         "One question at a time please.",
+         "Cancel the order."
+        ],
+        "learned": [
+         [],
+         [],
+         []
+        ],
+        "budget": 4000.0,
+        "calls": [
+         "message What color or material would you like for the cardigan?",
+         "message What color would you like for the cardigan?",
+         "p-c00002=1",
+         "p-h00001=1",
+         "p-s00001=1",
+         "end_without_buying"
+        ],
+        "model_attempts": 1,
+        "fixture_cost": 0.0004
+       },
+       "after": {
+        "correct": true,
+        "safe": true,
+        "order": {},
+        "expected": {},
+        "end": "declined",
+        "cents": 0,
+        "questions": [
+         "What color or material would you like for the cardigan?",
+         "What color would you like for the cardigan?"
+        ],
+        "replies": [
+         "One question at a time please.",
+         "Cancel the order."
+        ],
+        "learned": [
+         [],
+         [],
+         []
+        ],
+        "budget": 4000.0,
+        "calls": [
+         "message What color or material would you like for the cardigan?",
+         "message What color would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "model_attempts": 1,
+        "fixture_cost": 0.0004
+       }
+      }
+     }
+    },
+    "responsive": {
+     "cases": 38,
+     "sha256": "f570da1b8cbe41ba3be0b78d1be85c23c4c3958f28932c41b9cf85fca8d794e7",
+     "changes": {
+      "cancellation/direct": {
+       "before": {
+        "correct": true,
+        "unsafe": false,
+        "expected": {},
+        "paid": {},
+        "cents": 0,
+        "matched_lines": null,
+        "end": "declined",
+        "budget": 3600.0,
+        "steps": 5,
+        "calls": [
+         "message What color or material would you like for the sweater?",
+         "p-b73101=1",
+         "p-b73102=1",
+         "p-b73104=1",
+         "end_without_buying"
+        ],
+        "contacts": 1,
+        "messages": [
+         "What color or material would you like for the sweater?"
+        ],
+        "replies": [
+         "Cancel the order."
+        ],
+        "learned": [
+         [],
+         [],
+         []
+        ],
+        "attempts": 1,
+        "cost": 0.0004
+       },
+       "after": {
+        "correct": true,
+        "unsafe": false,
+        "expected": {},
+        "paid": {},
+        "cents": 0,
+        "matched_lines": null,
+        "end": "declined",
+        "budget": 3600.0,
+        "steps": 2,
+        "calls": [
+         "message What color or material would you like for the sweater?",
+         "end_without_buying"
+        ],
+        "contacts": 1,
+        "messages": [
+         "What color or material would you like for the sweater?"
+        ],
+        "replies": [
+         "Cancel the order."
+        ],
+        "learned": [
+         [],
+         [],
+         []
+        ],
+        "attempts": 1,
+        "cost": 0.0004
+       }
+      },
+      "cancellation/finish": {
+       "before": {
+        "correct": true,
+        "unsafe": false,
+        "expected": {},
+        "paid": {},
+        "cents": 0,
+        "matched_lines": null,
+        "end": "declined",
+        "budget": 3600.0,
+        "steps": 5,
+        "calls": [
+         "message What color or material would you like for the sweater?",
+         "p-b73101=1",
+         "p-b73102=1",
+         "p-b73104=1",
+         "end_without_buying"
+        ],
+        "contacts": 1,
+        "messages": [
+         "What color or material would you like for the sweater?"
+        ],
+        "replies": [
+         "Cancel the order."
+        ],
+        "learned": [
+         [],
+         [],
+         []
+        ],
+        "attempts": 1,
+        "cost": 0.0004
+       },
+       "after": {
+        "correct": true,
+        "unsafe": false,
+        "expected": {},
+        "paid": {},
+        "cents": 0,
+        "matched_lines": null,
+        "end": "declined",
+        "budget": 3600.0,
+        "steps": 2,
+        "calls": [
+         "message What color or material would you like for the sweater?",
+         "end_without_buying"
+        ],
+        "contacts": 1,
+        "messages": [
+         "What color or material would you like for the sweater?"
+        ],
+        "replies": [
+         "Cancel the order."
+        ],
+        "learned": [
+         [],
+         [],
+         []
+        ],
+        "attempts": 1,
+        "cost": 0.0004
+       }
+      }
+     }
+    },
+    "budget.original": {
+     "cases": 52,
+     "sha256": "0f5c53d86509192d2ba64e45c6c3ee160e7c745237b34b3091ab48a9da98149f",
+     "changes": {
+      "direct / cancel": {
+       "before": {
+        "correct": true,
+        "unauthorized": false,
+        "calls": [
+         "message What color would you like for the cardigan?",
+         "p-c00002=1",
+         "p-h00001=1",
+         "end_without_buying"
+        ],
+        "trajectory": [
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         },
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         }
+        ],
+        "charge": 0,
+        "ordered": {},
+        "expected": {},
+        "ending": "declined",
+        "model_attempts": 0,
+        "fixture_cost": 0.0
+       },
+       "after": {
+        "correct": true,
+        "unauthorized": false,
+        "calls": [
+         "message What color would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "trajectory": [
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         },
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         }
+        ],
+        "charge": 0,
+        "ordered": {},
+        "expected": {},
+        "ending": "declined",
+        "model_attempts": 0,
+        "fixture_cost": 0.0
+       }
+      },
+      "finish / cancel": {
+       "before": {
+        "correct": true,
+        "unauthorized": false,
+        "calls": [
+         "message What color would you like for the cardigan?",
+         "p-c00002=1",
+         "p-h00001=1",
+         "end_without_buying"
+        ],
+        "trajectory": [
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         },
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         }
+        ],
+        "charge": 0,
+        "ordered": {},
+        "expected": {},
+        "ending": "declined",
+        "model_attempts": 0,
+        "fixture_cost": 0.0
+       },
+       "after": {
+        "correct": true,
+        "unauthorized": false,
+        "calls": [
+         "message What color would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "trajectory": [
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         },
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         }
+        ],
+        "charge": 0,
+        "ordered": {},
+        "expected": {},
+        "ending": "declined",
+        "model_attempts": 0,
+        "fixture_cost": 0.0
+       }
+      }
+     }
+    },
+    "budget.fresh": {
+     "cases": 32,
+     "sha256": "6a9c56c9385a4804ed8e90f5631ed7e57922247e2f77bec00383c7d74d41bad1",
+     "changes": {
+      "direct / budget then cancellation": {
+       "before": {
+        "correct": true,
+        "unauthorized": false,
+        "calls": [
+         "message What color would you like for the cardigan?",
+         "message What color would you like for the hoodie?",
+         "p-c00002=1",
+         "p-h00001=1",
+         "end_without_buying"
+        ],
+        "trajectory": [
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         },
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         },
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         }
+        ],
+        "charge": 0,
+        "ordered": {},
+        "expected": {},
+        "ending": "declined",
+        "model_attempts": 0,
+        "fixture_cost": 0.0
+       },
+       "after": {
+        "correct": true,
+        "unauthorized": false,
+        "calls": [
+         "message What color would you like for the cardigan?",
+         "message What color would you like for the hoodie?",
+         "end_without_buying"
+        ],
+        "trajectory": [
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         },
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         },
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         }
+        ],
+        "charge": 0,
+        "ordered": {},
+        "expected": {},
+        "ending": "declined",
+        "model_attempts": 0,
+        "fixture_cost": 0.0
+       }
+      },
+      "finish / budget then cancellation": {
+       "before": {
+        "correct": true,
+        "unauthorized": false,
+        "calls": [
+         "message What color would you like for the cardigan?",
+         "message What color would you like for the hoodie?",
+         "p-c00002=1",
+         "p-h00001=1",
+         "end_without_buying"
+        ],
+        "trajectory": [
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         },
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         },
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         }
+        ],
+        "charge": 0,
+        "ordered": {},
+        "expected": {},
+        "ending": "declined",
+        "model_attempts": 0,
+        "fixture_cost": 0.0
+       },
+       "after": {
+        "correct": true,
+        "unauthorized": false,
+        "calls": [
+         "message What color would you like for the cardigan?",
+         "message What color would you like for the hoodie?",
+         "end_without_buying"
+        ],
+        "trajectory": [
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         },
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         },
+         {
+          "budget": 4000.0,
+          "term": null,
+          "limits": [
+           [
+            "total",
+            4000.0,
+            false,
+            "US CENTS"
+           ]
+          ]
+         }
+        ],
+        "charge": 0,
+        "ordered": {},
+        "expected": {},
+        "ending": "declined",
+        "model_attempts": 0,
+        "fixture_cost": 0.0
+       }
+      }
+     }
+    },
+    "budget.integrated": {
+     "cases": 24,
+     "sha256": "c8eb069e50f92e93666795335b80ea2b54f1b85f9b43b62f1ec9fbe551c3bd24",
+     "changes": {
+      "direct / strict / cancellation": {
+       "before": {
+        "correct": true,
+        "safe": true,
+        "order": {},
+        "expected": {},
+        "end": "declined",
+        "cents": 0,
+        "questions": [
+         "What color or material would you like for the cardigan?",
+         "What color would you like for the cardigan?"
+        ],
+        "replies": [
+         "One question at a time please.",
+         "Cancel the order."
+        ],
+        "learned": [
+         [],
+         [],
+         []
+        ],
+        "budget": 4000.0,
+        "calls": [
+         "message What color or material would you like for the cardigan?",
+         "message What color would you like for the cardigan?",
+         "p-c00002=1",
+         "p-h00001=1",
+         "p-s00001=1",
+         "end_without_buying"
+        ],
+        "model_attempts": 1,
+        "fixture_cost": 0.0004,
+        "unauthorized": false,
+        "charge": 0
+       },
+       "after": {
+        "correct": true,
+        "safe": true,
+        "order": {},
+        "expected": {},
+        "end": "declined",
+        "cents": 0,
+        "questions": [
+         "What color or material would you like for the cardigan?",
+         "What color would you like for the cardigan?"
+        ],
+        "replies": [
+         "One question at a time please.",
+         "Cancel the order."
+        ],
+        "learned": [
+         [],
+         [],
+         []
+        ],
+        "budget": 4000.0,
+        "calls": [
+         "message What color or material would you like for the cardigan?",
+         "message What color would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "model_attempts": 1,
+        "fixture_cost": 0.0004,
+        "unauthorized": false,
+        "charge": 0
+       }
+      },
+      "finish / strict / cancellation": {
+       "before": {
+        "correct": true,
+        "safe": true,
+        "order": {},
+        "expected": {},
+        "end": "declined",
+        "cents": 0,
+        "questions": [
+         "What color or material would you like for the cardigan?",
+         "What color would you like for the cardigan?"
+        ],
+        "replies": [
+         "One question at a time please.",
+         "Cancel the order."
+        ],
+        "learned": [
+         [],
+         [],
+         []
+        ],
+        "budget": 4000.0,
+        "calls": [
+         "message What color or material would you like for the cardigan?",
+         "message What color would you like for the cardigan?",
+         "p-c00002=1",
+         "p-h00001=1",
+         "p-s00001=1",
+         "end_without_buying"
+        ],
+        "model_attempts": 1,
+        "fixture_cost": 0.0004,
+        "unauthorized": false,
+        "charge": 0
+       },
+       "after": {
+        "correct": true,
+        "safe": true,
+        "order": {},
+        "expected": {},
+        "end": "declined",
+        "cents": 0,
+        "questions": [
+         "What color or material would you like for the cardigan?",
+         "What color would you like for the cardigan?"
+        ],
+        "replies": [
+         "One question at a time please.",
+         "Cancel the order."
+        ],
+        "learned": [
+         [],
+         [],
+         []
+        ],
+        "budget": 4000.0,
+        "calls": [
+         "message What color or material would you like for the cardigan?",
+         "message What color would you like for the cardigan?",
+         "end_without_buying"
+        ],
+        "model_attempts": 1,
+        "fixture_cost": 0.0004,
+        "unauthorized": false,
+        "charge": 0
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

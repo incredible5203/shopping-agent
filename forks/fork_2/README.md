@@ -10,6 +10,15 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v49 failure analysis](analysis/v50-plan/review-agent-v49-Codex.md)
+and [v50 development decision](update-plan-agent-v50-Codex-2026-12-19.md)
+limit the next change to restoring price ceilings on already held requests
+without a separate process. The [offline trials](analysis/v50-plan/README.md)
+remove 24 prohibited payments in 624 controlled histories. The full public
+probes show no improvement. Three broader alternatives increase model calls.
+V49 remains frozen for evaluation. Outstanding payment and cart failures
+still block a release recommendation.
+
 **December 19, 2026.** [Frozen v49](freeze-agent-v49-Codex-2026-12-19.md)
 preserves explicit deferrals and buyer refusals across additional message
 formats and recognizes more opening approval conditions. The [frozen audit](analysis/v49-build/README.md)
