@@ -1,10 +1,10 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v20](agent_v20.py) on 2026-12-19.** [Record](agent_v20.json) · [Verification](analysis/v20/README.md) · No paid evaluation or submission for v20. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
+**Frozen at [v21](agent_v21.py) on 2026-12-19.** [Record](agent_v21.json) · [Verification](analysis/v21/README.md) · No paid evaluation or submission for v21. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
 **[V21 decision after the v20 freeze](update-plan-agent-v21-Codex-2026-12-19.md)** · [Reproduction and limitations](analysis/v21-plan/README.md) · [2,882 format comparisons](analysis/v21-plan/coverage.csv) · [1,298 answer outcomes](analysis/v21-plan/answers.csv) · [Summary](analysis/v21-plan/summary.json)
 
-The next implementation is scoped to partial reservations, explicit lookup charges, attribute conflicts across products, sparse categories and conditional replies. The trial preserves tested purchases while some blocked carts consume more model calls. Discovery, replacement, hidden changes and unresolved endings remain open. The proposal is an offline experiment. V20 remains frozen.
+The v21 release covers partial reservations, explicit lookup charges, attribute conflicts across products, sparse categories and conditional replies. The trial preserves tested purchases while some blocked carts consume more model calls. Discovery, replacement, hidden changes and unresolved endings remain open. [Both physical replays](analysis/v21/README.md) match the selected trial.
 
 **[V20 cross-world decision](update-plan-agent-v20-Codex-2026-12-19.md)** · [Reproduction and limits](analysis/v20-plan/README.md) · [21 worlds](analysis/v20-plan/worlds20.json) · [1,298 paired answer outcomes](analysis/v20-plan/answers.csv) · [1,147 store comparisons](analysis/v20-plan/endings.csv)
 
@@ -50,6 +50,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v18](agent_v18.py) · 2026-12-19 | `81be3025b3c0bc15ceb061d7b042724e54750a1e` · no added identity | 894,177 · `2320605e06ba780c5973c0854fb6ee658b9f10753edcb4106da8449649ee57bc` | [Record](agent_v18.json) · [build](analysis/v18/gates.json) · [comparison](analysis/v18/audit.json) · [offline checks](analysis/v18/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 | [v19](agent_v19.py) · 2026-12-19 | `a53939bddff9e40a0203a7833e59640dc55eae00` · no added identity | 899,909 · `19c7d990e30505a47a127eb604d1e476ee7ceb2b67cb4551ac0e21adc50f3508` | [Record](agent_v19.json) · [build](analysis/v19/gates.json) · [comparison](analysis/v19/audit.json) · [offline checks](analysis/v19/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 | [v20](agent_v20.py) · 2026-12-19 | `3b0403b57ff035edecc1d385ca60cea264a85717` · no added identity | 899,676 · `7c1d03563733da412fee6e7d46b5b5556751b982de35bcd2534dbeaeaae7bf5e` | [Record](agent_v20.json) · [build](analysis/v20/gates.json) · [comparison](analysis/v20/audit.json) · [offline checks](analysis/v20/agent-tests.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
+| [v21](agent_v21.py) · 2026-12-19 | `dce0a664f8a820e2e8d99410eb54e3d0266189fd` · no added identity | 899,847 · `cce563984e24474ffb70432008d2a7559874547ede425a1512b1a1cd03d14a16` | [Record](agent_v21.json) · [build](analysis/v21/gates.json) · [comparison](analysis/v21/audit.json) · [offline checks](analysis/v21/agent-tests.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -389,3 +390,9 @@ The same 96 offline stores now produce 25 purchases, 61 refusals and ten open ca
 [Version](agent_v20.py) · [Manifest](agent_v20.json) · [Build and verification](analysis/v20/README.md) · [Decision](update-plan-agent-v20-Codex-2026-12-19.md)
 
 V20 uses separate evidence for finding groups and checking a cart. It binds short replies to the property asked about, retains two explicitly named products, and checks current offers and disclosed lookup costs. In the 1,298 paired answer cases, correct endings increase from 1,030 to 1,123 and wrong payments fall from 47 to five. Wrong attempts on the same shelf fall from 12 to zero in 54 cases. The 54 cross-shelf cases retain three wrong attempts. All 54 verification groups matched on the working file and the distribution. These are offline checks. The submitted jasmine version remains v14.
+
+## V21 freeze · 19 December 2026
+
+[Version](agent_v21.py) · [Manifest](agent_v21.json) · [Build and verification](analysis/v21/README.md) · [Decision](update-plan-agent-v21-Codex-2026-12-19.md)
+
+V21 checks price and stock protection separately, recognizes more lookup charges, checks conflicting details on different shelves, uses corroborated category evidence and respects an explicit “if free” condition. Both physical files matched the 66 complete comparison groups. In 528 lock cases the release retains 207 correct purchases and reduces wrong attempts from 189 to 27. In the 146 mixed-shelf challenges wrong attempts fall from 68 to 22 while model calls rise from 1,028 to 2,652. A separate [currency-unit caveat](analysis/v21/README.md) concerns four labels in the old conditional panel. No paid evaluation or submission was made. Jasmine remains on v14.
