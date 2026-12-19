@@ -58,8 +58,9 @@
 | [v41](agent_v41.py) · 2026-12-19 | `26adf6ab5a26817e8d2fe07e8c7af701dbf205c5` · Prove and reuse an unchanged held basket with no edits or cleanup | 899,952 · `c5e4652feb69a7b55fb4fada896be8bf7b153e6bb9f2ab02360ddf039dc3671a` | [Gate](dist/gate-v41.json) · [verification](analysis/v41-build/out/verified.json) · [build](analysis/v41-build/README.md) · [record](agent_v41.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v42](agent_v42.py) · 2026-12-19 | `3c242506941bdb366b6a4a42a177a0c678695ce3` · Check permission amounts against the current cart before dispatch | 899,084 · `4e918c24291c42008d414045e047967279deb31640ebe4e449cf32936d7cd296` | [Gate](dist/gate-v42.json) · [verification](analysis/v42-build/out/verified.json) · [build](analysis/v42-build/README.md) · [record](agent_v42.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v43](agent_v43.py) · 2026-12-19 | `f320ba2be21e126312bf9b92404dca308567ff3b` · Bind approval replies to the order state at dispatch | 899,543 · `c61d9311a526b0958fa42892183fb848e004c06675e46392a6674d06cc2162ad` | [Gate](dist/gate-v43.json) · [verification](analysis/v43-build/out/verified.json) · [build](analysis/v43-build/README.md) · [record](agent_v43.json) | **Frozen. Hold release.** No paid evaluation or submission. |
+| [v44](agent_v44.py) · 2026-12-19 | `0fee00cd7f119ab47c411b4209dd98664e80d2ea` · Normalize whole prices and revalidate grants before purchase | 899,907 · `914fb1d33dcb86a03cc89b90cb57a539fc7d5f39ec046313e5d0c6c7dad04152` | [Gate](dist/gate-v44.json) · [verification](analysis/v44-build/out/verified.json) · [build](analysis/v44-build/README.md) · [record](agent_v44.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 
-The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v43. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
+The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v44. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
 
 The internal limit is strictly below 900,000 bytes. The exact v0 copy needed at least 853 bytes removed. Its source and prompt comparisons both returned 1.0 against Hero. The builder's diagnostic similarity flag grants no originality clearance.
 
@@ -621,3 +622,7 @@ The [v44 decision](update-plan-agent-v44-2026-12-19.md) selects NZ for a narrow 
 ## December 19 · v44 implementation
 
 [Physical verification](analysis/v44-build/README.md) implements [NZ](update-plan-agent-v44-2026-12-19.md) at 899,907 bytes. Recheck a grant at purchase and normalize whole numeric prices. In 705 independent probes, 15 valid purchases return and 60 changed approvals stop. The historical 417/540 is unchanged. Review [the manifest](analysis/v44-build/out/verified.json) and [the separate stock comparison](analysis/v44-build/out/fresh-source.json) before use. Release remains on hold.
+
+## December 19 · v44 freeze
+
+The [version record](agent_v44.json) pins build `0fee00cd7f119ab47c411b4209dd98664e80d2ea`. The [second gate](dist/gate-v44.json) passed against 464 peers. SHA-256 `914fb1d33dcb86a03cc89b90cb57a539fc7d5f39ec046313e5d0c6c7dad04152` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
