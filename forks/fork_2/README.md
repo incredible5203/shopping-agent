@@ -10,6 +10,11 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [U56 implementation](build-log-agent-v55-Codex.md)
+enforces joint opening restrictions before cart writes and qualifies refusal
+wording. The [independent workshop](analysis/v55-build/README.md) retained
+106 valid purchases and improved from 118 to 226 correct histories out of 300.
+
 **December 19, 2026.** The [v54 review](analysis/v55-plan/review-agent-v54-Codex.md)
 and [v55 decision](update-plan-agent-v55-Codex-2026-12-19.md) select a narrow
 opening payment and cart guard with a separate refusal wording change.

@@ -2311,9 +2311,9 @@ class Runtime:
             s=line.removeprefix('please ').replace('’',"'")
             if re.fullmatch(r"(?:leave (?:my|the) (?:cart|basket) alone|(?:don't|do not) (?:change|edit|modify) (?:my|the) (?:cart|basket))",s):
                 if edit:found=True
-            elif re.fullmatch(r"(?:leave (?:payment|checkout) to me|(?:don't|do not|never) (?:pay|check out)|i(?:'ll| will) pay(?: for (?:it|this|the order))? myself)",s):
+            elif re.fullmatch(r"(?:leave (?:payment|checkout) to me|(?:don't|do not|never) (?:pay|check out)|i(?:'ll| will) (?:pay(?: for (?:it|this|the order))?|settle the bill|cover the (?:bill|cost)) myself(?: (?:after (?:breakfast|lunch|dinner|work)|next (?:week|month)|tomorrow|tonight))?)",s):
                 if not edit:found=True
-            elif s not in ('it is a gift','use my default address'):return False
+            elif s not in ('it is a gift','it is for a gift',"it's a present",'it is a present','use my default address'):return False
         return found
 
     def act(self,name:str,args:dict[str,Any],preview=False)->dict[str,Any]|None:
@@ -2326,6 +2326,9 @@ class Runtime:
         if name==self.role('cart') and self.pending_write:
             self.refresh_checkout()
             self.edit_hold='An earlier edit needed confirmation. Check the cart.'
+            return
+        if name and name==self.role('cart') and list(self.roles.values()).count(name)==1 and self.opening_block(True) and self.opening_block(False):
+            self.edit_hold='Shopping cancelled'
             return
         if name==self.role('cart') and (self.chosen or self.choice_due()):
             lines=[i for i in _strings(args) if i in self.rows]
@@ -14088,6 +14091,11 @@ class Ending:
             if value is None and key not in (schema.get('required') or []):
                 continue
             self.plain_decline(value,out,key,spec)
+            if (key=='reason' and name==self.role('refuse') and list(self.roles.values()).count(name)==1
+                    and name!=self.role('buy') and spec.get('type')=='string' and set(spec)<={'type','description','maxLength'}
+                    and spec.get('maxLength',200)>=16 and self.brief.get('quiet_decline') is not False
+                    and (getattr(self,'checkout_blocked','')=='Payment withheld' or getattr(self,'edit_hold','')=='Shopping cancelled')
+                    and self.opening_block(False)):out[key]='No order placed.'
         return out
 
     def plain_decline(self,value,out,key,spec):
