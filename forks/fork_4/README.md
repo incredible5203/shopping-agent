@@ -442,3 +442,7 @@ The [freeze check](analysis/v26-build/freeze.py) recorded [v26](agent_v26.json) 
 ## December 19 · v32 freeze
 
 [Source archive](agent_v32.py), working source and distribution match the [immutable record](agent_v32.json) at 897,906 bytes. The [fresh freeze gate](dist/gate-v32.json) passed 443 peer comparisons. Release and submission remain on hold.
+
+## December 19 · v32 findings and v33 decision
+
+[The plan](update-plan-agent-v33-2026-12-19.md) selects DI for a repeated known product conflict and four additional explicit hold instructions. [The study](analysis/v33-plan/README.md) includes [commands](analysis/v33-plan/replay.md), [task-level comparisons](analysis/v33-plan/out/chosen-rows.json), [the caller index](analysis/v33-plan/out/chosen-audit-index.json) and [the verified audit](analysis/v33-plan/out/verified.json). Among 14,804 overlapping paired observations, 44 wrong purchases are stopped, with extra requests on 30 holds. C changes two preserved retry sequences. Normal purchase recovery, early authorization, ending duties and settlement remain separate. Only v32 is installed. No new paid run or submission.

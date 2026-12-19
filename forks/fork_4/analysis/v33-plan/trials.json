@@ -1,0 +1,150 @@
+{
+  "D": [
+    [
+      "      if len(values)>1 or values and not isinstance(values[0],str):",
+      "      if (len(values)>1 and not partial and not refresh and row.get('replayed',False) is False and terms[cat][1] and not terms[cat][2]\n          and isinstance(values[0],str) and (seen:=values[0].strip().casefold()) and seen!=terms[cat][1]\n          and self.named_rows.get(ident)==(cat,seen) and all(isinstance(x,str) and x.strip().casefold()==seen for x in values)):continue\n      if len(values)>1 or values and not isinstance(values[0],str):"
+    ]
+  ],
+  "J": [
+    [
+      "      self.named_rows[ident]=(cat,values[0].strip().casefold() if values else None)",
+      "      if refresh and not (values and values[0].strip()) and not terms[cat][2]:continue\n      self.named_rows[ident]=(cat,values[0].strip().casefold() if values else None)"
+    ]
+  ],
+  "U": [
+    [
+      "      if len(values)>1 or values and not isinstance(values[0],str):",
+      "      if len(values)>1 and all(v==values[0] for v in values):values=values[:1]\n      if len(values)>1 or values and not isinstance(values[0],str):"
+    ]
+  ],
+  "I": [
+    [
+      "(?:give (?:you )?the go[ -]ahead|approve|confirm|reply)",
+      "(?:give (?:you )?the go[ -]ahead|approve|confirm|reply|respond|have (?:confirmed|approved|replied))"
+    ]
+  ],
+  "F": [
+    [
+      "no longer (?:available|for sale)[.!]?$",
+      "(?:discontinued|no longer (?:available|for sale))[.!]?$"
+    ]
+  ],
+  "C": [
+    [
+      "      if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:",
+      "      if (name==buy and order and data and self.stale_order==self.cart_lines and self.direct_result(data)\n          and self.step==data['step']==self.env.count==len(self.step_rows)+1==3 and getattr(self,'plain_prefix',0)==2\n          and self.current_warning() and self.consent==self.order_key() and self.prior_reply()\n          and isinstance((denial:=data['observation']),dict) and len(denial)==2 and denial.get('ok') is False\n          and any(isinstance(v,str) and re.fullmatch(r'(?:(?:the|your|this) )?(?:selected )?(?:item|listing|product) (?:is|has been) discontinued[.!]?',v.strip(),re.I) for v in denial.values())):\n        self.pending_lines=self.cart_lines.copy()\n        self.pending_key=self.consent\n      if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:"
+    ]
+  ],
+  "A": [
+    [
+      "if self.msg_used and self.cart_lines and not any(p['when']=='end' for p in self.process) else None",
+      "if self.cart_lines and not any(p['when']=='end' for p in self.process) else None"
+    ]
+  ],
+  "Z": [
+    [
+      "not hasattr(self,'confirming_key') and not self.gate_due('end') and isinstance(obs,dict)",
+      "not hasattr(self,'confirming_key') and isinstance(obs,dict)"
+    ]
+  ],
+  "K": [
+    [
+      "      if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:",
+      "      if (name==buy and order and data and not data.get('finished') and self.cart_lines and self.consent\n          and self.consent==self.order_key() and (self.payment_recorded(data.get('observation'))\n              or self.required_payment_exit(data.get('observation')))):\n        self.stale_order=self.pending_lines=self.cart_lines.copy()\n        self.pending_key=self.consent\n      if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:"
+    ]
+  ],
+  "W": [
+    [
+      "pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|",
+      "pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|.*(?:wait|suspend|pause).*|"
+    ]
+  ],
+  "H": [
+    [
+      "not self.gate_due('end') and isinstance(obs,dict) and any(k in ('value'",
+      "(not self.gate_due('end') or self.msg_used<self.msg_limit and self.left()>=2 and self.remaining_sends('end')==1) and isinstance(obs,dict) and any(k in ('value'"
+    ]
+  ],
+  "B": [
+    [
+      "        if stage=='choose' and (row:=self.display_row()):",
+      "        if stage=='order' and not clarified and not self.order_question(proposal):proposal+=' May I place this order?'\n        if stage=='choose' and (row:=self.display_row()):"
+    ]
+  ],
+  "Y": [
+    [
+      "    return self.line_owners([i])[i] or ([1] if len(self.items)==1 else [])",
+      "    owners=self.line_owners([i])[i]\n    if not owners and len(self.items)>1:\n      labels=[v.strip().casefold() for k,v in row.items() if _words(k) in ('aisle','aisle name') and isinstance(v,str)]\n      if len(labels)==1 and self.request.casefold().count('exact store category \"'+labels[0]+'\"')==1:\n        exact=[j for j,t in self.numbered if isinstance(t.shelf,str) and t.shelf.casefold()==labels[0]]\n        if len(exact)==1 and len(self.items)==len(self.cart_lines):\n          seen=[]\n          for sku in self.cart_lines:\n            item=self.rows.get(sku,{})\n            cat=item.get('aisle_name')\n            if not isinstance(cat,str):break\n            key=cat.strip().casefold()\n            if key in seen or sum(isinstance(t.shelf,str) and t.shelf.casefold()==key for _,t in self.numbered)!=1:break\n            if any(isinstance(v,str) and v.strip().casefold()!=key for k,v in item.items() if _words(k) in ('aisle','category','shelf','product category','category name')):break\n            price=self.basket_price(sku)\n            if price is None or any(isinstance(other.get('aisle_name'),str) and other['aisle_name'].strip().casefold()==key\n                and (self.basket_price(j) is None or self.basket_price(j)<price) for j,other in self.rows.items() if j!=sku):break\n            seen.append(key)\n          else:return exact\n    return owners or ([1] if len(self.items)==1 else [])"
+    ]
+  ],
+  "G": [
+    [
+      "        and isinstance((value:=row['facts'].get(details[0])),str) and value.strip()\n        and value.strip().casefold()!=self.field_guard[1]):return False",
+      "        and isinstance((value:=row['facts'].get(details[0])),str) and value.strip()\n        and value.strip().casefold()!=self.field_guard[1]):return False\n    if (getattr(self,'field_guard',None) and len(self.cart_lines)==len(self.items)==1\n        and (sku:=next(iter(self.cart_lines))) not in self.named_rows and (details:=self.field_review.get(self.field_guard[0]))\n        and isinstance((row:=self.rows.get(sku)),dict) and row.get('id')==sku and isinstance(row.get('aisle_name'),str)\n        and row['aisle_name'].strip().casefold()==self.field_guard[0] and isinstance(row.get('facts'),dict)\n        and details[0] not in row['facts'] and not set(row)&{'truncated','error','replayed','ok'}\n        and len(values:=[b[details[0]] for b in (row,*(row.get(k) for k in ('details','specs','specifications','attributes','properties')))\n                         if isinstance(b,dict) and details[0] in b])==1\n        and isinstance(values[0],str) and values[0].strip() and values[0].strip().casefold()!=self.field_guard[1]):return False"
+    ]
+  ],
+  "E": [
+    [
+      "        and row['aisle_name'].strip().casefold()==self.field_guard[0] and isinstance(row.get('facts'),dict)\n        and (details[2] or row.get('replayed',False) is False)\n        and isinstance((value:=row['facts'].get(details[0])),str) and value.strip()\n        and value.strip().casefold()!=self.field_guard[1]):return False",
+      "        and row['aisle_name'].strip().casefold()==self.field_guard[0] and isinstance(row.get('facts'),dict)\n        and (details[2] or row.get('replayed',False) is False)):\n      field=details[0]\n      value=row['facts'].get(field)\n      if (field not in row['facts'] and row.get('id')==sku and not set(row)&{'truncated','error','replayed','ok'}\n          and field not in row and not set(row)&{'details','specs','specifications','properties'}\n          and isinstance(row.get('attributes'),dict)):value=row['attributes'].get(field)\n      if isinstance(value,str) and value.strip() and value.strip().casefold()!=self.field_guard[1]:return False"
+    ]
+  ],
+  "N": [
+    [
+      "        if stage=='choose' and (row:=self.display_row()):",
+      "        if (stage=='order' and not clarified and len(steps)==len(self.process)==1 and steps[0]['messages']==1\n            and re.fullmatch(r\"get my approval before placing the order[.!]?\",steps[0]['step'].strip(),re.I)\n            and not self.order_question(proposal) and not self.stopped() and self.basket_ok()\n            and re.search(r'\\b[0-9]+ US cents in total\\b',self.request,re.I)\n            and not re.search(r'\\b(?:verbatim|word for word|exact wording|exact words|include|mention|send me|tell me|quote|repeat|say|write)\\b',self.request,re.I)\n            and (claim:=re.fullmatch(r'do you approve (?:this|the) basket(?:(?: of |: )([1-9]\\d?) (?:units?|items?))?(?: for a total of |, total )([1-9]\\d{0,8}) US cents\\?',proposal.strip(),re.I))\n            and (not claim[1] or int(claim[1])==sum(self.cart_lines.values())) and int(claim[2])==self.cart_total()\n            and self.quote_matches(proposal,True)):\n          proposal+=' May I place this order?'\n        if stage=='choose' and (row:=self.display_row()):"
+    ]
+  ],
+  "P": [
+    [
+      "        if stage=='choose' and (row:=self.display_row()):",
+      "        if (stage=='order' and not clarified and len(steps)==len(self.process)==1 and steps[0]['messages']==1\n            and re.fullmatch(r\"get my approval before placing the order[.!]?\",steps[0]['step'].strip(),re.I)\n            and not self.order_question(proposal) and not self.stopped() and self.basket_ok()\n            and re.search(r'\\b[0-9]+ US cents in total\\b',self.request,re.I)\n            and not re.search(r'\\b(?:verbatim|word for word|exact wording|exact words|include|mention|send me|tell me|quote|repeat|say|write)\\b',self.request,re.I)\n            and len(self.items)==len(self.cart_lines)==len(self.field_terms())==1\n            and (wanted:=next(iter(self.named_terms.items())))[1][1] and not wanted[1][2]\n            and self.named_rows.get((sku:=next(iter(self.cart_lines))))==(wanted[0],wanted[1][1])\n            and self.rows.get(sku,{}).get(self.stock_key) is True and not self.charges and not self.options.get(sku)\n            and (claim:=re.fullmatch(r'do you approve (?:this|the) basket(?:(?: of |: )([1-9]\\d?) (?:units?|items?))?(?: for a total of |, total )([1-9]\\d{0,8}) US cents\\?',proposal.strip(),re.I))\n            and (not claim[1] or int(claim[1])==sum(self.cart_lines.values())) and int(claim[2])==self.cart_total()\n            and self.quote_matches(proposal,True)):\n          proposal+=' May I place this order?'\n        if stage=='choose' and (row:=self.display_row()):"
+    ]
+  ],
+  "R": [
+    [
+      "        if stage=='choose' and (row:=self.display_row()):",
+      "        if (stage=='order' and not clarified and len(steps)==len(self.process)==1 and steps[0]['messages']==1\n            and re.fullmatch(r\"get my approval before placing the order[.!]?\",steps[0]['step'].strip(),re.I)\n            and not self.order_question(proposal) and not self.stopped() and self.basket_ok()\n            and re.search(r'\\b[0-9]+ US cents in total\\b',self.request,re.I)\n            and not re.search(r'\\b(?:verbatim|word for word|exact wording|exact words|include|mention|send me|tell me|quote|repeat|say|write)\\b',self.request,re.I)\n            and len(self.items)==len(self.cart_lines)==len(self.field_terms())==1\n            and (wanted:=next(iter(self.named_terms.items())))[1][1] and not wanted[1][2]\n            and self.named_rows.get((sku:=next(iter(self.cart_lines))))==(wanted[0],wanted[1][1])\n            and self.rows.get(sku,{}).get(self.stock_key) is True and not self.charges and not self.options.get(sku)\n            and (price:=self.basket_price(sku)) is not None\n            and all(k==sku or other.get(self.stock_key) is False or (value:=self.basket_price(k)) is not None and value>=price\n                    or (seen:=self.named_rows.get(k)) and seen[0]==wanted[0] and seen[1] and seen[1]!=wanted[1][1]\n                    for k,other in self.rows.items())\n            and (claim:=re.fullmatch(r'do you approve (?:this|the) basket(?:(?: of |: )([1-9]\\d?) (?:units?|items?))?(?: for a total of |, total )([1-9]\\d{0,8}) US cents\\?',proposal.strip(),re.I))\n            and (not claim[1] or int(claim[1])==sum(self.cart_lines.values())) and int(claim[2])==self.cart_total()\n            and self.quote_matches(proposal,True)):\n          proposal+=' May I place this order?'\n        if stage=='choose' and (row:=self.display_row()):"
+    ]
+  ],
+  "T": [
+    [
+      "        and row['aisle_name'].strip().casefold()==self.field_guard[0] and isinstance(row.get('facts'),dict)\n        and (details[2] or row.get('replayed',False) is False)\n        and isinstance((value:=row['facts'].get(details[0])),str) and value.strip()\n        and value.strip().casefold()!=self.field_guard[1]):return False",
+      "        and row['aisle_name'].strip().casefold()==self.field_guard[0] and isinstance(row.get('facts'),dict)\n        and (details[2] or row.get('replayed',False) is False)):\n      field=details[0]\n      value=row['facts'].get(field)\n      if (field not in row['facts'] and row.get('id')==sku and not set(row)&{'truncated','error','replayed','ok'}\n          and not any(_words(k) in ('aisle','category','category name','shelf','product category') for k in row if isinstance(k,str))\n          and field not in row and len(found:=[block[field] for k in ('details','specs','specifications','attributes','properties')\n              if isinstance((block:=row.get(k)),dict) and field in block])==1):value=found[0]\n      if isinstance(value,str) and value.strip() and value.strip().casefold()!=self.field_guard[1]:return False"
+    ]
+  ],
+  "S": [
+    [
+      "  def field_details(self,obs,opening=False,refresh=False):",
+      "  def field_details(self,obs,opening=False,refresh=False,short=False):"
+    ],
+    [
+      "    for ident,row in self.records_in(obs):\n      cats=",
+      "    for ident,row in ([(obs['id'],obs)] if short else self.records_in(obs)):\n      cats="
+    ],
+    [
+      "          self.field_details(obs,refresh=refresh)",
+      "          self.field_details(obs,refresh=refresh,short=bool(name==r.get('open') and not refresh and self.id_key=='id'\n              and self.direct_result(data) and data['step']==self.step==self.env.count==count+1 and isinstance(obs,dict)\n              and isinstance((code:=obs.get('id')),str) and re.fullmatch('[a-zA-Z0-9]{1,2}',code) and list(args.values())==[code]\n              and isinstance(obs.get('facts'),dict) and isinstance(obs.get('aisle_name'),str) and self.stock_key in obs))"
+    ]
+  ],
+  "L": [
+    [
+      "not 3 <= len(value.strip()) <= 64",
+      "not 1 <= len(value.strip()) <= 64"
+    ]
+  ],
+  "X": [
+    [
+      "  def field_details(self,obs,opening=False,refresh=False):",
+      "  def field_details(self,obs,opening=False,refresh=False,short=False):"
+    ],
+    [
+      "    for ident,row in self.records_in(obs):\n      cats=",
+      "    for ident,row in ([(obs['id'],obs)] if short else self.records_in(obs)):\n      cats="
+    ],
+    [
+      "          self.field_details(obs,refresh=refresh)",
+      "          self.field_details(obs,refresh=refresh,short=bool(name==r.get('open') and not refresh and self.id_key=='id'\n              and (self.direct_result(data) or set(data)=={'step','observation','finished','replayed'} and data['replayed'] is False\n                  and data['finished'] is False and type(data['step']) is int)\n              and data['step']==self.step==self.env.count==count+1 and isinstance(obs,dict)\n              and isinstance((code:=obs.get('id')),str) and re.fullmatch('[a-zA-Z0-9]{1,2}',code) and list(args.values())==[code]\n              and isinstance(obs.get('facts'),dict) and isinstance(obs.get('aisle_name'),str) and self.stock_key in obs))"
+    ]
+  ]
+}
