@@ -10,6 +10,10 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [Frozen v65](freeze-agent-v65-Codex-2026-12-19.md)
+has 899,886 bytes. The evaluation freeze retains the submission block for
+unsafe purchases and cart changes.
+
 **December 19, 2026.** [The v65 implementation](build-log-agent-v65-Codex.md)
 handles a courtesy followed by a payment veto and a questioning acknowledgement.
 The [new irrigation store](analysis/v65-build/README.md) exercises one or four
