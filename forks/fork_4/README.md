@@ -52,8 +52,9 @@
 | [v35](agent_v35.py) · 2026-12-19 | `d0a4501b0eb63d8cb69ef49414338aaf9f42dfcb` · Check actual revised quantities and verify bounded decline notices | 899,995 · `ad9fdaa6877e1e587d2d3b4a1b722a3ae32c7a13b38faca643a98fda3497a654` | [Gate](dist/gate-v35.json) · [verification](analysis/v35-build/out/verified.json) · [build](analysis/v35-build/README.md) · [record](agent_v35.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v36](agent_v36.py) · 2026-12-19 | `3666ed82b28138ff2f62d4d1407ae7b6a42a4f54` · Share page feedback and validate complete end notices and delivery evidence | 899,700 · `debbb44331b9c4aa0e0a606f1240e9175db417bdc5ee453951774944afbf88c5` | [Gate](dist/gate-v36.json) · [verification](analysis/v36-build/out/verified.json) · [build](analysis/v36-build/README.md) · [record](agent_v36.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v37](agent_v37.py) · 2026-12-19 | `63d986db0b55b7af1990cc00459299924bb513f9` · Protect variant switches, subsequent corrections and end notices after grouped reads | 899,616 · `4a407609cebd14bb64905ae9917d846b5ac697847535a9607491c82b9f2ead46` | [Gate](dist/gate-v37.json) · [verification](analysis/v37-build/out/verified.json) · [build](analysis/v37-build/README.md) · [record](agent_v37.json) | **Frozen. Hold release.** No paid evaluation or submission. |
+| [v38](agent_v38.py) · 2026-12-19 | `71736ba4012394143c251949549adfeab81ec86e` · Preserve rejected variant evidence across unconfigured price changes | 899,856 · `84c666ea18a2e4b1ce9c09f0c3fe6ee4d8f63bc80f1e7b653e3ca8ca4822c143` | [Gate](dist/gate-v38.json) · [verification](analysis/v38-build/out/verified.json) · [build](analysis/v38-build/README.md) · [record](agent_v38.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 
-The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v37. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
+The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v38. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
 
 The internal limit is strictly below 900,000 bytes. The exact v0 copy needed at least 853 bytes removed. Its source and prompt comparisons both returned 1.0 against Hero. The builder's diagnostic similarity flag grants no originality clearance.
 
@@ -539,3 +540,7 @@ Select only the price comparison with the option guard for a later implementatio
 ## December 19 · v38 implementation
 
 [PO](update-plan-agent-v38-2026-12-19.md) changes only the comparison of previously rejected variants on unconfigured baskets. [Physical verification](analysis/v38-build/README.md) records 191 jobs per file, 15 extra suites, 570 new paired cases and one transient digest discrepancy with six matching isolation runs. [Manifest](analysis/v38-build/out/verified.json) and [first gate](analysis/v38-build/out/gate.json) agree at 899,856 bytes. Release remains on hold.
+
+## December 19 · v38 freeze
+
+The [version record](agent_v38.json) pins build `71736ba4012394143c251949549adfeab81ec86e`. The [second gate](dist/gate-v38.json) passed against 455 peers. SHA-256 `84c666ea18a2e4b1ce9c09f0c3fe6ee4d8f63bc80f1e7b653e3ca8ca4822c143` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
