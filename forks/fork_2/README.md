@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [Frozen v49](freeze-agent-v49-Codex-2026-12-19.md)
+preserves explicit deferrals and buyer refusals across additional message
+formats and recognizes more opening approval conditions. The [frozen audit](analysis/v49-build/README.md)
+still finds unauthorized actions. Evaluation only. The operator's v48
+registration is unchanged.
+
 **December 19, 2026.** [U50 implementation](build-log-agent-v49-Codex.md)
 matches the selected v49 trial. The [installed comparison](analysis/v49-build/README.md)
 retains 240 authorized orders and moves from 312 to 504 clean histories in
@@ -1500,6 +1506,7 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v45](agent_v45.py) ([record](agent_v45.json)) | 2026-12-18 | U46. [Preserve cancellations and verify fresh buyer grants after a cart read](freeze-agent-v45-Codex-2026-12-18.md) | `ba25b487e` (source `a87222cd7`) | 896,848 | `123d20b480a77cc2dd409e49c2d26b7386f54f9e8fa270ab9e211b685e27d8d0` | [Passed locally](dist/gate-v45.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 | [v46](agent_v46.py) ([record](agent_v46.json)) | 2026-12-18 | U47. [Check buyer origin, stop cancelled edits and honor explicit payment reversals](freeze-agent-v46-Codex-2026-12-18.md) | `8c98a66ad` | 899,525 | `18d9bbd3689c70cf96653a2b62494e87f8b4ba25a0b13527fcf1b3bf8762843b` | [Passed locally](dist/gate-v46.json) | [Paid simulation, 277/540](paid-eval-agent-v46-Codex-2026-12-18.md) | None | Frozen for evaluation, known safety failures, not submitted |
 | [v47](agent_v47.py) ([record](agent_v47.json)) | 2026-12-18 | U48. [Keep buyer restrictions and honor direct and nested refusals](freeze-agent-v47-Codex-2026-12-18.md) | `f8293e5a2` | 899,841 | `71e6c0c6fb8d7a41eebe60980ac2a5d5bab3bd064ed0b31d1ba7f1ebcdf68778` | [Passed locally](dist/gate-v47.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
+| [v49](agent_v49.py) ([record](agent_v49.json)) | 2026-12-19 | U50. [Preserve deferrals, attributed refusals and opening approvals](freeze-agent-v49-Codex-2026-12-19.md) | `f9fecef2c` | 899,857 | `97f23527da74332b0e51100edf87129f914c0bfe8fab08ca07ebced640f40dfc` | [Passed locally](dist/gate-v49.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v48](agent_v48.py) ([record](agent_v48.json)) | 2026-12-18 | U49. [Retain buyer restrictions and enforce explicit failed-contact stops](freeze-agent-v48-Codex-2026-12-18.md) | `f297c4b41` | 899,352 | `b15e15937a5d6d3e62be1c6d6b283745cb9dc84a1a9922485e65cda5a60a5f86` | [Passed locally](dist/gate-v48.json) | None | `emerald/hot2`, `train` v7, `06b2581b-2712-789e-8000-bb6dcbe84f08` ([ledger](../../notes/submissions/fork2-v48-emerald-hot2-2026-12-18/README.md)) | ACCEPTED, ELIGIBLE at 90.00% in qualifying. Local safety failures remain. |
 
 **Original v2 plan.** [`agent_v2.py` plan](update-plan-agent-v2-2026-12-11.md), confirmed December 11, 2026. Its evidence is the
