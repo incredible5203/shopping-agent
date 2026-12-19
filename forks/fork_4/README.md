@@ -529,3 +529,9 @@ The planned rejection and end notices needed three corrections. The first implem
 ## December 19 · v37 freeze
 
 The [version record](agent_v37.json) pins build `63d986db0b55b7af1990cc00459299924bb513f9`. The [second gate](dist/gate-v37.json) passed against 453 peers. SHA-256 `4a407609cebd14bb64905ae9917d846b5ac697847535a9607491c82b9f2ead46` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
+
+## December 19 · v38 decision after v37 freeze
+
+[Decision and dependencies](update-plan-agent-v38-2026-12-19.md) · [Study](analysis/v38-plan/README.md) · [Manifest](analysis/v38-plan/out/verified.json) · [Replay](analysis/v38-plan/replay.md)
+
+Select only the price comparison with the option guard for a later implementation. The 660-case panel prevents 36 additional wrong purchases with 222 labelled valid purchases preserved. The broader reply trial introduces six purchases of a rejected option under repetition. The 342-case layout panel still contains twelve wrong orders and no valid purchase gain. Keep the 899,616-byte v37 source, distribution and archive unchanged. Release remains on hold.

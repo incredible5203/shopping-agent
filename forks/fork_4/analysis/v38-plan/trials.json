@@ -1,0 +1,92 @@
+{
+  "P": [
+    [
+      "    return len(owners)==1 and owners[0] in self.rejected_variant and self.rejected_variant[owners[0]][1]=={k:v for k,v in row.items() if k!='id'}",
+      "    if len(owners)!=1 or owners[0] not in self.rejected_variant:return False\n    old=self.rejected_variant[owners[0]][1]\n    copy={k:v for k,v in row.items() if k!='id'}\n    if self.price_key=='price' and all(type(x.get('price')) in (int,float) and 0<x['price']<float('inf') for x in (old,copy)):\n      copy['price']=old['price']\n    return old==copy"
+    ]
+  ],
+  "F": [
+    [
+      "    facts=row.get('facts')\n    if (not re.fullmatch(r'[a-z]+(?: [a-z]+)?',want)",
+      "    facts=row.get('facts')\n    extra=set(row)-{'id','name','brand','category','aisle_name','price','stock_ok','about_text','facts'}\n    if (not re.fullmatch(r'[a-z]+(?: [a-z]+)?',want)"
+    ],
+    [
+      "        or set(row)-{'id','name','brand','category','aisle_name','price','stock_ok','about_text','facts'}",
+      "        or len(extra)>1"
+    ],
+    [
+      "    keys=set()\n    for other in self.rows.values():\n      if not isinstance(other,dict) or not isinstance(new:=other.get('facts'),dict):continue",
+      "    keys=set()\n    if extra:\n      k=extra.pop()\n      if not isinstance(row[k],str) or not row[k].strip() or k in facts:return\n      for other in self.rows.values():\n        if isinstance(other,dict) and isinstance(other.get(k),str) and other[k].lower()==want and dict(other,id=i,**{k:row[k]})==row:\n          self.rejected_variant[n]=want,old\n          return\n      return\n    for other in self.rows.values():\n      if not isinstance(other,dict) or not isinstance(new:=other.get('facts'),dict):continue"
+    ]
+  ],
+  "I": [
+    [
+      "or not facts or row.get('category')!=item.name",
+      "or not facts or row.get('category',item.name if len(self.items)==1 else None)!=item.name"
+    ]
+  ],
+  "A": [
+    [
+      "or self.rejected_variant and obs in ({'answer':words},{'response':words})",
+      "or obs in ({'answer':words},{'response':words})"
+    ]
+  ],
+  "X": [
+    [
+      "    return len(owners)==1 and owners[0] in self.rejected_variant and self.rejected_variant[owners[0]][1]=={k:v for k,v in row.items() if k!='id'}",
+      "    return len(owners)==1 and owners[0] in self.rejected_variant"
+    ]
+  ],
+  "S": [
+    [
+      "if not isinstance(row[k],str) or not row[k].strip() or k in facts:return",
+      "if (not isinstance(k,str) or not k.isalpha() or not isinstance(row[k],str) or not row[k].strip()\n          or any(_words(t)==_words(k) for t in facts)\n          or re.search(NOT_PROPERTY+'|'+CATCH_ALL+r'|seller|merchant|price|currency|discount|stock|availability|rating|rank|shipping|delivery|status|promo|fulfil|region|badge|policy|review',_words(k))):return"
+    ]
+  ],
+  "O": [
+    [
+      "if self.price_key=='price' and all(type(x.get('price'))",
+      "if not any(self.options.values()) and self.price_key=='price' and all(type(x.get('price'))"
+    ]
+  ],
+  "J": [
+    [
+      "    if len(owners)!=1 or owners[0] not in self.rejected_variant:return False\n    old=self.rejected_variant[owners[0]][1]",
+      "    if len(owners)!=1 or owners[0] not in self.rejected_variant:return False\n    record=self.rejected_variant[owners[0]]\n    if len(record)>2 and any(self.options.values()):return False\n    old=record[1]"
+    ],
+    [
+      "self.switched_variant(n,item,current,reply)",
+      "self.switched_variant(n,item,current,reply,not self.rejected_variant and delivery and 'reply' not in delivery['observation'])"
+    ],
+    [
+      "def switched_variant(self,n,item,current,reply):",
+      "def switched_variant(self,n,item,current,reply,alternate=False):"
+    ],
+    [
+      "    if len(keys)==1:self.rejected_variant[n]=want,old",
+      "    if len(keys)==1:self.rejected_variant[n]=(want,old,True) if alternate else (want,old)"
+    ]
+  ],
+  "V": [
+    [
+      "          self.rejected_variant[n]=want,old\n          return",
+      "          self.rejected_variant[n]=want,old,True\n          return"
+    ],
+    [
+      "(want,old,True) if alternate else (want,old)",
+      "(want,old,True) if alternate or 'category' not in row else (want,old)"
+    ]
+  ],
+  "T": [
+    [
+      "    reply=reply.removesuffix('.')\n    lead='switch '",
+      "    reply=reply.removesuffix('.').removesuffix('!')\n    lead='switch '"
+    ]
+  ],
+  "Y": [
+    [
+      "self.switched_variant(n,item,current,reply,not self.rejected_variant and delivery and 'reply' not in delivery['observation'])",
+      "self.switched_variant(n,item,current,reply,delivery and 'reply' not in delivery['observation'] and not any(len(r)==2 for r in self.rejected_variant.values()))"
+    ]
+  ]
+}
