@@ -692,3 +692,9 @@ Source `a172d21931dce8af90127adf5e29d803ece992d5` and distribution implement ADC
 ## December 19 · v48 freeze
 
 The [version record](agent_v48.json) pins build `a627e1ec344931050d688c3f2729b686eee47979`. The [second gate](dist/gate-v48.json) passed against 471 peers. SHA-256 `23f3b9471e2357ee55240482690292803001619aed7e08e0afdc5c44a4279ebd` matches source, distribution and archive. No paid evaluation, registration or submission. Release remains on hold.
+
+## December 19 · v49 plan
+
+[Decision and dependencies](update-plan-agent-v49-2026-12-19.md) · [Evidence](analysis/v49-plan/README.md) · [Reproduction](analysis/v49-plan/replay.md) · [Manifest](analysis/v49-plan/out/verified.json)
+
+Select AC for local implementation. It reclaims 528 bytes and checks a specific additional charge before contact. The 540 ordinary tasks retain all 419 correct outcomes. The new wording probes also expose simulator credit lost on unsupported quotes. Reducing the reserve recovers 135 constructed orders and adds 20 unfinished paths in one test. Keep that change separate along with automatic replacement, receipt sequencing and approval scope. The working version remains frozen v48. Hold release.
