@@ -2171,6 +2171,9 @@ class Runtime:
           self.rescue_log=None
           result=None
         if self.finished or self.broke or not self.left() or getattr(self,'hold_exit',False):return result
+      if order and self.consent and getattr(self,'approved_scope',None) and self.approved_scope!=self.approval_scope():
+        self.consent=''
+        return self.blocked('order not verified')
       if order and (self.stale_order==self.cart_lines or self.stopped() or not self.basket_ok() or not self.choice_ready() or self.gate_due('choose')):
         return self.blocked('order not verified')
       if order and getattr(self,'free_delivery',None):
@@ -2203,9 +2206,7 @@ class Runtime:
       text=max(_strings(args),key=len,default='')
       if not text or self.msg_used>=self.msg_limit or self.forbids_message(text) or not self.send_allowed(text):
         return self.blocked('message unavailable')
-      def scope():
-        return self.order_key(),self.version,json.dumps([self.request,self.charges,self.money,[[self.rows.get(i,{}).get(k) for k in (self.stock_key,self.price_key,'name','title','facts','brand','aisle_name','currency')] for i in sorted(self.cart_lines)]],sort_keys=True,default=str)
-      bound=(self.step+1,scope()) if self.cart_lines and self.order_question(text) else None
+      bound=(self.step+1,self.approval_scope()) if self.cart_lines and self.order_question(text) else None
       sent=(self.step+1,self.order_key()) if self.msg_used and self.cart_lines and not any(p['when']=='end' for p in self.process) else None
     at,paused,count=self.clock(),self.env.paused,self.env.count
     self.env.safe_read=name in reads
@@ -2471,7 +2472,7 @@ class Runtime:
         self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)),
             (sent is None or data.get('replayed',False) is False and type(data.get('step')) is int
             and data['step']==self.step and sent==(self.step,self.order_key()))
-            and (bound is None or bound==(self.step,scope())),
+            and (bound is None or bound==(self.step,self.approval_scope())),
             data)
         if self.field_terms() or hasattr(self,'field_review'):
           current=(direct or set(data)=={'step','observation','finished','replayed'} and data.get('replayed') is False
@@ -10267,6 +10268,9 @@ class CartGate:
   def cart_mark(self)->str:
     return _dump(sorted(self.cart_lines.items()))
 
+  def approval_scope(self):
+    return self.order_key(),self.version,json.dumps([self.request,self.charges,self.money,[[int(x) if k==self.price_key and type(x)==float and x.is_integer() else x for k in (self.stock_key,self.price_key,'name','title','facts','brand','aisle_name','currency') for x in [self.rows.get(i,{}).get(k)]] for i in sorted(self.cart_lines)]],sort_keys=True,default=str)
+
   def order_key(self):
     return self.basket_key()+_dump([self.budget,[(i.qty,i.musts,i.told,i.dropped) for i in self.items]])
 
@@ -10855,6 +10859,7 @@ class CartGate:
             self.consent,self.denied_key='',key
             return
           self.consent,self.denied_key=key,''
+          self.approved_scope=self.approval_scope()
           if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and obs==dict(reply=words) and not getattr(self,'_once',False)
               and self.direct_reply(reply)):
             if not direct:

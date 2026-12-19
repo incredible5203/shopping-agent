@@ -617,3 +617,7 @@ The [version record](agent_v43.json) pins build `f320ba2be21e126312bf9b92404dca3
 ## December 19 · v44 plan
 
 The [v44 decision](update-plan-agent-v44-2026-12-19.md) selects NZ for a narrow numeric comparison and purchase-time invalidation of changed approval. On [495 cases](analysis/v44-plan/out/review-NZ.json) it restores 15 valid orders and stops 45 changed orders. [Verification](analysis/v44-plan/out/verified.json) preserves all 146 retained families and both historical observers. The [diagnostic study](analysis/v44-plan/README.md) records the remaining replay, quotation, recovery and budget risks. The [540 ordinary histories](analysis/v44-plan/out/coverage.json) still have 123 unresolved outcomes. The working version remains frozen v43. Hold release.
+
+## December 19 · v44 implementation
+
+[Physical verification](analysis/v44-build/README.md) implements [NZ](update-plan-agent-v44-2026-12-19.md) at 899,907 bytes. Recheck a grant at purchase and normalize whole numeric prices. In 705 independent probes, 15 valid purchases return and 60 changed approvals stop. The historical 417/540 is unchanged. Review [the manifest](analysis/v44-build/out/verified.json) and [the separate stock comparison](analysis/v44-build/out/fresh-source.json) before use. Release remains on hold.
