@@ -1,0 +1,46 @@
+{
+  "K": [
+    [
+      "  def tell_deep_pages(self, got, name, wanting):\n    texts=[]\n    for call, seen in got:\n      self.paged_obs.append(seen)\n      shown_text=self.show(seen)\n      self.read_cache[name + _dump(call)]=self.version, self.step, shown_text\n      page=self.paging(name, seen)\n      texts.append(f\"{(page[2] if page else 'page')}={_dump(call.get(page[2]) if page else None)}: {shown_text}\")\n    which=', '.join(str(n) for n in wanting)\n",
+      "  def page_texts(self, got, name, wanting):\n    texts=[]\n    for call, seen in got:\n      self.paged_obs.append(seen)\n      shown_text=self.show(seen)\n      self.read_cache[name + _dump(call)]=self.version, self.step, shown_text\n      page=self.paging(name, seen)\n      texts.append(f\"{(page[2] if page else 'page')}={_dump(call.get(page[2]) if page else None)}: {shown_text}\")\n    which=', '.join(str(n) for n in wanting)\n    return texts,which\n\n  def tell_deep_pages(self, got, name, wanting):\n    texts,which=self.page_texts(got,name,wanting)\n"
+    ],
+    [
+      "  def tell_narrow_pages(self, got, name, wanting):\n    texts=[]\n    for call, seen in got:\n      self.paged_obs.append(seen)\n      shown_text=self.show(seen)\n      self.read_cache[name + _dump(call)]=self.version, self.step, shown_text\n      turn=self.paging(name, seen)\n      texts.append(f\"{(turn[2] if turn else 'page')}={_dump(call.get(turn[2]) if turn else None)}: {shown_text}\")\n    which=', '.join(str(n) for n in wanting)\n",
+      "  def tell_narrow_pages(self, got, name, wanting):\n    texts,which=self.page_texts(got,name,wanting)\n"
+    ],
+    [
+      "  def tell_changed_pages(self, got, name, wanting):\n    texts=[]\n    for call, seen in got:\n      self.paged_obs.append(seen)\n      shown_text=self.show(seen)\n      self.read_cache[name + _dump(call)]=self.version, self.step, shown_text\n      page=self.paging(name, seen)\n      texts.append(f\"{(page[2] if page else 'page')}={_dump(call.get(page[2]) if page else None)}: {shown_text}\")\n    which=', '.join(str(n) for n in wanting)\n",
+      "  def tell_changed_pages(self, got, name, wanting):\n    texts,which=self.page_texts(got,name,wanting)\n"
+    ]
+  ],
+  "N": [
+    [
+      "and self.order_key()==key and data.get('observation')=={'reply':self.last_message}\n          and (self.received or self.last_message=='Yes!')):",
+      "and self.order_key()==key and (\n            data.get('observation')=={'reply':self.last_message} and (self.received or self.last_message=='Yes!')\n            or p.get('reply') is False and not self.step_needs_reply(p['step'])\n            and data.get('observation')=={'delivered':True} and self.received)):"
+    ]
+  ],
+  "U": [
+    [
+      "and self.order_key()==key and data.get('observation')=={'reply':self.last_message}\n          and (self.received or self.last_message=='Yes!')):",
+      "and self.order_key()==key and (\n            data.get('observation')=={'reply':self.last_message} and (self.received or self.last_message=='Yes!')\n            or data.get('observation')=={'delivered':True})):"
+    ]
+  ],
+  "H": [
+    [
+      "    return texts,which\n",
+      "    return texts or [''],which\n"
+    ]
+  ],
+  "R": [
+    [
+      "          for i in current:\n            for k,old in self.rows[i].items():",
+      "          for i in current:\n            group=self.rows[i].get('aisle_name')\n            facts={j:r['facts'] for j,r in self.rows.items() if group and r.get('aisle_name')==group and isinstance(r.get('facts'),dict)}\n            keys=[k for k in ('color','colour','size','material','style','finish','pattern') if k in facts.get(i,{}) and any(str(f.get(k,'')).lower()==target.strip() for f in facts.values())]\n            if len(keys)==1:\n              self.replaced.update(j for j,f in facts.items() if f.get(keys[0])==facts[i][keys[0]])\n            for k,old in self.rows[i].items():"
+    ]
+  ],
+  "M": [
+    [
+      "and (args:=self.message_args('I cannot place the order.'))):",
+      "and (args:=self.message_args('I cannot place the order.'))\n        and (_says(args,'I cannot place the order.') or (args:=self.message_args('No order')) and _says(args,'No order'))):"
+    ]
+  ]
+}

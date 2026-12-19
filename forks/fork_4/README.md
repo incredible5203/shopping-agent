@@ -497,3 +497,9 @@ The cart check now verifies the real quantity allocation after applying the prev
 ## December 19 · v35 freeze
 
 The [version record](agent_v35.json) pins build `d0a4501b0eb63d8cb69ef49414338aaf9f42dfcb`. The [second gate](dist/gate-v35.json) passed against 448 peers. SHA-256 `ad9fdaa6877e1e587d2d3b4a1b722a3ae32c7a13b38faca643a98fda3497a654` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
+
+## December 19 · v36 decision after the v35 freeze
+
+[Plan and risk review](update-plan-agent-v36-2026-12-19.md) · [Data and limitations](analysis/v36-plan/README.md) · [Verification](analysis/v36-plan/out/verified.json) · [Reproduction](analysis/v36-plan/replay.md)
+
+The next implementation should share the existing page formatter, check the exact outgoing decline text after schema shaping and accept delivery evidence only for an informational duty. The disposable candidate removes 140 truncated sends in 330 contract probes. It retains all 16 previously complete endings, repairs 16 and adds 16. Twelve old terminal actions with just “I” remain open on too-short fields. Keep the v35 freeze and hold release. The evidence supports no new purchase permission. A separate nested-field veto failed when the shopper changed back.
