@@ -893,8 +893,8 @@ target=v.c.FORK/'agent_v34.py'
 assert not any(f.exists() for f in (gate,target,target.with_suffix('.json')))
 with patch.multiple(prior,HERE=stage,PIN=pin,actual=actual,fingerprint=controls29.stable_peer):
     prior.run()
-report=stage/'out/build.json'
-data=v.c.read(report)
+gate_file=stage/'out/build.json'
+data=v.c.read(gate_file)
 assert data['ok'] and data['artifact_sha256']==pin and data['artifact']=='forks/fork_4/dist/agent.py'
 assert data['compared']>=audit('gate')['compared']
 for path in (*files.values(),b/'out/verified.json',b/'replay.md',b/'README.md'):
@@ -904,7 +904,7 @@ exec(block('VERIFY','v34-build'))
 check=verify()
 assert json.loads(json.dumps(check))==audit('verified') and check['identity']['sha256']==pin and check['release']=='hold'
 assert not any(f.exists() for f in (gate,target,target.with_suffix('.json')))
-with gate.open('xb') as f:f.write(report.read_bytes())
+with gate.open('xb') as f:f.write(gate_file.read_bytes())
 args=SimpleNamespace(json=gate,version=34,label='Verify corroborated changes on fresh item reads and respect explicit secondary holds before ordering')
 prior.builder.freeze(data,args)
 assert target.read_bytes()==files['source'].read_bytes()
