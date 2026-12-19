@@ -2,6 +2,10 @@
 
 **Frozen at [v22](agent_v22.py) on 2026-12-19.** [Record](agent_v22.json) · [Verification](analysis/v22/README.md) · No paid evaluation or submission for v22. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V23 decision after the v22 freeze](update-plan-agent-v23-Codex-2026-12-19.md)** · [Tests and limits](analysis/v23-plan/README.md) · [Function map](analysis/v23-plan/methods.csv) · [5,060 case comparisons](analysis/v23-plan/coverage.csv) · [480 deadline comparisons](analysis/v23-plan/deadline.csv) · [Verification](analysis/v23-plan/summary.json)
+
+The next implementation will separate cart writes from search, recognize one proven replacement, check approval and stale offers through the deadline, and interpret a price condition in US cents. The in-memory proposal recovers 24 one-time swaps. On the deadline grid it prevents 78 wrong orders while losing 46 compliant purchases with indistinguishable adverse twins. A separate dishonest-receipt stress pair still leads to two wrong payments. V22 remains frozen.
+
 **[V22 decision after the v21 freeze](update-plan-agent-v22-Codex-2026-12-19.md)** · [Tests and limitations](analysis/v22-plan/README.md) · [3,822 comparisons by format](analysis/v22-plan/coverage.csv) · [1,298 customer outcomes](analysis/v22-plan/answers.csv) · [Candidate retention](analysis/v22-plan/discovery.csv) · [Verification](analysis/v22-plan/summary.json)
 
 V22 covers search evidence, cross-shelf product matching, lookup charges and expired reservations, price conditions and one-step retries. In scripted controls 41 wrong product payments become refusals. The 498 reader cases show a separate cost of obeying a lookup prohibition. Eighteen orders previously bought after a paid lookup are missed, while 12 legitimate orders are recovered.

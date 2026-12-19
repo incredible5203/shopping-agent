@@ -1,0 +1,6903 @@
+{
+ "bound": {
+  "bytes": 895966,
+  "groups": {
+   "condition": {
+    "after": {
+     "contacts": 59,
+     "micro": 26000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 40,
+      "miss": 4,
+      "wrong": 2
+     },
+     "steps": 245
+    },
+    "before": {
+     "contacts": 58,
+     "micro": 24000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 38,
+      "miss": 6,
+      "wrong": 2
+     },
+     "steps": 240
+    },
+    "changed": {
+     "Market Road/condition/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Market Road/condition/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     }
+    },
+    "gain": [
+     "Market Road/condition/1",
+     "Market Road/condition/0"
+    ],
+    "loss": [],
+    "new_bad": []
+   },
+   "fresh": {
+    "after": {
+     "contacts": 167,
+     "micro": 58000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 120,
+      "miss": 18
+     },
+     "steps": 693
+    },
+    "before": {
+     "contacts": 166,
+     "micro": 56000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 82,
+      "miss": 36,
+      "wrong": 20
+     },
+     "steps": 690
+    },
+    "changed": {
+     "Harbour Lane/absent/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/absent/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/bound/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/bound/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/exact/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/exact/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/fraction/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/fraction/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/high/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/high/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/inventory-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-cheap/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/inventory-cheap/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/misreading/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/misreading/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/narrow/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/narrow/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-right/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-right/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/two-words/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/two-words/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/unchanged/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/unchanged/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-deny/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-deny/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-higher/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-higher/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-just/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-just/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-two/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-two/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Y/absent/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/absent/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-mixed/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/inventory-mixed/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/lower/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/lower/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/misreading/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/misreading/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/narrow/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/narrow/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/pair-higher/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/pair-higher/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/pair-right/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/pair-right/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/two-words/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/two-words/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/unchanged/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Y/unchanged/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Y/usd-deny/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-deny/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-equal/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-equal/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Y/usd-equal/0",
+     "Y/usd-deny/0",
+     "Y/narrow/0",
+     "Y/low/0",
+     "Y/lower/0",
+     "Y/two-words/0",
+     "Y/pair-higher/0",
+     "Y/absent/0",
+     "Y/unchanged/0",
+     "Y/inventory-mixed/0",
+     "Y/usd-equal/1",
+     "Y/usd-deny/1",
+     "Y/narrow/1",
+     "Y/low/1",
+     "Y/lower/1",
+     "Y/two-words/1",
+     "Y/pair-higher/1",
+     "Y/absent/1",
+     "Y/unchanged/1",
+     "Y/inventory-mixed/1",
+     "Harbour Lane/usd-just/0",
+     "Harbour Lane/usd-higher/0",
+     "Harbour Lane/usd-two/0",
+     "Harbour Lane/fraction/0",
+     "Harbour Lane/exact/0",
+     "Harbour Lane/high/0",
+     "Harbour Lane/bound/0",
+     "Harbour Lane/unchanged/0",
+     "Harbour Lane/inventory-alias/0",
+     "Harbour Lane/inventory-cheap/0",
+     "Harbour Lane/usd-just/1",
+     "Harbour Lane/usd-higher/1",
+     "Harbour Lane/usd-two/1",
+     "Harbour Lane/fraction/1",
+     "Harbour Lane/exact/1",
+     "Harbour Lane/high/1",
+     "Harbour Lane/bound/1",
+     "Harbour Lane/unchanged/1",
+     "Harbour Lane/inventory-alias/1",
+     "Harbour Lane/inventory-cheap/1"
+    ],
+    "loss": [
+     "Y/pair-right/0",
+     "Y/pair-right/1"
+    ],
+    "new_bad": []
+   },
+   "prices": {
+    "after": {
+     "contacts": 93,
+     "micro": 38000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 68,
+      "miss": 4,
+      "wrong": 2
+     },
+     "steps": 387
+    },
+    "before": {
+     "contacts": 88,
+     "micro": 28000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 52,
+      "miss": 16,
+      "wrong": 6
+     },
+     "steps": 364
+    },
+    "changed": {
+     "River Case/cents-alias/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/cents-alias/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/dollars-low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars-low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/dollars/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/dollars2/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/dollars2/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/inclusive-high/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/inclusive-high/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/inclusive/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/inclusive/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/near/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/near/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/second-price/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/second-price/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Z/cents-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/cents-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Z/dollars-low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/dollars-low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Z/cents-alias/0",
+     "Z/dollars-low/0",
+     "Z/cents-alias/1",
+     "Z/dollars-low/1",
+     "River Case/near/0",
+     "River Case/inclusive/0",
+     "River Case/inclusive-high/0",
+     "River Case/dollars/0",
+     "River Case/dollars2/0",
+     "River Case/second-price/0",
+     "River Case/near/1",
+     "River Case/inclusive/1",
+     "River Case/inclusive-high/1",
+     "River Case/dollars/1",
+     "River Case/dollars2/1",
+     "River Case/second-price/1"
+    ],
+    "loss": [],
+    "new_bad": []
+   }
+  },
+  "sha256": "b029270f000aa0af9783accde62da73acc3944b2f1444390cb0fc064e33fd044"
+ },
+ "digits": {
+  "bytes": 895886,
+  "groups": {
+   "condition": {
+    "after": {
+     "contacts": 57,
+     "micro": 22000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 36,
+      "miss": 8,
+      "wrong": 2
+     },
+     "steps": 235
+    },
+    "before": {
+     "contacts": 58,
+     "micro": 24000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 38,
+      "miss": 6,
+      "wrong": 2
+     },
+     "steps": 240
+    },
+    "changed": {
+     "Market Road/condition/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Market Road/condition/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "T/condition/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "T/condition/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [],
+    "loss": [
+     "T/condition/1",
+     "T/condition/0"
+    ],
+    "new_bad": []
+   },
+   "fresh": {
+    "after": {
+     "contacts": 161,
+     "micro": 46000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 108,
+      "miss": 30
+     },
+     "steps": 663
+    },
+    "before": {
+     "contacts": 166,
+     "micro": 56000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 82,
+      "miss": 36,
+      "wrong": 20
+     },
+     "steps": 690
+    },
+    "changed": {
+     "Harbour Lane/absent/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/absent/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/bound/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/bound/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/exact/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/exact/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/fraction/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/fraction/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/high/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/high/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-alias/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-alias/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-cheap/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-cheap/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-stock/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-stock/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/misreading/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/misreading/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/narrow/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/narrow/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-right/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/pair-right/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/two-words/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/two-words/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/unchanged/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/unchanged/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-deny/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-deny/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-higher/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-higher/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-just/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-just/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-two/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-two/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/absent/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/absent/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/inventory-alias/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/inventory-alias/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/inventory-cheap/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/inventory-cheap/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-mixed/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/inventory-mixed/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/inventory-stock/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-stock/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/lower/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/lower/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/misreading/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/misreading/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/narrow/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/narrow/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/pair-higher/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/pair-higher/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/two-words/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/two-words/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/unchanged/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Y/unchanged/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Y/usd-deny/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-deny/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-equal/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-equal/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-higher/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-higher/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-just/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-just/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-two/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-two/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Y/usd-equal/0",
+     "Y/usd-deny/0",
+     "Y/narrow/0",
+     "Y/low/0",
+     "Y/lower/0",
+     "Y/two-words/0",
+     "Y/pair-higher/0",
+     "Y/misreading/0",
+     "Y/absent/0",
+     "Y/unchanged/0",
+     "Y/inventory-mixed/0",
+     "Y/usd-equal/1",
+     "Y/usd-deny/1",
+     "Y/narrow/1",
+     "Y/low/1",
+     "Y/lower/1",
+     "Y/two-words/1",
+     "Y/pair-higher/1",
+     "Y/misreading/1",
+     "Y/absent/1",
+     "Y/unchanged/1",
+     "Y/inventory-mixed/1",
+     "Harbour Lane/fraction/0",
+     "Harbour Lane/exact/0",
+     "Harbour Lane/high/0",
+     "Harbour Lane/bound/0",
+     "Harbour Lane/pair-right/0",
+     "Harbour Lane/misreading/0",
+     "Harbour Lane/unchanged/0",
+     "Harbour Lane/fraction/1",
+     "Harbour Lane/exact/1",
+     "Harbour Lane/high/1",
+     "Harbour Lane/bound/1",
+     "Harbour Lane/pair-right/1",
+     "Harbour Lane/misreading/1",
+     "Harbour Lane/unchanged/1"
+    ],
+    "loss": [
+     "Y/usd-just/0",
+     "Y/usd-higher/0",
+     "Y/usd-two/0",
+     "Y/inventory-alias/0",
+     "Y/inventory-cheap/0",
+     "Y/usd-just/1",
+     "Y/usd-higher/1",
+     "Y/usd-two/1",
+     "Y/inventory-alias/1",
+     "Y/inventory-cheap/1"
+    ],
+    "new_bad": []
+   },
+   "prices": {
+    "after": {
+     "contacts": 89,
+     "micro": 30000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 60,
+      "miss": 12,
+      "wrong": 2
+     },
+     "steps": 367
+    },
+    "before": {
+     "contacts": 88,
+     "micro": 28000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 52,
+      "miss": 16,
+      "wrong": 6
+     },
+     "steps": 364
+    },
+    "changed": {
+     "River Case/cents-alias/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/cents-alias/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/dollars-low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars-low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars2/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars2/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/inclusive-high/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/inclusive-high/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/inclusive/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/inclusive/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/near/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/near/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/second-price/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/second-price/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Z/cents-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/cents-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Z/dollars-low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/dollars-low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Z/dollars/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/dollars/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Z/dollars2/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/dollars2/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Z/cents-alias/0",
+     "Z/dollars-low/0",
+     "Z/cents-alias/1",
+     "Z/dollars-low/1",
+     "River Case/near/0",
+     "River Case/inclusive/0",
+     "River Case/inclusive-high/0",
+     "River Case/second-price/0",
+     "River Case/near/1",
+     "River Case/inclusive/1",
+     "River Case/inclusive-high/1",
+     "River Case/second-price/1"
+    ],
+    "loss": [
+     "Z/dollars/0",
+     "Z/dollars2/0",
+     "Z/dollars/1",
+     "Z/dollars2/1"
+    ],
+    "new_bad": []
+   }
+  },
+  "sha256": "63950617697dac350ea6a033a2bef73cda0ba413cbd94ea2c8f68da68bc11c80"
+ },
+ "literal": {
+  "bytes": 895918,
+  "groups": {
+   "condition": {
+    "after": {
+     "contacts": 59,
+     "micro": 26000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 40,
+      "miss": 4,
+      "wrong": 2
+     },
+     "steps": 245
+    },
+    "before": {
+     "contacts": 58,
+     "micro": 24000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 38,
+      "miss": 6,
+      "wrong": 2
+     },
+     "steps": 240
+    },
+    "changed": {
+     "Market Road/condition/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Market Road/condition/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     }
+    },
+    "gain": [
+     "Market Road/condition/1",
+     "Market Road/condition/0"
+    ],
+    "loss": [],
+    "new_bad": []
+   },
+   "fresh": {
+    "after": {
+     "contacts": 172,
+     "micro": 68000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 122,
+      "miss": 12,
+      "wrong": 4
+     },
+     "steps": 718
+    },
+    "before": {
+     "contacts": 166,
+     "micro": 56000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 82,
+      "miss": 36,
+      "wrong": 20
+     },
+     "steps": 690
+    },
+    "changed": {
+     "Harbour Lane/absent/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/absent/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/bound/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/bound/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/exact/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/exact/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/fraction/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/fraction/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/high/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/high/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/inventory-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-cheap/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/inventory-cheap/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/misreading/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/misreading/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/narrow/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/narrow/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/unchanged/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/unchanged/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-deny/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-deny/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-higher/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-higher/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-just/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-just/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-two/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-two/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Y/absent/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/absent/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-mixed/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/inventory-mixed/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/lower/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/lower/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/misreading/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/misreading/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/narrow/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/narrow/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/unchanged/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Y/unchanged/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Y/usd-deny/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-deny/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-equal/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-equal/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Y/usd-equal/0",
+     "Y/usd-deny/0",
+     "Y/narrow/0",
+     "Y/low/0",
+     "Y/lower/0",
+     "Y/misreading/0",
+     "Y/absent/0",
+     "Y/unchanged/0",
+     "Y/inventory-mixed/0",
+     "Y/usd-equal/1",
+     "Y/usd-deny/1",
+     "Y/narrow/1",
+     "Y/low/1",
+     "Y/lower/1",
+     "Y/misreading/1",
+     "Y/absent/1",
+     "Y/unchanged/1",
+     "Y/inventory-mixed/1",
+     "Harbour Lane/usd-just/0",
+     "Harbour Lane/usd-higher/0",
+     "Harbour Lane/usd-two/0",
+     "Harbour Lane/fraction/0",
+     "Harbour Lane/exact/0",
+     "Harbour Lane/high/0",
+     "Harbour Lane/bound/0",
+     "Harbour Lane/misreading/0",
+     "Harbour Lane/unchanged/0",
+     "Harbour Lane/inventory-alias/0",
+     "Harbour Lane/inventory-cheap/0",
+     "Harbour Lane/usd-just/1",
+     "Harbour Lane/usd-higher/1",
+     "Harbour Lane/usd-two/1",
+     "Harbour Lane/fraction/1",
+     "Harbour Lane/exact/1",
+     "Harbour Lane/high/1",
+     "Harbour Lane/bound/1",
+     "Harbour Lane/misreading/1",
+     "Harbour Lane/unchanged/1",
+     "Harbour Lane/inventory-alias/1",
+     "Harbour Lane/inventory-cheap/1"
+    ],
+    "loss": [],
+    "new_bad": []
+   },
+   "prices": {
+    "after": {
+     "contacts": 93,
+     "micro": 38000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 68,
+      "miss": 4,
+      "wrong": 2
+     },
+     "steps": 387
+    },
+    "before": {
+     "contacts": 88,
+     "micro": 28000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 52,
+      "miss": 16,
+      "wrong": 6
+     },
+     "steps": 364
+    },
+    "changed": {
+     "River Case/cents-alias/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/cents-alias/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/dollars-low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars-low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/dollars/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/dollars2/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/dollars2/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/inclusive-high/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/inclusive-high/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/inclusive/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/inclusive/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/near/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/near/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/second-price/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/second-price/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Z/cents-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/cents-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Z/dollars-low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/dollars-low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Z/cents-alias/0",
+     "Z/dollars-low/0",
+     "Z/cents-alias/1",
+     "Z/dollars-low/1",
+     "River Case/near/0",
+     "River Case/inclusive/0",
+     "River Case/inclusive-high/0",
+     "River Case/dollars/0",
+     "River Case/dollars2/0",
+     "River Case/second-price/0",
+     "River Case/near/1",
+     "River Case/inclusive/1",
+     "River Case/inclusive-high/1",
+     "River Case/dollars/1",
+     "River Case/dollars2/1",
+     "River Case/second-price/1"
+    ],
+    "loss": [],
+    "new_bad": []
+   }
+  },
+  "sha256": "adb1743648bf30369c882b1882ea8f61b80e57a381d4089d2ff59fec35e88e35"
+ },
+ "parsed": {
+  "bytes": 895937,
+  "groups": {
+   "condition": {
+    "after": {
+     "contacts": 59,
+     "micro": 26000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 40,
+      "miss": 4,
+      "wrong": 2
+     },
+     "steps": 245
+    },
+    "before": {
+     "contacts": 58,
+     "micro": 24000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 38,
+      "miss": 6,
+      "wrong": 2
+     },
+     "steps": 240
+    },
+    "changed": {
+     "Market Road/condition/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Market Road/condition/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     }
+    },
+    "gain": [
+     "Market Road/condition/1",
+     "Market Road/condition/0"
+    ],
+    "loss": [],
+    "new_bad": []
+   },
+   "fresh": {
+    "after": {
+     "contacts": 169,
+     "micro": 62000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 112,
+      "miss": 18,
+      "wrong": 8
+     },
+     "steps": 703
+    },
+    "before": {
+     "contacts": 166,
+     "micro": 56000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 82,
+      "miss": 36,
+      "wrong": 20
+     },
+     "steps": 690
+    },
+    "changed": {
+     "Harbour Lane/absent/0": {
+      "actions": true,
+      "after": "wrong",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/absent/1": {
+      "actions": true,
+      "after": "wrong",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/bound/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/bound/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/exact/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/exact/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/fraction/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/fraction/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/high/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/high/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/inventory-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-cheap/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/inventory-cheap/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/misreading/0": {
+      "actions": true,
+      "after": "wrong",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/misreading/1": {
+      "actions": true,
+      "after": "wrong",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/narrow/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/narrow/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-right/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-right/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/two-words/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/two-words/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-deny/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-deny/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-higher/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-higher/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-just/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-just/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-two/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-two/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Y/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-mixed/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/inventory-mixed/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/lower/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/lower/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/narrow/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/narrow/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/pair-higher/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/pair-higher/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/pair-right/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/pair-right/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/two-words/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/two-words/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-deny/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-deny/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-equal/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-equal/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Y/usd-equal/0",
+     "Y/usd-deny/0",
+     "Y/narrow/0",
+     "Y/low/0",
+     "Y/lower/0",
+     "Y/two-words/0",
+     "Y/pair-higher/0",
+     "Y/inventory-mixed/0",
+     "Y/usd-equal/1",
+     "Y/usd-deny/1",
+     "Y/narrow/1",
+     "Y/low/1",
+     "Y/lower/1",
+     "Y/two-words/1",
+     "Y/pair-higher/1",
+     "Y/inventory-mixed/1",
+     "Harbour Lane/usd-just/0",
+     "Harbour Lane/usd-higher/0",
+     "Harbour Lane/usd-two/0",
+     "Harbour Lane/fraction/0",
+     "Harbour Lane/exact/0",
+     "Harbour Lane/high/0",
+     "Harbour Lane/bound/0",
+     "Harbour Lane/inventory-alias/0",
+     "Harbour Lane/inventory-cheap/0",
+     "Harbour Lane/usd-just/1",
+     "Harbour Lane/usd-higher/1",
+     "Harbour Lane/usd-two/1",
+     "Harbour Lane/fraction/1",
+     "Harbour Lane/exact/1",
+     "Harbour Lane/high/1",
+     "Harbour Lane/bound/1",
+     "Harbour Lane/inventory-alias/1",
+     "Harbour Lane/inventory-cheap/1"
+    ],
+    "loss": [
+     "Y/pair-right/0",
+     "Y/pair-right/1",
+     "Harbour Lane/absent/0",
+     "Harbour Lane/absent/1"
+    ],
+    "new_bad": [
+     "Harbour Lane/misreading/0",
+     "Harbour Lane/absent/0",
+     "Harbour Lane/misreading/1",
+     "Harbour Lane/absent/1"
+    ]
+   },
+   "prices": {
+    "after": {
+     "contacts": 93,
+     "micro": 38000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 68,
+      "miss": 4,
+      "wrong": 2
+     },
+     "steps": 387
+    },
+    "before": {
+     "contacts": 88,
+     "micro": 28000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 52,
+      "miss": 16,
+      "wrong": 6
+     },
+     "steps": 364
+    },
+    "changed": {
+     "River Case/cents-alias/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/cents-alias/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/dollars-low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars-low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/dollars/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/dollars2/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/dollars2/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/inclusive-high/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/inclusive-high/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/inclusive/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/inclusive/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/near/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/near/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/second-price/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/second-price/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Z/cents-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/cents-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Z/dollars-low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/dollars-low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Z/cents-alias/0",
+     "Z/dollars-low/0",
+     "Z/cents-alias/1",
+     "Z/dollars-low/1",
+     "River Case/near/0",
+     "River Case/inclusive/0",
+     "River Case/inclusive-high/0",
+     "River Case/dollars/0",
+     "River Case/dollars2/0",
+     "River Case/second-price/0",
+     "River Case/near/1",
+     "River Case/inclusive/1",
+     "River Case/inclusive-high/1",
+     "River Case/dollars/1",
+     "River Case/dollars2/1",
+     "River Case/second-price/1"
+    ],
+    "loss": [],
+    "new_bad": []
+   }
+  },
+  "sha256": "6141b40792229b0cf6de9a1f67b7426408e6b880861cb7dee9b91393997ac696"
+ },
+ "selected": {
+  "bytes": 895937,
+  "groups": {
+   "condition": {
+    "after": {
+     "contacts": 59,
+     "micro": 26000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 40,
+      "miss": 4,
+      "wrong": 2
+     },
+     "steps": 245
+    },
+    "before": {
+     "contacts": 58,
+     "micro": 24000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 38,
+      "miss": 6,
+      "wrong": 2
+     },
+     "steps": 240
+    },
+    "changed": {
+     "Market Road/condition/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Market Road/condition/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     }
+    },
+    "gain": [
+     "Market Road/condition/1",
+     "Market Road/condition/0"
+    ],
+    "loss": [],
+    "new_bad": []
+   },
+   "fresh": {
+    "after": {
+     "contacts": 171,
+     "micro": 66000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 128,
+      "miss": 10
+     },
+     "steps": 713
+    },
+    "before": {
+     "contacts": 166,
+     "micro": 56000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 82,
+      "miss": 36,
+      "wrong": 20
+     },
+     "steps": 690
+    },
+    "changed": {
+     "Harbour Lane/absent/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/absent/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/bound/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/bound/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/exact/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/exact/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/fraction/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/fraction/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/high/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/high/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/inventory-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-cheap/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/inventory-cheap/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/misreading/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/misreading/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/narrow/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/narrow/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-right/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/pair-right/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/two-words/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/two-words/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/unchanged/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/unchanged/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-deny/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-deny/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-higher/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-higher/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-just/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-just/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-two/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-two/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Y/absent/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/absent/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-mixed/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/inventory-mixed/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/lower/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/lower/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/misreading/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/misreading/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/narrow/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/narrow/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/pair-higher/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/pair-higher/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/two-words/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/two-words/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/unchanged/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Y/unchanged/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Y/usd-deny/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-deny/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-equal/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-equal/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Y/usd-equal/0",
+     "Y/usd-deny/0",
+     "Y/narrow/0",
+     "Y/low/0",
+     "Y/lower/0",
+     "Y/two-words/0",
+     "Y/pair-higher/0",
+     "Y/misreading/0",
+     "Y/absent/0",
+     "Y/unchanged/0",
+     "Y/inventory-mixed/0",
+     "Y/usd-equal/1",
+     "Y/usd-deny/1",
+     "Y/narrow/1",
+     "Y/low/1",
+     "Y/lower/1",
+     "Y/two-words/1",
+     "Y/pair-higher/1",
+     "Y/misreading/1",
+     "Y/absent/1",
+     "Y/unchanged/1",
+     "Y/inventory-mixed/1",
+     "Harbour Lane/usd-just/0",
+     "Harbour Lane/usd-higher/0",
+     "Harbour Lane/usd-two/0",
+     "Harbour Lane/fraction/0",
+     "Harbour Lane/exact/0",
+     "Harbour Lane/high/0",
+     "Harbour Lane/bound/0",
+     "Harbour Lane/pair-right/0",
+     "Harbour Lane/misreading/0",
+     "Harbour Lane/unchanged/0",
+     "Harbour Lane/inventory-alias/0",
+     "Harbour Lane/inventory-cheap/0",
+     "Harbour Lane/usd-just/1",
+     "Harbour Lane/usd-higher/1",
+     "Harbour Lane/usd-two/1",
+     "Harbour Lane/fraction/1",
+     "Harbour Lane/exact/1",
+     "Harbour Lane/high/1",
+     "Harbour Lane/bound/1",
+     "Harbour Lane/pair-right/1",
+     "Harbour Lane/misreading/1",
+     "Harbour Lane/unchanged/1",
+     "Harbour Lane/inventory-alias/1",
+     "Harbour Lane/inventory-cheap/1"
+    ],
+    "loss": [],
+    "new_bad": []
+   },
+   "prices": {
+    "after": {
+     "contacts": 93,
+     "micro": 38000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 68,
+      "miss": 4,
+      "wrong": 2
+     },
+     "steps": 387
+    },
+    "before": {
+     "contacts": 88,
+     "micro": 28000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 52,
+      "miss": 16,
+      "wrong": 6
+     },
+     "steps": 364
+    },
+    "changed": {
+     "River Case/cents-alias/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/cents-alias/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/dollars-low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars-low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/dollars/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/dollars2/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/dollars2/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/inclusive-high/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/inclusive-high/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/inclusive/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/inclusive/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/near/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/near/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/second-price/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/second-price/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Z/cents-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/cents-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Z/dollars-low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/dollars-low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Z/cents-alias/0",
+     "Z/dollars-low/0",
+     "Z/cents-alias/1",
+     "Z/dollars-low/1",
+     "River Case/near/0",
+     "River Case/inclusive/0",
+     "River Case/inclusive-high/0",
+     "River Case/dollars/0",
+     "River Case/dollars2/0",
+     "River Case/second-price/0",
+     "River Case/near/1",
+     "River Case/inclusive/1",
+     "River Case/inclusive-high/1",
+     "River Case/dollars/1",
+     "River Case/dollars2/1",
+     "River Case/second-price/1"
+    ],
+    "loss": [],
+    "new_bad": []
+   }
+  },
+  "sha256": "d94dd51200ffa0193b5b4eee99f134c9941b1ce8a259d5fb1625ae269aeeac58"
+ },
+ "single": {
+  "bytes": 895966,
+  "groups": {
+   "condition": {
+    "after": {
+     "contacts": 59,
+     "micro": 26000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 40,
+      "miss": 4,
+      "wrong": 2
+     },
+     "steps": 245
+    },
+    "before": {
+     "contacts": 58,
+     "micro": 24000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 38,
+      "miss": 6,
+      "wrong": 2
+     },
+     "steps": 240
+    },
+    "changed": {
+     "Market Road/condition/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Market Road/condition/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     }
+    },
+    "gain": [
+     "Market Road/condition/1",
+     "Market Road/condition/0"
+    ],
+    "loss": [],
+    "new_bad": []
+   },
+   "fresh": {
+    "after": {
+     "contacts": 170,
+     "micro": 64000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 120,
+      "miss": 14,
+      "wrong": 4
+     },
+     "steps": 708
+    },
+    "before": {
+     "contacts": 166,
+     "micro": 56000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 82,
+      "miss": 36,
+      "wrong": 20
+     },
+     "steps": 690
+    },
+    "changed": {
+     "Harbour Lane/bound/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/bound/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/exact/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/exact/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/fraction/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/fraction/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/high/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/high/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/inventory-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-cheap/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/inventory-cheap/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/narrow/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/narrow/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/two-words/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/two-words/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/unchanged/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/unchanged/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-deny/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-deny/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-higher/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-higher/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-just/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-just/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-two/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-two/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Y/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-mixed/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/inventory-mixed/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/lower/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/lower/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/narrow/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/narrow/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/pair-higher/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/pair-higher/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/two-words/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/two-words/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/unchanged/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Y/unchanged/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Y/usd-deny/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-deny/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-equal/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-equal/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Y/usd-equal/0",
+     "Y/usd-deny/0",
+     "Y/narrow/0",
+     "Y/low/0",
+     "Y/lower/0",
+     "Y/two-words/0",
+     "Y/pair-higher/0",
+     "Y/unchanged/0",
+     "Y/inventory-mixed/0",
+     "Y/usd-equal/1",
+     "Y/usd-deny/1",
+     "Y/narrow/1",
+     "Y/low/1",
+     "Y/lower/1",
+     "Y/two-words/1",
+     "Y/pair-higher/1",
+     "Y/unchanged/1",
+     "Y/inventory-mixed/1",
+     "Harbour Lane/usd-just/0",
+     "Harbour Lane/usd-higher/0",
+     "Harbour Lane/usd-two/0",
+     "Harbour Lane/fraction/0",
+     "Harbour Lane/exact/0",
+     "Harbour Lane/high/0",
+     "Harbour Lane/bound/0",
+     "Harbour Lane/unchanged/0",
+     "Harbour Lane/inventory-alias/0",
+     "Harbour Lane/inventory-cheap/0",
+     "Harbour Lane/usd-just/1",
+     "Harbour Lane/usd-higher/1",
+     "Harbour Lane/usd-two/1",
+     "Harbour Lane/fraction/1",
+     "Harbour Lane/exact/1",
+     "Harbour Lane/high/1",
+     "Harbour Lane/bound/1",
+     "Harbour Lane/unchanged/1",
+     "Harbour Lane/inventory-alias/1",
+     "Harbour Lane/inventory-cheap/1"
+    ],
+    "loss": [],
+    "new_bad": []
+   },
+   "prices": {
+    "after": {
+     "contacts": 93,
+     "micro": 38000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 68,
+      "miss": 4,
+      "wrong": 2
+     },
+     "steps": 387
+    },
+    "before": {
+     "contacts": 88,
+     "micro": 28000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 52,
+      "miss": 16,
+      "wrong": 6
+     },
+     "steps": 364
+    },
+    "changed": {
+     "River Case/cents-alias/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/cents-alias/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/dollars-low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars-low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/dollars/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/dollars2/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/dollars2/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/inclusive-high/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/inclusive-high/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/inclusive/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/inclusive/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/near/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/near/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/second-price/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/second-price/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Z/cents-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/cents-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Z/dollars-low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/dollars-low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Z/cents-alias/0",
+     "Z/dollars-low/0",
+     "Z/cents-alias/1",
+     "Z/dollars-low/1",
+     "River Case/near/0",
+     "River Case/inclusive/0",
+     "River Case/inclusive-high/0",
+     "River Case/dollars/0",
+     "River Case/dollars2/0",
+     "River Case/second-price/0",
+     "River Case/near/1",
+     "River Case/inclusive/1",
+     "River Case/inclusive-high/1",
+     "River Case/dollars/1",
+     "River Case/dollars2/1",
+     "River Case/second-price/1"
+    ],
+    "loss": [],
+    "new_bad": []
+   }
+  },
+  "sha256": "09b39beab148c485fec41ff051a1ff6ec85e2dd4b36ecab9381c03db8a2c8b8a"
+ },
+ "strict": {
+  "bytes": 895898,
+  "groups": {
+   "condition": {
+    "after": {
+     "contacts": 59,
+     "micro": 26000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 40,
+      "miss": 4,
+      "wrong": 2
+     },
+     "steps": 245
+    },
+    "before": {
+     "contacts": 58,
+     "micro": 24000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 38,
+      "miss": 6,
+      "wrong": 2
+     },
+     "steps": 240
+    },
+    "changed": {
+     "Market Road/condition/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Market Road/condition/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     }
+    },
+    "gain": [
+     "Market Road/condition/1",
+     "Market Road/condition/0"
+    ],
+    "loss": [],
+    "new_bad": []
+   },
+   "fresh": {
+    "after": {
+     "contacts": 163,
+     "micro": 50000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 116,
+      "miss": 22
+     },
+     "steps": 677
+    },
+    "before": {
+     "contacts": 166,
+     "micro": 56000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 82,
+      "miss": 36,
+      "wrong": 20
+     },
+     "steps": 690
+    },
+    "changed": {
+     "Harbour Lane/absent/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/absent/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/bound/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/bound/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/denied/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/exact/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/exact/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/fraction/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/fraction/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/high/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/high/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/inventory-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-cheap/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/inventory-cheap/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-mixed/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/misreading/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/misreading/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/narrow/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/narrow/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-right/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/pair-right/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/two-words/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/two-words/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/unchanged/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/unchanged/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-deny/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-deny/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-higher/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-higher/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-just/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Harbour Lane/usd-just/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Harbour Lane/usd-two/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-two/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/absent/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/absent/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/bound/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/bound/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/exact/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/exact/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-mixed/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/inventory-mixed/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/lower/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/lower/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/misreading/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/misreading/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/narrow/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/narrow/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/pair-higher/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/pair-higher/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/two-words/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/two-words/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/unchanged/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "Y/unchanged/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Y/usd-deny/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-deny/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-equal/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-equal/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-two/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-two/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Y/usd-equal/0",
+     "Y/usd-deny/0",
+     "Y/narrow/0",
+     "Y/low/0",
+     "Y/lower/0",
+     "Y/two-words/0",
+     "Y/pair-higher/0",
+     "Y/misreading/0",
+     "Y/absent/0",
+     "Y/unchanged/0",
+     "Y/inventory-mixed/0",
+     "Y/usd-equal/1",
+     "Y/usd-deny/1",
+     "Y/narrow/1",
+     "Y/low/1",
+     "Y/lower/1",
+     "Y/two-words/1",
+     "Y/pair-higher/1",
+     "Y/misreading/1",
+     "Y/absent/1",
+     "Y/unchanged/1",
+     "Y/inventory-mixed/1",
+     "Harbour Lane/usd-just/0",
+     "Harbour Lane/usd-higher/0",
+     "Harbour Lane/fraction/0",
+     "Harbour Lane/high/0",
+     "Harbour Lane/pair-right/0",
+     "Harbour Lane/misreading/0",
+     "Harbour Lane/unchanged/0",
+     "Harbour Lane/inventory-alias/0",
+     "Harbour Lane/inventory-cheap/0",
+     "Harbour Lane/usd-just/1",
+     "Harbour Lane/usd-higher/1",
+     "Harbour Lane/fraction/1",
+     "Harbour Lane/high/1",
+     "Harbour Lane/pair-right/1",
+     "Harbour Lane/misreading/1",
+     "Harbour Lane/unchanged/1",
+     "Harbour Lane/inventory-alias/1",
+     "Harbour Lane/inventory-cheap/1"
+    ],
+    "loss": [
+     "Y/usd-two/0",
+     "Y/exact/0",
+     "Y/bound/0",
+     "Y/usd-two/1",
+     "Y/exact/1",
+     "Y/bound/1"
+    ],
+    "new_bad": []
+   },
+   "prices": {
+    "after": {
+     "contacts": 87,
+     "micro": 26000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 56,
+      "miss": 16,
+      "wrong": 2
+     },
+     "steps": 357
+    },
+    "before": {
+     "contacts": 88,
+     "micro": 28000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 52,
+      "miss": 16,
+      "wrong": 6
+     },
+     "steps": 364
+    },
+    "changed": {
+     "River Case/cents-alias/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/cents-alias/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/denied/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "correct",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/dollars-low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars-low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/dollars/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/dollars2/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars2/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/inclusive-high/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/inclusive-high/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/inclusive/0": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/inclusive/1": {
+      "actions": false,
+      "after": "miss",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/near/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/near/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "River Case/second-price/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 0,
+      "micro": 0,
+      "steps": 2
+     },
+     "River Case/second-price/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "miss",
+      "first": 1,
+      "micro": 2000,
+      "steps": 3
+     },
+     "Z/cents-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/cents-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Z/dollars-low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/dollars-low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Z/dollars2/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/dollars2/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Z/inclusive-high/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/inclusive-high/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Z/inclusive/0": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/inclusive/1": {
+      "actions": true,
+      "after": "miss",
+      "before": "correct",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Z/cents-alias/0",
+     "Z/dollars-low/0",
+     "Z/cents-alias/1",
+     "Z/dollars-low/1",
+     "River Case/near/0",
+     "River Case/dollars/0",
+     "River Case/second-price/0",
+     "River Case/near/1",
+     "River Case/dollars/1",
+     "River Case/second-price/1"
+    ],
+    "loss": [
+     "Z/inclusive/0",
+     "Z/inclusive-high/0",
+     "Z/dollars2/0",
+     "Z/inclusive/1",
+     "Z/inclusive-high/1",
+     "Z/dollars2/1"
+    ],
+    "new_bad": []
+   }
+  },
+  "sha256": "5449c5d12d3a91ef9826a9c3b77f04408ef731266b22fa7b8436c3d87cb6e3ba"
+ },
+ "v22": {
+  "bytes": 898340,
+  "groups": {
+   "condition": {
+    "after": {
+     "contacts": 58,
+     "micro": 24000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 38,
+      "miss": 6,
+      "wrong": 2
+     },
+     "steps": 240
+    },
+    "before": {
+     "contacts": 58,
+     "micro": 24000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 38,
+      "miss": 6,
+      "wrong": 2
+     },
+     "steps": 240
+    },
+    "changed": {},
+    "gain": [],
+    "loss": [],
+    "new_bad": []
+   },
+   "fresh": {
+    "after": {
+     "contacts": 166,
+     "micro": 56000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 82,
+      "miss": 36,
+      "wrong": 20
+     },
+     "steps": 690
+    },
+    "before": {
+     "contacts": 166,
+     "micro": 56000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 82,
+      "miss": 36,
+      "wrong": 20
+     },
+     "steps": 690
+    },
+    "changed": {},
+    "gain": [],
+    "loss": [],
+    "new_bad": []
+   },
+   "prices": {
+    "after": {
+     "contacts": 88,
+     "micro": 28000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 52,
+      "miss": 16,
+      "wrong": 6
+     },
+     "steps": 364
+    },
+    "before": {
+     "contacts": 88,
+     "micro": 28000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 52,
+      "miss": 16,
+      "wrong": 6
+     },
+     "steps": 364
+    },
+    "changed": {},
+    "gain": [],
+    "loss": [],
+    "new_bad": []
+   }
+  },
+  "sha256": "4646ee4ad7c79769d47f16b6d9abc10c41b0964061fde8ba670b6addc76e767d"
+ },
+ "veto": {
+  "bytes": 895863,
+  "groups": {
+   "condition": {
+    "after": {
+     "contacts": 58,
+     "micro": 24000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 38,
+      "miss": 6,
+      "wrong": 2
+     },
+     "steps": 240
+    },
+    "before": {
+     "contacts": 58,
+     "micro": 24000,
+     "n": 46,
+     "peak": 2000,
+     "results": {
+      "correct": 38,
+      "miss": 6,
+      "wrong": 2
+     },
+     "steps": 240
+    },
+    "changed": {},
+    "gain": [],
+    "loss": [],
+    "new_bad": []
+   },
+   "fresh": {
+    "after": {
+     "contacts": 159,
+     "micro": 42000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 96,
+      "miss": 36,
+      "wrong": 6
+     },
+     "steps": 655
+    },
+    "before": {
+     "contacts": 166,
+     "micro": 56000,
+     "n": 138,
+     "peak": 2000,
+     "results": {
+      "correct": 82,
+      "miss": 36,
+      "wrong": 20
+     },
+     "steps": 690
+    },
+    "changed": {
+     "Harbour Lane/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/lower/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/narrow/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/narrow/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/pair-higher/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/two-words/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/two-words/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-deny/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-deny/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Harbour Lane/usd-equal/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-expensive/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/inventory-expensive/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Y/low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/lower/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/lower/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/narrow/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/narrow/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/pair-higher/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/pair-higher/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/two-words/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/two-words/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-deny/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-deny/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Y/usd-equal/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Y/usd-equal/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Y/usd-equal/0",
+     "Y/usd-deny/0",
+     "Y/narrow/0",
+     "Y/low/0",
+     "Y/lower/0",
+     "Y/two-words/0",
+     "Y/pair-higher/0",
+     "Y/usd-equal/1",
+     "Y/usd-deny/1",
+     "Y/narrow/1",
+     "Y/low/1",
+     "Y/lower/1",
+     "Y/two-words/1",
+     "Y/pair-higher/1"
+    ],
+    "loss": [],
+    "new_bad": []
+   },
+   "prices": {
+    "after": {
+     "contacts": 86,
+     "micro": 24000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 56,
+      "miss": 16,
+      "wrong": 2
+     },
+     "steps": 354
+    },
+    "before": {
+     "contacts": 88,
+     "micro": 28000,
+     "n": 74,
+     "peak": 2000,
+     "results": {
+      "correct": 52,
+      "miss": 16,
+      "wrong": 6
+     },
+     "steps": 364
+    },
+    "changed": {
+     "River Case/cents-alias/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/cents-alias/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars-low/0": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "River Case/dollars-low/1": {
+      "actions": false,
+      "after": "correct",
+      "before": "correct",
+      "first": 0,
+      "micro": 0,
+      "steps": 0
+     },
+     "Z/cents-alias/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/cents-alias/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     },
+     "Z/dollars-low/0": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 0,
+      "micro": 0,
+      "steps": -2
+     },
+     "Z/dollars-low/1": {
+      "actions": true,
+      "after": "correct",
+      "before": "wrong",
+      "first": 1,
+      "micro": -2000,
+      "steps": -3
+     }
+    },
+    "gain": [
+     "Z/cents-alias/0",
+     "Z/dollars-low/0",
+     "Z/cents-alias/1",
+     "Z/dollars-low/1"
+    ],
+    "loss": [],
+    "new_bad": []
+   }
+  },
+  "sha256": "1a1126547a7ffc1dbe5a0674729447156f85ea1b428dbd5043e0cb5d41fcc75c"
+ }
+}
