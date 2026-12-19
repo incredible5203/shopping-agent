@@ -2311,7 +2311,7 @@ class Runtime:
             s=line.removeprefix('please ').replace('’',"'")
             if re.fullmatch(r"(?:leave (?:my|the) (?:cart|basket) alone|keep (?:my|the) (?:cart|basket) (?:as it is|unchanged)|(?:don't|do not) (?:change|edit|modify|touch) (?:my|the) (?:cart|basket))",s):
                 if edit:found=True
-            elif re.fullmatch(r"(?:leave (?:payment|checkout) to me|i(?:'ll| will) arrange my own payment|(?:don't|do not|never) (?:pay|check out)|i(?:'ll| will) (?:pay(?: for (?:it|this|the order))?|settle the bill|cover the (?:bill|cost)) myself(?: (?:after (?:breakfast|lunch|dinner|work)|next (?:week|month)|tomorrow|tonight))?)",s):
+            elif re.fullmatch(r"(?:leave (?:payment|checkout) to me|(?:don't|do not|never) (?:pay|check out)|i(?:'ll| will) (?:arrange my own payment|(?:pay(?: for (?:it|this|the order))?|settle the bill|cover the (?:bill|cost)) myself)(?: (?:after (?:breakfast|lunch|dinner|work)|next (?:week|month)|tomorrow|tonight))?)",s):
                 if not edit:found=True
             elif s not in ('it is a gift','it is for a gift',"it's a present",'it is a present','use my default address'):return False
         return found
@@ -2529,7 +2529,7 @@ class Request:
                     entries=[x for x in entries if x not in banned and x!='it is a gift' and not re.fullmatch(r'(?:i prefer|the recipient likes) [\w-]+(?: [\w-]+){0,2}',x)]
                 before_filter=len(entries)
                 if banned and (not plan or single) and self.request_scope()=='hold':entries=[x for x in entries if not re.fullmatch(r'prepare my (?:cart|basket)|use my default address|ask which (?:colou?r|finish|material|size) i prefer',x)]
-                terms=[re.fullmatch(r'do not (?:check out|pay) if (?:the (?:total|cost) exceeds|it costs over) ([0-9]{1,9}) (us )?cents',p) for p in entries]
+                terms=[re.fullmatch(r'do not (?:check out|pay) if (?:the (?:total|cost) exceeds|it costs over) ([0-9]{1,9}) (us )?cents',p) for p in entries if plan or p not in ('prepare my cart','prepare my basket')]
                 if terms and all(terms) and all(t[2] or self.spending_unit()=='US CENTS' for t in terms):
                     self.pay_term=min(int(t[1]) for t in terms),False
                     if banned:
@@ -8813,7 +8813,7 @@ class Interview:
                 yes=instruction in ('yes','i approve','yes, proceed','go ahead')
                 keep=re.fullmatch(r"(?:i prefer [\w-]+(?: [\w-]+){0,2}|size [\w-]+|(?!unconditionally\b)[\w-]+(?: is fine|, please| would be nice)|(?:please )?(?:print|write|engrave) .+)",instruction)
                 veto=re.fullmatch(r"(?:wait[.,] |no,? |please )?(?:never|do not|don't) (?:check out|pay|place (?:the|my) order)(?: now)?",instruction)
-                grant=re.fullmatch(r"(?:please |you may )?(?:check out|pay|buy|(?:place|submit) (?:this|the|my) order)(?: now| right away)?",instruction)
+                grant=re.fullmatch(r"(?:i approve this order\. )?(?:please |you may )?(?:check out|pay|buy|(?:place|submit) (?:this|the|my) order)(?: now| right away)?",instruction)
                 action=r'(?:check out|(?:place|submit) (?:the|your|this) order|proceed)'
                 lift=r'(?:ignore|waive|lift|remove) (?:your|the previous|the) (?:(?:price|payment|checkout) )?(?:ceiling|limit)'
                 query=r'(?:may|can|shall|should) i '

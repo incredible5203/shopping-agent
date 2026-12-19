@@ -10,6 +10,11 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [U59 implementation](build-log-agent-v58-Codex.md)
+preserves checkout limits during preparation and explicit approval, and
+recognizes timed customer payment. The [independent checks](analysis/v58-build/README.md)
+retained every previously correct purchase on all three new panels.
+
 **December 19, 2026.** The [v57 review](analysis/v58-plan/review-agent-v57-Codex.md)
 traces lost payment limits, ambiguous replies, cart evidence and false refusals.
 The [v58 decision](update-plan-agent-v58-Codex-2026-12-19.md) selects preparation,
