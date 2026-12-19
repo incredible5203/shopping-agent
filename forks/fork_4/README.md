@@ -713,3 +713,9 @@ The [version record](agent_v49.json) pins build `2c30c53d37b610c62069302fecd0816
 [Decision, causes and safeguards](update-plan-agent-v50-2026-12-19.md) · [Evidence and reproduction](analysis/v50-plan/README.md) · [Manifest](analysis/v50-plan/out/verified.json)
 
 Select F for local implementation. Positive padded or fractional rates and three additional named surcharges share the existing question check. The 540 historical tasks remain unchanged. The controlled panel withholds 120 simulator-credited purchases on unsupported statements. Keep replay identity, structured customer replies and prior removal recovery separate. The two recovery gains come with 15 new unfinished cases under missing receipt steps. Keep v49 frozen and release on hold.
+
+## December 19 · v50 implementation
+
+[Implementation and verification](analysis/v50-build/README.md) · [Reproduction](analysis/v50-build/replay.md) · [Manifest](analysis/v50-build/out/verified.json)
+
+Apply F in CartGate.send_allowed. Source and distribution match the planned 899,375 bytes. Historical results stay at 419 of 540. The new panel stops 315 unsupported questions, including 210 purchases that previously earned simulator credit. Forty-five contradictory replies still need work. First public gate passed against 474 peers. Hold release.

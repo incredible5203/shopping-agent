@@ -10304,7 +10304,7 @@ class CartGate:
   def send_allowed(self,text):
     if self.cart_lines and re.search(r'\bUS cents\b',self.request,re.I) and self.permission(text):
       for m in re.finditer(r'\b(?:(?:basket|cart|order)\s+(?:totals|comes to)|(?:total|final amount)(?: is| of|:| will be)?|(?:^|(?<=\. ))(?:the amount due is(?: now)?|you will pay)(?= [\d+,. -]{1,41} [a-z ]{1,10}\. May I place this order\?$))\s+(?:about )?([+-]?[0-9][0-9.,+/\s-]{0,40}(?:(?:to|for) [0-9]{1,12})?)\s*(US cents?\b|¢|(?:EUR|GBP|CAD|JPY|AUD)\b)',text,re.I):
-        if (not self.charges and text[:m.start()].lower() in('','the ') and re.fullmatch(r'\.\s+(?:(?:shipping|delivery|service fee|tax) (?:costs?|adds?|of|is) [1-9]\d* US cents?(?: applies)?|add (?:[1-9]\d* US cents? for (?:shipping|delivery|handling)|(?:[1-9]\d*(?:\.\d+)?|0\.(?=\d*[1-9])\d+)(?: percent| ?%) tax|a handling surcharge))\.\s+May I (?:place this order|check out|proceed)\?',text[m.end():],re.I)):return False
+        if (not self.charges and text[:m.start()].lower() in('','the ') and re.fullmatch(r'\.\s+(?:(?:shipping|delivery|service fee|tax) (?:costs?|adds?|of|is) [1-9]\d* US cents?(?: applies)?|add (?:[1-9]\d* US cents? for (?:shipping|delivery|handling)|(?:0*[1-9]\d*(?:\.\d+)?|0*\.(?=\d*[1-9])\d+)(?: percent| ?%) tax|a (?:handling|delivery|service|shipping) surcharge))\.\s+May I (?:place this order|check out|proceed)\?',text[m.end():],re.I)):return False
         amount=m[1].strip()
         if (not re.fullmatch(r'\+?(?:[0-9]{1,12}|[0-9]{1,3}(?P<sep>[ ,])[0-9]{3}(?:(?P=sep)[0-9]{3}){0,2})(?:\.0+)?',amount)
         or int(re.sub('[, ]','',amount.split('.')[0]))!=self.cart_total() or m[2]!='¢' and not m[2].lower().startswith('us ')
