@@ -2531,7 +2531,16 @@ class Runtime:
           self.delivery_step=data['step'] if (set(data)=={'step','observation','finished','replayed'} and data['replayed'] is False
                   and data['finished'] is False and type(data['step']) is int) else None
         if (name in reads and name in (r.get('open'),r.get('offer'),r.get('compare'))
-            and data.get('replayed',False) is False):self.field_details(data.get('observation'))
+            and data.get('replayed',False) is False):
+          obs=data.get('observation')
+          refresh=(name==r.get('open') and not self.field_terms() and getattr(self,'field_guard',None)
+                   and self.field_review.get(self.field_guard[0],(None,None))[1] and set(data)=={'step','observation','finished','replayed'}
+                   and data['replayed'] is False and data['finished'] is False and type(data['step']) is int
+                   and len(self.step_rows)>1 and type(self.step_rows[-2][0]) is int
+                   and self.step_rows[-2][0]+1==data['step']==self.step and self.env.count==count+1
+                   and isinstance(args,dict) and isinstance(obs,dict) and isinstance(obs.get(self.id_key),str)
+                   and list(args.values())==[obs[self.id_key]] and obs[self.id_key] in self.named_rows)
+          self.field_details(obs,refresh=refresh)
         data['observation']=self.unspelled(name, data.get('observation'))
         if name==buy and order and not data.get('finished'):
           o=data['observation']
@@ -11326,14 +11335,15 @@ class CartLines:
         return
     terms.clear()
 
-  def field_details(self,obs,opening=False):
-    terms=self.field_terms()
+  def field_details(self,obs,opening=False,refresh=False):
+    terms=self.field_review if refresh else self.field_terms()
     if not terms:return
     if not isinstance(obs,(list,dict)) or isinstance(obs,dict) and (obs.get('error') or obs.get('truncated') or obs.get('ok') is False):return
     for ident,row in self.records_in(obs):
       cats=[v.strip().casefold() if isinstance(v,str) else None for k,v in row.items() if isinstance(k,str) and _words(k) in ('aisle','aisle name','category','category name','product category','shelf')]
       if None in cats:continue
       partial=not cats
+      if refresh and (partial or set(cats)!={self.field_guard[0]}):continue
       if partial:
         prior=self.named_rows.get(ident)
         if not prior or prior[0] not in terms:continue
@@ -11349,7 +11359,7 @@ class CartLines:
       if not values and (not blocks or partial):continue
       if values==[None]:values=[]
       if len(values)>1 or values and not isinstance(values[0],str):
-        if partial:continue
+        if partial or refresh:continue
         self.named_rows.pop(ident,None)
         continue
       self.named_rows[ident]=(cat,values[0].strip().casefold() if values else None)
