@@ -10846,11 +10846,14 @@ class CartGate:
       if total is not None and self.quote_matches(text,True):
         self.told_key=key
       if self.order_question(text):
-        part=lambda z:z[0] if isinstance(z,list) and (len(z)==1 or len(z)==2 and z[0]==z[1]) else next(iter(z.values())) if isinstance(z,dict) and len(z)==1 and next(iter(z)) in('reply','answer','response','value') else z
-        if (not hasattr(self,'confirming_key') and isinstance(obs,dict) and any(k in('value','reply','answer','response') and isinstance(v,str)
+        def parts(z,n=3):
+          if n and(isinstance(z,list) and 0<len(z)<=2 or isinstance(z,dict) and 0<len(z)<=2 and set(z)<={'reply','answer','response','value'}):
+            return [v for i in (z if isinstance(z,list) else z.values()) for v in parts(i,n-1)]
+          return [z]
+        if (not hasattr(self,'confirming_key') and isinstance(obs,dict) and any(k in('value','reply','answer','response') and all(isinstance(v,str)
         and (current and words in obs.values() if v is not x else not self.gate_due('end')) and v.strip().casefold()!=words.strip().casefold()
         and (v is not x and re.fullmatch(cancel_text,v.strip().replace("’","'"),re.I) or re.fullmatch(r"\s*(?:i (?:revoke|withdraw|rescind|take back) my (?:approval|permission|consent|authori[sz]ation)|(?:on second thought,? |actually,? )?(?:please )?(?:wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|wait until my (?:spouse|partner) (?:calls|replies|confirms|approves|signs off)|(?:wait|hold off) until i (?:give (?:you )?the go[ -]ahead|approve|confirm|reply(?: to this request)?|respond|have (?:confirmed|approved|replied|reviewed (?:the|my) (?:price|total|amount)))|(?:do not|don['’]t) (?:submit|place) (?:this|the|my) order yet|suspend (?:the|my|this) (?:purchase|order|transaction) until i (?:can )?(?:check|verify|review) my (?:balance|budget)|(?:put (?:my|this|the) purchase on hold|hold (?:my|this|the) (?:purchase|order) until i (?:reply|confirm)))|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*",v,re.I))
-        for k,x in obs.items() for v in [part(part(part(x)))])):
+        for v in parts(x)) for k,x in obs.items())):
           self.consent,self.denied_key='',key
           return
         if (current and(not hasattr(self,'confirming_key') or self.confirming_key==key and text=='May I place this order?'
