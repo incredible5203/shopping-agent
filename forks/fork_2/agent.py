@@ -8940,6 +8940,7 @@ class Interview:
                 if (re.search(r'\b(?:wait|hold on|not yet|not now|let me think)\b',held,re.I)
                         and not re.search(r"\b(?:no|never|stop|cancel|instead|change|don.?t|do not|not (?!(?:yet|now)\b))\b",held,re.I)):
                     self.deferred_orders.setdefault(key,(self.step,approval,held[:300]))
+            elif direct and instruction in ('thanks','thank you','noted','thank you very much') and not self.mandate and not active and self.msg_used==self.msg_limit and self.inactive_notice() and re.search(r'\bi (?:must|need to|have to) sign off\b',re.sub(r'"[^"]*"|“[^”]*”|‘[^’]*’|\B\'[^\']*\'\B',' ',brief)) and instruction not in brief:self.held_call='Payment refused'
             elif self.total_agrees(text,approval[1]):
                 spoken_reply=answer.get('reply',words) if isinstance(answer,dict) else words
                 spoken_reply=spoken_reply if isinstance(spoken_reply,str) else words
@@ -11452,6 +11453,7 @@ class CartGate:
         said.append(f'Q: {text}\nA: {reply}')
         self.log({'kind':'code_gate','stage':stage,'text':text[:200],'reply':reply[:200],'unsent':unsent})
         held='(the approval message did not arrive)' if unsent else self.reply_holds(reply)
+        if stage=='order' and not held and self.held_call=='Payment refused':return False,done
         if any(p.get('reply',True) for p in due) and held:
             if stage=='order':
                 self.refused_baskets[self.basket_sig()]=held[:300]

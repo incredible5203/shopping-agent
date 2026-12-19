@@ -10,6 +10,11 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v63 implementation](build-log-agent-v63-Codex.md)
+requires personal sign-off in a narrow final reply path. The
+[independent gift shop](analysis/v63-build/README.md) exposed a quotation
+regression and verified the revised predicate.
+
 **December 19, 2026.** The [v62 review](analysis/v63-plan/review-agent-v62-Codex.md)
 traces mistaken consent, stale disclosures and interrupted cart edits.
 The [v63 decision](update-plan-agent-v63-Codex-2026-12-19.md) pairs a narrow
