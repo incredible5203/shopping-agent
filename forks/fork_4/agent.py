@@ -2203,6 +2203,9 @@ class Runtime:
       text=max(_strings(args),key=len,default='')
       if not text or self.msg_used>=self.msg_limit or self.forbids_message(text) or not self.send_allowed(text):
         return self.blocked('message unavailable')
+      def scope():
+        return self.order_key(),self.version,json.dumps([self.request,self.charges,self.money,[[self.rows.get(i,{}).get(k) for k in (self.stock_key,self.price_key,'name','title','facts','brand','aisle_name','currency')] for i in sorted(self.cart_lines)]],sort_keys=True,default=str)
+      bound=(self.step+1,scope()) if self.cart_lines and self.order_question(text) else None
       sent=(self.step+1,self.order_key()) if self.msg_used and self.cart_lines and not any(p['when']=='end' for p in self.process) else None
     at,paused,count=self.clock(),self.env.paused,self.env.count
     self.env.safe_read=name in reads
@@ -2466,8 +2469,9 @@ class Runtime:
             self.env.grouped and self.step>self.env.count and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0)))):
           self.confirming_key=None
         self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)),
-            sent is None or data.get('replayed',False) is False and type(data.get('step')) is int
-            and data['step']==self.step and sent==(self.step,self.order_key()),
+            (sent is None or data.get('replayed',False) is False and type(data.get('step')) is int
+            and data['step']==self.step and sent==(self.step,self.order_key()))
+            and (bound is None or bound==(self.step,scope())),
             data)
         if self.field_terms() or hasattr(self,'field_review'):
           current=(direct or set(data)=={'step','observation','finished','replayed'} and data.get('replayed') is False
