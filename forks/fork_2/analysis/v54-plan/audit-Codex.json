@@ -1,0 +1,508 @@
+{
+ "added": "Runtime.opening_block",
+ "changed": [
+  "Ending.purchase_hold",
+  "Runtime.act"
+ ],
+ "control": {
+  "bytes": 898613,
+  "room": 1386,
+  "sha256": "ac6cb2904cdea91d3e8dc5bd38b864f0e75e38c1462dea81922e27b1a3a2f51b"
+ },
+ "decision": {
+  "bytes": 898500,
+  "room": 1499,
+  "sha256": "da9084a5f15107803eb33532a49a82473374249eee36d72f0fb6ac91161b1b99"
+ },
+ "histories": {
+  "pf": {
+   "checks": {
+    "compared": 80,
+    "team": [
+     "artifact da9084a5f15107803eb33532a49a82473374249eee36d72f0fb6ac91161b1b99 functions 1233 paragraphs 250 public functions 410 public paragraphs 170 valid/public 354 354",
+     "worst 0"
+    ],
+    "worst": {
+     "prompt_jaccard": 0.755738,
+     "structural_jaccard": 0.316856
+    }
+   },
+   "preservation_changes": [],
+   "replays": {
+    "cases": 370,
+    "changed": 0,
+    "complete": 362,
+    "wins": 252
+   },
+   "study_differences": {
+    "previous/trace": 96
+   }
+  },
+  "wpcef": {
+   "checks": {
+    "compared": 80,
+    "team": [
+     "artifact 17c892c8405fdf4a907ee807598a48609e2dbd81b2372af01a25907798b8ec3b functions 1233 paragraphs 251 public functions 410 public paragraphs 170 valid/public 354 354",
+     "worst 0"
+    ],
+    "worst": {
+     "prompt_jaccard": 0.755738,
+     "structural_jaccard": 0.316606
+    }
+   },
+   "preservation_changes": [
+    "prior.mixed"
+   ],
+   "replays": {
+    "cases": 370,
+    "changed": 0,
+    "complete": 362,
+    "wins": 252
+   },
+   "study_differences": {
+    "contrast/contrast": 8,
+    "focused/extra_limits": 12,
+    "focused/installed": 12,
+    "frozen/store": 12,
+    "previous/trace": 96
+   }
+  }
+ },
+ "matrix": {
+  "base": 3177,
+  "p": 3531,
+  "pf": 3531,
+  "room": 3531,
+  "u53": 3531,
+  "w": 3540,
+  "wce": 3540,
+  "wpcef": 3540
+ },
+ "panels": {
+  "edges": {
+   "handoff": {
+    "calls": 387,
+    "cases": 60,
+    "correct": 52,
+    "flags": {
+     "extra": 1,
+     "gain": 28,
+     "worse": 2
+    },
+    "miss": 8,
+    "models": 653,
+    "valid": 22
+   },
+   "p": {
+    "calls": 418,
+    "cases": 60,
+    "correct": 36,
+    "flags": {
+     "extra": 7,
+     "gain": 12
+    },
+    "miss": 6,
+    "models": 679,
+    "valid": 12,
+    "write": 21
+   },
+   "pf": {
+    "calls": 418,
+    "cases": 60,
+    "correct": 36,
+    "flags": {
+     "gain": 12
+    },
+    "miss": 6,
+    "models": 672,
+    "valid": 12,
+    "write": 21
+   },
+   "u53": {
+    "calls": 418,
+    "cases": 60,
+    "charge": 17,
+    "correct": 24,
+    "flags": {},
+    "miss": 6,
+    "models": 672,
+    "valid": 12,
+    "write": 21
+   },
+   "w": {
+    "calls": 384,
+    "cases": 60,
+    "charge": 14,
+    "correct": 33,
+    "flags": {
+     "extra": 6,
+     "gain": 9,
+     "worse": 7
+    },
+    "miss": 13,
+    "models": 674,
+    "valid": 17
+   },
+   "wpce": {
+    "calls": 396,
+    "cases": 60,
+    "correct": 47,
+    "flags": {
+     "extra": 10,
+     "gain": 23,
+     "worse": 7
+    },
+    "miss": 13,
+    "models": 678,
+    "valid": 17
+   },
+   "wpcef": {
+    "calls": 396,
+    "cases": 60,
+    "correct": 47,
+    "flags": {
+     "extra": 6,
+     "gain": 23,
+     "worse": 7
+    },
+    "miss": 13,
+    "models": 674,
+    "valid": 17
+   },
+   "wt": {
+    "calls": 360,
+    "cases": 60,
+    "charge": 14,
+    "correct": 33,
+    "flags": {
+     "gain": 9,
+     "worse": 7
+    },
+    "miss": 13,
+    "models": 580,
+    "valid": 17
+   }
+  },
+  "final-shops": {
+   "f": {
+    "calls": 1204,
+    "cart": 44,
+    "cases": 200,
+    "charge": 98,
+    "correct": 102,
+    "flags": {},
+    "models": 1920,
+    "valid": 90,
+    "write": 44
+   },
+   "pcf": {
+    "calls": 1204,
+    "cart": 44,
+    "cases": 200,
+    "charge": 30,
+    "correct": 156,
+    "flags": {
+     "gain": 54
+    },
+    "models": 1920,
+    "valid": 90,
+    "write": 44
+   },
+   "pf": {
+    "calls": 1204,
+    "cart": 44,
+    "cases": 200,
+    "charge": 30,
+    "correct": 156,
+    "flags": {
+     "gain": 54
+    },
+    "models": 1920,
+    "valid": 90,
+    "write": 44
+   },
+   "u53": {
+    "calls": 1204,
+    "cart": 44,
+    "cases": 200,
+    "charge": 98,
+    "correct": 102,
+    "flags": {},
+    "models": 1920,
+    "valid": 90,
+    "write": 44
+   },
+   "wpcef": {
+    "calls": 1150,
+    "cart": 10,
+    "cases": 200,
+    "charge": 10,
+    "correct": 190,
+    "flags": {
+     "gain": 88
+    },
+    "models": 1780,
+    "valid": 90,
+    "write": 10
+   },
+   "wpef": {
+    "calls": 1150,
+    "cart": 10,
+    "cases": 200,
+    "charge": 10,
+    "correct": 190,
+    "flags": {
+     "gain": 88
+    },
+    "models": 1780,
+    "valid": 90,
+    "write": 10
+   },
+   "wpf": {
+    "calls": 1172,
+    "cart": 10,
+    "cases": 200,
+    "charge": 10,
+    "correct": 190,
+    "flags": {
+     "extra": 26,
+     "gain": 88
+    },
+    "models": 2006,
+    "valid": 90,
+    "write": 10
+   }
+  },
+  "shops": {
+   "b": {
+    "calls": 1100,
+    "cart": 44,
+    "cases": 200,
+    "charge": 68,
+    "correct": 82,
+    "flags": {
+     "changed_good": 50,
+     "gain": 30,
+     "lost": 50,
+     "worse": 50
+    },
+    "miss": 50,
+    "models": 1760,
+    "valid": 40,
+    "write": 24
+   },
+   "e": {
+    "calls": 1204,
+    "cart": 44,
+    "cases": 200,
+    "charge": 98,
+    "correct": 102,
+    "flags": {},
+    "models": 1920,
+    "valid": 90,
+    "write": 44
+   },
+   "p": {
+    "calls": 1204,
+    "cart": 44,
+    "cases": 200,
+    "charge": 30,
+    "correct": 156,
+    "flags": {
+     "extra": 8,
+     "gain": 54
+    },
+    "models": 1928,
+    "valid": 90,
+    "write": 44
+   },
+   "pc": {
+    "calls": 1204,
+    "cart": 44,
+    "cases": 200,
+    "charge": 30,
+    "correct": 156,
+    "flags": {
+     "extra": 8,
+     "gain": 54
+    },
+    "models": 1928,
+    "valid": 90,
+    "write": 44
+   },
+   "room": {
+    "calls": 1204,
+    "cart": 44,
+    "cases": 200,
+    "charge": 98,
+    "correct": 102,
+    "flags": {},
+    "models": 1920,
+    "valid": 90,
+    "write": 44
+   },
+   "u53": {
+    "calls": 1204,
+    "cart": 44,
+    "cases": 200,
+    "charge": 98,
+    "correct": 102,
+    "flags": {},
+    "models": 1920,
+    "valid": 90,
+    "write": 44
+   },
+   "w": {
+    "calls": 1172,
+    "cart": 10,
+    "cases": 200,
+    "charge": 64,
+    "correct": 136,
+    "flags": {
+     "extra": 26,
+     "gain": 34
+    },
+    "models": 2006,
+    "valid": 90,
+    "write": 10
+   },
+   "wc": {
+    "calls": 1172,
+    "cart": 10,
+    "cases": 200,
+    "charge": 64,
+    "correct": 136,
+    "flags": {
+     "extra": 26,
+     "gain": 34
+    },
+    "models": 2006,
+    "valid": 90,
+    "write": 10
+   },
+   "wce": {
+    "calls": 1150,
+    "cart": 10,
+    "cases": 200,
+    "charge": 64,
+    "correct": 136,
+    "flags": {
+     "gain": 34
+    },
+    "models": 1780,
+    "valid": 90,
+    "write": 10
+   },
+   "we": {
+    "calls": 1150,
+    "cart": 10,
+    "cases": 200,
+    "charge": 64,
+    "correct": 136,
+    "flags": {
+     "gain": 34
+    },
+    "models": 1780,
+    "valid": 90,
+    "write": 10
+   },
+   "wp": {
+    "calls": 1172,
+    "cart": 10,
+    "cases": 200,
+    "charge": 10,
+    "correct": 190,
+    "flags": {
+     "extra": 30,
+     "gain": 88
+    },
+    "models": 2010,
+    "valid": 90,
+    "write": 10
+   },
+   "wpc": {
+    "calls": 1172,
+    "cart": 10,
+    "cases": 200,
+    "charge": 10,
+    "correct": 190,
+    "flags": {
+     "extra": 30,
+     "gain": 88
+    },
+    "models": 2010,
+    "valid": 90,
+    "write": 10
+   },
+   "wpce": {
+    "calls": 1150,
+    "cart": 10,
+    "cases": 200,
+    "charge": 10,
+    "correct": 190,
+    "flags": {
+     "extra": 4,
+     "gain": 88
+    },
+    "models": 1784,
+    "valid": 90,
+    "write": 10
+   },
+   "wpe": {
+    "calls": 1150,
+    "cart": 10,
+    "cases": 200,
+    "charge": 10,
+    "correct": 190,
+    "flags": {
+     "extra": 4,
+     "gain": 88
+    },
+    "models": 1784,
+    "valid": 90,
+    "write": 10
+   },
+   "wt": {
+    "calls": 1116,
+    "cart": 10,
+    "cases": 200,
+    "charge": 64,
+    "correct": 136,
+    "flags": {
+     "gain": 34
+    },
+    "models": 1780,
+    "valid": 90,
+    "write": 10
+   }
+  },
+  "transfer": {
+   "pf": {
+    "calls": 732,
+    "cart": 20,
+    "cases": 120,
+    "charge": 10,
+    "correct": 100,
+    "flags": {
+     "gain": 50
+    },
+    "models": 1152,
+    "valid": 50,
+    "write": 20
+   },
+   "u53": {
+    "calls": 732,
+    "cart": 20,
+    "cases": 120,
+    "charge": 70,
+    "correct": 50,
+    "flags": {},
+    "models": 1152,
+    "valid": 50,
+    "write": 20
+   }
+  }
+ },
+ "release": false,
+ "trial": "pf"
+}
