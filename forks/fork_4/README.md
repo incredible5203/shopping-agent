@@ -630,3 +630,9 @@ The [version record](agent_v44.json) pins build `0fee00cd7f119ab47c411b4209dd986
 ## December 19 · v45 plan
 
 The [v45 decision](update-plan-agent-v45-2026-12-19.md) selects AIKFJ in disposable trials. Protect listing identity and the new price-question path, and withhold a narrow class of unsupported fee statements. [Evidence](analysis/v45-plan/README.md) preserves the failed alternatives, 123 unresolved histories and the first-edit comparison. All production files remain frozen at v44. Release stays on hold.
+
+## December 19 · v45 implementation
+
+[Implementation and verification](analysis/v45-build/README.md) · [Replay](analysis/v45-build/replay.md) · [Evidence](analysis/v45-build/out/verified.json)
+
+The two physical paths reproduce AIKFJ at 899,927 bytes. Each passes the 191 jobs. Ordinary observation remains at 329 correct orders and 88 justified refusals in 540. The new 1,005-case panel recovers 90 correct purchases and blocks 75 previously issued purchases involving changed identity or unsupported charges. Other basket delivery and amount statements remain open. No submission or paid requests.
