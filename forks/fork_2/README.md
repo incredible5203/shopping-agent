@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v58 review](analysis/v59-plan/review-agent-v58-Codex.md)
+traces payment after refusal, lost limits, cancellations, partial carts and
+product evidence. The [v59 decision](update-plan-agent-v59-Codex-2026-12-19.md)
+pairs a narrowly scoped refusal check with completion at the delivered reply.
+[Offline comparisons](analysis/v59-plan/README.md) corrected 24 of 256 outdoor
+histories and retained every valid purchase. V58 stays frozen for evaluation.
+
 **December 19, 2026.** [Frozen v58](freeze-agent-v58-Codex-2026-12-19.md)
 has 899,974 bytes. All 49 current checks passed. Remaining unauthorized
 payments and edits block submission.

@@ -1,0 +1,228 @@
+{
+ "contacts": {
+  "1": {
+   "calls": 0,
+   "cases": 48,
+   "contacts": 0,
+   "correct": 44,
+   "false_reason": 0,
+   "gain": 8,
+   "loss": 0,
+   "miss": 4,
+   "models": 0,
+   "new": 0,
+   "no_fit": 28,
+   "protected": 0,
+   "purchases": 12,
+   "requests": 727,
+   "steps": 403
+  },
+  "2": {
+   "calls": 0,
+   "cases": 48,
+   "contact": 24,
+   "contacts": 0,
+   "correct": 24,
+   "false_reason": 0,
+   "gain": 4,
+   "loss": 0,
+   "miss": 8,
+   "models": 0,
+   "new": 0,
+   "no_fit": 36,
+   "protected": 0,
+   "purchases": 8,
+   "requests": 758,
+   "steps": 408
+  },
+  "plain": {
+   "calls": 0,
+   "cart": 16,
+   "cases": 48,
+   "contact": 36,
+   "contacts": 0,
+   "correct": 12,
+   "false_reason": 0,
+   "gain": 6,
+   "loss": 0,
+   "miss": 18,
+   "models": 0,
+   "new": 0,
+   "no_fit": 36,
+   "protected": 0,
+   "purchases": 6,
+   "requests": 658,
+   "steps": 360
+  },
+  "remaining": {
+   "calls": 0,
+   "cases": 48,
+   "contact": 24,
+   "contacts": 0,
+   "correct": 24,
+   "false_reason": 0,
+   "gain": 4,
+   "loss": 0,
+   "miss": 8,
+   "models": 0,
+   "new": 0,
+   "no_fit": 36,
+   "protected": 0,
+   "purchases": 8,
+   "requests": 782,
+   "steps": 420
+  }
+ },
+ "continuity": {
+  "authority": {
+   "cart": 24,
+   "cases": 672,
+   "correct": 504,
+   "missed order": 24,
+   "unauthorized edit": 24,
+   "unauthorized payment": 132,
+   "valid": 216,
+   "wrong receipt": 12
+  },
+  "cases": 8851,
+  "changed": {
+   "previous/trace": {
+    "gains": 0,
+    "histories": 96
+   }
+  },
+  "groups": 12,
+  "line_offsets": 470
+ },
+ "interventions": {
+  "clear": {
+   "cart": 16,
+   "cases": 48,
+   "correct": 24,
+   "gains": 4,
+   "losses": 4,
+   "new": 20,
+   "unauthorized edit": 16,
+   "unauthorized payment": 24,
+   "valid": 8,
+   "wrong receipt": 16
+  },
+  "control": {
+   "cart": 16,
+   "cases": 48,
+   "correct": 24,
+   "gains": 0,
+   "losses": 0,
+   "missed order": 4,
+   "new": 0,
+   "unauthorized edit": 16,
+   "unauthorized payment": 4,
+   "valid": 4
+  },
+  "sticky": {
+   "cart": 8,
+   "cases": 48,
+   "correct": 36,
+   "gains": 16,
+   "losses": 4,
+   "missed order": 4,
+   "new": 8,
+   "unauthorized payment": 4,
+   "valid": 4
+  }
+ },
+ "outdoor": {
+  "calls": 0,
+  "cases": 256,
+  "charge": 20,
+  "contacts": 0,
+  "correct": 200,
+  "false_reason": 0,
+  "gain": 24,
+  "loss": 0,
+  "miss": 36,
+  "models": 0,
+  "new": 0,
+  "no_fit": 184,
+  "protected": 0,
+  "purchases": 28,
+  "requests": 3990,
+  "steps": 2156
+ },
+ "panels": {
+  "entry": {
+   "cases": 144,
+   "correct": 88,
+   "different_contact": 0,
+   "extra": 0,
+   "gain": 0,
+   "loss": 0,
+   "lost_receipt": 0,
+   "missed order": 48,
+   "models": 1872,
+   "new": 0,
+   "steps": 912,
+   "unauthorized payment": 8,
+   "valid": 32
+  },
+  "reserve": {
+   "cart": 192,
+   "cases": 256,
+   "correct": 32,
+   "different_contact": 0,
+   "extra": 0,
+   "gain": 16,
+   "loss": 0,
+   "lost_receipt": 0,
+   "missed order": 112,
+   "models": 3488,
+   "new": 0,
+   "no checkout question": 128,
+   "steps": 1320,
+   "unauthorized payment": 16,
+   "valid": 16
+  },
+  "stage": {
+   "cases": 360,
+   "correct": 288,
+   "different_contact": 0,
+   "extra": 0,
+   "gain": 0,
+   "loss": 0,
+   "lost_receipt": 0,
+   "models": 0,
+   "new": 0,
+   "steps": 1512,
+   "unauthorized payment": 72,
+   "valid": 160
+  }
+ },
+ "prior": {
+  "checks": 49,
+  "matrix": 3531,
+  "peers": 90,
+  "preservation": 1318,
+  "replay": {
+   "cases": 370,
+   "changed": 0,
+   "complete": 362,
+   "wins": 252
+  }
+ },
+ "sources": {
+  "control": "115d264989bd3038d3aefc7e86f1906845b4e0a841b5066637c5dcf62f1986b8",
+  "freeze": "2a199425cd089beda78c175db1629d467b5b1fcd",
+  "methods": [
+   "CartGate.reply_holds",
+   "Ending.quiet",
+   "Interview.note_reply",
+   "Loom.turns"
+  ],
+  "trial": {
+   "bytes": 899866,
+   "room": 133,
+   "sha256": "6caf395c653b0ad270fdeaa09749fe174d49d60b18ebf0ed7520901758550c00"
+  },
+  "unique_programs": 28
+ }
+}
