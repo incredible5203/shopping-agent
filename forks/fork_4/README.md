@@ -64,8 +64,9 @@
 | [v47](agent_v47.py) · 2026-12-19 | `328924b5c191b2eabeb44ea8f0c57ae515ef71f0` · Guard checkout and retain verified answers across repeated questions | 899,833 · `d99cc8d1adbad03c2eac4b72b26e1385339d4bb2ec4e80140249f0bbe1245449` | [Gate](dist/gate-v47.json) · [verification](analysis/v47-build/out/verified.json) · [build](analysis/v47-build/README.md) · [record](agent_v47.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v48](agent_v48.py) · 2026-12-19 | `a627e1ec344931050d688c3f2729b686eee47979` · Validate approval delivery, unsupported charges and repeated field answers | 899,806 · `23f3b9471e2357ee55240482690292803001619aed7e08e0afdc5c44a4279ebd` | [Gate](dist/gate-v48.json) · [verification](analysis/v48-build/out/verified.json) · [build](analysis/v48-build/README.md) · [record](agent_v48.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v49](agent_v49.py) · 2026-12-19 | `2c30c53d37b610c62069302fecd0816199f2f7f9` · Block unsupported additional tax rates and handling surcharges before approval | 899,342 · `48425e45f86368336b87c63d1a5fde73f4db041f1f1529991c8fe08bb7e13dc6` | [Gate](dist/gate-v49.json) · [verification](analysis/v49-build/out/verified.json) · [build](analysis/v49-build/README.md) · [record](agent_v49.json) | **Frozen. Hold release.** No paid evaluation or submission. |
+| [v50](agent_v50.py) · 2026-12-19 | `c80a4089bae7571e67dda042f875fe7cf05a4d7d` · Check positive padded and fractional tax rates and named surcharges before approval | 899,375 · `dd41ddcf1c337be03a408489e02f98d976d9fdd1544e735e1d36794aa3c6cd10` | [Gate](dist/gate-v50.json) · [verification](analysis/v50-build/out/verified.json) · [build](analysis/v50-build/README.md) · [record](agent_v50.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 
-The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v49. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
+The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v50. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
 
 The internal limit is strictly below 900,000 bytes. The exact v0 copy needed at least 853 bytes removed. Its source and prompt comparisons both returned 1.0 against Hero. The builder's diagnostic similarity flag grants no originality clearance.
 
@@ -719,3 +720,7 @@ Select F for local implementation. Positive padded or fractional rates and three
 [Implementation and verification](analysis/v50-build/README.md) · [Reproduction](analysis/v50-build/replay.md) · [Manifest](analysis/v50-build/out/verified.json)
 
 Apply F in CartGate.send_allowed. Source and distribution match the planned 899,375 bytes. Historical results stay at 419 of 540. The new panel stops 315 unsupported questions, including 210 purchases that previously earned simulator credit. Forty-five contradictory replies still need work. First public gate passed against 474 peers. Hold release.
+
+## December 19 · v50 freeze
+
+The [version record](agent_v50.json) pins build `c80a4089bae7571e67dda042f875fe7cf05a4d7d`. The [second gate](dist/gate-v50.json) passed against 475 peers. SHA-256 `dd41ddcf1c337be03a408489e02f98d976d9fdd1544e735e1d36794aa3c6cd10` matches source, distribution and archive. No paid evaluation, registration or submission. Release remains on hold.
