@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v16](agent_v16.py) on 2026-12-19.** [Record](agent_v16.json) · [Verification](analysis/v16/README.md) · No paid evaluation or submission for v16. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
+**Frozen at [v17](agent_v17.py) on 2026-12-19.** [Record](agent_v17.json) · [Verification](analysis/v17/README.md) · No paid evaluation or submission for v17. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
 | Provenance | Record |
 | --- | --- |
@@ -34,6 +34,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v14](agent_v14.py) · 2026-12-18 | `43a9d4d0da8f6eaba48608d8bc8a9d48083c37c2` · no added identity | 877,172 · `a945c3f4791db0a8d8bf80d3ef832bf71f0a7e320ebdf0b0c65e882e229daf90` | [Record](agent_v14.json) · [build](analysis/v14/gates.json) · [comparison](analysis/v14/audit.json) · [offline checks](analysis/v14/README.md) · no paid evaluation | **ACCEPTED · ELIGIBLE (0.8667)** · `ridge/hot1` · [`jasmine` v1](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) · [`06b25812-331d-7e61-8000-3d6eb3179e6f`](https://api.oroagents.com/v1/public/agent-versions/06b25812-331d-7e61-8000-3d6eb3179e6f/status) |
 | [v15](agent_v15.py) · 2026-12-18 | `2280fe73b26fb060f2a5769245864216833fc85b` · no added identity | 878,410 · `97d84634846298d8eb197ba12f30d07fcbb30609515cc523d92fe3705ea10d9f` | [Record](agent_v15.json) · [build](analysis/v15/gates.json) · [comparison](analysis/v15/audit.json) · [offline checks](analysis/v15/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 | [v16](agent_v16.py) · 2026-12-19 | `28a7ba5d0717661822349517b7f18659ab56a925` · no added identity | 883,132 · `3226de57fcfb47bd871d93b21b5a0cbe333df6eb33336beb6483057fb62f1d76` | [Record](agent_v16.json) · [build](analysis/v16/gates.json) · [comparison](analysis/v16/audit.json) · [offline checks](analysis/v16/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
+| [v17](agent_v17.py) · 2026-12-19 | `073b9812b4b9fe10a2dd3b38b8936e17a4edbdcf` · no added identity | 889,346 · `ff38db878c13901dacbebf9e331b0a41c18db37cb1a0540673a670ece3dc7456` | [Record](agent_v17.json) · [build](analysis/v17/gates.json) · [comparison](analysis/v17/audit.json) · [offline checks](analysis/v17/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -337,3 +338,9 @@ The six changes retain explicit exclusions, restore candidates supported by the 
 [Decision and rollback](update-plan-agent-v17-Codex-2026-12-19.md) · [Evidence and reproduction](analysis/v17-plan/README.md) · [660 paired endings](analysis/v17-plan/effects.csv) · [Verifier](analysis/v17-plan/verify17.py)
 
 The next implementation should preserve whole descriptive and numbered values, require exact evidence for an explicit replacement, recover direct one-word replies and block explicit tool failures on the ordinary path. The selected in-memory trial changes five methods. Correct endings rise from 21 to 26 in 52 crossed histories and from 26 to 56 in 72 qualifier tests. The 42 answer-provenance checks retain three wrong payments. A wider veto loses three valid purchases and is rejected. All 2,612 stress histories agree. The deployable source remains v16. The submitted version remains v14.
+
+## V17 freeze · 19 December 2026
+
+[Version](agent_v17.py) · [Record](agent_v17.json) · [Verification](analysis/v17/README.md) · [Prior plan](update-plan-agent-v17-Codex-2026-12-19.md)
+
+V17 preserves short replies, descriptive and numbered terms and explicit corrections. Five methods change. The 660 paired records match the selected trial. Correct endings rise from 379 to 486 and wrong payments fall from 48 to three. All 2,612 stress histories agree with v16. The 23 additional stores improve from five to 16 correct outcomes. The surviving failures include decimal identifiers, ambiguous questions and four missed purchases. No live evaluation or submission was performed.
