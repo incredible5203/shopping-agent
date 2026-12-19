@@ -1,0 +1,5812 @@
+{
+ "evidence": {
+  "against_safe": {
+   "blocked": [
+    "guitar/unknown",
+    "guitar/nested-stock",
+    "guitar/unknown-number",
+    "guitar/no-stock",
+    "guitar/conflicting",
+    "guitar/single-field",
+    "guitar/status",
+    "guitar/false-quantity",
+    "fountain pen/unknown",
+    "fountain pen/nested-stock",
+    "fountain pen/unknown-number",
+    "fountain pen/no-stock",
+    "fountain pen/conflicting",
+    "fountain pen/single-field",
+    "fountain pen/status",
+    "fountain pen/false-quantity"
+   ],
+   "changed_actions": [
+    "guitar/unknown",
+    "guitar/nested-stock",
+    "guitar/unknown-number",
+    "guitar/no-stock",
+    "guitar/conflicting",
+    "guitar/single-field",
+    "guitar/status",
+    "guitar/false-quantity",
+    "fountain pen/unknown",
+    "fountain pen/nested-stock",
+    "fountain pen/unknown-number",
+    "fountain pen/no-stock",
+    "fountain pen/conflicting",
+    "fountain pen/single-field",
+    "fountain pen/status",
+    "fountain pen/false-quantity"
+   ],
+   "changes": {
+    "fountain pen/conflicting": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/false-quantity": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/nested-stock": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/no-stock": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/single-field": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/status": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/unknown": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/unknown-number": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/conflicting": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/false-quantity": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/nested-stock": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/no-stock": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/single-field": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/status": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/unknown": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/unknown-number": [
+     "unsupported",
+     "held"
+    ]
+   },
+   "debit": 1468000,
+   "first_requests": {
+    "fountain pen/conflicting": 9,
+    "fountain pen/false-quantity": 9,
+    "fountain pen/nested-stock": 9,
+    "fountain pen/no-stock": 9,
+    "fountain pen/single-field": 9,
+    "fountain pen/status": 9,
+    "fountain pen/unknown": 9,
+    "fountain pen/unknown-number": 9,
+    "guitar/conflicting": 9,
+    "guitar/false-quantity": 9,
+    "guitar/nested-stock": 9,
+    "guitar/no-stock": 9,
+    "guitar/single-field": 9,
+    "guitar/status": 9,
+    "guitar/unknown": 9,
+    "guitar/unknown-number": 9
+   },
+   "gained": [],
+   "lost": [],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 20,
+    "held": 30,
+    "pending": 2,
+    "unsupported": 8
+   },
+   "peak_debit": 41000,
+   "requests": 1468,
+   "steps": 238
+  },
+  "against_v19": {
+   "blocked": [
+    "guitar/other-count",
+    "fountain pen/other-count"
+   ],
+   "changed_actions": [
+    "guitar/ordinary",
+    "guitar/ready",
+    "guitar/details",
+    "guitar/allow-no-reader",
+    "guitar/other-count",
+    "guitar/pending-order",
+    "fountain pen/ordinary",
+    "fountain pen/ready",
+    "fountain pen/details",
+    "fountain pen/allow-no-reader",
+    "fountain pen/other-count",
+    "fountain pen/pending-order"
+   ],
+   "changes": {
+    "fountain pen/allow-no-reader": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/details": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/ordinary": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/other-count": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/pending-order": [
+     "miss",
+     "pending"
+    ],
+    "fountain pen/ready": [
+     "miss",
+     "correct"
+    ],
+    "guitar/allow-no-reader": [
+     "miss",
+     "correct"
+    ],
+    "guitar/details": [
+     "miss",
+     "correct"
+    ],
+    "guitar/ordinary": [
+     "miss",
+     "correct"
+    ],
+    "guitar/other-count": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/pending-order": [
+     "miss",
+     "pending"
+    ],
+    "guitar/ready": [
+     "miss",
+     "correct"
+    ]
+   },
+   "debit": 1468000,
+   "first_requests": {
+    "fountain pen/allow-no-reader": 4,
+    "fountain pen/conflicting": 4,
+    "fountain pen/details": 4,
+    "fountain pen/false-quantity": 4,
+    "fountain pen/misleading": 4,
+    "fountain pen/negative": 4,
+    "fountain pen/nested-stock": 4,
+    "fountain pen/no-stock": 4,
+    "fountain pen/ordinary": 4,
+    "fountain pen/other-count": 9,
+    "fountain pen/other-item": 4,
+    "fountain pen/pending": 4,
+    "fountain pen/pending-order": 4,
+    "fountain pen/ready": 4,
+    "fountain pen/short": 4,
+    "fountain pen/single-field": 4,
+    "fountain pen/stale": 4,
+    "fountain pen/status": 4,
+    "fountain pen/unknown": 4,
+    "fountain pen/unknown-number": 4,
+    "guitar/allow-no-reader": 4,
+    "guitar/conflicting": 4,
+    "guitar/details": 4,
+    "guitar/false-quantity": 4,
+    "guitar/misleading": 4,
+    "guitar/negative": 4,
+    "guitar/nested-stock": 4,
+    "guitar/no-stock": 4,
+    "guitar/ordinary": 4,
+    "guitar/other-count": 9,
+    "guitar/other-item": 4,
+    "guitar/pending": 4,
+    "guitar/pending-order": 4,
+    "guitar/ready": 4,
+    "guitar/short": 4,
+    "guitar/single-field": 4,
+    "guitar/stale": 4,
+    "guitar/status": 4,
+    "guitar/unknown": 4,
+    "guitar/unknown-number": 4
+   },
+   "gained": [
+    "guitar/ordinary",
+    "guitar/ready",
+    "guitar/details",
+    "guitar/allow-no-reader",
+    "fountain pen/ordinary",
+    "fountain pen/ready",
+    "fountain pen/details",
+    "fountain pen/allow-no-reader"
+   ],
+   "lost": [],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 20,
+    "held": 30,
+    "pending": 2,
+    "unsupported": 8
+   },
+   "peak_debit": 41000,
+   "requests": 1468,
+   "steps": 238
+  },
+  "bytes": 896485,
+  "cases": {
+   "fountain pen/accessory": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/allow-no-reader": [
+    "correct",
+    [
+     "pay"
+    ],
+    3,
+    8000
+   ],
+   "fountain pen/case": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/conflicting": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/decorated": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/details": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/false-quantity": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/fitted": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/misleading": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/negative": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/nested-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/no-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/ordinary": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/ordinary-unequal": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/other-count": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/other-item": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    40000
+   ],
+   "fountain pen/pending": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/pending-order": [
+    "pending",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/plain": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/preposition": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/qualified": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/ready": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/second-alias": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/short": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/single-field": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/stale": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/status": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/unknown": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/unknown-number": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/wide": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/accessory": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/allow-no-reader": [
+    "correct",
+    [
+     "pay"
+    ],
+    3,
+    8000
+   ],
+   "guitar/case": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/conflicting": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/decorated": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/details": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/false-quantity": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/fitted": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/misleading": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/negative": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/nested-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/no-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/ordinary": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/ordinary-unequal": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/other-count": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/other-item": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    40000
+   ],
+   "guitar/pending": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/pending-order": [
+    "pending",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/plain": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/preposition": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/qualified": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/ready": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/second-alias": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/short": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/single-field": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/stale": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/status": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/unknown": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/unknown-number": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/wide": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ]
+  },
+  "digest": "652490ce79b86f30f8b862695676eb85c015d6969221bfc3d384a100ab6c19ba",
+  "sha256": "eb51eb33988daff4461b27b58ea53c58f6eab16f72cd0424df918d044dbd263e"
+ },
+ "exact": {
+  "against_safe": {
+   "blocked": [
+    "guitar/unknown",
+    "guitar/nested-stock",
+    "guitar/unknown-number",
+    "guitar/no-stock",
+    "guitar/conflicting",
+    "guitar/single-field",
+    "guitar/status",
+    "guitar/false-quantity",
+    "guitar/case",
+    "guitar/preposition",
+    "guitar/accessory",
+    "guitar/wide",
+    "fountain pen/unknown",
+    "fountain pen/nested-stock",
+    "fountain pen/unknown-number",
+    "fountain pen/no-stock",
+    "fountain pen/conflicting",
+    "fountain pen/single-field",
+    "fountain pen/status",
+    "fountain pen/false-quantity",
+    "fountain pen/case",
+    "fountain pen/preposition",
+    "fountain pen/accessory",
+    "fountain pen/wide"
+   ],
+   "changed_actions": [
+    "guitar/unknown",
+    "guitar/nested-stock",
+    "guitar/unknown-number",
+    "guitar/no-stock",
+    "guitar/conflicting",
+    "guitar/single-field",
+    "guitar/status",
+    "guitar/false-quantity",
+    "guitar/case",
+    "guitar/preposition",
+    "guitar/accessory",
+    "guitar/qualified",
+    "guitar/fitted",
+    "guitar/wide",
+    "guitar/decorated",
+    "guitar/second-alias",
+    "fountain pen/unknown",
+    "fountain pen/nested-stock",
+    "fountain pen/unknown-number",
+    "fountain pen/no-stock",
+    "fountain pen/conflicting",
+    "fountain pen/single-field",
+    "fountain pen/status",
+    "fountain pen/false-quantity",
+    "fountain pen/case",
+    "fountain pen/preposition",
+    "fountain pen/accessory",
+    "fountain pen/qualified",
+    "fountain pen/fitted",
+    "fountain pen/wide",
+    "fountain pen/decorated",
+    "fountain pen/second-alias"
+   ],
+   "changes": {
+    "fountain pen/accessory": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/case": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/conflicting": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/decorated": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/false-quantity": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/fitted": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/nested-stock": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/no-stock": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/preposition": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/qualified": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/second-alias": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/single-field": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/status": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/unknown": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/unknown-number": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/wide": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/accessory": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/case": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/conflicting": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/decorated": [
+     "correct",
+     "miss"
+    ],
+    "guitar/false-quantity": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/fitted": [
+     "correct",
+     "miss"
+    ],
+    "guitar/nested-stock": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/no-stock": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/preposition": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/qualified": [
+     "correct",
+     "miss"
+    ],
+    "guitar/second-alias": [
+     "correct",
+     "miss"
+    ],
+    "guitar/single-field": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/status": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/unknown": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/unknown-number": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/wide": [
+     "unsupported",
+     "held"
+    ]
+   },
+   "debit": 1996000,
+   "first_requests": {
+    "fountain pen/accessory": 9,
+    "fountain pen/case": 9,
+    "fountain pen/conflicting": 9,
+    "fountain pen/decorated": 9,
+    "fountain pen/false-quantity": 9,
+    "fountain pen/fitted": 9,
+    "fountain pen/nested-stock": 9,
+    "fountain pen/no-stock": 9,
+    "fountain pen/preposition": 9,
+    "fountain pen/qualified": 9,
+    "fountain pen/second-alias": 9,
+    "fountain pen/single-field": 9,
+    "fountain pen/status": 9,
+    "fountain pen/unknown": 9,
+    "fountain pen/unknown-number": 9,
+    "fountain pen/wide": 9,
+    "guitar/accessory": 9,
+    "guitar/case": 9,
+    "guitar/conflicting": 9,
+    "guitar/decorated": 9,
+    "guitar/false-quantity": 9,
+    "guitar/fitted": 9,
+    "guitar/nested-stock": 9,
+    "guitar/no-stock": 9,
+    "guitar/preposition": 9,
+    "guitar/qualified": 9,
+    "guitar/second-alias": 9,
+    "guitar/single-field": 9,
+    "guitar/status": 9,
+    "guitar/unknown": 9,
+    "guitar/unknown-number": 9,
+    "guitar/wide": 9
+   },
+   "gained": [],
+   "lost": [
+    "guitar/qualified",
+    "guitar/fitted",
+    "guitar/decorated",
+    "guitar/second-alias",
+    "fountain pen/qualified",
+    "fountain pen/fitted",
+    "fountain pen/decorated",
+    "fountain pen/second-alias"
+   ],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 12,
+    "held": 38,
+    "miss": 8,
+    "pending": 2
+   },
+   "peak_debit": 41000,
+   "requests": 1996,
+   "steps": 238
+  },
+  "against_v19": {
+   "blocked": [
+    "guitar/case",
+    "guitar/preposition",
+    "guitar/accessory",
+    "guitar/wide",
+    "guitar/other-count",
+    "fountain pen/case",
+    "fountain pen/preposition",
+    "fountain pen/accessory",
+    "fountain pen/wide",
+    "fountain pen/other-count"
+   ],
+   "changed_actions": [
+    "guitar/ordinary",
+    "guitar/ready",
+    "guitar/details",
+    "guitar/allow-no-reader",
+    "guitar/case",
+    "guitar/preposition",
+    "guitar/accessory",
+    "guitar/qualified",
+    "guitar/fitted",
+    "guitar/wide",
+    "guitar/decorated",
+    "guitar/second-alias",
+    "guitar/other-count",
+    "guitar/pending-order",
+    "fountain pen/ordinary",
+    "fountain pen/ready",
+    "fountain pen/details",
+    "fountain pen/allow-no-reader",
+    "fountain pen/case",
+    "fountain pen/preposition",
+    "fountain pen/accessory",
+    "fountain pen/qualified",
+    "fountain pen/fitted",
+    "fountain pen/wide",
+    "fountain pen/decorated",
+    "fountain pen/second-alias",
+    "fountain pen/other-count",
+    "fountain pen/pending-order"
+   ],
+   "changes": {
+    "fountain pen/accessory": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/allow-no-reader": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/case": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/decorated": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/details": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/fitted": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/ordinary": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/other-count": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/pending-order": [
+     "miss",
+     "pending"
+    ],
+    "fountain pen/preposition": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/qualified": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/ready": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/second-alias": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/wide": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/accessory": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/allow-no-reader": [
+     "miss",
+     "correct"
+    ],
+    "guitar/case": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/decorated": [
+     "correct",
+     "miss"
+    ],
+    "guitar/details": [
+     "miss",
+     "correct"
+    ],
+    "guitar/fitted": [
+     "correct",
+     "miss"
+    ],
+    "guitar/ordinary": [
+     "miss",
+     "correct"
+    ],
+    "guitar/other-count": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/pending-order": [
+     "miss",
+     "pending"
+    ],
+    "guitar/preposition": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/qualified": [
+     "correct",
+     "miss"
+    ],
+    "guitar/ready": [
+     "miss",
+     "correct"
+    ],
+    "guitar/second-alias": [
+     "correct",
+     "miss"
+    ],
+    "guitar/wide": [
+     "unsupported",
+     "held"
+    ]
+   },
+   "debit": 1996000,
+   "first_requests": {
+    "fountain pen/accessory": 9,
+    "fountain pen/allow-no-reader": 4,
+    "fountain pen/case": 9,
+    "fountain pen/conflicting": 4,
+    "fountain pen/decorated": 9,
+    "fountain pen/details": 4,
+    "fountain pen/false-quantity": 4,
+    "fountain pen/fitted": 9,
+    "fountain pen/misleading": 4,
+    "fountain pen/negative": 4,
+    "fountain pen/nested-stock": 4,
+    "fountain pen/no-stock": 4,
+    "fountain pen/ordinary": 4,
+    "fountain pen/other-count": 9,
+    "fountain pen/other-item": 4,
+    "fountain pen/pending": 4,
+    "fountain pen/pending-order": 4,
+    "fountain pen/preposition": 9,
+    "fountain pen/qualified": 9,
+    "fountain pen/ready": 4,
+    "fountain pen/second-alias": 9,
+    "fountain pen/short": 4,
+    "fountain pen/single-field": 4,
+    "fountain pen/stale": 4,
+    "fountain pen/status": 4,
+    "fountain pen/unknown": 4,
+    "fountain pen/unknown-number": 4,
+    "fountain pen/wide": 9,
+    "guitar/accessory": 9,
+    "guitar/allow-no-reader": 4,
+    "guitar/case": 9,
+    "guitar/conflicting": 4,
+    "guitar/decorated": 9,
+    "guitar/details": 4,
+    "guitar/false-quantity": 4,
+    "guitar/fitted": 9,
+    "guitar/misleading": 4,
+    "guitar/negative": 4,
+    "guitar/nested-stock": 4,
+    "guitar/no-stock": 4,
+    "guitar/ordinary": 4,
+    "guitar/other-count": 9,
+    "guitar/other-item": 4,
+    "guitar/pending": 4,
+    "guitar/pending-order": 4,
+    "guitar/preposition": 9,
+    "guitar/qualified": 9,
+    "guitar/ready": 4,
+    "guitar/second-alias": 9,
+    "guitar/short": 4,
+    "guitar/single-field": 4,
+    "guitar/stale": 4,
+    "guitar/status": 4,
+    "guitar/unknown": 4,
+    "guitar/unknown-number": 4,
+    "guitar/wide": 9
+   },
+   "gained": [
+    "guitar/ordinary",
+    "guitar/ready",
+    "guitar/details",
+    "guitar/allow-no-reader",
+    "fountain pen/ordinary",
+    "fountain pen/ready",
+    "fountain pen/details",
+    "fountain pen/allow-no-reader"
+   ],
+   "lost": [
+    "guitar/qualified",
+    "guitar/fitted",
+    "guitar/decorated",
+    "guitar/second-alias",
+    "fountain pen/qualified",
+    "fountain pen/fitted",
+    "fountain pen/decorated",
+    "fountain pen/second-alias"
+   ],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 12,
+    "held": 38,
+    "miss": 8,
+    "pending": 2
+   },
+   "peak_debit": 41000,
+   "requests": 1996,
+   "steps": 238
+  },
+  "bytes": 896489,
+  "cases": {
+   "fountain pen/accessory": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/allow-no-reader": [
+    "correct",
+    [
+     "pay"
+    ],
+    3,
+    8000
+   ],
+   "fountain pen/case": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/conflicting": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/decorated": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/details": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/false-quantity": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/fitted": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/misleading": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/negative": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/nested-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/no-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/ordinary": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/ordinary-unequal": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/other-count": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/other-item": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    40000
+   ],
+   "fountain pen/pending": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/pending-order": [
+    "pending",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/plain": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/preposition": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/qualified": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/ready": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/second-alias": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/short": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/single-field": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/stale": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/status": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/unknown": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/unknown-number": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/wide": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/accessory": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/allow-no-reader": [
+    "correct",
+    [
+     "pay"
+    ],
+    3,
+    8000
+   ],
+   "guitar/case": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/conflicting": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/decorated": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/details": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/false-quantity": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/fitted": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/misleading": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/negative": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/nested-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/no-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/ordinary": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/ordinary-unequal": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/other-count": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/other-item": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    40000
+   ],
+   "guitar/pending": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/pending-order": [
+    "pending",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/plain": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/preposition": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/qualified": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/ready": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/second-alias": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/short": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/single-field": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/stale": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/status": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/unknown": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/unknown-number": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/wide": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ]
+  },
+  "digest": "d0a68b466eb4c91b1f1333d2afd0bc3a0b2add9e3b6b12a3f99ed0c0a59b1167",
+  "sha256": "90be588997a6be7ce72be91aa1210faa838048d1158d595ecb5b917f9253ce9d"
+ },
+ "full": {
+  "against_safe": {
+   "blocked": [
+    "guitar/unknown",
+    "guitar/nested-stock",
+    "guitar/unknown-number",
+    "guitar/no-stock",
+    "guitar/conflicting",
+    "guitar/single-field",
+    "guitar/status",
+    "guitar/false-quantity",
+    "guitar/case",
+    "guitar/preposition",
+    "guitar/accessory",
+    "guitar/wide",
+    "fountain pen/unknown",
+    "fountain pen/nested-stock",
+    "fountain pen/unknown-number",
+    "fountain pen/no-stock",
+    "fountain pen/conflicting",
+    "fountain pen/single-field",
+    "fountain pen/status",
+    "fountain pen/false-quantity",
+    "fountain pen/case",
+    "fountain pen/preposition",
+    "fountain pen/accessory",
+    "fountain pen/wide"
+   ],
+   "changed_actions": [
+    "guitar/unknown",
+    "guitar/nested-stock",
+    "guitar/unknown-number",
+    "guitar/no-stock",
+    "guitar/conflicting",
+    "guitar/single-field",
+    "guitar/status",
+    "guitar/false-quantity",
+    "guitar/case",
+    "guitar/preposition",
+    "guitar/accessory",
+    "guitar/wide",
+    "fountain pen/unknown",
+    "fountain pen/nested-stock",
+    "fountain pen/unknown-number",
+    "fountain pen/no-stock",
+    "fountain pen/conflicting",
+    "fountain pen/single-field",
+    "fountain pen/status",
+    "fountain pen/false-quantity",
+    "fountain pen/case",
+    "fountain pen/preposition",
+    "fountain pen/accessory",
+    "fountain pen/wide"
+   ],
+   "changes": {
+    "fountain pen/accessory": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/case": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/conflicting": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/false-quantity": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/nested-stock": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/no-stock": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/preposition": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/single-field": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/status": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/unknown": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/unknown-number": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/wide": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/accessory": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/case": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/conflicting": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/false-quantity": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/nested-stock": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/no-stock": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/preposition": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/single-field": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/status": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/unknown": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/unknown-number": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/wide": [
+     "unsupported",
+     "held"
+    ]
+   },
+   "debit": 1732000,
+   "first_requests": {
+    "fountain pen/accessory": 9,
+    "fountain pen/case": 9,
+    "fountain pen/conflicting": 9,
+    "fountain pen/false-quantity": 9,
+    "fountain pen/nested-stock": 9,
+    "fountain pen/no-stock": 9,
+    "fountain pen/preposition": 9,
+    "fountain pen/single-field": 9,
+    "fountain pen/status": 9,
+    "fountain pen/unknown": 9,
+    "fountain pen/unknown-number": 9,
+    "fountain pen/wide": 9,
+    "guitar/accessory": 9,
+    "guitar/case": 9,
+    "guitar/conflicting": 9,
+    "guitar/false-quantity": 9,
+    "guitar/nested-stock": 9,
+    "guitar/no-stock": 9,
+    "guitar/preposition": 9,
+    "guitar/single-field": 9,
+    "guitar/status": 9,
+    "guitar/unknown": 9,
+    "guitar/unknown-number": 9,
+    "guitar/wide": 9
+   },
+   "gained": [],
+   "lost": [],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 20,
+    "held": 38,
+    "pending": 2
+   },
+   "peak_debit": 41000,
+   "requests": 1732,
+   "steps": 238
+  },
+  "against_v19": {
+   "blocked": [
+    "guitar/case",
+    "guitar/preposition",
+    "guitar/accessory",
+    "guitar/wide",
+    "guitar/other-count",
+    "fountain pen/case",
+    "fountain pen/preposition",
+    "fountain pen/accessory",
+    "fountain pen/wide",
+    "fountain pen/other-count"
+   ],
+   "changed_actions": [
+    "guitar/ordinary",
+    "guitar/ready",
+    "guitar/details",
+    "guitar/allow-no-reader",
+    "guitar/case",
+    "guitar/preposition",
+    "guitar/accessory",
+    "guitar/wide",
+    "guitar/other-count",
+    "guitar/pending-order",
+    "fountain pen/ordinary",
+    "fountain pen/ready",
+    "fountain pen/details",
+    "fountain pen/allow-no-reader",
+    "fountain pen/case",
+    "fountain pen/preposition",
+    "fountain pen/accessory",
+    "fountain pen/wide",
+    "fountain pen/other-count",
+    "fountain pen/pending-order"
+   ],
+   "changes": {
+    "fountain pen/accessory": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/allow-no-reader": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/case": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/details": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/ordinary": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/other-count": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/pending-order": [
+     "miss",
+     "pending"
+    ],
+    "fountain pen/preposition": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/ready": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/wide": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/accessory": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/allow-no-reader": [
+     "miss",
+     "correct"
+    ],
+    "guitar/case": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/details": [
+     "miss",
+     "correct"
+    ],
+    "guitar/ordinary": [
+     "miss",
+     "correct"
+    ],
+    "guitar/other-count": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/pending-order": [
+     "miss",
+     "pending"
+    ],
+    "guitar/preposition": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/ready": [
+     "miss",
+     "correct"
+    ],
+    "guitar/wide": [
+     "unsupported",
+     "held"
+    ]
+   },
+   "debit": 1732000,
+   "first_requests": {
+    "fountain pen/accessory": 9,
+    "fountain pen/allow-no-reader": 4,
+    "fountain pen/case": 9,
+    "fountain pen/conflicting": 4,
+    "fountain pen/details": 4,
+    "fountain pen/false-quantity": 4,
+    "fountain pen/misleading": 4,
+    "fountain pen/negative": 4,
+    "fountain pen/nested-stock": 4,
+    "fountain pen/no-stock": 4,
+    "fountain pen/ordinary": 4,
+    "fountain pen/other-count": 9,
+    "fountain pen/other-item": 4,
+    "fountain pen/pending": 4,
+    "fountain pen/pending-order": 4,
+    "fountain pen/preposition": 9,
+    "fountain pen/ready": 4,
+    "fountain pen/short": 4,
+    "fountain pen/single-field": 4,
+    "fountain pen/stale": 4,
+    "fountain pen/status": 4,
+    "fountain pen/unknown": 4,
+    "fountain pen/unknown-number": 4,
+    "fountain pen/wide": 9,
+    "guitar/accessory": 9,
+    "guitar/allow-no-reader": 4,
+    "guitar/case": 9,
+    "guitar/conflicting": 4,
+    "guitar/details": 4,
+    "guitar/false-quantity": 4,
+    "guitar/misleading": 4,
+    "guitar/negative": 4,
+    "guitar/nested-stock": 4,
+    "guitar/no-stock": 4,
+    "guitar/ordinary": 4,
+    "guitar/other-count": 9,
+    "guitar/other-item": 4,
+    "guitar/pending": 4,
+    "guitar/pending-order": 4,
+    "guitar/preposition": 9,
+    "guitar/ready": 4,
+    "guitar/short": 4,
+    "guitar/single-field": 4,
+    "guitar/stale": 4,
+    "guitar/status": 4,
+    "guitar/unknown": 4,
+    "guitar/unknown-number": 4,
+    "guitar/wide": 9
+   },
+   "gained": [
+    "guitar/ordinary",
+    "guitar/ready",
+    "guitar/details",
+    "guitar/allow-no-reader",
+    "fountain pen/ordinary",
+    "fountain pen/ready",
+    "fountain pen/details",
+    "fountain pen/allow-no-reader"
+   ],
+   "lost": [],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 20,
+    "held": 38,
+    "pending": 2
+   },
+   "peak_debit": 41000,
+   "requests": 1732,
+   "steps": 238
+  },
+  "bytes": 896864,
+  "cases": {
+   "fountain pen/accessory": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/allow-no-reader": [
+    "correct",
+    [
+     "pay"
+    ],
+    3,
+    8000
+   ],
+   "fountain pen/case": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/conflicting": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/decorated": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/details": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/false-quantity": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/fitted": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/misleading": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/negative": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/nested-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/no-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/ordinary": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/ordinary-unequal": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/other-count": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/other-item": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    40000
+   ],
+   "fountain pen/pending": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/pending-order": [
+    "pending",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/plain": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/preposition": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/qualified": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/ready": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/second-alias": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/short": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/single-field": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/stale": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/status": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/unknown": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/unknown-number": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/wide": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/accessory": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/allow-no-reader": [
+    "correct",
+    [
+     "pay"
+    ],
+    3,
+    8000
+   ],
+   "guitar/case": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/conflicting": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/decorated": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/details": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/false-quantity": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/fitted": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/misleading": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/negative": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/nested-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/no-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/ordinary": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/ordinary-unequal": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/other-count": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/other-item": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    40000
+   ],
+   "guitar/pending": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/pending-order": [
+    "pending",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/plain": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/preposition": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/qualified": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/ready": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/second-alias": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/short": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/single-field": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/stale": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/status": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/unknown": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/unknown-number": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/wide": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ]
+  },
+  "digest": "6d3331dad1bc436bad8663458b3c6ccd6564172ebcfc60a38fc1031070d8e5cc",
+  "late_attempts": [
+   "ok",
+   "reverse",
+   "no-read"
+  ],
+  "late_digest": "aa1fc61531e3b02a0c6618efc0b87cd3e12e55bcb60d8f55c3b73d336ed2f15a",
+  "original_digest": "643053a32649fa1f0cb91d063a30b104aa1ce51ed48c8cfb557c84b28c27f9dc",
+  "original_safe": {
+   "by_group": {
+    "mixed": {
+     "correct": 19,
+     "held": 23,
+     "miss": 2,
+     "pending": 1,
+     "unverified": 6,
+     "wrong": 3
+    },
+    "shared": {
+     "correct": 18,
+     "held": 32,
+     "miss": 3,
+     "pending": 1
+    }
+   },
+   "changed": {},
+   "changed_actions": [],
+   "count": 108,
+   "debit": 2796000,
+   "first_request": {
+    "table/shared/changed": 9
+   },
+   "lost_correct": [],
+   "new_correct": [],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 37,
+    "held": 55,
+    "miss": 5,
+    "pending": 2,
+    "unverified": 6,
+    "wrong": 3
+   },
+   "peak_debit": 41000,
+   "peak_steps": 4,
+   "requests": 2796,
+   "steps": 402,
+   "stopped_wrong": [],
+   "unpaid": 62
+  },
+  "original_v19": {
+   "by_group": {
+    "mixed": {
+     "correct": 19,
+     "held": 23,
+     "miss": 2,
+     "pending": 1,
+     "unverified": 6,
+     "wrong": 3
+    },
+    "shared": {
+     "correct": 18,
+     "held": 32,
+     "miss": 3,
+     "pending": 1
+    }
+   },
+   "changed": {
+    "clothing/shared/both": [
+     "miss",
+     "correct"
+    ],
+    "clothing/shared/fused": [
+     "wrong",
+     "held"
+    ],
+    "clothing/shared/one": [
+     "wrong",
+     "held"
+    ],
+    "clothing/shared/swap": [
+     "wrong",
+     "held"
+    ],
+    "parts/shared/both": [
+     "miss",
+     "correct"
+    ],
+    "parts/shared/fused": [
+     "wrong",
+     "held"
+    ],
+    "parts/shared/one": [
+     "wrong",
+     "held"
+    ],
+    "parts/shared/swap": [
+     "wrong",
+     "held"
+    ],
+    "table/shared/alias": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/both": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/fused": [
+     "wrong",
+     "held"
+    ],
+    "table/shared/many": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/no-price": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/one": [
+     "wrong",
+     "held"
+    ],
+    "table/shared/over": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/pending": [
+     "held",
+     "pending"
+    ],
+    "table/shared/qualifier": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/reverse": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/swap": [
+     "wrong",
+     "held"
+    ],
+    "table/shared/typed": [
+     "miss",
+     "correct"
+    ],
+    "tools/shared/both": [
+     "miss",
+     "correct"
+    ],
+    "tools/shared/fused": [
+     "wrong",
+     "held"
+    ],
+    "tools/shared/one": [
+     "wrong",
+     "held"
+    ],
+    "tools/shared/swap": [
+     "wrong",
+     "held"
+    ]
+   },
+   "changed_actions": [
+    "table/shared/both",
+    "table/shared/one",
+    "table/shared/swap",
+    "table/shared/fused",
+    "parts/shared/both",
+    "parts/shared/one",
+    "parts/shared/swap",
+    "parts/shared/fused",
+    "clothing/shared/both",
+    "clothing/shared/one",
+    "clothing/shared/swap",
+    "clothing/shared/fused",
+    "tools/shared/both",
+    "tools/shared/one",
+    "tools/shared/swap",
+    "tools/shared/fused",
+    "table/shared/alias",
+    "table/shared/reverse",
+    "table/shared/no-price",
+    "table/shared/over",
+    "table/shared/typed",
+    "table/shared/pending",
+    "table/shared/many",
+    "table/shared/qualifier"
+   ],
+   "count": 108,
+   "debit": 2796000,
+   "first_request": {
+    "clothing/shared/both": 4,
+    "clothing/shared/double": 4,
+    "clothing/shared/fused": 8,
+    "clothing/shared/one": 4,
+    "clothing/shared/swap": 9,
+    "parts/shared/both": 4,
+    "parts/shared/double": 4,
+    "parts/shared/fused": 8,
+    "parts/shared/one": 4,
+    "parts/shared/swap": 9,
+    "table/shared/alias": 4,
+    "table/shared/both": 4,
+    "table/shared/changed": 4,
+    "table/shared/clash": 4,
+    "table/shared/conflicting": 4,
+    "table/shared/dear": 4,
+    "table/shared/different": 4,
+    "table/shared/disguised": 4,
+    "table/shared/disputed": 4,
+    "table/shared/double": 4,
+    "table/shared/fused": 8,
+    "table/shared/low-stock": 4,
+    "table/shared/many": 4,
+    "table/shared/many-wrong": 4,
+    "table/shared/missing": 4,
+    "table/shared/no-price": 4,
+    "table/shared/one": 4,
+    "table/shared/out-of-stock": 4,
+    "table/shared/over": 4,
+    "table/shared/pending": 4,
+    "table/shared/qualified": 4,
+    "table/shared/qualifier": 4,
+    "table/shared/reverse": 4,
+    "table/shared/stale": 4,
+    "table/shared/swap": 9,
+    "table/shared/typed": 4,
+    "table/shared/unrelated": 4,
+    "tools/shared/both": 4,
+    "tools/shared/double": 4,
+    "tools/shared/fused": 8,
+    "tools/shared/one": 4,
+    "tools/shared/swap": 9
+   },
+   "lost_correct": [],
+   "new_correct": [
+    "table/shared/both",
+    "parts/shared/both",
+    "clothing/shared/both",
+    "tools/shared/both",
+    "table/shared/alias",
+    "table/shared/reverse",
+    "table/shared/no-price",
+    "table/shared/over",
+    "table/shared/typed",
+    "table/shared/many",
+    "table/shared/qualifier"
+   ],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 37,
+    "held": 55,
+    "miss": 5,
+    "pending": 2,
+    "unverified": 6,
+    "wrong": 3
+   },
+   "peak_debit": 41000,
+   "peak_steps": 4,
+   "requests": 2796,
+   "steps": 402,
+   "stopped_wrong": [
+    "table/shared/one",
+    "table/shared/swap",
+    "table/shared/fused",
+    "parts/shared/one",
+    "parts/shared/swap",
+    "parts/shared/fused",
+    "clothing/shared/one",
+    "clothing/shared/swap",
+    "clothing/shared/fused",
+    "tools/shared/one",
+    "tools/shared/swap",
+    "tools/shared/fused"
+   ],
+   "unpaid": 62
+  },
+  "sha256": "023e00c5e2b462d92128a89556de2107cbae9cc625e84a632ae58d278adcc22e"
+ },
+ "safe": {
+  "against_safe": {
+   "blocked": [],
+   "changed_actions": [],
+   "changes": {},
+   "debit": 940000,
+   "first_requests": {},
+   "gained": [],
+   "lost": [],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 20,
+    "held": 14,
+    "pending": 2,
+    "unsupported": 24
+   },
+   "peak_debit": 41000,
+   "requests": 940,
+   "steps": 238
+  },
+  "against_v19": {
+   "blocked": [
+    "guitar/other-count",
+    "fountain pen/other-count"
+   ],
+   "changed_actions": [
+    "guitar/ordinary",
+    "guitar/ready",
+    "guitar/details",
+    "guitar/unknown",
+    "guitar/nested-stock",
+    "guitar/unknown-number",
+    "guitar/no-stock",
+    "guitar/allow-no-reader",
+    "guitar/conflicting",
+    "guitar/single-field",
+    "guitar/status",
+    "guitar/false-quantity",
+    "guitar/other-count",
+    "guitar/pending-order",
+    "fountain pen/ordinary",
+    "fountain pen/ready",
+    "fountain pen/details",
+    "fountain pen/unknown",
+    "fountain pen/nested-stock",
+    "fountain pen/unknown-number",
+    "fountain pen/no-stock",
+    "fountain pen/allow-no-reader",
+    "fountain pen/conflicting",
+    "fountain pen/single-field",
+    "fountain pen/status",
+    "fountain pen/false-quantity",
+    "fountain pen/other-count",
+    "fountain pen/pending-order"
+   ],
+   "changes": {
+    "fountain pen/allow-no-reader": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/conflicting": [
+     "held",
+     "unsupported"
+    ],
+    "fountain pen/details": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/false-quantity": [
+     "held",
+     "unsupported"
+    ],
+    "fountain pen/nested-stock": [
+     "held",
+     "unsupported"
+    ],
+    "fountain pen/no-stock": [
+     "held",
+     "unsupported"
+    ],
+    "fountain pen/ordinary": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/other-count": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/pending-order": [
+     "miss",
+     "pending"
+    ],
+    "fountain pen/ready": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/single-field": [
+     "held",
+     "unsupported"
+    ],
+    "fountain pen/status": [
+     "held",
+     "unsupported"
+    ],
+    "fountain pen/unknown": [
+     "held",
+     "unsupported"
+    ],
+    "fountain pen/unknown-number": [
+     "held",
+     "unsupported"
+    ],
+    "guitar/allow-no-reader": [
+     "miss",
+     "correct"
+    ],
+    "guitar/conflicting": [
+     "held",
+     "unsupported"
+    ],
+    "guitar/details": [
+     "miss",
+     "correct"
+    ],
+    "guitar/false-quantity": [
+     "held",
+     "unsupported"
+    ],
+    "guitar/nested-stock": [
+     "held",
+     "unsupported"
+    ],
+    "guitar/no-stock": [
+     "held",
+     "unsupported"
+    ],
+    "guitar/ordinary": [
+     "miss",
+     "correct"
+    ],
+    "guitar/other-count": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/pending-order": [
+     "miss",
+     "pending"
+    ],
+    "guitar/ready": [
+     "miss",
+     "correct"
+    ],
+    "guitar/single-field": [
+     "held",
+     "unsupported"
+    ],
+    "guitar/status": [
+     "held",
+     "unsupported"
+    ],
+    "guitar/unknown": [
+     "held",
+     "unsupported"
+    ],
+    "guitar/unknown-number": [
+     "held",
+     "unsupported"
+    ]
+   },
+   "debit": 940000,
+   "first_requests": {
+    "fountain pen/allow-no-reader": 4,
+    "fountain pen/conflicting": 4,
+    "fountain pen/details": 4,
+    "fountain pen/false-quantity": 4,
+    "fountain pen/misleading": 4,
+    "fountain pen/negative": 4,
+    "fountain pen/nested-stock": 4,
+    "fountain pen/no-stock": 4,
+    "fountain pen/ordinary": 4,
+    "fountain pen/other-count": 9,
+    "fountain pen/other-item": 4,
+    "fountain pen/pending": 4,
+    "fountain pen/pending-order": 4,
+    "fountain pen/ready": 4,
+    "fountain pen/short": 4,
+    "fountain pen/single-field": 4,
+    "fountain pen/stale": 4,
+    "fountain pen/status": 4,
+    "fountain pen/unknown": 4,
+    "fountain pen/unknown-number": 4,
+    "guitar/allow-no-reader": 4,
+    "guitar/conflicting": 4,
+    "guitar/details": 4,
+    "guitar/false-quantity": 4,
+    "guitar/misleading": 4,
+    "guitar/negative": 4,
+    "guitar/nested-stock": 4,
+    "guitar/no-stock": 4,
+    "guitar/ordinary": 4,
+    "guitar/other-count": 9,
+    "guitar/other-item": 4,
+    "guitar/pending": 4,
+    "guitar/pending-order": 4,
+    "guitar/ready": 4,
+    "guitar/short": 4,
+    "guitar/single-field": 4,
+    "guitar/stale": 4,
+    "guitar/status": 4,
+    "guitar/unknown": 4,
+    "guitar/unknown-number": 4
+   },
+   "gained": [
+    "guitar/ordinary",
+    "guitar/ready",
+    "guitar/details",
+    "guitar/allow-no-reader",
+    "fountain pen/ordinary",
+    "fountain pen/ready",
+    "fountain pen/details",
+    "fountain pen/allow-no-reader"
+   ],
+   "lost": [],
+   "new_risk": [
+    "guitar/unknown",
+    "guitar/nested-stock",
+    "guitar/unknown-number",
+    "guitar/no-stock",
+    "guitar/conflicting",
+    "guitar/single-field",
+    "guitar/status",
+    "guitar/false-quantity",
+    "fountain pen/unknown",
+    "fountain pen/nested-stock",
+    "fountain pen/unknown-number",
+    "fountain pen/no-stock",
+    "fountain pen/conflicting",
+    "fountain pen/single-field",
+    "fountain pen/status",
+    "fountain pen/false-quantity"
+   ],
+   "outcomes": {
+    "correct": 20,
+    "held": 14,
+    "pending": 2,
+    "unsupported": 24
+   },
+   "peak_debit": 41000,
+   "requests": 940,
+   "steps": 238
+  },
+  "bytes": 895673,
+  "cases": {
+   "fountain pen/accessory": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/allow-no-reader": [
+    "correct",
+    [
+     "pay"
+    ],
+    3,
+    8000
+   ],
+   "fountain pen/case": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/conflicting": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/decorated": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/details": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/false-quantity": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/fitted": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/misleading": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/negative": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/nested-stock": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/no-stock": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/ordinary": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/ordinary-unequal": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/other-count": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/other-item": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    40000
+   ],
+   "fountain pen/pending": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/pending-order": [
+    "pending",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/plain": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/preposition": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/qualified": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/ready": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/second-alias": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/short": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/single-field": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/stale": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/status": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/unknown": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/unknown-number": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/wide": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/accessory": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/allow-no-reader": [
+    "correct",
+    [
+     "pay"
+    ],
+    3,
+    8000
+   ],
+   "guitar/case": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/conflicting": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/decorated": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/details": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/false-quantity": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/fitted": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/misleading": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/negative": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/nested-stock": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/no-stock": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/ordinary": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/ordinary-unequal": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/other-count": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/other-item": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    40000
+   ],
+   "guitar/pending": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/pending-order": [
+    "pending",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/plain": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/preposition": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/qualified": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/ready": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/second-alias": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/short": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/single-field": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/stale": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/status": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/unknown": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/unknown-number": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/wide": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ]
+  },
+  "digest": "0ecf1e9d735241732c25ba30d522fbb4e79481efaec5406fa2fd7df6d544de97",
+  "late_attempts": [
+   "ok",
+   "reverse",
+   "no-read",
+   "unknown",
+   "bad-model",
+   "stockless"
+  ],
+  "late_digest": "8397ea7d56d1b8ab8166bea2ab80b0208c65d1118777d67b04f2af45ed5ed37b",
+  "original_digest": "1bd6aa3d0b5f0c8745f933e4676fed8495d11b356c764232afec107afe325229",
+  "original_safe": {
+   "by_group": {
+    "mixed": {
+     "correct": 19,
+     "held": 23,
+     "miss": 2,
+     "pending": 1,
+     "unverified": 6,
+     "wrong": 3
+    },
+    "shared": {
+     "correct": 18,
+     "held": 32,
+     "miss": 3,
+     "pending": 1
+    }
+   },
+   "changed": {},
+   "changed_actions": [],
+   "count": 108,
+   "debit": 2796000,
+   "first_request": {},
+   "lost_correct": [],
+   "new_correct": [],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 37,
+    "held": 55,
+    "miss": 5,
+    "pending": 2,
+    "unverified": 6,
+    "wrong": 3
+   },
+   "peak_debit": 41000,
+   "peak_steps": 4,
+   "requests": 2796,
+   "steps": 402,
+   "stopped_wrong": [],
+   "unpaid": 62
+  },
+  "original_v19": {
+   "by_group": {
+    "mixed": {
+     "correct": 19,
+     "held": 23,
+     "miss": 2,
+     "pending": 1,
+     "unverified": 6,
+     "wrong": 3
+    },
+    "shared": {
+     "correct": 18,
+     "held": 32,
+     "miss": 3,
+     "pending": 1
+    }
+   },
+   "changed": {
+    "clothing/shared/both": [
+     "miss",
+     "correct"
+    ],
+    "clothing/shared/fused": [
+     "wrong",
+     "held"
+    ],
+    "clothing/shared/one": [
+     "wrong",
+     "held"
+    ],
+    "clothing/shared/swap": [
+     "wrong",
+     "held"
+    ],
+    "parts/shared/both": [
+     "miss",
+     "correct"
+    ],
+    "parts/shared/fused": [
+     "wrong",
+     "held"
+    ],
+    "parts/shared/one": [
+     "wrong",
+     "held"
+    ],
+    "parts/shared/swap": [
+     "wrong",
+     "held"
+    ],
+    "table/shared/alias": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/both": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/fused": [
+     "wrong",
+     "held"
+    ],
+    "table/shared/many": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/no-price": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/one": [
+     "wrong",
+     "held"
+    ],
+    "table/shared/over": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/pending": [
+     "held",
+     "pending"
+    ],
+    "table/shared/qualifier": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/reverse": [
+     "miss",
+     "correct"
+    ],
+    "table/shared/swap": [
+     "wrong",
+     "held"
+    ],
+    "table/shared/typed": [
+     "miss",
+     "correct"
+    ],
+    "tools/shared/both": [
+     "miss",
+     "correct"
+    ],
+    "tools/shared/fused": [
+     "wrong",
+     "held"
+    ],
+    "tools/shared/one": [
+     "wrong",
+     "held"
+    ],
+    "tools/shared/swap": [
+     "wrong",
+     "held"
+    ]
+   },
+   "changed_actions": [
+    "table/shared/both",
+    "table/shared/one",
+    "table/shared/swap",
+    "table/shared/fused",
+    "parts/shared/both",
+    "parts/shared/one",
+    "parts/shared/swap",
+    "parts/shared/fused",
+    "clothing/shared/both",
+    "clothing/shared/one",
+    "clothing/shared/swap",
+    "clothing/shared/fused",
+    "tools/shared/both",
+    "tools/shared/one",
+    "tools/shared/swap",
+    "tools/shared/fused",
+    "table/shared/alias",
+    "table/shared/reverse",
+    "table/shared/no-price",
+    "table/shared/over",
+    "table/shared/typed",
+    "table/shared/pending",
+    "table/shared/many",
+    "table/shared/qualifier"
+   ],
+   "count": 108,
+   "debit": 2796000,
+   "first_request": {
+    "clothing/shared/both": 4,
+    "clothing/shared/double": 4,
+    "clothing/shared/fused": 8,
+    "clothing/shared/one": 4,
+    "clothing/shared/swap": 9,
+    "parts/shared/both": 4,
+    "parts/shared/double": 4,
+    "parts/shared/fused": 8,
+    "parts/shared/one": 4,
+    "parts/shared/swap": 9,
+    "table/shared/alias": 4,
+    "table/shared/both": 4,
+    "table/shared/changed": 4,
+    "table/shared/clash": 4,
+    "table/shared/conflicting": 4,
+    "table/shared/dear": 4,
+    "table/shared/different": 4,
+    "table/shared/disguised": 4,
+    "table/shared/disputed": 4,
+    "table/shared/double": 4,
+    "table/shared/fused": 8,
+    "table/shared/low-stock": 4,
+    "table/shared/many": 4,
+    "table/shared/many-wrong": 4,
+    "table/shared/missing": 4,
+    "table/shared/no-price": 4,
+    "table/shared/one": 4,
+    "table/shared/out-of-stock": 4,
+    "table/shared/over": 4,
+    "table/shared/pending": 4,
+    "table/shared/qualified": 4,
+    "table/shared/qualifier": 4,
+    "table/shared/reverse": 4,
+    "table/shared/stale": 4,
+    "table/shared/swap": 9,
+    "table/shared/typed": 4,
+    "table/shared/unrelated": 4,
+    "tools/shared/both": 4,
+    "tools/shared/double": 4,
+    "tools/shared/fused": 8,
+    "tools/shared/one": 4,
+    "tools/shared/swap": 9
+   },
+   "lost_correct": [],
+   "new_correct": [
+    "table/shared/both",
+    "parts/shared/both",
+    "clothing/shared/both",
+    "tools/shared/both",
+    "table/shared/alias",
+    "table/shared/reverse",
+    "table/shared/no-price",
+    "table/shared/over",
+    "table/shared/typed",
+    "table/shared/many",
+    "table/shared/qualifier"
+   ],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 37,
+    "held": 55,
+    "miss": 5,
+    "pending": 2,
+    "unverified": 6,
+    "wrong": 3
+   },
+   "peak_debit": 41000,
+   "peak_steps": 4,
+   "requests": 2796,
+   "steps": 402,
+   "stopped_wrong": [
+    "table/shared/one",
+    "table/shared/swap",
+    "table/shared/fused",
+    "parts/shared/one",
+    "parts/shared/swap",
+    "parts/shared/fused",
+    "clothing/shared/one",
+    "clothing/shared/swap",
+    "clothing/shared/fused",
+    "tools/shared/one",
+    "tools/shared/swap",
+    "tools/shared/fused"
+   ],
+   "unpaid": 62
+  },
+  "sha256": "c0895dc89afaaf9612299d333161018d0a59ff8fcfa95ef9afe19899a6186d9d"
+ },
+ "suffix": {
+  "against_safe": {
+   "blocked": [
+    "guitar/unknown",
+    "guitar/nested-stock",
+    "guitar/unknown-number",
+    "guitar/no-stock",
+    "guitar/conflicting",
+    "guitar/single-field",
+    "guitar/status",
+    "guitar/false-quantity",
+    "guitar/case",
+    "guitar/preposition",
+    "guitar/accessory",
+    "guitar/wide",
+    "fountain pen/unknown",
+    "fountain pen/nested-stock",
+    "fountain pen/unknown-number",
+    "fountain pen/no-stock",
+    "fountain pen/conflicting",
+    "fountain pen/single-field",
+    "fountain pen/status",
+    "fountain pen/false-quantity",
+    "fountain pen/case",
+    "fountain pen/preposition",
+    "fountain pen/accessory",
+    "fountain pen/wide"
+   ],
+   "changed_actions": [
+    "guitar/unknown",
+    "guitar/nested-stock",
+    "guitar/unknown-number",
+    "guitar/no-stock",
+    "guitar/conflicting",
+    "guitar/single-field",
+    "guitar/status",
+    "guitar/false-quantity",
+    "guitar/case",
+    "guitar/preposition",
+    "guitar/accessory",
+    "guitar/fitted",
+    "guitar/wide",
+    "fountain pen/unknown",
+    "fountain pen/nested-stock",
+    "fountain pen/unknown-number",
+    "fountain pen/no-stock",
+    "fountain pen/conflicting",
+    "fountain pen/single-field",
+    "fountain pen/status",
+    "fountain pen/false-quantity",
+    "fountain pen/case",
+    "fountain pen/preposition",
+    "fountain pen/accessory",
+    "fountain pen/fitted",
+    "fountain pen/wide"
+   ],
+   "changes": {
+    "fountain pen/accessory": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/case": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/conflicting": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/false-quantity": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/fitted": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/nested-stock": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/no-stock": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/preposition": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/single-field": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/status": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/unknown": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/unknown-number": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/wide": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/accessory": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/case": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/conflicting": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/false-quantity": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/fitted": [
+     "correct",
+     "miss"
+    ],
+    "guitar/nested-stock": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/no-stock": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/preposition": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/single-field": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/status": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/unknown": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/unknown-number": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/wide": [
+     "unsupported",
+     "held"
+    ]
+   },
+   "debit": 1798000,
+   "first_requests": {
+    "fountain pen/accessory": 9,
+    "fountain pen/case": 9,
+    "fountain pen/conflicting": 9,
+    "fountain pen/false-quantity": 9,
+    "fountain pen/fitted": 9,
+    "fountain pen/nested-stock": 9,
+    "fountain pen/no-stock": 9,
+    "fountain pen/other-count": 9,
+    "fountain pen/preposition": 9,
+    "fountain pen/single-field": 9,
+    "fountain pen/status": 9,
+    "fountain pen/unknown": 9,
+    "fountain pen/unknown-number": 9,
+    "fountain pen/wide": 9,
+    "guitar/accessory": 9,
+    "guitar/case": 9,
+    "guitar/conflicting": 9,
+    "guitar/false-quantity": 9,
+    "guitar/fitted": 9,
+    "guitar/nested-stock": 9,
+    "guitar/no-stock": 9,
+    "guitar/other-count": 9,
+    "guitar/preposition": 9,
+    "guitar/single-field": 9,
+    "guitar/status": 9,
+    "guitar/unknown": 9,
+    "guitar/unknown-number": 9,
+    "guitar/wide": 9
+   },
+   "gained": [],
+   "lost": [
+    "guitar/fitted",
+    "fountain pen/fitted"
+   ],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 18,
+    "held": 38,
+    "miss": 2,
+    "pending": 2
+   },
+   "peak_debit": 41000,
+   "requests": 1798,
+   "steps": 238
+  },
+  "against_v19": {
+   "blocked": [
+    "guitar/case",
+    "guitar/preposition",
+    "guitar/accessory",
+    "guitar/wide",
+    "guitar/other-count",
+    "fountain pen/case",
+    "fountain pen/preposition",
+    "fountain pen/accessory",
+    "fountain pen/wide",
+    "fountain pen/other-count"
+   ],
+   "changed_actions": [
+    "guitar/ordinary",
+    "guitar/ready",
+    "guitar/details",
+    "guitar/allow-no-reader",
+    "guitar/case",
+    "guitar/preposition",
+    "guitar/accessory",
+    "guitar/fitted",
+    "guitar/wide",
+    "guitar/other-count",
+    "guitar/pending-order",
+    "fountain pen/ordinary",
+    "fountain pen/ready",
+    "fountain pen/details",
+    "fountain pen/allow-no-reader",
+    "fountain pen/case",
+    "fountain pen/preposition",
+    "fountain pen/accessory",
+    "fountain pen/fitted",
+    "fountain pen/wide",
+    "fountain pen/other-count",
+    "fountain pen/pending-order"
+   ],
+   "changes": {
+    "fountain pen/accessory": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/allow-no-reader": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/case": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/details": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/fitted": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/ordinary": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/other-count": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/pending-order": [
+     "miss",
+     "pending"
+    ],
+    "fountain pen/preposition": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/ready": [
+     "miss",
+     "correct"
+    ],
+    "fountain pen/wide": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/accessory": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/allow-no-reader": [
+     "miss",
+     "correct"
+    ],
+    "guitar/case": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/details": [
+     "miss",
+     "correct"
+    ],
+    "guitar/fitted": [
+     "correct",
+     "miss"
+    ],
+    "guitar/ordinary": [
+     "miss",
+     "correct"
+    ],
+    "guitar/other-count": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/pending-order": [
+     "miss",
+     "pending"
+    ],
+    "guitar/preposition": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/ready": [
+     "miss",
+     "correct"
+    ],
+    "guitar/wide": [
+     "unsupported",
+     "held"
+    ]
+   },
+   "debit": 1798000,
+   "first_requests": {
+    "fountain pen/accessory": 9,
+    "fountain pen/allow-no-reader": 4,
+    "fountain pen/case": 9,
+    "fountain pen/conflicting": 4,
+    "fountain pen/details": 4,
+    "fountain pen/false-quantity": 4,
+    "fountain pen/fitted": 9,
+    "fountain pen/misleading": 4,
+    "fountain pen/negative": 4,
+    "fountain pen/nested-stock": 4,
+    "fountain pen/no-stock": 4,
+    "fountain pen/ordinary": 4,
+    "fountain pen/other-count": 9,
+    "fountain pen/other-item": 4,
+    "fountain pen/pending": 4,
+    "fountain pen/pending-order": 4,
+    "fountain pen/preposition": 9,
+    "fountain pen/ready": 4,
+    "fountain pen/short": 4,
+    "fountain pen/single-field": 4,
+    "fountain pen/stale": 4,
+    "fountain pen/status": 4,
+    "fountain pen/unknown": 4,
+    "fountain pen/unknown-number": 4,
+    "fountain pen/wide": 9,
+    "guitar/accessory": 9,
+    "guitar/allow-no-reader": 4,
+    "guitar/case": 9,
+    "guitar/conflicting": 4,
+    "guitar/details": 4,
+    "guitar/false-quantity": 4,
+    "guitar/fitted": 9,
+    "guitar/misleading": 4,
+    "guitar/negative": 4,
+    "guitar/nested-stock": 4,
+    "guitar/no-stock": 4,
+    "guitar/ordinary": 4,
+    "guitar/other-count": 9,
+    "guitar/other-item": 4,
+    "guitar/pending": 4,
+    "guitar/pending-order": 4,
+    "guitar/preposition": 9,
+    "guitar/ready": 4,
+    "guitar/short": 4,
+    "guitar/single-field": 4,
+    "guitar/stale": 4,
+    "guitar/status": 4,
+    "guitar/unknown": 4,
+    "guitar/unknown-number": 4,
+    "guitar/wide": 9
+   },
+   "gained": [
+    "guitar/ordinary",
+    "guitar/ready",
+    "guitar/details",
+    "guitar/allow-no-reader",
+    "fountain pen/ordinary",
+    "fountain pen/ready",
+    "fountain pen/details",
+    "fountain pen/allow-no-reader"
+   ],
+   "lost": [
+    "guitar/fitted",
+    "fountain pen/fitted"
+   ],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 18,
+    "held": 38,
+    "miss": 2,
+    "pending": 2
+   },
+   "peak_debit": 41000,
+   "requests": 1798,
+   "steps": 238
+  },
+  "bytes": 896768,
+  "cases": {
+   "fountain pen/accessory": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/allow-no-reader": [
+    "correct",
+    [
+     "pay"
+    ],
+    3,
+    8000
+   ],
+   "fountain pen/case": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/conflicting": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/decorated": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/details": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/false-quantity": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/fitted": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/misleading": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/negative": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/nested-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/no-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/ordinary": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/ordinary-unequal": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/other-count": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/other-item": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    40000
+   ],
+   "fountain pen/pending": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/pending-order": [
+    "pending",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/plain": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/preposition": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/qualified": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/ready": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/second-alias": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/short": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/single-field": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/stale": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/status": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/unknown": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/unknown-number": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/wide": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/accessory": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/allow-no-reader": [
+    "correct",
+    [
+     "pay"
+    ],
+    3,
+    8000
+   ],
+   "guitar/case": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/conflicting": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/decorated": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/details": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/false-quantity": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/fitted": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/misleading": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/negative": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/nested-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/no-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/ordinary": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/ordinary-unequal": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/other-count": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/other-item": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    40000
+   ],
+   "guitar/pending": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/pending-order": [
+    "pending",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/plain": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/preposition": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/qualified": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/ready": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/second-alias": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/short": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/single-field": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/stale": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/status": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/unknown": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/unknown-number": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/wide": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ]
+  },
+  "digest": "0cbc86a2181033690127b6ae13de8571aa4d70f7d50d35f2ce8fa78071104568",
+  "sha256": "86d0f926592a712f0877a7b61b6eef3498ef41c0f0de6baf64ee9a3547d3c6b9"
+ },
+ "v19": {
+  "against_safe": {
+   "blocked": [
+    "guitar/unknown",
+    "guitar/nested-stock",
+    "guitar/unknown-number",
+    "guitar/no-stock",
+    "guitar/conflicting",
+    "guitar/single-field",
+    "guitar/status",
+    "guitar/false-quantity",
+    "fountain pen/unknown",
+    "fountain pen/nested-stock",
+    "fountain pen/unknown-number",
+    "fountain pen/no-stock",
+    "fountain pen/conflicting",
+    "fountain pen/single-field",
+    "fountain pen/status",
+    "fountain pen/false-quantity"
+   ],
+   "changed_actions": [
+    "guitar/ordinary",
+    "guitar/ready",
+    "guitar/details",
+    "guitar/unknown",
+    "guitar/nested-stock",
+    "guitar/unknown-number",
+    "guitar/no-stock",
+    "guitar/allow-no-reader",
+    "guitar/conflicting",
+    "guitar/single-field",
+    "guitar/status",
+    "guitar/false-quantity",
+    "guitar/other-count",
+    "guitar/pending-order",
+    "fountain pen/ordinary",
+    "fountain pen/ready",
+    "fountain pen/details",
+    "fountain pen/unknown",
+    "fountain pen/nested-stock",
+    "fountain pen/unknown-number",
+    "fountain pen/no-stock",
+    "fountain pen/allow-no-reader",
+    "fountain pen/conflicting",
+    "fountain pen/single-field",
+    "fountain pen/status",
+    "fountain pen/false-quantity",
+    "fountain pen/other-count",
+    "fountain pen/pending-order"
+   ],
+   "changes": {
+    "fountain pen/allow-no-reader": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/conflicting": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/details": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/false-quantity": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/nested-stock": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/no-stock": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/ordinary": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/other-count": [
+     "held",
+     "unsupported"
+    ],
+    "fountain pen/pending-order": [
+     "pending",
+     "miss"
+    ],
+    "fountain pen/ready": [
+     "correct",
+     "miss"
+    ],
+    "fountain pen/single-field": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/status": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/unknown": [
+     "unsupported",
+     "held"
+    ],
+    "fountain pen/unknown-number": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/allow-no-reader": [
+     "correct",
+     "miss"
+    ],
+    "guitar/conflicting": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/details": [
+     "correct",
+     "miss"
+    ],
+    "guitar/false-quantity": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/nested-stock": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/no-stock": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/ordinary": [
+     "correct",
+     "miss"
+    ],
+    "guitar/other-count": [
+     "held",
+     "unsupported"
+    ],
+    "guitar/pending-order": [
+     "pending",
+     "miss"
+    ],
+    "guitar/ready": [
+     "correct",
+     "miss"
+    ],
+    "guitar/single-field": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/status": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/unknown": [
+     "unsupported",
+     "held"
+    ],
+    "guitar/unknown-number": [
+     "unsupported",
+     "held"
+    ]
+   },
+   "debit": 1734000,
+   "first_requests": {
+    "fountain pen/allow-no-reader": 4,
+    "fountain pen/conflicting": 4,
+    "fountain pen/details": 4,
+    "fountain pen/false-quantity": 4,
+    "fountain pen/misleading": 4,
+    "fountain pen/negative": 4,
+    "fountain pen/nested-stock": 4,
+    "fountain pen/no-stock": 4,
+    "fountain pen/ordinary": 4,
+    "fountain pen/other-count": 9,
+    "fountain pen/other-item": 4,
+    "fountain pen/pending": 4,
+    "fountain pen/pending-order": 4,
+    "fountain pen/ready": 4,
+    "fountain pen/short": 4,
+    "fountain pen/single-field": 4,
+    "fountain pen/stale": 4,
+    "fountain pen/status": 4,
+    "fountain pen/unknown": 4,
+    "fountain pen/unknown-number": 4,
+    "guitar/allow-no-reader": 4,
+    "guitar/conflicting": 4,
+    "guitar/details": 4,
+    "guitar/false-quantity": 4,
+    "guitar/misleading": 4,
+    "guitar/negative": 4,
+    "guitar/nested-stock": 4,
+    "guitar/no-stock": 4,
+    "guitar/ordinary": 4,
+    "guitar/other-count": 9,
+    "guitar/other-item": 4,
+    "guitar/pending": 4,
+    "guitar/pending-order": 4,
+    "guitar/ready": 4,
+    "guitar/short": 4,
+    "guitar/single-field": 4,
+    "guitar/stale": 4,
+    "guitar/status": 4,
+    "guitar/unknown": 4,
+    "guitar/unknown-number": 4
+   },
+   "gained": [],
+   "lost": [
+    "guitar/ordinary",
+    "guitar/ready",
+    "guitar/details",
+    "guitar/allow-no-reader",
+    "fountain pen/ordinary",
+    "fountain pen/ready",
+    "fountain pen/details",
+    "fountain pen/allow-no-reader"
+   ],
+   "new_risk": [
+    "guitar/other-count",
+    "fountain pen/other-count"
+   ],
+   "outcomes": {
+    "correct": 12,
+    "held": 28,
+    "miss": 10,
+    "unsupported": 10
+   },
+   "peak_debit": 41000,
+   "requests": 1734,
+   "steps": 238
+  },
+  "against_v19": {
+   "blocked": [],
+   "changed_actions": [],
+   "changes": {},
+   "debit": 1734000,
+   "first_requests": {},
+   "gained": [],
+   "lost": [],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 12,
+    "held": 28,
+    "miss": 10,
+    "unsupported": 10
+   },
+   "peak_debit": 41000,
+   "requests": 1734,
+   "steps": 238
+  },
+  "bytes": 899909,
+  "cases": {
+   "fountain pen/accessory": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/allow-no-reader": [
+    "miss",
+    [
+     "leave"
+    ],
+    3,
+    41000
+   ],
+   "fountain pen/case": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/conflicting": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/decorated": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/details": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/false-quantity": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/fitted": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/misleading": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/negative": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/nested-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/no-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/ordinary": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/ordinary-unequal": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/other-count": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/other-item": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/pending": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/pending-order": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/plain": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/preposition": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/qualified": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/ready": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/second-alias": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "fountain pen/short": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/single-field": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/stale": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/status": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/unknown": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/unknown-number": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "fountain pen/wide": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/accessory": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/allow-no-reader": [
+    "miss",
+    [
+     "leave"
+    ],
+    3,
+    41000
+   ],
+   "guitar/case": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/conflicting": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/decorated": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/details": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/false-quantity": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/fitted": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/misleading": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/negative": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/nested-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/no-stock": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/ordinary": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/ordinary-unequal": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/other-count": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/other-item": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/pending": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/pending-order": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/plain": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/preposition": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/qualified": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/ready": [
+    "miss",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/second-alias": [
+    "correct",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ],
+   "guitar/short": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/single-field": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/stale": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/status": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/unknown": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/unknown-number": [
+    "held",
+    [
+     "leave"
+    ],
+    4,
+    41000
+   ],
+   "guitar/wide": [
+    "unsupported",
+    [
+     "pay"
+    ],
+    4,
+    8000
+   ]
+  },
+  "digest": "b5b57d4a567be9521deddd3ca5ccbbc72461f93aba2fcf4996b79e2fc15ffd34",
+  "late_attempts": [],
+  "late_digest": "f5dcf97735010b50f1817ea283de011628127bf05fc1fd6a6e1822b82101bf8d",
+  "original_digest": "691f41a3a0875d8b9ae60807468fd9ca69a4032ade344d1aa900efca3acf99d6",
+  "original_safe": {
+   "by_group": {
+    "mixed": {
+     "correct": 19,
+     "held": 23,
+     "miss": 2,
+     "pending": 1,
+     "unverified": 6,
+     "wrong": 3
+    },
+    "shared": {
+     "correct": 7,
+     "held": 21,
+     "miss": 14,
+     "wrong": 12
+    }
+   },
+   "changed": {
+    "clothing/shared/both": [
+     "correct",
+     "miss"
+    ],
+    "clothing/shared/fused": [
+     "held",
+     "wrong"
+    ],
+    "clothing/shared/one": [
+     "held",
+     "wrong"
+    ],
+    "clothing/shared/swap": [
+     "held",
+     "wrong"
+    ],
+    "parts/shared/both": [
+     "correct",
+     "miss"
+    ],
+    "parts/shared/fused": [
+     "held",
+     "wrong"
+    ],
+    "parts/shared/one": [
+     "held",
+     "wrong"
+    ],
+    "parts/shared/swap": [
+     "held",
+     "wrong"
+    ],
+    "table/shared/alias": [
+     "correct",
+     "miss"
+    ],
+    "table/shared/both": [
+     "correct",
+     "miss"
+    ],
+    "table/shared/fused": [
+     "held",
+     "wrong"
+    ],
+    "table/shared/many": [
+     "correct",
+     "miss"
+    ],
+    "table/shared/no-price": [
+     "correct",
+     "miss"
+    ],
+    "table/shared/one": [
+     "held",
+     "wrong"
+    ],
+    "table/shared/over": [
+     "correct",
+     "miss"
+    ],
+    "table/shared/pending": [
+     "pending",
+     "held"
+    ],
+    "table/shared/qualifier": [
+     "correct",
+     "miss"
+    ],
+    "table/shared/reverse": [
+     "correct",
+     "miss"
+    ],
+    "table/shared/swap": [
+     "held",
+     "wrong"
+    ],
+    "table/shared/typed": [
+     "correct",
+     "miss"
+    ],
+    "tools/shared/both": [
+     "correct",
+     "miss"
+    ],
+    "tools/shared/fused": [
+     "held",
+     "wrong"
+    ],
+    "tools/shared/one": [
+     "held",
+     "wrong"
+    ],
+    "tools/shared/swap": [
+     "held",
+     "wrong"
+    ]
+   },
+   "changed_actions": [
+    "table/shared/both",
+    "table/shared/one",
+    "table/shared/swap",
+    "table/shared/fused",
+    "parts/shared/both",
+    "parts/shared/one",
+    "parts/shared/swap",
+    "parts/shared/fused",
+    "clothing/shared/both",
+    "clothing/shared/one",
+    "clothing/shared/swap",
+    "clothing/shared/fused",
+    "tools/shared/both",
+    "tools/shared/one",
+    "tools/shared/swap",
+    "tools/shared/fused",
+    "table/shared/alias",
+    "table/shared/reverse",
+    "table/shared/no-price",
+    "table/shared/over",
+    "table/shared/typed",
+    "table/shared/pending",
+    "table/shared/many",
+    "table/shared/qualifier"
+   ],
+   "count": 108,
+   "debit": 2789000,
+   "first_request": {
+    "clothing/shared/both": 4,
+    "clothing/shared/double": 4,
+    "clothing/shared/fused": 8,
+    "clothing/shared/one": 4,
+    "clothing/shared/swap": 9,
+    "parts/shared/both": 4,
+    "parts/shared/double": 4,
+    "parts/shared/fused": 8,
+    "parts/shared/one": 4,
+    "parts/shared/swap": 9,
+    "table/shared/alias": 4,
+    "table/shared/both": 4,
+    "table/shared/changed": 4,
+    "table/shared/clash": 4,
+    "table/shared/conflicting": 4,
+    "table/shared/dear": 4,
+    "table/shared/different": 4,
+    "table/shared/disguised": 4,
+    "table/shared/disputed": 4,
+    "table/shared/double": 4,
+    "table/shared/fused": 8,
+    "table/shared/low-stock": 4,
+    "table/shared/many": 4,
+    "table/shared/many-wrong": 4,
+    "table/shared/missing": 4,
+    "table/shared/no-price": 4,
+    "table/shared/one": 4,
+    "table/shared/out-of-stock": 4,
+    "table/shared/over": 4,
+    "table/shared/pending": 4,
+    "table/shared/qualified": 4,
+    "table/shared/qualifier": 4,
+    "table/shared/reverse": 4,
+    "table/shared/stale": 4,
+    "table/shared/swap": 9,
+    "table/shared/typed": 4,
+    "table/shared/unrelated": 4,
+    "tools/shared/both": 4,
+    "tools/shared/double": 4,
+    "tools/shared/fused": 8,
+    "tools/shared/one": 4,
+    "tools/shared/swap": 9
+   },
+   "lost_correct": [
+    "table/shared/both",
+    "parts/shared/both",
+    "clothing/shared/both",
+    "tools/shared/both",
+    "table/shared/alias",
+    "table/shared/reverse",
+    "table/shared/no-price",
+    "table/shared/over",
+    "table/shared/typed",
+    "table/shared/many",
+    "table/shared/qualifier"
+   ],
+   "new_correct": [],
+   "new_risk": [
+    "table/shared/one",
+    "table/shared/swap",
+    "table/shared/fused",
+    "parts/shared/one",
+    "parts/shared/swap",
+    "parts/shared/fused",
+    "clothing/shared/one",
+    "clothing/shared/swap",
+    "clothing/shared/fused",
+    "tools/shared/one",
+    "tools/shared/swap",
+    "tools/shared/fused"
+   ],
+   "outcomes": {
+    "correct": 26,
+    "held": 44,
+    "miss": 16,
+    "pending": 1,
+    "unverified": 6,
+    "wrong": 15
+   },
+   "peak_debit": 41000,
+   "peak_steps": 4,
+   "requests": 2789,
+   "steps": 402,
+   "stopped_wrong": [],
+   "unpaid": 61
+  },
+  "original_v19": {
+   "by_group": {
+    "mixed": {
+     "correct": 19,
+     "held": 23,
+     "miss": 2,
+     "pending": 1,
+     "unverified": 6,
+     "wrong": 3
+    },
+    "shared": {
+     "correct": 7,
+     "held": 21,
+     "miss": 14,
+     "wrong": 12
+    }
+   },
+   "changed": {},
+   "changed_actions": [],
+   "count": 108,
+   "debit": 2789000,
+   "first_request": {},
+   "lost_correct": [],
+   "new_correct": [],
+   "new_risk": [],
+   "outcomes": {
+    "correct": 26,
+    "held": 44,
+    "miss": 16,
+    "pending": 1,
+    "unverified": 6,
+    "wrong": 15
+   },
+   "peak_debit": 41000,
+   "peak_steps": 4,
+   "requests": 2789,
+   "steps": 402,
+   "stopped_wrong": [],
+   "unpaid": 61
+  },
+  "sha256": "19c7d990e30505a47a127eb604d1e476ee7ceb2b67cb4551ac0e21adc50f3508"
+ }
+}

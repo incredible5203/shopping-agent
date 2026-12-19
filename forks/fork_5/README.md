@@ -2,6 +2,10 @@
 
 **Frozen at [v19](agent_v19.py) on 2026-12-19.** [Record](agent_v19.json) · [Verification](analysis/v19/README.md) · No paid evaluation or submission for v19. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V20 cross-world decision](update-plan-agent-v20-Codex-2026-12-19.md)** · [Reproduction and limits](analysis/v20-plan/README.md) · [21 worlds](analysis/v20-plan/worlds20.json) · [1,298 paired answer outcomes](analysis/v20-plan/answers.csv) · [1,147 store comparisons](analysis/v20-plan/endings.csv)
+
+The plan selects separate discovery and checkout checks, linked customer answers, verified two-product orders and current offer and fee checks. Cross-category attribute ownership, partial reservations and some paid reads remain unresolved. V19 stays frozen. V20 has no build, paid evaluation or submission.
+
 **[V19 decision after race 58](update-plan-agent-v19-after-race58-Codex-2026-12-19.md)** · [Reproduction and limits](analysis/v19-race58/README.md) · [96 paired store runs](analysis/v19-race58/endings.csv) · [45 offline alternatives](analysis/v19-race58/summary.json) · [78 additional price and interface cases](analysis/v19/results/prices.json.xz)
 
 V19 checks how each store completes or declines a purchase, verifies the basket and fees, and respects a withdrawal after a total notice. An additional guard blocks a detected increase on an unreserved item. The earlier answer proposal remains deferred.
