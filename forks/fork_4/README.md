@@ -775,3 +775,9 @@ Apply LD in CartGate.message_evidence. Source and distribution match the planned
 ## December 19 · v53 freeze
 
 The [version record](agent_v53.json) pins build `7c7f9238446a7e98c9707c04f346ca71c0be35e1`. The [second gate](dist/gate-v53.json) passed against 480 peers. SHA-256 `df42f29b7e52b1ecef632e656bcb05dfa4eb20d1b2d3e162f8088e46a85ae1cf` matches source, distribution and archive. No paid evaluation, registration or submission. Release remains on hold.
+
+## December 19 · v54 decision after v53
+
+[Detailed decision](update-plan-agent-v54-2026-12-19.md) · [Study guide](analysis/v54-plan/README.md) · [Reproduction](analysis/v54-plan/replay.md) · [Verified manifest](analysis/v54-plan/out/verified.json)
+
+Select LM for a future local implementation. It withholds another 240 insufficiently authorized purchases on the v53 panel while preserving 540 valid orders. The 240 remain open. All 419 ordinary successes remain. Keep the text selector, further depth changes, closing, delivery, charge checks, basket publication and edit recovery separate. The working agent and latest freeze remain v53. The operator has deferred submissions until fork4 is public.
