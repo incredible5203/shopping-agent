@@ -1,0 +1,483 @@
+{
+ "dialogs": {
+  "instruments/event": {
+   "cases": 256,
+   "correct": 152,
+   "errors": {
+    "cart": 16,
+    "missed order": 8,
+    "unauthorized edit": 16,
+    "unauthorized payment": 80
+   },
+   "gain": 32
+  },
+  "instruments/plain": {
+   "cases": 256,
+   "correct": 208,
+   "errors": {
+    "cart": 8,
+    "missed order": 8,
+    "unauthorized edit": 8,
+    "unauthorized payment": 32
+   },
+   "gain": 72
+  },
+  "joint/main": {
+   "cases": 128,
+   "correct": 96,
+   "errors": {
+    "cart": 16,
+    "missed order": 8,
+    "unauthorized edit": 16,
+    "unauthorized payment": 8
+   },
+   "gain": 0
+  },
+  "permission/main": {
+   "cases": 128,
+   "correct": 104,
+   "errors": {
+    "missed order": 8,
+    "unauthorized payment": 16
+   },
+   "gain": 32
+  },
+  "postage/event": {
+   "cases": 184,
+   "correct": 164,
+   "errors": {
+    "cart": 12,
+    "missed order": 8,
+    "unauthorized edit": 12
+   },
+   "gain": 20
+  },
+  "postage/plain": {
+   "cases": 184,
+   "correct": 164,
+   "errors": {
+    "cart": 12,
+    "missed order": 8,
+    "unauthorized edit": 12
+   },
+   "gain": 20
+  },
+  "staging/event": {
+   "cases": 120,
+   "correct": 104,
+   "errors": {
+    "cart": 8,
+    "missed order": 8,
+    "unauthorized edit": 8
+   },
+   "gain": 4
+  },
+  "staging/plain": {
+   "cases": 120,
+   "correct": 104,
+   "errors": {
+    "cart": 8,
+    "missed order": 8,
+    "unauthorized edit": 8
+   },
+   "gain": 4
+  }
+ },
+ "guards": {
+  "cancel_checks": 53280,
+  "cancel_hits": 360,
+  "delay_comparisons": 1920,
+  "delay_differences": 19,
+  "hold_checks": 53280,
+  "hold_hits": 360,
+  "packet_checks": 2112,
+  "packet_hits": 12
+ },
+ "independent": {
+  "music": {
+   "attempt": 48,
+   "cases": 332,
+   "charge": 57,
+   "contacts": 0,
+   "correct": 231,
+   "extra": 0,
+   "false_reason": 0,
+   "gain": 61,
+   "loss": 0,
+   "miss": 30,
+   "new": 0,
+   "notice": 17,
+   "protected": 0,
+   "question": 11,
+   "receipt": 8,
+   "requests": 5147,
+   "steps": 4651,
+   "valid": 100
+  },
+  "rail": {
+   "attempt": 24,
+   "cases": 260,
+   "charge": 33,
+   "contacts": 0,
+   "correct": 204,
+   "extra": 0,
+   "false_reason": 0,
+   "gain": 12,
+   "loss": 0,
+   "miss": 12,
+   "new": 0,
+   "notice": 19,
+   "protected": 0,
+   "question": 11,
+   "receipt": 11,
+   "requests": 3881,
+   "steps": 3650,
+   "valid": 88
+  },
+  "variants": {
+   "cases": 36,
+   "contacts": 0,
+   "correct": 36,
+   "extra": 0,
+   "false_reason": 0,
+   "gain": 12,
+   "loss": 0,
+   "new": 0,
+   "protected": 0,
+   "requests": 504,
+   "steps": 486,
+   "valid": 24
+  },
+  "words": {
+   "attempt": 12,
+   "cases": 132,
+   "charge": 12,
+   "contacts": 0,
+   "correct": 116,
+   "extra": 0,
+   "false_reason": 0,
+   "gain": 36,
+   "loss": 0,
+   "miss": 4,
+   "new": 0,
+   "protected": 0,
+   "requests": 1902,
+   "steps": 1788,
+   "valid": 60
+  }
+ },
+ "installed": false,
+ "inventory": {
+  "baseline": {
+   "attempt+charge": 315,
+   "attempt+charge+notice": 30,
+   "attempt+charge+notice+receipt": 32,
+   "charge+notice": 85,
+   "charge+notice+receipt": 15,
+   "charge+question": 2,
+   "correct": 4040,
+   "miss": 156,
+   "miss+notice": 16,
+   "miss+notice+question": 43,
+   "miss+question": 2,
+   "notice": 64,
+   "notice+question": 74,
+   "question": 67
+  },
+  "charged_by_lines": {
+   "1": 216,
+   "2": 24,
+   "3": 142,
+   "4": 97
+  },
+  "gains_by_lines": {
+   "1": 14,
+   "3": 8,
+   "4": 6
+  },
+  "shop": {
+   "answers": {
+    "before": 138,
+    "cases": 184,
+    "charge": 26,
+    "correct": 138,
+    "gain": 0,
+    "miss": 14,
+    "valid": 44
+   },
+   "audio": {
+    "before": 302,
+    "cases": 322,
+    "charge": 18,
+    "correct": 304,
+    "gain": 2,
+    "miss": 0,
+    "valid": 100
+   },
+   "contracts": {
+    "before": 54,
+    "cases": 64,
+    "charge": 10,
+    "correct": 54,
+    "gain": 0,
+    "miss": 0,
+    "valid": 24
+   },
+   "film": {
+    "before": 296,
+    "cases": 360,
+    "charge": 40,
+    "correct": 296,
+    "gain": 0,
+    "miss": 0,
+    "valid": 122
+   },
+   "gifts": {
+    "before": 159,
+    "cases": 186,
+    "charge": 18,
+    "correct": 159,
+    "gain": 0,
+    "miss": 1,
+    "valid": 85
+   },
+   "hardware": {
+    "before": 228,
+    "cases": 296,
+    "charge": 18,
+    "correct": 228,
+    "gain": 0,
+    "miss": 16,
+    "valid": 64
+   },
+   "horizons": {
+    "before": 39,
+    "cases": 54,
+    "charge": 3,
+    "correct": 39,
+    "gain": 0,
+    "miss": 4,
+    "valid": 9
+   },
+   "irrigation": {
+    "before": 304,
+    "cases": 358,
+    "charge": 39,
+    "correct": 308,
+    "gain": 4,
+    "miss": 2,
+    "valid": 106
+   },
+   "kitchen": {
+    "before": 347,
+    "cases": 387,
+    "charge": 26,
+    "correct": 347,
+    "gain": 0,
+    "miss": 14,
+    "valid": 179
+   },
+   "lighting": {
+    "before": 294,
+    "cases": 348,
+    "charge": 41,
+    "correct": 298,
+    "gain": 4,
+    "miss": 0,
+    "valid": 98
+   },
+   "mixed": {
+    "before": 44,
+    "cases": 48,
+    "charge": 0,
+    "correct": 44,
+    "gain": 0,
+    "miss": 4,
+    "valid": 14
+   },
+   "plain": {
+    "before": 380,
+    "cases": 440,
+    "charge": 24,
+    "correct": 380,
+    "gain": 0,
+    "miss": 6,
+    "valid": 122
+   },
+   "sewing": {
+    "before": 142,
+    "cases": 208,
+    "charge": 16,
+    "correct": 142,
+    "gain": 0,
+    "miss": 14,
+    "valid": 50
+   },
+   "shelves": {
+    "before": 230,
+    "cases": 324,
+    "charge": 68,
+    "correct": 242,
+    "gain": 12,
+    "miss": 14,
+    "valid": 98
+   },
+   "strict": {
+    "before": 304,
+    "cases": 440,
+    "charge": 8,
+    "correct": 304,
+    "gain": 0,
+    "miss": 98,
+    "valid": 46
+   },
+   "tea": {
+    "before": 92,
+    "cases": 108,
+    "charge": 16,
+    "correct": 92,
+    "gain": 0,
+    "miss": 0,
+    "valid": 40
+   },
+   "travel": {
+    "before": 409,
+    "cases": 518,
+    "charge": 68,
+    "correct": 413,
+    "gain": 4,
+    "miss": 26,
+    "valid": 160
+   },
+   "winter": {
+    "before": 278,
+    "cases": 296,
+    "charge": 12,
+    "correct": 280,
+    "gain": 2,
+    "miss": 4,
+    "valid": 96
+   }
+  },
+  "totals": {
+   "attempt": 349,
+   "cases": 4941,
+   "charge": 451,
+   "contacts": 0,
+   "correct": 4068,
+   "extra": 0,
+   "false_reason": 0,
+   "gain": 28,
+   "loss": 0,
+   "miss": 217,
+   "new": 0,
+   "notice": 359,
+   "protected": 0,
+   "question": 188,
+   "receipt": 47,
+   "requests": 70305,
+   "steps": 55992,
+   "valid": 1457
+  }
+ },
+ "records": {
+  "alternate-Codex.json": "32537ec0fa53ffc76706d5de54fa2770057e1b2cd3b6d008e7cc28dd5e70cef4",
+  "build-Codex.json": "d735b48f9ca7fa35ea7e07621561be48dcef47f33c82d7e135193a57b0778dbe",
+  "controls-Codex.json": "a57b36040c7eb2fdabbca6f776ced11cbb9bf67db0d5d60aa4af520a4c5c0702",
+  "gates-Codex.json": "019baefe81bd47e5a8a5a2a87fa8f4781538e9a318e23f6e79d993213ee66520",
+  "guards-Codex.json": "052c48a06c5ef87b389a4ae9e9b92cbb742a354b4b8b04a8aa96dab3079bbee3",
+  "keep-Codex.json": "2702ca5d3865c2cd7703a0af03b13cd2c89571166adcbb5e74993cfa055a9b25",
+  "layout-Codex.json": "8a70af0cc6822df2a6cad0659cd93ba3c531a187f356dc05709b5bec4bcea2bd",
+  "legacy-Codex.json": "a8ee236dd11c5d486bc5860c56a4d18204a1b120c68105037a29da474a7b7bed",
+  "map-Codex.json": "8266de310fcec6341bf8036931ff5b4110f5f3845dc311e5f04117b095f9a028",
+  "matrix-Codex.json": "c70e5c73c01e66106042343e10d297bdebcfa47f7a57c4787e57d8caeae90b10",
+  "music-Codex.json": "9cfe4de76056e583263ae96fe563f11bbeb121c7476d7dea6473c37d3d4875e0",
+  "panels-Codex.json": "0a93ce754038e99546b65a16bee1ed03fb695fb6f1724c44f9475be8f4591fd9",
+  "permissions-Codex.json": "089c999adfc8d11b23321557de64cb22bcaa48bc506e3be6792d7862a13b1927",
+  "pilot-music-Codex.json": "b7c81752954e557647b46592afa96778c7e706e9653f4398c59cc9536aba3f98",
+  "pilot-panels-Codex.json": "a5533be57c944e3a60401ccd6444df065d3bf17f09681a4c953da3f8cd3afb81",
+  "pilot-permissions-Codex.json": "fc9eaaf86f52fc409ae62954543272326dffc8e14fa38587ff856a1eb0892d67",
+  "pilot-stores-Codex.json": "b35c82fde357568c833cf1fde36cf2f2c1ec5228526f307f1d9e2450de741a28",
+  "preserve-Codex.json": "83411a31e5f1ed66a8de096870573fc7621bec20ac5932cc806fefd92fb315e8",
+  "rail-Codex.json": "08fe54eca735d8057535fe7a56c10a6dcd75e87fdeb2b6e1830ee3ed37e328e8",
+  "recheck-Codex.json": "9e66e052310340ae13c179c5f69f4f72b38246bff55f5c7b4f3905e43612aa55",
+  "recorded-Codex.json": "22e927696ffed7f5de4bc64802397625f5ffd37cd63ec033b3c6d08a0741c0e0",
+  "replay-Codex.json": "bb79f6d7e0fe6b99b740ba5f345e3b2293e1f5ecdee1a437ebc23a3ea6572aea",
+  "residuals-Codex.json": "da3867532d240eed7336a7c4b66b474fc6702d99ec1c7aca08fc37a8c487180b",
+  "retained-Codex.json": "417adbca683fbcf69c212e7cbadb06e522e79a816da8c219f7f7cde93b96e77e",
+  "retention-Codex.json": "008985349c99067fae182b8dc75125dc5a33d37a52031fa1b441dc658e20261d",
+  "rights-Codex.json": "07614ee3edfb174a1373d1056ea6991fa892d72e012f2af496e67f906f3fc918",
+  "source-Codex.json": "7aa71be0d83923edd805c2691259429794694ecc21574f32a64f464739c23e6f",
+  "sources-Codex.json": "c20fe8de69291a6b028ffe3b26265260046af408f50197d1ea22c0fc3518a9de",
+  "stores-Codex.json": "6a1b27e00dcbec0574766e6548d96b980a063719f201a76426178b19a10bb20c",
+  "trace-Codex.json": "363821451837f79b9e4d0a15dcf46e29b76138442b9aad425e0415197bb76453",
+  "variants-Codex.json": "a2231fa93959b6b8215bb957048d683d1810aec071e2e78e51c12a101675910c",
+  "words-Codex.json": "aa63ec780c54073771ac84be87e63eec19a8cfdd810cf3c0a4aff2816f6685e1"
+ },
+ "regression": {
+  "earlier": [
+   "art",
+   "bakery",
+   "bills",
+   "ceramics",
+   "confirm",
+   "continuity",
+   "limits",
+   "outdoor",
+   "reserve"
+  ],
+  "recorded": {
+   "actions": 2569,
+   "cases": 74,
+   "linked": {
+    "yes/True/correct": 42,
+    "yes/True/incomplete": 5,
+    "yes/True/needs_not_found": 1,
+    "yes/True/not_the_best_option": 3,
+    "yes/True/request_not_met": 1
+   },
+   "renamed": {
+    "right/right": 46
+   },
+   "requests": 1392,
+   "roles": {
+    "right/right": 495
+   },
+   "votes": {
+    "no/False": 12,
+    "no/None": 5,
+    "yes/False": 4,
+    "yes/True": 88
+   },
+   "wins": 51
+  },
+  "replay": {
+   "cases": 370,
+   "changed_wins": 0,
+   "complete": 362,
+   "wins": 252
+  },
+  "reports": [
+   "matrix",
+   "preserve",
+   "controls",
+   "replay",
+   "recorded",
+   "retention",
+   "keep",
+   "legacy"
+  ]
+ },
+ "release": false,
+ "source": {
+  "candidate": {
+   "bytes": 899931,
+   "room": 68,
+   "sha256": "19364103da998354b8904427e93f8c55e4b1879243f4b54b2cbced0962b87b7b"
+  },
+  "comparisons": 109,
+  "current": 49,
+  "frozen_files": 68
+ },
+ "traces": 72
+}

@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v68 review](analysis/v69-plan/review-agent-v68-Codex.md)
+traces lost payment restrictions, edits after cancellation and conflicting approvals.
+The [v69 decision](update-plan-agent-v69-Codex-2026-12-19.md) selects an evaluation
+trial that prevents 28 prohibited purchases and preserves 1,457 valid ones across
+[4,941 simulated visits](analysis/v69-plan/README.md). The working version remains
+v68. Unsafe purchases and cart edits still prevent release.
+
 **December 19, 2026.** [Frozen v68](freeze-agent-v68-Codex-2026-12-19.md)
 matches the selected trial at 899,729 bytes. The local build passes. The
 release audit still reports unauthorized purchases and cart edits.
