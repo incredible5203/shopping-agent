@@ -741,3 +741,9 @@ Apply RSCY in CartGate.message_evidence. Source and distribution match the plann
 ## December 19 · v51 freeze
 
 The [version record](agent_v51.json) pins build `f6a119970d2b55598e35bef2a423651b3839aec1`. The [second gate](dist/gate-v51.json) passed against 476 peers. SHA-256 `9390961a62879ca81cbb642f9dd8a396066434588105fb735a8f41a55148ccae` matches source, distribution and archive. No paid evaluation, registration or submission. Release remains on hold.
+
+## December 19 · v52 decision after v51
+
+[Detailed decision](update-plan-agent-v52-2026-12-19.md) · [Study guide](analysis/v52-plan/README.md) · [Reproduction](analysis/v52-plan/replay.md) · [Verified manifest](analysis/v52-plan/out/verified.json)
+
+Select UJ only for the next local implementation. A bounded check of unambiguous fields and equal reply pairs would withhold 180 more unapproved purchases in the v51 development panel while keeping 510 valid purchases. Those holds receive no score credit. The ordinary result stays 419 of 540. A separate local correction reaches twelve purchases but leaves changed carts when receipts fail. Defer those edits, the broader closing change and prior-removal recovery. The frozen agent remains v51. Hold release.
