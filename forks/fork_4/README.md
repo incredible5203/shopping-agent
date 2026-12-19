@@ -535,3 +535,7 @@ The [version record](agent_v37.json) pins build `63d986db0b55b7af1990cc004592999
 [Decision and dependencies](update-plan-agent-v38-2026-12-19.md) · [Study](analysis/v38-plan/README.md) · [Manifest](analysis/v38-plan/out/verified.json) · [Replay](analysis/v38-plan/replay.md)
 
 Select only the price comparison with the option guard for a later implementation. The 660-case panel prevents 36 additional wrong purchases with 222 labelled valid purchases preserved. The broader reply trial introduces six purchases of a rejected option under repetition. The 342-case layout panel still contains twelve wrong orders and no valid purchase gain. Keep the 899,616-byte v37 source, distribution and archive unchanged. Release remains on hold.
+
+## December 19 · v38 implementation
+
+[PO](update-plan-agent-v38-2026-12-19.md) changes only the comparison of previously rejected variants on unconfigured baskets. [Physical verification](analysis/v38-build/README.md) records 191 jobs per file, 15 extra suites, 570 new paired cases and one transient digest discrepancy with six matching isolation runs. [Manifest](analysis/v38-build/out/verified.json) and [first gate](analysis/v38-build/out/gate.json) agree at 899,856 bytes. Release remains on hold.
