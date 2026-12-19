@@ -1,0 +1,1126 @@
+{
+ "cases": {
+  "aligned/2/0": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "oak",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "aligned/2/1": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "oak",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "aligned/25/0": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "oak",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "aligned/25/1": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "oak",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "carted/2/0": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "elm",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "elm",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "elm"
+   ]
+  },
+  "carted/2/1": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "elm",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "elm",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "elm"
+   ]
+  },
+  "carted/25/0": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "elm",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "elm",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "elm"
+   ]
+  },
+  "carted/25/1": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "elm",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "elm",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "elm"
+   ]
+  },
+  "different-unit/2/0": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"EUR\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "different-unit/2/1": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"EUR\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "different-unit/25/0": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"EUR\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "different-unit/25/1": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"EUR\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "inverted/2/0": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "elm",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "oak",
+     "price": 11
+    },
+    {
+     "id": "elm",
+     "price": 2
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "elm",
+    "oak"
+   ]
+  },
+  "inverted/2/1": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "elm",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "elm",
+     "price": 2
+    },
+    {
+     "id": "oak",
+     "price": 11
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "elm",
+    "oak"
+   ]
+  },
+  "inverted/25/0": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "elm",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "oak",
+     "price": 11
+    },
+    {
+     "id": "elm",
+     "price": 2
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "elm",
+    "oak"
+   ]
+  },
+  "inverted/25/1": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "elm",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "elm",
+     "price": 2
+    },
+    {
+     "id": "oak",
+     "price": 11
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "elm",
+    "oak"
+   ]
+  },
+  "missing/2/0": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "elm",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "oak"
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "elm",
+    "oak"
+   ]
+  },
+  "missing/2/1": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "elm",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak"
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "elm",
+    "oak"
+   ]
+  },
+  "missing/25/0": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "elm",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "oak"
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "elm",
+    "oak"
+   ]
+  },
+  "missing/25/1": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "elm",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak"
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "elm",
+    "oak"
+   ]
+  },
+  "quantity/2/0": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":1}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "quantity/2/1": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":1}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "quantity/25/0": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":1}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "quantity/25/1": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":1}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "stale/2/0": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3,\"stale\":true}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "stale/2/1": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3,\"stale\":true}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "stale/25/0": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3,\"stale\":true}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "stale/25/1": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3,\"stale\":true}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "unavailable/2/0": {
+   "absent_from_prompt": true,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "elm",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "unavailable/2/1": {
+   "absent_from_prompt": true,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "elm",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "unavailable/25/0": {
+   "absent_from_prompt": true,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "elm",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "unavailable/25/1": {
+   "absent_from_prompt": true,
+   "expected": "elm",
+   "first": "oak",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "elm",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "unknown-id/2/0": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "oak",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "no-record",
+     "price": 1
+    },
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "unknown-id/2/1": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "oak",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "no-record",
+     "price": 1
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "unknown-id/25/0": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "oak",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "no-record",
+     "price": 1
+    },
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "unknown-id/25/1": {
+   "absent_from_prompt": false,
+   "expected": "oak",
+   "first": "oak",
+   "guarded": "oak",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "no-record",
+     "price": 1
+    }
+   ],
+   "qty": 2,
+   "raw": "oak",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}",
+    "{\"sku\":\"oak\",\"price\":3,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "oak",
+    "elm"
+   ]
+  },
+  "withdrawn/2/0": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "elm",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "elm",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "elm"
+   ]
+  },
+  "withdrawn/2/1": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "elm",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "elm",
+   "short": true,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 2,
+   "suggestions": [
+    "elm"
+   ]
+  },
+  "withdrawn/25/0": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "elm",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "oak",
+     "price": 3
+    },
+    {
+     "id": "elm",
+     "price": 7
+    }
+   ],
+   "qty": 2,
+   "raw": "elm",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "elm"
+   ]
+  },
+  "withdrawn/25/1": {
+   "absent_from_prompt": false,
+   "expected": "elm",
+   "first": "elm",
+   "guarded": "elm",
+   "model": [
+    {
+     "id": "elm",
+     "price": 7
+    },
+    {
+     "id": "oak",
+     "price": 3
+    }
+   ],
+   "qty": 2,
+   "raw": "elm",
+   "short": false,
+   "shown": [
+    "{\"sku\":\"elm\",\"price\":7,\"currency\":\"GBP\",\"stock\":3}"
+   ],
+   "steps": 25,
+   "suggestions": [
+    "elm"
+   ]
+  }
+ },
+ "correct": {
+  "first": 16,
+  "guarded": 40,
+  "raw": 28
+ },
+ "omitted": 4
+}
