@@ -2,6 +2,10 @@
 
 **Frozen at [v21](agent_v21.py) on 2026-12-19.** [Record](agent_v21.json) · [Verification](analysis/v21/README.md) · No paid evaluation or submission for v21. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V22 decision after the v21 freeze](update-plan-agent-v22-Codex-2026-12-19.md)** · [Tests and limitations](analysis/v22-plan/README.md) · [3,822 comparisons by format](analysis/v22-plan/coverage.csv) · [1,298 customer outcomes](analysis/v22-plan/answers.csv) · [Candidate retention](analysis/v22-plan/discovery.csv) · [Verification](analysis/v22-plan/summary.json)
+
+The next implementation is scoped to search evidence, cross-shelf product matching, lookup charges and expired reservations, price conditions and one-step retries. In scripted controls 41 wrong product payments become refusals. The 498 reader cases show a separate cost of obeying a lookup prohibition. Eighteen orders previously bought after a paid lookup are missed, while 12 legitimate orders are recovered. The v22 experiments are in memory. All release paths remain at v21.
+
 **[V21 decision after the v20 freeze](update-plan-agent-v21-Codex-2026-12-19.md)** · [Reproduction and limitations](analysis/v21-plan/README.md) · [2,882 format comparisons](analysis/v21-plan/coverage.csv) · [1,298 answer outcomes](analysis/v21-plan/answers.csv) · [Summary](analysis/v21-plan/summary.json)
 
 The v21 release covers partial reservations, explicit lookup charges, attribute conflicts across products, sparse categories and conditional replies. The trial preserves tested purchases while some blocked carts consume more model calls. Discovery, replacement, hidden changes and unresolved endings remain open. [Both physical replays](analysis/v21/README.md) match the selected trial.

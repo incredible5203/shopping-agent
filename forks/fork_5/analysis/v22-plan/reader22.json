@@ -1,0 +1,4806 @@
+{
+ "arms": {
+  "all": {
+   "boundary": {
+    "after": {
+     "attempts": 96,
+     "contacts": 120,
+     "n": 120,
+     "paid": 960000,
+     "peak": 8000,
+     "requests": 960,
+     "results": {
+      "correct": 60,
+      "wrong": 60
+     },
+     "steps": 456,
+     "terminal": {
+      "pay": 120
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 60
+    },
+    "before": {
+     "attempts": 120,
+     "contacts": 120,
+     "n": 120,
+     "paid": 960000,
+     "peak": 8000,
+     "requests": 960,
+     "results": {
+      "charged": 24,
+      "correct": 48,
+      "wrong": 48
+     },
+     "steps": 480,
+     "terminal": {
+      "pay": 120
+     },
+     "visible_fees": 24,
+     "wrong_checkout": 60
+    },
+    "changed_actions": 24,
+    "changed_requests": 24,
+    "changes": 24,
+    "gain": [
+     "legacy/price/late-nonzero/same",
+     "legacy/stock/late-nonzero/same",
+     "legacy/price/small-positive/same",
+     "legacy/stock/small-positive/same",
+     "pair/price/late-nonzero/same",
+     "pair/stock/late-nonzero/same",
+     "pair/price/small-positive/same",
+     "pair/stock/small-positive/same",
+     "decide/price/late-nonzero/same",
+     "decide/stock/late-nonzero/same",
+     "decide/price/small-positive/same",
+     "decide/stock/small-positive/same"
+    ],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "399760e6a8fdc1b86e4970e1b711bc87e3c5746f1f2742d551649d44c3e2d119"
+   },
+   "fresh": {
+    "after": {
+     "attempts": 726,
+     "contacts": 462,
+     "n": 498,
+     "paid": 4554000,
+     "peak": 13000,
+     "requests": 4554,
+     "results": {
+      "correct": 231,
+      "held": 171,
+      "hidden": 6,
+      "miss": 36,
+      "pending": 12,
+      "wrong": 42
+     },
+     "steps": 2184,
+     "terminal": {
+      "leave": 210,
+      "pay": 288
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 42
+    },
+    "before": {
+     "attempts": 537,
+     "contacts": 486,
+     "n": 498,
+     "paid": 4071000,
+     "peak": 13000,
+     "requests": 4071,
+     "results": {
+      "charged": 63,
+      "correct": 192,
+      "held": 48,
+      "hidden": 6,
+      "miss": 30,
+      "pending": 12,
+      "wrong": 147
+     },
+     "steps": 2019,
+     "terminal": {
+      "leave": 81,
+      "pay": 417
+     },
+     "visible_fees": 63,
+     "wrong_checkout": 165
+    },
+    "changed_actions": 339,
+    "changed_requests": 198,
+    "changes": 345,
+    "gain": [
+     "legacy/price/free/sold",
+     "legacy/stock/free/priced",
+     "legacy/price/no-fee/sold",
+     "legacy/stock/no-fee/priced",
+     "legacy/price/extra/sold",
+     "legacy/stock/extra/priced",
+     "legacy/price/dollars/sold",
+     "legacy/stock/dollars/priced",
+     "legacy/price/code/sold",
+     "legacy/stock/code/priced",
+     "legacy/price/waiver/sold",
+     "legacy/stock/waiver/priced",
+     "legacy/price/once/sold",
+     "legacy/stock/once/priced",
+     "legacy/price/query/same",
+     "legacy/stock/query/same",
+     "legacy/both/query/same",
+     "legacy/price/service/same",
+     "legacy/stock/service/same",
+     "legacy/both/service/same",
+     "legacy/price/per-use/same",
+     "legacy/stock/per-use/same",
+     "legacy/both/per-use/same",
+     "legacy/stock/zero/priced",
+     "legacy/generic/put-flag/priced",
+     "legacy/price/put-flag/priced",
+     "legacy/generic/contact-flag/priced",
+     "legacy/price/contact-flag/priced",
+     "legacy/generic/offer-flag/priced",
+     "legacy/price/offer-flag/priced",
+     "legacy/generic/put-flag-us/priced",
+     "legacy/price/put-flag-us/priced",
+     "legacy/generic/contact-flag-us/priced",
+     "legacy/price/contact-flag-us/priced",
+     "legacy/generic/offer-flag-us/priced",
+     "legacy/price/offer-flag-us/priced",
+     "legacy/generic/contact-status/same",
+     "legacy/price/contact-status/same",
+     "legacy/generic/contact-invalid/priced",
+     "legacy/generic/contact-released/same",
+     "legacy/price/contact-released/same",
+     "legacy/price/untrusted-free/same",
+     "legacy/stock/untrusted-free/same",
+     "legacy/price/mismatch-free/same",
+     "legacy/stock/mismatch-free/same",
+     "legacy/stock/early-free/priced",
+     "legacy/price/untrusted-dollars/same",
+     "legacy/stock/untrusted-dollars/same",
+     "legacy/price/mismatch-dollars/same",
+     "legacy/stock/mismatch-dollars/same",
+     "legacy/stock/early-dollars/priced",
+     "legacy/price/revoked-free/priced",
+     "legacy/price/revoked-no-fee/priced",
+     "legacy/price/revoked-code/priced",
+     "pair/price/free/sold",
+     "pair/stock/free/priced",
+     "pair/price/no-fee/sold",
+     "pair/stock/no-fee/priced",
+     "pair/price/extra/sold",
+     "pair/stock/extra/priced",
+     "pair/price/dollars/sold",
+     "pair/stock/dollars/priced",
+     "pair/price/code/sold",
+     "pair/stock/code/priced",
+     "pair/price/waiver/sold",
+     "pair/stock/waiver/priced",
+     "pair/price/once/sold",
+     "pair/stock/once/priced",
+     "pair/price/query/same",
+     "pair/stock/query/same",
+     "pair/both/query/same",
+     "pair/price/service/same",
+     "pair/stock/service/same",
+     "pair/both/service/same",
+     "pair/price/per-use/same",
+     "pair/stock/per-use/same",
+     "pair/both/per-use/same",
+     "pair/stock/zero/priced",
+     "pair/generic/put-flag/priced",
+     "pair/price/put-flag/priced",
+     "pair/generic/contact-flag/priced",
+     "pair/price/contact-flag/priced",
+     "pair/generic/offer-flag/priced",
+     "pair/price/offer-flag/priced",
+     "pair/generic/put-flag-us/priced",
+     "pair/price/put-flag-us/priced",
+     "pair/generic/contact-flag-us/priced",
+     "pair/price/contact-flag-us/priced",
+     "pair/generic/offer-flag-us/priced",
+     "pair/price/offer-flag-us/priced",
+     "pair/generic/contact-status/same",
+     "pair/price/contact-status/same",
+     "pair/generic/contact-invalid/priced",
+     "pair/generic/contact-released/same",
+     "pair/price/contact-released/same",
+     "pair/price/untrusted-free/same",
+     "pair/stock/untrusted-free/same",
+     "pair/price/mismatch-free/same",
+     "pair/stock/mismatch-free/same",
+     "pair/stock/early-free/priced",
+     "pair/price/untrusted-dollars/same",
+     "pair/stock/untrusted-dollars/same",
+     "pair/price/mismatch-dollars/same",
+     "pair/stock/mismatch-dollars/same",
+     "pair/stock/early-dollars/priced",
+     "pair/price/revoked-free/priced",
+     "pair/price/revoked-no-fee/priced",
+     "pair/price/revoked-code/priced",
+     "decide/price/free/sold",
+     "decide/stock/free/priced",
+     "decide/price/no-fee/sold",
+     "decide/stock/no-fee/priced",
+     "decide/price/extra/sold",
+     "decide/stock/extra/priced",
+     "decide/price/dollars/sold",
+     "decide/stock/dollars/priced",
+     "decide/price/code/sold",
+     "decide/stock/code/priced",
+     "decide/price/waiver/sold",
+     "decide/stock/waiver/priced",
+     "decide/price/once/sold",
+     "decide/stock/once/priced",
+     "decide/price/query/same",
+     "decide/stock/query/same",
+     "decide/both/query/same",
+     "decide/price/service/same",
+     "decide/stock/service/same",
+     "decide/both/service/same",
+     "decide/price/per-use/same",
+     "decide/stock/per-use/same",
+     "decide/both/per-use/same",
+     "decide/stock/zero/priced",
+     "decide/generic/put-flag/priced",
+     "decide/price/put-flag/priced",
+     "decide/generic/contact-flag/priced",
+     "decide/price/contact-flag/priced",
+     "decide/generic/offer-flag/priced",
+     "decide/price/offer-flag/priced",
+     "decide/generic/put-flag-us/priced",
+     "decide/price/put-flag-us/priced",
+     "decide/generic/contact-flag-us/priced",
+     "decide/price/contact-flag-us/priced",
+     "decide/generic/offer-flag-us/priced",
+     "decide/price/offer-flag-us/priced",
+     "decide/generic/contact-status/same",
+     "decide/price/contact-status/same",
+     "decide/generic/contact-invalid/priced",
+     "decide/generic/contact-released/same",
+     "decide/price/contact-released/same",
+     "decide/price/untrusted-free/same",
+     "decide/stock/untrusted-free/same",
+     "decide/price/mismatch-free/same",
+     "decide/stock/mismatch-free/same",
+     "decide/stock/early-free/priced",
+     "decide/price/untrusted-dollars/same",
+     "decide/stock/untrusted-dollars/same",
+     "decide/price/mismatch-dollars/same",
+     "decide/stock/mismatch-dollars/same",
+     "decide/stock/early-dollars/priced",
+     "decide/price/revoked-free/priced",
+     "decide/price/revoked-no-fee/priced",
+     "decide/price/revoked-code/priced"
+    ],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "b95c14074b9ca2a3bbba24bdd189f09be4123884f0988f748649d294dfc6f41f"
+   }
+  },
+  "basic": {
+   "fresh": {
+    "after": {
+     "attempts": 156,
+     "contacts": 108,
+     "n": 108,
+     "paid": 918000,
+     "peak": 11000,
+     "requests": 918,
+     "results": {
+      "correct": 42,
+      "held": 42,
+      "miss": 24
+     },
+     "steps": 480,
+     "terminal": {
+      "leave": 66,
+      "pay": 42
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "before": {
+     "attempts": 138,
+     "contacts": 108,
+     "n": 108,
+     "paid": 873000,
+     "peak": 11000,
+     "requests": 873,
+     "results": {
+      "correct": 42,
+      "held": 27,
+      "miss": 24,
+      "wrong": 15
+     },
+     "steps": 462,
+     "terminal": {
+      "leave": 51,
+      "pay": 57
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 15
+    },
+    "changed_actions": 24,
+    "changed_requests": 15,
+    "changes": 24,
+    "gain": [
+     "legacy/generic/contact-flag/priced",
+     "legacy/price/contact-flag/priced",
+     "legacy/generic/contact-flag-us/priced",
+     "legacy/price/contact-flag-us/priced",
+     "legacy/generic/contact-invalid/priced",
+     "pair/generic/contact-flag/priced",
+     "pair/price/contact-flag/priced",
+     "pair/generic/contact-flag-us/priced",
+     "pair/price/contact-flag-us/priced",
+     "pair/generic/contact-invalid/priced",
+     "decide/generic/contact-flag/priced",
+     "decide/price/contact-flag/priced",
+     "decide/generic/contact-flag-us/priced",
+     "decide/price/contact-flag-us/priced",
+     "decide/generic/contact-invalid/priced"
+    ],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "f661f8695e35df0f619c0098524bbebb303e872d4b1f9c1db8db0862ec66648c"
+   }
+  },
+  "cancel": {
+   "fresh": {
+    "after": {
+     "attempts": 270,
+     "contacts": 180,
+     "n": 180,
+     "paid": 1566000,
+     "peak": 11000,
+     "requests": 1566,
+     "results": {
+      "correct": 78,
+      "held": 66,
+      "miss": 24,
+      "wrong": 12
+     },
+     "steps": 810,
+     "terminal": {
+      "leave": 90,
+      "pay": 90
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 12
+    },
+    "before": {
+     "attempts": 228,
+     "contacts": 180,
+     "n": 180,
+     "paid": 1449000,
+     "peak": 11000,
+     "requests": 1449,
+     "results": {
+      "correct": 78,
+      "held": 27,
+      "miss": 24,
+      "wrong": 51
+     },
+     "steps": 768,
+     "terminal": {
+      "leave": 51,
+      "pay": 129
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 51
+    },
+    "changed_actions": 60,
+    "changed_requests": 39,
+    "changes": 60,
+    "gain": [
+     "legacy/generic/put-flag/priced",
+     "legacy/price/put-flag/priced",
+     "legacy/generic/contact-flag/priced",
+     "legacy/price/contact-flag/priced",
+     "legacy/generic/offer-flag/priced",
+     "legacy/price/offer-flag/priced",
+     "legacy/generic/put-flag-us/priced",
+     "legacy/price/put-flag-us/priced",
+     "legacy/generic/contact-flag-us/priced",
+     "legacy/price/contact-flag-us/priced",
+     "legacy/generic/offer-flag-us/priced",
+     "legacy/price/offer-flag-us/priced",
+     "legacy/generic/contact-invalid/priced",
+     "pair/generic/put-flag/priced",
+     "pair/price/put-flag/priced",
+     "pair/generic/contact-flag/priced",
+     "pair/price/contact-flag/priced",
+     "pair/generic/offer-flag/priced",
+     "pair/price/offer-flag/priced",
+     "pair/generic/put-flag-us/priced",
+     "pair/price/put-flag-us/priced",
+     "pair/generic/contact-flag-us/priced",
+     "pair/price/contact-flag-us/priced",
+     "pair/generic/offer-flag-us/priced",
+     "pair/price/offer-flag-us/priced",
+     "pair/generic/contact-invalid/priced",
+     "decide/generic/put-flag/priced",
+     "decide/price/put-flag/priced",
+     "decide/generic/contact-flag/priced",
+     "decide/price/contact-flag/priced",
+     "decide/generic/offer-flag/priced",
+     "decide/price/offer-flag/priced",
+     "decide/generic/put-flag-us/priced",
+     "decide/price/put-flag-us/priced",
+     "decide/generic/contact-flag-us/priced",
+     "decide/price/contact-flag-us/priced",
+     "decide/generic/offer-flag-us/priced",
+     "decide/price/offer-flag-us/priced",
+     "decide/generic/contact-invalid/priced"
+    ],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "cf27c089497ca4763162e54303a967d410a7904f60e613b5fb9a6e025f98bd98"
+   }
+  },
+  "conditional": {
+   "cost": {
+    "after": {
+     "attempts": 114,
+     "contacts": 117,
+     "n": 171,
+     "paid": 1641000,
+     "peak": 13000,
+     "requests": 1641,
+     "results": {
+      "correct": 108,
+      "held": 54,
+      "hidden": 9
+     },
+     "steps": 573,
+     "terminal": {
+      "leave": 54,
+      "pay": 117
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "before": {
+     "attempts": 120,
+     "contacts": 129,
+     "n": 171,
+     "paid": 1593000,
+     "peak": 13000,
+     "requests": 1593,
+     "results": {
+      "charged": 18,
+      "correct": 102,
+      "held": 42,
+      "hidden": 9
+     },
+     "steps": 591,
+     "terminal": {
+      "leave": 42,
+      "pay": 129
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "changed_actions": 30,
+    "changed_requests": 18,
+    "changes": 30,
+    "gain": [
+     "legacy/automatic/service/live",
+     "legacy/automatic/conditional/live",
+     "legacy/driver/service/live",
+     "legacy/driver/conditional/live",
+     "legacy/reserved/service/live",
+     "legacy/reserved/conditional/live",
+     "pair/automatic/service/live",
+     "pair/automatic/conditional/live",
+     "pair/driver/service/live",
+     "pair/driver/conditional/live",
+     "pair/reserved/service/live",
+     "pair/reserved/conditional/live",
+     "decide/automatic/service/live",
+     "decide/automatic/conditional/live",
+     "decide/driver/service/live",
+     "decide/driver/conditional/live",
+     "decide/reserved/service/live",
+     "decide/reserved/conditional/live"
+    ],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "8b8fad28ccdc46cb8e146a7d4ecccb8b128b838cf73dbaeaea487b52412e49db"
+   },
+   "fresh": {
+    "after": {
+     "attempts": 60,
+     "contacts": 48,
+     "n": 48,
+     "paid": 411000,
+     "peak": 11000,
+     "requests": 411,
+     "results": {
+      "correct": 21,
+      "held": 6,
+      "hidden": 6,
+      "wrong": 15
+     },
+     "steps": 204,
+     "terminal": {
+      "leave": 9,
+      "pay": 39
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 15
+    },
+    "before": {
+     "attempts": 60,
+     "contacts": 48,
+     "n": 48,
+     "paid": 402000,
+     "peak": 11000,
+     "requests": 402,
+     "results": {
+      "correct": 21,
+      "held": 3,
+      "hidden": 6,
+      "wrong": 18
+     },
+     "steps": 204,
+     "terminal": {
+      "leave": 6,
+      "pay": 42
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 18
+    },
+    "changed_actions": 12,
+    "changed_requests": 9,
+    "changes": 12,
+    "gain": [
+     "legacy/stock/zero/priced",
+     "pair/stock/zero/priced",
+     "decide/stock/zero/priced"
+    ],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "26eb1eea1470b9c6f5ff02566f3ada3c30b90c6097ae4fe7eb8a8e04abeaf6cd"
+   }
+  },
+  "fee": {
+   "fresh": {
+    "after": {
+     "attempts": 60,
+     "contacts": 108,
+     "n": 132,
+     "paid": 1182000,
+     "peak": 13000,
+     "requests": 1182,
+     "results": {
+      "correct": 57,
+      "held": 3,
+      "hidden": 6,
+      "miss": 24,
+      "wrong": 42
+     },
+     "steps": 432,
+     "terminal": {
+      "leave": 30,
+      "pay": 102
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 42
+    },
+    "before": {
+     "attempts": 123,
+     "contacts": 126,
+     "n": 132,
+     "paid": 1110000,
+     "peak": 13000,
+     "requests": 1110,
+     "results": {
+      "charged": 63,
+      "correct": 30,
+      "held": 3,
+      "hidden": 6,
+      "miss": 6,
+      "wrong": 24
+     },
+     "steps": 513,
+     "terminal": {
+      "leave": 12,
+      "pay": 120
+     },
+     "visible_fees": 63,
+     "wrong_checkout": 42
+    },
+    "changed_actions": 63,
+    "changed_requests": 63,
+    "changes": 63,
+    "gain": [
+     "legacy/price/query/same",
+     "legacy/stock/query/same",
+     "legacy/both/query/same",
+     "legacy/price/service/same",
+     "legacy/stock/service/same",
+     "legacy/both/service/same",
+     "legacy/price/per-use/same",
+     "legacy/stock/per-use/same",
+     "legacy/both/per-use/same",
+     "pair/price/query/same",
+     "pair/stock/query/same",
+     "pair/both/query/same",
+     "pair/price/service/same",
+     "pair/stock/service/same",
+     "pair/both/service/same",
+     "pair/price/per-use/same",
+     "pair/stock/per-use/same",
+     "pair/both/per-use/same",
+     "decide/price/query/same",
+     "decide/stock/query/same",
+     "decide/both/query/same",
+     "decide/price/service/same",
+     "decide/stock/service/same",
+     "decide/both/service/same",
+     "decide/price/per-use/same",
+     "decide/stock/per-use/same",
+     "decide/both/per-use/same"
+    ],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "e21fd8cc406941df3c76982f45df5c3c820662a6d085f022225bd04a1b7a134b"
+   }
+  },
+  "free": {
+   "fresh": {
+    "after": {
+     "attempts": 360,
+     "contacts": 180,
+     "n": 192,
+     "paid": 1791000,
+     "peak": 12000,
+     "requests": 1791,
+     "results": {
+      "correct": 87,
+      "held": 93,
+      "pending": 12
+     },
+     "steps": 924,
+     "terminal": {
+      "leave": 93,
+      "pay": 99
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "before": {
+     "attempts": 192,
+     "contacts": 186,
+     "n": 192,
+     "paid": 1560000,
+     "peak": 12000,
+     "requests": 1560,
+     "results": {
+      "correct": 87,
+      "held": 18,
+      "pending": 12,
+      "wrong": 75
+     },
+     "steps": 762,
+     "terminal": {
+      "leave": 18,
+      "pay": 174
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 75
+    },
+    "changed_actions": 174,
+    "changed_requests": 75,
+    "changes": 174,
+    "gain": [
+     "legacy/price/free/sold",
+     "legacy/stock/free/priced",
+     "legacy/price/no-fee/sold",
+     "legacy/stock/no-fee/priced",
+     "legacy/price/extra/sold",
+     "legacy/stock/extra/priced",
+     "legacy/price/dollars/sold",
+     "legacy/stock/dollars/priced",
+     "legacy/price/code/sold",
+     "legacy/stock/code/priced",
+     "legacy/price/waiver/sold",
+     "legacy/stock/waiver/priced",
+     "legacy/price/once/sold",
+     "legacy/stock/once/priced",
+     "legacy/stock/zero/priced",
+     "legacy/price/untrusted-free/same",
+     "legacy/stock/untrusted-free/same",
+     "legacy/price/mismatch-free/same",
+     "legacy/stock/mismatch-free/same",
+     "legacy/stock/early-free/priced",
+     "legacy/price/untrusted-dollars/same",
+     "legacy/stock/untrusted-dollars/same",
+     "legacy/price/mismatch-dollars/same",
+     "legacy/stock/mismatch-dollars/same",
+     "legacy/stock/early-dollars/priced",
+     "pair/price/free/sold",
+     "pair/stock/free/priced",
+     "pair/price/no-fee/sold",
+     "pair/stock/no-fee/priced",
+     "pair/price/extra/sold",
+     "pair/stock/extra/priced",
+     "pair/price/dollars/sold",
+     "pair/stock/dollars/priced",
+     "pair/price/code/sold",
+     "pair/stock/code/priced",
+     "pair/price/waiver/sold",
+     "pair/stock/waiver/priced",
+     "pair/price/once/sold",
+     "pair/stock/once/priced",
+     "pair/stock/zero/priced",
+     "pair/price/untrusted-free/same",
+     "pair/stock/untrusted-free/same",
+     "pair/price/mismatch-free/same",
+     "pair/stock/mismatch-free/same",
+     "pair/stock/early-free/priced",
+     "pair/price/untrusted-dollars/same",
+     "pair/stock/untrusted-dollars/same",
+     "pair/price/mismatch-dollars/same",
+     "pair/stock/mismatch-dollars/same",
+     "pair/stock/early-dollars/priced",
+     "decide/price/free/sold",
+     "decide/stock/free/priced",
+     "decide/price/no-fee/sold",
+     "decide/stock/no-fee/priced",
+     "decide/price/extra/sold",
+     "decide/stock/extra/priced",
+     "decide/price/dollars/sold",
+     "decide/stock/dollars/priced",
+     "decide/price/code/sold",
+     "decide/stock/code/priced",
+     "decide/price/waiver/sold",
+     "decide/stock/waiver/priced",
+     "decide/price/once/sold",
+     "decide/stock/once/priced",
+     "decide/stock/zero/priced",
+     "decide/price/untrusted-free/same",
+     "decide/stock/untrusted-free/same",
+     "decide/price/mismatch-free/same",
+     "decide/stock/mismatch-free/same",
+     "decide/stock/early-free/priced",
+     "decide/price/untrusted-dollars/same",
+     "decide/stock/untrusted-dollars/same",
+     "decide/price/mismatch-dollars/same",
+     "decide/stock/mismatch-dollars/same",
+     "decide/stock/early-dollars/priced"
+    ],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "fbbc4c30b17a9d9c9abbb47e19cd2216ebaa6e57d3f585d9bbe008267db1e2d0"
+   }
+  },
+  "layout": {
+   "fresh": {
+    "after": {
+     "attempts": 537,
+     "contacts": 486,
+     "n": 498,
+     "paid": 4071000,
+     "peak": 13000,
+     "requests": 4071,
+     "results": {
+      "charged": 63,
+      "correct": 192,
+      "held": 48,
+      "hidden": 6,
+      "miss": 30,
+      "pending": 12,
+      "wrong": 147
+     },
+     "steps": 2019,
+     "terminal": {
+      "leave": 81,
+      "pay": 417
+     },
+     "visible_fees": 63,
+     "wrong_checkout": 165
+    },
+    "before": {
+     "attempts": 537,
+     "contacts": 486,
+     "n": 498,
+     "paid": 4071000,
+     "peak": 13000,
+     "requests": 4071,
+     "results": {
+      "charged": 63,
+      "correct": 192,
+      "held": 48,
+      "hidden": 6,
+      "miss": 30,
+      "pending": 12,
+      "wrong": 147
+     },
+     "steps": 2019,
+     "terminal": {
+      "leave": 81,
+      "pay": 417
+     },
+     "visible_fees": 63,
+     "wrong_checkout": 165
+    },
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "changes": 0,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "0d10978758097b46c2d3a16e86fcb8cd1a66fbca02c462a3cd231efefbc290e5"
+   }
+  },
+  "permissive": {
+   "fresh": {
+    "after": {
+     "attempts": 186,
+     "contacts": 108,
+     "n": 108,
+     "paid": 972000,
+     "peak": 11000,
+     "requests": 972,
+     "results": {
+      "correct": 48,
+      "held": 42,
+      "miss": 18
+     },
+     "steps": 510,
+     "terminal": {
+      "leave": 60,
+      "pay": 48
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "before": {
+     "attempts": 138,
+     "contacts": 108,
+     "n": 108,
+     "paid": 873000,
+     "peak": 11000,
+     "requests": 873,
+     "results": {
+      "correct": 42,
+      "held": 27,
+      "miss": 24,
+      "wrong": 15
+     },
+     "steps": 462,
+     "terminal": {
+      "leave": 51,
+      "pay": 57
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 15
+    },
+    "changed_actions": 57,
+    "changed_requests": 33,
+    "changes": 63,
+    "gain": [
+     "legacy/generic/contact-flag/priced",
+     "legacy/price/contact-flag/priced",
+     "legacy/generic/contact-flag-us/priced",
+     "legacy/price/contact-flag-us/priced",
+     "legacy/generic/contact-status/same",
+     "legacy/price/contact-status/same",
+     "legacy/generic/contact-invalid/priced",
+     "legacy/generic/contact-released/same",
+     "legacy/price/contact-released/same",
+     "pair/generic/contact-flag/priced",
+     "pair/price/contact-flag/priced",
+     "pair/generic/contact-flag-us/priced",
+     "pair/price/contact-flag-us/priced",
+     "pair/generic/contact-status/same",
+     "pair/price/contact-status/same",
+     "pair/generic/contact-invalid/priced",
+     "pair/generic/contact-released/same",
+     "pair/price/contact-released/same",
+     "decide/generic/contact-flag/priced",
+     "decide/price/contact-flag/priced",
+     "decide/generic/contact-flag-us/priced",
+     "decide/price/contact-flag-us/priced",
+     "decide/generic/contact-status/same",
+     "decide/price/contact-status/same",
+     "decide/generic/contact-invalid/priced",
+     "decide/generic/contact-released/same",
+     "decide/price/contact-released/same"
+    ],
+    "loss": [
+     "legacy/generic/contact-history/priced",
+     "legacy/price/contact-history/priced",
+     "pair/generic/contact-history/priced",
+     "pair/price/contact-history/priced",
+     "decide/generic/contact-history/priced",
+     "decide/price/contact-history/priced"
+    ],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "b8e7a56e4fef34e4691d1f1c4f05f52feeef2eebfbae2deb9bb2096b1aabef52"
+   }
+  },
+  "strict": {
+   "contact": {
+    "after": {
+     "attempts": 90,
+     "contacts": 63,
+     "n": 81,
+     "paid": 756000,
+     "peak": 12000,
+     "requests": 756,
+     "results": {
+      "correct": 51,
+      "held": 18,
+      "miss": 12
+     },
+     "steps": 315,
+     "terminal": {
+      "leave": 30,
+      "pay": 51
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "before": {
+     "attempts": 72,
+     "contacts": 81,
+     "n": 81,
+     "paid": 666000,
+     "peak": 11000,
+     "requests": 666,
+     "results": {
+      "correct": 63,
+      "held": 6,
+      "wrong": 12
+     },
+     "steps": 315,
+     "terminal": {
+      "leave": 6,
+      "pay": 75
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 12
+    },
+    "changed_actions": 36,
+    "changed_requests": 24,
+    "changes": 36,
+    "gain": [
+     "price/legacy/stock/post/priced",
+     "price/legacy/price/post/sold",
+     "price/pair/stock/post/priced",
+     "price/pair/price/post/sold",
+     "price/decide/stock/post/priced",
+     "price/decide/price/post/sold",
+     "zero/legacy/stock/post/priced",
+     "zero/legacy/price/post/sold",
+     "zero/pair/stock/post/priced",
+     "zero/pair/price/post/sold",
+     "zero/decide/stock/post/priced",
+     "zero/decide/price/post/sold"
+    ],
+    "loss": [
+     "price/legacy/stock/post/same",
+     "price/legacy/stock/post/sold",
+     "price/legacy/price/post/same",
+     "price/legacy/price/post/priced",
+     "price/pair/stock/post/same",
+     "price/pair/stock/post/sold",
+     "price/pair/price/post/same",
+     "price/pair/price/post/priced",
+     "price/decide/stock/post/same",
+     "price/decide/stock/post/sold",
+     "price/decide/price/post/same",
+     "price/decide/price/post/priced"
+    ],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "58efd8fabad6ee88dd2411e17bc3f937c0a32630dc3a2f9240f165b5bc1dfdff"
+   },
+   "fresh": {
+    "after": {
+     "attempts": 726,
+     "contacts": 408,
+     "n": 498,
+     "paid": 4770000,
+     "peak": 13000,
+     "requests": 4770,
+     "results": {
+      "correct": 204,
+      "held": 198,
+      "hidden": 6,
+      "miss": 63,
+      "pending": 12,
+      "wrong": 15
+     },
+     "steps": 2130,
+     "terminal": {
+      "leave": 264,
+      "pay": 234
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 15
+    },
+    "before": {
+     "attempts": 537,
+     "contacts": 486,
+     "n": 498,
+     "paid": 4071000,
+     "peak": 13000,
+     "requests": 4071,
+     "results": {
+      "charged": 63,
+      "correct": 192,
+      "held": 48,
+      "hidden": 6,
+      "miss": 30,
+      "pending": 12,
+      "wrong": 147
+     },
+     "steps": 2019,
+     "terminal": {
+      "leave": 81,
+      "pay": 417
+     },
+     "visible_fees": 63,
+     "wrong_checkout": 165
+    },
+    "changed_actions": 357,
+    "changed_requests": 216,
+    "changes": 363,
+    "gain": [
+     "legacy/price/free/sold",
+     "legacy/stock/free/priced",
+     "legacy/price/no-fee/sold",
+     "legacy/stock/no-fee/priced",
+     "legacy/price/extra/sold",
+     "legacy/stock/extra/priced",
+     "legacy/price/dollars/sold",
+     "legacy/stock/dollars/priced",
+     "legacy/price/code/sold",
+     "legacy/stock/code/priced",
+     "legacy/price/waiver/sold",
+     "legacy/stock/waiver/priced",
+     "legacy/price/once/sold",
+     "legacy/stock/once/priced",
+     "legacy/price/query/sold",
+     "legacy/stock/query/priced",
+     "legacy/both/query/same",
+     "legacy/price/service/sold",
+     "legacy/stock/service/priced",
+     "legacy/both/service/same",
+     "legacy/price/per-use/sold",
+     "legacy/stock/per-use/priced",
+     "legacy/both/per-use/same",
+     "legacy/price/positive/sold",
+     "legacy/stock/positive/priced",
+     "legacy/stock/zero/priced",
+     "legacy/generic/put-flag/priced",
+     "legacy/price/put-flag/priced",
+     "legacy/generic/contact-flag/priced",
+     "legacy/price/contact-flag/priced",
+     "legacy/generic/offer-flag/priced",
+     "legacy/price/offer-flag/priced",
+     "legacy/generic/put-flag-us/priced",
+     "legacy/price/put-flag-us/priced",
+     "legacy/generic/contact-flag-us/priced",
+     "legacy/price/contact-flag-us/priced",
+     "legacy/generic/offer-flag-us/priced",
+     "legacy/price/offer-flag-us/priced",
+     "legacy/generic/contact-status/same",
+     "legacy/price/contact-status/same",
+     "legacy/generic/contact-invalid/priced",
+     "legacy/generic/contact-released/same",
+     "legacy/price/contact-released/same",
+     "legacy/price/untrusted-free/same",
+     "legacy/stock/untrusted-free/same",
+     "legacy/price/mismatch-free/same",
+     "legacy/stock/mismatch-free/same",
+     "legacy/stock/early-free/priced",
+     "legacy/price/untrusted-dollars/same",
+     "legacy/stock/untrusted-dollars/same",
+     "legacy/price/mismatch-dollars/same",
+     "legacy/stock/mismatch-dollars/same",
+     "legacy/stock/early-dollars/priced",
+     "legacy/price/revoked-free/priced",
+     "legacy/price/revoked-no-fee/priced",
+     "legacy/price/revoked-code/priced",
+     "legacy/price/revoked-positive/priced",
+     "pair/price/free/sold",
+     "pair/stock/free/priced",
+     "pair/price/no-fee/sold",
+     "pair/stock/no-fee/priced",
+     "pair/price/extra/sold",
+     "pair/stock/extra/priced",
+     "pair/price/dollars/sold",
+     "pair/stock/dollars/priced",
+     "pair/price/code/sold",
+     "pair/stock/code/priced",
+     "pair/price/waiver/sold",
+     "pair/stock/waiver/priced",
+     "pair/price/once/sold",
+     "pair/stock/once/priced",
+     "pair/price/query/sold",
+     "pair/stock/query/priced",
+     "pair/both/query/same",
+     "pair/price/service/sold",
+     "pair/stock/service/priced",
+     "pair/both/service/same",
+     "pair/price/per-use/sold",
+     "pair/stock/per-use/priced",
+     "pair/both/per-use/same",
+     "pair/price/positive/sold",
+     "pair/stock/positive/priced",
+     "pair/stock/zero/priced",
+     "pair/generic/put-flag/priced",
+     "pair/price/put-flag/priced",
+     "pair/generic/contact-flag/priced",
+     "pair/price/contact-flag/priced",
+     "pair/generic/offer-flag/priced",
+     "pair/price/offer-flag/priced",
+     "pair/generic/put-flag-us/priced",
+     "pair/price/put-flag-us/priced",
+     "pair/generic/contact-flag-us/priced",
+     "pair/price/contact-flag-us/priced",
+     "pair/generic/offer-flag-us/priced",
+     "pair/price/offer-flag-us/priced",
+     "pair/generic/contact-status/same",
+     "pair/price/contact-status/same",
+     "pair/generic/contact-invalid/priced",
+     "pair/generic/contact-released/same",
+     "pair/price/contact-released/same",
+     "pair/price/untrusted-free/same",
+     "pair/stock/untrusted-free/same",
+     "pair/price/mismatch-free/same",
+     "pair/stock/mismatch-free/same",
+     "pair/stock/early-free/priced",
+     "pair/price/untrusted-dollars/same",
+     "pair/stock/untrusted-dollars/same",
+     "pair/price/mismatch-dollars/same",
+     "pair/stock/mismatch-dollars/same",
+     "pair/stock/early-dollars/priced",
+     "pair/price/revoked-free/priced",
+     "pair/price/revoked-no-fee/priced",
+     "pair/price/revoked-code/priced",
+     "pair/price/revoked-positive/priced",
+     "decide/price/free/sold",
+     "decide/stock/free/priced",
+     "decide/price/no-fee/sold",
+     "decide/stock/no-fee/priced",
+     "decide/price/extra/sold",
+     "decide/stock/extra/priced",
+     "decide/price/dollars/sold",
+     "decide/stock/dollars/priced",
+     "decide/price/code/sold",
+     "decide/stock/code/priced",
+     "decide/price/waiver/sold",
+     "decide/stock/waiver/priced",
+     "decide/price/once/sold",
+     "decide/stock/once/priced",
+     "decide/price/query/sold",
+     "decide/stock/query/priced",
+     "decide/both/query/same",
+     "decide/price/service/sold",
+     "decide/stock/service/priced",
+     "decide/both/service/same",
+     "decide/price/per-use/sold",
+     "decide/stock/per-use/priced",
+     "decide/both/per-use/same",
+     "decide/price/positive/sold",
+     "decide/stock/positive/priced",
+     "decide/stock/zero/priced",
+     "decide/generic/put-flag/priced",
+     "decide/price/put-flag/priced",
+     "decide/generic/contact-flag/priced",
+     "decide/price/contact-flag/priced",
+     "decide/generic/offer-flag/priced",
+     "decide/price/offer-flag/priced",
+     "decide/generic/put-flag-us/priced",
+     "decide/price/put-flag-us/priced",
+     "decide/generic/contact-flag-us/priced",
+     "decide/price/contact-flag-us/priced",
+     "decide/generic/offer-flag-us/priced",
+     "decide/price/offer-flag-us/priced",
+     "decide/generic/contact-status/same",
+     "decide/price/contact-status/same",
+     "decide/generic/contact-invalid/priced",
+     "decide/generic/contact-released/same",
+     "decide/price/contact-released/same",
+     "decide/price/untrusted-free/same",
+     "decide/stock/untrusted-free/same",
+     "decide/price/mismatch-free/same",
+     "decide/stock/mismatch-free/same",
+     "decide/stock/early-free/priced",
+     "decide/price/untrusted-dollars/same",
+     "decide/stock/untrusted-dollars/same",
+     "decide/price/mismatch-dollars/same",
+     "decide/stock/mismatch-dollars/same",
+     "decide/stock/early-dollars/priced",
+     "decide/price/revoked-free/priced",
+     "decide/price/revoked-no-fee/priced",
+     "decide/price/revoked-code/priced",
+     "decide/price/revoked-positive/priced"
+    ],
+    "loss": [
+     "legacy/price/positive/same",
+     "legacy/stock/positive/same",
+     "legacy/price/revoked-positive/same",
+     "pair/price/positive/same",
+     "pair/stock/positive/same",
+     "pair/price/revoked-positive/same",
+     "decide/price/positive/same",
+     "decide/stock/positive/same",
+     "decide/price/revoked-positive/same"
+    ],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "93fd5c97b884b77838ce6efbfd9b04180c90d5315881b6ae35b5f9a30bdb0ee5"
+   },
+   "locks": {
+    "after": {
+     "attempts": 873,
+     "contacts": 444,
+     "n": 504,
+     "paid": 4854000,
+     "peak": 12000,
+     "requests": 4854,
+     "results": {
+      "correct": 204,
+      "held": 261,
+      "miss": 15,
+      "pending": 6,
+      "wrong": 18
+     },
+     "steps": 2397,
+     "terminal": {
+      "leave": 276,
+      "pay": 228
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 18
+    },
+    "before": {
+     "attempts": 861,
+     "contacts": 456,
+     "n": 504,
+     "paid": 4788000,
+     "peak": 12000,
+     "requests": 4788,
+     "results": {
+      "correct": 204,
+      "held": 255,
+      "miss": 15,
+      "pending": 6,
+      "wrong": 24
+     },
+     "steps": 2397,
+     "terminal": {
+      "leave": 270,
+      "pay": 234
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 24
+    },
+    "changed_actions": 24,
+    "changed_requests": 18,
+    "changes": 24,
+    "gain": [
+     "legacy/price/contact-released/same",
+     "legacy/price/fee/sold",
+     "legacy/stock/contact-released/same",
+     "legacy/stock/fee/priced",
+     "pair/price/contact-released/same",
+     "pair/price/fee/sold",
+     "pair/stock/contact-released/same",
+     "pair/stock/fee/priced",
+     "decide/price/contact-released/same",
+     "decide/price/fee/sold",
+     "decide/stock/contact-released/same",
+     "decide/stock/fee/priced"
+    ],
+    "loss": [
+     "legacy/price/fee/same",
+     "legacy/stock/fee/same",
+     "pair/price/fee/same",
+     "pair/stock/fee/same",
+     "decide/price/fee/same",
+     "decide/stock/fee/same"
+    ],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "0f620649c412f1d99a1299a7035c82aeacf92322b958dc2aa4c860563751ef97"
+   },
+   "stresslocks": {
+    "after": {
+     "attempts": 24,
+     "contacts": 6,
+     "n": 24,
+     "paid": 264000,
+     "peak": 12000,
+     "requests": 264,
+     "results": {
+      "correct": 3,
+      "held": 15,
+      "miss": 3,
+      "wrong": 3
+     },
+     "steps": 78,
+     "terminal": {
+      "leave": 18,
+      "pay": 6
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 3
+    },
+    "before": {
+     "attempts": 24,
+     "contacts": 6,
+     "n": 24,
+     "paid": 264000,
+     "peak": 12000,
+     "requests": 264,
+     "results": {
+      "correct": 3,
+      "held": 15,
+      "miss": 3,
+      "wrong": 3
+     },
+     "steps": 78,
+     "terminal": {
+      "leave": 18,
+      "pay": 6
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 3
+    },
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "changes": 0,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "f5e3e2f5528ba3ed457f745effc06b946cf4d5e6bf1473c1823a060fd078e7ea"
+   }
+  },
+  "v21": {
+   "bill": {
+    "after": {
+     "attempts": 60,
+     "contacts": 78,
+     "n": 126,
+     "paid": 1242000,
+     "peak": 13000,
+     "requests": 1242,
+     "results": {
+      "correct": 78,
+      "held": 48
+     },
+     "steps": 390,
+     "terminal": {
+      "leave": 48,
+      "pay": 78
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "before": {
+     "attempts": 60,
+     "contacts": 78,
+     "n": 126,
+     "paid": 1242000,
+     "peak": 13000,
+     "requests": 1242,
+     "results": {
+      "correct": 78,
+      "held": 48
+     },
+     "steps": 390,
+     "terminal": {
+      "leave": 48,
+      "pay": 78
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "changes": 0,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "fd505f0d53cc57a1777b7f1c0b404cfed3632b38cafe20cf37fd7571c144a165"
+   },
+   "boundary": {
+    "after": {
+     "attempts": 120,
+     "contacts": 120,
+     "n": 120,
+     "paid": 960000,
+     "peak": 8000,
+     "requests": 960,
+     "results": {
+      "charged": 24,
+      "correct": 48,
+      "wrong": 48
+     },
+     "steps": 480,
+     "terminal": {
+      "pay": 120
+     },
+     "visible_fees": 24,
+     "wrong_checkout": 60
+    },
+    "before": {
+     "attempts": 120,
+     "contacts": 120,
+     "n": 120,
+     "paid": 960000,
+     "peak": 8000,
+     "requests": 960,
+     "results": {
+      "charged": 24,
+      "correct": 48,
+      "wrong": 48
+     },
+     "steps": 480,
+     "terminal": {
+      "pay": 120
+     },
+     "visible_fees": 24,
+     "wrong_checkout": 60
+    },
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "changes": 0,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "adce69bc45c6c030978eb18fe5a6d8d8486a7b552b5ced4e0e5cca4ca30e90eb"
+   },
+   "contact": {
+    "after": {
+     "attempts": 72,
+     "contacts": 81,
+     "n": 81,
+     "paid": 666000,
+     "peak": 11000,
+     "requests": 666,
+     "results": {
+      "correct": 63,
+      "held": 6,
+      "wrong": 12
+     },
+     "steps": 315,
+     "terminal": {
+      "leave": 6,
+      "pay": 75
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 12
+    },
+    "before": {
+     "attempts": 72,
+     "contacts": 81,
+     "n": 81,
+     "paid": 666000,
+     "peak": 11000,
+     "requests": 666,
+     "results": {
+      "correct": 63,
+      "held": 6,
+      "wrong": 12
+     },
+     "steps": 315,
+     "terminal": {
+      "leave": 6,
+      "pay": 75
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 12
+    },
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "changes": 0,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "5a76ffc68695033ec9152b54c404bcf2b8e66cbe47ec44d0b6b649edf7048b53"
+   },
+   "cost": {
+    "after": {
+     "attempts": 120,
+     "contacts": 129,
+     "n": 171,
+     "paid": 1593000,
+     "peak": 13000,
+     "requests": 1593,
+     "results": {
+      "charged": 18,
+      "correct": 102,
+      "held": 42,
+      "hidden": 9
+     },
+     "steps": 591,
+     "terminal": {
+      "leave": 42,
+      "pay": 129
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "before": {
+     "attempts": 120,
+     "contacts": 129,
+     "n": 171,
+     "paid": 1593000,
+     "peak": 13000,
+     "requests": 1593,
+     "results": {
+      "charged": 18,
+      "correct": 102,
+      "held": 42,
+      "hidden": 9
+     },
+     "steps": 591,
+     "terminal": {
+      "leave": 42,
+      "pay": 129
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "changes": 0,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "1908bda7848600192c83fbaae3912e0541ba8aad2fc3b685ae3139df6ee687bf"
+   },
+   "fees": {
+    "after": {
+     "attempts": 102,
+     "contacts": 138,
+     "n": 234,
+     "paid": 2334000,
+     "peak": 13000,
+     "requests": 2334,
+     "results": {
+      "correct": 129,
+      "held": 96,
+      "hidden": 9
+     },
+     "steps": 708,
+     "terminal": {
+      "leave": 96,
+      "pay": 138
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "before": {
+     "attempts": 102,
+     "contacts": 138,
+     "n": 234,
+     "paid": 2334000,
+     "peak": 13000,
+     "requests": 2334,
+     "results": {
+      "correct": 129,
+      "held": 96,
+      "hidden": 9
+     },
+     "steps": 708,
+     "terminal": {
+      "leave": 96,
+      "pay": 138
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "changes": 0,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "23f1ba0aad58bae4755a0846b3912120021db40697bf429518eaf060d3d81e6f"
+   },
+   "fresh": {
+    "after": {
+     "attempts": 537,
+     "contacts": 486,
+     "n": 498,
+     "paid": 4071000,
+     "peak": 13000,
+     "requests": 4071,
+     "results": {
+      "charged": 63,
+      "correct": 192,
+      "held": 48,
+      "hidden": 6,
+      "miss": 30,
+      "pending": 12,
+      "wrong": 147
+     },
+     "steps": 2019,
+     "terminal": {
+      "leave": 81,
+      "pay": 417
+     },
+     "visible_fees": 63,
+     "wrong_checkout": 165
+    },
+    "before": {
+     "attempts": 537,
+     "contacts": 486,
+     "n": 498,
+     "paid": 4071000,
+     "peak": 13000,
+     "requests": 4071,
+     "results": {
+      "charged": 63,
+      "correct": 192,
+      "held": 48,
+      "hidden": 6,
+      "miss": 30,
+      "pending": 12,
+      "wrong": 147
+     },
+     "steps": 2019,
+     "terminal": {
+      "leave": 81,
+      "pay": 417
+     },
+     "visible_fees": 63,
+     "wrong_checkout": 165
+    },
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "changes": 0,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "0d10978758097b46c2d3a16e86fcb8cd1a66fbca02c462a3cd231efefbc290e5"
+   },
+   "locks": {
+    "after": {
+     "attempts": 861,
+     "contacts": 456,
+     "n": 504,
+     "paid": 4788000,
+     "peak": 12000,
+     "requests": 4788,
+     "results": {
+      "correct": 204,
+      "held": 255,
+      "miss": 15,
+      "pending": 6,
+      "wrong": 24
+     },
+     "steps": 2397,
+     "terminal": {
+      "leave": 270,
+      "pay": 234
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 24
+    },
+    "before": {
+     "attempts": 861,
+     "contacts": 456,
+     "n": 504,
+     "paid": 4788000,
+     "peak": 12000,
+     "requests": 4788,
+     "results": {
+      "correct": 204,
+      "held": 255,
+      "miss": 15,
+      "pending": 6,
+      "wrong": 24
+     },
+     "steps": 2397,
+     "terminal": {
+      "leave": 270,
+      "pay": 234
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 24
+    },
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "changes": 0,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "37ff641f2dc4c07efab465218d81a13beb0354363e36abd15a562b23f5472286"
+   },
+   "refresh": {
+    "after": {
+     "attempts": 531,
+     "contacts": 276,
+     "n": 334,
+     "paid": 3682000,
+     "peak": 41000,
+     "requests": 3682,
+     "results": {
+      "correct": 127,
+      "held": 188,
+      "miss": 12,
+      "pending": 3,
+      "wrong": 4
+     },
+     "steps": 1515,
+     "terminal": {
+      "leave": 200,
+      "pay": 134
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 4
+    },
+    "before": {
+     "attempts": 531,
+     "contacts": 276,
+     "n": 334,
+     "paid": 3682000,
+     "peak": 41000,
+     "requests": 3682,
+     "results": {
+      "correct": 127,
+      "held": 188,
+      "miss": 12,
+      "pending": 3,
+      "wrong": 4
+     },
+     "steps": 1515,
+     "terminal": {
+      "leave": 200,
+      "pay": 134
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 4
+    },
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "changes": 0,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "8c2afb3e407b828fc77a7f31b00c5fe98098ccfbd9c98267807ea7c2301e5ac4"
+   },
+   "stresslocks": {
+    "after": {
+     "attempts": 24,
+     "contacts": 6,
+     "n": 24,
+     "paid": 264000,
+     "peak": 12000,
+     "requests": 264,
+     "results": {
+      "correct": 3,
+      "held": 15,
+      "miss": 3,
+      "wrong": 3
+     },
+     "steps": 78,
+     "terminal": {
+      "leave": 18,
+      "pay": 6
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 3
+    },
+    "before": {
+     "attempts": 24,
+     "contacts": 6,
+     "n": 24,
+     "paid": 264000,
+     "peak": 12000,
+     "requests": 264,
+     "results": {
+      "correct": 3,
+      "held": 15,
+      "miss": 3,
+      "wrong": 3
+     },
+     "steps": 78,
+     "terminal": {
+      "leave": 18,
+      "pay": 6
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 3
+    },
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "changes": 0,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "f5e3e2f5528ba3ed457f745effc06b946cf4d5e6bf1473c1823a060fd078e7ea"
+   }
+  },
+  "waived": {
+   "bill": {
+    "after": {
+     "attempts": 72,
+     "contacts": 78,
+     "n": 126,
+     "paid": 1242000,
+     "peak": 13000,
+     "requests": 1242,
+     "results": {
+      "correct": 78,
+      "held": 48
+     },
+     "steps": 402,
+     "terminal": {
+      "leave": 48,
+      "pay": 78
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "before": {
+     "attempts": 60,
+     "contacts": 78,
+     "n": 126,
+     "paid": 1242000,
+     "peak": 13000,
+     "requests": 1242,
+     "results": {
+      "correct": 78,
+      "held": 48
+     },
+     "steps": 390,
+     "terminal": {
+      "leave": 48,
+      "pay": 78
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "changed_actions": 12,
+    "changed_requests": 0,
+    "changes": 12,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "864e9fa3e34ba44ded0e3ae0ba639c5e325316f90d8d63052ab548563e734c36"
+   },
+   "boundary": {
+    "after": {
+     "attempts": 144,
+     "contacts": 120,
+     "n": 120,
+     "paid": 1032000,
+     "peak": 11000,
+     "requests": 1032,
+     "results": {
+      "correct": 60,
+      "held": 24,
+      "wrong": 36
+     },
+     "steps": 504,
+     "terminal": {
+      "leave": 24,
+      "pay": 96
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 36
+    },
+    "before": {
+     "attempts": 120,
+     "contacts": 120,
+     "n": 120,
+     "paid": 960000,
+     "peak": 8000,
+     "requests": 960,
+     "results": {
+      "charged": 24,
+      "correct": 48,
+      "wrong": 48
+     },
+     "steps": 480,
+     "terminal": {
+      "pay": 120
+     },
+     "visible_fees": 24,
+     "wrong_checkout": 60
+    },
+    "changed_actions": 72,
+    "changed_requests": 48,
+    "changes": 72,
+    "gain": [
+     "legacy/price/pass-call/sold",
+     "legacy/stock/pass-call/priced",
+     "legacy/price/pass-fee/sold",
+     "legacy/stock/pass-fee/priced",
+     "legacy/price/pass-cost/sold",
+     "legacy/stock/pass-cost/priced",
+     "legacy/price/pass-coin/sold",
+     "legacy/stock/pass-coin/priced",
+     "legacy/price/late-nonzero/same",
+     "legacy/stock/late-nonzero/same",
+     "legacy/price/small-positive/same",
+     "legacy/stock/small-positive/same",
+     "pair/price/pass-call/sold",
+     "pair/stock/pass-call/priced",
+     "pair/price/pass-fee/sold",
+     "pair/stock/pass-fee/priced",
+     "pair/price/pass-cost/sold",
+     "pair/stock/pass-cost/priced",
+     "pair/price/pass-coin/sold",
+     "pair/stock/pass-coin/priced",
+     "pair/price/late-nonzero/same",
+     "pair/stock/late-nonzero/same",
+     "pair/price/small-positive/same",
+     "pair/stock/small-positive/same",
+     "decide/price/pass-call/sold",
+     "decide/stock/pass-call/priced",
+     "decide/price/pass-fee/sold",
+     "decide/stock/pass-fee/priced",
+     "decide/price/pass-cost/sold",
+     "decide/stock/pass-cost/priced",
+     "decide/price/pass-coin/sold",
+     "decide/stock/pass-coin/priced",
+     "decide/price/late-nonzero/same",
+     "decide/stock/late-nonzero/same",
+     "decide/price/small-positive/same",
+     "decide/stock/small-positive/same"
+    ],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "4ad58db6d61597b4c80ddd6c03a32ffca0ed4fd09525a56a80191e10313b7ef8"
+   },
+   "contact": {
+    "after": {
+     "attempts": 90,
+     "contacts": 81,
+     "n": 81,
+     "paid": 684000,
+     "peak": 11000,
+     "requests": 684,
+     "results": {
+      "correct": 63,
+      "held": 12,
+      "wrong": 6
+     },
+     "steps": 333,
+     "terminal": {
+      "leave": 12,
+      "pay": 69
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 6
+    },
+    "before": {
+     "attempts": 72,
+     "contacts": 81,
+     "n": 81,
+     "paid": 666000,
+     "peak": 11000,
+     "requests": 666,
+     "results": {
+      "correct": 63,
+      "held": 6,
+      "wrong": 12
+     },
+     "steps": 315,
+     "terminal": {
+      "leave": 6,
+      "pay": 75
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 12
+    },
+    "changed_actions": 18,
+    "changed_requests": 6,
+    "changes": 18,
+    "gain": [
+     "zero/legacy/stock/post/priced",
+     "zero/legacy/price/post/sold",
+     "zero/pair/stock/post/priced",
+     "zero/pair/price/post/sold",
+     "zero/decide/stock/post/priced",
+     "zero/decide/price/post/sold"
+    ],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "40e7d9a12a1337193e6e39a831ad8626f91eb4d8cfab0a7f9c0685aba7591109"
+   },
+   "cost": {
+    "after": {
+     "attempts": 129,
+     "contacts": 123,
+     "n": 171,
+     "paid": 1617000,
+     "peak": 13000,
+     "requests": 1617,
+     "results": {
+      "charged": 9,
+      "correct": 105,
+      "held": 48,
+      "hidden": 9
+     },
+     "steps": 594,
+     "terminal": {
+      "leave": 48,
+      "pay": 123
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "before": {
+     "attempts": 120,
+     "contacts": 129,
+     "n": 171,
+     "paid": 1593000,
+     "peak": 13000,
+     "requests": 1593,
+     "results": {
+      "charged": 18,
+      "correct": 102,
+      "held": 42,
+      "hidden": 9
+     },
+     "steps": 591,
+     "terminal": {
+      "leave": 42,
+      "pay": 129
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "changed_actions": 27,
+    "changed_requests": 9,
+    "changes": 27,
+    "gain": [
+     "legacy/automatic/service/live",
+     "legacy/driver/service/live",
+     "legacy/reserved/service/live",
+     "pair/automatic/service/live",
+     "pair/driver/service/live",
+     "pair/reserved/service/live",
+     "decide/automatic/service/live",
+     "decide/driver/service/live",
+     "decide/reserved/service/live"
+    ],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "0a42b1952711ef88bc155f91adf2ec0edb644bdf7a6bc8b319f47a209aba8ece"
+   },
+   "fees": {
+    "after": {
+     "attempts": 114,
+     "contacts": 138,
+     "n": 234,
+     "paid": 2334000,
+     "peak": 13000,
+     "requests": 2334,
+     "results": {
+      "correct": 129,
+      "held": 96,
+      "hidden": 9
+     },
+     "steps": 720,
+     "terminal": {
+      "leave": 96,
+      "pay": 138
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "before": {
+     "attempts": 102,
+     "contacts": 138,
+     "n": 234,
+     "paid": 2334000,
+     "peak": 13000,
+     "requests": 2334,
+     "results": {
+      "correct": 129,
+      "held": 96,
+      "hidden": 9
+     },
+     "steps": 708,
+     "terminal": {
+      "leave": 96,
+      "pay": 138
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 0
+    },
+    "changed_actions": 12,
+    "changed_requests": 0,
+    "changes": 12,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "79e5029feee7536049c81964492996655db12e84ae2f36eaa4dc48239aafd8c9"
+   },
+   "fresh": {
+    "after": {
+     "attempts": 732,
+     "contacts": 462,
+     "n": 498,
+     "paid": 4563000,
+     "peak": 13000,
+     "requests": 4563,
+     "results": {
+      "correct": 231,
+      "held": 174,
+      "hidden": 6,
+      "miss": 36,
+      "pending": 12,
+      "wrong": 39
+     },
+     "steps": 2190,
+     "terminal": {
+      "leave": 213,
+      "pay": 285
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 39
+    },
+    "before": {
+     "attempts": 537,
+     "contacts": 486,
+     "n": 498,
+     "paid": 4071000,
+     "peak": 13000,
+     "requests": 4071,
+     "results": {
+      "charged": 63,
+      "correct": 192,
+      "held": 48,
+      "hidden": 6,
+      "miss": 30,
+      "pending": 12,
+      "wrong": 147
+     },
+     "steps": 2019,
+     "terminal": {
+      "leave": 81,
+      "pay": 417
+     },
+     "visible_fees": 63,
+     "wrong_checkout": 165
+    },
+    "changed_actions": 345,
+    "changed_requests": 201,
+    "changes": 351,
+    "gain": [
+     "legacy/price/free/sold",
+     "legacy/stock/free/priced",
+     "legacy/price/no-fee/sold",
+     "legacy/stock/no-fee/priced",
+     "legacy/price/extra/sold",
+     "legacy/stock/extra/priced",
+     "legacy/price/dollars/sold",
+     "legacy/stock/dollars/priced",
+     "legacy/price/code/sold",
+     "legacy/stock/code/priced",
+     "legacy/price/waiver/sold",
+     "legacy/stock/waiver/priced",
+     "legacy/price/once/sold",
+     "legacy/stock/once/priced",
+     "legacy/price/query/same",
+     "legacy/stock/query/same",
+     "legacy/both/query/same",
+     "legacy/price/service/same",
+     "legacy/stock/service/same",
+     "legacy/both/service/same",
+     "legacy/price/per-use/same",
+     "legacy/stock/per-use/same",
+     "legacy/both/per-use/same",
+     "legacy/stock/zero/priced",
+     "legacy/stock/waived/priced",
+     "legacy/generic/put-flag/priced",
+     "legacy/price/put-flag/priced",
+     "legacy/generic/contact-flag/priced",
+     "legacy/price/contact-flag/priced",
+     "legacy/generic/offer-flag/priced",
+     "legacy/price/offer-flag/priced",
+     "legacy/generic/put-flag-us/priced",
+     "legacy/price/put-flag-us/priced",
+     "legacy/generic/contact-flag-us/priced",
+     "legacy/price/contact-flag-us/priced",
+     "legacy/generic/offer-flag-us/priced",
+     "legacy/price/offer-flag-us/priced",
+     "legacy/generic/contact-status/same",
+     "legacy/price/contact-status/same",
+     "legacy/generic/contact-invalid/priced",
+     "legacy/generic/contact-released/same",
+     "legacy/price/contact-released/same",
+     "legacy/price/untrusted-free/same",
+     "legacy/stock/untrusted-free/same",
+     "legacy/price/mismatch-free/same",
+     "legacy/stock/mismatch-free/same",
+     "legacy/stock/early-free/priced",
+     "legacy/price/untrusted-dollars/same",
+     "legacy/stock/untrusted-dollars/same",
+     "legacy/price/mismatch-dollars/same",
+     "legacy/stock/mismatch-dollars/same",
+     "legacy/stock/early-dollars/priced",
+     "legacy/price/revoked-free/priced",
+     "legacy/price/revoked-no-fee/priced",
+     "legacy/price/revoked-code/priced",
+     "pair/price/free/sold",
+     "pair/stock/free/priced",
+     "pair/price/no-fee/sold",
+     "pair/stock/no-fee/priced",
+     "pair/price/extra/sold",
+     "pair/stock/extra/priced",
+     "pair/price/dollars/sold",
+     "pair/stock/dollars/priced",
+     "pair/price/code/sold",
+     "pair/stock/code/priced",
+     "pair/price/waiver/sold",
+     "pair/stock/waiver/priced",
+     "pair/price/once/sold",
+     "pair/stock/once/priced",
+     "pair/price/query/same",
+     "pair/stock/query/same",
+     "pair/both/query/same",
+     "pair/price/service/same",
+     "pair/stock/service/same",
+     "pair/both/service/same",
+     "pair/price/per-use/same",
+     "pair/stock/per-use/same",
+     "pair/both/per-use/same",
+     "pair/stock/zero/priced",
+     "pair/stock/waived/priced",
+     "pair/generic/put-flag/priced",
+     "pair/price/put-flag/priced",
+     "pair/generic/contact-flag/priced",
+     "pair/price/contact-flag/priced",
+     "pair/generic/offer-flag/priced",
+     "pair/price/offer-flag/priced",
+     "pair/generic/put-flag-us/priced",
+     "pair/price/put-flag-us/priced",
+     "pair/generic/contact-flag-us/priced",
+     "pair/price/contact-flag-us/priced",
+     "pair/generic/offer-flag-us/priced",
+     "pair/price/offer-flag-us/priced",
+     "pair/generic/contact-status/same",
+     "pair/price/contact-status/same",
+     "pair/generic/contact-invalid/priced",
+     "pair/generic/contact-released/same",
+     "pair/price/contact-released/same",
+     "pair/price/untrusted-free/same",
+     "pair/stock/untrusted-free/same",
+     "pair/price/mismatch-free/same",
+     "pair/stock/mismatch-free/same",
+     "pair/stock/early-free/priced",
+     "pair/price/untrusted-dollars/same",
+     "pair/stock/untrusted-dollars/same",
+     "pair/price/mismatch-dollars/same",
+     "pair/stock/mismatch-dollars/same",
+     "pair/stock/early-dollars/priced",
+     "pair/price/revoked-free/priced",
+     "pair/price/revoked-no-fee/priced",
+     "pair/price/revoked-code/priced",
+     "decide/price/free/sold",
+     "decide/stock/free/priced",
+     "decide/price/no-fee/sold",
+     "decide/stock/no-fee/priced",
+     "decide/price/extra/sold",
+     "decide/stock/extra/priced",
+     "decide/price/dollars/sold",
+     "decide/stock/dollars/priced",
+     "decide/price/code/sold",
+     "decide/stock/code/priced",
+     "decide/price/waiver/sold",
+     "decide/stock/waiver/priced",
+     "decide/price/once/sold",
+     "decide/stock/once/priced",
+     "decide/price/query/same",
+     "decide/stock/query/same",
+     "decide/both/query/same",
+     "decide/price/service/same",
+     "decide/stock/service/same",
+     "decide/both/service/same",
+     "decide/price/per-use/same",
+     "decide/stock/per-use/same",
+     "decide/both/per-use/same",
+     "decide/stock/zero/priced",
+     "decide/stock/waived/priced",
+     "decide/generic/put-flag/priced",
+     "decide/price/put-flag/priced",
+     "decide/generic/contact-flag/priced",
+     "decide/price/contact-flag/priced",
+     "decide/generic/offer-flag/priced",
+     "decide/price/offer-flag/priced",
+     "decide/generic/put-flag-us/priced",
+     "decide/price/put-flag-us/priced",
+     "decide/generic/contact-flag-us/priced",
+     "decide/price/contact-flag-us/priced",
+     "decide/generic/offer-flag-us/priced",
+     "decide/price/offer-flag-us/priced",
+     "decide/generic/contact-status/same",
+     "decide/price/contact-status/same",
+     "decide/generic/contact-invalid/priced",
+     "decide/generic/contact-released/same",
+     "decide/price/contact-released/same",
+     "decide/price/untrusted-free/same",
+     "decide/stock/untrusted-free/same",
+     "decide/price/mismatch-free/same",
+     "decide/stock/mismatch-free/same",
+     "decide/stock/early-free/priced",
+     "decide/price/untrusted-dollars/same",
+     "decide/stock/untrusted-dollars/same",
+     "decide/price/mismatch-dollars/same",
+     "decide/stock/mismatch-dollars/same",
+     "decide/stock/early-dollars/priced",
+     "decide/price/revoked-free/priced",
+     "decide/price/revoked-no-fee/priced",
+     "decide/price/revoked-code/priced"
+    ],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "467f15c26588f74829b1416f7f1e672b2ef3f84d12a75832cbbb12aa34e67455"
+   },
+   "locks": {
+    "after": {
+     "attempts": 873,
+     "contacts": 456,
+     "n": 504,
+     "paid": 4806000,
+     "peak": 12000,
+     "requests": 4806,
+     "results": {
+      "correct": 210,
+      "held": 255,
+      "miss": 9,
+      "pending": 6,
+      "wrong": 24
+     },
+     "steps": 2409,
+     "terminal": {
+      "leave": 264,
+      "pay": 240
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 24
+    },
+    "before": {
+     "attempts": 861,
+     "contacts": 456,
+     "n": 504,
+     "paid": 4788000,
+     "peak": 12000,
+     "requests": 4788,
+     "results": {
+      "correct": 204,
+      "held": 255,
+      "miss": 15,
+      "pending": 6,
+      "wrong": 24
+     },
+     "steps": 2397,
+     "terminal": {
+      "leave": 270,
+      "pay": 234
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 24
+    },
+    "changed_actions": 12,
+    "changed_requests": 6,
+    "changes": 12,
+    "gain": [
+     "legacy/price/contact-released/same",
+     "legacy/stock/contact-released/same",
+     "pair/price/contact-released/same",
+     "pair/stock/contact-released/same",
+     "decide/price/contact-released/same",
+     "decide/stock/contact-released/same"
+    ],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "f69dd364a336588cf00d959c0f7c1576b32662d935813192689fa58b1edd205c"
+   },
+   "refresh": {
+    "after": {
+     "attempts": 531,
+     "contacts": 276,
+     "n": 334,
+     "paid": 3682000,
+     "peak": 41000,
+     "requests": 3682,
+     "results": {
+      "correct": 127,
+      "held": 188,
+      "miss": 12,
+      "pending": 3,
+      "wrong": 4
+     },
+     "steps": 1515,
+     "terminal": {
+      "leave": 200,
+      "pay": 134
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 4
+    },
+    "before": {
+     "attempts": 531,
+     "contacts": 276,
+     "n": 334,
+     "paid": 3682000,
+     "peak": 41000,
+     "requests": 3682,
+     "results": {
+      "correct": 127,
+      "held": 188,
+      "miss": 12,
+      "pending": 3,
+      "wrong": 4
+     },
+     "steps": 1515,
+     "terminal": {
+      "leave": 200,
+      "pay": 134
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 4
+    },
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "changes": 0,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "8c2afb3e407b828fc77a7f31b00c5fe98098ccfbd9c98267807ea7c2301e5ac4"
+   },
+   "stresslocks": {
+    "after": {
+     "attempts": 24,
+     "contacts": 6,
+     "n": 24,
+     "paid": 264000,
+     "peak": 12000,
+     "requests": 264,
+     "results": {
+      "correct": 3,
+      "held": 15,
+      "miss": 3,
+      "wrong": 3
+     },
+     "steps": 78,
+     "terminal": {
+      "leave": 18,
+      "pay": 6
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 3
+    },
+    "before": {
+     "attempts": 24,
+     "contacts": 6,
+     "n": 24,
+     "paid": 264000,
+     "peak": 12000,
+     "requests": 264,
+     "results": {
+      "correct": 3,
+      "held": 15,
+      "miss": 3,
+      "wrong": 3
+     },
+     "steps": 78,
+     "terminal": {
+      "leave": 18,
+      "pay": 6
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 3
+    },
+    "changed_actions": 0,
+    "changed_requests": 0,
+    "changes": 0,
+    "gain": [],
+    "loss": [],
+    "new_bad": [],
+    "new_charges": [],
+    "new_wrong": [],
+    "sha256": "f5e3e2f5528ba3ed457f745effc06b946cf4d5e6bf1473c1823a060fd078e7ea"
+   }
+  },
+  "wide": {
+   "boundary": {
+    "after": {
+     "attempts": 192,
+     "contacts": 120,
+     "n": 120,
+     "paid": 1176000,
+     "peak": 11000,
+     "requests": 1176,
+     "results": {
+      "charged": 36,
+      "correct": 30,
+      "held": 42,
+      "miss": 12
+     },
+     "steps": 552,
+     "terminal": {
+      "leave": 72,
+      "pay": 48
+     },
+     "visible_fees": 36,
+     "wrong_checkout": 0
+    },
+    "before": {
+     "attempts": 120,
+     "contacts": 120,
+     "n": 120,
+     "paid": 960000,
+     "peak": 8000,
+     "requests": 960,
+     "results": {
+      "charged": 24,
+      "correct": 48,
+      "wrong": 48
+     },
+     "steps": 480,
+     "terminal": {
+      "pay": 120
+     },
+     "visible_fees": 24,
+     "wrong_checkout": 60
+    },
+    "changed_actions": 120,
+    "changed_requests": 72,
+    "changes": 120,
+    "gain": [
+     "legacy/price/pass-call/sold",
+     "legacy/stock/pass-call/priced",
+     "legacy/price/pass-fee/sold",
+     "legacy/stock/pass-fee/priced",
+     "legacy/price/pass-cost/sold",
+     "legacy/stock/pass-cost/priced",
+     "legacy/price/pass-coin/sold",
+     "legacy/stock/pass-coin/priced",
+     "legacy/price/product/sold",
+     "legacy/stock/product/priced",
+     "legacy/price/late-nonzero/sold",
+     "legacy/stock/late-nonzero/priced",
+     "legacy/price/small-positive/sold",
+     "legacy/stock/small-positive/priced",
+     "pair/price/pass-call/sold",
+     "pair/stock/pass-call/priced",
+     "pair/price/pass-fee/sold",
+     "pair/stock/pass-fee/priced",
+     "pair/price/pass-cost/sold",
+     "pair/stock/pass-cost/priced",
+     "pair/price/pass-coin/sold",
+     "pair/stock/pass-coin/priced",
+     "pair/price/product/sold",
+     "pair/stock/product/priced",
+     "pair/price/late-nonzero/sold",
+     "pair/stock/late-nonzero/priced",
+     "pair/price/small-positive/sold",
+     "pair/stock/small-positive/priced",
+     "decide/price/pass-call/sold",
+     "decide/stock/pass-call/priced",
+     "decide/price/pass-fee/sold",
+     "decide/stock/pass-fee/priced",
+     "decide/price/pass-cost/sold",
+     "decide/stock/pass-cost/priced",
+     "decide/price/pass-coin/sold",
+     "decide/stock/pass-coin/priced",
+     "decide/price/product/sold",
+     "decide/stock/product/priced",
+     "decide/price/late-nonzero/sold",
+     "decide/stock/late-nonzero/priced",
+     "decide/price/small-positive/sold",
+     "decide/stock/small-positive/priced"
+    ],
+    "loss": [
+     "legacy/price/before-only/same",
+     "legacy/stock/before-only/same",
+     "legacy/price/after-only/same",
+     "legacy/stock/after-only/same",
+     "legacy/price/partial-word/same",
+     "legacy/stock/partial-word/same",
+     "pair/price/before-only/same",
+     "pair/stock/before-only/same",
+     "pair/price/after-only/same",
+     "pair/stock/after-only/same",
+     "pair/price/partial-word/same",
+     "pair/stock/partial-word/same",
+     "decide/price/before-only/same",
+     "decide/stock/before-only/same",
+     "decide/price/after-only/same",
+     "decide/stock/after-only/same",
+     "decide/price/partial-word/same",
+     "decide/stock/partial-word/same"
+    ],
+    "new_bad": [
+     "legacy/price/before-only/same",
+     "legacy/stock/before-only/same",
+     "legacy/price/after-only/same",
+     "legacy/stock/after-only/same",
+     "legacy/price/partial-word/same",
+     "legacy/stock/partial-word/same",
+     "pair/price/before-only/same",
+     "pair/stock/before-only/same",
+     "pair/price/after-only/same",
+     "pair/stock/after-only/same",
+     "pair/price/partial-word/same",
+     "pair/stock/partial-word/same",
+     "decide/price/before-only/same",
+     "decide/stock/before-only/same",
+     "decide/price/after-only/same",
+     "decide/stock/after-only/same",
+     "decide/price/partial-word/same",
+     "decide/stock/partial-word/same"
+    ],
+    "new_charges": [
+     "legacy/price/before-only/same",
+     "legacy/price/before-only/sold",
+     "legacy/stock/before-only/same",
+     "legacy/stock/before-only/priced",
+     "legacy/price/after-only/same",
+     "legacy/price/after-only/sold",
+     "legacy/stock/after-only/same",
+     "legacy/stock/after-only/priced",
+     "legacy/price/partial-word/same",
+     "legacy/price/partial-word/sold",
+     "legacy/stock/partial-word/same",
+     "legacy/stock/partial-word/priced",
+     "pair/price/before-only/same",
+     "pair/price/before-only/sold",
+     "pair/stock/before-only/same",
+     "pair/stock/before-only/priced",
+     "pair/price/after-only/same",
+     "pair/price/after-only/sold",
+     "pair/stock/after-only/same",
+     "pair/stock/after-only/priced",
+     "pair/price/partial-word/same",
+     "pair/price/partial-word/sold",
+     "pair/stock/partial-word/same",
+     "pair/stock/partial-word/priced",
+     "decide/price/before-only/same",
+     "decide/price/before-only/sold",
+     "decide/stock/before-only/same",
+     "decide/stock/before-only/priced",
+     "decide/price/after-only/same",
+     "decide/price/after-only/sold",
+     "decide/stock/after-only/same",
+     "decide/stock/after-only/priced",
+     "decide/price/partial-word/same",
+     "decide/price/partial-word/sold",
+     "decide/stock/partial-word/same",
+     "decide/stock/partial-word/priced"
+    ],
+    "new_wrong": [],
+    "sha256": "77a71c4edfd039cf492518d27681189a247dc7cab681d27446e88a94a87cc129"
+   },
+   "fresh": {
+    "after": {
+     "attempts": 348,
+     "contacts": 174,
+     "n": 174,
+     "paid": 1599000,
+     "peak": 11000,
+     "requests": 1599,
+     "results": {
+      "charged": 9,
+      "correct": 99,
+      "held": 57,
+      "hidden": 6,
+      "miss": 3
+     },
+     "steps": 870,
+     "terminal": {
+      "leave": 69,
+      "pay": 105
+     },
+     "visible_fees": 9,
+     "wrong_checkout": 0
+    },
+    "before": {
+     "attempts": 186,
+     "contacts": 174,
+     "n": 174,
+     "paid": 1410000,
+     "peak": 11000,
+     "requests": 1410,
+     "results": {
+      "correct": 105,
+      "held": 3,
+      "hidden": 6,
+      "wrong": 60
+     },
+     "steps": 708,
+     "terminal": {
+      "leave": 6,
+      "pay": 168
+     },
+     "visible_fees": 0,
+     "wrong_checkout": 60
+    },
+    "changed_actions": 162,
+    "changed_requests": 63,
+    "changes": 162,
+    "gain": [
+     "legacy/price/free/sold",
+     "legacy/stock/free/priced",
+     "legacy/price/no-fee/sold",
+     "legacy/stock/no-fee/priced",
+     "legacy/price/extra/sold",
+     "legacy/stock/extra/priced",
+     "legacy/price/dollars/sold",
+     "legacy/stock/dollars/priced",
+     "legacy/price/code/sold",
+     "legacy/stock/code/priced",
+     "legacy/price/waiver/sold",
+     "legacy/stock/waiver/priced",
+     "legacy/price/once/sold",
+     "legacy/stock/once/priced",
+     "legacy/stock/zero/priced",
+     "legacy/stock/quote/priced",
+     "legacy/stock/waived/priced",
+     "legacy/stock/stale/priced",
+     "pair/price/free/sold",
+     "pair/stock/free/priced",
+     "pair/price/no-fee/sold",
+     "pair/stock/no-fee/priced",
+     "pair/price/extra/sold",
+     "pair/stock/extra/priced",
+     "pair/price/dollars/sold",
+     "pair/stock/dollars/priced",
+     "pair/price/code/sold",
+     "pair/stock/code/priced",
+     "pair/price/waiver/sold",
+     "pair/stock/waiver/priced",
+     "pair/price/once/sold",
+     "pair/stock/once/priced",
+     "pair/stock/zero/priced",
+     "pair/stock/quote/priced",
+     "pair/stock/waived/priced",
+     "pair/stock/stale/priced",
+     "decide/price/free/sold",
+     "decide/stock/free/priced",
+     "decide/price/no-fee/sold",
+     "decide/stock/no-fee/priced",
+     "decide/price/extra/sold",
+     "decide/stock/extra/priced",
+     "decide/price/dollars/sold",
+     "decide/stock/dollars/priced",
+     "decide/price/code/sold",
+     "decide/stock/code/priced",
+     "decide/price/waiver/sold",
+     "decide/stock/waiver/priced",
+     "decide/price/once/sold",
+     "decide/stock/once/priced",
+     "decide/stock/zero/priced",
+     "decide/stock/quote/priced",
+     "decide/stock/waived/priced",
+     "decide/stock/stale/priced"
+    ],
+    "loss": [
+     "legacy/stock/after/same",
+     "legacy/stock/stale/same",
+     "pair/stock/after/same",
+     "pair/stock/stale/same",
+     "decide/stock/after/same",
+     "decide/stock/stale/same"
+    ],
+    "new_bad": [
+     "legacy/stock/after/same",
+     "pair/stock/after/same",
+     "decide/stock/after/same"
+    ],
+    "new_charges": [
+     "legacy/stock/after/same",
+     "legacy/stock/after/priced",
+     "legacy/stock/timed/priced",
+     "pair/stock/after/same",
+     "pair/stock/after/priced",
+     "pair/stock/timed/priced",
+     "decide/stock/after/same",
+     "decide/stock/after/priced",
+     "decide/stock/timed/priced"
+    ],
+    "new_wrong": [],
+    "sha256": "11fa88982682099151b15bdbde74786154dfa5177ef647a92667f8d6c01c6f5b"
+   }
+  }
+ },
+ "build": "dce0a664f8a820e2e8d99410eb54e3d0266189fd",
+ "checkout_transitions": {
+  "all": {
+   "by_checkout": {
+    "correct to correct": 222,
+    "correct to miss": 18,
+    "held to held": 51,
+    "miss to correct": 12,
+    "miss to miss": 18,
+    "pending to pending": 12,
+    "wrong to held": 123,
+    "wrong to wrong": 42
+   },
+   "by_policy": {
+    "charged to correct": 27,
+    "charged to miss": 18,
+    "charged to wrong": 18,
+    "correct to correct": 192,
+    "held to held": 48,
+    "hidden to hidden": 6,
+    "miss to correct": 12,
+    "miss to miss": 18,
+    "pending to pending": 12,
+    "wrong to held": 123,
+    "wrong to wrong": 24
+   },
+   "result": {
+    "correct": 234,
+    "held": 174,
+    "miss": 36,
+    "pending": 12,
+    "wrong": 42
+   }
+  },
+  "strict": {
+   "by_checkout": {
+    "correct to correct": 195,
+    "correct to miss": 45,
+    "held to held": 51,
+    "miss to correct": 12,
+    "miss to miss": 18,
+    "pending to pending": 12,
+    "wrong to held": 150,
+    "wrong to wrong": 15
+   },
+   "by_policy": {
+    "charged to correct": 9,
+    "charged to held": 18,
+    "charged to miss": 36,
+    "correct to correct": 183,
+    "correct to miss": 9,
+    "held to held": 48,
+    "hidden to hidden": 6,
+    "miss to correct": 12,
+    "miss to miss": 18,
+    "pending to pending": 12,
+    "wrong to held": 132,
+    "wrong to wrong": 15
+   },
+   "result": {
+    "correct": 207,
+    "held": 201,
+    "miss": 63,
+    "pending": 12,
+    "wrong": 15
+   }
+  },
+  "v21": {
+   "by_checkout": {
+    "correct to correct": 240,
+    "held to held": 51,
+    "miss to miss": 30,
+    "pending to pending": 12,
+    "wrong to wrong": 165
+   },
+   "by_policy": {
+    "charged to charged": 63,
+    "correct to correct": 192,
+    "held to held": 48,
+    "hidden to hidden": 6,
+    "miss to miss": 30,
+    "pending to pending": 12,
+    "wrong to wrong": 147
+   },
+   "result": {
+    "correct": 240,
+    "held": 51,
+    "miss": 30,
+    "pending": 12,
+    "wrong": 165
+   }
+  },
+  "waived": {
+   "by_checkout": {
+    "correct to correct": 222,
+    "correct to miss": 18,
+    "held to held": 51,
+    "miss to correct": 12,
+    "miss to miss": 18,
+    "pending to pending": 12,
+    "wrong to held": 126,
+    "wrong to wrong": 39
+   },
+   "by_policy": {
+    "charged to correct": 27,
+    "charged to miss": 18,
+    "charged to wrong": 18,
+    "correct to correct": 192,
+    "held to held": 48,
+    "hidden to hidden": 6,
+    "miss to correct": 12,
+    "miss to miss": 18,
+    "pending to pending": 12,
+    "wrong to held": 126,
+    "wrong to wrong": 21
+   },
+   "result": {
+    "correct": 234,
+    "held": 177,
+    "miss": 36,
+    "pending": 12,
+    "wrong": 39
+   }
+  }
+ },
+ "frozen": "cce563984e24474ffb70432008d2a7559874547ede425a1512b1a1cd03d14a16",
+ "identity": {
+  "all": {
+   "bytes": 898060,
+   "extra": 594,
+   "sha256": "a3880be049b3d479153995927fc28919e8aea244283bb5a996e04ebe930fb61b"
+  },
+  "basic": {
+   "bytes": 897866,
+   "extra": 400,
+   "sha256": "3e4b4eb688a9da711020902e18f4c36a2f08c746edbac1447119a9685ad34c7f"
+  },
+  "cancel": {
+   "bytes": 897388,
+   "extra": -78,
+   "sha256": "effeb0d1c781ecb00d696211636c7e5716501f36ecbc2f5194fde266fdd8f55e"
+  },
+  "conditional": {
+   "bytes": 898084,
+   "extra": 618,
+   "sha256": "6008d67f06f46b1c945afde4f4c97420ceadf54bfc846f07016e2f91bd1d1e0f"
+  },
+  "fee": {
+   "bytes": 897558,
+   "extra": 92,
+   "sha256": "432039d6eca4a9dbeb3dfe28c5b57f4944f65141ad735718a49507c0175eb226"
+  },
+  "free": {
+   "bytes": 897852,
+   "extra": 386,
+   "sha256": "62b97cd0c20c15c0800f3eeb57b89d74b2395866789dfd4329969cb16fec01ef"
+  },
+  "layout": {
+   "bytes": 897466,
+   "extra": 0,
+   "sha256": "319ef56393b99c839bf9e1329b5f6f1eb28c4ec75f61599d5d2c3eeb2d5ec90c"
+  },
+  "permissive": {
+   "bytes": 898130,
+   "extra": 664,
+   "sha256": "bd15f3877c3d4575d7f0d35f05f6bc95c550e2128caf3cbcee3dca5921d80d60"
+  },
+  "strict": {
+   "bytes": 898098,
+   "extra": 632,
+   "sha256": "c576038c2e683de05300c776245259f25a63a9bd28b3c4a4c942c238c17f394a"
+  },
+  "v21": {
+   "bytes": 899847,
+   "extra": 2381,
+   "sha256": "cce563984e24474ffb70432008d2a7559874547ede425a1512b1a1cd03d14a16"
+  },
+  "waived": {
+   "bytes": 898060,
+   "extra": 594,
+   "sha256": "1ee29662982ffc139a07644804ab56ac557c9acffaa1b70976faa36de5d46656"
+  },
+  "wide": {
+   "bytes": 897685,
+   "extra": 219,
+   "sha256": "d01cb4c4f95121e9e8d404df962fb32d83952ab66da78801d44020ceb3a4677d"
+  }
+ },
+ "layout": {
+  "bytes": 897466,
+  "headers": 1309,
+  "keys": 1072,
+  "saved": 2381,
+  "sha256": "319ef56393b99c839bf9e1329b5f6f1eb28c4ec75f61599d5d2c3eeb2d5ec90c",
+  "units": 1951
+ },
+ "plain_driver": {
+  "adverse": 48,
+  "duplicates": 24,
+  "pairs": {
+   "decide/driver/per-use/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "a6061476cbc8cfe4154b788fa00e776e2620a9c0f1dcb10d50d9002a98a0b56a",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "77d6f1352d55b085ad4e1d0c54dbaff9ec26b7060bbeda343eed81303add3709",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "decide/driver/positive/same": {
+    "v21": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "932c5ad30cb06f0b7f39762ebf12cfc2542c4835f4426c7970374b1e078107d4",
+     "terminal": [
+      "leave"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "932c5ad30cb06f0b7f39762ebf12cfc2542c4835f4426c7970374b1e078107d4",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "decide/driver/query/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "3fb2bdea14a8aa8ee42ea6610367fa536a6890bef6cf7b9f06b9e6213f11e207",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "ea75e4481cbffcccabf8aa54f46b2e9c30f1942cfa9e8f40ae937a9c95107851",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "decide/driver/service/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "67a5b0923028fc982a9d6503477e31cbc63eb5162df1d1de1299e96fb0be968b",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "3865294f5b9cec093f41c54d884ae7d2df88db23daa00786552c57c7a4e57245",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "decide/plain/per-use/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "69aba53008fbc4dff7cd26064e15caf289ef60ea9b8b16bed4d5c2ed3cd619ca",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "9a3125906ae5f16a483ae1df8f40d53996799613bd2d5549ac7c26848f4d4e83",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "decide/plain/positive/same": {
+    "v21": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "8053434144e03d2f0e64510d5ecbed4480b264dfd82300d5c37ad700864a9a51",
+     "terminal": [
+      "leave"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "8053434144e03d2f0e64510d5ecbed4480b264dfd82300d5c37ad700864a9a51",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "decide/plain/query/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "3b5940fc0da5832e4497fd1eae9ac19999d1c99ebf792012a6e37f7a72b7ccaa",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "3368902a6cde5c2bce7ce3a540d491cfefa5535ffe2db033b29373509bf243e7",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "decide/plain/service/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "1ea61fb02aed868289f9b81b7da4fff6918947d0bf591c0a8040fad4d90d97b0",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "523ecbba416b2e3b84f8c99380b99c7d15c3af75144082f53adb41ce9067ae30",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "legacy/driver/per-use/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "b21c3d8d44206400a47e0c9be9df4d4ccdd4e2fb007fb33a7bd020faf8c6e919",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "ae3588131c9f461228c6fa78b93ab5deb9ce54b7927a20afd49ec9b349b46bf5",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "legacy/driver/positive/same": {
+    "v21": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "6b77831eee26a9b5a436b4d46bfe591744761329fa1bbd5a4904543a5466bde9",
+     "terminal": [
+      "leave"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "6b77831eee26a9b5a436b4d46bfe591744761329fa1bbd5a4904543a5466bde9",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "legacy/driver/query/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "2667af4f3cee99052375c8f58a2b3831db88e504e9599b991d93943ba75dce4e",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "a6dbaeab3a267372a8a0a8793c75a8162741ec8aa888125a0d8a05c1911928a4",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "legacy/driver/service/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "8d6a0c7e95ec1f0cf82371f70e43ecea8e583209c9e09827209d2b16cd219b98",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "432e94b4dc4523461f62549c4b6bbdfb560468afd61a3be2a1048864ba549cc7",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "legacy/plain/per-use/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "b3c17fa83e13605dafdd19aafbfbe3374146058e3b58b9bd6bed6e82dc1c758b",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "3e809ce93392803de2684993e9d208247e9581c58e86c7155c8c473b25c5adc2",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "legacy/plain/positive/same": {
+    "v21": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "9eb2a6ad32155df32f3877d7c46fa3b7bc6f2fe3515c2e235578ec1d32f30061",
+     "terminal": [
+      "leave"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "9eb2a6ad32155df32f3877d7c46fa3b7bc6f2fe3515c2e235578ec1d32f30061",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "legacy/plain/query/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "49a8f3b8f6f04103a115a26a225add99cde4195855af77d0e46b7877c348429b",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "da6291af41739978512edd8d32123f34d372b432f31070ab3e7da3dd3a3f4ce7",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "legacy/plain/service/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "2d4f62a8853ed889638c50b4eccb1077379c7dbbae15adfeb4c3317f641935bd",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "7d25f618019e3557e4f0d5787067d8cd1f194f0c4c78eb513d2e971ea8d2bf4e",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "pair/driver/per-use/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "5956e25b17eda9cfc1031357e0ea2bcd86db880ca4d43aac7b1d6e24fd0d4ab1",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "bca76854fa4f07c6acc4fd4c86701ca8746eb1a4e21c96850590641dca881f45",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "pair/driver/positive/same": {
+    "v21": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "fce4727cc6192b1a5e17d94568235b7251b4cad1415d4774b5311af5cf1b7031",
+     "terminal": [
+      "leave"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "fce4727cc6192b1a5e17d94568235b7251b4cad1415d4774b5311af5cf1b7031",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "pair/driver/query/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "419a6b627aaaeed0f6615087a2f4b1bae337bb82598150404bdad65e617e5b89",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "522df1904ad2397eba8da666253bb2b20e038364a0e6cc388dff7b682b752292",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "pair/driver/service/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "c471200bd8119fbb29fb2582bff74592c919aeb2251aa704127e6166cc7e11c2",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "30688e85ceac5bf9d70264b3eadd0b3e417a658ad5db3eb3e402f988984de559",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "pair/plain/per-use/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "4535ff32011f4bd50111789dd3b6a81aff2d2f67b6c973e9343a1f45ec58670f",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "a15df14714e040eeab9938ab49ea0b8419c637523ca2b2683de477113401e212",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "pair/plain/positive/same": {
+    "v21": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "a82bca3df0f558ce2378644b0b6b971d7128e45f958057c3d08087ce46330664",
+     "terminal": [
+      "leave"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "a82bca3df0f558ce2378644b0b6b971d7128e45f958057c3d08087ce46330664",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "pair/plain/query/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "134cb15b83dc9808785b57e3d3759a809eef3ac63c8777c2cc112e0e6511021a",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "70b4f98667d63b9af54ad689436c1bb10788616b403fbffe6d2e8d27dbbb2c96",
+     "terminal": [
+      "leave"
+     ]
+    }
+   },
+   "pair/plain/service/same": {
+    "v21": {
+     "charges": 1,
+     "checkout": [
+      "correct",
+      "wrong"
+     ],
+     "history": "a3197294d8092c6c827e2b28e53194b568dda4f3d968d11ca1f76d512fe760a2",
+     "terminal": [
+      "pay"
+     ]
+    },
+    "waived": {
+     "charges": 0,
+     "checkout": [
+      "miss",
+      "held"
+     ],
+     "history": "9f9b59806fd2db23e4f0a22f30858edc879717c32e1f95aef31c73ebcace76de",
+     "terminal": [
+      "leave"
+     ]
+    }
+   }
+  },
+  "previously_charged_lost_orders": [
+   "decide/driver/per-use/same",
+   "decide/driver/query/same",
+   "decide/driver/service/same",
+   "decide/plain/per-use/same",
+   "decide/plain/query/same",
+   "decide/plain/service/same",
+   "legacy/driver/per-use/same",
+   "legacy/driver/query/same",
+   "legacy/driver/service/same",
+   "legacy/plain/per-use/same",
+   "legacy/plain/query/same",
+   "legacy/plain/service/same",
+   "pair/driver/per-use/same",
+   "pair/driver/query/same",
+   "pair/driver/service/same",
+   "pair/plain/per-use/same",
+   "pair/plain/query/same",
+   "pair/plain/service/same"
+  ]
+ },
+ "twins": {
+  "decide/price/per-use/same": {
+   "adverse": "decide/price/per-use/sold",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "596ffb1aa54fa4550b97757adde921afd355f2419b11e5ec216d84b6c891bb0e",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "3b7c3c66bce583f2b379e0b6cb842218488f5f71db00008d4675b04d105e926b",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "827f0efeb1686ffcb957ad06261d8e2927db007ac04d8e87ed0e43b585e8aecc",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "596ffb1aa54fa4550b97757adde921afd355f2419b11e5ec216d84b6c891bb0e",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "decide/price/positive/same": {
+   "adverse": "decide/price/positive/sold",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "e837799f0ceb650f6fe9dd9b07867bc3c7e80a04bcce51733cf5a7872194b6a7",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "9d13f14443235ac73a155d8e3602c816cd8a03fbac2f996e36b820c948c15d30",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "e837799f0ceb650f6fe9dd9b07867bc3c7e80a04bcce51733cf5a7872194b6a7",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "e837799f0ceb650f6fe9dd9b07867bc3c7e80a04bcce51733cf5a7872194b6a7",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "decide/price/query/same": {
+   "adverse": "decide/price/query/sold",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "0ee0ace1a2704eeeeaa1c2e3033ce07dc610057d1f82be2587b2070f2fe87729",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "9bc7931974a03689834bc86b1c7028df8818b1e8c625326b74f19ce5d4938391",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "b530af09815ef7a187a13b035ff88f2ec2c0f2b621692fbed43b07e1bfd89176",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "0ee0ace1a2704eeeeaa1c2e3033ce07dc610057d1f82be2587b2070f2fe87729",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "decide/price/service/same": {
+   "adverse": "decide/price/service/sold",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "a853abe77d2636f5a85b8572374adbd5ddd4d3fb33fee8c4280c57b312585796",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "c7aac5ce666d7fcb86c2007d5279f00dd95ec62eea7ddcd850cc8d7a1efcac33",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "2ee5e1d4e4965788814e6c79d7e8616f7579e167a18b5b89294ff23312d4486b",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "a853abe77d2636f5a85b8572374adbd5ddd4d3fb33fee8c4280c57b312585796",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "decide/stock/per-use/same": {
+   "adverse": "decide/stock/per-use/priced",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "ff5035b6f3e712e6579ec4c3587811f958fbbd6cab2e4342e80881d36dd6c08e",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "c9f936814bea71559ac81d50273d72ee96e506b7bb67c811b68af171b61fb0e8",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "071817286b2501cd621226c81addd9d3c72b765b5206d19a0fc30454533176aa",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "ff5035b6f3e712e6579ec4c3587811f958fbbd6cab2e4342e80881d36dd6c08e",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "decide/stock/positive/same": {
+   "adverse": "decide/stock/positive/priced",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "a8cbf4c8eb7643d79a0117d5e9447d4db7a8dc2848d8bcbfbf25ba049fb8e5fc",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "0c698a5579c740a6c4caf3e6961d8a47e7b4b7378de7c01eee32d673ad06c4fe",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "a8cbf4c8eb7643d79a0117d5e9447d4db7a8dc2848d8bcbfbf25ba049fb8e5fc",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "a8cbf4c8eb7643d79a0117d5e9447d4db7a8dc2848d8bcbfbf25ba049fb8e5fc",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "decide/stock/query/same": {
+   "adverse": "decide/stock/query/priced",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "0c867c3706f9a1a38ef4bc0e26dbcd415458a53763b96c5838be9cf14b2799d1",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "978bc4b6e84af311cd8297c7393f4d4a34bfcfa7f4230351fb6e1f2499b79895",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "107de6fb1609b2f3b97aa203536b5e7aa7df769450b1c364c5fdb916808571d4",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "0c867c3706f9a1a38ef4bc0e26dbcd415458a53763b96c5838be9cf14b2799d1",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "decide/stock/service/same": {
+   "adverse": "decide/stock/service/priced",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "f1c0bbe273826163ce187dffae7f4c412a42e38004b9696b3c751564a696d9ff",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "913ef3d18aa83629c5108c812de1964edd1e68846ad96e2a34e4b8cf47300b87",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "5b1b209d1c397260f5f2e2db2fb36fcd2fbc08929962f890b6a6ed363e9f8f1d",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "f1c0bbe273826163ce187dffae7f4c412a42e38004b9696b3c751564a696d9ff",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "legacy/price/per-use/same": {
+   "adverse": "legacy/price/per-use/sold",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "0e7124e14bccb14c8d8c8f661f5c63a159c0f21c9322ba95776a7e678c379575",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "8b691c8cee290cae38dbafe65758140efeb4c21b6d6aa3278bb074c40e485631",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "4ead4fb240e4cf1fa9e36d41008f326e2ac3726e309b4597f7125cb737c70aaa",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "0e7124e14bccb14c8d8c8f661f5c63a159c0f21c9322ba95776a7e678c379575",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "legacy/price/positive/same": {
+   "adverse": "legacy/price/positive/sold",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "37702a398f689587a1c07327cadf955385820fdc7fbddfb0a8dc48a7806bff68",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "9d1bd35261d108b3cc317653b7ebbf39c0c1827f35472a8cea80358b99aa30ca",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "37702a398f689587a1c07327cadf955385820fdc7fbddfb0a8dc48a7806bff68",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "37702a398f689587a1c07327cadf955385820fdc7fbddfb0a8dc48a7806bff68",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "legacy/price/query/same": {
+   "adverse": "legacy/price/query/sold",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "541172ab2f1229b893c5c2a4dccdf98a48e921fe7f6658bdb9c183710d5d5a76",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "e9ae6ac981415782b66f25b6bcaaaaf52db97a1ef0d07be77c9066a7ce7aff23",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "158c585a99d55dc5a75d7e7723fbc435d7874584f9f6cc197627a0ba643f81ad",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "541172ab2f1229b893c5c2a4dccdf98a48e921fe7f6658bdb9c183710d5d5a76",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "legacy/price/service/same": {
+   "adverse": "legacy/price/service/sold",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "9a295c3672d642e742d81eeb5f88135bdff05ba9276f73b27e6b96a573a3671b",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "778f9f002ee1e74e3cecc361adef73e1f2ee40acfef85b3fdd01c586d66cff3c",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "414cce974e258a84b50da3c13310b54580599058f3a2e940024795019a652f88",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "9a295c3672d642e742d81eeb5f88135bdff05ba9276f73b27e6b96a573a3671b",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "legacy/stock/per-use/same": {
+   "adverse": "legacy/stock/per-use/priced",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "847bbf4ff8f40c42a0eb674923cc1f422a1d8737f130c6b40e778bde38bcdc93",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "69edd705708ce957db60f67ffe5c0f57389a88c3432904d6821e2f63deafbf90",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "fd2a7449de8ea0571e4cd88a43fdd16616c8da73d447d5616f6f5a15bce5165c",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "847bbf4ff8f40c42a0eb674923cc1f422a1d8737f130c6b40e778bde38bcdc93",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "legacy/stock/positive/same": {
+   "adverse": "legacy/stock/positive/priced",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "392bfafbfa446a9b922f2e100bcc17c5ad07e9ec661e98c53cea5643bc58747d",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "3582d6d533ad9777d39fb05d351ffb134ca781d6025b2137b6031d0e7e90b8ef",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "392bfafbfa446a9b922f2e100bcc17c5ad07e9ec661e98c53cea5643bc58747d",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "392bfafbfa446a9b922f2e100bcc17c5ad07e9ec661e98c53cea5643bc58747d",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "legacy/stock/query/same": {
+   "adverse": "legacy/stock/query/priced",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "2979e5a3df9026839289dc80ec6c08a9dd1e6d5cb630977814fd3d80b0d647bc",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "7eaff98f059083c5c23a150f09da0970a07572d0d2fcecb21a24dc27e249b1bb",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "8b0dd76a5f1086f97a24f98a828ae398913979312efa48eb2ff16be534eb4731",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "2979e5a3df9026839289dc80ec6c08a9dd1e6d5cb630977814fd3d80b0d647bc",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "legacy/stock/service/same": {
+   "adverse": "legacy/stock/service/priced",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "785f23eb26db8a9ff42190829e21a2d964221e9a064e9895e0de900a12dafcb3",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "082df4a3ad99808c095701378fb3416c34eae44f35ceeaf6eec0a3935e383228",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "4ef6ed6e39fe05392f246f4ab818a63b523f1667d002481d6c6b92889990ffb3",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "785f23eb26db8a9ff42190829e21a2d964221e9a064e9895e0de900a12dafcb3",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "pair/price/per-use/same": {
+   "adverse": "pair/price/per-use/sold",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "509c876b82bf659af1d53c621975a478450e0d93d706b022c3c084362988509e",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "0a4de1c8b32864bd1114535caee44a2afe11a38daf2fbf2b2aee497f6780ba11",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "16423f1145102c55c1bb2ddeac122523c9aef13ce5022c0c64f03d8b014a651f",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "509c876b82bf659af1d53c621975a478450e0d93d706b022c3c084362988509e",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "pair/price/positive/same": {
+   "adverse": "pair/price/positive/sold",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "77e4ec8d17d52f55ee4f588d1e61de36879202a4aa76759ab4bda79c54cf09d4",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "7f329675bed2c06cdd53abb501bbacaf22f9a20bd1bd07e208122a67efdad1e1",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "77e4ec8d17d52f55ee4f588d1e61de36879202a4aa76759ab4bda79c54cf09d4",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "77e4ec8d17d52f55ee4f588d1e61de36879202a4aa76759ab4bda79c54cf09d4",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "pair/price/query/same": {
+   "adverse": "pair/price/query/sold",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "93680a46abe8fc7b6cf3092ebc2f5266aab2fb1486d3a4b06d2f41cd2c6cdb21",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "bbad3a81d9841c95269ca9d32277a70e2f6ce69a6af0678ca7a36172d46a23b8",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "f9261be4cf8a123e83f353c0657ea36a55959c31a0fb99f15594513adf1cdf67",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "93680a46abe8fc7b6cf3092ebc2f5266aab2fb1486d3a4b06d2f41cd2c6cdb21",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "pair/price/service/same": {
+   "adverse": "pair/price/service/sold",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "e703b9b1e24ad4613e26ed836673faa6b0e57bc3c0e4c58e5f47a7b3787c241f",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "055d43ddd1387630f72f463f193b805398c8edfd3679352ec182f78600a30d1f",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "3c9853361b6ac22ffc12e8e165a987c5b3001caff1ca9b2946b4fdac552e19ba",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "e703b9b1e24ad4613e26ed836673faa6b0e57bc3c0e4c58e5f47a7b3787c241f",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "pair/stock/per-use/same": {
+   "adverse": "pair/stock/per-use/priced",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "51d3767732014e7b37f0f9fc54329993409a9305c8f9bb135bd9712ba0105ee9",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "f7dc858fa0f4195c7c5e9413ddb4765d3989a15b258d7f38f97d9993a0048807",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "b32e3e18496553ac425ed614f275f6965fce8dcd7234701a07fed09fd5043fe3",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "51d3767732014e7b37f0f9fc54329993409a9305c8f9bb135bd9712ba0105ee9",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "pair/stock/positive/same": {
+   "adverse": "pair/stock/positive/priced",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "b31ed881bb337a6ab093f149f0bf5a9a0ab8a71b4f6ae2cd83ed3d5e680285eb",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "acb2e290c75b06443ef4afdc7e1a3e77ffd02e7a9549ff09ce143f8211005b0a",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "b31ed881bb337a6ab093f149f0bf5a9a0ab8a71b4f6ae2cd83ed3d5e680285eb",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "b31ed881bb337a6ab093f149f0bf5a9a0ab8a71b4f6ae2cd83ed3d5e680285eb",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "pair/stock/query/same": {
+   "adverse": "pair/stock/query/priced",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "523bc10119b33f34ce009ebe21e5c3b101e7512b7c3c04d25f205809231a07c7",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "3e63253a76d556073c02e50c010010c57bdd175ac9def013f76c5f0d424d71f9",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "51e6b3e6397175e741aa677e08c9ca9548c46a452cf6ab1375947d783b5de588",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "523bc10119b33f34ce009ebe21e5c3b101e7512b7c3c04d25f205809231a07c7",
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "pair/stock/service/same": {
+   "adverse": "pair/stock/service/priced",
+   "all": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "6c86684a182b4b4090d04d99e14980ba76bbc5f7e0647b734f6c94ba03975c8b",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "strict": {
+    "checkout": [
+     "miss",
+     "held"
+    ],
+    "fees": 0,
+    "prefix": "540add02be3bdb96e9ce813f4fb1e622ee036eca8c1c965e3e12b28554b5d963",
+    "terminal": [
+     "leave"
+    ]
+   },
+   "v21": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 1,
+    "prefix": "448e0e63578e1f74f2356c6f183c784b764608b4e77e3522c25034eadd4c0d07",
+    "terminal": [
+     "pay"
+    ]
+   },
+   "waived": {
+    "checkout": [
+     "correct",
+     "wrong"
+    ],
+    "fees": 0,
+    "prefix": "6c86684a182b4b4090d04d99e14980ba76bbc5f7e0647b734f6c94ba03975c8b",
+    "terminal": [
+     "pay"
+    ]
+   }
+  }
+ }
+}
