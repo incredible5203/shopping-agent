@@ -698,3 +698,7 @@ The [version record](agent_v48.json) pins build `a627e1ec344931050d688c3f2729b68
 [Decision and dependencies](update-plan-agent-v49-2026-12-19.md) · [Evidence](analysis/v49-plan/README.md) · [Reproduction](analysis/v49-plan/replay.md) · [Manifest](analysis/v49-plan/out/verified.json)
 
 Select AC for local implementation. It reclaims 528 bytes and checks a specific additional charge before contact. The 540 ordinary tasks retain all 419 correct outcomes. The new wording probes also expose simulator credit lost on unsupported quotes. Reducing the reserve recovers 135 constructed orders and adds 20 unfinished paths in one test. Keep that change separate along with automatic replacement, receipt sequencing and approval scope. The working version remains frozen v48. Hold release.
+
+## December 19 · v49 implementation
+
+[Implementation and verification](analysis/v49-build/README.md) reproduce AC from the [v49 plan](update-plan-agent-v49-2026-12-19.md). The two physical files use 899,342 bytes. Ordinary replay stays at 419 of 540. The new comparison with v48 stops 225 unsupported questions before contact, including 150 simulator-credited purchases. No release, paid evaluation or submission.
