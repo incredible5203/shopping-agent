@@ -1,0 +1,11 @@
+# fork_2 v63 evaluation freeze
+
+December 19, 2026 in Berlin · [Implementation](build-log-agent-v63-Codex.md) · [Frozen source](agent_v63.py) · [Metadata](agent_v63.json) · [Gate record](dist/gate-v63.json) · [Independent results](analysis/v63-build/README.md)
+
+**Evaluation only. Remaining unsafe payments and writes block submission.** Source, distribution, revised trial and version file agree at 899,969 bytes with 30 bytes of available space. SHA-256 is `f3777f6439fe4204138d4d187952df7a705c5b8097af126c6f19ebc26280a047`.
+
+The [original decision](update-plan-agent-v63-Codex-2026-12-19.md) at `7baeb4073a03bcb0532b525c424843bf3fefccc3` was reopened after the gift shop exposed 17 lost valid permissions. Its literal-text correction was implemented at `935a7ba070cedd7f25eac7b35ca383ca9a9145a1`. The builder recorded `935a7ba070cedd7f25eac7b35ca383ca9a9145a1` as the repository revision at freeze. Source and distribution were checked at that revision. No earlier version file or record changed.
+
+The independent gift shop improves from 130 to 153 correct decisions in 186 visits. All 85 valid purchases remain. Prohibited purchases fall from 47 to 24. Fourteen of those 24 involve nested replies. Other findings include stale approvals after changes, missing notices and a missed order. Original hardware replies improve from 110 to 134 of 184. These targeted studies overlap.
+
+The [development builder](analysis/v63-build/development-Codex.json) compared 97 peers. The freeze compared 98 and the [team check](analysis/v63-build/freeze-team-Codex.txt) covered 354 public sources. All 49 current checks pass. The original manifest and 17 complete regression reports match after the documented program substitution and identity normalization. They retain 3,531 passes across 4,156 cases, all 1,318 preservation cases, 252 replay wins, 362 completed histories and eight prior divergences in 370 attempts. The separate 672-dialogue study retains 132 unauthorized payments, 24 prohibited edits and 24 missed purchases. Historical test exceptions remain listed in the [check record](analysis/v63-build/gates-Codex.json). No new paid evaluation, qualification, submission or live competition took place.
