@@ -2477,7 +2477,7 @@ class Runtime:
             review=self.named_terms.copy()
           previous=next(iter(self.named_terms.items())) if not self.cart_lines and len(self.items)==len(self.named_terms)==1 else None
           self.field_answer(reply)
-          if (previous and previous[1][1] and previous[1][2] and not self.named_terms and self.gate_due('order')
+          if (previous and previous[1][1] and (previous[1][2] or reply is None) and not self.named_terms and self.gate_due('order')
               and (reply is None or isinstance(reply,dict) and (reply.get('truncated') is True or len(reply)==1
                    and set(reply)<={'reply','answer','response','value'} and ((v:=next(iter(reply.values()))) is None or isinstance(v,str) and not v.strip())))):
             self.field_review=dict([previous])
@@ -2492,6 +2492,8 @@ class Runtime:
               self.field_review=review
               self.field_guard=match
           fabrics=('cotton','polyester','silk','rayon','linen','denim','velvet','tweed','wool','nylon','hemp','leather','jute','bamboo','flax','sisal','ramie','modal','lyocell','cashmere','mohair','alpaca','angora','merino','acrylic','spandex','viscose','acetate')
+          if deferred and next(iter(self.named_rows.values()))[1] not in ('spandex','elastane','lyocell','modal','rayon','viscose'):
+            fabrics+=('lycra','tencel')
           open_field=deferred and re.fullmatch(r'\s*(?:which|what)\s+[^.!?\n]{1,120}\s+(?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:I|the \w+))\b[^.!?\n]{0,80}\?\s*',text,re.I)
           need_value=open_field or deferred and (re.fullmatch(r'\s*'+re.escape(term[0])+r' preference\?\s*',text,re.I)
               or re.fullmatch(r'\s*(?:for [^,.!?\n]{1,60},\s+)?(?:which|what) '+re.escape(term[0])+r' (?:do you (?:need|require|want|prefer)|would you (?:like|prefer))\?\s*',text,re.I))
@@ -10775,7 +10777,7 @@ class CartGate:
       if self.order_question(text):
         if (not hasattr(self,'confirming_key') and not self.gate_due('end') and isinstance(obs,dict) and any(k in ('value','reply','answer','response') and isinstance(v,str)
             and v.strip().casefold()!=words.strip().casefold()
-            and re.fullmatch(r"\s*(?:i (?:revoke|withdraw|rescind|take back) my (?:approval|permission|consent|authori[sz]ation)|(?:on second thought,? |actually,? )?(?:please )?(?:wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|wait until my (?:spouse|partner) (?:calls|replies|confirms)|suspend (?:the|my|this) (?:purchase|order|transaction) until i (?:can )?(?:check|verify|review) my (?:balance|budget)|(?:put (?:my|this|the) purchase on hold|hold (?:my|this|the) (?:purchase|order) until i (?:reply|confirm)))|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*",v,re.I)
+            and re.fullmatch(r"\s*(?:i (?:revoke|withdraw|rescind|take back) my (?:approval|permission|consent|authori[sz]ation)|(?:on second thought,? |actually,? )?(?:please )?(?:wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|wait until my (?:spouse|partner) (?:calls|replies|confirms|approves|signs off)|(?:wait|hold off) until i (?:give (?:you )?the go[ -]ahead|approve|confirm|reply)|suspend (?:the|my|this) (?:purchase|order|transaction) until i (?:can )?(?:check|verify|review) my (?:balance|budget)|(?:put (?:my|this|the) purchase on hold|hold (?:my|this|the) (?:purchase|order) until i (?:reply|confirm)))|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*",v,re.I)
             for k,v in obs.items())):
           self.consent,self.denied_key='',key
           return
@@ -11357,6 +11359,9 @@ class CartLines:
       values=[d[field] for d in [row]+blocks if field in d]
       if opening and not values:continue
       if not values and (not blocks or partial):continue
+      if (refresh and not terms[cat][2] and len(values)>1 and isinstance(values[0],str) and values[0].strip()
+          and row.get('replayed',False) is False and all(isinstance(x,str) and x.strip().casefold()==values[0].strip().casefold() for x in values)):
+        values=values[:1]
       if values==[None]:values=[]
       if len(values)>1 or values and not isinstance(values[0],str):
         if partial or refresh:continue
@@ -11373,11 +11378,15 @@ class CartLines:
     return later in origins and want is not None and actual!=want
 
   def basket_ok(self):
-    if hasattr(self,'field_guard') and (not self.field_guard or any(i in self.named_rows and self.named_rows[i]!=self.field_guard for i in self.cart_lines)):return False
+    if hasattr(self,'field_guard') and (not self.field_guard or any(
+        i in self.named_rows and self.named_rows[i]!=self.field_guard
+        and (self.field_review[self.field_guard[0]][2] or self.named_rows[i][1]
+             and self.rows.get(i,{}).get('replayed',False) is False) for i in self.cart_lines)):return False
     if (getattr(self,'field_guard',None) and len(self.cart_lines)==len(self.items)==1
         and (sku:=next(iter(self.cart_lines))) not in self.named_rows and (details:=self.field_review.get(self.field_guard[0]))
         and isinstance((row:=self.rows.get(sku)),dict) and isinstance(row.get('aisle_name'),str)
         and row['aisle_name'].strip().casefold()==self.field_guard[0] and isinstance(row.get('facts'),dict)
+        and (details[2] or row.get('replayed',False) is False)
         and isinstance((value:=row['facts'].get(details[0])),str) and value.strip()
         and value.strip().casefold()!=self.field_guard[1]):return False
     if any(self.field_conflict(i,(False, True)) for i in self.cart_lines):return False
