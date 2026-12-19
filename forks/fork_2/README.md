@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v67 implementation](build-log-agent-v67-Codex.md)
+withholds payment for more complete refusals and violated final price limits.
+[Independent travel tests](analysis/v67-build/README.md) improve from 210
+to 380 correct in 518 visits. All 160 valid purchases remain. Unresolved
+payments and cart edits block submission.
+
 **December 19, 2026.** The [v66 review](analysis/v67-plan/review-agent-v66-Codex.md)
 and [v67 decision](update-plan-agent-v67-Codex-2026-12-19.md) select complete
 payment vetoes and verified final price limits. [Paired tests](analysis/v67-plan/README.md)
