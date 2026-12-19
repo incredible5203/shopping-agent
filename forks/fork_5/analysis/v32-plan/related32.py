@@ -1,0 +1,38 @@
+"""Readable dependency slices and residual counts. The full graph is stored separately."""
+import csv,io
+
+FUNCTIONS={
+ 'intent':'read_request ask_brief read_budget revise_total reply_pushes needs_now ask_next settle',
+ 'store':'judge_store probe_shelf ask_shape note_view judge_rows item_number need_evidence',
+ 'selection':'tools_kept offered call_reply parse_call reshape_call first_look answer_known cap_keys cap_group unsaid_args read_shape query_is_new carry_out step_reach store_reach more_pages paging pick_pages price_sorted tally_order read_on cheaper_read',
+ 'cost':'turn_open approval_step turns act note_seen dispatch_issue tail',
+ 'cart':'reconsider_edit cart_writes note_offer_change replacements take_fit order_view basket_cost link_plan cart_ids',
+ 'review':'approval_due approved_note field_issue basket_issue check_cart judged_check code_checks judged_hold',
+ 'settlement':'finish refresh_before_pay place_order purchase_refused reply_notes'}
+def functions(graph):
+    f=graph['functions']
+    buf=io.StringIO()
+    table=csv.writer(buf,lineterminator='\n')
+    table.writerow('stage method lines incoming outgoing reads writes mutations'.split())
+    for stage,group in FUNCTIONS.items():
+        for method in group.split():
+            refs=[k for k in f if k.split('.')[-1]==method]
+            assert refs,method
+            for name in sorted(refs):
+                v=f[name]
+                table.writerow([stage,name,'-'.join(map(str,v['lines'])),
+                               *[' '.join(v.get(a,[])) for a in ('callers','calls','read','write','mutate')]])
+    return buf.getvalue()
+
+def summarize(coverage):
+    buf=io.StringIO()
+    table=csv.writer(buf,lineterminator='\n')
+    statuses=sorted({s for pair in coverage.values() for r in ('before','after') for s in pair[r]['outcomes']})
+    table.writerow(['panel','side','cases',*statuses,'changed_actions','changed_requests','steps','contacts','requests','peak_micro'])
+    for group,pair in coverage.items():
+        for side in ('before','after'):
+            r=pair[side]
+            assert sum(r['outcomes'].values())==r['n']
+            table.writerow([group,side,r['n'],*[r['outcomes'].get(s,0) for s in statuses],
+                pair['actions'],pair['requests'],*[r.get(k,'') for k in ('steps','contacts','requests','peak')]])
+    return buf.getvalue()
