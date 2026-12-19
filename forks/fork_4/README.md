@@ -758,3 +758,9 @@ Apply UJ in CartGate.message_evidence. Source and distribution match the planned
 ## December 19 · v52 freeze
 
 The [version record](agent_v52.json) pins build `46ff67094590df4320d00fed90af2e3ce5b79b6b`. The [second gate](dist/gate-v52.json) passed against 479 peers. SHA-256 `6d98ed538066bb9743c2c4ccb9912d1edb594f073e7ae5b8cf7daa3c5191a38c` matches source, distribution and archive. No paid evaluation, registration or submission. Release remains on hold.
+
+## December 19 · v53 decision after v52
+
+[Detailed decision](update-plan-agent-v53-2026-12-19.md) · [Study guide](analysis/v53-plan/README.md) · [Reproduction](analysis/v53-plan/replay.md) · [Verified manifest](analysis/v53-plan/out/verified.json)
+
+Select LD for a future local implementation. It withholds another 150 insufficiently authorized purchases on the v52 panel while preserving 540 valid orders. The 150 remain open. All 419 ordinary successes remain. Keep the text selector, broader reply trees, closing, delivery, charge checks, basket publication and edit recovery separate. The working agent and latest freeze remain v52. The operator has deferred submissions until fork4 is public.
