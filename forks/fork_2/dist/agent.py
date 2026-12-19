@@ -8936,7 +8936,7 @@ class Interview:
             if held:
                 key=self.basket_sig()
                 self.refused_baskets[key]=held[:300]
-                if re.fullmatch(PAY_VETO,held.strip(),re.I) and (self.inactive_notice() or (len(self.process)==1 or self.after_total()) and (self.msg_used==self.msg_limit or self.process[0]['messages']==1 and not self.process[0].get('conditional'))):self.held_call='Payment refused'
+                if re.fullmatch(PAY_VETO,held.strip(),re.I) and (self.inactive_notice() or self.after_total() or len(self.process)==1 and (self.msg_used==self.msg_limit or self.process[0]['messages']==1 and not self.process[0].get('conditional'))):self.held_call='Payment refused'
                 if (re.search(r'\b(?:wait|hold on|not yet|not now|let me think)\b',held,re.I)
                         and not re.search(r"\b(?:no|never|stop|cancel|instead|change|don.?t|do not|not (?!(?:yet|now)\b))\b",held,re.I)):
                     self.deferred_orders.setdefault(key,(self.step,approval,held[:300]))
@@ -11479,7 +11479,7 @@ class CartGate:
                         self.version+=1
 
     def after_total(self):
-        return len(self.process)==2<=self.msg_used<=self.msg_limit and all(p['when']=='order' and p['messages']==1 and not p.get('conditional') for p in self.process) and len(self.order_approval_steps())==1 and self.total_done(self.total_steps(self.process))
+        return len(self.process)==2<=self.msg_used<=self.msg_limit and all(p['when']=='order' and p['messages']==1 and (not p.get('conditional') or not p.get('reply',True) and self.duty_event(p)) for p in self.process) and len(self.order_approval_steps())==1 and self.total_done(self.total_steps(self.process))
 
     def inactive_notice(self):
         notices=self.total_steps(self.process)

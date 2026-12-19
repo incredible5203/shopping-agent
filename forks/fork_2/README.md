@@ -10,6 +10,11 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v62 implementation](build-log-agent-v62-Codex.md)
+honors payment refusals after a triggered total disclosure. The
+[hardware tests](analysis/v62-build/README.md) recover 48 of 296 decisions
+and 18 of 54 shorter visits while preserving all valid orders.
+
 **December 19, 2026.** The [v61 review](analysis/v62-plan/review-agent-v61-Codex.md)
 traces lost vetoes after a conditional disclosure, acknowledgement on retry
 and missing event evidence. The [v62 decision](update-plan-agent-v62-Codex-2026-12-19.md)
