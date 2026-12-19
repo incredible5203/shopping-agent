@@ -485,3 +485,9 @@ The shared gate finished before an audit helper name collision interrupted the r
 [Decision and dependencies](update-plan-agent-v35-2026-12-19.md) · [Study](analysis/v35-plan/README.md) · [Offline verification](analysis/v35-plan/replay.md)
 
 The study separates race composition, inventory, requested lines, quantities and customer duties. It finds 17 previously correct baskets lost to later edits. The selected quantity check prevented 57 wrong orders in controlled flows. Two now lack an end action under adverse proposals. Keep the freeze on v34 and resolve the end-duty cases before promotion. Broader purchase recovery and attribute recognition remain independent experiments.
+
+## December 19 · v35 implementation
+
+[Changes and limitations](analysis/v35-build/README.md) · [Paired controls](analysis/v35-build/out/verified.json) · [Reproduction](analysis/v35-build/replay.md)
+
+The cart check now verifies the real quantity allocation after applying the previous veto. A narrowly scoped end notice resolves the two terminal losses of the quantity-only trial. With scripted proposals 57 wrong-quantity orders were prevented, no new order was sent, and 968 of 972 traces finished. Four unfinished traces remain. A completed decline does not establish purchase recovery. The artifact leaves four usable bytes. Hold release.

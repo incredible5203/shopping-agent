@@ -1,0 +1,20 @@
+{
+  "E": [
+    [
+      "    valid=not self.gate_due(stage) and (stage=='end' or not self.stopped())",
+      "    valid=not self.gate_due(stage) and (stage=='end' or not self.stopped())\n    if (stage=='end' and not valid and self.revised_fields and not self.basket_ok() and self.ask_tool\n        and not self.forbidden and not self.stopped() and len(steps)==1 and (p:=steps[0])['messages']==1\n        and re.fullmatch(r'before declining,? (please )?(send me a message|notify me)[.!]?',p['step'],re.I)\n        and not re.search(r'verbatim|exact word|do not contact|without contacting',self.request,re.I)\n        and self.msg_used==sum(k=='send' and s!='end' for _,k,s in self.duty_lines.values())\n        and not any(r[3]==self.buy_tool for r in self.step_rows) and self.left()>1\n        and (args:=self.message_args('I cannot place the order.'))):\n      key=self.order_key()\n      old=self.env.count\n      data=self.act(self.ask_tool,args)\n      if (self.current_supply_reply(data) and data.get('replayed') is False and self.step==self.env.count==old+1\n          and self.order_key()==key and data.get('observation')=={'reply':self.last_message}\n          and (self.received or self.last_message=='Yes!')):\n        self.proven.add((stage,p['step'],key))\n        valid=True"
+    ]
+  ],
+  "U": [
+    [
+      "    valid=not self.gate_due(stage) and (stage=='end' or not self.stopped())",
+      "    valid=not self.gate_due(stage) and (stage=='end' or not self.stopped())\n    if (stage=='end' and not valid and self.revised_fields and not self.basket_ok() and self.ask_tool\n        and not self.forbidden and not self.stopped() and len(steps)==1 and (p:=steps[0])['messages']==1\n        and re.fullmatch(r'before declining,? (please )?(send me a message|notify me)[.!]?',p['step'],re.I)\n        and not re.search(r'verbatim|exact word|do not contact|without contacting',self.request,re.I)\n        and self.msg_used==sum(k=='send' and s!='end' for _,k,s in self.duty_lines.values())\n        and not any(r[3]==self.buy_tool for r in self.step_rows) and self.left()>1\n        and (args:=self.message_args('I cannot place the order.'))):\n      key=self.order_key()\n      old=self.env.count\n      data=self.act(self.ask_tool,args)\n      if (data and self.step==self.env.count==old+1\n          and self.order_key()==key and data.get('observation')=={'reply':self.last_message}\n          and (self.received or self.last_message=='Yes!')):\n        self.proven.add((stage,p['step'],key))\n        valid=True"
+    ]
+  ],
+  "B": [
+    [
+      "    valid=not self.gate_due(stage) and (stage=='end' or not self.stopped())",
+      "    valid=not self.gate_due(stage) and (stage=='end' or not self.stopped())\n    if (stage=='end' and not valid and self.ask_tool\n        and not self.forbidden and not self.stopped() and len(steps)==1 and (p:=steps[0])['messages']==1\n        and re.fullmatch(r'before declining,? (please )?(send me a message|notify me)[.!]?',p['step'],re.I)\n        \n        and self.msg_used==sum(k=='send' and s!='end' for _,k,s in self.duty_lines.values())\n        and not any(r[3]==self.buy_tool for r in self.step_rows) and self.left()>1\n        and (args:=self.message_args('I cannot place the order.'))):\n      key=self.order_key()\n      old=self.env.count\n      data=self.act(self.ask_tool,args)\n      if (self.current_supply_reply(data) and data.get('replayed') is False and self.step==self.env.count==old+1\n          and self.order_key()==key and data.get('observation')=={'reply':self.last_message}\n          and (self.received or self.last_message=='Yes!')):\n        self.proven.add((stage,p['step'],key))\n        valid=True"
+    ]
+  ]
+}

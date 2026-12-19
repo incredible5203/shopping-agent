@@ -11422,9 +11422,9 @@ class CartLines:
           or money and unit and str(money).upper()!=str(unit).upper()):
         return False
       matches=self.basket_owners(i)
-      for (n,k),v in self.revised_fields.items():
-        if n in matches and row.get(k)!=v:
-          matches.remove(n)
+      for (owner,k),v in self.revised_fields.items():
+        if owner in matches and row.get(k)!=v:
+          matches.remove(owner)
       matches=[j-1 for j in matches if not self.price_cap(j) or p is not None and p<=self.price_cap(j)]
       for k,v in self.options.get(i) or []:
         matches=[j for j in matches if not any(_words(t.partition(':')[0])==k and
@@ -11439,33 +11439,38 @@ class CartLines:
         need[0]=sum(self.cart_lines.values())
     if sum(need)!=sum(self.cart_lines.values()):
       return False
-    held=[{} for _ in need]
-    def place(i,n,seen):
-      for j in available[i][0]:
-        if j in seen:
-          continue
-        seen.add(j)
-        if need[j]:
-          take=min(need[j],n)
-          need[j] -= take
-        else:
-          for k,v in held[j].items():
-            take=v and place(k,min(n,v),seen)
-            if take:
-              held[j][k]-=take
-              break
-          else:
+    def fits(need,units):
+      held=[{} for _ in need]
+      def place(i,n,seen):
+        for j in available[i][0]:
+          if j in seen:
             continue
-        held[j][i]=held[j].get(i,0)+take
-        return take
-      return 0
-    for i,(_,n) in enumerate(available):
-      while n:
-        moved=place(i,n,set())
-        if not moved:
-          return False
-        n -= moved
-    return True
+          seen.add(j)
+          if need[j]:
+            take=min(need[j],n)
+            need[j] -= take
+          else:
+            for k,v in held[j].items():
+              take=v and place(k,min(n,v),seen)
+              if take:
+                held[j][k]-=take
+                break
+            else:
+              continue
+          held[j][i]=held[j].get(i,0)+take
+          return take
+        return 0
+      for i,n in enumerate(units):
+        while n:
+          moved=place(i,n,set())
+          if not moved:
+            return False
+          n -= moved
+      return True
+    if self.revised_fields:
+      last=next(reversed(self.revised_fields))[0]
+      if not fits(need[:],[last]*len(available)):return False
+    return fits(need,[n for _,n in available])
 
   def swap_room(self,n):
     return not self.unclear and self.left()>=n+max(self.tail(),1+self.reserve) and self.msg_limit-self.msg_used>=self.reserve
@@ -17738,6 +17743,21 @@ class HrCore:
         self.in_gate_step=True
       said.append(self.done_log[-1] if self.done_log else name)
     valid=not self.gate_due(stage) and (stage=='end' or not self.stopped())
+    if (stage=='end' and not valid and self.revised_fields and not self.basket_ok() and self.ask_tool
+        and not self.forbidden and not self.stopped() and len(steps)==1 and (p:=steps[0])['messages']==1
+        and re.fullmatch(r'before declining,? (please )?(send me a message|notify me)[.!]?',p['step'],re.I)
+        and not re.search(r'verbatim|exact word|do not contact|without contacting',self.request,re.I)
+        and self.msg_used==sum(k=='send' and s!='end' for _,k,s in self.duty_lines.values())
+        and not any(r[3]==self.buy_tool for r in self.step_rows) and self.left()>1
+        and (args:=self.message_args('I cannot place the order.'))):
+      key=self.order_key()
+      old=self.env.count
+      data=self.act(self.ask_tool,args)
+      if (self.current_supply_reply(data) and data.get('replayed') is False and self.step==self.env.count==old+1
+          and self.order_key()==key and data.get('observation')=={'reply':self.last_message}
+          and (self.received or self.last_message=='Yes!')):
+        self.proven.add((stage,p['step'],key))
+        valid=True
     return valid, '\n'.join(said) or ('' if valid else 'Required evidence is still missing.')
 
   def verify_lines(self,stage,got):

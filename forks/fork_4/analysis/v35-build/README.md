@@ -1,0 +1,31 @@
+# fork_4 v35 · implementation and freeze evidence
+
+December 19, 2026. Start with the [approved scope](../../update-plan-agent-v35-2026-12-19.md) and [reproduction instructions](replay.md). The reference is v34 at `129582cfee31a995cf80a8627328b6910d89cec3`. The source revision is `10e42f5206fa81f4c9685ec4b5e0984b6eb869ff`. The [manifest](out/verified.json) binds the trial inputs, physical observations and checksums. The version record and final gate are written only after the build commit.
+
+## Two narrowly coupled changes
+
+1. `CartLines.basket_ok` previously reused the quantity variable for an owner identifier. A change to line 1 could make a two-unit listing count as one in the allocation pass, despite the separate check on total units. Reproduce [D](../v35-plan/trials.json) at 898,908 bytes. Allocate real units after the old predicate passes on a separate copy of demand. This intersection retains previous refusals, even some undesirable ones. Price, stock, owner, option, substitution, evidence and budget constraints still run upstream. Neither test sends an order.
+2. That veto reaches a second decision point. Under repeated approval proposals a required end message could remain open. In [E](trials.json), `HrCore.check_duties` first gives the existing planner its opportunity. Only at a failed end with a revised, invalid basket can it send the fixed decline notice. Require a single supported step, no prior purchase attempt, no stop or contact ban, consistent earlier send history, valid arguments and at least two actions left. Reject conflicting wording. Consume one actual message. Only a fresh explicit non-replay response, one step of progress, a stable order key and an exact accepted reply observation prove the step. The proof belongs to that end and basket. This branch cannot grant an order or bypass the caller's final checks.
+
+## Controlled action traces
+
+| Arm | Terminals / 972 | Orders | Messages | Scripted calls | Steps | Terminals / 64 targeted endings | Orders / 64 | Calls / 64 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [v34](out/trial-base.json) | 964 | 198 | 975 | 398 | 12,406 | 36 | 24 | 68 |
+| [D](out/trial-D.json) | 962 | 141 | 858 | 245 | 12,287 | 30 | 12 | 70 |
+| [E](out/trial-E.json) | 968 | 198 | 979 | 398 | 12,414 | 48 | 24 | 68 |
+| [D + E](out/trial-DE.json) | 968 | 141 | 864 | 245 | 12,299 | 48 | 12 | 70 |
+
+D stops 57 incorrect quantity orders in the 972 flows. Both end regressions under pressure (two and six remaining actions) disappear with E. Four other incomplete traces now finish, each using one additional notice and a terminal action. No new order, extra model call per case or lost terminal in that panel. The remaining orders include 133 consistent, four suboptimal and four unsupported cases. In the targeted 64, six individual traces incur additional scripted calls after the veto. The total rises by two. Twelve individual traces add a message and two steps versus v34. The remedy itself adds no model call over D. The panels overlap. A transmitted action, a finished trace, a justified refusal and a scored success are separate metrics.
+
+In the 66 [boundary cases](out/edge-DE.json) twelve successful notice paths and two already proven duties end. No orders follow. [Relaxing the receipt](out/edge-DU.json) also accepts replayed, unmarked, numeric or extra fields. [Widening the trigger](out/edge-DB.json) also reaches unsupported wording, missing revision evidence or contact constraints. Reject both. The [independent source](out/independent-source.json) and [distribution](out/independent-distribution.json) checks vary products, terms and wording. The parser requires a reply to the send wording and treats the notify wording as informational. Corrected the latter expectation in the harness before repeating both runs. A status-only receipt remains insufficient in v35.
+
+## Reproduction and limits
+
+Both paths use fresh interpreters. [Source jobs](out/jobs-source.json) and [distribution jobs](out/jobs-distribution.json) each cover 146 families with 18,328 overlapping observations, 34 inherited panels and 11 controls. Compare [source controls](out/controls-source.json) and [distribution controls](out/controls-distribution.json). The input labels D-single and D-group change to DE-single and DE-group in the 540-history coverage report. Rechecking the original discrepancy showed the actions and results matched after renaming those keys. The manifest uses the original full 540-row outputs after that exact comparison and the respective physical loader witness. Both reruns reached 540 before collection. Cache the constant D fingerprint once per process in the reproduction command to avoid rehashing the full file on every scalar. Mock KeyErrors in distribution final-questions and prompt, and a first source final-opening22 assertion required reruns with the same tests and inputs. Treat these fixtures as sensitive to scheduling. No acceptance threshold was adjusted.
+
+Extra checks repeat 10,016 allocation cases, 210 product cases, 84 search comparisons, 342 histories under three schedules, 639 Race 58 controls and 216 crossed cases, plus action and end panels. No claim about performance on unseen inventories follows from those fixtures. Historical input is a prefix replay of v26. Stop reuse at changed requests. No practice world code runs.
+
+The 294-request cost fixture matched the planned outputs. In the paired timing probes the median CPU change was +0.3211 ms per case for source and +0.2643 ms for distribution. Median elapsed changes were −0.9345 and −1.3689 ms respectively. The separate limit probes returned median changes of −0.0431 and +3.2931 ms. Neither check raised its review flag. These small fixtures run on a shared host.
+
+The [build gate](out/gate.json) compared 447 peers. Both files are 899,995 bytes, SHA-256 `ad9fdaa6877e1e587d2d3b4a1b722a3ae32c7a13b38faca643a98fda3497a654`. Four usable bytes remain below the strict ceiling. Preserve the double allocation check. If either safety or end behavior fails, hold the combined build and use v34 for comparison. Roll back E separately in diagnosis. D alone retains the two known terminal regressions. No paid evaluation, registration, submission or release.
