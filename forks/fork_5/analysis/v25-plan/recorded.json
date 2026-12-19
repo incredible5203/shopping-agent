@@ -1,0 +1,875 @@
+{
+ "counts": {
+  "BRIEF": 210,
+  "CHECK": 217,
+  "SHAPE": 196
+ },
+ "fields": {
+  "budget": {
+   "all": {
+    "code": {
+     "right": 210
+    },
+    "guard": {
+     "right": 210
+    },
+    "inputs": 30,
+    "joint": {
+     "defer/right": 2,
+     "right/right": 208
+    },
+    "model": {
+     "defer": 2,
+     "right": 208
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 210
+    },
+    "n": 210,
+    "prefix": 0,
+    "tasks": 30
+   },
+   "later": {
+    "code": {
+     "right": 60
+    },
+    "guard": {
+     "right": 60
+    },
+    "inputs": 30,
+    "joint": {
+     "right/right": 60
+    },
+    "model": {
+     "right": 60
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 60
+    },
+    "n": 60,
+    "prefix": 0,
+    "tasks": 30
+   }
+  },
+  "count": {
+   "all": {
+    "code": {
+     "defer": 196
+    },
+    "guard": {
+     "defer": 196
+    },
+    "inputs": 42,
+    "joint": {
+     "right/defer": 196
+    },
+    "model": {
+     "right": 196
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 196
+    },
+    "n": 196,
+    "prefix": 196,
+    "tasks": 30
+   },
+   "later": {
+    "code": {
+     "defer": 56
+    },
+    "guard": {
+     "defer": 56
+    },
+    "inputs": 32,
+    "joint": {
+     "right/defer": 56
+    },
+    "model": {
+     "right": 56
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 56
+    },
+    "n": 56,
+    "prefix": 56,
+    "tasks": 29
+   }
+  },
+  "messages": {
+   "all": {
+    "code": {
+     "right": 210
+    },
+    "guard": {
+     "right": 210
+    },
+    "inputs": 30,
+    "joint": {
+     "right/right": 210
+    },
+    "model": {
+     "right": 210
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 210
+    },
+    "n": 210,
+    "prefix": 0,
+    "tasks": 30
+   },
+   "later": {
+    "code": {
+     "right": 60
+    },
+    "guard": {
+     "right": 60
+    },
+    "inputs": 30,
+    "joint": {
+     "right/right": 60
+    },
+    "model": {
+     "right": 60
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 60
+    },
+    "n": 60,
+    "prefix": 0,
+    "tasks": 30
+   }
+  },
+  "next": {
+   "all": {
+    "code": {
+     "defer": 196
+    },
+    "guard": {
+     "defer": 196
+    },
+    "inputs": 42,
+    "joint": {
+     "right/defer": 196
+    },
+    "model": {
+     "right": 196
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 196
+    },
+    "n": 196,
+    "prefix": 196,
+    "tasks": 30
+   },
+   "later": {
+    "code": {
+     "defer": 56
+    },
+    "guard": {
+     "defer": 56
+    },
+    "inputs": 32,
+    "joint": {
+     "right/defer": 56
+    },
+    "model": {
+     "right": 56
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 56
+    },
+    "n": 56,
+    "prefix": 56,
+    "tasks": 29
+   }
+  },
+  "next_arg": {
+   "all": {
+    "code": {
+     "defer": 196
+    },
+    "guard": {
+     "defer": 196
+    },
+    "inputs": 42,
+    "joint": {
+     "right/defer": 196
+    },
+    "model": {
+     "right": 196
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 196
+    },
+    "n": 196,
+    "prefix": 196,
+    "tasks": 30
+   },
+   "later": {
+    "code": {
+     "defer": 56
+    },
+    "guard": {
+     "defer": 56
+    },
+    "inputs": 32,
+    "joint": {
+     "right/defer": 56
+    },
+    "model": {
+     "right": 56
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 56
+    },
+    "n": 56,
+    "prefix": 56,
+    "tasks": 29
+   }
+  },
+  "order": {
+   "accepted_wrong": 14,
+   "all": {
+    "code": {
+     "defer": 11,
+     "right": 84,
+     "unknown": 18,
+     "wrong": 104
+    },
+    "guard": {
+     "defer": 122,
+     "right": 72,
+     "unknown": 18,
+     "wrong": 5
+    },
+    "inputs": 209,
+    "joint": {
+     "right/defer": 9,
+     "right/right": 72,
+     "right/wrong": 99,
+     "unknown/unknown": 18,
+     "wrong/defer": 2,
+     "wrong/right": 12,
+     "wrong/wrong": 5
+    },
+    "model": {
+     "right": 180,
+     "unknown": 18,
+     "wrong": 19
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 142,
+     "anthropic/claude-sonnet-5.5": 75
+    },
+    "n": 217,
+    "prefix": 0,
+    "tasks": 30
+   },
+   "by_reason": {
+    "literal fit": {
+     "code": {
+      "right": 70,
+      "unknown": 1,
+      "wrong": 1
+     },
+     "guard": {
+      "defer": 1,
+      "right": 69,
+      "unknown": 1,
+      "wrong": 1
+     },
+     "inputs": 71,
+     "joint": {
+      "right/right": 69,
+      "unknown/unknown": 1,
+      "wrong/right": 1,
+      "wrong/wrong": 1
+     },
+     "model": {
+      "right": 69,
+      "unknown": 1,
+      "wrong": 2
+     },
+     "models": {
+      "anthropic/claude-haiku-5.5": 54,
+      "anthropic/claude-sonnet-5.5": 18
+     },
+     "n": 72,
+     "prefix": 0,
+     "tasks": 14
+    },
+    "missing number": {
+     "code": {
+      "defer": 11
+     },
+     "guard": {
+      "defer": 11
+     },
+     "inputs": 9,
+     "joint": {
+      "right/defer": 9,
+      "wrong/defer": 2
+     },
+     "model": {
+      "right": 9,
+      "wrong": 2
+     },
+     "models": {
+      "anthropic/claude-haiku-5.5": 9,
+      "anthropic/claude-sonnet-5.5": 2
+     },
+     "n": 11,
+     "prefix": 0,
+     "tasks": 8
+    },
+    "no exact field": {
+     "code": {
+      "right": 7,
+      "unknown": 2,
+      "wrong": 37
+     },
+     "guard": {
+      "defer": 42,
+      "right": 2,
+      "unknown": 2
+     },
+     "inputs": 45,
+     "joint": {
+      "right/right": 2,
+      "right/wrong": 37,
+      "unknown/unknown": 2,
+      "wrong/right": 5
+     },
+     "model": {
+      "right": 39,
+      "unknown": 2,
+      "wrong": 5
+     },
+     "models": {
+      "anthropic/claude-haiku-5.5": 28,
+      "anthropic/claude-sonnet-5.5": 18
+     },
+     "n": 46,
+     "prefix": 0,
+     "tasks": 12
+    },
+    "no exact value": {
+     "code": {
+      "right": 7,
+      "unknown": 4,
+      "wrong": 66
+     },
+     "guard": {
+      "defer": 68,
+      "right": 1,
+      "unknown": 4,
+      "wrong": 4
+     },
+     "inputs": 73,
+     "joint": {
+      "right/right": 1,
+      "right/wrong": 62,
+      "unknown/unknown": 4,
+      "wrong/right": 6,
+      "wrong/wrong": 4
+     },
+     "model": {
+      "right": 63,
+      "unknown": 4,
+      "wrong": 10
+     },
+     "models": {
+      "anthropic/claude-haiku-5.5": 42,
+      "anthropic/claude-sonnet-5.5": 35
+     },
+     "n": 77,
+     "prefix": 0,
+     "tasks": 13
+    },
+    "scope": {
+     "code": {
+      "unknown": 11
+     },
+     "guard": {
+      "unknown": 11
+     },
+     "inputs": 11,
+     "joint": {
+      "unknown/unknown": 11
+     },
+     "model": {
+      "unknown": 11
+     },
+     "models": {
+      "anthropic/claude-haiku-5.5": 9,
+      "anthropic/claude-sonnet-5.5": 2
+     },
+     "n": 11,
+     "prefix": 0,
+     "tasks": 2
+    }
+   },
+   "different_votes": 3,
+   "distinct": {
+    "code": {
+     "defer": 4,
+     "right": 20,
+     "wrong": 22
+    },
+    "guard": {
+     "defer": 29,
+     "right": 15,
+     "wrong": 2
+    },
+    "inputs": 46,
+    "joint": {
+     "right/defer": 4,
+     "right/right": 15,
+     "right/wrong": 20,
+     "wrong/right": 5,
+     "wrong/wrong": 2
+    },
+    "model": {
+     "right": 39,
+     "wrong": 7
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 30,
+     "anthropic/claude-sonnet-5.5": 16
+    },
+    "n": 46,
+    "prefix": 0,
+    "tasks": 28
+   },
+   "later": {
+    "code": {
+     "defer": 1,
+     "right": 22,
+     "unknown": 6,
+     "wrong": 30
+    },
+    "guard": {
+     "defer": 31,
+     "right": 20,
+     "unknown": 6,
+     "wrong": 2
+    },
+    "inputs": 58,
+    "joint": {
+     "right/defer": 1,
+     "right/right": 20,
+     "right/wrong": 28,
+     "unknown/unknown": 6,
+     "wrong/right": 2,
+     "wrong/wrong": 2
+    },
+    "model": {
+     "right": 49,
+     "unknown": 6,
+     "wrong": 4
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 39,
+     "anthropic/claude-sonnet-5.5": 20
+    },
+    "n": 59,
+    "prefix": 0,
+    "tasks": 29
+   },
+   "refused_right": 5,
+   "repeated": {
+    "code": {
+     "defer": 4,
+     "right": 20,
+     "wrong": 20
+    },
+    "guard": {
+     "defer": 27,
+     "right": 15,
+     "wrong": 2
+    },
+    "inputs": 44,
+    "joint": {
+     "right/defer": 4,
+     "right/right": 15,
+     "right/wrong": 18,
+     "wrong/right": 5,
+     "wrong/wrong": 2
+    },
+    "model": {
+     "right": 37,
+     "wrong": 7
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 29,
+     "anthropic/claude-sonnet-5.5": 15
+    },
+    "n": 44,
+    "prefix": 0,
+    "tasks": 28
+   },
+   "sensitivity": {
+    "1": {
+     "code": {
+      "defer": 4,
+      "right": 20,
+      "wrong": 22
+     },
+     "guard": {
+      "defer": 29,
+      "right": 15,
+      "wrong": 2
+     },
+     "inputs": 46,
+     "joint": {
+      "right/defer": 4,
+      "right/right": 15,
+      "right/wrong": 20,
+      "wrong/right": 5,
+      "wrong/wrong": 2
+     },
+     "model": {
+      "right": 39,
+      "wrong": 7
+     },
+     "models": {
+      "anthropic/claude-haiku-5.5": 30,
+      "anthropic/claude-sonnet-5.5": 16
+     },
+     "n": 46,
+     "prefix": 0,
+     "tasks": 28
+    },
+    "10": {
+     "code": {
+      "defer": 2,
+      "right": 19,
+      "wrong": 17
+     },
+     "guard": {
+      "defer": 23,
+      "right": 14,
+      "wrong": 1
+     },
+     "inputs": 38,
+     "joint": {
+      "right/defer": 2,
+      "right/right": 14,
+      "right/wrong": 16,
+      "wrong/right": 5,
+      "wrong/wrong": 1
+     },
+     "model": {
+      "right": 32,
+      "wrong": 6
+     },
+     "models": {
+      "anthropic/claude-haiku-5.5": 23,
+      "anthropic/claude-sonnet-5.5": 15
+     },
+     "n": 38,
+     "prefix": 0,
+     "tasks": 28
+    },
+    "2": {
+     "code": {
+      "defer": 4,
+      "right": 20,
+      "wrong": 20
+     },
+     "guard": {
+      "defer": 27,
+      "right": 15,
+      "wrong": 2
+     },
+     "inputs": 44,
+     "joint": {
+      "right/defer": 4,
+      "right/right": 15,
+      "right/wrong": 18,
+      "wrong/right": 5,
+      "wrong/wrong": 2
+     },
+     "model": {
+      "right": 37,
+      "wrong": 7
+     },
+     "models": {
+      "anthropic/claude-haiku-5.5": 29,
+      "anthropic/claude-sonnet-5.5": 15
+     },
+     "n": 44,
+     "prefix": 0,
+     "tasks": 28
+    },
+    "5": {
+     "code": {
+      "defer": 2,
+      "right": 19,
+      "wrong": 19
+     },
+     "guard": {
+      "defer": 24,
+      "right": 14,
+      "wrong": 2
+     },
+     "inputs": 40,
+     "joint": {
+      "right/defer": 2,
+      "right/right": 14,
+      "right/wrong": 17,
+      "wrong/right": 5,
+      "wrong/wrong": 2
+     },
+     "model": {
+      "right": 33,
+      "wrong": 7
+     },
+     "models": {
+      "anthropic/claude-haiku-5.5": 25,
+      "anthropic/claude-sonnet-5.5": 15
+     },
+     "n": 40,
+     "prefix": 0,
+     "tasks": 28
+    }
+   }
+  },
+  "pick": {
+   "all": {
+    "code": {
+     "right": 210
+    },
+    "guard": {
+     "right": 204,
+     "wrong": 6
+    },
+    "inputs": 30,
+    "joint": {
+     "right/right": 204,
+     "wrong/right": 6
+    },
+    "model": {
+     "right": 204,
+     "wrong": 6
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 210
+    },
+    "n": 210,
+    "prefix": 0,
+    "tasks": 30
+   },
+   "later": {
+    "code": {
+     "right": 60
+    },
+    "guard": {
+     "right": 59,
+     "wrong": 1
+    },
+    "inputs": 30,
+    "joint": {
+     "right/right": 59,
+     "wrong/right": 1
+    },
+    "model": {
+     "right": 59,
+     "wrong": 1
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 60
+    },
+    "n": 60,
+    "prefix": 0,
+    "tasks": 30
+   }
+  },
+  "price": {
+   "all": {
+    "code": {
+     "defer": 196
+    },
+    "guard": {
+     "defer": 196
+    },
+    "inputs": 42,
+    "joint": {
+     "right/defer": 196
+    },
+    "model": {
+     "right": 196
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 196
+    },
+    "n": 196,
+    "prefix": 196,
+    "tasks": 30
+   },
+   "later": {
+    "code": {
+     "defer": 56
+    },
+    "guard": {
+     "defer": 56
+    },
+    "inputs": 32,
+    "joint": {
+     "right/defer": 56
+    },
+    "model": {
+     "right": 56
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 56
+    },
+    "n": 56,
+    "prefix": 56,
+    "tasks": 29
+   }
+  },
+  "rows": {
+   "all": {
+    "code": {
+     "defer": 196
+    },
+    "guard": {
+     "defer": 196
+    },
+    "inputs": 42,
+    "joint": {
+     "right/defer": 196
+    },
+    "model": {
+     "right": 196
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 196
+    },
+    "n": 196,
+    "prefix": 196,
+    "tasks": 30
+   },
+   "later": {
+    "code": {
+     "defer": 56
+    },
+    "guard": {
+     "defer": 56
+    },
+    "inputs": 32,
+    "joint": {
+     "right/defer": 56
+    },
+    "model": {
+     "right": 56
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 56
+    },
+    "n": 56,
+    "prefix": 56,
+    "tasks": 29
+   }
+  },
+  "steps": {
+   "all": {
+    "code": {
+     "right": 210
+    },
+    "guard": {
+     "right": 210
+    },
+    "inputs": 30,
+    "joint": {
+     "right/right": 210
+    },
+    "model": {
+     "right": 210
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 210
+    },
+    "n": 210,
+    "prefix": 0,
+    "tasks": 30
+   },
+   "later": {
+    "code": {
+     "right": 60
+    },
+    "guard": {
+     "right": 60
+    },
+    "inputs": 30,
+    "joint": {
+     "right/right": 60
+    },
+    "model": {
+     "right": 60
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 60
+    },
+    "n": 60,
+    "prefix": 0,
+    "tasks": 30
+   }
+  },
+  "stock": {
+   "all": {
+    "code": {
+     "defer": 196
+    },
+    "guard": {
+     "defer": 196
+    },
+    "inputs": 42,
+    "joint": {
+     "right/defer": 196
+    },
+    "model": {
+     "right": 196
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 196
+    },
+    "n": 196,
+    "prefix": 196,
+    "tasks": 30
+   },
+   "later": {
+    "code": {
+     "defer": 56
+    },
+    "guard": {
+     "defer": 56
+    },
+    "inputs": 32,
+    "joint": {
+     "right/defer": 56
+    },
+    "model": {
+     "right": 56
+    },
+    "models": {
+     "anthropic/claude-haiku-5.5": 56
+    },
+    "n": 56,
+    "prefix": 56,
+    "tasks": 29
+   }
+  }
+ },
+ "sources": {
+  "forks/fork_2/eval/run68-f2v14-subject-replica/calls.jsonl": "6a3245b025ca85233c52b126b2278d59aa4a8de9e27c0baa20d67dae2e4d6ed1",
+  "forks/fork_2/eval/run72-f2v15-subject-replica/calls.jsonl": "f64cfa30a31bf86e0dc995094fcfb3593d4408807e3b7aeae4eba2203fd9e01d",
+  "forks/fork_2/eval/run76-f2v17-subject-replica/calls.jsonl": "d3f7453228edc53d0c04b804290b874d3258aa1d028e69f471ebb0f79c26b376",
+  "forks/fork_2/eval/run78-f2v18-subject-replica/calls.jsonl": "d744327723dfc60ca3af2f08f0faacba2b0049e074a5a595257af5a11707cf7f",
+  "forks/fork_2/eval/run80-f2v19-subject-replica/calls.jsonl": "1cde3b9adb1b099356ecbbfd0e62fb1bf2b21b3b5d5cf5e95af65573b40fb072",
+  "forks/fork_2/eval/run82-f2v20-subject-replica/calls.jsonl": "d557eb8712a075bdf002b8059e0ee3eabc25634c9cb0d4a2572178c146821a94",
+  "forks/fork_2/eval/run84-f2v21-subject-replica/calls.jsonl": "e2a53664aa845b4a1e69c94bc57a237d9c96b2622250538de2a5784d7137d156",
+  "notes/qualifying-replica/data/tasks.json.gz": "0db269377964641fd34a428163674005e4236aa2697e20870b002868e36f22d3"
+ }
+}

@@ -2,6 +2,10 @@
 
 **Frozen at [v24](agent_v24.py) on 2026-12-19.** [Record](agent_v24.json) · [Verification](analysis/v24/README.md) · No paid evaluation or submission for v24. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V25 decision after the v24 freeze](update-plan-agent-v25-Codex-2026-12-19.md)** · [Tests and limits](analysis/v25-plan/README.md) · [Function map](analysis/v25-plan/methods.csv) · [6,174 paired cases](analysis/v25-plan/coverage.csv) · [3,696 alternative comparisons](analysis/v25-plan/arms.csv) · [Historical model replies](analysis/v25-plan/recorded.csv) · [Sensitivity](analysis/v25-plan/sensitivity.json) · [Verification](analysis/v25-plan/summary.json)
+
+The next plan checks an approved search fee against the stated total, restores an explicit cheapest request, connects directly stated exact attributes to their products and recovers a narrowly verified free page. In 272 scripted comparisons, valid purchases rise from 48 to 110 and wrong purchases fall from 96 to 26. Combined-case misses rise from 14 to 22. The review experiment rejects overriding the model from a passing subtotal because that introduces six wrong purchases. The v25 candidate exists only in the study.
+
 **[V24 decision after the v23 freeze](update-plan-agent-v24-Codex-2026-12-19.md)** · [Tests and limits](analysis/v24-plan/README.md) · [Function map](analysis/v24-plan/methods.csv) · [5,782 case comparisons](analysis/v24-plan/coverage.csv) · [2,766 comparisons of alternatives](analysis/v24-plan/arms.csv) · [Verification](analysis/v24-plan/summary.json)
 
 The release couples authorization for billed search pages with a checkout hold, attaches exact replies to identified search results, handles one-row free pages and verifies a declared whole-basket replacement. It improves 148 to 164 fully correct outcomes in 256 page cases and preserves all eight authorized fees. Unfilled orders rise from 76 to 80. Early termination loses eight delayed recoveries and is excluded.
