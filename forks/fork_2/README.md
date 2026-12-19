@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v61 implementation](build-log-agent-v61-Codex.md)
+respects payment refusals with additional contacts or an inactive notice.
+[Independent trials](analysis/v61-build/README.md) preserved all earlier
+legal purchases on three stores. The yarn shop still has eight payments
+without a required notice.
+
 **December 19, 2026.** The [v60 review](analysis/v61-plan/review-agent-v60-Codex.md)
 shows how an optional contact or inactive notice can conceal a buyer veto.
 The [v61 decision](update-plan-agent-v61-Codex-2026-12-19.md) covers those

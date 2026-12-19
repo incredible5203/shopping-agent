@@ -8936,7 +8936,7 @@ class Interview:
             if held:
                 key=self.basket_sig()
                 self.refused_baskets[key]=held[:300]
-                if re.fullmatch(PAY_VETO,held.strip(),re.I) and (len(self.process)==1 or self.after_total()) and (self.msg_used==self.msg_limit or self.process[0]['messages']==1 and not self.process[0].get('conditional')):self.held_call='Payment refused'
+                if re.fullmatch(PAY_VETO,held.strip(),re.I) and (self.inactive_notice() or (len(self.process)==1 or self.after_total()) and (self.msg_used==self.msg_limit or self.process[0]['messages']==1 and not self.process[0].get('conditional'))):self.held_call='Payment refused'
                 if (re.search(r'\b(?:wait|hold on|not yet|not now|let me think)\b',held,re.I)
                         and not re.search(r"\b(?:no|never|stop|cancel|instead|change|don.?t|do not|not (?!(?:yet|now)\b))\b",held,re.I)):
                     self.deferred_orders.setdefault(key,(self.step,approval,held[:300]))
@@ -11479,7 +11479,11 @@ class CartGate:
                         self.version+=1
 
     def after_total(self):
-        return len(self.process)==self.msg_limit==self.msg_used==2 and all(p['when']=='order' and p['messages']==1 and not p.get('conditional') for p in self.process) and len(self.order_approval_steps())==1 and self.total_done(self.total_steps(self.process))
+        return len(self.process)==2<=self.msg_used<=self.msg_limit and all(p['when']=='order' and p['messages']==1 and not p.get('conditional') for p in self.process) and len(self.order_approval_steps())==1 and self.total_done(self.total_steps(self.process))
+
+    def inactive_notice(self):
+        notices=self.total_steps(self.process)
+        return len(self.process)==2 and len(notices)==1 and self.total_told is None and all(p['messages']==1 and p['when']=='order' for p in self.process) and notices[0].get('conditional') and not self.duty_event(notices[0]) and any(p.get('reply',True) and not p.get('conditional') for p in self.process)
 
     def reply_holds(self,reply)->str:
         text=str(reply or '').replace('’',"'")
@@ -11490,7 +11494,7 @@ class CartGate:
                 parsed=None
             if isinstance(parsed,dict):
                 text=' '.join(v for v in parsed.values() if isinstance(v,str)) or text
-        if re.fullmatch(PAY_VETO,text.strip(),re.I) and (len(self.process)==1 or self.after_total()) and not self.mandate and not getattr(self,'pay_term',None) and self.order_approval_steps():return text
+        if re.fullmatch(PAY_VETO,text.strip(),re.I) and (len(self.process)==1 or self.after_total() or self.inactive_notice()) and not self.mandate and not getattr(self,'pay_term',None) and self.order_approval_steps():return text
         if re.search(HOLD_REPLY,text,re.I) or re.search(r"\b(?:do not|don'?t|not|never)\s+(?:approve|consent|agree|want (?:it|that|this|the order)|order|buy|place|go ahead|proceed)\b",text,re.I):
             return text
         text=re.sub(r"^\s*let me think[.\s,…]+(?=yes\b)","",text,flags=re.I)
