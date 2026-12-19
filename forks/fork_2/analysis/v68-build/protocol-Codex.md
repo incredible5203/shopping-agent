@@ -1,0 +1,9 @@
+# Independent v68 validation design
+
+December 19, 2026 in Berlin · [Accepted scope](../../update-plan-agent-v68-Codex-2026-12-19.md)
+
+Generate `qd` from the pinned v67 archive. Reject a byte difference from the approved proposal, unexpected semantic changes, a failed originality check or a lost task. Reproduce the original controls, including the broader experiments which lose valid outcomes. Compare the real action sequence, basket, messages, costs and receipt. Preserve the one previously measured additional simulated request in the four specific controlled refusals. Do not spend or submit.
+
+For an independent catalog use model railway supplies. A pack of tracks can be ordered alone, repeated, or together with an engine, controller and turnout from different sellers. Vary series compatibility and an explicit adapter waiver, a fee revision, stock event, pending and prefilled baskets, one seller, a shared completion tool, and a short and a normal schedule. Exercise a first failure or merchant answer followed by a delay, a later correction, an agreed code containing the delay, a payment method, a printed phrase, renewed permission, a price withdrawal and a direct grant. Check the expected charge from the item's catalog price and fee. Alternate this catalog with a dissimilar store and replay the new set in another order.
+
+Independently exercise cancellation with one or three lines of model railway goods. Compare a question about delivery time or cost with an opening agreement, a learned signal, an instruction to prepare again, delayed payment, a new order and a withdrawal. Test empty and filled carts, direct and automatic completion and a prior price marker. Keep every earlier valid preparation. Mark a branch-only intervention explicitly. Record all remaining failures. Evaluate only the tested combinations.

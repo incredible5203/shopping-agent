@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v68 implementation](build-log-agent-v68-Codex.md)
+preserves cancellation during a scoped delivery question and honors a final
+payment delay after an acknowledgement. The [independent tests](analysis/v68-build/README.md)
+retain 88 valid railway purchases and correct 68 refusals. The cart study
+prevents an unauthorized edit in 24 more visits per group. Unsafe actions remain.
+
 **December 19, 2026.** The [v67 review](analysis/v68-plan/review-agent-v67-Codex.md)
 and [v68 decision](update-plan-agent-v68-Codex-2026-12-19.md) preserve cancellation
 during a delivery inquiry and honor a delayed-payment veto.
