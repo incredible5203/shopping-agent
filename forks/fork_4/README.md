@@ -707,3 +707,9 @@ Select AC for local implementation. It reclaims 528 bytes and checks a specific 
 ## December 19 · v49 freeze
 
 The [version record](agent_v49.json) pins build `2c30c53d37b610c62069302fecd0816199f2f7f9`. The [second gate](dist/gate-v49.json) passed against 473 peers. SHA-256 `48425e45f86368336b87c63d1a5fde73f4db041f1f1529991c8fe08bb7e13dc6` matches source, distribution and archive. No paid evaluation, registration or submission. Release remains on hold.
+
+## December 19 · v50 plan after v49
+
+[Decision, causes and safeguards](update-plan-agent-v50-2026-12-19.md) · [Evidence and reproduction](analysis/v50-plan/README.md) · [Manifest](analysis/v50-plan/out/verified.json)
+
+Select F for local implementation. Positive padded or fractional rates and three additional named surcharges share the existing question check. The 540 historical tasks remain unchanged. The controlled panel withholds 120 simulator-credited purchases on unsupported statements. Keep replay identity, structured customer replies and prior removal recovery separate. The two recovery gains come with 15 new unfinished cases under missing receipt steps. Keep v49 frozen and release on hold.
