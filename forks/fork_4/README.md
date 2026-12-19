@@ -681,3 +681,9 @@ The [version record](agent_v47.json) pins build `328924b5c191b2eabeb44ea8f0c57ae
 [Decision and dependencies](update-plan-agent-v48-2026-12-19.md) · [Evidence](analysis/v48-plan/README.md) · [Reproduction](analysis/v48-plan/replay.md) · [Manifest](analysis/v48-plan/out/verified.json)
 
 ADCR is the next local implementation choice. It checks delivery flags and two unsupported charge forms and preserves a verified field after a narrowly defined repeat question. ADC omits field recovery. Both preserve all 419 correct outcomes in 540 fixed histories. ADCR gains 48 and 84 orders in separate overlapping dialogue panels. A separate malformed delivery and charge panel withholds 165 scored purchases. Automatic cart replacement and response sequence changes remain independent experiments. The working agent is frozen at v47. Release remains on hold.
+
+## December 19 · v48 implementation
+
+[Verification](analysis/v48-build/README.md) · [Reproduction](analysis/v48-build/replay.md) · [Manifest](analysis/v48-build/out/verified.json)
+
+Source `a172d21931dce8af90127adf5e29d803ece992d5` and distribution implement ADCR at 899,806 bytes. Both retain 419 correct outcomes across 540 fixed tasks. The separate 1,110-case dialogue and charge panel recovers 108 purchases and withholds 150 scored purchases under inconsistent conditions. These counts describe the constructed panel only. Release remains on hold.
