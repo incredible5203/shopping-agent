@@ -1,0 +1,127 @@
+{
+  "C": [],
+  "V": [
+    [
+      "    self.revised_fields={}",
+      "    self.revised_fields={}\n    self.rejected_variant={}"
+    ],
+    [
+      "sent==(self.step,self.order_key()))",
+      "sent==(self.step,self.order_key()),\n                              self.current_supply_reply(data) and data.get('replayed') is False)"
+    ],
+    [
+      "def message_evidence(self, text, obs, direct=False, current=True):",
+      "def message_evidence(self, text, obs, direct=False, current=True, fresh=False):"
+    ],
+    [
+      "if self.withdrawn(reply) or hasattr(self,'cancel_at'):",
+      "if self.withdrawn(reply,fresh and current and obs=={'reply':words}) or hasattr(self,'cancel_at'):"
+    ],
+    [
+      "def withdrawn(self,reply):",
+      "def withdrawn(self,reply,fresh=False):"
+    ],
+    [
+      "bool(self.cart_lines) and self.amend(reply)",
+      "bool(self.cart_lines) and self.amend(reply,fresh)"
+    ],
+    [
+      "  def amend(self,reply):",
+      "  def switched_variant(self,n,item,current,reply):\n    self.rejected_variant.pop(n,None)\n    lead='switch '+item.name.lower()+' to '\n    if len(current)!=1 or not reply.startswith(lead):return\n    want=reply[len(lead):]\n    i=next(iter(current))\n    row=self.rows[i]\n    facts=row.get('facts')\n    if (not re.fullmatch(r'[a-z]+(?: [a-z]+)?',want) or self.basket_owners(i)!=[n]\n        or not isinstance(facts,dict) or not facts or row.get('category')!=item.name\n        or row.get('aisle_name')!=item.name or row.get('name')!=item.name\n        or set(row)-{'id','name','brand','category','aisle_name','price','stock_ok','about_text','facts'}\n        or any(not isinstance(x,str) or not x.strip() for x in facts.values())\n        or any(want==x.strip().lower() for x in _strings(row))):return\n    old={k:v for k,v in row.items() if k!='id'}\n    old['facts']=facts.copy()\n    keys=set()\n    for other in self.rows.values():\n      if not isinstance(other,dict) or not isinstance(new:=other.get('facts'),dict):continue\n      if dict(other,id=i,facts=facts)!=row or set(new)!=set(facts):continue\n      diff=[k for k in facts if facts[k]!=new[k]]\n      if len(diff)==1 and isinstance(new[diff[0]],str) and new[diff[0]].lower()==want:\n        keys.add(diff[0])\n    if len(keys)==1:self.rejected_variant[n]=old\n\n  def amend(self,reply,fresh=True):"
+    ],
+    [
+      "          self.replaced.update(current)",
+      "          self.replaced.update(current)\n          if fresh:self.switched_variant(n,item,current,reply)"
+    ],
+    [
+      "      for (owner,k),v in self.revised_fields.items():",
+      "      if len(matches)==1 and matches[0] in self.rejected_variant and self.rejected_variant[matches[0]]=={k:v for k,v in row.items() if k!='id'}:\n        return False\n      for (owner,k),v in self.revised_fields.items():"
+    ]
+  ],
+  "L": [
+    [
+      "        and (args:=self.message_args('I cannot place the order.'))\n        and (_strings(args)[:1]==['I cannot place the order.'] or (args:=self.message_args('No order')) and _strings(args)[:1]==['No order'])):",
+      "        and (args:=next((a for msg in ('I cannot place the order.','No order','No order placed')\n            if (a:=self.message_args(msg)) and _strings(a)[:1]==[msg]),None))):"
+    ]
+  ],
+  "G": [
+    [
+      "'No order','No order placed')\n            if (a:=",
+      "'No order','No order placed')\n            if (msg!='No order placed' or not self.no_contact and self.msg_used<self.msg_limit) and (a:="
+    ]
+  ],
+  "E": [
+    [
+      "if (stage=='end' and not valid and self.revised_fields and not self.basket_ok() and self.ask_tool",
+      "if (stage=='end' and not valid and (self.revised_fields or getattr(self,'rejected_variant',{})) and not self.basket_ok() and self.ask_tool"
+    ]
+  ],
+  "J": [
+    [
+      "    if (stage=='end' and not valid and (self.revised_fields or getattr(self,'rejected_variant',{})) and not self.basket_ok() and self.ask_tool",
+      "    switched=(stage=='end' and not valid and getattr(self,'rejected_variant',{}) and any(\n        self.same_variant(self.rows.get(i,{}),self.basket_owners(i)) for i in self.cart_lines))\n    if (stage=='end' and not valid and (self.revised_fields or switched) and not self.basket_ok() and self.ask_tool"
+    ],
+    [
+      "      old=self.env.count\n      data=self.act(self.ask_tool,args)\n      if (self.current_supply_reply(data) and data.get('replayed') is False and self.step==self.env.count==old+1",
+      "      old=self.env.count\n      before=self.step\n      data=self.act(self.ask_tool,args)\n      if (data and data.get('replayed') is False and self.env.count==old+1 and (\n          self.current_supply_reply(data) and self.step==self.env.count\n          or switched and self.env.grouped and not self.env.unused and not self.env.kept\n          and set(data)=={'step','observation','finished','replayed'} and data['finished'] is False\n          and type(data['step']) is int and data['step']==self.step==before+1==len(self.step_rows)<=self.max_steps\n          and self.step>self.env.count and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0))"
+    ],
+    [
+      "      if len(matches)==1 and matches[0] in self.rejected_variant and self.rejected_variant[matches[0]]=={k:v for k,v in row.items() if k!='id'}:",
+      "      if self.same_variant(row,matches):"
+    ],
+    [
+      "  def switched_variant(self,n,item,current,reply):",
+      "  def same_variant(self,row,owners):\n    return len(owners)==1 and owners[0] in self.rejected_variant and self.rejected_variant[owners[0]]=={k:v for k,v in row.items() if k!='id'}\n\n  def switched_variant(self,n,item,current,reply):"
+    ]
+  ],
+  "R": [
+    [
+      "    self.rejected_variant.pop(n,None)\n    lead='switch '+item.name.lower()+' to '",
+      "    lead='switch '+item.name.lower()+' to '\n    if n in self.rejected_variant and reply==lead+self.rejected_variant[n][0]:return\n    self.rejected_variant.pop(n,None)"
+    ],
+    [
+      "self.rejected_variant[n]=old",
+      "self.rejected_variant[n]=want,old"
+    ],
+    [
+      "self.rejected_variant[owners[0]]=={k:v",
+      "self.rejected_variant[owners[0]][1]=={k:v"
+    ]
+  ],
+  "T": [
+    [
+      "      if name==self.ask_tool:\n        proposal=max(_strings(args),key=len,default='')\n        clarified=False",
+      "      if name==self.ask_tool:\n        if (stage=='end' and getattr(self,'rejected_variant',{}) and len(steps)==1 and steps[0]['messages']==1\n            and re.fullmatch(r'before declining,? (please )?(send me a message|notify me)[.!]?',steps[0]['step'],re.I)\n            and any(self.same_variant(self.rows.get(i,{}),self.basket_owners(i)) for i in self.cart_lines)\n            and any(self.order_question(x) or re.match(r'(may|can|should|shall) (i|we) (place|submit|order|buy|proceed|check out)\\b',x.strip(),re.I)\n                    for x in _strings(call.get('args'))+_strings(args))):break\n        proposal=max(_strings(args),key=len,default='')\n        clarified=False"
+    ]
+  ],
+  "H": [
+    [
+      "                              self.current_supply_reply(data) and data.get('replayed') is False)",
+      "                              data)"
+    ],
+    [
+      "def message_evidence(self, text, obs, direct=False, current=True, fresh=False):",
+      "def message_evidence(self, text, obs, direct=False, current=True, delivery=False):"
+    ],
+    [
+      "self.withdrawn(reply,fresh and current and obs=={'reply':words})",
+      "self.withdrawn(reply,current and obs=={'reply':words} and delivery)"
+    ],
+    [
+      "def withdrawn(self,reply,fresh=False):",
+      "def withdrawn(self,reply,delivery=False):"
+    ],
+    [
+      "bool(self.cart_lines) and self.amend(reply,fresh)",
+      "bool(self.cart_lines) and self.amend(reply,delivery)"
+    ],
+    [
+      "  def amend(self,reply,fresh=True):",
+      "  def amend(self,reply,delivery=None):"
+    ],
+    [
+      "          if fresh:self.switched_variant(n,item,current,reply)",
+      "          if delivery is None or delivery and delivery.get('replayed') is False and self.current_supply_reply(delivery):\n            self.switched_variant(n,item,current,reply)"
+    ]
+  ]
+}

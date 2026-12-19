@@ -514,3 +514,7 @@ The [build study](analysis/v36-build/README.md) records the first rejected sourc
 The [version record](agent_v36.json) pins build `3666ed82b28138ff2f62d4d1407ae7b6a42a4f54`. The [second gate](dist/gate-v36.json) passed against 450 peers. SHA-256 `debbb44331b9c4aa0e0a606f1240e9175db417bdc5ee453951774944afbf88c5` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
 
 The verified fork_4 build commit is `e757f94d404bebea448db8e6535ff06358aa583f`. The shared freeze command recorded the later repository HEAD `3666ed82b28138ff2f62d4d1407ae7b6a42a4f54` during concurrent work on another line. A Git comparison across the full fork_4 directory found no change between those revisions.
+
+## December 19 · v37 decision
+
+The [post-v36 investigation](update-plan-agent-v37-2026-12-19.md) separates wrong replacements, purchase recovery, contact capacity and payment. The [study](analysis/v37-plan/README.md) and [verification](analysis/v37-plan/out/verified.json) select a disposable 899,269-byte candidate. In the 342 scripted layouts it prevents 30 of 42 wrong orders, retains all 58 correct orders and recovers no additional purchase. The [replay](analysis/v37-plan/replay.md) includes repeated corrections, grouped transport, short messages and adverse controls. The working agent and distribution remain frozen v36. Release stays on hold.
