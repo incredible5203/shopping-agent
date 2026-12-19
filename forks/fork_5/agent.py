@@ -2273,6 +2273,7 @@ class Runtime:
         at,paused,count=self.clock(),self.env.paused,self.env.count
         if terminal:
             self.purchase_pending=True
+        if name not in (self.roles.get('cart'),self.roles.get('cart_view')):self.ranked=False
         data=self.env.call(name,args,terminal)
         if terminal:
             rejected=not self.finished and self.purchase_refused(data)
@@ -10829,6 +10830,7 @@ class CartGate:
     def _state(self)->None:
         self.page_fees={}
         self.page_gap=set()
+        self.ranked=False
         self.page_paid=False
         self.read_block_at=None
         self.recheck_due=False
@@ -11253,15 +11255,16 @@ class CartGate:
                 return False
         return True
 
-    def property_conflict(self,i):
-        if len(self.items)!=1 or self.msg_used or self.bound or self.field_terms or self.items[0].qty!=1:return
-        m=re.search(r'(?:^|[.] )the ([a-z]+) must be exactly (")?([a-z-]+)(?(2)")[.]?$',self.request.lower())
+    def property_conflict(self,i,probe=False):
+        if len(self.items)==2 and not (probe or self.ranked):return
+        if not 1<=len(self.items)<=2 or self.msg_used or self.bound or self.field_terms or any(item.qty!=1 for item in self.items):return
+        m=re.search(r'(?:^|[.] )'+('for both items, ' if len(self.items)==2 else '')+r'the ([a-z]+) must be exactly (")?([a-z-]+)(?(2)")[.]?$',self.request.lower())
         if m and not re.search(r'\b(?:example|unless|if|except|ignore|must|or|instead|rule|previous|prior|case|fallback|not|formerly|old|past)\b',self.request[:m.start()],re.I):
             r=self.full.get(i) or self.rows.get(i) or {}
             d=r.get('attributes')
             if isinstance(d,dict) and m[1] not in r and sum(isinstance(v,dict) for v in r.values())==1:
                 v=d.get(m[1])
-                return isinstance(v,str) and v.strip().lower() not in ('','unknown','unavailable',m[3])
+                if isinstance(v,str) and v.strip().lower() not in ('','unknown','unavailable'):return v.strip().lower()!=m[3]
 
     def field_issue(self,bag):
         for (scope,prop),value in self.field_terms.items():
@@ -13121,10 +13124,14 @@ class CartFit:
                          and (values[0].strip().casefold()==raw or extend and self.answer_fit(i,prop,value,raw,question))):
                             ids.append(i)
         fits=[i for i in ids if i in self.full and i not in taken and self.buyable(i) and self.price_of(i) is not None and self.states_needs(i,number)]
-        return min(fits,key=lambda i:self.price_of(i) or 0.0) if fits else None
+        return self.eligible_price(fits)
 
     def value_fit(self,number:int,taken:Any=())->str|None:
         fits=[i for i in self.named_ids(number) if i in self.full and i not in taken and self.buyable(i) and self.price_of(i) is not None and self.states_needs(i,number,True)]
+        return self.eligible_price(fits)
+
+    def eligible_price(self,fits):
+        if self.ranked:fits=[i for i in fits if not self.property_conflict(i)]
         return min(fits,key=lambda i:self.price_of(i) or 0.0) if fits else None
 
     def states_needs(self,ident:str,number:int,anykey:bool=False)->bool:
@@ -15284,6 +15291,16 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
         ask=self.roles.get('ask')
         return [t for t in self.tools if t['function']['name']!=ask]
 
+    def opening_search(self):
+        return (not self.step and 0<len(self.items)<=2
+         and self.brief.get('pick')=='cheapest' and all(i.qty==1 for i in self.items)
+         and not (self.bound or self.cart_touched or self.rushed() or self.rows)
+         and (not self.process or len(self.process)==1 and self.tail()==2 and self.approval_due() and not self.msg_used and self.process[0].get('messages')==1)
+         and (search:=self.roles.get('search')) and all(search!=self.roles.get(k) for k in ('buy','refuse','cart','cart_view'))
+         and ((self.schemas.get(search) or {}).get('properties',{}).get('cursor') or {}).get('type')=='string'
+         and any(f['name']==search and re.fullmatch(FREE_SEARCH,str(f.get('description')),re.I)
+         for f in (t['function'] for t in self.tools)) and search)
+
     def tools_kept(self,left):
         ends={self.roles.get('buy'),self.roles.get('refuse')}-{None}
         cart={self.roles.get('cart'),self.roles.get('cart_view')}
@@ -15295,14 +15312,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
         if left>len(self.items)+5 or self.buys!=0 or self.chain_waits():
             return ends,None
         keep=ends|cart if short else ends|cart|{self.roles.get('offer')}
-        if (not self.step and (left==len(self.items)+5 or left==len(self.items)+4 or not self.process and left==len(self.items)+3) and 0<len(self.items)<=2
-         and self.brief.get('pick')=='cheapest' and all(i.qty==1 for i in self.items)
-         and not (self.bound or self.cart_touched or self.rushed() or self.rows)
-         and (not self.process or len(self.process)==1 and self.tail()==2 and self.approval_due() and not self.msg_used and self.process[0].get('messages')==1)
-         and (search:=self.roles.get('search')) and search not in ends|cart
-         and ((self.schemas.get(search) or {}).get('properties',{}).get('cursor') or {}).get('type')=='string'
-         and any(f['name']==search and re.fullmatch(FREE_SEARCH,str(f.get('description')),re.I)
-         for f in (t['function'] for t in self.tools))):
+        if left>=len(self.items)+(4 if self.process else 3) and (search:=self.opening_search()):
             keep.add(search)
         if short:return ends,keep
         if self.roles.get('offer') and self.facts_tool():
@@ -15656,9 +15666,9 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
          and ranks==limits==1 and approvals<=1 and bool(approvals)==bool(self.approval_due()))
 
     def reconsider_edit(self,args):
-        if not self.cart_touched and not self.receipts and not self.gate_ok and len(args)==2 and any(type(v) is int and v==1 for v in args.values()):
+        if (not self.cart_touched or len(self.items)==2) and not self.receipts and not self.gate_ok and len(args)==2 and any(type(v) is int and v==1 for v in args.values()):
             for i in args.values():
-                if isinstance(i,str) and i in self.rows and i not in self.suggested_edits and self.property_conflict(i):
+                if isinstance(i,str) and i in self.rows and i not in self.cart_ids() and (self.ranked or i not in self.suggested_edits) and self.property_conflict(i):
                     self.suggested_edits.add(i)
                     return 'No step used. Check the exact property before choosing an item.'
         if (not self.field_terms or self.order_cancelled or self.finished or self.purchase_pending or self.broke
@@ -15831,14 +15841,8 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
 
     def carry_out(self,job:_Pending)->str:
         name,args,roles=job.name,job.args,self.roles
-        early=name==roles.get('search') and (not self.step and len(self.items)+(4 if self.process else 3)<=self.left()<=len(self.items)+7 and 0<len(self.items)<=2
-         and self.brief.get('pick')=='cheapest' and all(i.qty==1 for i in self.items)
-         and not (self.bound or self.cart_touched or self.rushed() or self.rows)
-         and (not self.process or len(self.process)==1 and self.tail()==2 and self.approval_due() and not self.msg_used and self.process[0].get('messages')==1)
-         and (search:=self.roles.get('search')) and all(search!=roles.get(k) for k in ('buy','refuse','cart','cart_view'))
-         and ((self.schemas.get(search) or {}).get('properties',{}).get('cursor') or {}).get('type')=='string'
-         and any(f['name']==search and re.fullmatch(FREE_SEARCH,str(f.get('description')),re.I)
-         for f in (t['function'] for t in self.tools)))
+        opening=name==roles.get('search') and self.opening_search()
+        early=opening and len(self.items)+(4 if self.process else 3)<=self.left()<=len(self.items)+7
         near=early and self.left()>len(self.items)+5
         if early and not near:self.page_gap.add(None)
         if name==roles.get('cart'):
@@ -15886,7 +15890,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
                 early=isinstance(observation,dict) and observation.get('sort_by')=='price'
                 if early:self.page_gap.add(None)
             paged=self.more_pages(name,args,observation) or self.change_any(name,args,observation)
-            if early and not args.get('cursor'):
+            if opening and not args.get('cursor'):
                 pages=[observation]+self.paged_obs
                 if (1<=len(pages)<=2 and all(isinstance(p,dict) and set(p)=={'results','total','sort_by','next_cursor'}
                  and type(p['total']) is int and p['total']==observation['total'] and p['sort_by']==observation['sort_by']
@@ -15896,7 +15900,8 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
                  and all(isinstance(r,dict) and self.ident(r,True) and not self.unreliable_cart(r)
                  and type(r.get('price')) in (int,float) and math.isfinite(r['price']) and r['price']>=0
                  and type(r.get('stock')) is int for r in rows) and len({self.ident(r,True) for r in rows})==len(rows)):
-                    self.page_gap.discard(None)
+                    if early:self.page_gap.discard(None)
+                    self.ranked=not self.page_gap and len(self.rows)==len(rows) and all(self.property_conflict(i,True) is not None for i in self.rows)
             paged+=self.single_stated()
         if job.fresh and not job.ending:
             paged+=self.last_page_first(name,args,observation)
