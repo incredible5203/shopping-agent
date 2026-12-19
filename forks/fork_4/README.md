@@ -747,3 +747,9 @@ The [version record](agent_v51.json) pins build `f6a119970d2b55598e35bef2a423651
 [Detailed decision](update-plan-agent-v52-2026-12-19.md) · [Study guide](analysis/v52-plan/README.md) · [Reproduction](analysis/v52-plan/replay.md) · [Verified manifest](analysis/v52-plan/out/verified.json)
 
 Select UJ only for the next local implementation. A bounded check of unambiguous fields and equal reply pairs would withhold 180 more unapproved purchases in the v51 development panel while keeping 510 valid purchases. Those holds receive no score credit. The ordinary result stays 419 of 540. A separate local correction reaches twelve purchases but leaves changed carts when receipts fail. Defer those edits, the broader closing change and prior-removal recovery. The frozen agent remains v51. Hold release.
+
+## December 19 · v52 implementation
+
+[Implementation and checks](analysis/v52-build/README.md) · [Verified files](analysis/v52-build/out/verified.json) · [Reproduction](analysis/v52-build/replay.md)
+
+Apply UJ in CartGate.message_evidence. Source and distribution match the planned 899,763 bytes. All 540 valid purchases in the independent panel remain. The reader withholds 420 more purchases with insufficient approval, leaving 375. These 420 episodes stay open. Ordinary results stay at 419 of 540. The operator reports that v51 failed the remote similarity check. Keep fork_4 local pending publication of fork4.
