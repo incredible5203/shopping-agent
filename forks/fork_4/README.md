@@ -62,8 +62,9 @@
 | [v45](agent_v45.py) · 2026-12-19 | `ad01e1ef22b0e4bcfc2feb0c2fdc558e859f466c` · Bind listing identity and verify fee statements and order-total approvals | 899,927 · `551dda1e6f2a7aeb3a6478db9c2800bf42b8ea471c6138d517f67a778719c69a` | [Gate](dist/gate-v45.json) · [verification](analysis/v45-build/out/verified.json) · [build](analysis/v45-build/README.md) · [record](agent_v45.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v46](agent_v46.py) · 2026-12-19 | `ef45d30e64af00752937b76ca096d23f9e1ab350` · Validate delivery failures and explicit payable amounts | 899,109 · `8c0264d0e83bd7f2e1dc2c9402021e74621b3e01aa27b634c5de6b06c835f0ce` | [Gate](dist/gate-v46.json) · [verification](analysis/v46-build/out/verified.json) · [build](analysis/v46-build/README.md) · [record](agent_v46.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v47](agent_v47.py) · 2026-12-19 | `328924b5c191b2eabeb44ea8f0c57ae515ef71f0` · Guard checkout and retain verified answers across repeated questions | 899,833 · `d99cc8d1adbad03c2eac4b72b26e1385339d4bb2ec4e80140249f0bbe1245449` | [Gate](dist/gate-v47.json) · [verification](analysis/v47-build/out/verified.json) · [build](analysis/v47-build/README.md) · [record](agent_v47.json) | **Frozen. Hold release.** No paid evaluation or submission. |
+| [v48](agent_v48.py) · 2026-12-19 | `a627e1ec344931050d688c3f2729b686eee47979` · Validate approval delivery, unsupported charges and repeated field answers | 899,806 · `23f3b9471e2357ee55240482690292803001619aed7e08e0afdc5c44a4279ebd` | [Gate](dist/gate-v48.json) · [verification](analysis/v48-build/out/verified.json) · [build](analysis/v48-build/README.md) · [record](agent_v48.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 
-The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v47. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
+The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v48. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
 
 The internal limit is strictly below 900,000 bytes. The exact v0 copy needed at least 853 bytes removed. Its source and prompt comparisons both returned 1.0 against Hero. The builder's diagnostic similarity flag grants no originality clearance.
 
@@ -687,3 +688,7 @@ ADCR is the next local implementation choice. It checks delivery flags and two u
 [Verification](analysis/v48-build/README.md) · [Reproduction](analysis/v48-build/replay.md) · [Manifest](analysis/v48-build/out/verified.json)
 
 Source `a172d21931dce8af90127adf5e29d803ece992d5` and distribution implement ADCR at 899,806 bytes. Both retain 419 correct outcomes across 540 fixed tasks. The separate 1,110-case dialogue and charge panel recovers 108 purchases and withholds 150 scored purchases under inconsistent conditions. These counts describe the constructed panel only. Release remains on hold.
+
+## December 19 · v48 freeze
+
+The [version record](agent_v48.json) pins build `a627e1ec344931050d688c3f2729b686eee47979`. The [second gate](dist/gate-v48.json) passed against 471 peers. SHA-256 `23f3b9471e2357ee55240482690292803001619aed7e08e0afdc5c44a4279ebd` matches source, distribution and archive. No paid evaluation, registration or submission. Release remains on hold.
