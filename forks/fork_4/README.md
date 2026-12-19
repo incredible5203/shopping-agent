@@ -647,3 +647,9 @@ The [version record](agent_v45.json) pins build `ad01e1ef22b0e4bcfc2feb0c2fdc558
 [Decision, dependencies and rollback](update-plan-agent-v46-2026-12-19.md) · [Experiments](analysis/v46-plan/README.md) · [Reproduction](analysis/v46-plan/replay.md) · [Verified evidence](analysis/v46-plan/out/verified.json)
 
 Select AEDF for a future implementation. Recover space and validate outer failures, final amount claims and explicit additional charges. The selected trial preserves all 540 ordinary outcomes. The two recovered orders belong to a rejected branch that can buy after an in-flight change. Its follow-up guards lose six valid cases after cosmetic edits. Preserve the existing cart writer and keep recovery research separate. Source, distribution and archive remain v45. Release remains on hold.
+
+## December 19 · v46 implementation
+
+[Changes and rollback](analysis/v46-build/README.md) · [Reproduction](analysis/v46-build/replay.md) · [Physical verification](analysis/v46-build/out/verified.json)
+
+AEDF checks delivery failures, competing payable amounts and explicit unsupported charges. Source and distribution match at 899,109 bytes. Both preserve 417 correct outcomes in 540 histories. On a separate set of 1,155 controls, 150 unsupported messages stop before transmission and 60 orders stop after failed delivery. Neither kind of stop earns refusal credit. Release remains on hold.
