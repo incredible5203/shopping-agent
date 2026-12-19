@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v59 implementation](build-log-agent-v59-Codex.md)
+honors direct payment refusals during an otherwise unprotected approval.
+The [new store and early approvals](analysis/v59-build/README.md)
+show why completion must also work with a discretionary question left.
+The art supply set gains 52 decisions with all 80 legal purchases kept.
+
 **December 19, 2026.** The [v58 review](analysis/v59-plan/review-agent-v58-Codex.md)
 traces payment after refusal, lost limits, cancellations, partial carts and
 product evidence. The [v59 decision](update-plan-agent-v59-Codex-2026-12-19.md)
