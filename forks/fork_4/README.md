@@ -473,3 +473,9 @@ The entrant was local v11. The compound-unit notice failure reproduces on frozen
 [Physical verification](analysis/v34-build/README.md) · [Audit](analysis/v34-build/out/verified.json) · [Replay](analysis/v34-build/replay.md) · [Plan and review](update-plan-agent-v34-2026-12-19.md)
 
 The build reproduces Q and I at 898,637 bytes. Only attributable product changes and explicit secondary order holds gain new vetoes. Both paths reproduce 16,598 existing cases, 857 planning observations and 639 Race 58 controls. The 1,089 additional cases retain supported purchases and measured completions. A local mock concurrency issue is recorded with its reproduction. Compound-unit receipt recognition, end duties and recovery of normal purchases remain open. No new paid or race score.
+
+## December 19 · v34 freeze
+
+[Source archive](agent_v34.py), working source and distribution match the [immutable record](agent_v34.json) at 898,637 bytes, SHA-256 `a24724bcd7ef687d05240435938098128dc3e8c3022d6b56b049f6e3763e6143`. The [fresh freeze gate](dist/gate-v34.json) passed 446 peer comparisons. No paid evaluation, external registration or submission. Release remains on hold.
+
+The shared gate finished before an audit helper name collision interrupted the record writer. The [corrected verification command](analysis/v34-build/replay.md) keeps the gate filename separate from the result reader. Resumed from the successful second gate after matching its digest, rechecking the changed peer distribution and verifying the complete build audit again. Only the peer count differed from the 445-peer implementation gate. Both reports have the same maximum unpublished similarities.
