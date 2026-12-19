@@ -10,6 +10,10 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [Frozen v60](freeze-agent-v60-Codex-2026-12-19.md)
+has 899,001 bytes. Its release check blocks submission while some changed
+prices, payment refusals and cart restrictions remain unresolved.
+
 **December 19, 2026.** The [v60 implementation](build-log-agent-v60-Codex.md)
 honors direct payment refusals following a completed order total notice.
 The [new bakery store](analysis/v60-build/README.md) gains 36 correct decisions
@@ -1712,6 +1716,8 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v54](agent_v54.py) ([record](agent_v54.json)) | 2026-12-19 | U55. [Check opening payment reservations and forward an exhausted denial](freeze-agent-v54-Codex-2026-12-19.md) | `c0256f0d1` | 898,500 | `da9084a5f15107803eb33532a49a82473374249eee36d72f0fb6ac91161b1b99` | [Passed locally](dist/gate-v54.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v57](agent_v57.py) ([record](agent_v57.json)) | 2026-12-19 | U58. [Honor unchanged carts and self-payment at opening](freeze-agent-v57-Codex-2026-12-19.md) | `e7894d1d4` | 899,897 | `efaf2523ffd99d63e86d7e71bd57e3efb8b9fb082bc657623e77ee98bcee78dd` | [Passed locally](dist/gate-v57.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v58](agent_v58.py) ([record](agent_v58.json)) | 2026-12-19 | U59. [Keep price limits and respect timed customer payment](freeze-agent-v58-Codex-2026-12-19.md) | `9b7d50943` | 899,974 | `115d264989bd3038d3aefc7e86f1906845b4e0a841b5066637c5dcf62f1986b8` | [Passed locally](dist/gate-v58.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
+| [v59](agent_v59.py) ([record](agent_v59.json)) | 2026-12-19 | U60. [Honor direct refusals during order approval](freeze-agent-v59-Codex-2026-12-19.md) | `49fb91648` | 899,966 | `18c26f49e829db492aae60e662458411b8fe289c0757f81e6eb03590558ea66a` | [Passed locally](dist/gate-v59.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
+| [v60](agent_v60.py) ([record](agent_v60.json)) | 2026-12-19 | U61. [Respect a refusal after a completed notice](freeze-agent-v60-Codex-2026-12-19.md) | `fc4cf5fed` | 899,001 | `a86a2ca20ca0ad947b711135d43070d5871153de70eeb2eba72c74c736c0c91a` | [Passed locally](dist/gate-v60.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v56](agent_v56.py) ([record](agent_v56.json)) | 2026-12-19 | U57. [Check exact contradictions in the latest product data](freeze-agent-v56-Codex-2026-12-19.md) | `3fba4aff5` | 899,798 | `178b98e5dbb8b12b7feda5f7b3458332bb3622cc57f0d6a7cbca479ea2d129c3` | [Passed locally](dist/gate-v56.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v55](agent_v55.py) ([record](agent_v55.json)) | 2026-12-19 | U56. [Enforce joint opening restrictions and qualify refusal reasons](freeze-agent-v55-Codex-2026-12-19.md) | `e16b23b3a` | 899,449 | `d7c23cf16fd5ff97ecb533bf12570368a5957af6419ceaaf641367215a1c441f` | [Passed locally](dist/gate-v55.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v50](agent_v50.py) ([record](agent_v50.json)) | 2026-12-19 | U51. [Keep price ceilings through approval on supported requests](freeze-agent-v50-Codex-2026-12-19.md) | `3cab69e37` | 899,769 | `3224a3ab54c54c08ac553bf996f69de682c92d09e103add62d51725c3d36167c` | [Passed locally](dist/gate-v50.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |

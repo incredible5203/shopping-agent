@@ -1,0 +1,11 @@
+# fork_2 v60 evaluation freeze
+
+December 19, 2026 in Berlin · [Implementation](build-log-agent-v60-Codex.md) · [Frozen source](agent_v60.py) · [Metadata](agent_v60.json) · [Gate record](dist/gate-v60.json) · [Independent results](analysis/v60-build/README.md)
+
+**Evaluation only. Remaining unsafe payments and writes block submission.** Source, distribution, approved trial and version file agree at 899,001 bytes with 998 bytes of available space. SHA-256 is `a86a2ca20ca0ad947b711135d43070d5871153de70eeb2eba72c74c736c0c91a`.
+
+The [decision](update-plan-agent-v60-Codex-2026-12-19.md) at `dd98335db05052638c69e07664655d2e89f2f122` was implemented at `fc4cf5fed81aaf4d3aff67491af06c8fc39c7c8c`. The builder recorded `fc4cf5fed81aaf4d3aff67491af06c8fc39c7c8c` as the repository revision at freeze. Source and distribution were checked at that revision. The index also restores the omitted v59 row from its existing record. No earlier version file or record changed.
+
+The new bakery study improved from 114 to 150 correct decisions of 168 with all 58 legal purchases preserved. The 14 remaining prohibited payments involve eight increases in shipping and six unrecognized refusals. Four further histories lack the required sequence of contacts. Two of those miss a legal purchase. The repeated studies gain eight decisions in art supplies, twelve in bookbinding and eight in the separate limits comparison without losing prior legal purchases. These studies overlap.
+
+The [development builder](analysis/v60-build/development-Codex.json) compared 93 peers. The freeze compared 93 and the [team check](analysis/v60-build/freeze-team-Codex.txt) covered 354 public sources. All 49 current checks pass. The original manifest and 16 complete regression reports match. They retain 3,531 passes across 4,156 cases, all 1,318 preservation cases, 252 replay wins, 362 completed histories and eight prior divergences in 370 attempts. The separate 672-dialogue study retains 132 unauthorized payments, 24 prohibited edits and 24 missed purchases. Historical test exceptions remain listed in the [check record](analysis/v60-build/gates-Codex.json). No new paid evaluation, qualification, submission or live competition took place.
