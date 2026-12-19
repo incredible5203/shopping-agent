@@ -7529,6 +7529,7 @@ class Interview:
         self.asked_lists: list[tuple[int, list[str]]] = []
         self.heard_once = False
         self.first_choice = None
+        self.failed_choice = False
         self.twin_tried: set[tuple[int, str]] = set()
         self.said_texts: set[str] = set()
         self.lists_heard = 0
@@ -8196,7 +8197,7 @@ class Interview:
     def send(self, questions: list[tuple[int, str, str]], floor: int = 6, stage: str = "order") -> list[tuple[int, str, str]]:
         tool = self.roles['ask']
         sent: list[tuple[int, str, str]] = []
-        for number, _, text in questions:
+        for number, field, text in questions:
             args = None if self.finished or self.left() <= floor or self.msg_used >= self.msg_limit else self.message_args(text)
             before = self.gate_key(stage)
             reply = self.act(tool, args) if args else None
@@ -8207,8 +8208,24 @@ class Interview:
             answer = reply.get('observation')
             if self.msg_used == 1 and number == 1 and len(self.items) == 1:
                 raw = next(iter(answer.values())) if isinstance(answer,dict) and len(answer) == 1 and not _failed(answer) else answer
+                if (field and not re.search(r'\b(?:and|or)\b|,',text,re.I) and isinstance(answer,dict) and len(answer) == 1
+                        and next(iter(answer)) in ('value','answer','reply')):
+                    token = next(iter(answer.values()))
+                    if (isinstance(token,str) and re.fullmatch(r'[A-Za-z][A-Za-z-]{1,23}[.!]?',token.strip())
+                            and token.strip().rstrip('.!').casefold() not in {
+                                'yes','no','ok','okay','any','none','unknown','unavailable','cancel','cancelled',
+                                'success','failed','error','invalid','denied','decline','refused','false','true','stop'}
+                            and re.search(r'\b'+re.escape(field)+r'\b',text,re.I)
+                            and any(_words(k) == _words(field) and isinstance(v,str) for row in self.full.values()
+                                    for k,v in (_fact_block(row) or {}).items())):
+                        raw = token
                 if isinstance(raw,str) and len(raw) <= 80:
                     self.first_choice = (text, re.sub(r'[.!]$', '', raw.strip()).casefold())
+                if (field and isinstance(answer,dict)
+                        and (answer.get('error') or len(answer) == 1 and next(iter(answer)) in ('status','reason')
+                             or str(answer.get('status') or '').strip().casefold() in
+                                 {'unavailable','denied','error','invalid','failed','refused','cancelled'})):
+                    self.failed_choice = True
             words = self.spoken(answer)
             sent.append((number, text, words))
             self.done_log.append(f'step {self.step}: message to the shopper {text!r} -> reply {words[:300]!r} (cart then: {self.cart_mark()})')
@@ -8285,6 +8302,18 @@ class Interview:
                 key,sep,value = str(entry.get('need') or '').partition(':')
                 key,value = key.strip(),value.strip()
                 reply = re.sub(r'[.!]$', '', replies[0].strip())
+                if (self.first_choice and self.msg_used == 1 and self.first_choice == (sent[0][1],reply.casefold())
+                        and sep and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',key)
+                        and re.search(r'\b'+re.escape(key)+r'\b',sent[0][1],re.I)
+                        and re.fullmatch(r'[A-Za-z][A-Za-z-]{1,23} [A-Za-z][A-Za-z-]{1,23}',reply)
+                        and value.casefold() in reply.casefold().split()
+                        and not set(reply.casefold().split()) & (STATED_LOOSE | {
+                            'no','not','never','avoid','and','or','except','without','exclude','prefer','please','only',
+                            'exactly','sure','fine','okay','yes','thanks','maybe','ideally','just','either','rather','usually'})
+                        and not re.search(POINTING+'|'+NEGATED+'|'+LIMIT,reply,re.I)
+                        and any(_words(k) == _words(key) and isinstance(v,str) for row in self.full.values()
+                                for k,v in (_fact_block(row) or {}).items())):
+                    entry['need'] = key + ': ' + reply.lower()
                 if (sep and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',key)
                         and re.fullmatch(r'[A-Za-z][A-Za-z-]{1,23}(?: [A-Za-z][A-Za-z-]{1,23})?',value)
                         and not set(value.casefold().split()) & {'preference','preferences','choice','matter','problem','thanks','thank','need','restriction','restrictions','requirements','requirement','limit','limits','difference','and','or','but','no','not','avoid'}
@@ -12578,6 +12607,10 @@ class CartFit:
                 and len(self.items[0].told) == 1 and self.rows):
             question, raw = self.first_choice
             prop,sep,value = self.items[0].told[0].partition(':')
+            correction = re.fullmatch(r'no ([a-z][a-z-]+), only ([a-z][a-z-]+)',raw)
+            if (correction and correction[1] != correction[2] and self.items[0].told[0] not in self.ref_values
+                    and value.strip().casefold() in (raw,correction[2],'no '+correction[1])):
+                raw = value = correction[2]
             label = self.items[0].shelf.strip().casefold()
             stated = re.findall(r'\b(?:category|shelf|aisle|department) "([^"\n]+)"',self.request,re.I)
             keys = {k for row in self.rows.values() for k in row if _words(k) in FIELD_OWNERS}
@@ -12603,6 +12636,9 @@ class CartFit:
 
     def states_needs(self, ident: str, number: int, anykey: bool = False) -> bool:
         item = self.items[number-1]
+        if (self.failed_choice and len(self.items) == self.msg_used == 1 and number == 1
+                and item.told and not item.musts and not item.dropped):
+            return False
         if item.told and item.shelf and re.search(r'\b(?:category|shelf|aisle|department) "'
                 + re.escape(item.shelf) + r'"', self.request, re.I):
             for record in (self.rows.get(ident) or {},self.full.get(ident) or {}):
@@ -12627,7 +12663,44 @@ class CartFit:
                     continue
                 return False
             split = lambda text: set(re.sub('[,/;|]', ' ', _words(_screen_text(text))).split())
+            if (self.first_choice and number == 1 and len(self.items) == self.msg_used == 1 and not item.musts
+                    and not item.dropped and item.told == [need] and need not in self.ref_values):
+                question, raw = self.first_choice
+                correction = re.fullmatch(r'no ([a-z][a-z-]+), only ([a-z][a-z-]+)',raw)
+                if (correction and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
+                        and re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)):
+                    if (value.strip().casefold() not in (raw,correction[2],'no '+correction[1])
+                            or set(correction.groups()) & (STATED_LOOSE | {'unknown','unavailable','none','any','either','no','not','yes','only','other','avoid'})):
+                        return False
+                    chosen = correction[2]
+                    options = [v for k,v in block.items() if _words(k) == _words(prop)]
+                    if (correction[1] == chosen or len(options) != 1 or not isinstance(options[0],str)
+                            or options[0].strip().casefold() != chosen):
+                        return False
+                    continue
             barred = {'not', 'no', 'avoid', 'least', 'most', 'under', 'over', 'unlike', 'different', 'min', 'max', 'minimum', 'maximum'}
+            if (self.first_choice and number == 1 and len(self.items) == self.msg_used == 1 and not item.musts
+                    and not item.dropped and item.told == [need] and need not in self.ref_values and cap is None):
+                question, raw = self.first_choice
+                if (re.fullmatch(r'(?:[a-z][a-z-]+ [0-9]{1,6}|[0-9]{1,6} [a-z][a-z-]+)',raw)
+                        and value.strip().casefold() in raw.split() and value.strip().isalpha()
+                        and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
+                        and re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)
+                        and not re.search(POINTING+'|'+NEGATED+'|'+LIMIT,raw,re.I)):
+                    options = [v for k,v in block.items() if _words(k) == _words(prop)]
+                    if len(options) != 1 or not isinstance(options[0],str) or options[0].strip().casefold() != raw:
+                        return False
+            if (self.first_choice and number == 1 and len(self.items) == self.msg_used == 1 and not item.musts
+                    and not item.dropped and item.told == [need] and need not in self.ref_values):
+                question, raw = self.first_choice
+                literal = value.strip().casefold()
+                if (raw in (literal,'only '+literal) and re.fullmatch(r'[a-z][a-z-]+ [a-z][a-z-]+',literal)
+                        and not set(literal.split()) & (STATED_LOOSE | barred | {'and','or','except','without','exclude'})
+                        and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
+                        and re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)):
+                    options = [v for k,v in block.items() if _words(k) == _words(prop)]
+                    if len(options) != 1 or not isinstance(options[0],str) or options[0].strip().casefold() != literal:
+                        return False
             if split(value) & barred:
                 return False
             ways = [split(way) for way in re.split('\\s+or\\s+', value.strip(), flags=re.I)]
