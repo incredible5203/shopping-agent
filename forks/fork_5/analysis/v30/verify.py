@@ -34,10 +34,20 @@ def audit_inputs(live):
     peers={path:r['sha256'] for r in report['comparisons'] for path in r['paths']}
     assert len(peers)==report['paths'] and len(set(peers.values()))==report['peers']==len(report['comparisons'])
     assert all(peers[p]==inputs[p] for p in peers.keys()&inputs.keys())
+    # Other lines may freeze an exact copy of a distribution during comparison.
+    # Require both its own independent audit record and the matching build input.
+    copies=read('peer-copies.json')
+    for path,dist in copies.items():
+        assert path not in inputs and path.startswith('forks/') and Path(path).name.startswith('agent_v')
+        assert str(Path(path).parent/'dist/agent.py')==dist
+        assert peers[path]==peers[dist]==inputs[dist]
     if live:
         gate.b.use_line('fork_5')
         current={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in gate.inputs()}
         actual={p:sha(raw) for p,raw in audit.files()}
+        for path,dist in copies.items():
+            assert (ROOT/path).read_bytes()==(ROOT/dist).read_bytes()
+            inputs[path]=inputs[dist]
         assert current==inputs,current.items()^inputs.items()
         assert actual==peers,actual.items()^peers.items()
     print('Compared',checks['compared'],report['paths'],report['peers'],'live',live,flush=True)
