@@ -10,6 +10,11 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [Frozen v67](freeze-agent-v67-Codex-2026-12-19.md)
+matches the selected trial and both physical sources at 899,959 bytes.
+All 49 current checks pass. The comparison covers 105 peers and 354 public
+sources. Unsafe charges and edits still block submission.
+
 **December 19, 2026.** The [v67 implementation](build-log-agent-v67-Codex.md)
 withholds payment for more complete refusals and violated final price limits.
 [Independent travel tests](analysis/v67-build/README.md) improve from 210
