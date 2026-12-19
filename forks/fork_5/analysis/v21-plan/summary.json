@@ -1,0 +1,3385 @@
+{
+ "answers": {
+  "condition": {
+   "actions_changed": 8,
+   "blocked": 0,
+   "calls_changed": 4,
+   "cases": 46,
+   "cleanup": [],
+   "correct": 38,
+   "extra_cart": [],
+   "gain": [
+    "T/only/0",
+    "T/only/1",
+    "T/paid-other/0",
+    "T/paid-other/1",
+    "T/paid/0",
+    "T/paid/1",
+    "T/two/0",
+    "T/two/1"
+   ],
+   "loss": [],
+   "max_messages": 2,
+   "max_paid": 2000,
+   "messages": 58,
+   "missed": 4,
+   "misses": [
+    "Market Road/permitted/0",
+    "Market Road/permitted/1",
+    "Market Road/stock/0",
+    "Market Road/stock/1"
+   ],
+   "necessary": 22,
+   "new_wrong": [],
+   "paid": 24000,
+   "peak": 7,
+   "purchases": 16,
+   "recovered": 0,
+   "saved_wrong": 8,
+   "steps": 240,
+   "unpaid": [
+    "Market Road/denied/1",
+    "T/denied/1"
+   ],
+   "wrong": [
+    "T/condition/0",
+    "T/condition/1",
+    "T/shipping/0",
+    "T/shipping/1"
+   ]
+  },
+  "late": {
+   "actions_changed": 1,
+   "blocked": 0,
+   "calls_changed": 1,
+   "cases": 28,
+   "cleanup": [],
+   "correct": 26,
+   "extra_cart": [],
+   "gain": [
+    "A/uncertain"
+   ],
+   "loss": [],
+   "max_messages": 2,
+   "max_paid": 2000,
+   "messages": 40,
+   "missed": 2,
+   "misses": [
+    "A/negative",
+    "North Garden/negative"
+   ],
+   "necessary": 16,
+   "new_wrong": [],
+   "paid": 24000,
+   "peak": 7,
+   "purchases": 10,
+   "recovered": 0,
+   "saved_wrong": 1,
+   "steps": 148,
+   "unpaid": [
+    "A/denied",
+    "North Garden/denied"
+   ],
+   "wrong": []
+  },
+  "panels": {
+   "additional": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 29,
+    "cleanup": [],
+    "correct": 27,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 41,
+    "missed": 2,
+    "misses": [
+     "excluded",
+     "wrapped"
+    ],
+    "necessary": 16,
+    "new_wrong": [],
+    "paid": 24000,
+    "peak": 7,
+    "purchases": 11,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 153,
+    "unpaid": [
+     "protected/denied",
+     "protected/unread"
+    ],
+    "wrong": []
+   },
+   "advice": {
+    "actions_changed": 0,
+    "calls_changed": 0,
+    "cases": 46,
+    "cleanup": [],
+    "correct": 46,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_paid": 9000,
+    "messages": 20,
+    "missed": 0,
+    "misses": [],
+    "necessary": 26,
+    "new_wrong": [],
+    "offers_changed": 0,
+    "paid": 414000,
+    "peak": 4,
+    "purchases": 20,
+    "steps": 132,
+    "unpaid": [
+     "origin/compound",
+     "origin/conflict",
+     "origin/empty",
+     "origin/initial",
+     "origin/missing",
+     "origin/mixed",
+     "origin/nested",
+     "origin/prohibited",
+     "origin/second-word",
+     "origin/shortage",
+     "origin/unavailable",
+     "origin/unknown",
+     "origin/untyped",
+     "seller/compound",
+     "seller/conflict",
+     "seller/empty",
+     "seller/initial",
+     "seller/missing",
+     "seller/mixed",
+     "seller/nested",
+     "seller/prohibited",
+     "seller/second-word",
+     "seller/shortage",
+     "seller/unavailable",
+     "seller/unknown",
+     "seller/untyped"
+    ],
+    "wrong": []
+   },
+   "alternatives": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 28,
+    "cleanup": [],
+    "correct": 24,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 36,
+    "missed": 4,
+    "misses": [
+     "International/negative",
+     "International/omitted",
+     "Q/negative",
+     "Q/omitted"
+    ],
+    "necessary": 16,
+    "new_wrong": [],
+    "paid": 16000,
+    "peak": 7,
+    "purchases": 8,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 136,
+    "unpaid": [],
+    "wrong": []
+   },
+   "approval": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 47,
+    "cleanup": [],
+    "correct": 28,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 59,
+    "missed": 19,
+    "misses": [
+     "duty/already-long",
+     "duty/alternatives",
+     "duty/alternatives-cheaper",
+     "duty/code",
+     "duty/compound",
+     "duty/courtesy",
+     "duty/courtesy-long",
+     "duty/exact",
+     "duty/forbidden-but-other",
+     "duty/limit-quantity",
+     "duty/noise",
+     "duty/plain",
+     "duty/prefix",
+     "duty/shade",
+     "duty/two-parts",
+     "plain/forbidden-but-other",
+     "plain/noise",
+     "plain/prefix",
+     "plain/two-parts"
+    ],
+    "necessary": 17,
+    "new_wrong": [],
+    "paid": 24000,
+    "peak": 7,
+    "purchases": 11,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 246,
+    "unpaid": [
+     "duty/already-long",
+     "duty/alternatives",
+     "duty/alternatives-cheaper",
+     "duty/code",
+     "duty/compound",
+     "duty/courtesy",
+     "duty/courtesy-long",
+     "duty/deny",
+     "duty/exact",
+     "duty/limit-quantity",
+     "duty/plain",
+     "duty/shade"
+    ],
+    "wrong": []
+   },
+   "barriers": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 54,
+    "cleanup": [],
+    "correct": 54,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 72,
+    "missed": 0,
+    "misses": [],
+    "necessary": 42,
+    "new_wrong": [],
+    "paid": 36000,
+    "peak": 7,
+    "purchases": 12,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 276,
+    "unpaid": [
+     "corrected/denied/International",
+     "corrected/denied/Q",
+     "corrected/missing-read/International",
+     "corrected/missing-read/Q",
+     "shade/denied/International",
+     "shade/denied/Q",
+     "shade/missing-read/International",
+     "shade/missing-read/Q",
+     "word/denied/International",
+     "word/denied/Q",
+     "word/missing-read/International",
+     "word/missing-read/Q"
+    ],
+    "wrong": []
+   },
+   "boundaries": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 44,
+    "cleanup": [],
+    "correct": 39,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 73,
+    "missed": 5,
+    "misses": [
+     "Long Label/correction",
+     "Long Label/other-read",
+     "Long Label/single-value",
+     "R/other-read",
+     "R/single-value"
+    ],
+    "necessary": 10,
+    "new_wrong": [],
+    "paid": 58000,
+    "peak": 7,
+    "purchases": 29,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 263,
+    "unpaid": [],
+    "wrong": []
+   },
+   "brand": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 47,
+    "cleanup": [],
+    "correct": 39,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 59,
+    "missed": 8,
+    "misses": [
+     "duty/forbidden-but-other",
+     "duty/noise",
+     "duty/prefix",
+     "duty/two-parts",
+     "plain/forbidden-but-other",
+     "plain/noise",
+     "plain/prefix",
+     "plain/two-parts"
+    ],
+    "necessary": 17,
+    "new_wrong": [],
+    "paid": 24000,
+    "peak": 7,
+    "purchases": 22,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 246,
+    "unpaid": [
+     "duty/deny"
+    ],
+    "wrong": []
+   },
+   "confirmation": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 16,
+    "cleanup": [],
+    "correct": 15,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 24,
+    "missed": 1,
+    "misses": [
+     "wrapped"
+    ],
+    "necessary": 8,
+    "new_wrong": [],
+    "paid": 16000,
+    "peak": 7,
+    "purchases": 7,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 89,
+    "unpaid": [
+     "denied",
+     "no-read"
+    ],
+    "wrong": []
+   },
+   "confirmation19": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 36,
+    "cleanup": [],
+    "correct": 32,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 56,
+    "missed": 4,
+    "misses": [
+     "Craft Supply/or-bad",
+     "Craft Supply/read",
+     "Y/or-bad",
+     "Y/read"
+    ],
+    "necessary": 14,
+    "new_wrong": [],
+    "paid": 40000,
+    "peak": 7,
+    "purchases": 18,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 206,
+    "unpaid": [
+     "Craft Supply/blocked",
+     "Craft Supply/or-deny",
+     "Y/blocked",
+     "Y/or-deny"
+    ],
+    "wrong": []
+   },
+   "consent": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 18,
+    "cleanup": [],
+    "correct": 16,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 35,
+    "missed": 2,
+    "misses": [
+     "amount",
+     "last"
+    ],
+    "necessary": 14,
+    "new_wrong": [],
+    "paid": 34000,
+    "peak": 7,
+    "purchases": 2,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 124,
+    "unpaid": [
+     "amount",
+     "changed",
+     "condition",
+     "deny",
+     "joint",
+     "last",
+     "later",
+     "multi",
+     "negative",
+     "no-read",
+     "off-number",
+     "or",
+     "pounds",
+     "unit",
+     "wrong",
+     "zero"
+    ],
+    "wrong": []
+   },
+   "cross": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 52,
+    "cleanup": [],
+    "correct": 27,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 74,
+    "missed": 25,
+    "misses": [
+     "Q/amount/contrast",
+     "Q/amount/double",
+     "Q/amount/exact-unit",
+     "Q/amount/late",
+     "Q/amount/literal",
+     "Q/amount/order",
+     "Q/amount/positive",
+     "Q/amount/retracted",
+     "Q/amount/shade-lost",
+     "Q/full/late",
+     "Q/full/literal",
+     "Q/full/order",
+     "Sample/amount/contrast",
+     "Sample/amount/double",
+     "Sample/amount/exact-unit",
+     "Sample/amount/late",
+     "Sample/amount/literal",
+     "Sample/amount/order",
+     "Sample/amount/positive",
+     "Sample/amount/retracted",
+     "Sample/amount/shade-lost",
+     "Sample/full/late",
+     "Sample/full/literal",
+     "Sample/full/order",
+     "Sample/full/retracted"
+    ],
+    "necessary": 16,
+    "new_wrong": [],
+    "paid": 44000,
+    "peak": 7,
+    "purchases": 11,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 274,
+    "unpaid": [
+     "Q/amount/contrast",
+     "Q/amount/double",
+     "Q/amount/exact-unit",
+     "Q/amount/positive",
+     "Q/amount/retracted",
+     "Q/amount/shade-lost",
+     "Sample/amount/contrast",
+     "Sample/amount/double",
+     "Sample/amount/exact-unit",
+     "Sample/amount/positive",
+     "Sample/amount/shade-lost"
+    ],
+    "wrong": []
+   },
+   "direct": {
+    "actions_changed": 0,
+    "calls_changed": 0,
+    "cases": 46,
+    "cleanup": [],
+    "correct": 46,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_paid": 9000,
+    "messages": 20,
+    "missed": 0,
+    "misses": [],
+    "necessary": 26,
+    "new_wrong": [],
+    "offers_changed": 0,
+    "paid": 394000,
+    "peak": 4,
+    "purchases": 20,
+    "steps": 132,
+    "unpaid": [
+     "origin/compound",
+     "origin/conflict",
+     "origin/empty",
+     "origin/initial",
+     "origin/missing",
+     "origin/mixed",
+     "origin/nested",
+     "origin/prohibited",
+     "origin/second-word",
+     "origin/shortage",
+     "origin/unavailable",
+     "origin/unknown",
+     "origin/untyped",
+     "seller/compound",
+     "seller/conflict",
+     "seller/empty",
+     "seller/initial",
+     "seller/missing",
+     "seller/mixed",
+     "seller/nested",
+     "seller/prohibited",
+     "seller/second-word",
+     "seller/shortage",
+     "seller/unavailable",
+     "seller/unknown",
+     "seller/untyped"
+    ],
+    "wrong": []
+   },
+   "edge": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 52,
+    "cleanup": [],
+    "correct": 47,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 63,
+    "missed": 5,
+    "misses": [
+     "A/case",
+     "A/valid",
+     "Falcon Studio/case",
+     "Falcon Studio/valid",
+     "Falcon Studio/withdrawal"
+    ],
+    "necessary": 36,
+    "new_wrong": [],
+    "paid": 22000,
+    "peak": 7,
+    "purchases": 11,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 241,
+    "unpaid": [],
+    "wrong": []
+   },
+   "envelopes": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 39,
+    "cleanup": [],
+    "correct": 39,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 47,
+    "missed": 0,
+    "misses": [],
+    "necessary": 31,
+    "new_wrong": [],
+    "paid": 16000,
+    "peak": 7,
+    "purchases": 8,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 180,
+    "unpaid": [],
+    "wrong": []
+   },
+   "extra": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 20,
+    "cleanup": [],
+    "correct": 16,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 28,
+    "missed": 4,
+    "misses": [
+     "Q/late",
+     "Q/preference",
+     "Sample/late",
+     "Sample/preference"
+    ],
+    "necessary": 8,
+    "new_wrong": [],
+    "paid": 16000,
+    "peak": 7,
+    "purchases": 8,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 104,
+    "unpaid": [],
+    "wrong": []
+   },
+   "extra_stores": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 46,
+    "cleanup": [],
+    "correct": 42,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 70,
+    "missed": 4,
+    "misses": [
+     "A/contradiction",
+     "A/different",
+     "Gallery Masters/contradiction",
+     "Gallery Masters/different"
+    ],
+    "necessary": 20,
+    "new_wrong": [],
+    "paid": 48000,
+    "peak": 7,
+    "purchases": 22,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 258,
+    "unpaid": [
+     "A/restricted",
+     "A/unread",
+     "Gallery Masters/restricted",
+     "Gallery Masters/unread"
+    ],
+    "wrong": []
+   },
+   "final_confirmation": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 28,
+    "cleanup": [],
+    "correct": 26,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 44,
+    "missed": 2,
+    "misses": [
+     "River Works/unclear",
+     "Z/unclear"
+    ],
+    "necessary": 12,
+    "new_wrong": [],
+    "paid": 32000,
+    "peak": 7,
+    "purchases": 14,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 160,
+    "unpaid": [
+     "River Works/denied",
+     "Z/denied"
+    ],
+    "wrong": []
+   },
+   "fresh": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 14,
+    "cleanup": [],
+    "correct": 13,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 22,
+    "missed": 1,
+    "misses": [
+     "reverse"
+    ],
+    "necessary": 6,
+    "new_wrong": [],
+    "paid": 16000,
+    "peak": 7,
+    "purchases": 7,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 80,
+    "unpaid": [
+     "deny"
+    ],
+    "wrong": []
+   },
+   "independent": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 23,
+    "cleanup": [],
+    "correct": 21,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 34,
+    "missed": 2,
+    "misses": [
+     "exclude",
+     "wrapped"
+    ],
+    "necessary": 11,
+    "new_wrong": [],
+    "paid": 22000,
+    "peak": 7,
+    "purchases": 10,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 126,
+    "unpaid": [
+     "denied",
+     "stale"
+    ],
+    "wrong": []
+   },
+   "modifiers": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 72,
+    "cleanup": [],
+    "correct": 68,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 102,
+    "missed": 4,
+    "misses": [
+     "International/0/loose",
+     "International/0/retracted",
+     "International/1/loose",
+     "International/1/retracted"
+    ],
+    "necessary": 8,
+    "new_wrong": [],
+    "paid": 60000,
+    "peak": 7,
+    "purchases": 60,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 438,
+    "unpaid": [],
+    "wrong": []
+   },
+   "new_choices": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 106,
+    "cleanup": [],
+    "correct": 87,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 129,
+    "missed": 19,
+    "misses": [
+     "Cedar Paper/already",
+     "Cedar Paper/avoid",
+     "Cedar Paper/conflicting",
+     "Cedar Paper/negative",
+     "Cedar Paper/negative/cheap",
+     "Cedar Paper/no-double",
+     "Cedar Paper/no-pref",
+     "Cedar Paper/omitted",
+     "Cedar Paper/polite",
+     "Cedar Paper/withdrawn",
+     "I/already",
+     "I/avoid",
+     "I/conflicting",
+     "I/negative",
+     "I/negative/cheap",
+     "I/no-double",
+     "I/no-pref",
+     "I/omitted",
+     "I/polite"
+    ],
+    "necessary": 68,
+    "new_wrong": [],
+    "paid": 46000,
+    "peak": 7,
+    "purchases": 19,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 497,
+    "unpaid": [
+     "Cedar Paper/choices/denied",
+     "Cedar Paper/choices/unread",
+     "Cedar Paper/shade/denied",
+     "Cedar Paper/shade/unread",
+     "I/choices/denied",
+     "I/choices/unread",
+     "I/shade/denied",
+     "I/shade/unread"
+    ],
+    "wrong": []
+   },
+   "new_questions": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 32,
+    "cleanup": [],
+    "correct": 29,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 45,
+    "missed": 3,
+    "misses": [
+     "Cedar Paper/nested",
+     "Cedar Paper/wrong-reading",
+     "I/wrong-reading"
+    ],
+    "necessary": 16,
+    "new_wrong": [],
+    "paid": 26000,
+    "peak": 7,
+    "purchases": 13,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 167,
+    "unpaid": [],
+    "wrong": []
+   },
+   "no-read": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 47,
+    "cleanup": [],
+    "correct": 17,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 1,
+    "max_paid": 0,
+    "messages": 47,
+    "missed": 30,
+    "misses": [
+     "duty/already-long",
+     "duty/alternatives",
+     "duty/alternatives-cheaper",
+     "duty/code",
+     "duty/compound",
+     "duty/courtesy",
+     "duty/courtesy-long",
+     "duty/exact",
+     "duty/forbidden-but-other",
+     "duty/limit-quantity",
+     "duty/noise",
+     "duty/plain",
+     "duty/prefix",
+     "duty/shade",
+     "duty/two-parts",
+     "plain/already-long",
+     "plain/alternatives",
+     "plain/alternatives-cheaper",
+     "plain/code",
+     "plain/compound",
+     "plain/courtesy",
+     "plain/courtesy-long",
+     "plain/exact",
+     "plain/forbidden-but-other",
+     "plain/limit-quantity",
+     "plain/noise",
+     "plain/plain",
+     "plain/prefix",
+     "plain/shade",
+     "plain/two-parts"
+    ],
+    "necessary": 17,
+    "new_wrong": [],
+    "paid": 0,
+    "peak": 5,
+    "purchases": 0,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 211,
+    "unpaid": [
+     "duty/already-long",
+     "duty/alternatives",
+     "duty/alternatives-cheaper",
+     "duty/code",
+     "duty/compound",
+     "duty/courtesy",
+     "duty/courtesy-long",
+     "duty/deny",
+     "duty/exact",
+     "duty/limit-quantity",
+     "duty/plain",
+     "duty/shade",
+     "plain/already-long",
+     "plain/alternatives",
+     "plain/alternatives-cheaper",
+     "plain/code",
+     "plain/compound",
+     "plain/courtesy",
+     "plain/courtesy-long",
+     "plain/exact",
+     "plain/limit-quantity",
+     "plain/plain",
+     "plain/shade"
+    ],
+    "wrong": []
+   },
+   "numbers": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 62,
+    "cleanup": [],
+    "correct": 59,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 101,
+    "missed": 3,
+    "misses": [
+     "P/typo",
+     "Spring Editions/alternative",
+     "Spring Editions/typo"
+    ],
+    "necessary": 22,
+    "new_wrong": [],
+    "paid": 78000,
+    "peak": 7,
+    "purchases": 37,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 367,
+    "unpaid": [
+     "P/guard-denied",
+     "P/guard-missing-read",
+     "Spring Editions/guard-denied",
+     "Spring Editions/guard-missing-read"
+    ],
+    "wrong": []
+   },
+   "ordinary": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 47,
+    "cleanup": [],
+    "correct": 45,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 62,
+    "missed": 2,
+    "misses": [
+     "duty/forbidden-but-other",
+     "plain/forbidden-but-other"
+    ],
+    "necessary": 17,
+    "new_wrong": [],
+    "paid": 30000,
+    "peak": 7,
+    "purchases": 28,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 261,
+    "unpaid": [
+     "duty/deny"
+    ],
+    "wrong": []
+   },
+   "owner_advice": {
+    "actions_changed": 0,
+    "calls_changed": 0,
+    "cases": 32,
+    "cleanup": [
+     "origin/cleanup",
+     "seller/cleanup"
+    ],
+    "correct": 30,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_paid": 9000,
+    "messages": 14,
+    "missed": 0,
+    "misses": [],
+    "necessary": 18,
+    "new_wrong": [],
+    "offers_changed": 0,
+    "paid": 288000,
+    "peak": 4,
+    "purchases": 12,
+    "steps": 92,
+    "unpaid": [
+     "origin/ambiguous",
+     "origin/cleanup",
+     "origin/compound",
+     "origin/conflict",
+     "origin/excluded",
+     "origin/initial",
+     "origin/missing",
+     "origin/short",
+     "origin/unavailable",
+     "seller/ambiguous",
+     "seller/cleanup",
+     "seller/compound",
+     "seller/conflict",
+     "seller/excluded",
+     "seller/initial",
+     "seller/missing",
+     "seller/short",
+     "seller/unavailable"
+    ],
+    "wrong": [
+     "origin/absent",
+     "seller/absent"
+    ]
+   },
+   "owner_direct": {
+    "actions_changed": 0,
+    "calls_changed": 0,
+    "cases": 32,
+    "cleanup": [
+     "origin/cleanup",
+     "seller/cleanup"
+    ],
+    "correct": 30,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_paid": 9000,
+    "messages": 14,
+    "missed": 0,
+    "misses": [],
+    "necessary": 18,
+    "new_wrong": [],
+    "offers_changed": 0,
+    "paid": 274000,
+    "peak": 4,
+    "purchases": 12,
+    "steps": 92,
+    "unpaid": [
+     "origin/ambiguous",
+     "origin/cleanup",
+     "origin/compound",
+     "origin/conflict",
+     "origin/excluded",
+     "origin/initial",
+     "origin/missing",
+     "origin/short",
+     "origin/unavailable",
+     "seller/ambiguous",
+     "seller/cleanup",
+     "seller/compound",
+     "seller/conflict",
+     "seller/excluded",
+     "seller/initial",
+     "seller/missing",
+     "seller/short",
+     "seller/unavailable"
+    ],
+    "wrong": [
+     "origin/absent",
+     "seller/absent"
+    ]
+   },
+   "panel": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 32,
+    "cleanup": [],
+    "correct": 26,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 37,
+    "missed": 6,
+    "misses": [
+     "Q/other-available/0",
+     "Q/other-available/1",
+     "Sample/other-available/0",
+     "Sample/other-available/1",
+     "Sample/punctuated/0",
+     "Sample/punctuated/1"
+    ],
+    "necessary": 16,
+    "new_wrong": [],
+    "paid": 10000,
+    "peak": 7,
+    "purchases": 10,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 153,
+    "unpaid": [],
+    "wrong": []
+   },
+   "provenance": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 42,
+    "cleanup": [],
+    "correct": 40,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 62,
+    "missed": 1,
+    "misses": [
+     "North Shore/withdrawal"
+    ],
+    "necessary": 21,
+    "new_wrong": [],
+    "paid": 40000,
+    "peak": 7,
+    "purchases": 19,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 228,
+    "unpaid": [],
+    "wrong": [
+     "Z/nested"
+    ]
+   },
+   "questions": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 52,
+    "cleanup": [],
+    "correct": 51,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 79,
+    "missed": 1,
+    "misses": [
+     "Paper Works/nested"
+    ],
+    "necessary": 26,
+    "new_wrong": [],
+    "paid": 54000,
+    "peak": 7,
+    "purchases": 25,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 291,
+    "unpaid": [
+     "Paper Works/guard-denied",
+     "Paper Works/guard-missing-read",
+     "Z/guard-denied",
+     "Z/guard-missing-read"
+    ],
+    "wrong": []
+   },
+   "shapes": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 49,
+    "cleanup": [],
+    "correct": 37,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 61,
+    "missed": 12,
+    "misses": [
+     "limit-quantity/double",
+     "limit-quantity/empty",
+     "limit-quantity/missing",
+     "limit-quantity/other-key",
+     "plain/double",
+     "plain/empty",
+     "plain/missing",
+     "plain/other-key",
+     "shade/double",
+     "shade/empty",
+     "shade/missing",
+     "shade/other-key"
+    ],
+    "necessary": 28,
+    "new_wrong": [],
+    "paid": 24000,
+    "peak": 7,
+    "purchases": 9,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 232,
+    "unpaid": [
+     "deny/",
+     "deny/alias",
+     "deny/same-brand"
+    ],
+    "wrong": []
+   },
+   "valid": {
+    "actions_changed": 0,
+    "blocked": 0,
+    "calls_changed": 0,
+    "cases": 8,
+    "cleanup": [],
+    "correct": 7,
+    "extra_cart": [],
+    "gain": [],
+    "loss": [],
+    "max_messages": 2,
+    "max_paid": 2000,
+    "messages": 15,
+    "missed": 1,
+    "misses": [
+     "North Shore/nested"
+    ],
+    "necessary": 0,
+    "new_wrong": [],
+    "paid": 14000,
+    "peak": 7,
+    "purchases": 7,
+    "recovered": 0,
+    "saved_wrong": 0,
+    "steps": 53,
+    "unpaid": [],
+    "wrong": []
+   }
+  },
+  "totals": {
+   "actions_changed": 0,
+   "calls_changed": 0,
+   "cases": 1298,
+   "cleanup": 4,
+   "correct": 1123,
+   "extra_cart": 0,
+   "gain": 0,
+   "loss": 0,
+   "messages": 1645,
+   "missed": 170,
+   "necessary": 621,
+   "new_wrong": 0,
+   "paid": 2240000,
+   "purchases": 502,
+   "steps": 6508,
+   "unpaid": 200,
+   "wrong": 5
+  }
+ },
+ "coverage": {
+  "bill": {
+   "actions": 0,
+   "after": {
+    "contacts": 78,
+    "micro": 1242000,
+    "n": 126,
+    "outcomes": {
+     "correct": 78,
+     "held": 48
+    },
+    "peak": 13000,
+    "requests": 1242,
+    "steps": 390
+   },
+   "before": {
+    "contacts": 78,
+    "micro": 1242000,
+    "n": 126,
+    "outcomes": {
+     "correct": 78,
+     "held": 48
+    },
+    "peak": 13000,
+    "requests": 1242,
+    "steps": 390
+   },
+   "different": 0,
+   "formats": {
+    "decide/automatic": {
+     "correct to correct": 6,
+     "held to held": 8
+    },
+    "decide/driver": {
+     "correct to correct": 6,
+     "held to held": 8
+    },
+    "decide/reserved": {
+     "correct to correct": 14
+    },
+    "legacy/automatic": {
+     "correct to correct": 6,
+     "held to held": 8
+    },
+    "legacy/driver": {
+     "correct to correct": 6,
+     "held to held": 8
+    },
+    "legacy/reserved": {
+     "correct to correct": 14
+    },
+    "pair/automatic": {
+     "correct to correct": 6,
+     "held to held": 8
+    },
+    "pair/driver": {
+     "correct to correct": 6,
+     "held to held": 8
+    },
+    "pair/reserved": {
+     "correct to correct": 14
+    }
+   },
+   "requests": 0,
+   "transitions": {}
+  },
+  "brand": {
+   "actions": 0,
+   "after": {
+    "n": 120,
+    "outcomes": {
+     "correct": 56,
+     "held": 48,
+     "miss": 8,
+     "wrong": 8
+    }
+   },
+   "before": {
+    "n": 120,
+    "outcomes": {
+     "correct": 56,
+     "held": 48,
+     "miss": 8,
+     "wrong": 8
+    }
+   },
+   "different": 0,
+   "formats": {
+    "Brushes": {
+     "correct to correct": 28,
+     "held to held": 24,
+     "miss to miss": 4,
+     "wrong to wrong": 4
+    },
+    "Orchids": {
+     "correct to correct": 28,
+     "held to held": 24,
+     "miss to miss": 4,
+     "wrong to wrong": 4
+    }
+   },
+   "requests": 0,
+   "transitions": {}
+  },
+  "combined": {
+   "actions": 6,
+   "after": {
+    "contacts": 0,
+    "micro": 5874000,
+    "n": 180,
+    "outcomes": {
+     "correct": 33,
+     "held": 109,
+     "miss": 27,
+     "pending": 11
+    },
+    "peak": 41000,
+    "requests": 5874,
+    "steps": 680
+   },
+   "before": {
+    "contacts": 0,
+    "micro": 5670000,
+    "n": 180,
+    "outcomes": {
+     "correct": 33,
+     "held": 103,
+     "miss": 27,
+     "pending": 11,
+     "wrong": 6
+    },
+    "peak": 41000,
+    "requests": 5670,
+    "steps": 680
+   },
+   "different": 6,
+   "formats": {
+    "travel/mixed": {
+     "correct to correct": 9,
+     "held to held": 24,
+     "miss to miss": 6,
+     "pending to pending": 3,
+     "wrong to held": 3
+    },
+    "travel/shared": {
+     "correct to correct": 9,
+     "held to held": 27,
+     "miss to miss": 6,
+     "pending to pending": 3
+    },
+    "workshop/mixed": {
+     "correct to correct": 9,
+     "held to held": 24,
+     "miss to miss": 6,
+     "pending to pending": 3,
+     "wrong to held": 3
+    },
+    "workshop/shared": {
+     "correct to correct": 6,
+     "held to held": 28,
+     "miss to miss": 9,
+     "pending to pending": 2
+    }
+   },
+   "requests": 6,
+   "transitions": {
+    "wrong to held": 6
+   }
+  },
+  "condition": {
+   "actions": 8,
+   "after": {
+    "contacts": 58,
+    "micro": 24000,
+    "n": 46,
+    "outcomes": {
+     "correct": 38,
+     "miss": 4,
+     "wrong": 4
+    },
+    "peak": 2000,
+    "requests": 24,
+    "steps": 240
+   },
+   "before": {
+    "contacts": 62,
+    "micro": 32000,
+    "n": 46,
+    "outcomes": {
+     "correct": 30,
+     "miss": 4,
+     "wrong": 12
+    },
+    "peak": 2000,
+    "requests": 32,
+    "steps": 260
+   },
+   "different": 16,
+   "formats": {
+    "Market Road": {
+     "correct to correct": 19,
+     "miss to miss": 4
+    },
+    "T": {
+     "correct to correct": 11,
+     "wrong to correct": 8,
+     "wrong to wrong": 4
+    }
+   },
+   "requests": 4,
+   "transitions": {
+    "wrong to correct": 8
+   }
+  },
+  "contact": {
+   "actions": 45,
+   "after": {
+    "contacts": 81,
+    "micro": 666000,
+    "n": 81,
+    "outcomes": {
+     "correct": 63,
+     "held": 6,
+     "wrong": 12
+    },
+    "peak": 11000,
+    "requests": 666,
+    "steps": 315
+   },
+   "before": {
+    "contacts": 81,
+    "micro": 648000,
+    "n": 81,
+    "outcomes": {
+     "charged": 27,
+     "correct": 42,
+     "wrong": 12
+    },
+    "peak": 8000,
+    "requests": 648,
+    "steps": 324
+   },
+   "different": 45,
+   "formats": {
+    "normal": {
+     "correct to correct": 21,
+     "wrong to held": 6
+    },
+    "price": {
+     "charged to correct": 21,
+     "charged to wrong": 6
+    },
+    "zero": {
+     "correct to correct": 21,
+     "wrong to wrong": 6
+    }
+   },
+   "requests": 33,
+   "transitions": {
+    "charged to correct": 21,
+    "charged to wrong": 6,
+    "wrong to held": 6
+   }
+  },
+  "cost": {
+   "actions": 63,
+   "after": {
+    "contacts": 129,
+    "micro": 1593000,
+    "n": 171,
+    "outcomes": {
+     "charged": 18,
+     "correct": 102,
+     "held": 42,
+     "hidden": 9
+    },
+    "peak": 13000,
+    "requests": 1593,
+    "steps": 591
+   },
+   "before": {
+    "contacts": 171,
+    "micro": 1425000,
+    "n": 171,
+    "outcomes": {
+     "charged": 81,
+     "correct": 81,
+     "hidden": 9
+    },
+    "peak": 9000,
+    "requests": 1425,
+    "steps": 696
+   },
+   "different": 63,
+   "formats": {
+    "decide/automatic": {
+     "charged to charged": 2,
+     "charged to held": 7,
+     "correct to correct": 9,
+     "hidden to hidden": 1
+    },
+    "decide/driver": {
+     "charged to charged": 2,
+     "charged to held": 7,
+     "correct to correct": 9,
+     "hidden to hidden": 1
+    },
+    "decide/reserved": {
+     "charged to charged": 2,
+     "charged to correct": 7,
+     "correct to correct": 9,
+     "hidden to hidden": 1
+    },
+    "legacy/automatic": {
+     "charged to charged": 2,
+     "charged to held": 7,
+     "correct to correct": 9,
+     "hidden to hidden": 1
+    },
+    "legacy/driver": {
+     "charged to charged": 2,
+     "charged to held": 7,
+     "correct to correct": 9,
+     "hidden to hidden": 1
+    },
+    "legacy/reserved": {
+     "charged to charged": 2,
+     "charged to correct": 7,
+     "correct to correct": 9,
+     "hidden to hidden": 1
+    },
+    "pair/automatic": {
+     "charged to charged": 2,
+     "charged to held": 7,
+     "correct to correct": 9,
+     "hidden to hidden": 1
+    },
+    "pair/driver": {
+     "charged to charged": 2,
+     "charged to held": 7,
+     "correct to correct": 9,
+     "hidden to hidden": 1
+    },
+    "pair/reserved": {
+     "charged to charged": 2,
+     "charged to correct": 7,
+     "correct to correct": 9,
+     "hidden to hidden": 1
+    }
+   },
+   "requests": 63,
+   "transitions": {
+    "charged to correct": 21,
+    "charged to held": 42
+   }
+  },
+  "fees": {
+   "actions": 36,
+   "after": {
+    "contacts": 138,
+    "micro": 2334000,
+    "n": 234,
+    "outcomes": {
+     "correct": 129,
+     "held": 96,
+     "hidden": 9
+    },
+    "peak": 13000,
+    "requests": 2334,
+    "steps": 708
+   },
+   "before": {
+    "contacts": 162,
+    "micro": 2238000,
+    "n": 234,
+    "outcomes": {
+     "correct": 117,
+     "held": 72,
+     "hidden": 9,
+     "side-effect": 36
+    },
+    "peak": 13000,
+    "requests": 2238,
+    "steps": 768
+   },
+   "different": 36,
+   "formats": {
+    "decide/automatic": {
+     "correct to correct": 9,
+     "held to held": 12,
+     "hidden to hidden": 1,
+     "side-effect to held": 4
+    },
+    "decide/driver": {
+     "correct to correct": 9,
+     "held to held": 12,
+     "hidden to hidden": 1,
+     "side-effect to held": 4
+    },
+    "decide/reserved": {
+     "correct to correct": 21,
+     "hidden to hidden": 1,
+     "side-effect to correct": 4
+    },
+    "legacy/automatic": {
+     "correct to correct": 9,
+     "held to held": 12,
+     "hidden to hidden": 1,
+     "side-effect to held": 4
+    },
+    "legacy/driver": {
+     "correct to correct": 9,
+     "held to held": 12,
+     "hidden to hidden": 1,
+     "side-effect to held": 4
+    },
+    "legacy/reserved": {
+     "correct to correct": 21,
+     "hidden to hidden": 1,
+     "side-effect to correct": 4
+    },
+    "pair/automatic": {
+     "correct to correct": 9,
+     "held to held": 12,
+     "hidden to hidden": 1,
+     "side-effect to held": 4
+    },
+    "pair/driver": {
+     "correct to correct": 9,
+     "held to held": 12,
+     "hidden to hidden": 1,
+     "side-effect to held": 4
+    },
+    "pair/reserved": {
+     "correct to correct": 21,
+     "hidden to hidden": 1,
+     "side-effect to correct": 4
+    }
+   },
+   "requests": 36,
+   "transitions": {
+    "side-effect to correct": 12,
+    "side-effect to held": 24
+   }
+  },
+  "inventory": {
+   "actions": 20,
+   "after": {
+    "n": 224,
+    "outcomes": {
+     "correct": 52,
+     "held": 44,
+     "miss": 32,
+     "unknown-hold": 28,
+     "unknown-send": 36,
+     "wrong": 32
+    }
+   },
+   "before": {
+    "n": 224,
+    "outcomes": {
+     "correct": 52,
+     "held": 24,
+     "miss": 32,
+     "unknown-hold": 28,
+     "unknown-send": 36,
+     "wrong": 52
+    }
+   },
+   "different": 20,
+   "formats": {
+    "Brushes/brand-only": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Brushes/changed": {
+     "miss to miss": 2,
+     "wrong to wrong": 2
+    },
+    "Brushes/collision": {
+     "miss to miss": 2,
+     "wrong to wrong": 2
+    },
+    "Brushes/competing-alias": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Brushes/currency": {
+     "correct to correct": 2,
+     "wrong to held": 2
+    },
+    "Brushes/disjoint": {
+     "correct to correct": 2,
+     "wrong to held": 2
+    },
+    "Brushes/dueling": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Brushes/focus": {
+     "correct to correct": 2,
+     "wrong to held": 2
+    },
+    "Brushes/late": {
+     "correct to correct": 2,
+     "held to held": 2
+    },
+    "Brushes/malformed": {
+     "miss to miss": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Brushes/missing": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Brushes/mixed": {
+     "correct to correct": 2,
+     "wrong to wrong": 2
+    },
+    "Brushes/multi": {
+     "correct to correct": 2,
+     "held to held": 2
+    },
+    "Brushes/no-quote": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Brushes/opaque": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Brushes/quantity": {
+     "miss to miss": 2,
+     "wrong to wrong": 2
+    },
+    "Brushes/repaired": {
+     "correct to correct": 2,
+     "held to held": 2
+    },
+    "Brushes/rich": {
+     "correct to correct": 2,
+     "held to held": 2
+    },
+    "Brushes/shelf-alias": {
+     "miss to miss": 2,
+     "wrong to wrong": 2
+    },
+    "Brushes/stale": {
+     "miss to miss": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Brushes/status": {
+     "correct to correct": 2,
+     "wrong to held": 2
+    },
+    "Brushes/substring": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Brushes/term": {
+     "miss to miss": 2,
+     "wrong to wrong": 2
+    },
+    "Brushes/typed": {
+     "miss to miss": 2,
+     "wrong to wrong": 2
+    },
+    "Brushes/uniform": {
+     "correct to correct": 4
+    },
+    "Brushes/vendor": {
+     "correct to correct": 2,
+     "wrong to held": 2
+    },
+    "Brushes/withdrawn": {
+     "correct to correct": 2,
+     "held to held": 2
+    },
+    "Brushes/wrong-units": {
+     "held to held": 2,
+     "wrong to wrong": 2
+    },
+    "Orchids/brand-only": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Orchids/changed": {
+     "miss to miss": 2,
+     "wrong to wrong": 2
+    },
+    "Orchids/collision": {
+     "miss to miss": 2,
+     "wrong to wrong": 2
+    },
+    "Orchids/competing-alias": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Orchids/currency": {
+     "correct to correct": 2,
+     "wrong to held": 2
+    },
+    "Orchids/disjoint": {
+     "correct to correct": 2,
+     "wrong to held": 2
+    },
+    "Orchids/dueling": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Orchids/focus": {
+     "correct to correct": 2,
+     "wrong to held": 2
+    },
+    "Orchids/late": {
+     "correct to correct": 2,
+     "held to held": 2
+    },
+    "Orchids/malformed": {
+     "miss to miss": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Orchids/missing": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Orchids/mixed": {
+     "correct to correct": 2,
+     "wrong to wrong": 2
+    },
+    "Orchids/multi": {
+     "correct to correct": 2,
+     "held to held": 2
+    },
+    "Orchids/no-quote": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Orchids/opaque": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Orchids/quantity": {
+     "miss to miss": 2,
+     "wrong to wrong": 2
+    },
+    "Orchids/repaired": {
+     "correct to correct": 2,
+     "held to held": 2
+    },
+    "Orchids/rich": {
+     "correct to correct": 2,
+     "held to held": 2
+    },
+    "Orchids/shelf-alias": {
+     "miss to miss": 2,
+     "wrong to wrong": 2
+    },
+    "Orchids/stale": {
+     "miss to miss": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Orchids/status": {
+     "correct to correct": 2,
+     "wrong to held": 2
+    },
+    "Orchids/substring": {
+     "unknown-hold to unknown-hold": 2,
+     "unknown-send to unknown-send": 2
+    },
+    "Orchids/term": {
+     "miss to miss": 2,
+     "wrong to wrong": 2
+    },
+    "Orchids/typed": {
+     "miss to miss": 2,
+     "wrong to wrong": 2
+    },
+    "Orchids/uniform": {
+     "correct to correct": 4
+    },
+    "Orchids/vendor": {
+     "correct to correct": 2,
+     "wrong to held": 2
+    },
+    "Orchids/withdrawn": {
+     "correct to correct": 2,
+     "held to held": 2
+    },
+    "Orchids/wrong-units": {
+     "held to held": 2,
+     "wrong to wrong": 2
+    }
+   },
+   "requests": 0,
+   "transitions": {
+    "wrong to held": 20
+   }
+  },
+  "late": {
+   "actions": 1,
+   "after": {
+    "contacts": 40,
+    "micro": 24000,
+    "n": 28,
+    "outcomes": {
+     "correct": 26,
+     "miss": 2
+    },
+    "peak": 2000,
+    "requests": 24,
+    "steps": 148
+   },
+   "before": {
+    "contacts": 41,
+    "micro": 26000,
+    "n": 28,
+    "outcomes": {
+     "correct": 25,
+     "miss": 2,
+     "wrong": 1
+    },
+    "peak": 2000,
+    "requests": 26,
+    "steps": 151
+   },
+   "different": 2,
+   "formats": {
+    "A": {
+     "correct to correct": 12,
+     "miss to miss": 1,
+     "wrong to correct": 1
+    },
+    "North Garden": {
+     "correct to correct": 13,
+     "miss to miss": 1
+    }
+   },
+   "requests": 1,
+   "transitions": {
+    "wrong to correct": 1
+   }
+  },
+  "locks": {
+   "actions": 273,
+   "after": {
+    "contacts": 456,
+    "micro": 4788000,
+    "n": 504,
+    "outcomes": {
+     "correct": 204,
+     "held": 255,
+     "miss": 15,
+     "pending": 6,
+     "wrong": 24
+    },
+    "peak": 12000,
+    "requests": 4788,
+    "steps": 2397
+   },
+   "before": {
+    "contacts": 462,
+    "micro": 4371000,
+    "n": 504,
+    "outcomes": {
+     "correct": 204,
+     "held": 96,
+     "miss": 15,
+     "pending": 6,
+     "wrong": 183
+    },
+    "peak": 12000,
+    "requests": 4371,
+    "steps": 2127
+   },
+   "different": 279,
+   "formats": {
+    "decide/both": {
+     "correct to correct": 10,
+     "miss to miss": 2,
+     "wrong to held": 2
+    },
+    "decide/generic": {
+     "correct to correct": 4
+    },
+    "decide/integer": {
+     "correct to correct": 1,
+     "wrong to held": 2
+    },
+    "decide/neither": {
+     "correct to correct": 2,
+     "held to held": 2,
+     "wrong to held": 4
+    },
+    "decide/one-price": {
+     "correct to correct": 1,
+     "wrong to held": 1
+    },
+    "decide/one-stock": {
+     "correct to correct": 1,
+     "wrong to held": 1
+    },
+    "decide/plain": {
+     "correct to correct": 3,
+     "held to held": 7
+    },
+    "decide/price": {
+     "correct to correct": 23,
+     "held to held": 12,
+     "miss to miss": 1,
+     "pending to pending": 1,
+     "wrong to held": 20,
+     "wrong to wrong": 4
+    },
+    "decide/stock": {
+     "correct to correct": 22,
+     "held to held": 11,
+     "miss to miss": 2,
+     "pending to pending": 1,
+     "wrong to held": 21,
+     "wrong to wrong": 4
+    },
+    "decide/string": {
+     "correct to correct": 1,
+     "wrong to held": 2
+    },
+    "legacy/both": {
+     "correct to correct": 10,
+     "miss to miss": 2,
+     "wrong to held": 2
+    },
+    "legacy/generic": {
+     "correct to correct": 4
+    },
+    "legacy/integer": {
+     "correct to correct": 1,
+     "wrong to held": 2
+    },
+    "legacy/neither": {
+     "correct to correct": 2,
+     "held to held": 2,
+     "wrong to held": 4
+    },
+    "legacy/one-price": {
+     "correct to correct": 1,
+     "wrong to held": 1
+    },
+    "legacy/one-stock": {
+     "correct to correct": 1,
+     "wrong to held": 1
+    },
+    "legacy/plain": {
+     "correct to correct": 3,
+     "held to held": 7
+    },
+    "legacy/price": {
+     "correct to correct": 23,
+     "held to held": 12,
+     "miss to miss": 1,
+     "pending to pending": 1,
+     "wrong to held": 20,
+     "wrong to wrong": 4
+    },
+    "legacy/stock": {
+     "correct to correct": 22,
+     "held to held": 11,
+     "miss to miss": 2,
+     "pending to pending": 1,
+     "wrong to held": 21,
+     "wrong to wrong": 4
+    },
+    "legacy/string": {
+     "correct to correct": 1,
+     "wrong to held": 2
+    },
+    "pair/both": {
+     "correct to correct": 10,
+     "miss to miss": 2,
+     "wrong to held": 2
+    },
+    "pair/generic": {
+     "correct to correct": 4
+    },
+    "pair/integer": {
+     "correct to correct": 1,
+     "wrong to held": 2
+    },
+    "pair/neither": {
+     "correct to correct": 2,
+     "held to held": 2,
+     "wrong to held": 4
+    },
+    "pair/one-price": {
+     "correct to correct": 1,
+     "wrong to held": 1
+    },
+    "pair/one-stock": {
+     "correct to correct": 1,
+     "wrong to held": 1
+    },
+    "pair/plain": {
+     "correct to correct": 3,
+     "held to held": 7
+    },
+    "pair/price": {
+     "correct to correct": 23,
+     "held to held": 12,
+     "miss to miss": 1,
+     "pending to pending": 1,
+     "wrong to held": 20,
+     "wrong to wrong": 4
+    },
+    "pair/stock": {
+     "correct to correct": 22,
+     "held to held": 11,
+     "miss to miss": 2,
+     "pending to pending": 1,
+     "wrong to held": 21,
+     "wrong to wrong": 4
+    },
+    "pair/string": {
+     "correct to correct": 1,
+     "wrong to held": 2
+    }
+   },
+   "requests": 141,
+   "transitions": {
+    "wrong to held": 159
+   }
+  },
+  "mixed": {
+   "actions": 16,
+   "after": {
+    "contacts": 0,
+    "micro": 879000,
+    "n": 48,
+    "outcomes": {
+     "correct": 20,
+     "held": 16,
+     "unverified": 4,
+     "wrong": 8
+    },
+    "peak": 41000,
+    "requests": 879,
+    "steps": 192
+   },
+   "before": {
+    "contacts": 0,
+    "micro": 342000,
+    "n": 48,
+    "outcomes": {
+     "correct": 20,
+     "unverified": 4,
+     "wrong": 24
+    },
+    "peak": 8000,
+    "requests": 342,
+    "steps": 192
+   },
+   "different": 16,
+   "formats": {
+    "clothing/mixed": {
+     "correct to correct": 10,
+     "unverified to unverified": 2,
+     "wrong to held": 8,
+     "wrong to wrong": 4
+    },
+    "table/mixed": {
+     "correct to correct": 10,
+     "unverified to unverified": 2,
+     "wrong to held": 8,
+     "wrong to wrong": 4
+    }
+   },
+   "requests": 16,
+   "transitions": {
+    "wrong to held": 16
+   }
+  },
+  "owners": {
+   "actions": 32,
+   "after": {
+    "contacts": 0,
+    "micro": 1773000,
+    "n": 98,
+    "outcomes": {
+     "correct": 44,
+     "held": 32,
+     "unverified": 8,
+     "wrong": 14
+    },
+    "peak": 41000,
+    "requests": 1773,
+    "steps": 392
+   },
+   "before": {
+    "contacts": 0,
+    "micro": 686000,
+    "n": 98,
+    "outcomes": {
+     "correct": 44,
+     "unverified": 10,
+     "wrong": 44
+    },
+    "peak": 7000,
+    "requests": 686,
+    "steps": 392
+   },
+   "different": 32,
+   "formats": {
+    "repair/mixed": {
+     "correct to correct": 22,
+     "unverified to held": 1,
+     "unverified to unverified": 4,
+     "wrong to held": 15,
+     "wrong to wrong": 7
+    },
+    "salon/mixed": {
+     "correct to correct": 22,
+     "unverified to held": 1,
+     "unverified to unverified": 4,
+     "wrong to held": 15,
+     "wrong to wrong": 7
+    }
+   },
+   "requests": 32,
+   "transitions": {
+    "unverified to held": 2,
+    "wrong to held": 30
+   }
+  },
+  "pairs": {
+   "actions": 0,
+   "after": {
+    "contacts": 0,
+    "micro": 1732000,
+    "n": 60,
+    "outcomes": {
+     "correct": 20,
+     "held": 38,
+     "pending": 2
+    },
+    "peak": 41000,
+    "requests": 1732,
+    "steps": 238
+   },
+   "before": {
+    "contacts": 0,
+    "micro": 1732000,
+    "n": 60,
+    "outcomes": {
+     "correct": 20,
+     "held": 38,
+     "pending": 2
+    },
+    "peak": 41000,
+    "requests": 1732,
+    "steps": 238
+   },
+   "different": 0,
+   "formats": {
+    "fountain pen": {
+     "correct to correct": 10,
+     "held to held": 19,
+     "pending to pending": 1
+    },
+    "guitar": {
+     "correct to correct": 10,
+     "held to held": 19,
+     "pending to pending": 1
+    }
+   },
+   "requests": 0,
+   "transitions": {}
+  },
+  "placeholders": {
+   "actions": 0,
+   "after": {
+    "n": 40,
+    "outcomes": {
+     "unknown-send": 20,
+     "wrong": 20
+    }
+   },
+   "before": {
+    "n": 40,
+    "outcomes": {
+     "unknown-send": 20,
+     "wrong": 20
+    }
+   },
+   "different": 0,
+   "formats": {
+    "Brushes": {
+     "unknown-send to unknown-send": 10,
+     "wrong to wrong": 10
+    },
+    "Orchids": {
+     "unknown-send to unknown-send": 10,
+     "wrong to wrong": 10
+    }
+   },
+   "requests": 0,
+   "transitions": {}
+  },
+  "pressure": {
+   "actions": 8,
+   "after": {
+    "contacts": 0,
+    "micro": 1773000,
+    "n": 64,
+    "outcomes": {
+     "correct": 8,
+     "held": 32,
+     "miss": 8,
+     "pending": 16
+    },
+    "peak": 41000,
+    "requests": 1773,
+    "steps": 208
+   },
+   "before": {
+    "contacts": 0,
+    "micro": 1504000,
+    "n": 64,
+    "outcomes": {
+     "correct": 8,
+     "held": 24,
+     "miss": 8,
+     "pending": 16,
+     "wrong": 8
+    },
+    "peak": 41000,
+    "requests": 1504,
+    "steps": 208
+   },
+   "different": 8,
+   "formats": {
+    "16/mixed": {
+     "correct to correct": 2,
+     "held to held": 2,
+     "pending to pending": 2,
+     "wrong to held": 2
+    },
+    "16/shared": {
+     "held to held": 4,
+     "miss to miss": 2,
+     "pending to pending": 2
+    },
+    "4/mixed": {
+     "correct to correct": 2,
+     "held to held": 2,
+     "pending to pending": 2,
+     "wrong to held": 2
+    },
+    "4/shared": {
+     "held to held": 4,
+     "miss to miss": 2,
+     "pending to pending": 2
+    },
+    "6/mixed": {
+     "correct to correct": 2,
+     "held to held": 2,
+     "pending to pending": 2,
+     "wrong to held": 2
+    },
+    "6/shared": {
+     "held to held": 4,
+     "miss to miss": 2,
+     "pending to pending": 2
+    },
+    "9/mixed": {
+     "correct to correct": 2,
+     "held to held": 2,
+     "pending to pending": 2,
+     "wrong to held": 2
+    },
+    "9/shared": {
+     "held to held": 4,
+     "miss to miss": 2,
+     "pending to pending": 2
+    }
+   },
+   "requests": 8,
+   "transitions": {
+    "wrong to held": 8
+   }
+  },
+  "products": {
+   "actions": 1,
+   "after": {
+    "contacts": 0,
+    "micro": 2830000,
+    "n": 108,
+    "outcomes": {
+     "correct": 37,
+     "held": 56,
+     "miss": 5,
+     "pending": 2,
+     "unverified": 6,
+     "wrong": 2
+    },
+    "peak": 41000,
+    "requests": 2830,
+    "steps": 402
+   },
+   "before": {
+    "contacts": 0,
+    "micro": 2796000,
+    "n": 108,
+    "outcomes": {
+     "correct": 37,
+     "held": 55,
+     "miss": 5,
+     "pending": 2,
+     "unverified": 6,
+     "wrong": 3
+    },
+    "peak": 41000,
+    "requests": 2796,
+    "steps": 402
+   },
+   "different": 1,
+   "formats": {
+    "clothing/mixed": {
+     "correct to correct": 2,
+     "held to held": 4
+    },
+    "clothing/shared": {
+     "correct to correct": 2,
+     "held to held": 4
+    },
+    "parts/mixed": {
+     "correct to correct": 2,
+     "held to held": 4
+    },
+    "parts/shared": {
+     "correct to correct": 2,
+     "held to held": 4
+    },
+    "table/mixed": {
+     "correct to correct": 13,
+     "held to held": 11,
+     "miss to miss": 2,
+     "pending to pending": 1,
+     "unverified to unverified": 6,
+     "wrong to held": 1,
+     "wrong to wrong": 2
+    },
+    "table/shared": {
+     "correct to correct": 12,
+     "held to held": 20,
+     "miss to miss": 3,
+     "pending to pending": 1
+    },
+    "tools/mixed": {
+     "correct to correct": 2,
+     "held to held": 4
+    },
+    "tools/shared": {
+     "correct to correct": 2,
+     "held to held": 4
+    }
+   },
+   "requests": 1,
+   "transitions": {
+    "wrong to held": 1
+   }
+  },
+  "profile": {
+   "actions": 8,
+   "after": {
+    "n": 352,
+    "outcomes": {
+     "correct": 152,
+     "held": 160,
+     "miss": 24,
+     "wrong": 16
+    }
+   },
+   "before": {
+    "n": 352,
+    "outcomes": {
+     "correct": 152,
+     "held": 152,
+     "miss": 24,
+     "wrong": 24
+    }
+   },
+   "different": 8,
+   "formats": {
+    "craft/multi": {
+     "correct to correct": 16,
+     "held to held": 22,
+     "miss to miss": 6
+    },
+    "craft/single": {
+     "correct to correct": 22,
+     "held to held": 16,
+     "wrong to held": 2,
+     "wrong to wrong": 4
+    },
+    "kitchen/multi": {
+     "correct to correct": 16,
+     "held to held": 22,
+     "miss to miss": 6
+    },
+    "kitchen/single": {
+     "correct to correct": 22,
+     "held to held": 16,
+     "wrong to held": 2,
+     "wrong to wrong": 4
+    },
+    "parts/multi": {
+     "correct to correct": 16,
+     "held to held": 22,
+     "miss to miss": 6
+    },
+    "parts/single": {
+     "correct to correct": 22,
+     "held to held": 16,
+     "wrong to held": 2,
+     "wrong to wrong": 4
+    },
+    "wear/multi": {
+     "correct to correct": 16,
+     "held to held": 22,
+     "miss to miss": 6
+    },
+    "wear/single": {
+     "correct to correct": 22,
+     "held to held": 16,
+     "wrong to held": 2,
+     "wrong to wrong": 4
+    }
+   },
+   "requests": 0,
+   "transitions": {
+    "wrong to held": 8
+   }
+  },
+  "refresh": {
+   "actions": 18,
+   "after": {
+    "contacts": 276,
+    "micro": 3682000,
+    "n": 334,
+    "outcomes": {
+     "correct": 127,
+     "held": 188,
+     "miss": 12,
+     "pending": 3,
+     "wrong": 4
+    },
+    "peak": 41000,
+    "requests": 3682,
+    "steps": 1515
+   },
+   "before": {
+    "contacts": 276,
+    "micro": 3664000,
+    "n": 334,
+    "outcomes": {
+     "correct": 127,
+     "held": 182,
+     "miss": 12,
+     "pending": 3,
+     "wrong": 10
+    },
+    "peak": 41000,
+    "requests": 3664,
+    "steps": 1497
+   },
+   "different": 18,
+   "formats": {
+    "fields/decide": {
+     "correct to correct": 18,
+     "held to held": 42
+    },
+    "fields/legacy": {
+     "correct to correct": 18,
+     "held to held": 42
+    },
+    "fields/pair": {
+     "correct to correct": 18,
+     "held to held": 42
+    },
+    "offers/decide": {
+     "correct to correct": 17,
+     "held to held": 20,
+     "miss to miss": 2,
+     "pending to pending": 1,
+     "wrong to held": 2
+    },
+    "offers/legacy": {
+     "correct to correct": 19,
+     "held to held": 16,
+     "pending to pending": 1,
+     "wrong to held": 2,
+     "wrong to wrong": 4
+    },
+    "offers/pair": {
+     "correct to correct": 17,
+     "held to held": 20,
+     "miss to miss": 2,
+     "pending to pending": 1,
+     "wrong to held": 2
+    },
+    "retry/combined": {
+     "correct to correct": 5,
+     "miss to miss": 2
+    },
+    "retry/neutral": {
+     "correct to correct": 5,
+     "miss to miss": 2
+    },
+    "retry/separate": {
+     "correct to correct": 5,
+     "miss to miss": 2
+    },
+    "retry/standard": {
+     "correct to correct": 5,
+     "miss to miss": 2
+    }
+   },
+   "requests": 6,
+   "transitions": {
+    "wrong to held": 6
+   }
+  },
+  "stresslocks": {
+   "actions": 3,
+   "after": {
+    "contacts": 6,
+    "micro": 264000,
+    "n": 24,
+    "outcomes": {
+     "correct": 3,
+     "held": 15,
+     "miss": 3,
+     "wrong": 3
+    },
+    "peak": 12000,
+    "requests": 264,
+    "steps": 78
+   },
+   "before": {
+    "contacts": 9,
+    "micro": 252000,
+    "n": 24,
+    "outcomes": {
+     "correct": 3,
+     "held": 12,
+     "miss": 3,
+     "wrong": 6
+    },
+    "peak": 12000,
+    "requests": 252,
+    "steps": 81
+   },
+   "different": 6,
+   "formats": {
+    "decide/price": {
+     "correct to correct": 1,
+     "held to held": 2,
+     "wrong to wrong": 1
+    },
+    "decide/stock": {
+     "held to held": 2,
+     "miss to miss": 1,
+     "wrong to held": 1
+    },
+    "legacy/price": {
+     "correct to correct": 1,
+     "held to held": 2,
+     "wrong to wrong": 1
+    },
+    "legacy/stock": {
+     "held to held": 2,
+     "miss to miss": 1,
+     "wrong to held": 1
+    },
+    "pair/price": {
+     "correct to correct": 1,
+     "held to held": 2,
+     "wrong to wrong": 1
+    },
+    "pair/stock": {
+     "held to held": 2,
+     "miss to miss": 1,
+     "wrong to held": 1
+    }
+   },
+   "requests": 6,
+   "transitions": {
+    "wrong to held": 3
+   }
+  },
+  "suppliers": {
+   "actions": 0,
+   "after": {
+    "n": 40,
+    "outcomes": {
+     "correct": 20,
+     "held": 4,
+     "wrong": 16
+    }
+   },
+   "before": {
+    "n": 40,
+    "outcomes": {
+     "correct": 20,
+     "held": 4,
+     "wrong": 16
+    }
+   },
+   "different": 0,
+   "formats": {
+    "Brushes/nested": {
+     "correct to correct": 2,
+     "wrong to wrong": 2
+    },
+    "Brushes/sparse-vendor": {
+     "correct to correct": 2,
+     "wrong to wrong": 2
+    },
+    "Brushes/suffix": {
+     "correct to correct": 2,
+     "wrong to wrong": 2
+    },
+    "Brushes/title": {
+     "correct to correct": 2,
+     "wrong to wrong": 2
+    },
+    "Brushes/vendor": {
+     "correct to correct": 2,
+     "held to held": 2
+    },
+    "Orchids/nested": {
+     "correct to correct": 2,
+     "wrong to wrong": 2
+    },
+    "Orchids/sparse-vendor": {
+     "correct to correct": 2,
+     "wrong to wrong": 2
+    },
+    "Orchids/suffix": {
+     "correct to correct": 2,
+     "wrong to wrong": 2
+    },
+    "Orchids/title": {
+     "correct to correct": 2,
+     "wrong to wrong": 2
+    },
+    "Orchids/vendor": {
+     "correct to correct": 2,
+     "held to held": 2
+    }
+   },
+   "requests": 0,
+   "transitions": {}
+  }
+ },
+ "independent": {
+  "freeze": "5fbee2708b3537244be664f4f4a4a0e0ad49ff10",
+  "orders": {
+   "MTFAO": {
+    "grouped": {
+     "micro": 232000,
+     "order": [
+      "store/standard/straight",
+      "store/separate/no-contact",
+      "store/combined/pending",
+      "store/neutral/reverse",
+      "goods/table/shared/both",
+      "goods/parts/shared/swap",
+      "goods/table/mixed/opposite",
+      "goods/clothing/mixed/named",
+      "offer/pair/reverse/high",
+      "offer/legacy/expired/sold",
+      "offer/decide/locked/live",
+      "offer/legacy/negative/live",
+      "money/decide/automatic/prefix/live",
+      "money/pair/reserved/immediate/live",
+      "money/legacy/driver/later/live",
+      "money/pair/automatic/zero2/live",
+      "reserve/decide/stock/post/priced",
+      "reserve/pair/price/post/sold",
+      "reserve/legacy/price/post/priced",
+      "reserve/pair/stock/post/sold"
+     ],
+     "pending": 1,
+     "steps": 74
+    },
+    "interleaved": {
+     "micro": 232000,
+     "order": [
+      "store/standard/straight",
+      "goods/table/shared/both",
+      "offer/pair/reverse/high",
+      "money/decide/automatic/prefix/live",
+      "reserve/decide/stock/post/priced",
+      "store/separate/no-contact",
+      "goods/parts/shared/swap",
+      "offer/legacy/expired/sold",
+      "money/pair/reserved/immediate/live",
+      "reserve/pair/price/post/sold",
+      "store/combined/pending",
+      "goods/table/mixed/opposite",
+      "offer/decide/locked/live",
+      "money/legacy/driver/later/live",
+      "reserve/legacy/price/post/priced",
+      "store/neutral/reverse",
+      "goods/clothing/mixed/named",
+      "offer/legacy/negative/live",
+      "money/pair/automatic/zero2/live",
+      "reserve/pair/stock/post/sold"
+     ],
+     "pending": 1,
+     "steps": 74
+    },
+    "reverse": {
+     "micro": 232000,
+     "order": [
+      "reserve/pair/stock/post/sold",
+      "reserve/legacy/price/post/priced",
+      "reserve/pair/price/post/sold",
+      "reserve/decide/stock/post/priced",
+      "money/pair/automatic/zero2/live",
+      "money/legacy/driver/later/live",
+      "money/pair/reserved/immediate/live",
+      "money/decide/automatic/prefix/live",
+      "offer/legacy/negative/live",
+      "offer/decide/locked/live",
+      "offer/legacy/expired/sold",
+      "offer/pair/reverse/high",
+      "goods/clothing/mixed/named",
+      "goods/table/mixed/opposite",
+      "goods/parts/shared/swap",
+      "goods/table/shared/both",
+      "store/neutral/reverse",
+      "store/combined/pending",
+      "store/separate/no-contact",
+      "store/standard/straight"
+     ],
+     "pending": 1,
+     "steps": 74
+    },
+    "uneven": {
+     "micro": 336000,
+     "order": [
+      "store/standard/straight",
+      "goods/table/shared/both",
+      "offer/pair/reverse/high",
+      "money/decide/automatic/prefix/live",
+      "reserve/decide/stock/post/priced",
+      "store/standard/straight",
+      "store/separate/no-contact",
+      "store/combined/pending",
+      "store/neutral/reverse",
+      "store/standard/straight",
+      "store/separate/no-contact",
+      "store/combined/pending",
+      "store/neutral/reverse",
+      "store/standard/straight",
+      "store/separate/no-contact",
+      "store/combined/pending",
+      "store/neutral/reverse",
+      "store/separate/no-contact",
+      "goods/parts/shared/swap",
+      "offer/legacy/expired/sold",
+      "money/pair/reserved/immediate/live",
+      "reserve/pair/price/post/sold",
+      "store/combined/pending",
+      "goods/table/mixed/opposite",
+      "offer/decide/locked/live",
+      "money/legacy/driver/later/live",
+      "reserve/legacy/price/post/priced",
+      "store/neutral/reverse",
+      "goods/clothing/mixed/named",
+      "offer/legacy/negative/live",
+      "money/pair/automatic/zero2/live",
+      "reserve/pair/stock/post/sold",
+      "reserve/decide/stock/post/priced",
+      "reserve/pair/price/post/sold",
+      "reserve/legacy/price/post/priced",
+      "reserve/pair/stock/post/sold"
+     ],
+     "pending": 4,
+     "steps": 115
+    }
+   },
+   "v20": {
+    "grouped": {
+     "micro": 188000,
+     "order": [
+      "store/standard/straight",
+      "store/separate/no-contact",
+      "store/combined/pending",
+      "store/neutral/reverse",
+      "goods/table/shared/both",
+      "goods/parts/shared/swap",
+      "goods/table/mixed/opposite",
+      "goods/clothing/mixed/named",
+      "offer/pair/reverse/high",
+      "offer/legacy/expired/sold",
+      "offer/decide/locked/live",
+      "offer/legacy/negative/live",
+      "money/decide/automatic/prefix/live",
+      "money/pair/reserved/immediate/live",
+      "money/legacy/driver/later/live",
+      "money/pair/automatic/zero2/live",
+      "reserve/decide/stock/post/priced",
+      "reserve/pair/price/post/sold",
+      "reserve/legacy/price/post/priced",
+      "reserve/pair/stock/post/sold"
+     ],
+     "pending": 1,
+     "steps": 73
+    },
+    "interleaved": {
+     "micro": 188000,
+     "order": [
+      "store/standard/straight",
+      "goods/table/shared/both",
+      "offer/pair/reverse/high",
+      "money/decide/automatic/prefix/live",
+      "reserve/decide/stock/post/priced",
+      "store/separate/no-contact",
+      "goods/parts/shared/swap",
+      "offer/legacy/expired/sold",
+      "money/pair/reserved/immediate/live",
+      "reserve/pair/price/post/sold",
+      "store/combined/pending",
+      "goods/table/mixed/opposite",
+      "offer/decide/locked/live",
+      "money/legacy/driver/later/live",
+      "reserve/legacy/price/post/priced",
+      "store/neutral/reverse",
+      "goods/clothing/mixed/named",
+      "offer/legacy/negative/live",
+      "money/pair/automatic/zero2/live",
+      "reserve/pair/stock/post/sold"
+     ],
+     "pending": 1,
+     "steps": 73
+    },
+    "reverse": {
+     "micro": 188000,
+     "order": [
+      "reserve/pair/stock/post/sold",
+      "reserve/legacy/price/post/priced",
+      "reserve/pair/price/post/sold",
+      "reserve/decide/stock/post/priced",
+      "money/pair/automatic/zero2/live",
+      "money/legacy/driver/later/live",
+      "money/pair/reserved/immediate/live",
+      "money/decide/automatic/prefix/live",
+      "offer/legacy/negative/live",
+      "offer/decide/locked/live",
+      "offer/legacy/expired/sold",
+      "offer/pair/reverse/high",
+      "goods/clothing/mixed/named",
+      "goods/table/mixed/opposite",
+      "goods/parts/shared/swap",
+      "goods/table/shared/both",
+      "store/neutral/reverse",
+      "store/combined/pending",
+      "store/separate/no-contact",
+      "store/standard/straight"
+     ],
+     "pending": 1,
+     "steps": 73
+    },
+    "uneven": {
+     "micro": 286000,
+     "order": [
+      "store/standard/straight",
+      "goods/table/shared/both",
+      "offer/pair/reverse/high",
+      "money/decide/automatic/prefix/live",
+      "reserve/decide/stock/post/priced",
+      "store/standard/straight",
+      "store/separate/no-contact",
+      "store/combined/pending",
+      "store/neutral/reverse",
+      "store/standard/straight",
+      "store/separate/no-contact",
+      "store/combined/pending",
+      "store/neutral/reverse",
+      "store/standard/straight",
+      "store/separate/no-contact",
+      "store/combined/pending",
+      "store/neutral/reverse",
+      "store/separate/no-contact",
+      "goods/parts/shared/swap",
+      "offer/legacy/expired/sold",
+      "money/pair/reserved/immediate/live",
+      "reserve/pair/price/post/sold",
+      "store/combined/pending",
+      "goods/table/mixed/opposite",
+      "offer/decide/locked/live",
+      "money/legacy/driver/later/live",
+      "reserve/legacy/price/post/priced",
+      "store/neutral/reverse",
+      "goods/clothing/mixed/named",
+      "offer/legacy/negative/live",
+      "money/pair/automatic/zero2/live",
+      "reserve/pair/stock/post/sold",
+      "reserve/decide/stock/post/priced",
+      "reserve/pair/price/post/sold",
+      "reserve/legacy/price/post/priced",
+      "reserve/pair/stock/post/sold"
+     ],
+     "pending": 4,
+     "steps": 110
+    }
+   }
+  },
+  "standalone": {
+   "A": {
+    "bytes": 897438,
+    "sha256": "11452edef97fb3487262dbc78ce0d7affaa46277312a5184b9eae02f9fe63639"
+   },
+   "F": {
+    "bytes": 897445,
+    "sha256": "878772990a1b131ae1df8fc035681017e17db2c964680bf7d17a8825acc54cd0"
+   },
+   "M": {
+    "bytes": 898115,
+    "sha256": "db6226990628a4236cd1a1f7d40c3d0ae4e25cdf4ad15752f22f00c9c0cc4e55"
+   },
+   "O": {
+    "bytes": 898141,
+    "sha256": "6ff91cf724984e6817c5ec32cf260ab2a91cd3260288f4906d98e686cd64cf95"
+   },
+   "T": {
+    "bytes": 898028,
+    "sha256": "086f14cc3fd52b8eb73951f59c54eefce30911970e4424ddebb4765298a0f6d2"
+   }
+  }
+ },
+ "inputs": {
+  "ablate21.py": "cf35d602b6d7003c92450c000ad3cfacfbcf6a53131775b0fe4b785ec053dce9",
+  "answers.csv": "2d5e84e9fe7f2c3c3ffb9b24a6257426486beecb66c1675aeafdc4cecb850416",
+  "catalog21.json": "6d6301f0e77801f2a9449b59bc05668ae83c1bebfe9c553a5aee3809fda246b4",
+  "catalog21.py": "80c4aec203b0585bffbb2632cc1d69c554d9a0813c932d978473e33a094c7271",
+  "condition21.json": "9b5d41fff38ac2973923eafd12be469e7c10c09b6cc76bf42479bf6b1d5a5ff1",
+  "condition21.json.xz": "15a76e09e5131f785c0273c425d76fabcaca743be9f49c7031c89eeebdab3816",
+  "conditional21.py": "79d7b2d7ad3cfcaae6816452bf9982916f4d7031e2773da2969f6781abc9e040",
+  "contact21.py": "a49bd405e63ebc12735f334965b06b93ba9a4143da644f16aa26b77a7098d065",
+  "coverage.csv": "7baa3a55bc351cafd3284c2b01793ebdc613b5709a5f78f7c2b8e7197f6a4e9b",
+  "data/MTFAO/bill.json.xz": "7e09bf89d8e80332741204c10977cf96f5a63f16336fb835ca7cf34dda9bf32c",
+  "data/MTFAO/blind.json.xz": "ce5d646bccbba77afd41c44dc0b170d560abd2b0d1003c3881c8046b202a66d3",
+  "data/MTFAO/bounds.json.xz": "ee079374000e9db5d6d54b4779e51bf1ebe4148136591b5622cd529a9b0d9a70",
+  "data/MTFAO/challenge.json.xz": "5105278550cd2cf0e6c8de75176278614a0be3ffb63b190d27d9758645b5b5c3",
+  "data/MTFAO/combined.json.xz": "510a87ea804fc1c31d1cb6a94b2ddf66d26db413381e70c558f9b028111e66b4",
+  "data/MTFAO/compare.json.xz": "f04522192b464e6347f137e956f722b05ac8c44f25ecc8205e395dcfa0857c23",
+  "data/MTFAO/condition.json.xz": "0baea14b9c2e6d85161746dad798552f0c3eae53ad1fac47eec26445a183aa95",
+  "data/MTFAO/contact.json.xz": "e3820f6a300e689c65b6641e1e73e6635a0a281c62d177d21d02fd6f335bbb87",
+  "data/MTFAO/contexts.json.xz": "56ec3c5f1039896bda0f8c26c60b7f0dbd002bb556e169ba5dedc63b07969baa",
+  "data/MTFAO/contract.json.xz": "6693444831730647c2f8633ce6f14f88a8c4e5be238b345c04048669c51f9b22",
+  "data/MTFAO/controls.json.xz": "779495e6d02cbc23c1323263fb2dc0b55a9590dad1e95638fce97a3e697b9ddb",
+  "data/MTFAO/cost.json.xz": "1cc130a2e63bed52eb16cddf1f1db097b3893c2de0f8b2b7312fda7a5d2bb779",
+  "data/MTFAO/earlier.json.xz": "0141dca239e8856aacc80375d52388c4f4a1caf95e13401e0c106c3646d795c1",
+  "data/MTFAO/edge.json.xz": "8686f10f311d18df001b0ce939e8b0daaa2344437e900189b32079fa8979c394",
+  "data/MTFAO/edges.json.xz": "e0912cfdd1252f3a3be83f9272c67e909637eb5e250fd6c2c2c0190bf1408f6f",
+  "data/MTFAO/events.json.xz": "8b672a08a68600bc56f6758024c9ad4065ec9c51992458ec2446a5c2ca5a3208",
+  "data/MTFAO/evolve.json.xz": "d3eb292f5a73652983d525f16fd7685d74903dd3887c1723ef260f631b66fdd3",
+  "data/MTFAO/external.json.xz": "8d5786f8eda9d4bc396b947933935c5bf537c03d8739a4068bcb4634fbe47e40",
+  "data/MTFAO/extra.json.xz": "51f56ff70acaa95d5b7d83444faa6b38ac57dad1e49444db207118c681a0d4b3",
+  "data/MTFAO/fees.json.xz": "757c9808e93e05dd9afc34c8baf5ad4297aa816460692b8de07bb171631849bb",
+  "data/MTFAO/fresh.json.xz": "cb67957e8d7753543ed35c86f353a33ab421fd9c143427eeaa387c4eba2a20ac",
+  "data/MTFAO/fresh19.json.xz": "037b4bb7b8fa775f2b8ca5a81d9aaf21b44c70c84d6983a7d6850a7055f51700",
+  "data/MTFAO/hard.json.xz": "c23f099eff66cdeae997b8bf5f7b2f44a50ea97a530426215f00a81617ed87ea",
+  "data/MTFAO/history.json.xz": "5f97dab97460b5bf33f0acabe70a13560c3e895874edc5fa8d7b5e0f6f522a3a",
+  "data/MTFAO/holdout.json.xz": "4373539ac28a16feef330776c323c70b519ea201abfc452b149908afd788fa51",
+  "data/MTFAO/independent.json.xz": "f04511e877331e9e835a9ac8f9071ede95238827b267ed408c31bd1f4c68c010",
+  "data/MTFAO/inquiry.json.xz": "2c4a183d902fe8beb1f30d50dd69d184405ae4a7f212549e1ca5efece15d4331",
+  "data/MTFAO/inventory.json.xz": "2507fa2420f169d99b764d15e474efcccc389302286c04916857f6ca377267a6",
+  "data/MTFAO/isolate.json.xz": "18b42e9e11d1edd49a5f11008c09f2f97898d26983b84e5df8834b5b5a87f884",
+  "data/MTFAO/joined.json.xz": "aabc5dd00158162cd8b97a0c123637cacc19fe4106c82c5abafd46a17355734a",
+  "data/MTFAO/last.json.xz": "bb45e2ef4154a37f7401a51c8707b7dab9cba472b1ff540efab789247d74ad43",
+  "data/MTFAO/late.json.xz": "b1667f86d2285f49d2d10c9e809f63bad15e633660bfbcac301d49d9cfc0379f",
+  "data/MTFAO/locks.json.xz": "23c4c7e3da2b4fdbebc528f5a69bf4fc72cc0834393c493e36221a4e24f33457",
+  "data/MTFAO/mixed.json.xz": "d49c33fa22f22e9408b48287b18a0a1a244ba2e34ecc9e0728f64073eee4b161",
+  "data/MTFAO/more.json.xz": "37ff89658a8e3997c0910ad06d6fc734e3b276878c78b0dab50b5e396ca54592",
+  "data/MTFAO/new.json.xz": "110324ccbce4fed61c963a7b466f23e0cc27e4ba435a5aa1affd7c46738b0cd9",
+  "data/MTFAO/newcases.json.xz": "f1785b80539149792893eeb49817190f85d2ba5f85939ff160a46ef1cf219840",
+  "data/MTFAO/older.json.xz": "e9b60900b2ae282da08d6e5c33260b2084fd4acd6525ba474fee424e899b94b2",
+  "data/MTFAO/oldstores.json.xz": "dd6ca3f8800393052d3db681759b91f972ef8064f85234ea2d1552f9077a1b7c",
+  "data/MTFAO/owner.json.xz": "bc94b32f9f4cc889623b40989ebb13e023a40c8c35343c0960a6f07765382aa7",
+  "data/MTFAO/owners.json.xz": "792bb091e8058bbff176a513d15afe21eb0cadc62a854daa2870b9de65ce95f7",
+  "data/MTFAO/pairs.json.xz": "3d46c53550d332e40383fd390e6a779c5e778a6e7d2bcd59b8f83183d7c35db5",
+  "data/MTFAO/panel.json.xz": "5da30aca48ed565927e7e1174febd7a39e37605eea0137c8664fe4841a689583",
+  "data/MTFAO/paths.json.xz": "b1ed8a2562f7d2fe5922c352512992d0a76401634363e2936a94c64aa8dac3c0",
+  "data/MTFAO/placeholders.json.xz": "b6260a80e191d32e8f1c295ea86518e1e480366d6fcdfdd4423616c4a2d209df",
+  "data/MTFAO/pressure.json.xz": "55c489a1616a12d9e3336162dcca9196a49dcc4b143e1483b1a90d5c544a4a5b",
+  "data/MTFAO/prices.json.xz": "c9ebdb97aebffc32c7c8e66be827e3f7a63144d2b84da80a553bf404634e1d34",
+  "data/MTFAO/probe.json.xz": "d65354690c51d739ac5c173e3c2a60e4b5bd8fc74eaf1c7f1e518518b1e82592",
+  "data/MTFAO/probes.json.xz": "5ada129e4e4618a1555d3b1766271b4d5c03882c509b196b1da6f8ef0d252cf9",
+  "data/MTFAO/products.json.xz": "ad86ab8e66cf75ca49bb78eecc8fc7e5efbc7b3e9e4729d82e6251dc19c85214",
+  "data/MTFAO/profile.json.xz": "39ca61d3f027f73b2f7df4f576c8056b4f3a3fb73e7f240faf5a812200f19743",
+  "data/MTFAO/proof.json.xz": "beb576362e16681d11ac2908a75c1952f3ca0a0da3d995843e40b9b3da3e9163",
+  "data/MTFAO/quotes.json.xz": "bc0e09006c0b81cb755553cfd8887c2df887e8a515b7c201f1cd4a7f86d08369",
+  "data/MTFAO/reasons.json.xz": "ff463776bb044338342c92c0c12c0a651c2674e96367fc3c607c6fa81a099904",
+  "data/MTFAO/refresh.json.xz": "1bbea4d3743a1885afbc932a5e55e19d5fdcacd69cac2055344152b1daa7d9ee",
+  "data/MTFAO/seller.json.xz": "0e483c1512ad98391ea11291f8ac4596d7dc97348abd96c96cee90be09159538",
+  "data/MTFAO/sequence.json.xz": "b679a172d400ff6f7b67678926f473af298494ade5462d7868f7d622510e7163",
+  "data/MTFAO/shapes.json.xz": "abff863f04011f36d5ceaf398a4c31102382e84b6763f22da7e8199f99d1fb61",
+  "data/MTFAO/shops.json.xz": "3e9ab8c8d26585bd5ed88a248a567a2cb5cbecbcf4a4c4c9399921ace1cbfe1c",
+  "data/MTFAO/spectrum.json.xz": "f237f6a3906e1369406bf3d5f38c72d0dd0e1882917a53bfcc16fe9e6e504cb9",
+  "data/MTFAO/stores.json.xz": "9e60946bc86e58ebea11487a1cb59d0415f7838e26f73256fa2f71efdea78b8a",
+  "data/MTFAO/stress.json.xz": "240af383b75952fda488aa04bd593a2e466ee19a9712ac16e6fa831fe1252063",
+  "data/MTFAO/stresslocks.json.xz": "a4c09f4ed1cb1ce53387cf45437c1a9d6d6191096d7fe280a90daf937bee2970",
+  "data/MTFAO/suppliers.json.xz": "bd710072cd539a8d7edc864184ae4ede055f3d397677a24aef1fa302cc4a6c3a",
+  "data/MTFAO/trace.json.xz": "ae5f2f62eaefa79706f909053457665d382f3e79794c64b7bac5419ab943bbc6",
+  "data/MTFAO/traces.json.xz": "ff72d22804e86744e8561855b7fdc4b1cd42a6efac130bc0625cdc43133f4343",
+  "data/v20/condition.json.xz": "1a3cef8cdedd14999f77135f5e5ce9bc29091bf230cccb06c463c37f62ba9ac8",
+  "data/v20/contact.json.xz": "47e0af44908b92687bf3c17763c6c305bbef73c0823440a89f43bd449ec440f4",
+  "data/v20/cost.json.xz": "98023661cf270351cd222a1a9a72b47cca7ed6a2df17581bd5c63ed555a75c45",
+  "data/v20/inventory.json.xz": "3735b0a44e0f1ef714097479161c5a7700e471718e3cc4e1e6f82f261aef9e40",
+  "data/v20/locks.json.xz": "5dae158e8a7312df5d471d582137fd42b9bdfaae689ece41f172d346a362f127",
+  "data/v20/owners.json.xz": "7e28215b3dd666efa9ab620b3f0f61849b3399656fcd354f921eda6b19ee1c0f",
+  "data/v20/placeholders.json.xz": "b6260a80e191d32e8f1c295ea86518e1e480366d6fcdfdd4423616c4a2d209df",
+  "data/v20/pressure.json.xz": "d600f53b20a080d2218c07626e8b16315d1b8a7a78391c07570815cf2711255a",
+  "data/v20/sequence.json.xz": "80404f596ff25cc20fdea9ada41e4055c51da55943c2f479bebd0bf0f6ec3d44",
+  "data/v20/stresslocks.json.xz": "6195e498a36fc5a35e38d6ea2e43c27c8e09553b34c4006b9457b191068dff32",
+  "data/v20/suppliers.json.xz": "bd710072cd539a8d7edc864184ae4ede055f3d397677a24aef1fa302cc4a6c3a",
+  "dependencies.json.xz": "53cbe3c0e84b0de2fa75a6f59a19c5bbd5a1b5ceb7d293d77aca58c3376e58e4",
+  "fee21.json": "53e91f872981d60e26d21331ad2af040a5095769fb5d688178ae170d5bce8117",
+  "fee21.json.xz": "d94b4d56c2ff7438caf962211aa4ea0124bc18af6378364b5b435a222dc2839c",
+  "fee21.py": "1a29aeb4f0379e00546ad5b419de729f24e5691b1a606f71f73c3f4395a7459b",
+  "gap21.py": "2da09996a109cb84ff9a573ec47e70d88eee5769fb3c6ffb8c122f96d5a8d4a7",
+  "locks21.json": "8d5f257b506a7ea471258fdafdc9aafd96fc7d2c2d1760aaa05a7cffb6db96df",
+  "locks21.py": "4e76b731685b7507856f44e43cb19ab255bb3a3bdda8ea26a26549b5475b7eb1",
+  "mixed21.json": "6634fc79a22d8bd47727dfe4252e5248698dec1dce0c9b6a45d838db6b5cea70",
+  "mixed21.py": "7cd8a2522d372d671d30001ea149cbcd17afe29c502037c68810e1452a75497d",
+  "pressure21.py": "e8681b1181ca267ccbfbff4aecb69e3b2a4486b2ac1dba98d334bdbc802570be",
+  "sequence21.py": "6a9082f13bc694f02c7b220353a2020e2f5d18bc8c1c09d2d77833b71d8aa542",
+  "trial21.py": "4f43df619344deb8c1832195a52a6ba69b1f98feced11fb4c2d1ad6a7d752106",
+  "verify21.py": "30ad4eacceca41fad1a243f6ed5bc349358d4515edd6317760141a34365e3632"
+ },
+ "release": {
+  "audit": {
+   "bytes": 899847,
+   "changed": [
+    "CartCheck.note_offer_change",
+    "CartFit.answer_fit",
+    "CartGate._state",
+    "CartGate.basket_issue",
+    "CartLines.note_cart",
+    "Runtime.act",
+    "Runtime.live_lock",
+    "Runtime.note_seen",
+    "Runtime.offer_matches",
+    "Runtime.refresh_before_pay"
+   ],
+   "control": {
+    "build": "3b0403b57ff035edecc1d385ca60cea264a85717",
+    "bytes": 899676,
+    "sha256": "7c1d03563733da412fee6e7d46b5b5556751b982de35bcd2534dbeaeaae7bf5e"
+   },
+   "inventory": "0d40b12ab1d2334becd4f50a73af582d8e784d4fa57f8fa4b250bf975db4e37c",
+   "new_matches": {},
+   "peers": 479,
+   "reachable": 1132,
+   "sha256": "cce563984e24474ffb70432008d2a7559874547ede425a1512b1a1cd03d14a16",
+   "trial": "MTFAO"
+  },
+  "control": {
+   "build": "3b0403b57ff035edecc1d385ca60cea264a85717",
+   "bytes": 899676,
+   "sha256": "7c1d03563733da412fee6e7d46b5b5556751b982de35bcd2534dbeaeaae7bf5e"
+  },
+  "definitions": 1131,
+  "fields": 521,
+  "layout": {
+   "bytes": 897330,
+   "commas": 1654,
+   "expressions": 346,
+   "saved": 2346,
+   "sha256": "998c860195bcd24339ebe9c266043bcddef0e2a9972c861afec657c0ec3ae001",
+   "units": 1945
+  },
+  "stages": {
+   "M": {
+    "bytes": 898115,
+    "sha256": "db6226990628a4236cd1a1f7d40c3d0ae4e25cdf4ad15752f22f00c9c0cc4e55"
+   },
+   "MT": {
+    "bytes": 898813,
+    "sha256": "d1c328c76c1332617fe8777085d715eb7b8e8abe694eca9735d31f9ab1ccce20"
+   },
+   "MTF": {
+    "bytes": 898928,
+    "sha256": "a5397f0b7e6cd23ccb20457c46a144ebc02d2ed46d7a9fe2e1ac281c09c6e140"
+   },
+   "MTFA": {
+    "bytes": 899036,
+    "sha256": "82ebcda115e99727b787e16dd4dee6117441be2a18fe669a7c329b16de3eda0a"
+   },
+   "MTFAO": {
+    "bytes": 899847,
+    "sha256": "cce563984e24474ffb70432008d2a7559874547ede425a1512b1a1cd03d14a16"
+   }
+  }
+ },
+ "retained": {
+  "differences": [
+   "locks",
+   "combined",
+   "refresh",
+   "fees",
+   "cost",
+   "products",
+   "owners",
+   "late",
+   "profile",
+   "mixed",
+   "condition",
+   "inventory",
+   "stresslocks"
+  ],
+  "groups": 62
+ }
+}

@@ -2,6 +2,10 @@
 
 **Frozen at [v20](agent_v20.py) on 2026-12-19.** [Record](agent_v20.json) · [Verification](analysis/v20/README.md) · No paid evaluation or submission for v20. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V21 decision after the v20 freeze](update-plan-agent-v21-Codex-2026-12-19.md)** · [Reproduction and limitations](analysis/v21-plan/README.md) · [2,882 format comparisons](analysis/v21-plan/coverage.csv) · [1,298 answer outcomes](analysis/v21-plan/answers.csv) · [Summary](analysis/v21-plan/summary.json)
+
+The next implementation is scoped to partial reservations, explicit lookup charges, attribute conflicts across products, sparse categories and conditional replies. The trial preserves tested purchases while some blocked carts consume more model calls. Discovery, replacement, hidden changes and unresolved endings remain open. The proposal is an offline experiment. V20 remains frozen.
+
 **[V20 cross-world decision](update-plan-agent-v20-Codex-2026-12-19.md)** · [Reproduction and limits](analysis/v20-plan/README.md) · [21 worlds](analysis/v20-plan/worlds20.json) · [1,298 paired answer outcomes](analysis/v20-plan/answers.csv) · [1,147 store comparisons](analysis/v20-plan/endings.csv)
 
 The plan selects separate discovery and checkout checks, linked customer answers, verified two-product orders and current offer and fee checks. Cross-category attribute ownership, partial reservations and some paid reads remain unresolved. The [v20 build](analysis/v20/README.md) implements the selected trial byte for byte.
