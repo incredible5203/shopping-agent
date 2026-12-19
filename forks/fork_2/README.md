@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [U54 implementation](build-log-agent-v53-Codex.md)
+retains explicit self-payment and negative limits on the final price notice.
+The [new stationery test](analysis/v53-build/README.md) prevented 100
+charges while retaining all 80 valid purchases. Earlier payment and cart
+defects still block submission.
+
 **December 19, 2026.** The [v52 review](analysis/v53-plan/review-agent-v52-Codex.md)
 traces payment, cart, product and dialogue errors across
 [store and task formats](analysis/v53-plan/README.md#coverage-by-store-and-request).
