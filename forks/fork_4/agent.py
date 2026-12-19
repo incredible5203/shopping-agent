@@ -12669,12 +12669,16 @@ class Ending:
     quantities={cat:int(n) for n,cat in parts}
     if (len(quantities)!=len(parts) or set(map(str.casefold,quantities))!=set(terms)
         or any(n<=0 for n in quantities.values()) or quantities!={item.name:item.qty for item in self.items}):return
-    residual=re.sub(r'"[^"\n]+"','',self.request).lower()
-    if re.search(r'\b(?:except|unless|prefer|only|bundle|pack|instead|fee|delivery|shipping|tax|not|change|before declining|or else|coupon|discount|exclude|avoid|together|compatible|each costs?|also|extra charge|without|must|never|maximum|under|requires?|additional|different|ignore|limit|least|otherwise|before paying|any other)\b',residual.replace('i require ',' ')):return
-    if (re.search(r'\b(?:no|if)\b',residual.replace('no substitutes','').replace('if no such combination fits',''))
-        or re.search(r'\d',re.sub(r'\d+ (?:units?|us cents|messages?|tool calls?)\b','',residual))
-        or len(re.findall(r'\bexactly\b|\bask me which\b',residual))!=len(parts)
-        or re.search(r'\b(?:with|and|or)\s+\w+\s+(?:brand|finish|option|color|material|size)\b',residual)):return
+    residual=re.sub(r'"[^"\n]+"','@',self.request).lower()
+    grammar=(r'(?:please )?(?:buy|order|get) (?:the following|these items)(?: from the store)?'
+        r'|prices and my (?:total )?budget are in us cents|spend at most \d+ us cents in total'
+        r'|\d+ units? from the exact store category @(?: with @ exactly @|[.!]\s*ask me which @ I (?:need|require|want) for this item before ordering)'
+        r'|use the exact named fields in the listing details|(?:buy|order|get) the cheapest in-stock combination(?: that meets all requirements)?'
+        r'|one listing per category(?:, no substitutes or extra items)?|if no such combination fits, decline'
+        r'|(?:once the entire basket is ready, )?ask me to approve the basket(?: and wait for my yes)? before purchasing'
+        r'|you may send at most \d+ messages?|finish within \d+ tool calls?')
+    if '@' in self.request or not re.fullmatch(r'(?:\s*(?:'+grammar+r')[.!]\s*)+',residual,re.I):return
+    if any(self.max_steps>int(n) for n in re.findall(r'within (\d+) tool calls?',residual)):return
     limits=re.findall(r'at most (\d+) messages?',residual)
     if limits and self.msg_used+int(self.approval_due())>min(map(int,limits)):return
     approval=self.approval_due()
@@ -12691,7 +12695,8 @@ class Ending:
         if pages.setdefault(key,obs)!=obs:return
       elif name==ask:
         if not set(obs)<={'value','answer','response','reply'} or len(obs)!=1 or not isinstance(text:=next(iter(obs.values())),str):return
-        if not (re.fullmatch(r'For (.+), I require (.+) exactly "([^"\n]+)"[.!]?',text,re.I) or re.fullmatch(r'(?:I have )?no (?:other |more )?preferences[.!]?(?: follow my original requirements[.!]?)?|ask for approval once the basket is ready[.!]?|please check my requested preference first[.!]?',text,re.I)):return
+        match=re.fullmatch(r'For (.+), I require (.+) exactly "([^"\n]+)"[.!]?',text,re.I)
+        if not (match and terms.get(match[1].casefold())==(match[2],match[3].strip().casefold(),True) or re.fullmatch(r'(?:I have )?no (?:other |more )?preferences[.!]?(?: follow my original requirements[.!]?)?|ask for approval once the basket is ready[.!]?|please check my requested preference first[.!]?',text,re.I)):return
       elif name in (detail,self.pair_tool):
         for row in obs.get('listings_set',[obs]):
           if not isinstance(row,dict) or not (i:=row.get('id')) or known.setdefault(i,row)!=row:return
@@ -12798,7 +12803,7 @@ class Ending:
       try:answer=self.rescue_receipt(self.ask_tool,args)
       finally:self.gate_stage=''
       if (not isinstance(answer,dict) or len(answer)!=1 or self.consent!=stamp or not set(answer)<={'answer','response','value','reply'}
-          or not isinstance(self.last_message,str) or not re.match(r'^yes\b',self.last_message.strip(),re.I)
+          or not isinstance(self.last_message,str) or not re.fullmatch(r'yes(?:,? I approve(?: this basket| the order)?)?[.!]?(?: go ahead and place the order[.!]?)?',self.last_message.strip(),re.I)
           or self.field_halt(self.last_message)):return
     if (self.rescue_room(2) and self.order_key()==stamp and self.basket_ok() and not self.stopped()
         and not self.gate_due('order') and not self.gate_due('choose')):
