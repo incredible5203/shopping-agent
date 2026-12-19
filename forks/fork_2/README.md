@@ -10,6 +10,15 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [Race 58 review](analysis/v51-race58/review-race58-Codex.md)
+and [new offline comparisons](analysis/v51-race58/README.md) confirm the
+[v51 development scope](update-plan-agent-v51-Codex-2026-12-19.md#final-decision-after-race-58).
+The registered v48 passed 8 of 180 attempts. Mixed goods showed the
+largest gap to surviving versions. Global total aliases and automatic
+question retries lost valid outcomes. A direct payment veto after a price
+notice can still be missed. Keep the paired ceiling and stopping change
+for development only. No official result exists for the trial.
+
 **December 19, 2026.** The [v50 review](analysis/v51-plan/review-agent-v50-Codex.md)
 and [v51 development plan](update-plan-agent-v51-Codex-2026-12-19.md)
 pair a price limit with a guarded end to a blocked checkout after the
