@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v17](agent_v17.py) on 2026-12-19.** [Record](agent_v17.json) · [Verification](analysis/v17/README.md) · No paid evaluation or submission for v17. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
+**Frozen at [v18](agent_v18.py) on 2026-12-19.** [Record](agent_v18.json) · [Verification](analysis/v18/README.md) · No paid evaluation or submission for v18. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
 | Provenance | Record |
 | --- | --- |
@@ -35,6 +35,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v15](agent_v15.py) · 2026-12-18 | `2280fe73b26fb060f2a5769245864216833fc85b` · no added identity | 878,410 · `97d84634846298d8eb197ba12f30d07fcbb30609515cc523d92fe3705ea10d9f` | [Record](agent_v15.json) · [build](analysis/v15/gates.json) · [comparison](analysis/v15/audit.json) · [offline checks](analysis/v15/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 | [v16](agent_v16.py) · 2026-12-19 | `28a7ba5d0717661822349517b7f18659ab56a925` · no added identity | 883,132 · `3226de57fcfb47bd871d93b21b5a0cbe333df6eb33336beb6483057fb62f1d76` | [Record](agent_v16.json) · [build](analysis/v16/gates.json) · [comparison](analysis/v16/audit.json) · [offline checks](analysis/v16/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 | [v17](agent_v17.py) · 2026-12-19 | `073b9812b4b9fe10a2dd3b38b8936e17a4edbdcf` · no added identity | 889,346 · `ff38db878c13901dacbebf9e331b0a41c18db37cb1a0540673a670ece3dc7456` | [Record](agent_v17.json) · [build](analysis/v17/gates.json) · [comparison](analysis/v17/audit.json) · [offline checks](analysis/v17/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
+| [v18](agent_v18.py) · 2026-12-19 | `81be3025b3c0bc15ceb061d7b042724e54750a1e` · no added identity | 894,177 · `2320605e06ba780c5973c0854fb6ee658b9f10753edcb4106da8449649ee57bc` | [Record](agent_v18.json) · [build](analysis/v18/gates.json) · [comparison](analysis/v18/audit.json) · [offline checks](analysis/v18/behavior.json) · no paid evaluation | **Frozen. Not submitted.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -350,3 +351,9 @@ V17 preserves short replies, descriptive and numbered terms and explicit correct
 [Decision and rollback](update-plan-agent-v18-Codex-2026-12-19.md) · [Evidence and reproduction](analysis/v18-plan/README.md) · [935 paired records](analysis/v18-plan/effects.csv) · [Results and hashes](analysis/v18-plan/summary.json) · [Verifier](analysis/v18-plan/verify18.py)
 
 The next implementation should check which property a short answer resolves, pair polite wording with cancellation and contradiction checks, require complete numbered facts through both candidate paths and enforce later seller or origin requirements during advice and checkout. In the repeated offline comparisons correct endings rise from 647 to 777. Wrong payments fall from 72 to one and misses from 216 to 157. Thirteen previously empty carts now contain unpaid lines. A separate 16-case confirmation improves from six to 15 correct outcomes. The proposal preserves all 2,612 stress histories. The working version remains frozen at v17. No paid evaluation or submission was performed.
+
+## V18 freeze · 19 December 2026
+
+[Version](agent_v18.py) · [Manifest](agent_v18.json) · [Build and verification](analysis/v18/README.md) · [Decision](update-plan-agent-v18-Codex-2026-12-19.md)
+
+V18 binds short answers to the question, checks polite and numbered responses in both candidate paths and verifies active later conditions before advice and payment. The 935 comparisons reproduce the selected result of 777 correct endings, one wrong payment and 157 missed purchases. Thirteen previously empty carts now contain unpaid lines. All 2,612 stress histories agree with v17. Separate checks reproduce 15 correct of 16. The 29 fresh interfaces improve from 16 to 24, with one wrong payment under an injected label mismatch and four misses. Explicit cleanup and absent seller evidence remain unresolved. No paid evaluation or submission was performed.
