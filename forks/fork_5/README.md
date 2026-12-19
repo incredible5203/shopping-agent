@@ -2,6 +2,10 @@
 
 **Frozen at [v18](agent_v18.py) on 2026-12-19.** [Record](agent_v18.json) · [Verification](analysis/v18/README.md) · No paid evaluation or submission for v18. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[Current v19 plan after race 58](update-plan-agent-v19-after-race58-Codex-2026-12-19.md)** · [Reproduction and limits](analysis/v19-race58/README.md) · [96 paired store runs](analysis/v19-race58/endings.csv) · [45 offline alternatives](analysis/v19-race58/summary.json)
+
+The next implementation will address terminal recognition, basket verification, money units and withdrawal after a notice. The earlier answer proposal is deferred. This decision leaves v18 frozen and jasmine on v14.
+
 | Provenance | Record |
 | --- | --- |
 | Source | [MAGIC v3](https://api.oroagents.com/v1/public/agent-versions/06b1ecfd-1371-786f-8000-5b873eb45357) · `06b1ecfd-1371-786f-8000-5b873eb45357` · [race 56 winner](https://api.oroagents.com/v1/public/races/83fbbddd-0cb1-4db2-99e8-d311ca5b5351) |
@@ -358,8 +362,8 @@ The next implementation should check which property a short answer resolves, pai
 
 V18 binds short answers to the question, checks polite and numbered responses in both candidate paths and verifies active later conditions before advice and payment. The 935 comparisons reproduce the selected result of 777 correct endings, one wrong payment and 157 missed purchases. Thirteen previously empty carts now contain unpaid lines. All 2,612 stress histories agree with v17. Separate checks reproduce 15 correct of 16. The 29 fresh interfaces improve from 16 to 24, with one wrong payment under an injected label mismatch and four misses. Explicit cleanup and absent seller evidence remain unresolved. No paid evaluation or submission was performed.
 
-## Frozen v18 review and v19 decision · 19 December 2026
+## Earlier v19 proposal superseded after race 58 · 19 December 2026
 
 [Decision and rollback](update-plan-agent-v19-Codex-2026-12-19.md) · [Evidence and reproduction](analysis/v19-plan/README.md) · [1,270 paired records](analysis/v19-plan/effects.csv) · [Results and hashes](analysis/v19-plan/summary.json) · [Verifier](analysis/v19-plan/verify19.py)
 
-The next implementation should preserve the property named in a short answer, the full two-word value and two explicit alternatives on both candidate paths. Correct endings rise from 1,017 to 1,097 in repeated offline comparisons. Wrong payments fall from 42 to five and misses from 211 to 168. Eighteen previously empty carts now hold unpaid lines. A separate 28-case confirmation improves from 13 to 26 correct. A broader seller veto loses 94 credited orders in a historical comparison with an injected condition. A bare-exclusion trial accepts missing-value markers. Both changes are excluded. The working release remains v18. No paid evaluation or submission was performed.
+The deferred proposal would preserve the property named in a short answer, the full two-word value and two explicit alternatives on both candidate paths. Correct endings rise from 1,017 to 1,097 in repeated offline comparisons. Wrong payments fall from 42 to five and misses from 211 to 168. Eighteen previously empty carts now hold unpaid lines. A separate 28-case confirmation improves from 13 to 26 correct. A broader seller veto loses 94 credited orders in a historical comparison with an injected condition. A bare-exclusion trial accepts missing-value markers. Both changes are excluded. The working release remains v18. No paid evaluation or submission was performed.

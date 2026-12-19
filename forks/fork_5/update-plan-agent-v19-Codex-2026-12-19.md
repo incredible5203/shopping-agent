@@ -1,5 +1,7 @@
 # fork_5 · Frozen v18 review and v19 decision · 19 December 2026
 
+**Superseded by the [post-race v19 decision](update-plan-agent-v19-after-race58-Codex-2026-12-19.md).** The answer trials remain a separate follow-up. The selection below records the earlier decision.
+
 [Version record](agent_v18.json) · [Release verification](analysis/v18/README.md) · [Protocol](analysis/v19-plan/protocol.md) · [Reproduction](analysis/v19-plan/README.md) · [Paired endings and cart effects](analysis/v19-plan/effects.csv) · [Results and hashes](analysis/v19-plan/summary.json)
 
 **Select QPSLVE for the next implementation.** Recognize short polite replies to compound questions. Preserve the property named in a direct answer, the complete two-word value and two explicit alternatives. Apply those rules to the ordinary candidate list and the guarded recovery path together. Retain the current seller checks, bare-exclusion behavior and approval rules pending separate evidence. A broader seller veto passed the first comparison but changed 94 previously successful historical orders into refusals. That cross-check determined the release scope.

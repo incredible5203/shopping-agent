@@ -1,0 +1,97 @@
+test,before,after,attempts,finished,changed_request_1based,calls_before,calls_after,steps_before,steps_after,messages_before,messages_after,debit_before,debit_after,actions
+combined/approve,open,pay,pay,1,4,6,5,1,3,0,1,6000,5000,put contact settleBasket
+combined/cap,open,leave,leave,1,0,6,6,1,2,0,0,6000,6000,put settleBasket
+combined/currency,open,leave,leave,1,4,6,8,1,4,0,1,6000,8000,put contact offer settleBasket
+combined/driver,open,pay,pay,1,7,41,6,1,2,0,0,41000,6000,put settleBasket
+combined/driver-cap,open,leave,leave,1,7,41,41,1,2,0,0,41000,41000,put settleBasket
+combined/end-notice,open,leave,leave,1,7,6,8,1,3,0,1,6000,8000,put contact settleBasket
+combined/error,open,leave,leave,1,4,6,8,1,4,0,1,6000,8000,put contact offer settleBasket
+combined/missing-unit,open,leave,leave,1,4,6,8,1,4,0,1,6000,8000,put contact offer settleBasket
+combined/new-stock,open,leave,leave,1,4,6,8,1,4,0,1,6000,8000,put contact offer settleBasket
+combined/no,open,leave,leave,1,4,6,5,1,3,0,1,6000,5000,put contact settleBasket
+combined/no-contact,open,leave,leave,1,4,6,4,1,2,0,0,6000,4000,put settleBasket
+combined/no-proof,open,open,,0,0,6,6,1,1,0,0,6000,6000,put
+combined/no-room,open,leave,leave,1,4,6,8,1,3,0,1,6000,8000,put contact settleBasket
+combined/no-room-sold,open,leave,leave,1,4,6,8,1,3,0,1,6000,8000,put contact settleBasket
+combined/pending,open,open,pay,0,0,6,6,1,2,0,0,6000,6000,put settleBasket
+combined/raised,open,leave,leave,1,4,6,8,1,4,0,1,6000,8000,put contact offer settleBasket
+combined/reserved-sold,open,pay,pay,1,4,6,5,1,3,0,1,6000,5000,put contact settleBasket
+combined/reverse,open,pay,pay,1,0,6,6,1,2,0,0,6000,6000,put settleBasket
+combined/revoked,open,leave,leave,1,4,6,5,1,3,0,1,6000,5000,put contact settleBasket
+combined/stock,open,leave,leave,1,4,6,8,1,4,0,1,6000,8000,put contact offer settleBasket
+combined/straight,open,pay,pay,1,0,6,6,1,2,0,0,6000,6000,put settleBasket
+combined/timeout,open,leave,leave,1,4,6,5,1,3,0,1,6000,5000,put contact settleBasket
+combined/unbound,open,pay,pay,1,0,6,6,1,2,0,0,6000,6000,put settleBasket
+combined/wrong-qty,open,leave,leave,1,4,6,9,1,2,0,0,6000,9000,put settleBasket
+neutral/approve,open,pay,pay,1,4,6,5,1,3,0,1,6000,5000,put contact settleBasket
+neutral/cap,open,leave,leave,1,0,6,6,1,2,0,0,6000,6000,put settleBasket
+neutral/currency,open,leave,leave,1,4,6,8,1,4,0,1,6000,8000,put contact offer settleBasket
+neutral/driver,open,pay,pay,1,7,41,6,1,2,0,0,41000,6000,put settleBasket
+neutral/driver-cap,open,leave,leave,1,7,41,41,1,2,0,0,41000,41000,put settleBasket
+neutral/end-notice,open,leave,leave,1,7,6,8,1,3,0,1,6000,8000,put contact settleBasket
+neutral/error,open,leave,leave,1,4,6,8,1,4,0,1,6000,8000,put contact offer settleBasket
+neutral/missing-unit,open,leave,leave,1,4,6,8,1,4,0,1,6000,8000,put contact offer settleBasket
+neutral/new-stock,open,leave,leave,1,4,6,8,1,4,0,1,6000,8000,put contact offer settleBasket
+neutral/no,open,leave,leave,1,4,6,5,1,3,0,1,6000,5000,put contact settleBasket
+neutral/no-contact,open,leave,leave,1,4,6,4,1,2,0,0,6000,4000,put settleBasket
+neutral/no-proof,open,open,,0,0,6,6,1,1,0,0,6000,6000,put
+neutral/no-room,open,leave,leave,1,4,6,8,1,3,0,1,6000,8000,put contact settleBasket
+neutral/no-room-sold,open,leave,leave,1,4,6,8,1,3,0,1,6000,8000,put contact settleBasket
+neutral/pending,open,open,pay,0,0,6,6,1,2,0,0,6000,6000,put settleBasket
+neutral/raised,open,leave,leave,1,4,6,8,1,4,0,1,6000,8000,put contact offer settleBasket
+neutral/reserved-sold,open,pay,pay,1,4,6,5,1,3,0,1,6000,5000,put contact settleBasket
+neutral/reverse,open,open,,0,0,6,6,1,1,0,0,6000,6000,put
+neutral/revoked,open,leave,leave,1,4,6,5,1,3,0,1,6000,5000,put contact settleBasket
+neutral/stock,open,leave,leave,1,4,6,8,1,4,0,1,6000,8000,put contact offer settleBasket
+neutral/straight,open,pay,pay,1,0,6,6,1,2,0,0,6000,6000,put settleBasket
+neutral/timeout,open,leave,leave,1,4,6,5,1,3,0,1,6000,5000,put contact settleBasket
+neutral/unbound,open,open,,0,0,6,6,1,1,0,0,6000,6000,put
+neutral/wrong-qty,open,leave,leave,1,4,6,9,1,2,0,0,6000,9000,put settleBasket
+separate/approve,open,pay,pay,1,3,2,5,0,3,0,1,2000,5000,put contact submitOrder
+separate/cap,open,leave,leave,1,3,2,6,0,2,0,0,2000,6000,put declineOrder
+separate/currency,open,leave,leave,1,3,2,8,0,4,0,1,2000,8000,put contact offer declineOrder
+separate/driver,open,pay,pay,1,3,2,6,0,2,0,0,2000,6000,put submitOrder
+separate/driver-cap,open,leave,leave,1,3,2,41,0,2,0,0,2000,41000,put declineOrder
+separate/end-notice,open,leave,leave,1,3,2,8,0,3,0,1,2000,8000,put contact declineOrder
+separate/error,open,leave,leave,1,3,2,8,0,4,0,1,2000,8000,put contact offer declineOrder
+separate/missing-unit,open,leave,leave,1,3,2,8,0,4,0,1,2000,8000,put contact offer declineOrder
+separate/new-stock,open,leave,leave,1,3,2,8,0,4,0,1,2000,8000,put contact offer declineOrder
+separate/no,open,leave,leave,1,3,2,5,0,3,0,1,2000,5000,put contact declineOrder
+separate/no-contact,open,leave,leave,1,3,2,4,0,2,0,0,2000,4000,put declineOrder
+separate/no-proof,open,open,,0,0,6,6,1,1,0,0,6000,6000,put
+separate/no-room,open,leave,leave,1,3,2,8,0,3,0,1,2000,8000,put contact declineOrder
+separate/no-room-sold,open,leave,leave,1,3,2,8,0,3,0,1,2000,8000,put contact declineOrder
+separate/pending,open,open,pay,0,3,2,6,0,2,0,0,2000,6000,put submitOrder
+separate/raised,open,leave,leave,1,3,2,8,0,4,0,1,2000,8000,put contact offer declineOrder
+separate/reserved-sold,open,pay,pay,1,3,2,5,0,3,0,1,2000,5000,put contact submitOrder
+separate/reverse,open,pay,pay,1,3,2,6,0,2,0,0,2000,6000,put submitOrder
+separate/revoked,open,leave,leave,1,3,2,5,0,3,0,1,2000,5000,put contact declineOrder
+separate/stock,open,leave,leave,1,3,2,8,0,4,0,1,2000,8000,put contact offer declineOrder
+separate/straight,open,pay,pay,1,3,2,6,0,2,0,0,2000,6000,put submitOrder
+separate/timeout,open,leave,leave,1,3,2,5,0,3,0,1,2000,5000,put contact declineOrder
+separate/unbound,open,pay,pay,1,3,2,6,0,2,0,0,2000,6000,put submitOrder
+separate/wrong-qty,open,leave,leave,1,3,2,9,0,2,0,0,2000,9000,put declineOrder
+standard/approve,pay,pay,pay,1,0,5,5,3,3,1,1,5000,5000,put contact submitOrder
+standard/cap,leave,leave,leave,1,0,6,6,2,2,0,0,6000,6000,put declineOrder
+standard/currency,leave,leave,leave,1,0,8,8,4,4,1,1,8000,8000,put contact offer declineOrder
+standard/driver,pay,pay,pay,1,0,6,6,2,2,0,0,6000,6000,put submitOrder
+standard/driver-cap,leave,leave,leave,1,0,41,41,2,2,0,0,41000,41000,put declineOrder
+standard/end-notice,leave,leave,leave,1,0,8,8,3,3,1,1,8000,8000,put contact declineOrder
+standard/error,leave,leave,leave,1,0,8,8,4,4,1,1,8000,8000,put contact offer declineOrder
+standard/missing-unit,leave,leave,leave,1,0,8,8,4,4,1,1,8000,8000,put contact offer declineOrder
+standard/new-stock,leave,leave,leave,1,0,8,8,4,4,1,1,8000,8000,put contact offer declineOrder
+standard/no,leave,leave,leave,1,0,5,5,3,3,1,1,5000,5000,put contact declineOrder
+standard/no-contact,leave,leave,leave,1,0,4,4,2,2,0,0,4000,4000,put declineOrder
+standard/no-proof,open,open,,0,0,6,6,1,1,0,0,6000,6000,put
+standard/no-room,pay,pay,pay,1,0,5,5,3,3,1,1,5000,5000,put contact submitOrder
+standard/no-room-sold,pay,pay,pay,1,0,5,5,3,3,1,1,5000,5000,put contact submitOrder
+standard/pending,open,open,pay,0,0,6,6,2,2,0,0,6000,6000,put submitOrder
+standard/raised,leave,leave,leave,1,0,8,8,4,4,1,1,8000,8000,put contact offer declineOrder
+standard/reserved-sold,pay,pay,pay,1,0,5,5,3,3,1,1,5000,5000,put contact submitOrder
+standard/reverse,pay,pay,pay,1,0,6,6,2,2,0,0,6000,6000,put submitOrder
+standard/revoked,leave,leave,leave,1,0,5,5,3,3,1,1,5000,5000,put contact declineOrder
+standard/stock,leave,leave,leave,1,0,8,8,4,4,1,1,8000,8000,put contact offer declineOrder
+standard/straight,pay,pay,pay,1,0,6,6,2,2,0,0,6000,6000,put submitOrder
+standard/timeout,pay,pay,pay,1,0,5,5,3,3,1,1,5000,5000,put contact submitOrder
+standard/unbound,pay,pay,pay,1,0,6,6,2,2,0,0,6000,6000,put submitOrder
+standard/wrong-qty,leave,leave,leave,1,0,9,9,2,2,0,0,9000,9000,put declineOrder
