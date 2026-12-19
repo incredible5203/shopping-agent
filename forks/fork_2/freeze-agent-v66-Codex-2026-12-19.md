@@ -1,0 +1,11 @@
+# fork_2 v66 evaluation freeze
+
+December 19, 2026 in Berlin · [Implementation](build-log-agent-v66-Codex.md) · [Frozen source](agent_v66.py) · [Metadata](agent_v66.json) · [Gate record](dist/gate-v66.json) · [Independent results](analysis/v66-build/README.md)
+
+**Evaluation only. Reproducible unauthorized purchases and cart edits block submission.** Working source, distribution, revised trial and archive agree at 899,998 bytes, one byte below the maximum. SHA-256 is `a65012ac61ee8fff5baa1b49c31a1f9d2d6db4c6b370d8d10c4583ee92f74c5d`.
+
+The [decision](update-plan-agent-v66-Codex-2026-12-19.md) at `9d549ca2d07a2b2719de37d21bbf3cf9922a2fb8` required reopening cancellation handling on any staging loss. The first design lost 16 valid staging outcomes. [Implementation](analysis/v66-build/refine-Codex.py) `af67b91af98be5f06d34d87064b3c60e9589ebb2` narrows this check to a recognized request and an explicit first cancellation. Both physical files in the repository revision seen by the builder (`8914ecd2a`) match the implementation. The v65 archive and earlier expectations remain unchanged.
+
+All 49 current checks pass. The [historical record](analysis/v66-build/gates-Codex.json) preserves prior exceptions. The development build covered 102 peers. The [freeze comparison](analysis/v66-build/freeze-team-Codex.txt) and rebuilt gate covered 103, including fork_4 v49, and the independent comparison read all 354 public sources. The [19 reports](analysis/v66-build/history-Codex.json) match the planned behavior including 3,531 passes across 4,156 cases, 1,318 preservation cases, 252 replay wins and the same eight prior divergences in 370 attempts.
+
+The lighting study improves from 120 to 242 correct in 348 visits with all 98 valid purchases retained. There are still 97 prohibited purchases. The separate staging panel improves from 80 to 96 correct in 112 visits with eight prohibited edits and eight missed purchases left. The 672-dialogue panel retains 132 unauthorized payments, 24 prohibited edits and 24 missed purchases. Do not add errors across overlapping studies. The [audit](analysis/v66-build/audit-Codex.py) reproduced its result on the archive and rejected the release check. No paid runs, live qualification, main race or submission took place.
