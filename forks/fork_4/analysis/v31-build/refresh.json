@@ -1,0 +1,18 @@
+[
+  [
+    "            and data.get('replayed',False) is False):self.field_details(data.get('observation'))",
+    "            and data.get('replayed',False) is False):\n          obs=data.get('observation')\n          refresh=(name==r.get('open') and not self.field_terms() and getattr(self,'field_guard',None)\n                   and self.field_review.get(self.field_guard[0],(None,None))[1] and set(data)=={'step','observation','finished','replayed'}\n                   and data['replayed'] is False and data['finished'] is False and type(data['step']) is int\n                   and len(self.step_rows)>1 and type(self.step_rows[-2][0]) is int\n                   and self.step_rows[-2][0]+1==data['step']==self.step and self.env.count==count+1\n                   and isinstance(args,dict) and isinstance(obs,dict) and isinstance(obs.get(self.id_key),str)\n                   and list(args.values())==[obs[self.id_key]] and obs[self.id_key] in self.named_rows)\n          self.field_details(obs,refresh=refresh)"
+  ],
+  [
+    "  def field_details(self,obs,opening=False):\n    terms=self.field_terms()",
+    "  def field_details(self,obs,opening=False,refresh=False):\n    terms=self.field_review if refresh else self.field_terms()"
+  ],
+  [
+    "      partial=not cats\n      if partial:",
+    "      partial=not cats\n      if refresh and (partial or set(cats)!={self.field_guard[0]}):continue\n      if partial:"
+  ],
+  [
+    "      if len(values)>1 or values and not isinstance(values[0],str):\n        if partial:continue",
+    "      if len(values)>1 or values and not isinstance(values[0],str):\n        if partial or refresh:continue"
+  ]
+]

@@ -2196,6 +2196,7 @@ class Runtime:
       text=max(_strings(args), key=len, default='')
       if not text or self.msg_used >= self.msg_limit or self.forbids_message(text) or not self.send_allowed(text):
         return self.blocked('message unavailable')
+      sent=(self.step+1,self.order_key()) if self.msg_used and self.cart_lines and not any(p['when']=='end' for p in self.process) else None
     at, paused, count=self.clock(), self.env.paused, self.env.count
     self.env.safe_read=name in reads
     self.stale_order=None
@@ -2453,7 +2454,9 @@ class Runtime:
                  and (not self.env.grouped and 0<getattr(self.env,'rejected_read',0)<self.step and self.env.count==self.step+1 or
                       self.env.grouped and self.step>self.env.count and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0)))):
           self.confirming_key=None
-        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)))
+        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)),
+                              sent is None or data.get('replayed',False) is False and type(data.get('step')) is int
+                              and data['step']==self.step and sent==(self.step,self.order_key()))
         if self.field_terms() or hasattr(self,'field_review'):
           current=(direct or set(data)=={'step','observation','finished','replayed'} and data.get('replayed') is False
                    and data['finished'] is False and type(data['step']) is int)
@@ -2472,7 +2475,13 @@ class Runtime:
               and (asked:=next(iter(self.named_terms.values())))[1:]==(None,True)
               and self.gate_due('order') and re.fullmatch(r'\s*(?:which|what) '+re.escape(asked[0])+r' (?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:it|the \w+) have)\?\s*',text,re.I)):
             review=self.named_terms.copy()
+          previous=next(iter(self.named_terms.items())) if not self.cart_lines and len(self.items)==len(self.named_terms)==1 else None
           self.field_answer(reply)
+          if (previous and previous[1][1] and previous[1][2] and not self.named_terms and self.gate_due('order')
+              and (reply is None or isinstance(reply,dict) and (reply.get('truncated') is True or len(reply)==1
+                   and set(reply)<={'reply','answer','response','value'} and ((v:=next(iter(reply.values()))) is None or isinstance(v,str) and not v.strip())))):
+            self.field_review=dict([previous])
+            self.field_guard=(previous[0],previous[1][1])
           if review and not self.named_terms and (hasattr(self,'field_review') or not isinstance(reply,dict) or len(reply)!=1
               or not set(reply)<={'value','answer','response','reply'} or not isinstance((said:=next(iter(reply.values()))),str)
               or self.field_halt(said)):
@@ -2482,7 +2491,7 @@ class Runtime:
             if not hasattr(self,'field_review') or match:
               self.field_review=review
               self.field_guard=match
-          fabrics=('cotton','polyester','silk','rayon','linen','denim','velvet','tweed','wool','nylon','hemp','leather','jute','bamboo','flax','sisal','ramie','modal','lyocell','cashmere','mohair','alpaca','angora','merino','acrylic','spandex','viscose')
+          fabrics=('cotton','polyester','silk','rayon','linen','denim','velvet','tweed','wool','nylon','hemp','leather','jute','bamboo','flax','sisal','ramie','modal','lyocell','cashmere','mohair','alpaca','angora','merino','acrylic','spandex','viscose','acetate')
           open_field=deferred and re.fullmatch(r'\s*(?:which|what)\s+[^.!?\n]{1,120}\s+(?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:I|the \w+))\b[^.!?\n]{0,80}\?\s*',text,re.I)
           need_value=open_field or deferred and (re.fullmatch(r'\s*'+re.escape(term[0])+r' preference\?\s*',text,re.I)
               or re.fullmatch(r'\s*(?:for [^,.!?\n]{1,60},\s+)?(?:which|what) '+re.escape(term[0])+r' (?:do you (?:need|require|want|prefer)|would you (?:like|prefer))\?\s*',text,re.I))
@@ -2522,7 +2531,16 @@ class Runtime:
           self.delivery_step=data['step'] if (set(data)=={'step','observation','finished','replayed'} and data['replayed'] is False
                   and data['finished'] is False and type(data['step']) is int) else None
         if (name in reads and name in (r.get('open'),r.get('offer'),r.get('compare'))
-            and data.get('replayed',False) is False):self.field_details(data.get('observation'))
+            and data.get('replayed',False) is False):
+          obs=data.get('observation')
+          refresh=(name==r.get('open') and not self.field_terms() and getattr(self,'field_guard',None)
+                   and self.field_review.get(self.field_guard[0],(None,None))[1] and set(data)=={'step','observation','finished','replayed'}
+                   and data['replayed'] is False and data['finished'] is False and type(data['step']) is int
+                   and len(self.step_rows)>1 and type(self.step_rows[-2][0]) is int
+                   and self.step_rows[-2][0]+1==data['step']==self.step and self.env.count==count+1
+                   and isinstance(args,dict) and isinstance(obs,dict) and isinstance(obs.get(self.id_key),str)
+                   and list(args.values())==[obs[self.id_key]] and obs[self.id_key] in self.named_rows)
+          self.field_details(obs,refresh=refresh)
         data['observation']=self.unspelled(name, data.get('observation'))
         if name==buy and order and not data.get('finished'):
           o=data['observation']
@@ -10726,7 +10744,7 @@ class CartGate:
     m=re.fullmatch(charge+ORDER_AMOUNT+fixed,terms.strip().lower())
     return bool(m and m[2].upper()==self.money and float(m[1])==v)
 
-  def message_evidence(self, text, obs, direct=False):
+  def message_evidence(self, text, obs, direct=False, current=True):
     self.last_message=None
     if obs is None or isinstance(obs,dict) and (obs.get('error') or obs.get('ok') is False or obs.get('truncated')):
       return
@@ -10757,11 +10775,11 @@ class CartGate:
       if self.order_question(text):
         if (not hasattr(self,'confirming_key') and not self.gate_due('end') and isinstance(obs,dict) and any(k in ('value','reply','answer','response') and isinstance(v,str)
             and v.strip().casefold()!=words.strip().casefold()
-            and re.fullmatch(r"\s*(?:i (?:revoke|withdraw|rescind|take back) my (?:approval|permission|consent|authori[sz]ation)|(?:on second thought,? |actually,? )?(?:please )?(?:wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|(?:put (?:my|this|the) purchase on hold|hold (?:my|this|the) (?:purchase|order) until i (?:reply|confirm)))|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*",v,re.I)
+            and re.fullmatch(r"\s*(?:i (?:revoke|withdraw|rescind|take back) my (?:approval|permission|consent|authori[sz]ation)|(?:on second thought,? |actually,? )?(?:please )?(?:wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|wait until my (?:spouse|partner) (?:calls|replies|confirms)|suspend (?:the|my|this) (?:purchase|order|transaction) until i (?:can )?(?:check|verify|review) my (?:balance|budget)|(?:put (?:my|this|the) purchase on hold|hold (?:my|this|the) (?:purchase|order) until i (?:reply|confirm)))|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*",v,re.I)
             for k,v in obs.items())):
           self.consent,self.denied_key='',key
           return
-        if ((not hasattr(self,'confirming_key') or self.confirming_key==key and text=='May I place this order?'
+        if (current and (not hasattr(self,'confirming_key') or self.confirming_key==key and text=='May I place this order?'
              and (obs==dict(reply=words) and re.fullmatch(r'yes(?:,? i approve this order)?[.!]?',reply)
                   or isinstance(obs,dict) and len(obs)==1 and set(obs)<={'value','answer','response','reply'}
                   and isinstance(raw:=next(iter(obs.values())),str)
@@ -11317,14 +11335,15 @@ class CartLines:
         return
     terms.clear()
 
-  def field_details(self,obs,opening=False):
-    terms=self.field_terms()
+  def field_details(self,obs,opening=False,refresh=False):
+    terms=self.field_review if refresh else self.field_terms()
     if not terms:return
     if not isinstance(obs,(list,dict)) or isinstance(obs,dict) and (obs.get('error') or obs.get('truncated') or obs.get('ok') is False):return
     for ident,row in self.records_in(obs):
       cats=[v.strip().casefold() if isinstance(v,str) else None for k,v in row.items() if isinstance(k,str) and _words(k) in ('aisle','aisle name','category','category name','product category','shelf')]
       if None in cats:continue
       partial=not cats
+      if refresh and (partial or set(cats)!={self.field_guard[0]}):continue
       if partial:
         prior=self.named_rows.get(ident)
         if not prior or prior[0] not in terms:continue
@@ -11340,7 +11359,7 @@ class CartLines:
       if not values and (not blocks or partial):continue
       if values==[None]:values=[]
       if len(values)>1 or values and not isinstance(values[0],str):
-        if partial:continue
+        if partial or refresh:continue
         self.named_rows.pop(ident,None)
         continue
       self.named_rows[ident]=(cat,values[0].strip().casefold() if values else None)
@@ -11355,6 +11374,12 @@ class CartLines:
 
   def basket_ok(self):
     if hasattr(self,'field_guard') and (not self.field_guard or any(i in self.named_rows and self.named_rows[i]!=self.field_guard for i in self.cart_lines)):return False
+    if (getattr(self,'field_guard',None) and len(self.cart_lines)==len(self.items)==1
+        and (sku:=next(iter(self.cart_lines))) not in self.named_rows and (details:=self.field_review.get(self.field_guard[0]))
+        and isinstance((row:=self.rows.get(sku)),dict) and isinstance(row.get('aisle_name'),str)
+        and row['aisle_name'].strip().casefold()==self.field_guard[0] and isinstance(row.get('facts'),dict)
+        and isinstance((value:=row['facts'].get(details[0])),str) and value.strip()
+        and value.strip().casefold()!=self.field_guard[1]):return False
     if any(self.field_conflict(i,(False, True)) for i in self.cart_lines):return False
     if self.uncertain_terms or self.replaced.intersection(self.cart_lines):
       return False
