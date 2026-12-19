@@ -429,3 +429,7 @@ The [freeze check](analysis/v26-build/freeze.py) recorded [v26](agent_v26.json) 
 ## December 19 · v31 freeze
 
 [The immutable record](agent_v31.json) names build `bf156851c4a99fbc9c66562d0e6c26d3809bc599`. [The archive](agent_v31.py), working source and distribution match at 897,107 bytes, SHA-256 `11b77db9175d2662b6b2b4f0fd3797d1759094cd284ad70fea11de6a36d672d5`. [The final gate](dist/gate-v31.json) passed. Local freeze only. Release and submission remain on hold.
+
+## December 19 · v31 residuals and v32 decision
+
+[The v32 plan](update-plan-agent-v32-2026-12-19.md) selects MVT for explicit product contradictions, additional wait instructions and narrowly qualified fabric offers. [The study](analysis/v32-plan/README.md) includes [reproduction commands](analysis/v32-plan/replay.md) and [per-task verification](analysis/v32-plan/out/verified.json). The first combination lost 12 store-correct purchases in one catalog view. The revised disposable trial preserves those purchases and adds three scripted requests on each of 64 holds. First-contact freshness, terminal notices, settlement and missed purchases remain open. The installed version stays at v31. No new paid run or submission.
