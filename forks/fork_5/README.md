@@ -344,3 +344,9 @@ The next implementation should preserve whole descriptive and numbered values, r
 [Version](agent_v17.py) · [Record](agent_v17.json) · [Verification](analysis/v17/README.md) · [Prior plan](update-plan-agent-v17-Codex-2026-12-19.md)
 
 V17 preserves short replies, descriptive and numbered terms and explicit corrections. Five methods change. The 660 paired records match the selected trial. Correct endings rise from 379 to 486 and wrong payments fall from 48 to three. All 2,612 stress histories agree with v16. The 23 additional stores improve from five to 16 correct outcomes. The surviving failures include decimal identifiers, ambiguous questions and four missed purchases. No live evaluation or submission was performed.
+
+## Frozen v17 review and v18 decision · 19 December 2026
+
+[Decision and rollback](update-plan-agent-v18-Codex-2026-12-19.md) · [Evidence and reproduction](analysis/v18-plan/README.md) · [935 paired records](analysis/v18-plan/effects.csv) · [Results and hashes](analysis/v18-plan/summary.json) · [Verifier](analysis/v18-plan/verify18.py)
+
+The next implementation should check which property a short answer resolves, pair polite wording with cancellation and contradiction checks, require complete numbered facts through both candidate paths and enforce later seller or origin requirements during advice and checkout. In the repeated offline comparisons correct endings rise from 647 to 777. Wrong payments fall from 72 to one and misses from 216 to 157. Thirteen previously empty carts now contain unpaid lines. A separate 16-case confirmation improves from six to 15 correct outcomes. The proposal preserves all 2,612 stress histories. The working version remains frozen at v17. No paid evaluation or submission was performed.
