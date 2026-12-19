@@ -10,6 +10,10 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [Frozen v56](freeze-agent-v56-Codex-2026-12-19.md)
+is the current evaluation version. The installed pair and frozen source agree.
+Outstanding product, payment and cart failures still prevent submission.
+
 **December 19, 2026.** [U57 implementation](build-log-agent-v56-Codex.md)
 checks an exact product contradiction in the latest observed attributes.
 The [independent test](analysis/v56-build/README.md) improved from 234 to 270
@@ -1644,6 +1648,7 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v52](agent_v52.py) ([record](agent_v52.json)) | 2026-12-19 | U53. [Preserve buyer payment vetoes on a final total notice and stop exhausted retries](freeze-agent-v52-Codex-2026-12-19.md) | `75c4bb2f7` | 898,931 | `6b740174b35e234b89927021e1f383bae91fbc212053003d7befc6ecb4a0e163` | [Passed locally](dist/gate-v52.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v53](agent_v53.py) ([record](agent_v53.json)) | 2026-12-19 | U54. [Respect explicit self-payment and negative limits on the final notice](freeze-agent-v53-Codex-2026-12-19.md) | `149b1902b` | 898,613 | `ac6cb2904cdea91d3e8dc5bd38b864f0e75e38c1462dea81922e27b1a3a2f51b` | [Passed locally](dist/gate-v53.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v54](agent_v54.py) ([record](agent_v54.json)) | 2026-12-19 | U55. [Check opening payment reservations and forward an exhausted denial](freeze-agent-v54-Codex-2026-12-19.md) | `c0256f0d1` | 898,500 | `da9084a5f15107803eb33532a49a82473374249eee36d72f0fb6ac91161b1b99` | [Passed locally](dist/gate-v54.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
+| [v56](agent_v56.py) ([record](agent_v56.json)) | 2026-12-19 | U57. [Check exact contradictions in the latest product data](freeze-agent-v56-Codex-2026-12-19.md) | `3fba4aff5` | 899,798 | `178b98e5dbb8b12b7feda5f7b3458332bb3622cc57f0d6a7cbca479ea2d129c3` | [Passed locally](dist/gate-v56.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v55](agent_v55.py) ([record](agent_v55.json)) | 2026-12-19 | U56. [Enforce joint opening restrictions and qualify refusal reasons](freeze-agent-v55-Codex-2026-12-19.md) | `e16b23b3a` | 899,449 | `d7c23cf16fd5ff97ecb533bf12570368a5957af6419ceaaf641367215a1c441f` | [Passed locally](dist/gate-v55.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v50](agent_v50.py) ([record](agent_v50.json)) | 2026-12-19 | U51. [Keep price ceilings through approval on supported requests](freeze-agent-v50-Codex-2026-12-19.md) | `3cab69e37` | 899,769 | `3224a3ab54c54c08ac553bf996f69de682c92d09e103add62d51725c3d36167c` | [Passed locally](dist/gate-v50.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v49](agent_v49.py) ([record](agent_v49.json)) | 2026-12-19 | U50. [Preserve deferrals, attributed refusals and opening approvals](freeze-agent-v49-Codex-2026-12-19.md) | `f9fecef2c` | 899,857 | `97f23527da74332b0e51100edf87129f914c0bfe8fab08ca07ebced640f40dfc` | [Passed locally](dist/gate-v49.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
