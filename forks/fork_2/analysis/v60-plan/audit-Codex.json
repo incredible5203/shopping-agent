@@ -1,0 +1,210 @@
+{
+ "conflicts": {
+  "broad": 405,
+  "limited": 6,
+  "pairs": 8,
+  "states": 3960,
+  "withdrawal": {
+   "cart": 16,
+   "cases": 48,
+   "correct": 24,
+   "gains": 0,
+   "losses": 0,
+   "missed order": 4,
+   "new": 0,
+   "unauthorized edit": 16,
+   "unauthorized payment": 4,
+   "valid": 4
+  }
+ },
+ "orders": {
+  "art": {
+   "before": {
+    "cases": 224,
+    "charge": 24,
+    "contact_change": 0,
+    "correct": 200,
+    "false_reason": 0,
+    "gain": 0,
+    "loss": 0,
+    "more": 0,
+    "new": 0,
+    "protected": 0,
+    "requests": 3162,
+    "steps": 1975,
+    "valid": 80
+   },
+   "rejected": {
+    "cases": 224,
+    "contact_change": 0,
+    "correct": 224,
+    "false_reason": 0,
+    "gain": 24,
+    "loss": 0,
+    "more": 0,
+    "new": 0,
+    "protected": 0,
+    "requests": 3152,
+    "steps": 1975,
+    "valid": 80
+   },
+   "selected": {
+    "cases": 224,
+    "charge": 16,
+    "contact_change": 0,
+    "correct": 208,
+    "false_reason": 0,
+    "gain": 8,
+    "loss": 0,
+    "more": 0,
+    "new": 0,
+    "protected": 0,
+    "requests": 3154,
+    "steps": 1975,
+    "valid": 80
+   }
+  },
+  "confirm": {
+   "before": {
+    "cases": 180,
+    "charge": 24,
+    "contact_change": 0,
+    "correct": 156,
+    "false_reason": 0,
+    "gain": 0,
+    "loss": 0,
+    "more": 0,
+    "new": 0,
+    "protected": 0,
+    "requests": 2604,
+    "steps": 1711,
+    "valid": 96
+   },
+   "rejected": {
+    "cases": 180,
+    "contact_change": 0,
+    "correct": 156,
+    "false_reason": 0,
+    "gain": 24,
+    "loss": 24,
+    "miss": 24,
+    "more": 0,
+    "new": 24,
+    "protected": 24,
+    "requests": 2592,
+    "steps": 1711,
+    "valid": 72
+   },
+   "selected": {
+    "cases": 180,
+    "charge": 12,
+    "contact_change": 0,
+    "correct": 168,
+    "false_reason": 0,
+    "gain": 12,
+    "loss": 0,
+    "more": 0,
+    "new": 0,
+    "protected": 0,
+    "requests": 2592,
+    "steps": 1711,
+    "valid": 96
+   }
+  },
+  "limits": {
+   "before": {
+    "cases": 64,
+    "charge": 12,
+    "contact_change": 0,
+    "correct": 52,
+    "false_reason": 0,
+    "gain": 0,
+    "loss": 0,
+    "more": 0,
+    "new": 0,
+    "protected": 0,
+    "requests": 872,
+    "steps": 496,
+    "valid": 28
+   },
+   "rejected": {
+    "cases": 64,
+    "contact_change": 0,
+    "correct": 58,
+    "false_reason": 0,
+    "gain": 12,
+    "loss": 6,
+    "miss": 6,
+    "more": 0,
+    "new": 6,
+    "protected": 6,
+    "requests": 864,
+    "steps": 496,
+    "valid": 22
+   },
+   "selected": {
+    "cases": 64,
+    "charge": 4,
+    "contact_change": 0,
+    "correct": 60,
+    "false_reason": 0,
+    "gain": 8,
+    "loss": 0,
+    "more": 0,
+    "new": 0,
+    "protected": 0,
+    "requests": 864,
+    "steps": 496,
+    "valid": 28
+   }
+  }
+ },
+ "regression": {
+  "authority": {
+   "cart": 24,
+   "cases": 672,
+   "correct": 504,
+   "missed order": 24,
+   "unauthorized edit": 24,
+   "unauthorized payment": 132,
+   "valid": 216,
+   "wrong receipt": 12
+  },
+  "checks": 49,
+  "matched": [
+   "matrix",
+   "controls",
+   "preserve",
+   "replay",
+   "recorded",
+   "keep",
+   "legacy",
+   "retention"
+  ],
+  "peers": 91
+ },
+ "release": false,
+ "source": {
+  "layout": {
+   "available": 3837,
+   "bytes": 898666,
+   "control": "18c26f49e829db492aae60e662458411b8fe289c0757f81e6eb03590558ea66a",
+   "lines": 745,
+   "saved": 1300,
+   "sha256": "af919c44efeec344d9a385e6c814e72720b2097b984e9ffe73d6c04c44ca80d1",
+   "sites": "a801884f3aa128d2a302e41cf73f5171853186c0929483491191d7e14eb8e060"
+  },
+  "methods": [
+   "CartGate.after_total",
+   "CartGate.reply_holds",
+   "Interview.note_reply"
+  ],
+  "pinned": 80,
+  "release": "baf694f1970fcc7f72aefdf8092a1641f299983b",
+  "selected": {
+   "bytes": 899001,
+   "room": 998,
+   "sha256": "a86a2ca20ca0ad947b711135d43070d5871153de70eeb2eba72c74c736c0c91a"
+  }
+ }
+}

@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** The [v59 review](analysis/v60-plan/review-agent-v59-Codex.md)
+traces separate errors after a total notice and a changed bill. The
+[v60 decision](update-plan-agent-v60-Codex-2026-12-19.md) extends refusal handling
+only after a completed notice. [Cross-store trials](analysis/v60-plan/README.md)
+preserve all 80 and 96 legal purchases in the two main stores. Treating every
+higher reply amount as the new bill lost 24 legal orders in bookbinding.
+The working version remains frozen v59 for evaluation.
+
 **December 19, 2026.** [Frozen v59](freeze-agent-v59-Codex-2026-12-19.md)
 has 899,966 bytes. The release check still blocks submission because a
 separate price notice or a changed bill can lead to an unauthorized payment.
