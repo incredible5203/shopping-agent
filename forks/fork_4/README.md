@@ -574,3 +574,7 @@ The [v40 decision](update-plan-agent-v40-2026-12-19.md) binds empty-cart recover
 The [version record](agent_v40.json) pins build `e7894d1d443a47de9688f6727ed9ed78e0d1777c`. The [second gate](dist/gate-v40.json) passed against 458 peers. SHA-256 `3a45c5372969d839c2e99d72e7bcb1b667b8d5f5ba303e525c3a49fe45ece284` is identical on source, distribution and archive. No paid run, registration or submission. Release remains on hold.
 
 The dedicated distribution and evidence commit is `3676aedf2d2347931abfcfc2e35ef1969ca59f9f`. The archive tool records repository HEAD at freeze time. The intervening commits made no changes under `forks/fork_4`. The first public comparison had 457 peers and the second had 458.
+
+## December 19 · v41 plan
+
+The [decision](update-plan-agent-v41-2026-12-19.md) and [checked trials](analysis/v41-plan/README.md) select a no-edit intervention when an already held basket can be independently verified. Correct outcomes rise from 408 to 417 on 540 supplied histories through the ordinary observer. Seven of 18 inventory families gain. The 252-case stress panel adds 12 incomplete outcomes from pending payments and displaced replies. Earlier approvals, incorrect quoted cents, replacement safety and receipt recovery require independent work. [Verification](analysis/v41-plan/out/verified.json) and [replay](analysis/v41-plan/replay.md) are local evidence. Keep v40 frozen and release on hold.
