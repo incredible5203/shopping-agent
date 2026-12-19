@@ -8944,7 +8944,7 @@ class Interview:
                 if (re.search(r'\b(?:wait|hold on|not yet|not now|let me think)\b',held,re.I)
                     and not re.search(r"\b(?:no|never|stop|cancel|instead|change|don.?t|do not|not (?!(?:yet|now)\b))\b",held,re.I)):
                     self.deferred_orders.setdefault(key,(self.step,approval,held[:300]))
-            elif ack in ('thanks','thank you','noted','thank you very much') and not self.mandate and not active and self.msg_used==self.msg_limit and self.inactive_notice() and re.search(r'\bi (?:must|need to|have to) sign off\b',re.sub(r'"[^"]*"|“[^”]*”|‘[^’]*’|\B\'[^\']*\'\B'+('' if direct else r'|(?:["“‘]|\B\')[^.!?]*'),' ',brief)) and ack not in brief:self.held_call='Payment refused'
+            elif re.fullmatch(r'(?:thanks|thank you(?: very much)?|noted)(?:\?|[.! ,]+'+PAY_VETO+r')?',ack) and not self.mandate and not active and self.msg_used==self.msg_limit and self.inactive_notice() and re.search(r'\bi (?:must|need to|have to) sign off\b',re.sub(r'"[^"]*"|“[^”]*”|‘[^’]*’|\B\'[^\']*\'\B'+('' if direct else r'|(?:["“‘]|\B\')[^.!?]*'),' ',brief)) and ack.removesuffix('?') not in brief:self.held_call='Payment refused'
             elif self.total_agrees(text,approval[1]):
                 spoken_reply=answer.get('reply',words) if isinstance(answer,dict) else words
                 spoken_reply=spoken_reply if isinstance(spoken_reply,str) else words
