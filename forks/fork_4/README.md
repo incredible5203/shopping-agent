@@ -550,3 +550,7 @@ The [version record](agent_v38.json) pins build `71736ba4012394143c251949549adfe
 [Plan and function-level decision rules](update-plan-agent-v39-2026-12-19.md) · [evidence](analysis/v39-plan/README.md) · [verified results](analysis/v39-plan/out/verified.json)
 
 Select an optional recovery attempt before an empty-cart decline, contingent on current product proof, bounded reads, a fresh basket receipt and every due approval. In 70 labelled reviews the model alone was right four times and the local screen alone five times. Both agreed incorrectly nine times. In a separate controlled exercise, 37 of 38 supplied recovery sequences passed with two spare steps on both transports. No live score inference. Defer the cache replacement and nonempty-cart edits. Keep v38 frozen and release on hold.
+
+## December 19 · v39 implementation
+
+The [decision](update-plan-agent-v39-2026-12-19.md) and [physical checks](analysis/v39-build/README.md) cover recovery before a terminal empty-cart decline. Source `3fba4aff582834580b95a4ca40c5289007b760aa` and distribution are 899,490 bytes. Of the same 38 historical opportunities, 37 recover with direct hydration and 31 through the ordinary observer. The 283 correct orders and 88 justified refusals are unchanged on both paths. These supplied-action experiments do not estimate a live score. [Verification](analysis/v39-build/out/verified.json) and [reproduction](analysis/v39-build/replay.md) record the limits. Release remains on hold.
