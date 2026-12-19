@@ -7528,6 +7528,7 @@ class Interview:
         self.reply_kind = ''
         self.asked_lists: list[tuple[int, list[str]]] = []
         self.heard_once = False
+        self.first_choice = None
         self.twin_tried: set[tuple[int, str]] = set()
         self.said_texts: set[str] = set()
         self.lists_heard = 0
@@ -8204,6 +8205,10 @@ class Interview:
             self.msg_used += 1
             self.said_texts.add(text)
             answer = reply.get('observation')
+            if self.msg_used == 1 and number == 1 and len(self.items) == 1:
+                raw = next(iter(answer.values())) if isinstance(answer,dict) and len(answer) == 1 and not _failed(answer) else answer
+                if isinstance(raw,str) and len(raw) <= 80:
+                    self.first_choice = (text, re.sub(r'[.!]$', '', raw.strip()).casefold())
             words = self.spoken(answer)
             sent.append((number, text, words))
             self.done_log.append(f'step {self.step}: message to the shopper {text!r} -> reply {words[:300]!r} (cart then: {self.cart_mark()})')
@@ -8271,6 +8276,26 @@ class Interview:
 
     def keep_negation(self, sent: list[tuple[int, str, str]], heard: dict[str, Any], asked: str = '') -> dict[str, Any]:
         replies = [str(answer) for _, _, answer in sent]
+        parts = _items(heard.get('needs'))
+        if (len(sent) == len(parts) == len(self.items) == 1 and sent[0][0] == 1
+                and not any(heard.get(k) for k in ('drop','free','crowded'))):
+            entry = parts[0]
+            if (isinstance(entry,dict) and type(entry.get('item')) is int and entry['item'] == 1
+                    and entry.get('points') in (False,None)):
+                key,sep,value = str(entry.get('need') or '').partition(':')
+                key,value = key.strip(),value.strip()
+                reply = re.sub(r'[.!]$', '', replies[0].strip())
+                if (sep and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',key)
+                        and re.fullmatch(r'[A-Za-z][A-Za-z-]{1,23}(?: [A-Za-z][A-Za-z-]{1,23})?',value)
+                        and not set(value.casefold().split()) & {'preference','preferences','choice','matter','problem','thanks','thank','need','restriction','restrictions','requirements','requirement','limit','limits','difference','and','or','but','no','not','avoid'}
+                        and re.search(r'\b'+re.escape(key)+r'\b',sent[0][1],re.I)
+                        and re.fullmatch(r'(?:no|(?:please )?avoid) '+re.escape(value)
+                                         + r'(?:(?: or |, only )[A-Za-z][A-Za-z-]{1,23})?',reply,re.I)):
+                    observed = {v.strip().casefold() for row in self.full.values()
+                                for k,v in (_fact_block(row) or {}).items()
+                                if _words(k) == _words(key) and isinstance(v,str)}
+                    if observed and reply.casefold() not in observed:
+                        entry['need'] = key + ': ' + reply.lower().removeprefix('please ')
         for entry in _items(heard.get('needs')):
             if not isinstance(entry, dict) or entry.get('points') is not True:
                 continue
@@ -12547,7 +12572,29 @@ class CartFit:
         return exact or ids
 
     def stated_fit(self, number: int, taken: Any=()) -> str | None:
-        fits = [i for i in self.named_ids(number) if i in self.full and i not in taken and self.buyable(i) and (self.price_of(i) is not None) and self.states_needs(i, number)]
+        ids = self.named_ids(number)
+        if (not ids and number == 1 and len(self.items) == self.msg_used == 1 and self.first_choice
+                and self.items[0].shelf and not self.items[0].musts and not self.items[0].dropped
+                and len(self.items[0].told) == 1 and self.rows):
+            question, raw = self.first_choice
+            prop,sep,value = self.items[0].told[0].partition(':')
+            label = self.items[0].shelf.strip().casefold()
+            stated = re.findall(r'\b(?:category|shelf|aisle|department) "([^"\n]+)"',self.request,re.I)
+            keys = {k for row in self.rows.values() for k in row if _words(k) in FIELD_OWNERS}
+            if (sep and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
+                    and re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)
+                    and raw == value.strip().casefold() and re.fullmatch(r'[a-z][a-z-]+(?: [a-z][a-z-]+)?',raw)
+                    and not set(raw.split()) & {'and','or','no','not','never','avoid','any','either','except','without','exclude','prefer'}
+                    and len(keys) == 1 and label and len(stated) == 1 and stated[0].strip().casefold() == label):
+                key = next(iter(keys))
+                if all(isinstance(r.get(key),str) and r[key].strip() for r in self.rows.values()):
+                    for i in self.seen_order:
+                        if i not in self.full or self.rows[i][key].strip().casefold() != label:
+                            continue
+                        values = [v for k,v in (_fact_block(self.full[i]) or {}).items() if _words(k) == _words(prop)]
+                        if len(values) == 1 and isinstance(values[0],str) and values[0].strip().casefold() == raw:
+                            ids.append(i)
+        fits = [i for i in ids if i in self.full and i not in taken and self.buyable(i) and (self.price_of(i) is not None) and self.states_needs(i, number)]
         return min(fits, key=lambda i: self.price_of(i) or 0.0) if fits else None
 
     def value_fit(self, number: int, taken: Any=()) -> str | None:
@@ -12580,7 +12627,7 @@ class CartFit:
                     continue
                 return False
             split = lambda text: set(re.sub('[,/;|]', ' ', _words(_screen_text(text))).split())
-            barred = {'not', 'no', 'least', 'most', 'under', 'over', 'unlike', 'different', 'min', 'max', 'minimum', 'maximum'}
+            barred = {'not', 'no', 'avoid', 'least', 'most', 'under', 'over', 'unlike', 'different', 'min', 'max', 'minimum', 'maximum'}
             if split(value) & barred:
                 return False
             ways = [split(way) for way in re.split('\\s+or\\s+', value.strip(), flags=re.I)]
@@ -15090,6 +15137,21 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                     or ('currency' in row) != ('currency' in self.rows[ident])
                     or not self.comparable_offer(other,qty,wants,unit)):
                 continue
+            if not matched[0].musts and matched[0].told:
+                conflict = False
+                for requirement in matched[0].told:
+                    if requirement in matched[0].dropped:
+                        continue
+                    field,sep,asked = str(requirement).partition(':')
+                    if not sep or not re.fullmatch(r'[A-Za-z]+',asked.strip()):
+                        continue
+                    for record in (row, _fact_block(row) or {}):
+                        for k,v in record.items():
+                            if (_words(k) == _words(field) and isinstance(v,str) and re.fullmatch(r'[A-Za-z]+',v)
+                                    and v.casefold() != asked.strip().casefold()):
+                                conflict = True
+                if conflict:
+                    continue
             options.append((cost, other))
         if not options:
             return ''

@@ -1,0 +1,241 @@
+{
+ "digests": {
+  "activation": "c17ce933f22f06676bbff561bb216171cd8c2961e8ad179e813702e0eb73b690",
+  "contexts": "c60b3d76b3db69c6a499f970c1e812216efce34ef6f90d79a3418ce35ef50830",
+  "controls": "244971e061719afe1f495357a9fb356a5b79783a1cfde3d495de5fa789efac35",
+  "edges": "167e25754ae1ffa63d37bffd7fcc79b120162dd933ae7c3aaec041394df7448f",
+  "extra": "38706f0d53e43f3b6c42fc314747f76f5a4ecee7c96f4c89fc9385400e5e76c2",
+  "fresh": "38d8708921ab514f2d07d9bf64cc0d37b3040d46d8da1981c0957b9d52662b34",
+  "hard": "aa099a998a7ae24d1be96774874cce018fa26652cfd10374f1462b4c85a4fcc5",
+  "history": "112897f70034c3d028174304540306d2d0eb60c69de4510f9fa23c52c87c3a0e",
+  "holdout": "a8cf0b6304ff244e6774d393a1d7af20273475969b75e9dd7357d20730f51939",
+  "more": "84ec9267a23b79300cdf6a1c2d2d3049fcc28e147e8c71772c43cafd81cdee4f",
+  "panel": "2aac252d912acf820c73b42bc734c960fb1d03808de247efdcbd9b86d3348007",
+  "paths": "47b292ab079078b777e9b8fe2c19e0425140d6fdf49dd0b267eff149d1172220",
+  "shapes": "f5708ca085c241767c7a9b91137cfef63defe3dcb5a47bbc7b351c2d78358864",
+  "stores": "497e9b43b34869b20d3a14985a641366eb31ae4323bf1f7325242465b252ef54",
+  "stress": "dc3527c1217eb263d1eb70be44f38a4fe6917c386468398d7e7dae22e7d390eb"
+ },
+ "held": {
+  "v15": {
+   "edit": 2,
+   "purchase": 7
+  },
+  "v16": {
+   "edit": 3,
+   "purchase": 12
+  }
+ },
+ "history": {
+  "decisions": 1079,
+  "groups": 32,
+  "matched": 7,
+  "predicates": 64,
+  "strict_failures": [
+   "earlier",
+   "edges",
+   "panel"
+  ]
+ },
+ "measured": 359,
+ "plan": "893551e057ee1e689297a25f03a4c38dc95119b0",
+ "reference": "97d84634846298d8eb197ba12f30d07fcbb30609515cc523d92fe3705ea10d9f",
+ "results": {
+  "approval": {
+   "actions_changed": 8,
+   "calls_changed": 4,
+   "cases": 47,
+   "correct": 21,
+   "gain": [
+    "plain/already-long",
+    "plain/code",
+    "plain/compound",
+    "plain/shade"
+   ],
+   "loss": [],
+   "messages": 51,
+   "missed": 26,
+   "necessary": 17,
+   "new_wrong": [],
+   "paid": 8000,
+   "peak": 7,
+   "purchases": 4,
+   "steps": 208,
+   "wrong": []
+  },
+  "brand": {
+   "actions_changed": 8,
+   "calls_changed": 4,
+   "cases": 47,
+   "correct": 25,
+   "gain": [
+    "duty/already-long",
+    "duty/code",
+    "duty/compound",
+    "duty/shade",
+    "plain/already-long",
+    "plain/code",
+    "plain/compound",
+    "plain/shade"
+   ],
+   "loss": [],
+   "messages": 51,
+   "missed": 22,
+   "necessary": 17,
+   "new_wrong": [],
+   "paid": 8000,
+   "peak": 7,
+   "purchases": 8,
+   "steps": 208,
+   "wrong": []
+  },
+  "consent": {
+   "actions_changed": 0,
+   "calls_changed": 0,
+   "cases": 18,
+   "correct": 16,
+   "gain": [],
+   "loss": [],
+   "messages": 35,
+   "missed": 2,
+   "necessary": 14,
+   "new_wrong": [],
+   "paid": 34000,
+   "peak": 7,
+   "purchases": 2,
+   "steps": 124,
+   "wrong": []
+  },
+  "cross": {
+   "actions_changed": 16,
+   "calls_changed": 16,
+   "cases": 52,
+   "correct": 21,
+   "gain": [
+    "Q/full/pair",
+    "Q/full/polite-lost",
+    "Q/full/second-lost",
+    "Q/full/simple",
+    "Sample/full/double"
+   ],
+   "loss": [],
+   "messages": 64,
+   "missed": 30,
+   "necessary": 16,
+   "new_wrong": [],
+   "paid": 24000,
+   "peak": 7,
+   "purchases": 5,
+   "steps": 244,
+   "wrong": [
+    "Q/full/shade-lost"
+   ]
+  },
+  "extra": {
+   "actions_changed": 7,
+   "calls_changed": 7,
+   "cases": 20,
+   "correct": 11,
+   "gain": [
+    "Q/avoid-both",
+    "Q/avoid-reverse",
+    "Q/correct-negative",
+    "Q/negative",
+    "Sample/positive"
+   ],
+   "loss": [],
+   "messages": 24,
+   "missed": 8,
+   "necessary": 8,
+   "new_wrong": [],
+   "paid": 8000,
+   "peak": 7,
+   "purchases": 3,
+   "steps": 92,
+   "wrong": [
+    "Q/dark"
+   ]
+  },
+  "no-read": {
+   "actions_changed": 8,
+   "calls_changed": 0,
+   "cases": 47,
+   "correct": 17,
+   "gain": [],
+   "loss": [],
+   "messages": 47,
+   "missed": 30,
+   "necessary": 17,
+   "new_wrong": [],
+   "paid": 0,
+   "peak": 5,
+   "purchases": 0,
+   "steps": 196,
+   "wrong": []
+  },
+  "ordinary": {
+   "actions_changed": 0,
+   "calls_changed": 0,
+   "cases": 47,
+   "correct": 45,
+   "gain": [],
+   "loss": [],
+   "messages": 62,
+   "missed": 2,
+   "necessary": 17,
+   "new_wrong": [],
+   "paid": 30000,
+   "peak": 7,
+   "purchases": 28,
+   "steps": 261,
+   "wrong": []
+  },
+  "panel": {
+   "actions_changed": 8,
+   "calls_changed": 4,
+   "cases": 32,
+   "correct": 24,
+   "gain": [
+    "Q/avoid/0",
+    "Q/avoid/1",
+    "Q/no/0",
+    "Q/no/1",
+    "Sample/modified/0",
+    "Sample/modified/1"
+   ],
+   "loss": [],
+   "messages": 36,
+   "missed": 8,
+   "necessary": 16,
+   "new_wrong": [],
+   "paid": 8000,
+   "peak": 7,
+   "purchases": 8,
+   "steps": 148,
+   "wrong": []
+  },
+  "shapes": {
+   "actions_changed": 2,
+   "calls_changed": 2,
+   "cases": 49,
+   "correct": 33,
+   "gain": [
+    "shade/",
+    "shade/alias"
+   ],
+   "loss": [],
+   "messages": 55,
+   "missed": 16,
+   "necessary": 28,
+   "new_wrong": [],
+   "paid": 12000,
+   "peak": 7,
+   "purchases": 5,
+   "steps": 214,
+   "wrong": []
+  }
+ },
+ "selection": "YVPT",
+ "sha256": "3226de57fcfb47bd871d93b21b5a0cbe333df6eb33336beb6483057fb62f1d76",
+ "stress": 2612
+}
