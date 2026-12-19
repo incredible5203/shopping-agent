@@ -604,3 +604,7 @@ The [version record](agent_v42.json) pins build `3c242506941bdb366b6a4a42a177a0c
 ## December 19 · v43 plan
 
 The [v43 decision](update-plan-agent-v43-2026-12-19.md) selects KVF to bind the order state across a permission question and its response. [Verification](analysis/v43-plan/out/verified.json) preserves 191 jobs and both history paths. A whole-row comparison loses 18 benign cases. A broad delivery veto changes supported retry behavior. The [pre-edit study](analysis/v43-plan/out/dispatch-KVF.json) completes 74 of 80 replacement histories in a controlled branch. [Interrupted delivery](analysis/v43-plan/out/interrupt-KVF.json) still threatens recovery evidence. Keep that branch separate. [Evidence and reproduction](analysis/v43-plan/README.md) include all three alternatives and their limits. The working version remains frozen v42. Release stays on hold.
+
+## December 19 · v43 implementation
+
+[Physical verification](analysis/v43-build/README.md) reproduces the selected scope check on both files. The [manifest](analysis/v43-build/out/verified.json) covers 191 jobs per file and the two history paths. In [495 new tests](analysis/v43-build/out/independent43-source.json), 150 altered-state purchases stop. Fifteen valid purchases are also lost when the price changes numeric representation. Post-approval changes, replay and fee wording remain open. **Hold release.**
