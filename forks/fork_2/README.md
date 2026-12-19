@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 19, 2026.** [U51 implementation](build-log-agent-v50-Codex.md)
+matches the selected v50 trial. The [independent verification](analysis/v50-build/README.md)
+finds 120 fewer unauthorized charges in 672 controlled histories with all
+216 valid orders preserved. Six over-limit payments remain in 24 public
+approval histories. The registered v48 is unchanged.
+
 **December 19, 2026.** The [v49 failure analysis](analysis/v50-plan/review-agent-v49-Codex.md)
 and [v50 development decision](update-plan-agent-v50-Codex-2026-12-19.md)
 limit the next change to restoring price ceilings on already held requests
