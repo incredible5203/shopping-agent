@@ -43,8 +43,14 @@ def panel_digest(data):
 def panels(name,directory):
     raw=source(name)
     assert raw==approved()
+    # Older release drivers import unrelated modules with the same short names.
+    for mod in 'transfer scope store fresh challenge products focus pressure consent width harness'.split():
+        sys.modules.pop(mod,None)
+    sys.path[:0]=[str(S),str(Q)]
     with patch.object(sys,'argv',['panels',str(directory)]):
         import transfer,scope,store
+    assert Path(transfer.__file__)==S/'transfer.py' and Path(scope.__file__)==S/'scope.py'
+    assert Path(store.__file__)==Q/'store.py'
     wanted=panel_expected()
     with patch.object(store,'trial',lambda a:raw if a==FINAL else planning().trial(a)):
         with ProcessPoolExecutor(3) as pool:
