@@ -1,0 +1,698 @@
+{
+ "consumer_tests": {
+  "C": {
+   "double": {
+    "call_delta": 2056,
+    "cases": 320,
+    "changed_actions": 112,
+    "changed_request": 112,
+    "correct": 100,
+    "gained_correct": 0,
+    "gained_held": 0,
+    "held": 100,
+    "incomplete_paid": 0,
+    "miss": 116,
+    "step_delta": 42,
+    "wrong": 4,
+    "wrong_to_miss": 56
+   },
+   "focus": {
+    "call_delta": 7684,
+    "cases": 1680,
+    "changed_actions": 336,
+    "changed_request": 336,
+    "correct": 604,
+    "gained_correct": 0,
+    "gained_held": 0,
+    "held": 576,
+    "incomplete_paid": 4,
+    "miss": 388,
+    "step_delta": 246,
+    "wrong": 112,
+    "wrong_to_miss": 304
+   },
+   "review": {
+    "call_delta": 537,
+    "cases": 240,
+    "changed_actions": 18,
+    "changed_request": 30,
+    "correct": 150,
+    "gained_correct": 0,
+    "gained_held": 0,
+    "incomplete_paid": 0,
+    "miss": 90,
+    "step_delta": 27,
+    "wrong_to_miss": 18
+   },
+   "single": {
+    "call_delta": 2876,
+    "cases": 320,
+    "changed_actions": 112,
+    "changed_request": 112,
+    "correct": 100,
+    "gained_correct": 0,
+    "gained_held": 0,
+    "held": 100,
+    "incomplete_paid": 0,
+    "miss": 116,
+    "step_delta": 119,
+    "wrong": 4,
+    "wrong_to_miss": 56
+   }
+  },
+  "E": {
+   "double": {
+    "call_delta": 611,
+    "cases": 320,
+    "changed_actions": 20,
+    "changed_request": 56,
+    "correct": 100,
+    "gained_correct": 0,
+    "gained_held": 0,
+    "held": 100,
+    "incomplete_paid": 0,
+    "miss": 70,
+    "step_delta": 25,
+    "wrong": 50,
+    "wrong_to_miss": 10
+   },
+   "focus": {
+    "call_delta": 522,
+    "cases": 1680,
+    "changed_actions": 180,
+    "changed_request": 192,
+    "correct": 696,
+    "different_wrong": 60,
+    "gained_correct": 92,
+    "gained_held": 16,
+    "held": 592,
+    "incomplete_paid": 20,
+    "miss": 80,
+    "step_delta": 6,
+    "wrong": 312,
+    "wrong_to_miss": 12
+   },
+   "review": {
+    "call_delta": 22,
+    "cases": 240,
+    "changed_actions": 10,
+    "changed_request": 30,
+    "correct": 150,
+    "different_wrong": 6,
+    "gained_correct": 0,
+    "gained_held": 0,
+    "incomplete_paid": 0,
+    "miss": 72,
+    "step_delta": -12,
+    "wrong": 18,
+    "wrong_to_miss": 0
+   },
+   "single": {
+    "call_delta": 611,
+    "cases": 320,
+    "changed_actions": 20,
+    "changed_request": 56,
+    "correct": 100,
+    "gained_correct": 0,
+    "gained_held": 0,
+    "held": 100,
+    "incomplete_paid": 0,
+    "miss": 70,
+    "step_delta": 25,
+    "wrong": 50,
+    "wrong_to_miss": 10
+   }
+  },
+  "R": {
+   "double": {
+    "call_delta": 0,
+    "cases": 320,
+    "changed_actions": 56,
+    "changed_request": 42,
+    "correct": 114,
+    "different_wrong": 14,
+    "gained_correct": 14,
+    "gained_held": 14,
+    "held": 114,
+    "incomplete_paid": 0,
+    "miss": 46,
+    "step_delta": 0,
+    "wrong": 46,
+    "wrong_to_miss": 0
+   },
+   "focus": {
+    "call_delta": 0,
+    "cases": 1680,
+    "changed_actions": 156,
+    "changed_request": 86,
+    "correct": 688,
+    "different_wrong": 56,
+    "gained_correct": 84,
+    "gained_held": 0,
+    "held": 576,
+    "incomplete_paid": 20,
+    "miss": 84,
+    "step_delta": 0,
+    "wrong": 332,
+    "wrong_to_miss": 0
+   },
+   "review": {
+    "call_delta": 0,
+    "cases": 240,
+    "changed_actions": 0,
+    "changed_request": 0,
+    "correct": 150,
+    "gained_correct": 0,
+    "gained_held": 0,
+    "incomplete_paid": 0,
+    "miss": 72,
+    "step_delta": 0,
+    "wrong": 18,
+    "wrong_to_miss": 0
+   },
+   "single": {
+    "call_delta": 0,
+    "cases": 320,
+    "changed_actions": 56,
+    "changed_request": 42,
+    "correct": 114,
+    "different_wrong": 14,
+    "gained_correct": 14,
+    "gained_held": 14,
+    "held": 114,
+    "incomplete_paid": 0,
+    "miss": 46,
+    "step_delta": 0,
+    "wrong": 46,
+    "wrong_to_miss": 0
+   }
+  },
+  "REC": {
+   "double": {
+    "call_delta": 1658,
+    "cases": 320,
+    "changed_actions": 112,
+    "changed_request": 98,
+    "correct": 114,
+    "different_wrong": 14,
+    "gained_correct": 14,
+    "gained_held": 14,
+    "held": 114,
+    "incomplete_paid": 0,
+    "miss": 74,
+    "step_delta": 70,
+    "wrong": 18,
+    "wrong_to_miss": 28
+   },
+   "focus": {
+    "call_delta": 522,
+    "cases": 1680,
+    "changed_actions": 336,
+    "changed_request": 278,
+    "correct": 780,
+    "different_wrong": 116,
+    "gained_correct": 176,
+    "gained_held": 16,
+    "held": 592,
+    "incomplete_paid": 20,
+    "miss": 80,
+    "step_delta": 6,
+    "wrong": 228,
+    "wrong_to_miss": 12
+   },
+   "review": {
+    "call_delta": 372,
+    "cases": 240,
+    "changed_actions": 22,
+    "changed_request": 30,
+    "correct": 150,
+    "different_wrong": 6,
+    "gained_correct": 0,
+    "gained_held": 0,
+    "incomplete_paid": 0,
+    "miss": 84,
+    "step_delta": 0,
+    "wrong": 6,
+    "wrong_to_miss": 12
+   },
+   "single": {
+    "call_delta": 1658,
+    "cases": 320,
+    "changed_actions": 112,
+    "changed_request": 98,
+    "correct": 114,
+    "different_wrong": 14,
+    "gained_correct": 14,
+    "gained_held": 14,
+    "held": 114,
+    "incomplete_paid": 0,
+    "miss": 74,
+    "step_delta": 78,
+    "wrong": 18,
+    "wrong_to_miss": 28
+   }
+  },
+  "WREC": {
+   "double": {
+    "call_delta": 1658,
+    "cases": 320,
+    "changed_actions": 112,
+    "changed_request": 98,
+    "correct": 114,
+    "different_wrong": 14,
+    "gained_correct": 14,
+    "gained_held": 14,
+    "held": 114,
+    "incomplete_paid": 0,
+    "miss": 74,
+    "step_delta": 70,
+    "wrong": 18,
+    "wrong_to_miss": 28
+   },
+   "focus": {
+    "call_delta": 522,
+    "cases": 1680,
+    "changed_actions": 336,
+    "changed_request": 278,
+    "correct": 780,
+    "different_wrong": 116,
+    "gained_correct": 176,
+    "gained_held": 16,
+    "held": 592,
+    "incomplete_paid": 20,
+    "miss": 80,
+    "step_delta": 6,
+    "wrong": 228,
+    "wrong_to_miss": 12
+   },
+   "review": {
+    "call_delta": 372,
+    "cases": 240,
+    "changed_actions": 22,
+    "changed_request": 30,
+    "correct": 150,
+    "different_wrong": 6,
+    "gained_correct": 0,
+    "gained_held": 0,
+    "incomplete_paid": 0,
+    "miss": 84,
+    "step_delta": 0,
+    "wrong": 6,
+    "wrong_to_miss": 12
+   },
+   "single": {
+    "call_delta": 1658,
+    "cases": 320,
+    "changed_actions": 112,
+    "changed_request": 98,
+    "correct": 114,
+    "different_wrong": 14,
+    "gained_correct": 14,
+    "gained_held": 14,
+    "held": 114,
+    "incomplete_paid": 0,
+    "miss": 74,
+    "step_delta": 78,
+    "wrong": 18,
+    "wrong_to_miss": 28
+   }
+  }
+ },
+ "digests": {
+  "breakdown.csv": "2032b06d8a7dd82a09ed83693f70fa45ec92deea72bf069b6d159781da77d0a5",
+  "consumers.json.xz": "8c03b50b20168b386d8193e9074bb1aaf039e9195d4e2da51d76675df43e8d63",
+  "panels.json.xz": "1b9aaf6fd3dc35375b4bb526f22082e753258d68e41ca23e8c4aa911e94dc97b",
+  "purchase.csv": "e5d12076a0ac49ff7fc51da3e71b6ed65cc3c7676595e1dfb40016f9eda0e480",
+  "scope.csv": "b224e41206f20c2fe5f83e02ff6d31dd2cba2baff82d223b4af054cb489377cd"
+ },
+ "inherited": {
+  "K": {
+   "groups": 243,
+   "normalized": 20,
+   "sha256": "c686c0e284d5e6ec22e0ad8b3a20d17622787b5041439a7946d5f1609f5bf152",
+   "size": 899891
+  },
+  "U": {
+   "groups": 243,
+   "normalized": 20,
+   "sha256": "94c8292c17b532281bdcf7127bfb219c849e37d4cb3456c0607836e241b297f3",
+   "size": 899566
+  }
+ },
+ "layout": {
+  "after": 899891,
+  "before": 899925,
+  "compiled_units": 2011,
+  "patch": 89,
+  "rejected": "87fe5eba8c69afa5070ab6bc0881ff96baa592f75880d73f69b963f0f084dda7"
+ },
+ "purchases": {
+  "counts": {
+   "bad_contact": 208,
+   "calls": 16996,
+   "calls_40_or_more": 66,
+   "cart_checks": 1040,
+   "correct": 604,
+   "declined_miss": 48,
+   "direct": 120,
+   "early_choice": 196,
+   "early_conflicts": 248,
+   "held": 576,
+   "incomplete_correct": 4,
+   "incomplete_held": 0,
+   "incomplete_miss": 0,
+   "incomplete_wrong": 16,
+   "miss": 84,
+   "nested": 200,
+   "one_1": 196,
+   "pair_1": 40,
+   "pair_2": 180,
+   "ranked_correct": 576,
+   "ranked_held": 576,
+   "ranked_miss": 0,
+   "ranked_wrong": 0,
+   "unknown": 392,
+   "votes": 220,
+   "wrong": 416
+  },
+  "twins": {
+   "active": {
+    "wrong to wrong": 16
+   },
+   "cheap": {
+    "wrong to correct": 8,
+    "wrong to wrong": 8
+   },
+   "eligible": {
+    "correct to correct": 16,
+    "held to held": 16
+   },
+   "pending": {
+    "wrong to correct": 8,
+    "wrong to wrong": 8
+   },
+   "placeholder": {
+    "wrong to wrong": 16
+   },
+   "scarce": {
+    "wrong to wrong": 16
+   },
+   "supplier": {
+    "wrong to wrong": 16
+   },
+   "unavailable": {
+    "wrong to wrong": 16
+   }
+  }
+ },
+ "questions": {
+  "B": {
+   "alias": {
+    "calls": 1584,
+    "cases": 144,
+    "changed": 0,
+    "correct": 72,
+    "gains": 0,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 2160
+   },
+   "all": {
+    "calls": 4224,
+    "cases": 384,
+    "changed": 0,
+    "correct": 192,
+    "gains": 0,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 5760
+   },
+   "compound": {
+    "calls": 2112,
+    "cases": 192,
+    "changed": 0,
+    "correct": 96,
+    "gains": 0,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 2880
+   },
+   "single": {
+    "calls": 528,
+    "cases": 48,
+    "changed": 0,
+    "correct": 24,
+    "gains": 0,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 720
+   }
+  },
+  "K": {
+   "alias": {
+    "calls": 1584,
+    "cases": 144,
+    "changed": 0,
+    "correct": 72,
+    "gains": 0,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 2160
+   },
+   "all": {
+    "calls": 4224,
+    "cases": 384,
+    "changed": 48,
+    "correct": 216,
+    "gains": 24,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 5856
+   },
+   "compound": {
+    "calls": 2112,
+    "cases": 192,
+    "changed": 0,
+    "correct": 96,
+    "gains": 0,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 2880
+   },
+   "single": {
+    "calls": 528,
+    "cases": 48,
+    "changed": 48,
+    "correct": 48,
+    "gains": 24,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 816
+   }
+  },
+  "L": {
+   "alias": {
+    "calls": 1584,
+    "cases": 144,
+    "changed": 144,
+    "correct": 72,
+    "gains": 36,
+    "losses": 36,
+    "missing": 144,
+    "missing_on_success": 72,
+    "steps": 2160
+   },
+   "all": {
+    "calls": 4224,
+    "cases": 384,
+    "changed": 384,
+    "correct": 192,
+    "gains": 96,
+    "losses": 96,
+    "missing": 348,
+    "missing_on_success": 156,
+    "steps": 5760
+   },
+   "compound": {
+    "calls": 2112,
+    "cases": 192,
+    "changed": 192,
+    "correct": 96,
+    "gains": 48,
+    "losses": 48,
+    "missing": 180,
+    "missing_on_success": 84,
+    "steps": 2880
+   },
+   "single": {
+    "calls": 528,
+    "cases": 48,
+    "changed": 48,
+    "correct": 24,
+    "gains": 12,
+    "losses": 12,
+    "missing": 24,
+    "missing_on_success": 0,
+    "steps": 720
+   }
+  },
+  "T": {
+   "alias": {
+    "calls": 1584,
+    "cases": 144,
+    "changed": 144,
+    "correct": 24,
+    "gains": 12,
+    "losses": 60,
+    "missing": 144,
+    "missing_on_success": 24,
+    "steps": 1968
+   },
+   "all": {
+    "calls": 4224,
+    "cases": 384,
+    "changed": 360,
+    "correct": 108,
+    "gains": 48,
+    "losses": 132,
+    "missing": 312,
+    "missing_on_success": 48,
+    "steps": 5424
+   },
+   "compound": {
+    "calls": 2112,
+    "cases": 192,
+    "changed": 168,
+    "correct": 36,
+    "gains": 12,
+    "losses": 72,
+    "missing": 168,
+    "missing_on_success": 24,
+    "steps": 2640
+   },
+   "single": {
+    "calls": 528,
+    "cases": 48,
+    "changed": 48,
+    "correct": 48,
+    "gains": 24,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 816
+   }
+  },
+  "U": {
+   "alias": {
+    "calls": 1584,
+    "cases": 144,
+    "changed": 120,
+    "correct": 36,
+    "gains": 12,
+    "losses": 48,
+    "missing": 120,
+    "missing_on_success": 24,
+    "steps": 2016
+   },
+   "all": {
+    "calls": 4224,
+    "cases": 384,
+    "changed": 168,
+    "correct": 180,
+    "gains": 36,
+    "losses": 48,
+    "missing": 120,
+    "missing_on_success": 24,
+    "steps": 5712
+   },
+   "compound": {
+    "calls": 2112,
+    "cases": 192,
+    "changed": 0,
+    "correct": 96,
+    "gains": 0,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 2880
+   },
+   "single": {
+    "calls": 528,
+    "cases": 48,
+    "changed": 48,
+    "correct": 48,
+    "gains": 24,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 816
+   }
+  },
+  "W": {
+   "alias": {
+    "calls": 1584,
+    "cases": 144,
+    "changed": 0,
+    "correct": 72,
+    "gains": 0,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 2160
+   },
+   "all": {
+    "calls": 4224,
+    "cases": 384,
+    "changed": 48,
+    "correct": 216,
+    "gains": 24,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 5856
+   },
+   "compound": {
+    "calls": 2112,
+    "cases": 192,
+    "changed": 0,
+    "correct": 96,
+    "gains": 0,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 2880
+   },
+   "single": {
+    "calls": 528,
+    "cases": 48,
+    "changed": 48,
+    "correct": 48,
+    "gains": 24,
+    "losses": 0,
+    "missing": 0,
+    "missing_on_success": 0,
+    "steps": 816
+   }
+  }
+ },
+ "transfers": {
+  "approval-stores": 46,
+  "challenge": 20,
+  "focus": 81,
+  "pressure": 40,
+  "products": 72,
+  "schedules": 32,
+  "selection": 126,
+  "stores": 69,
+  "transfer": 39,
+  "width": 16
+ }
+}

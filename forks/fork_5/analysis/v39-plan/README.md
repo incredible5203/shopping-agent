@@ -4,6 +4,8 @@
 
 This directory contains an offline decision study. The release remains v38. Source variants live only in memory or a disposable directory. No wallet access, provider calls, submission or live checkout. `agent_v38.py`, `agent.py` and `dist/agent.py` are byte-identical to the frozen control. The historical v14 control is pinned separately. Other lines' code and downloaded reference agents were never executed.
 
+**[Follow-up decision](after-v38/README.md)** supersedes the original T selection. The new [question cases](after-v38/scope.csv) and [purchase traces](after-v38/purchase.csv) distinguish a safe fallback from a dropped second instruction. Only K is selected for implementation. Run `python3 -IB forks/fork_5/analysis/v39-plan/after-v38/verify.py` in addition to the checks below.
+
 ## Read the evidence
 
 | Question | Records and limits |
@@ -26,7 +28,8 @@ This directory contains an offline decision study. The release remains v38. Sour
 | Q, A | Extend the quoted question with a direct grant, extend the grant on a short question |
 | QA | Combine those local receipt checks |
 | P | Pick the shopper's named field in a single-contact request, with an overly broad exclusion of “without” |
-| **T** | Keep the contact-specific exclusion. Only this behavioral change was selected. |
+| T | The initial recommendation. Rejected after omitted questions and lost successes on compound requests. |
+| U, W, **K** | [Further trials](after-v38/bounded.py). U checks literal labels. W also checks surrounding instructions. K preserves W behavior and fits the historical comparison. |
 | Other uppercase combinations | Apply all named transformations. The bypass and nine-change diagnostic are Claude's disposable ablations. The suffix-only control applies the two broad approval patches. |
 
 Each store trial starts a fresh simulator session with a scripted model and a simulated clock. The model can see the synthetic answer key. A degraded script can still obtain information from a visible reply, and the script may count the answer as disclosed even when HEAR drops it. A changed question is answered afresh. Model requests are regenerated. The displayed monetary charges estimate inference from simulated token counts. `amount` records the simulated basket charge separately. `actions` is a truncated hash of the ordered tool and argument sequence. Grade, items, event, contact, budget, limit and wrong-purchase checks are independent of that digest. The schedules compare recorded outcomes and action digests with fresh modules. Similar or repeated panels must not be added together as an independent sample.

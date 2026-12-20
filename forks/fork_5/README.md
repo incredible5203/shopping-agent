@@ -4,7 +4,9 @@
 
 **[V39 decision after the interrupted Claude review](update-plan-agent-v39-Codex-2026-12-20.md)** · [Study and reproduction](analysis/v39-plan/README.md) · [Competition](analysis/v39-plan/competition.csv) · [2,998 replies](analysis/v39-plan/dialogue.csv) · [Dependency map](analysis/v39-plan/related.csv) · [Paired checks](analysis/v39-plan/summary.json)
 
-The next implementation is limited to the shopper's explicitly named field when one contact is available. The trial retained all eight original successes in 16 question-order cases and recovered eight. On 72 new product variations it went from 36 to 60. The review's original terminal descriptions still block all 23 good-model cases. Broader finish and approval changes enabled wrong orders or missed duties and are excluded. V38 remains frozen.
+**[Revised scope after the v38 replay](analysis/v39-plan/after-v38/README.md)** · [1,680 purchase traces](analysis/v39-plan/after-v38/purchase.csv) · [Compound questions](analysis/v39-plan/after-v38/scope.csv) · [Controls and counts](analysis/v39-plan/after-v38/summary.json)
+
+Only the bounded K question trial is selected for the next implementation. The earlier T rule lost 132 successes in 384 additional variations. K retained all 192 previous successes, gained 24 and preserved all 336 compound, corrective and paraphrased cases exactly. The 23 constructed tasks remain blocked by terminal recognition. All 416 wrong payments in the earlier purchase panel entered checkout with an incompatible edit. Broader comparison, approval and finish changes remain excluded. V38 is frozen.
 
 **[V38 decision after the v37 freeze](update-plan-agent-v38-Codex-2026-12-20.md)** · [Tests and limits](analysis/v38-plan/README.md) · [124 related entries](analysis/v38-plan/related.csv) · [Changed method](analysis/v38-plan/methods.csv) · [18,362 paired rows](analysis/v38-plan/coverage.csv) · [26,410 alternative comparisons](analysis/v38-plan/arms.csv) · [1,680 focused cases](analysis/v38-plan/decisions.csv) · [4,240 extra comparisons](analysis/v38-plan/contrast.csv) · [Residuals](analysis/v38-plan/residuals.csv) · [Decision and hashes](analysis/v38-plan/summary.json)
 
