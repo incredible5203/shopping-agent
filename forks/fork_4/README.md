@@ -72,8 +72,9 @@
 | [v55](agent_v55.py) · 2026-12-20 | `404ddaf224347e2b9da3c6ab52f5455ec0cbab07` · Validate recovery cart receipts before updating local lines and approval | 899,969 · `08cadfbfefd6c5798fa8c40c1b4dfd81e9c2478950ae17de92a7c3108dccf7df` | [Gate](dist/gate-v55.json) · [verification](analysis/v55-build/out/verified.json) · [build](analysis/v55-build/README.md) · [record](agent_v55.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v56](agent_v56.py) · 2026-12-20 | `3be35015cffd9ce4bd3d7b4753d95e75861b2fec` · Share seven receipt checks while preserving field access order | 899,379 · `dca03ace143af28beeebb90247693fc408fddce61879e445ec615c40cf496b67` | [Gate](dist/gate-v56.json) · [verification](analysis/v56-build/out/verified.json) · [build](analysis/v56-build/README.md) · [record](agent_v56.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v57](agent_v57.py) · 2026-12-20 | `b5844e3ce6248f0d0cff0a1c505a1d5a3551df0d` · Stop prohibited follow-up calls on verified current payment replies | 899,892 · `e909ab4ddad64d07815e36b8f8a77dd3ced845a6ac191feaa4428d9ce34f191e` | [Gate](dist/gate-v57.json) · [verification](analysis/v57-build/out/verified.json) · [build](analysis/v57-build/README.md) · [record](agent_v57.json) | **Frozen. Hold release.** No paid evaluation or submission. |
+| [v58](agent_v58.py) · 2026-12-20 | `82425297784d645b20e689962b3b423ca7f1bbf0` · Stop follow-up calls on explicit positive operation fees | 899,804 · `b09c340ca74e2b73d45acb773cd4c84caeb7fce3f2a37557530a861693234cad` | [Gate](dist/gate-v58.json) · [verification](analysis/v58-build/out/verified.json) · [build](analysis/v58-build/README.md) · [record](agent_v58.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 
-The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v57. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
+The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v58. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
 
 The internal limit is strictly below 900,000 bytes. The exact v0 copy needed at least 853 bytes removed. Its source and prompt comparisons both returned 1.0 against Hero. The builder's diagnostic similarity flag grants no originality clearance.
 
@@ -857,3 +858,9 @@ Select F for local implementation. A verified delivery warning with a positive c
 [Implementation and controlled comparisons](analysis/v58-build/README.md) · [Reproduction](analysis/v58-build/replay.md) · [Verified manifest](analysis/v58-build/out/verified.json)
 
 F preserves all 703 integrated and 578 direct histories. In 504 additional supported-name cases, it prevents 16 fee-bearing fourth calls and leaves those 16 mock outcomes unresolved. All 504 unfamiliar-name cases still match v57. The [role controls](analysis/v58-build/out/roles58-source.json) isolate the remaining restriction to the existing single-sale recognition path. Approved orders and cancellations in the 36 new basket checks are unchanged. No paid run, registration or submission.
+
+## December 20 · v58 freeze
+
+The [version record](agent_v58.json) pins build `82425297784d645b20e689962b3b423ca7f1bbf0`. The [second local comparison](dist/gate-v58.json) passed against 486 peers. SHA-256 `b09c340ca74e2b73d45acb773cd4c84caeb7fce3f2a37557530a861693234cad` matches the source, distribution and archive. The freeze preserves the submission hold. No new paid or live result is claimed.
+
+The verified fork_4 build was committed as `0557b7c07e76568a1b2d97960c13996bf6259adc`. The shared builder records the repository revision at freeze time. The intervening commit affected only fork_2. The fork_4 trees at the two revisions are identical.
