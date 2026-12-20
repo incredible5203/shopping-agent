@@ -2,6 +2,10 @@
 
 **Frozen at [v41](agent_v41.py) on 2026-12-20.** [Record](agent_v41.json) · [Verification](analysis/v41/README.md) · No paid evaluation or submission for v41. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V42 decision after freezing v41](update-plan-agent-v42-Codex-2026-12-20.md)** · [Protocols and data](analysis/v42-plan/README.md) · [Function map](analysis/v42-plan/related.csv) · [Comparisons](analysis/v42-plan/totals.csv) · [Wrong orders](analysis/v42-plan/conflicts.csv)
+
+Only G is selected for later implementation. It recovers a clearly stated product value after an already delivered follow-up and an empty reading. The stored-condition test improves from 79 to 85 of 276 without a new contact. Broader retry wording lost 18 correct purchases under conflicting interpretations. None of the 68 archived disclosures immediately following a recognizable split and first-topic retry matched G's sentence shape. The 416 hard-order errors remain. V41 stays frozen.
+
 **[V41 decision after freezing v40](update-plan-agent-v41-Codex-2026-12-20.md)** · [Protocols and data](analysis/v41-plan/README.md) · [Function map](analysis/v41-plan/related.csv) · [Nine worlds](analysis/v41-plan/worlds.csv) · [Two-contact trials](analysis/v41-plan/comparisons.csv) · [Parsed facts](analysis/v41-plan/reader.csv) · [Alternative opening questions](analysis/v41-plan/opening.csv) · [Payment paths](analysis/v41-plan/payment-paths.csv) · [Decision and hashes](analysis/v41-plan/summary.json)
 
 V41 implements the bounded follow-up in trial Y. An eligible request to ask one thing at a time can restore a single follow-up after the reader misses it. A delivered message with no covered duty keeps that option open. The selector using stored facts reached 79/276 from 36/276 with no lost success and 49 additional contacts. Six remained wrong when both readings failed. Across 468 controls, asking one field immediately gained 84 but lost 12 successes. Y preserves the first question and payment logic. All 416 wrong purchases on the separate hard panel remain.
