@@ -2,6 +2,10 @@
 
 **Frozen at [v43](agent_v43.py) on 2026-12-20.** [Record](agent_v43.json) · [Verification](analysis/v43/README.md) · No paid evaluation or submission for v43. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V44 decision after freezing v43](update-plan-agent-v44-Codex-2026-12-20.md)** · [Protocols](analysis/v44-plan/README.md) · [Function map](analysis/v44-plan/related.csv) · [Trials](analysis/v44-plan/totals.csv) · [Hidden preferences](analysis/v44-plan/twins.csv) · [Replayed differences](analysis/v44-plan/changes.csv)
+
+QLRS is selected for later implementation. It separates a ban on questions from a ban on all contact and holds an order when a required property is still missing. On 488 simulated cases, follow-ups after the eight recognized stops fall from 212 to zero, and purchases missing a recognized prerequisite fall from 120 to zero. Raw target hits fall from 200 to 130. All 70 lost hits depended on a prohibited question. The 48 stored or already suitable controls retain their purchases. No selected stop pattern matches the 2,998 archived replies. V43 remains frozen.
+
 **[V43 decision after freezing v42](update-plan-agent-v43-Codex-2026-12-20.md)** · [Protocols](analysis/v43-plan/README.md) · [Function map](analysis/v43-plan/related.csv) · [Comparison](analysis/v43-plan/totals.csv) · [Outstanding questions](analysis/v43-plan/unresolved.csv) · [Withdrawal trials](analysis/v43-plan/withdrawal.csv) · [Paired purchase risks](analysis/v43-plan/pairs.csv)
 
 V43 implements TRVJ. It recovers one explicitly named condition from an answer to a two-field question while preserving an existing follow-up about a different unresolved property. In offline tests it reaches 103/276 from 85/276, 200/300 from 95/300 on fresh products and 120/144 from 24/144 on firm wording. It recovers none of the 68 archived disclosures following a recognizable split and first-topic retry. The 173 missing disclosures, later contact withdrawals and 416 wrong purchases on a separate hard panel still need work.

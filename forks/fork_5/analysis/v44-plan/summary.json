@@ -1,0 +1,211 @@
+{
+ "build": "61aa96a4a7a04b55f2aa767417880a7dd6e18b15",
+ "comparisons": {
+  "arms": 16,
+  "decisions": 1646,
+  "selected": {
+   "after": 0,
+   "arm": "QLRS",
+   "axis": "all",
+   "base": 200,
+   "before": 212,
+   "blocked": 144,
+   "calls": -574,
+   "changed": 228,
+   "changed_actions": 228,
+   "contacts": -212,
+   "controls_changed": 0,
+   "gained": 0,
+   "lost": 70,
+   "lost_after_stop": 70,
+   "max_calls": 13,
+   "max_contacts": 2,
+   "max_micro": 15840,
+   "max_steps": 18,
+   "micro": -1091180,
+   "missing_bought": 0,
+   "n": 488,
+   "new_wrong": 18,
+   "open": 0,
+   "removed": 68,
+   "steps": -1288,
+   "stops": 228,
+   "target": 130,
+   "value": "all",
+   "wrong": 166
+  },
+  "visits": 80
+ },
+ "control": "07b5236888e329824aa44dbf35a8d1e48a92f02e146497871f7448c3a3579c5b",
+ "freeze": "f4dd05b8bfeb401feaebea128ea93f2089773fdf",
+ "inputs": {
+  "analysis/v44-plan/basket.csv": "10a2b04ba211d13172b42a89e0a7202e275e441c68b68f262d2232c70817f83d",
+  "analysis/v44-plan/changes.csv": "bd66dc1c5fdbb661f9c6c54a693b8f7ecc99cfeeb112c9f420493cebccdca5aa",
+  "analysis/v44-plan/confirm44.py": "24cb247fefc5f69830f4a87582f84884beb68182b14830c3b36d1e27bbf06d68",
+  "analysis/v44-plan/decisions.csv": "8cfd2626ad31602879785bff6398f15a710847ae6737fbc7d903970fe426eadf",
+  "analysis/v44-plan/delta-paths25.json.xz": "d803ca32382c328106a8a77f4fd3f195a06bea058bbdc085450a9c92315b38f8",
+  "analysis/v44-plan/delta-paths26.json.xz": "b90e7ea3aacff988708ab0bc19cc9ee42389b02da3f45cad6c327c9007933f98",
+  "analysis/v44-plan/dependencies.json.xz": "cf61cf8f10436a337bf9aa0e877e153d439c7c1e78ed77f69cd0ef05622cb521",
+  "analysis/v44-plan/fields.json.xz": "d1883a7df47d4acafdcd5e4448afb16564c96472ca430438dfe7f07e674f8945",
+  "analysis/v44-plan/fields44.py": "14279f32f628eb7baebd718f0776d12d841eef4fc01cb6ae7f35450e5afbc934",
+  "analysis/v44-plan/formats.csv": "4654817d40e7bd04d2cbb5a17a96c1052dd72884d39868ffda3cfc7dc5759389",
+  "analysis/v44-plan/inherited-QLRS.json": "ed80836df61f8c69b77187deb4cbe125b46465e363d0798a20e3a2ec6a6776cf",
+  "analysis/v44-plan/legacy44.py": "025a6f96a4d52c0ac1c4ff02d59745a2ee83e240db9b44670aea89d373312490",
+  "analysis/v44-plan/locations44.py": "1a595dbf3503da8f412b8f214c8d8102c1d4dbeec02e705caa650ddfed538f51",
+  "analysis/v44-plan/map44.py": "5d20509e390dc84c75cdb45f903b57f23aaa946b00613d24902210f9d31065b9",
+  "analysis/v44-plan/orders.json.xz": "8f7d41e74a4c5d0cec521653c463f977226b2f41886f93f984918c243911fa27",
+  "analysis/v44-plan/orders44.py": "494e4f7b94a1b0b96a97e0e072a94c2af3ac79cb77435f0138b39a76ef7fe208",
+  "analysis/v44-plan/other-QLRS.json.xz": "166c6168b9c41f0e0bd0e1dbb23fc5281d6951d8fd199d5bdfa53084ed1ddef8",
+  "analysis/v44-plan/probe.csv": "21ff610dbf9f82cdaa05b858bc083572252be2d7739a7f2ec6d8cbac8b784fdd",
+  "analysis/v44-plan/probe.json.xz": "557b679b0e8f97cab2117d494caa9c088bc571f426bd1948159dff4226a7742f",
+  "analysis/v44-plan/prompts.csv": "c200b7196aaf8da9869da891549a57f76330a9cf23c3d572a8a8ec3f9d2fa732",
+  "analysis/v44-plan/related.csv": "8d59b872ceb0be7358166b926272a45e85fe4c49999cfb41af6ca4d12822155b",
+  "analysis/v44-plan/repeat44.py": "7298e01c30d338c5033e2f9f759681f2f9e06c7e864ebde7926644df28e0b182",
+  "analysis/v44-plan/repeated.csv": "2d8a753b8979cb890c5b479af437733ee7c9304ee1b958cf055143dc9f9ab14a",
+  "analysis/v44-plan/replay.csv": "b7477eade29533773d3d2bca17994180b57e26d469f6f7661ebe4cb78e6ac81d",
+  "analysis/v44-plan/replay44.py": "4db88fc627c9a90205732b978965c744f7f63add24ca4526a934c6f531996b89",
+  "analysis/v44-plan/residual.csv": "038886dc604f2fe0b9f9c98d384eb21635fcdbeba5efbd154e7c6a5c94a134f9",
+  "analysis/v44-plan/signals.csv": "cbd14d29644c1c68a713b4c7ef0b1e63ed501075d832fcd173984c169081fd65",
+  "analysis/v44-plan/sizes.json": "8a9775d270fe5b06f9371e4b42eef8c058de7b02166062ff077175a4e52ce350",
+  "analysis/v44-plan/totals.csv": "8799740b1801ca369b5b8d7434912691f2801607079e602ba1af086e3a918d76",
+  "analysis/v44-plan/trial44.py": "8ce1e2b726e7c2b5e8308fda414708b1deb2fe5c8e90938b5688ab9b4c530312",
+  "analysis/v44-plan/twins.csv": "9630fd9066e518107b8b426bf433928d26e9eba984d4f8db28e9d269c9248aed",
+  "analysis/v44-plan/twins.json.xz": "a8c7e1b53f7715533c1d3cccc87c464ce08da150967d21734a2f0cbb8f1488fd",
+  "analysis/v44-plan/twins44.py": "6df77fa5551b275415ffe681ed18cd47a41ef37d2187136b7ab8a2ab19d34939",
+  "analysis/v44-plan/verify44.py": "4daa7291d89d5706912f76a70be75b82dcf418ebabdf61e719c784dd632b90e9",
+  "analysis/v44-plan/visible.csv": "050eb183ab1375ce08cb44a9d4aa390ad13db06980d795c1ab67ea9cac3e4343",
+  "analysis/v44-plan/visible44.py": "5ff3509b978ec5675e021135c4122ce2eb4ccb489c90aaa305848b22a3352da9",
+  "analysis/v44-plan/visits.json": "fb05836f2660c30b553ecb71eefa601bb5d880de380d4dde0d3378291f171716",
+  "analysis/v44-plan/worlds.csv": "6beacb45c9c69878f1ff0d51ea2b38115b5f6ccb513282fbb93e47aa98733c94"
+ },
+ "mapping": {
+  "entries": 427,
+  "fields": 532,
+  "functions": 1138,
+  "methods": 245
+ },
+ "messages": {
+  "duties": 384,
+  "held": 45,
+  "permitted": 16,
+  "states": 512
+ },
+ "other": {
+  "affected": [
+   {
+    "base": 16,
+    "changed": 24,
+    "group": "new/stop",
+    "identical": 72,
+    "lost": 6,
+    "n": 96,
+    "orders_after_stop": 0,
+    "removed": 24,
+    "target": 10,
+    "won": 0
+   },
+   {
+    "base": 103,
+    "changed": 12,
+    "group": "parsed",
+    "identical": 264,
+    "lost": 3,
+    "n": 276,
+    "orders_after_stop": 0,
+    "removed": 6,
+    "target": 100,
+    "won": 0
+   },
+   {
+    "base": 323,
+    "changed": 18,
+    "group": "turns",
+    "identical": 652,
+    "lost": 6,
+    "n": 670,
+    "orders_after_stop": 0,
+    "removed": 12,
+    "target": 317,
+    "won": 0
+   }
+  ],
+  "changed": 54,
+  "groups": 48,
+  "identical": 11907
+ },
+ "prior": {
+  "comparison": {
+   "bytes": 899038,
+   "changed": [
+    "Ending.finish",
+    "Loom.turn_open",
+    "Request._state",
+    "Runtime.act",
+    "Runtime.dispatch_issue",
+    "Runtime.note_seen"
+   ],
+   "control": {
+    "build": "61aa96a4a7a04b55f2aa767417880a7dd6e18b15",
+    "bytes": 898095,
+    "sha256": "07b5236888e329824aa44dbf35a8d1e48a92f02e146497871f7448c3a3579c5b"
+   },
+   "inventory": "7bb092d9d572eee1a465165eb96ea3cbd9d8ba6bbcc45332db83ded2c5c89f0c",
+   "new_matches": {},
+   "peers": 534,
+   "reachable": 1138,
+   "sha256": "c5fa490a9e9e6ca5d97a281d9ebed4276aa4baa517087b6c7613c6fdcf15958f",
+   "trial": "QLRS"
+  },
+  "groups": 243,
+  "history": {
+   "decisions": 1079,
+   "groups": 32,
+   "matched": 7,
+   "predicates": 64,
+   "strict_failures": [
+    "earlier",
+    "edges",
+    "panel"
+   ]
+  },
+  "identical": 219,
+  "line_checks": {
+   "paths25": {
+    "Runtime.act": 12,
+    "Runtime.dispatch_issue": 11
+   },
+   "paths26": {
+    "Runtime.act": 12,
+    "Runtime.dispatch_issue": 11
+   }
+  },
+  "normalized": 22
+ },
+ "probe": 224,
+ "purchases": {
+  "axis": "all",
+  "correct": 604,
+  "held": 576,
+  "incomplete_correct": 4,
+  "incomplete_wrong": 16,
+  "miss": 84,
+  "n": 1680,
+  "value": "all",
+  "wrong": 416,
+  "wrong_contact": 208,
+  "wrong_early_conflict": 248,
+  "wrong_edit": 416,
+  "wrong_late": 416,
+  "wrong_unknown": 392
+ },
+ "selected": "QLRS",
+ "sha256": "c5fa490a9e9e6ca5d97a281d9ebed4276aa4baa517087b6c7613c6fdcf15958f",
+ "visible": {
+  "after": 317,
+  "disclosure": 68,
+  "mentions": 726,
+  "replies": 2998,
+  "split": 516,
+  "stop": 0
+ }
+}
