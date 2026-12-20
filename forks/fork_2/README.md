@@ -10,9 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** [U78 implements v77](build-log-agent-v77-Codex.md).
+The [independent tests](analysis/v77-build/README.md) reject the first proposal and verify the narrower payment restriction.
+Outstanding payment and cart authorization errors still block release.
+
 **December 20, 2026.** The [v77 decision](update-plan-agent-v77-Codex-2026-12-20.md) distinguishes a buyer's answer from permission to pay.
 The [v76 analysis](analysis/v77-plan/review-agent-v76-Codex.md) and [paired experiments](analysis/v77-plan/README.md) cover both permission paths, repeated requirements, cancellation, real cart reads and adverse alternatives.
-v76 remains frozen for offline evaluation.
+v76 was the control for this decision.
 
 **December 20, 2026.** [Frozen v76](freeze-agent-v76-Codex-2026-12-20.md) respects restricted affirmative replies to priced order questions.
 The artifact is for offline evaluation. No paid run or submission.
