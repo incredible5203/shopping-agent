@@ -2257,9 +2257,7 @@ class Runtime:
         self.msg_used+=1
       if data is not None:
         if hasattr(self,'confirming_key') and not (
-        set(data) in({'step','observation','finished'},{'step','observation','finished','replayed'})
-        and data.get('replayed',False) is False and data['finished'] is False
-        and type(data['step']) is int and data['step']==self.step==len(self.step_rows) and self.env.count==count+1
+        (self.direct_result(data) or self.wire_reply(data)) and data['step']==self.step==len(self.step_rows) and self.env.count==count+1
         and(self.step==self.env.count or data.get('replayed') is False and not self.env.unused and not self.env.kept
         and self.confirming_key==self.order_key() and self.msg_used==2 and len(self.cart_lines)==len(self.items)==1
         and len(self.step_rows)>=5 and [r[3] for r in self.step_rows[-3:]]==[ask,edit,ask]
@@ -2276,8 +2274,7 @@ class Runtime:
         and(bound is None or not data.get('error') and data.get('ok',True) is True and data.get('truncated',False) is False and bound==(self.step,self.approval_scope(text))),
         data)
         if self.field_terms() or hasattr(self,'field_review'):
-          current=(direct or set(data)=={'step','observation','finished','replayed'} and data.get('replayed') is False
-          and data['finished'] is False and type(data['step']) is int)
+          current=direct or self.wire_reply(data)
           reply=data['observation'] if (current and data['step']==self.step==len(self.step_rows) and(self.step==self.env.count
           or self.env.grouped and not self.env.unused and not self.env.kept and data.get('replayed') is False
           and self.step>self.env.count and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0)
@@ -9902,7 +9899,10 @@ class CartGate:
         for v in parts(x)) for k,x in obs.items())):
           self.consent,self.denied_key='',key
           return
-        if isinstance(obs,dict) and len(owners:=[k for k,v in obs.items() if len(obs)==1 or type(v) not in (int,float) and not (isinstance(v,str) and v.isdecimal())])==1 and re.fullmatch(r'(?:archived|prior|old|previous|historical|cached|past)[_ -]?(?:response|reply|answer|value)',owners[0],re.I):
+        if isinstance(obs,dict) and any(re.fullmatch(r'(?:archived|prior|old|previous|historical|cached|past)[_ -]?(?:response|reply|answer|value)',k,re.I) for k in obs) and (
+        not (live:=[x for k,v in obs.items() if (k=='message' or re.fullmatch(r'(?:(?:current|actual|live|new|active|shopper|user|buyer|client|customer|member|visitor|guest|purchaser|consumer)[_ -]?)?(?:response|reply|answer|value)',k,re.I)) for x in parts(v)])
+        or not all(isinstance(v,str) and self.grants(v,text) for v in live)):
+          if current and delivery and(direct or self.read_reply(delivery)) and delivery['step']==self.step and any(type(v)==str and re.fullmatch(cancel_text,v.strip().replace("’","'"),re.I) for v in live):self.cancel_at=self.msg_used
           self.pause_quote=self.step
           current=False
         if (current and(not hasattr(self,'confirming_key') or self.confirming_key==key and text=='May I place this order?'
@@ -9914,8 +9914,7 @@ class CartGate:
         and(self.grants(words,text.replace('order totals','basket totals') if
         re.fullmatch(r'The order totals \+?[0-9][0-9, ]{0,15}(?:\.00)? US cents\. May I place this order\?',text)
         and re.search(r'\bUS cents\b',self.request,re.I) and self.cart_lines and type(delivery)==dict
-        and delivery.get('replayed') is False and delivery.get('finished') is False and type(delivery.get('step'))==int
-        and set(delivery)=={'step','observation','finished','replayed'} and delivery['step']==self.step
+        and self.wire_reply(delivery) and delivery['step']==self.step
         and isinstance(obs,dict) and len(obs)==1 and set(obs)<={'value','answer','response','reply'} and next(iter(obs.values()))==words
         else text,obs==dict(reply=words)) or direct and obs==dict(reply=words) and self.limited(words,text))):
           if obs==dict(reply=words) and self.direct_reply(reply) and self.charge_conflict(text,direct):
