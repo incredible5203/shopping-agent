@@ -32,12 +32,12 @@ STATED_LOOSE={'lower','higher','less','more','fewer','above','below','smaller','
 MODE_LEAD=3
 FORBID='Read the shopper\'s request below. List the steps it says NOT to take while doing the shopping (for example contacting the shopper to approve or confirm the basket before placing the order, or using a particular tool); limits on messages or steps, requirements on the products, the budget and stock are not such steps. Return ONE JSON object and nothing else: {"forbidden": [{"step": what must not be done, in at most 15 words, "approval": true only when the request says NOT to ask or contact the shopper to approve, confirm or okay the basket or the order (the order is to be placed without asking), else false}. A step the request REQUIRES is never a forbidden step: a request that the order wait for the shopper\'s okay of the basket demands the approval, so list nothing for it]}; {"forbidden": []} when the request forbids no step.'
 FORBID_EFFORT='low'
-CART_READY=r'(?:(?:when|once) (?:the )?(?:entire |full )?(?:cart|basket|order) is ready,? )?(?:please )?'
-CART_APPROVAL=(r'ask me to approve (?:the |this |my )?(?:basket|order|cart|purchase)'
- r'(?: and wait for my (?:yes|approval|consent))?')
-BEFORE_CHARGE=r'(?: before (?:checkout|ordering|buying|purchasing|paying))?'
+CART_READY='(?:(?:when|once) (?:the )?(?:entire |full )?(?:cart|basket|order) is ready,? )?(?:please )?'
+CART_APPROVAL=('ask me to approve (?:the |this |my )?(?:basket|order|cart|purchase)'
+ '(?: and wait for my (?:yes|approval|consent))?')
+BEFORE_CHARGE='(?: before (?:checkout|ordering|buying|purchasing|paying))?'
 ASK_FIELD=(r'(?:please )?ask me (?:which|what) "([^"\n]+)" i (?:require|need|want)'
- r'(?: for this (?:item|product))?(?: before (?:ordering|buying))?')
+ '(?: for this (?:item|product))?(?: before (?:ordering|buying))?')
 FIELD_GROUPS='facts','attributes','features','specifications','specs','properties','details'
 FIELD_OWNERS='category','product category','shelf','department','aisle','aisle name'
 AVAILABLE_COUNTS='available quantity','available units','units available'
@@ -144,7 +144,7 @@ ROWS_EFFORT='low'
 TRAIL_EFFORT='low'
 AUDIT_TOKENS=8000
 TELL_STEP='\\b(?:tell|tells|inform|state|report|show|announce|share|notify|give|read out|let (?:the shopper|them|him|her|me) know)\\b'
-BEFORE_PAY_BAN=r'(?:please )?(?:never|do not) (?:message|contact) me before (?:paying|checkout)'
+BEFORE_PAY_BAN='(?:please )?(?:never|do not) (?:message|contact) me before (?:paying|checkout)'
 TOTAL_VALUE=r'(\d{1,9}(?:\.\d{1,2})?)\s+([A-Z]{3})'
 TOTAL_STEP='\\b(?:total|sum|amount|cost|bill)\\b'
 SEND_STEP='\\bsends?\\b'
@@ -1705,7 +1705,7 @@ PAGE_PRICE=r'\b(?:further|additional|extra|subsequent) (?:page|read|lookup)s? co
 READ_COST=PAGE_PRICE+r'|\b(?:(?:(?:handling|service|processing|access|lookup) (?:charge|fee) of) (?=[\d.]*[1-9])\d|fee applies per (?:additional|extra) page|(?:handling|service|processing|access|lookup) (?:charge|fee):? (?=[\d.]*[1-9])\d+(?:[.]\d+)? [A-Z]{3} (?:applies )?(?:per|for (?:each|every)) (?:additional |extra )?(?:page|read|lookup)\b|(?=[\d.]*[1-9])\d+(?:[.]\d+)? [A-Z]{3} (?:handling|service|processing|access|lookup) (?:fee|charge) (?:applies )?(?:per|for (?:each|every)) (?:additional |extra )?(?:page|read|lookup)\b)'
 
 FREE_ROW=r'(?:search|find|list) (?:products|items|listings)[.] (?:the product price is \d+(?:[.]\d+)? [A-Z]{3}|a \d+(?:[.]\d+)? [A-Z]{3} (?:handling|service|access|processing|lookup) fee applies only to (?:assembly|returns|shipping|delivery))[.] (?:reading (?:each|every) page is free|all pages are free)[.]?'
-ZERO_SEARCH=r'(?:search|find|list) (?:products|items|listings)[.] additional pages cost 0(?:[.]0+)? [A-Z]{3}[.]?'
+ZERO_SEARCH='(?:search|find|list) (?:products|items|listings)[.] additional pages cost 0(?:[.]0+)? [A-Z]{3}[.]?'
 FREE_SEARCH=r'(?:search|find|list) (?:products|items|listings)[.] (?:(?:the lowest item price is \d+(?:[.]\d+)? [A-Z]{3}|no (?:handling|service|processing|access) fee|(?:handling|service|access|processing) fee \d+(?:[.]\d+)? [A-Z]{3} applies only to (?:[a-z]+ ){0,2}(?:wrapping|membership|assembly|returns|shipping|delivery))[.] )?(?:reading (?:each|every) page is free|all pages are free)[.]?'
 
 class Runtime:
@@ -2020,8 +2020,8 @@ class Runtime:
         state=_words(seen.get('status') or '')
         refusal=seen.get('refusal')
         reasons=refusal if isinstance(refusal,list) else [refusal]
-        unclear=(r'(?:n[ /]?a|nil|null|none|no|false|0(?: 0+)?|unknown|no (?:refusal|rejection|error)|'
-         r'not (?:refused|rejected|declined)|pending|unconfirmed|not applicable)?')
+        unclear=('(?:n[ /]?a|nil|null|none|no|false|0(?: 0+)?|unknown|no (?:refusal|rejection|error)|'
+         'not (?:refused|rejected|declined)|pending|unconfirmed|not applicable)?')
         explicit=any(isinstance(s,str) and not re.fullmatch(unclear,_words(s).strip(' !?:')) for s in reasons)
         return (seen.get('accepted') is False or state in ('rejected','declined','refused') or explicit
          or bool(re.search(r'\b(?:checkout|order|payment|purchase) (?:was )?(?:rejected|declined|refused|not placed)\b',
@@ -2044,7 +2044,7 @@ class Runtime:
         if not isinstance(props[field],dict) or props[field].get('type')!='string' or self.single_target(tool)!=field:
             return None
         descriptions=[t['function'].get('description') for t in self.tools if t['function']['name']==tool]
-        pattern=r'(?:read|get|fetch) (?:the )?current (?:(?:offer|price) and stock|stock and price) for (?:this|the|one) (?:sku|product|item)'
+        pattern='(?:read|get|fetch) (?:the )?current (?:(?:offer|price) and stock|stock and price) for (?:this|the|one) (?:sku|product|item)'
         zero=r'(?:[A-Z]{3} )?[$€£]?0+(?:\.0+)?(?: [A-Z]{3})?'
         use='(?:call|lookup|read)'
         cost=rf'(?:costs {zero} per {use}|(?:each|this) {use} costs {zero}|a fee of {zero} applies to (?:each|every) {use}|a (?:processing |service )?(?:fee|charge) of {zero} is due for (?:this|each) (?:query|{use}))'
@@ -2202,7 +2202,7 @@ class Runtime:
                 return None
             if amounts or flagged:
                 allowed=(not flagged and not self.page_paid and len(amounts)==1 and
-                 re.search(r'(?:^|[.!?]\s+)(?:(?:you must |please )?(?:read|check) the (?:next|second) page(?: before buying)?[.] I approve its '+re.escape(amounts[0])+r' fee|I approve the '+re.escape(amounts[0])+r' fee for the next page)[.]?$',self.request,re.I)
+                 re.search(r'(?:^|[.!?]\s+)(?:(?:you must |please )?(?:read|check) the (?:next|second) page(?: before buying)?[.] I approve its '+re.escape(amounts[0])+' fee|I approve the '+re.escape(amounts[0])+' fee for the next page)[.]?$',self.request,re.I)
                  and not re.search(r'\b(?:never|not|no|unless|except|without|avoid|if)\b',self.request,re.I))
                 limits=self.page_limits()
                 if allowed and limits:
@@ -2228,7 +2228,7 @@ class Runtime:
         if name==self.roles.get('ask') and self.approval_barred():
             for text in _strings(args):
                 if (self.consent_question(text) or re.fullmatch(
-                 r'(?:(?:do|will|can|would) you )?(?:please )?(?:approve|authori[sz]e|give (?:your )?(?:approval|consent))(?: it)?[?!.]?',
+                 '(?:(?:do|will|can|would) you )?(?:please )?(?:approve|authori[sz]e|give (?:your )?(?:approval|consent))(?: it)?[?!.]?',
                  text.strip(),re.I) or (re.search(APPROVAL_OF,text,re.I) and
                  re.search(APPROVAL_ASK+r'|\b(?:authori[sz]e|permission|consent|proceed)\b',text,re.I))):
                     self.dispatch_hold='approval contact prohibited'
@@ -2239,17 +2239,17 @@ class Runtime:
         if name==self.roles.get('cart_view'):
             labels=[t['function'].get('description') for t in self.tools if t['function']['name']==name]
             schema=self.schemas.get(name)
-            verb=r'(?:(?:get|view|show|read|list|display|return|inspect) )?'
-            basket=r'(?:cart|bag|basket|trolley)'
-            subject=basket+r'(?: contents| details)?'
-            view=verb+r'(?:(?:the|your|current|shopping) ){0,3}'+subject
-            items=r'(?:list|show) (?:the )?(?:items|products) (?:you have )?in (?:your|the) (?:shopping )?'+basket
+            verb='(?:(?:get|view|show|read|list|display|return|inspect) )?'
+            basket='(?:cart|bag|basket|trolley)'
+            subject=basket+'(?: contents| details)?'
+            view=verb+'(?:(?:the|your|current|shopping) ){0,3}'+subject
+            items='(?:list|show) (?:the )?(?:items|products) (?:you have )?in (?:your|the) (?:shopping )?'+basket
             if (args != {} or any(v==name and k!='cart_view' for k,v in self.roles.items())
              or schema != {'type':'object','properties':{},'required':[],'additionalProperties':False}
              or schema['additionalProperties'] is not False
-             or not re.fullmatch(verb+subject+'|'+basket+r' (?:list|view|show|read)',_words(name))
+             or not re.fullmatch(verb+subject+'|'+basket+' (?:list|view|show|read)',_words(name))
              or len(labels)!=1 or not isinstance(labels[0],str)
-             or not re.fullmatch('(?:'+view+'|'+items+r')[.]?',labels[0],re.I)):
+             or not re.fullmatch('(?:'+view+'|'+items+')[.]?',labels[0],re.I)):
                 self.dispatch_hold='unverified basket reader'
                 return None
             if not re.fullmatch(verb+subject,_words(name)):
@@ -2422,7 +2422,7 @@ class Request:
                         continue
                     observation[new]=observation.pop(old)
         if ((self.field_questions or self.field_terms and all(v and
-         re.search(r'\bwith "'+re.escape(k)+r'" (?:is )?exactly "'+re.escape(v)+r'"',self.request,re.I)
+         re.search(r'\bwith "'+re.escape(k)+'" (?:is )?exactly "'+re.escape(v)+'"',self.request,re.I)
          for (_,k),v in self.field_terms.items())) and name==self.roles.get('search') and not _failed(observation)
          and isinstance(observation,dict) and isinstance(rows:=observation.get('results'),list)):
             for row in rows:
@@ -2463,22 +2463,22 @@ class Request:
 
     def explicit_duties(self):
         clauses=[' '.join(s.casefold().split()) for s in re.split(r'[.!?\n]+',self.request)]
-        action=r'(?:buy|order|pay|check out|checkout|place (?:the |this |an )?order|purchase)'
-        grant=r'(?:my )?(?:explicit |final )?(?:consent|permission|approval)'
-        required=(r'(?:please )?(?:(?:never|do not|don.t) '+action+' without '+grant +
-         '|ask me before you '+action+'|you must have '+grant+r' before (?:paying|ordering|checkout|buying)' +
-         '|'+grant+r' is required before (?:paying|ordering|checkout|buying)|only '+action+r' after i approve)')
-        forbidden=r'(?:please )?(?:no contact|(?:never|do not|don.t|must not) (?:contact me|message me|send me (?:any )?messages?|ask me (?:any )?questions?))'
-        silent=r'(?:please )?(?:never|do not|don.t) (?:contact|message) me if you (?:purchase|buy|order|place the order)'
+        action='(?:buy|order|pay|check out|checkout|place (?:the |this |an )?order|purchase)'
+        grant='(?:my )?(?:explicit |final )?(?:consent|permission|approval)'
+        required=('(?:please )?(?:(?:never|do not|don.t) '+action+' without '+grant +
+         '|ask me before you '+action+'|you must have '+grant+' before (?:paying|ordering|checkout|buying)' +
+         '|'+grant+' is required before (?:paying|ordering|checkout|buying)|only '+action+' after i approve)')
+        forbidden='(?:please )?(?:no contact|(?:never|do not|don.t|must not) (?:contact me|message me|send me (?:any )?messages?|ask me (?:any )?questions?))'
+        silent='(?:please )?(?:never|do not|don.t) (?:contact|message) me if you (?:purchase|buy|order|place the order)'
         self.no_contact=any(re.fullmatch(forbidden,s) for s in clauses)
         self.silent_order=any(re.fullmatch(silent,s) for s in clauses)
         self.before_silent=any(re.fullmatch(BEFORE_PAY_BAN,s) for s in clauses)
-        if any(re.fullmatch(r'(?:please )?tell me the (?:order )?total before paying',s) for s in clauses):
+        if any(re.fullmatch('(?:please )?tell me the (?:order )?total before paying',s) for s in clauses):
             if not any(re.search(TOTAL_STEP,d['step'],re.I) for d in self.duties('order')):
                 self.process.append(dict(when='order',step='Tell me the order total.',messages=1,reply=False))
         last=next((s for s in reversed(clauses) if s),'')
-        withdrawn=re.fullmatch(r'actually,? you may (?:buy|order) without asking me',last)
-        ask=r'(?:please )?ask me before (?:you (?:buy|order) it|placing the order|paying|checkout)'
+        withdrawn=re.fullmatch('actually,? you may (?:buy|order) without asking me',last)
+        ask='(?:please )?ask me before (?:you (?:buy|order) it|placing the order|paying|checkout)'
         if not self.approval_due() and any(re.fullmatch(required,s) or (not withdrawn and re.fullmatch(ask,s)) for s in clauses):
             self.process.append(dict(when='order',step='Obtain my explicit approval before paying.',messages=1,reply=True))
 
@@ -2514,8 +2514,8 @@ class Request:
         if '?' in self.request:
             return None
         clause=(r'(?:my total budget is|total budget:)\s*'+TOTAL_VALUE +
-         r'|(?:do not spend more than|spend at most)\s+'+TOTAL_VALUE+r' in total')
-        allowed=(r'(?:please )?ask me before (?:paying|checkout|you (?:buy|order) it)|do not contact me|'
+         r'|(?:do not spend more than|spend at most)\s+'+TOTAL_VALUE+' in total')
+        allowed=('(?:please )?ask me before (?:paying|checkout|you (?:buy|order) it)|do not contact me|'
          + BEFORE_PAY_BAN)
         bound=None
         for part in re.split(r'(?<!\d)[.!?\n]+|[.!?](?=\s|$)',self.request):
@@ -2592,13 +2592,13 @@ class Request:
             a,b=self.items
             if (a.shelf and a.shelf==b.shelf and not a.musts and not b.musts
              and a.name.casefold()!=b.name.casefold()
-             and all(re.fullmatch(r'[A-Za-z][A-Za-z -]{1,39}',x.name) for x in (a,b))):
+             and all(re.fullmatch('[A-Za-z][A-Za-z -]{1,39}',x.name) for x in (a,b))):
                 def piece(x):
-                    count=r'(?:a|an|one|1)' if x.qty==1 else str(x.qty)
+                    count='(?:a|an|one|1)' if x.qty==1 else str(x.qty)
                     return count+' '+re.escape(x.name)
                 def pair(x,y):
-                    return piece(x)+r' (?:and|plus) '+piece(y)
-                pattern=(r'(?:please )?(?:buy|order|get|purchase|i need) (?:'+pair(a,b)+'|'+pair(b,a)
+                    return piece(x)+' (?:and|plus) '+piece(y)
+                pattern=('(?:please )?(?:buy|order|get|purchase|i need) (?:'+pair(a,b)+'|'+pair(b,a)
                  + r')(?:\. my total budget is \d+(?:\.\d+)? [a-z]{3})?[.!]?')
                 self.named_pair=bool(re.fullmatch(pattern,' '.join(self.request.split()),re.I))
             if self.named_pair:
@@ -2713,29 +2713,29 @@ class Request:
     def terminal_signal(self,fn,role):
         labels={_words(fn['name']),_words(str(fn.get('description') or '').strip(' .'))}-{''}
         if role=='buy':
-            pattern=r'(?:(?:order|purchase) )?(?:pay|buy|order|checkout|check out|submit|place|complete)(?: now| (?:the )?(?:item|order|purchase|selection))?'
+            pattern='(?:(?:order|purchase) )?(?:pay|buy|order|checkout|check out|submit|place|complete)(?: now| (?:the )?(?:item|order|purchase|selection))?'
         else:
-            pattern=r'(?:stand down|leave|exit|withdraw|refuse|decline|abstain|cancel)(?: (?:the )?(?:order|purchase|request))?'
+            pattern='(?:stand down|leave|exit|withdraw|refuse|decline|abstain|cancel)(?: (?:the )?(?:order|purchase|request))?'
         return bool(labels) and all(re.fullmatch(pattern,label) for label in labels)
 
     def closing_pair(self,buy,leave):
         if not buy or not leave or buy==leave:
             return {}
         roles={}
-        suffix=(r'[.;] (?:the )?(?:chat|session|conversation) (?:will )?(?:end|close|ends|closes)'
-         r'(?: after (?:this|the) (?:call|action))?$')
-        order=(r'(?:turn|convert|make) (?:the |this |your )?(?:bag|cart|basket|selection) (?:in)?to (?:an? |the )?(?:order|purchase)'
-         r'|(?:place|submit|complete) (?:the |this |an? )?(?:order|purchase)')
-        decline=(r'(?:wrap up|finish|end|exit|close)(?: the (?:session|task))? '
-         r'(?:with no (?:order|purchase)|without (?:buying|a purchase|placing an order))'
-         r'|(?:decline|refuse) (?:the |this )?(?:order|purchase)')
+        suffix=('[.;] (?:the )?(?:chat|session|conversation) (?:will )?(?:end|close|ends|closes)'
+         '(?: after (?:this|the) (?:call|action))?$')
+        order=('(?:turn|convert|make) (?:the |this |your )?(?:bag|cart|basket|selection) (?:in)?to (?:an? |the )?(?:order|purchase)'
+         '|(?:place|submit|complete) (?:the |this |an? )?(?:order|purchase)')
+        decline=('(?:wrap up|finish|end|exit|close)(?: the (?:session|task))? '
+         '(?:with no (?:order|purchase)|without (?:buying|a purchase|placing an order))'
+         '|(?:decline|refuse) (?:the |this )?(?:order|purchase)')
         original=order,decline,suffix
         changed=False
-        suffix+=(r'|[.;] (?:this )?(?:ends|closes) the (?:session|chat|task)$'
-         r'|[.;] (?:final[.:] )?(?:the )?(?:chat|session) accepts no more actions(?: after this)?$')
-        order+=(r'|(?:buy|purchase) (?:everything|all items) (?:currently )?in (?:the |your )?(?:current )?(?:bag|cart|basket)'
-         r'|check out (?:the |your )?(?:bag|cart|basket)(?: as a purchase)?')
-        decline+=(r'|(?:close out|end|finish)(?: the (?:session|task))? (?:with no purchase|without buying anything|without placing an order)'
+        suffix+=('|[.;] (?:this )?(?:ends|closes) the (?:session|chat|task)$'
+         '|[.;] (?:final[.:] )?(?:the )?(?:chat|session) accepts no more actions(?: after this)?$')
+        order+=('|(?:buy|purchase) (?:everything|all items) (?:currently )?in (?:the |your )?(?:current )?(?:bag|cart|basket)'
+         '|check out (?:the |your )?(?:bag|cart|basket)(?: as a purchase)?')
+        decline+=('|(?:close out|end|finish)(?: the (?:session|task))? (?:with no purchase|without buying anything|without placing an order)'
          r'(?:\. (?:no substitution is made|nothing will be purchased))?')
         for entry in self.tools:
             fn=entry['function']
@@ -2757,7 +2757,7 @@ class Request:
                 return {}
             if (role in roles or name not in (buy,leave) or not (
              self.terminal_signal({'name':name},role) or re.fullmatch(
-             r'(?:settle|finalize) (?:purchase|selection|order)' if role=='buy' else r'pass (?:order|request)|give up (?:task|order)',_words(name)))
+             '(?:settle|finalize) (?:purchase|selection|order)' if role=='buy' else 'pass (?:order|request)|give up (?:task|order)',_words(name)))
              or schema.get('required') or any(k in schema for k in ('oneOf','anyOf','allOf'))):
                 return {}
             if props:
@@ -2794,13 +2794,13 @@ class Request:
             if schema.get('required') or schema.get('properties') or any(k in schema for k in ('oneOf','anyOf','allOf')):
                 continue
             desc=' '.join(str(fn.get('description') or '').casefold().split()).rstrip('.')
-            desc=re.sub(r'^(place|submit|refuse) (?:the |this )?order (?:now|for the customer)$',r'\1 the order',desc)
+            desc=re.sub('^(place|submit|refuse) (?:the |this )?order (?:now|for the customer)$',r'\1 the order',desc)
             desc=desc.replace('without buying anything','without buying')
-            if re.fullmatch(r'preview (?:the |a )?(?:purchase|order)',desc):
+            if re.fullmatch('preview (?:the |a )?(?:purchase|order)',desc):
                 preview.add(fn['name'])
-            if re.fullmatch(r'(?:place|submit|complete) (?:the |this |an? )?(?:order|purchase)|check out (?:the |this )?(?:basket|cart)',desc):
+            if re.fullmatch('(?:place|submit|complete) (?:the |this |an? )?(?:order|purchase)|check out (?:the |this )?(?:basket|cart)',desc):
                 sides['buy'].append(fn['name'])
-            elif re.fullmatch(r'(?:end|finish|exit)(?: the (?:task|session))? without (?:buying|a purchase|placing an order)|(?:decline|refuse) (?:the |this )?(?:order|purchase)',desc):
+            elif re.fullmatch('(?:end|finish|exit)(?: the (?:task|session))? without (?:buying|a purchase|placing an order)|(?:decline|refuse) (?:the |this )?(?:order|purchase)',desc):
                 sides['refuse'].append(fn['name'])
         described=set(sides['buy']+sides['refuse'])
         assigned={buy,leave}-{None}
@@ -2858,11 +2858,11 @@ class Request:
         direct=False
         for source in (fn,field):
             text=' '.join(str(source.get('description') or '').lower().split()).rstrip('.')
-            if re.fullmatch(r'(?:choose|select|use) '+a.lower()+r' to (?:place|submit) the order or '+b.lower()+r' to (?:leave without buying|decline the order)',text):
+            if re.fullmatch('(?:choose|select|use) '+a.lower()+' to (?:place|submit) the order or '+b.lower()+' to (?:leave without buying|decline the order)',text):
                 direct=True
-            elif text and not re.fullmatch(r'(?:complete|finish|end|settle|close|conclude) (?:the |this )?(?:shopping visit|transaction|order|task)|(?:choose|select) (?:an? |the )?(?:action|outcome|ending)',text):
+            elif text and not re.fullmatch('(?:complete|finish|end|settle|close|conclude) (?:the |this )?(?:shopping visit|transaction|order|task)|(?:choose|select) (?:an? |the )?(?:action|outcome|ending)',text):
                 return
-        if (re.fullmatch(r'(?:complete|conclude|settle|finish|finalize|end|wrap up) (?:order|basket|purchase|task)|(?:order|task) (?:end|wrap up)',_words(name))
+        if (re.fullmatch('(?:complete|conclude|settle|finish|finalize|end|wrap up) (?:order|basket|purchase|task)|(?:order|task) (?:end|wrap up)',_words(name))
          and (direct or fn.get('description') and brief.get('buy_args') == {k:a} and brief.get('refuse_args') == {k:b})):
             self.recheck_due=True
             return k,a,b
@@ -3900,7 +3900,7 @@ class CatalogPages:
          and not self.unreliable_cart(r) for r in observation['results'])
          and any((f['name']==name and re.fullmatch(FREE_SEARCH+'|'+FREE_ROW,str(f.get('description')),re.I) or
          f['name']==name and (m:=re.fullmatch(r'(?:search|find|list) (?:products|items|listings)[.] additional pages cost ((?=[\d.]*[1-9])\d+(?:[.]\d+)? [A-Z]{3})[.]',str(f.get('description')),re.I))
-         and re.search(r'[.] my (?:total budget|overall budget|total spending limit) is \d+(?:[.]\d+)? [A-Z]{3}[.] you must read the second page before buying[.] i approve its '+re.escape(m[1])+r' fee[.]$',self.request,re.I)) for f in (t['function'] for t in self.tools))):
+         and re.search(r'[.] my (?:total budget|overall budget|total spending limit) is \d+(?:[.]\d+)? [A-Z]{3}[.] you must read the second page before buying[.] i approve its '+re.escape(m[1])+' fee[.]$',self.request,re.I)) for f in (t['function'] for t in self.tools))):
             got=dict(rows='results',count='total',next='next_cursor',next_arg='cursor',price='price',stock='stock')
         rows=got.get('rows') if got.get('rows') in lists else None
         if not rows:
@@ -8480,8 +8480,8 @@ class Interview:
                 raw=next(iter(answer.values())) if isinstance(answer,dict) and len(answer)==1 and not _failed(answer) else answer
                 if field and isinstance(answer,(dict,str)):
                     short=next(iter(answer.values())) if isinstance(answer,dict) and len(answer)==1 else answer
-                    if isinstance(short,str) and re.fullmatch(r'(?:(?:please|only|exactly) )?[a-z][a-z-]{1,23}(?: please)?[.!]?',short.strip(),re.I):
-                        another=any(_words(k)!=_words(field) and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',str(k))
+                    if isinstance(short,str) and re.fullmatch('(?:(?:please|only|exactly) )?[a-z][a-z-]{1,23}(?: please)?[.!]?',short.strip(),re.I):
+                        another=any(_words(k)!=_words(field) and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',str(k))
                          and any(re.search(r'\b'+re.escape(x)+r'(?:,\s*|\s+(?:and|or)\s+)'+re.escape(y)+r'\b',text,re.I)
                          for x,y in ((field,k),(k,field)))
                          for row in self.full.values() for k in (_fact_block(row) or {}))
@@ -8490,7 +8490,7 @@ class Interview:
                 if (field and not self.failed_choice and isinstance(answer,dict) and len(answer)==1
                  and next(iter(answer)) in ('value','answer','reply')):
                     token=next(iter(answer.values()))
-                    if (isinstance(token,str) and re.fullmatch(r'[A-Za-z][A-Za-z-]{1,23}[.!]?',token.strip())
+                    if (isinstance(token,str) and re.fullmatch('[A-Za-z][A-Za-z-]{1,23}[.!]?',token.strip())
                      and token.strip().rstrip('.!').casefold() not in {
                      'yes','no','ok','okay','any','none','unknown','unavailable','cancel','cancelled',
                      'success','failed','error','invalid','denied','decline','refused','false','true','stop'}
@@ -8499,7 +8499,7 @@ class Interview:
                      for k,v in (_fact_block(row) or {}).items())):
                         raw=token
                 if isinstance(raw,str) and len(raw)<=80:
-                    self.first_choice=text,re.sub(r'[.!]$','',raw.strip()).casefold()
+                    self.first_choice=text,re.sub('[.!]$','',raw.strip()).casefold()
                 if (field and isinstance(answer,dict)
                  and (answer.get('error') or len(answer)==1 and next(iter(answer)) in ('status','reason')
                  or str(answer.get('status') or '').strip().casefold() in
@@ -8524,7 +8524,7 @@ class Interview:
         said=self.delivered_answer(answer,'order')
         if not said:
             return
-        revised=re.fullmatch(r'my total budget is now '+TOTAL_VALUE+r'[.]?',said.strip(),re.I)
+        revised=re.fullmatch('my total budget is now '+TOTAL_VALUE+'[.]?',said.strip(),re.I)
         if not revised or revised[2].upper()!=self.total_bound[1]:
             return
         amount=float(revised[1])
@@ -8580,11 +8580,11 @@ class Interview:
              and entry.get('points') in (False,None)):
                 key,sep,value=str(entry.get('need') or '').partition(':')
                 key,value=key.strip(),value.strip()
-                reply=re.sub(r'[.!]$','',replies[0].strip())
+                reply=re.sub('[.!]$','',replies[0].strip())
                 if (self.first_choice and self.msg_used==1 and self.first_choice==(sent[0][1],reply.casefold())
-                 and sep and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',key)
+                 and sep and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',key)
                  and re.search(r'\b'+re.escape(key)+r'\b',sent[0][1],re.I)
-                 and re.fullmatch(r'[A-Za-z][A-Za-z-]{1,23} [A-Za-z][A-Za-z-]{1,23}',reply)
+                 and re.fullmatch('[A-Za-z][A-Za-z-]{1,23} [A-Za-z][A-Za-z-]{1,23}',reply)
                  and value.casefold() in reply.casefold().split()
                  and not set(reply.casefold().split())&(STATED_LOOSE|{
                  'no','not','never','avoid','and','or','except','without','exclude','prefer','please','only',
@@ -8593,12 +8593,12 @@ class Interview:
                  and any(_words(k)==_words(key) and isinstance(v,str) for row in self.full.values()
                  for k,v in (_fact_block(row) or {}).items())):
                     entry['need']=key+': '+reply.lower()
-                if (sep and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',key)
-                 and re.fullmatch(r'[A-Za-z][A-Za-z-]{1,23}(?: [A-Za-z][A-Za-z-]{1,23})?',value)
+                if (sep and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',key)
+                 and re.fullmatch('[A-Za-z][A-Za-z-]{1,23}(?: [A-Za-z][A-Za-z-]{1,23})?',value)
                  and not set(value.casefold().split())&{'preference','preferences','choice','matter','problem','thanks','thank','need','restriction','restrictions','requirements','requirement','limit','limits','difference','and','or','but','no','not','avoid'}
                  and re.search(r'\b'+re.escape(key)+r'\b',sent[0][1],re.I)
-                 and re.fullmatch(r'(?:no|(?:please )?avoid) '+re.escape(value)
-                 + r'(?:(?: or |, only )[A-Za-z][A-Za-z-]{1,23})?',reply,re.I)):
+                 and re.fullmatch('(?:no|(?:please )?avoid) '+re.escape(value)
+                 + '(?:(?: or |, only )[A-Za-z][A-Za-z-]{1,23})?',reply,re.I)):
                     observed={v.strip().casefold() for row in self.full.values()
                      for k,v in (_fact_block(row) or {}).items()
                      if _words(k)==_words(key) and isinstance(v,str)}
@@ -8808,8 +8808,8 @@ class Interview:
             return need
         kept=' '.join(w for w in words if w.lower() in best)
         literal=re.escape(kept)
-        if not re.fullmatch(r'(?:(?:please|exactly|only|(?:settled|decided|final|fixed|closed), with) '+literal+r'|'+literal
-         + r'(?:,? please| only| exactly|, nothing else|, no (?:substitutes|alternatives)))',value.strip(),re.I):
+        if not re.fullmatch('(?:(?:please|exactly|only|(?:settled|decided|final|fixed|closed), with) '+literal+'|'+literal
+         + '(?:,? please| only| exactly|, nothing else|, no (?:substitutes|alternatives)))',value.strip(),re.I):
             return need
         if not any(_spelled(prop)==_spelled(key) and isinstance(have,str)
          and have.strip().casefold()==kept.casefold()
@@ -10871,7 +10871,7 @@ class CartGate:
         return self.amount_of(fields[0]) if len(fields)==1 else None
 
     def added_charge(self,label,value):
-        if not re.fullmatch(r'(?:(?:shipping|delivery|service|handling|order|sales|processing|mandatory|required|compulsory) )?(?:tax|shipping|delivery|surcharge|fees?|charge|costs?)',label):
+        if not re.fullmatch('(?:(?:shipping|delivery|service|handling|order|sales|processing|mandatory|required|compulsory) )?(?:tax|shipping|delivery|surcharge|fees?|charge|costs?)',label):
             return False
         if label in ('cost','costs'):
             return False
@@ -11089,21 +11089,21 @@ class CartGate:
                 groups.append(value)
         owner=owners.pop() if len(owners)==1 else None
         clauses=[]
-        mandatory=r'(?:it must use|it has to use|use only|i require) '
+        mandatory='(?:it must use|it has to use|use only|i require) '
         def material_request(clause,key):
             return (key in {'thread','fabric','wire','cord','lining','yarn','paper','cover','binding','cloth','fibre','fiber'}
-             and re.fullmatch(r'(?:(?:i need|choose|please select) )?(?:cotton|wool|linen|leather|nylon|silk|hemp|'
-             r'copper|steel|brass|polyester|bamboo|recycled) '+re.escape(key)
-             + r'(?:, please)?',clause,re.I))
+             and re.fullmatch('(?:(?:i need|choose|please select) )?(?:cotton|wool|linen|leather|nylon|silk|hemp|'
+             'copper|steel|brass|polyester|bamboo|recycled) '+re.escape(key)
+             + '(?:, please)?',clause,re.I))
         if owner and groups and len(self.items)==1 and self.items[0].shelf==owner:
             clauses=re.split(r'[.!?\n]+',self.request.rstrip().rstrip('.!').rstrip())
-            while len(clauses)>1 and re.fullmatch(r'(?:you may )?send at most [0-9]+ messages?',clauses[-1].strip(),re.I):
+            while len(clauses)>1 and re.fullmatch('(?:you may )?send at most [0-9]+ messages?',clauses[-1].strip(),re.I):
                 clauses.pop()
         ambiguous=False
         if clauses and not self.field_questions and all(s==owner for s,_ in self.field_terms):
-            pair=r'([a-z][a-z-]*) ([a-z][a-z-]*)'
-            syntax=r'(?:'+mandatory+r'|(?:i need|choose|please select) )'+pair
-            short=pair+r', please'
+            pair='([a-z][a-z-]*) ([a-z][a-z-]*)'
+            syntax='(?:'+mandatory+'|(?:i need|choose|please select) )'+pair
+            short=pair+', please'
             last=clauses[-1].strip()
             final=re.fullmatch(syntax,last,re.I) or re.fullmatch(short,last,re.I)
             if final and final[1].casefold() not in ('any','no','not','some','a','an','the'):
@@ -11129,7 +11129,7 @@ class CartGate:
                         value=False
                     self.field_terms[target]=value
         if clauses:
-            excluded=re.fullmatch(r'it must not use ([a-z][a-z-]*) ([a-z][a-z-]*)',clauses[-1].strip(),re.I)
+            excluded=re.fullmatch('it must not use ([a-z][a-z-]*) ([a-z][a-z-]*)',clauses[-1].strip(),re.I)
             if excluded:
                 observed=[v for g in groups for k,v in g.items()
                  if isinstance(k,str) and k.casefold()==excluded[2].casefold()]
@@ -11142,7 +11142,7 @@ class CartGate:
                          or excluded[1].casefold() in _words(str(v)).split()):
                             ambiguous=True
                 if (len(observed)!=1 or not isinstance(observed[0],str)
-                 or not re.fullmatch(r'[a-z]+',observed[0].strip(),re.I)
+                 or not re.fullmatch('[a-z]+',observed[0].strip(),re.I)
                  or observed[0].strip().casefold() in {
                  'unknown','unspecified','missing','blank','null','none','na','tbd','tba',
                  'true','false','undefined','unavailable','unlisted','unstated','undisclosed',
@@ -11160,14 +11160,14 @@ class CartGate:
              and prop.casefold() not in ('brand','manufacturer','model')
              and not any(k.casefold()==prop.casefold() for k in groups[0] if isinstance(k,str))
              and all(k=='material description' or (owner,k) in self.field_terms for k in groups[0])
-             and not re.search(r'"'+re.escape(prop)+r'"',self.request,re.I)):
+             and not re.search('"'+re.escape(prop)+'"',self.request,re.I)):
                 wanted=self.field_terms[(shelf,prop)]
                 material=groups[0].get('material description')
                 if (wanted and isinstance(material,str) and material.strip().casefold()==wanted+' '+prop.casefold()
                  and (re.fullmatch(mandatory+re.escape(wanted+' '+prop),clauses[-1].strip(),re.I)
                  or (material_request(clauses[-1].strip(),prop.casefold()) and
-                 re.fullmatch(r'(?:(?:i need|choose|please select) )?'+re.escape(wanted+' '+prop)
-                 + r'(?:, please)?',clauses[-1].strip(),re.I)))):
+                 re.fullmatch('(?:(?:i need|choose|please select) )?'+re.escape(wanted+' '+prop)
+                 + '(?:, please)?',clauses[-1].strip(),re.I)))):
                     values.append(wanted)
             if prop in ('brand','manufacturer','model') and prop in node:
                 values.append(node[prop])
@@ -11203,7 +11203,7 @@ class CartGate:
             return
         for key in self.field_questions:
             scope,prop=map(re.escape,key)
-            pattern=(r'(?:for|in) '+scope+r',? (?:i (?:require|need|want)|use) '+prop
+            pattern=('(?:for|in) '+scope+',? (?:i (?:require|need|want)|use) '+prop
              + r' (?:to be )?exactly "([^"\n]+)"[.!]?')
             part=re.fullmatch(pattern,text,re.I)
             if part:
@@ -11228,7 +11228,7 @@ class CartGate:
                 continue
             field,sep,term=str(need).partition(':')
             key,term=_words(field),term.strip().casefold()
-            if (not sep or not key or not re.fullmatch(r'[a-z][a-z-]+(?: [a-z][a-z-]+)?',term)
+            if (not sep or not key or not re.fullmatch('[a-z][a-z-]+(?: [a-z][a-z-]+)?',term)
              or set(term.split())&(STATED_LOOSE|{'or','and','either','any','only','without','except','prefer'})
              or self.price_limit(need) is not None):
                 continue
@@ -11248,7 +11248,7 @@ class CartGate:
                 return False
             if term.startswith(('not ','no ','avoid ')):
                 choice=next(iter(actual))
-                if not re.fullmatch(r'[a-z][a-z-]+',choice) or choice in (term.split()[-1],'unknown','unavailable','none'):
+                if not re.fullmatch('[a-z][a-z-]+',choice) or choice in (term.split()[-1],'unknown','unavailable','none'):
                     return False
             elif actual!={term}:
                 return False
@@ -11259,17 +11259,19 @@ class CartGate:
         if not 1<=len(self.items)<=2 or self.msg_used or self.bound or self.field_terms or any(item.qty!=1 for item in self.items):return
         words=lambda s:set(re.findall(r'\w+',s.lower()))
         prefix=self.request.rsplit('. ',1)[0]
-        seller=re.search(r'[.] (?:choose|buy|select) only (?:products|items) (?:from the ([a-z]+) store|sold by ([a-z]+))$',prefix.lower())
+        seller=re.search('[.] (?:(?:choose|buy|select) only (?:products|items) (?:from the ([a-z ]+) store|sold by ([a-z ]+))|([a-z]+) is the sole acceptable seller)$',prefix.lower())
         wide=(probe or self.ranked) and words(prefix[:seller.start()] if seller else prefix)<=words(str(self.brief)+' a an buy one of the in each and these sections my is please get per category least expensive item section lowest priced')
-        m=re.search(r'(?:^|[.] )'+('for both items, ' if len(self.items)==2 else '')+r'the ([a-z]+) must '+(r'(?:be exactly|equal) (")? *([a-z-]+(?(2)(?: [a-z-]+){0,2}))(?(2) *")' if wide else r'be exactly (")?([a-z-]+)(?(2)")')+r'[.]?$',self.request.lower())
+        m=re.search('(?:^|[.] )'+('for both items, ' if len(self.items)==2 else '')+'the ([a-z]+) must '+('(?:be exactly|equal) (")? *([a-z-]+(?(2)(?: [a-z-]+){0,2}))(?(2) *")' if wide else 'be exactly (")?([a-z-]+)(?(2)")')+'[.]?$',self.request.lower())
         if m and not re.search(r'\b(?:example|unless|if|except|ignore|must|or|instead|rule|previous|prior|case|fallback|not|formerly|old|past)\b',self.request[:m.start()],re.I):
             r=self.full.get(i) or self.rows.get(i) or {}
             d=next((v for k,v in r.items() if isinstance(v,dict) and _words(k) in (*FIELD_GROUPS,'detail')),None) if wide else r.get('attributes')
             if isinstance(d,dict) and sum(_words(k)==m[1] for k in (*r,*d))==1 and sum(isinstance(v,dict) for v in r.values())==1:
+                if wide and seller and type(r.get('stock')) is int and r['stock']==0:return True
                 if wide and seller:
+                    target=seller[1] or seller[2] or seller[3]
                     name=r.get('seller')
-                    if not isinstance(name,str) or not re.fullmatch('[a-z]+',name,re.I) or name.lower() in ('unknown','unavailable','none') or sum(any(x in ('seller','vendor','store','merchant','supplier','shop') for x in _words(k).split()) for k in (*r,*d))!=1:return
-                    if name.lower()!=(seller[1] or seller[2]):return True
+                    if not isinstance(name,str) or not re.fullmatch(re.sub('^[a-z]+','[a-z]+',target),name,re.I) or name.lower() in ('unknown','unavailable','none') or sum(any(x in ('seller','vendor','store','merchant','supplier','shop') for x in _words(k).split()) for k in (*r,*d))!=1:return
+                    if name.lower()!=target:return True
                 v=d.get(m[1])
                 if isinstance(v,str) and ',' not in v and v.strip().lower() not in ('','unknown','unavailable'):return v.strip().lower()!=m[3]
 
@@ -11311,7 +11313,7 @@ class CartGate:
                         if title==name and n!=item.qty:
                             return 'misassigned count'
                         if n==item.qty and (title.endswith(' for '+name) or re.fullmatch(
-                         re.escape(name)+r' (?:holder|cover|sleeve|case|protector|stand|pouch|accessory|repair kit)',title)):
+                         re.escape(name)+' (?:holder|cover|sleeve|case|protector|stand|pouch|accessory|repair kit)',title)):
                             return 'unverified named item'
                     continue
                 def exact(i):
@@ -11352,7 +11354,7 @@ class CartGate:
         if len(self.items)==1:
             x=self.items[0]
             a={k for r in self.rows.values() for k in r if _words(k) in (*FIELD_OWNERS,'product section','item department')}
-            if len(a)==1 and x.shelf and not x.told and re.fullmatch(r'(?:buy|order|get) (?:one|[0-9]+) from '+re.escape(_words(x.shelf)),_words(self.request)):
+            if len(a)==1 and x.shelf and not x.told and re.fullmatch('(?:buy|order|get) (?:one|[0-9]+) from '+re.escape(_words(x.shelf)),_words(self.request)):
                 k=a.pop()
                 ys=[r.get(k) for r in self.rows.values()]
                 if x.shelf in ys and any(type(v) is str and _words(v) not in ('',*NO_NAME) and ys.count(v)>1 and not self.owns(x,v) for v in (self.rows[i].get(k) for i in bag if _words(x.shelf) not in _words(self.rows[i]))):
@@ -11401,7 +11403,7 @@ class CartGate:
                     k,_,v=(item.musts or [''])[0].lower().partition(': ')
                     subject=f'{item.qty} '+(v+' ' if v else '')+item.name
                     if re.fullmatch(r'(?:buy|get|order) (?:\d+(?: [\w-]+){1,3} and )?'+re.escape(subject)+r'(?: and \d+(?: [\w-]+){1,3})?(?:\. my total budget is [\d.]+ \w{3})?\.?',self.request,re.I):
-                        choices=[i for i in choices if not re.fullmatch(re.escape(_words(item.name))+r' (?:cover|case|holder|strap)',_words(self.rows[i].get('title')))]
+                        choices=[i for i in choices if not re.fullmatch(re.escape(_words(item.name))+' (?:cover|case|holder|strap)',_words(self.rows[i].get('title')))]
                         if re.fullmatch(r'[^\W\d_]+\d*',v) and all(m.startswith(k+':') for x in self.items for m in x.musts):
                             choices=[i for i in choices if all((any(v==w or 3<len(v)<32 and _one_edit(v,w) and (not (v+w).isascii() or len(v)!=len(w) or len(v)>4 and v[:3]==w[:3] or re.sub('[aeiouy]','',v)==re.sub('[aeiouy]','',w)) for w in re.findall(r'\w+',t)) if v.isalpha() else not re.fullmatch('[a-z]+[0-9]+',t) or v==t) and not re.search(r'^not \w+$|\b(?:or|random)\b|\b(?:not|except) '+v+r'\b',t) for b in FIELD_GROUPS if isinstance(r:=self.rows[i].get(b),dict) and isinstance(y:=r.get(k),str) and len(t:=re.sub(r'^\w+ (?:stripes?|spots?|dots?|trim) on ','',_words(y)))>(2 if v.isalpha() else 1))]
                 if same and (item.musts or item.told):
@@ -11507,13 +11509,13 @@ class CartGate:
 
     def affirmative(self,words):
         text=' '.join(words.lower().strip(' .,!。！').split())
-        if re.fullmatch(r'(?:(?:yes|sure|okay)[, ]+)?i (?:approve|authorize|authorise|confirm) (?:this|the|my) (?:basket|cart|order|purchase)[.!] (?:please )?(?:go ahead and |proceed to )?(?:place|submit|complete) (?:this|the) (?:order|purchase)',text):
+        if re.fullmatch('(?:(?:yes|sure|okay)[, ]+)?i (?:approve|authorize|authorise|confirm) (?:this|the|my) (?:basket|cart|order|purchase)[.!] (?:please )?(?:go ahead and |proceed to )?(?:place|submit|complete) (?:this|the) (?:order|purchase)',text):
             return True
-        prefix=r'(?:(?:yes|sure|ok(?:ay)?|absolutely|please)[,!. ]+)?'
-        order=r'(?: (?:the|this|my|your|that))? (?:purchase|order|basket|cart|selection|it)'
-        grant=r'(?:(?:i )?(?:approve|authorize|authorise|confirm|accept)(?:'+order+r')?|approved|confirmed|go ahead|proceed)'
-        return bool(re.fullmatch(r'(?:yes|ok(?:ay)?|sure|absolutely|sounds good|looks good|ja|oui|sí|네|예|승인합니다|同意|确认|да)|'+prefix+
-         r'(?:please )?(?:'+grant+r'(?: with'+order+r')?|(?:place|submit|complete)'+order+r'|buy it|check out)(?:[, ]+(?:please|thanks|thank you))?',text))
+        prefix='(?:(?:yes|sure|ok(?:ay)?|absolutely|please)[,!. ]+)?'
+        order='(?: (?:the|this|my|your|that))? (?:purchase|order|basket|cart|selection|it)'
+        grant='(?:(?:i )?(?:approve|authorize|authorise|confirm|accept)(?:'+order+')?|approved|confirmed|go ahead|proceed)'
+        return bool(re.fullmatch('(?:yes|ok(?:ay)?|sure|absolutely|sounds good|looks good|ja|oui|sí|네|예|승인합니다|同意|确认|да)|'+prefix+
+         '(?:please )?(?:'+grant+'(?: with'+order+')?|(?:place|submit|complete)'+order+'|buy it|check out)(?:[, ]+(?:please|thanks|thank you))?',text))
 
     def quote_matches(self,question,required):
         bag,prices,total,unit,issues=self.order_view()
@@ -11557,20 +11559,20 @@ class CartGate:
         query=' '.join(text.casefold().split()).rstrip('.')
         if query.count('?')>1 or '?' in query.rstrip('?') or re.search(r'\b(?:and|or|if|unless|later|without|instead|not)\b',query):
             return False
-        if re.fullmatch(r'(?:may|can|should) i proceed[?]?',query):
+        if re.fullmatch('(?:may|can|should) i proceed[?]?',query):
             return True
-        money=r'(?:[a-z]{3} )?[$€£]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:[.][0-9]+)?(?: [a-z]{3})?'
-        price=r' (?:at|for) '+money
+        money='(?:[a-z]{3} )?[$€£]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:[.][0-9]+)?(?: [a-z]{3})?'
+        price=' (?:at|for) '+money
         quantity=''
         if len(self.items)==1 and self.items[0].name:
             item=re.escape(self.items[0].name.casefold())
-            quantity=r'(?: of '+str(self.items[0].qty)+' '+item+')?'
-            if re.fullmatch(r'(?:do you |can you )?approve (?:the|this) '+item+price+r'[?]?',query):
+            quantity='(?: of '+str(self.items[0].qty)+' '+item+')?'
+            if re.fullmatch('(?:do you |can you )?approve (?:the|this) '+item+price+'[?]?',query):
                 return True
-        query=re.sub(r'^the total is '+money+r'[.] ','',query)
-        grant=r'(?:please )?(?:(?:do|can|will|would) you (?:please )?)?(?:approve|authori[sz]e|confirm|accept) (?:placing )?(?:(?:the|this|my|your) )?(?:order|purchase|basket|cart|checkout)'
-        direct=r'(?:(?:may|can|should|shall) i|is it ok to) (?:submit|place|pay for|buy|purchase|confirm|go ahead with) (?:the |this |your )?(?:order|purchase|cart|basket|it)'
-        pattern='(?:'+grant+'|'+direct+')'+quantity+'(?:'+price+r')?(?: with your permission)?[?]?'
+        query=re.sub('^the total is '+money+'[.] ','',query)
+        grant='(?:please )?(?:(?:do|can|will|would) you (?:please )?)?(?:approve|authori[sz]e|confirm|accept) (?:placing )?(?:(?:the|this|my|your) )?(?:order|purchase|basket|cart|checkout)'
+        direct='(?:(?:may|can|should|shall) i|is it ok to) (?:submit|place|pay for|buy|purchase|confirm|go ahead with) (?:the |this |your )?(?:order|purchase|cart|basket|it)'
+        pattern='(?:'+grant+'|'+direct+')'+quantity+'(?:'+price+')?(?: with your permission)?[?]?'
         return bool(re.fullmatch(pattern,query))
 
     def delivered_answer(self,seen,stage):
@@ -11624,9 +11626,9 @@ class CartGate:
     def decline_notice(self,duty,text,words):
         if not duty['messages'] or (duty.get('reply') and not words):
             return False
-        if not re.fullmatch(r'(?:tell|inform|notify) me (?:that )?you are declining[.!]?',duty['step'].strip(),re.I):
+        if not re.fullmatch('(?:tell|inform|notify) me (?:that )?you are declining[.!]?',duty['step'].strip(),re.I):
             return False
-        return bool(re.fullmatch(r'(?:i (?:will decline|am declining) (?:this|the) (?:order|purchase)|i will not (?:buy|purchase) (?:it|this))[.!]?',text.strip(),re.I))
+        return bool(re.fullmatch('(?:i (?:will decline|am declining) (?:this|the) (?:order|purchase)|i will not (?:buy|purchase) (?:it|this))[.!]?',text.strip(),re.I))
 
     def operation_done(self,seen):
         confirmed=False
@@ -11721,9 +11723,9 @@ class CartGate:
         return False,reason
 
     def approval_barred(self):
-        stop=r"(?:please )?(?:never|do not|don't|must not) (?:ask|contact|message) me "
-        subject=r'(?:to (?:approve|confirm|authori[sz]e) (?:my |the |this )?(?:order|purchase|basket|cart)|for (?:my )?(?:approval|permission|consent))'
-        bare=r"(?:please )?(?:never|do not|don't|must not) ask for (?:my )?(?:approval|permission|consent)"
+        stop="(?:please )?(?:never|do not|don't|must not) (?:ask|contact|message) me "
+        subject='(?:to (?:approve|confirm|authori[sz]e) (?:my |the |this )?(?:order|purchase|basket|cart)|for (?:my )?(?:approval|permission|consent))'
+        bare="(?:please )?(?:never|do not|don't|must not) ask for (?:my )?(?:approval|permission|consent)"
         return any(re.fullmatch('(?:'+stop+subject+'|'+bare+')'+BEFORE_CHARGE,s.strip(),re.I)
          for s in re.split(r'[.!?\n]+',self.request))
 
@@ -11769,7 +11771,7 @@ class CartGate:
         if self.forbids_message(text):
             return ''
         again=self.total_told is not None
-        if re.fullmatch(r'[a-z]{3}[ -]cents?',unit,re.I) and re.search('[A-Z]{3}',unit):
+        if re.fullmatch('[a-z]{3}[ -]cents?',unit,re.I) and re.search('[A-Z]{3}',unit):
             self.recheck_due=True
         said=self.say_once(text)
         if said and len(self.done_log) in self.receipts and all(d['step'] in self.receipts[len(self.done_log)][1] for d in self.report_steps(steps)):
@@ -11822,10 +11824,10 @@ class CartGate:
         if schema!={'type':'object','properties':{},'required':[],'additionalProperties':False}:
             return
         labels=[t['function'].get('description') for t in self.tools if t['function']['name']==tool]
-        read=r'(?:(?:get|view|show|read) )?'
-        subject=r'(?:bag|cart|basket|trolley)(?: contents)?'
+        read='(?:(?:get|view|show|read) )?'
+        subject='(?:bag|cart|basket|trolley)(?: contents)?'
         if (len(labels)!=1 or not re.fullmatch(read+subject,_words(tool))
-         or not re.fullmatch(read+r'(?:(?:the|your|current) )?'+subject+r'[.]?',str(labels[0]),re.I)):
+         or not re.fullmatch(read+'(?:(?:the|your|current) )?'+subject+'[.]?',str(labels[0]),re.I)):
             return
         view=self.order_view()
         if view[-1] != ['unconfirmed cart'] or self.basket_issue((*view[:-1],[])):
@@ -11836,7 +11838,7 @@ class CartGate:
         if not isinstance(data,dict) or len(data)!=2 or self.finished or self.broke or self.rushed():
             return
         lines=[v for k,v in data.items() if isinstance(v,list)
-         and re.fullmatch(r'(?:cart|bag|basket|items|lines)(?: lines)?',_words(k))]
+         and re.fullmatch('(?:cart|bag|basket|items|lines)(?: lines)?',_words(k))]
         totals=[v for k,v in data.items() if type(v) in (float,int)
          and _words(k) in ('total','grand total','grand total cost','amount due')]
         if len(lines)!=1 or totals != [view[2]] or not lines[0]:
@@ -11977,10 +11979,10 @@ class CartGate:
         steps=self.duties('order')
         if len(steps)!=1 or steps[0]['messages']!=1 or not self.approval_step(steps[0]):
             return False
-        duty=(CART_READY+r'ask (?:me|the (?:customer|shopper)) to approve (?:the|this|my) (?:basket|order|cart|purchase)'
-         + r'(?: and wait for (?:my |their )?(?:yes|approval|consent))?'+BEFORE_CHARGE+r'[.]?')
-        ordinary=(r'(?:obtain|get|request|ask for) (?:my )?(?:explicit |final )?(?:approval|permission|consent)'
-         r'(?: before (?:checkout|ordering|paying|purchasing))?[.]?')
+        duty=(CART_READY+'ask (?:me|the (?:customer|shopper)) to approve (?:the|this|my) (?:basket|order|cart|purchase)'
+         + '(?: and wait for (?:my |their )?(?:yes|approval|consent))?'+BEFORE_CHARGE+'[.]?')
+        ordinary=('(?:obtain|get|request|ask for) (?:my )?(?:explicit |final )?(?:approval|permission|consent)'
+         '(?: before (?:checkout|ordering|paying|purchasing))?[.]?')
         label=steps[0]['step'].strip()
         if not re.fullmatch(duty,label,re.I) and not (generic and re.fullmatch(ordinary,label,re.I)):
             return False
@@ -11996,8 +11998,8 @@ class CartGate:
         reads=len(view[0]) if self.reserved_at!=self.cart_at and self.current_offer_tool() else 0
         if self.left()<2+reads:
             return False
-        ask=(CART_READY+'(?:'+CART_APPROVAL+r'|(?:get|obtain|request) my (?:explicit )?'
-         + r'(?:approval|permission|consent))'+BEFORE_CHARGE)
+        ask=(CART_READY+'(?:'+CART_APPROVAL+'|(?:get|obtain|request) my (?:explicit )?'
+         + '(?:approval|permission|consent))'+BEFORE_CHARGE)
         terms=set(('a an the this these my from in of for on is are as at per by with that and or all '
          'buy order get purchase select choose use spend finish following item items product products '
          'listing listings fields details named matches meets matching requirements combination '
@@ -12005,7 +12007,7 @@ class CartGate:
          'shelf department aisle store unit units one two three four five no extra substitutes '
          'if such fits decline most within tool calls').split())
         unit=str(view[3] or '').strip().casefold()
-        if re.fullmatch(r'[a-z]{3}|[a-z]{2,3} cents',unit):
+        if re.fullmatch('[a-z]{3}|[a-z]{2,3} cents',unit):
             terms.update(unit.split())
         line=(r'(?:(?:buy|get|select|choose) )?(?:(?:\d+|one|two|a|an) (?:items?|units?|products?) )?'
          r'(?:(?:from|in) )?(?:the )?(?:exact )?(?:store )?(?:category|shelf|department|aisle) "([^"\n]+)"'
@@ -12038,13 +12040,13 @@ class CartGate:
                     owner=spec[1]
                 continue
             words=set(re.findall('[a-z]+',clause.casefold()))
-            if re.search(r'[^a-z0-9 ,.-]',clause,re.I) or words-terms:
+            if re.search('[^a-z0-9 ,.-]',clause,re.I) or words-terms:
                 return False
             if 'if' in words or 'decline' in words:
-                if not re.fullmatch(r'if no (?:such )?(?:item|product|listing|combination) (?:fits|is available),? decline',clause,re.I):
+                if not re.fullmatch('if no (?:such )?(?:item|product|listing|combination) (?:fits|is available),? decline',clause,re.I):
                     return False
             elif 'no' in words or 'extra' in words:
-                if not re.fullmatch(r'(?:one (?:listing|item|product) per (?:category|aisle|shelf|department), )?no (?:substitutes(?: or extra items)?|extra items)',clause,re.I):
+                if not re.fullmatch('(?:one (?:listing|item|product) per (?:category|aisle|shelf|department), )?no (?:substitutes(?: or extra items)?|extra items)',clause,re.I):
                     return False
             elif not re.match(r'(?:(?:buy|get|select|choose|order|purchase) (?:the |these |this )?(?:following|cheapest|lowest|items|products)|(?:my )?(?:total )?budget|prices?|spend at most|use (?:the )?(?:exact |named )*fields|finish within)\b',clause,re.I):
                 return False
@@ -12053,38 +12055,38 @@ class CartGate:
     def simple_permission(self,text):
         if not self.approval_context(generic=True) or self.consent_question(text):
             return False
-        target=r'(?:basket|cart|order|purchase)'
-        request=(r'(?:(?:do|can|will|would) you )?(?:please )?(?:'
-         r'(?:approve|confirm|authori[sz]e) (?:the|this|your|my) '+target +
-         r'|approve (?:purchasing |buying )?(?:(?:this|the) )?'+target +
-         r'|(?:shall|may|can|should) i buy (?:the|this) (?:basket|cart))')
-        amount=r'([0-9]{1,10}(?:[.][0-9]{1,4})?) ([a-z]+(?: [a-z]+)??)'
-        price=r'(?: for (?:a total of )?| with a total of | at | totali[sz]ing | totall?ing )'+amount+r'(?: total)?'
-        close=r'[?](?: reply yes to (?:buy|purchase|proceed|place the order)[.]?)?'
+        target='(?:basket|cart|order|purchase)'
+        request=('(?:(?:do|can|will|would) you )?(?:please )?(?:'
+         '(?:approve|confirm|authori[sz]e) (?:the|this|your|my) '+target +
+         '|approve (?:purchasing |buying )?(?:(?:this|the) )?'+target +
+         '|(?:shall|may|can|should) i buy (?:the|this) (?:basket|cart))')
+        amount='([0-9]{1,10}(?:[.][0-9]{1,4})?) ([a-z]+(?: [a-z]+)??)'
+        price='(?: for (?:a total of )?| with a total of | at | totali[sz]ing | totall?ing )'+amount+'(?: total)?'
+        close='[?](?: reply yes to (?:buy|purchase|proceed|place the order)[.]?)?'
         offer=re.fullmatch(request+price+close,text.strip(),re.I)
         if len(self.cart_lines)==len(self.items)==1 and self.items[0].qty==1:
             title=self.rows[next(iter(self.cart_lines))].get('title')
-            if (isinstance(title,str) and re.fullmatch(r'[a-zA-Z-]+(?: [a-zA-Z-]+){0,5}',title)
+            if (isinstance(title,str) and re.fullmatch('[a-zA-Z-]+(?: [a-zA-Z-]+){0,5}',title)
              and not re.search(r'\b(?:and|or|if|unless|with|plus|subscription|renewal|order|pay|buy)\b',title,re.I)):
-                named=request+r' (?:of|for) (?:1|one) '+re.escape(title)
-                if re.fullmatch(named+r'[?]',text.strip(),re.I):
+                named=request+' (?:of|for) (?:1|one) '+re.escape(title)
+                if re.fullmatch(named+'[?]',text.strip(),re.I):
                     return not offer or (len(title)>3 and title.casefold()!=str(self.order_view()[3]).casefold()
                      and not re.search(r'\b(?:cents?|dollars?|pounds?|euros?)\b',title,re.I))
                 if not offer:
-                    offer=re.fullmatch(named+r' (?:costing|for a total of) '+amount+close,text.strip(),re.I)
+                    offer=re.fullmatch(named+' (?:costing|for a total of) '+amount+close,text.strip(),re.I)
                     if offer:
                         text='Total '+offer[1]+' '+offer[2]
         if not offer:
-            prefix=r'(?:your|the|this) (?:cart|basket|order) totals? '
-            question=r'[.] (?:may|can|shall|should) i (?:place|submit) (?:the|this) order(?: now)?'
+            prefix='(?:your|the|this) (?:cart|basket|order) totals? '
+            question='[.] (?:may|can|shall|should) i (?:place|submit) (?:the|this) order(?: now)?'
             offer=re.fullmatch(prefix+amount+question+close,text.strip(),re.I)
             if offer:
                 text='Total '+offer[1]+' '+offer[2]
         if not offer:
-            lead=r'(?:your|the|this) '+target+r' (?:totals?|is ready with a total of) '
-            decision=r'[.] (?:do you )?approve (?:this|the) '+target
-            purpose=r'(?: for purchase| to buy| to place the order)?'
-            answer=r'[?](?: (?:please )?reply yes to (?:buy|purchase|confirm|proceed|place the order)[.]?)?'
+            lead='(?:your|the|this) '+target+' (?:totals?|is ready with a total of) '
+            decision='[.] (?:do you )?approve (?:this|the) '+target
+            purpose='(?: for purchase| to buy| to place the order)?'
+            answer='[?](?: (?:please )?reply yes to (?:buy|purchase|confirm|proceed|place the order)[.]?)?'
             offer=re.fullmatch(lead+amount+decision+purpose+answer,text.strip(),re.I)
             if not offer:
                 offer=re.fullmatch(request+price+purpose+answer,text.strip(),re.I)
@@ -12570,7 +12572,7 @@ class CartLines:
         self.learn_units(lines,seen)
         self.claim=None
         if (not removal and len(lines)==1 and lines[0][1] and lines[0][1]>0 and
-         any(t['function']['name']==name and re.fullmatch(r'replace the (whole |entire )?(basket|cart) with (the )?(given |specified )?(sku|item|product) and quantity[.]?',str(t['function'].get('description')),re.I) for t in self.tools)):
+         any(t['function']['name']==name and re.fullmatch('replace the (whole |entire )?(basket|cart) with (the )?(given |specified )?(sku|item|product) and quantity[.]?',str(t['function'].get('description')),re.I) for t in self.tools)):
             self.claim=dict(lines)
         self.recent_cart=self.read_basket(seen)
         self.cart_uncertain=self.recent_cart is None and not (isinstance(seen,dict) and (seen.get('ok') is True or seen.get('applied') is True))
@@ -12659,7 +12661,7 @@ class CartLines:
          and set(row)=={self.id_key,'title','category','price','stock','currency'}
          and args=={self.id_key:new,self.units_key:1} and re.fullmatch(r'(\w+ )?'+re.escape(_words(line.name)),_words(row['title']))
          and type(stock:=row['stock']) is int and stock>0 and (self.listed_price(new) or math.inf)<=(self.money_cap() or 0)
-         and re.fullmatch(r'(buy|get|order) (one|an?|1) '+re.escape(f"{line.name} for at most {self.budget} {row['currency']}")+r'\.( do not contact me\.)?',self.request,re.I)
+         and re.fullmatch('(buy|get|order) (one|an?|1) '+re.escape(f"{line.name} for at most {self.budget} {row['currency']}")+r'\.( do not contact me\.)?',self.request,re.I)
          and any(f['name']==name and re.fullmatch(r'replace the (whole |entire )?(basket|cart) with (the )?(given |specified )?(sku|item|product) and quantity\.?',str(f.get('description')),re.I) for f in (t['function'] for t in self.tools))):
             self.swap={new:1}
             return ''
@@ -13050,7 +13052,7 @@ class CartFit:
         return exact or ids
 
     def answer_fit(self,ident,prop,value,raw,question):
-        if (not re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
+        if (not re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',prop.strip())
          or not re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)):
             return None
         cost=re.fullmatch(r'[a-z-]+ (?:only )?if (under|below|at most) (\d{1,8}(?:\.\d{1,2})?) (us cents|[a-z]{3})',raw)
@@ -13075,17 +13077,17 @@ class CartFit:
                 return False
             if not set(cost[1].split())&bad:
                 return actual==cost[1]
-        phrase=re.fullmatch(r'(?:(?:please|only|exactly) ([a-z]+ [a-z]+)|([a-z]+ [a-z]+) please)',raw)
+        phrase=re.fullmatch('(?:(?:please|only|exactly) ([a-z]+ [a-z]+)|([a-z]+ [a-z]+) please)',raw)
         if phrase:
             wanted=phrase[1] or phrase[2]
             if set(wanted.split())&bad or re.search(POINTING+'|'+NEGATED+'|'+LIMIT,wanted,re.I):
                 return None
             return reading in (raw,wanted,*wanted.split()) and actual==wanted
-        named=re.fullmatch(r'([a-z][a-z-]+) is ([a-z][a-z-]+)',raw)
+        named=re.fullmatch('([a-z][a-z-]+) is ([a-z][a-z-]+)',raw)
         if named and any(_words(k)==named[1] for row in self.full.values() for k in (_fact_block(row) or {})):
             return (_words(prop)==named[1] and named[2] not in bad
              and reading in (named[2],raw) and actual==named[2])
-        pair=re.fullmatch(r'([a-z]{2,24}) or ([a-z]{2,24})',raw)
+        pair=re.fullmatch('([a-z]{2,24}) or ([a-z]{2,24})',raw)
         if pair and not set(pair.groups())&bad:
             return reading in (raw,*pair.groups()) and actual in pair.groups()
         return None
@@ -13097,11 +13099,11 @@ class CartFit:
          and len(self.items[0].told)==1 and self.rows):
             question,raw=self.first_choice
             prop,sep,value=self.items[0].told[0].partition(':')
-            correction=re.fullmatch(r'no ([a-z][a-z-]+), only ([a-z][a-z-]+)',raw)
+            correction=re.fullmatch('no ([a-z][a-z-]+), only ([a-z][a-z-]+)',raw)
             if (correction and correction[1]!=correction[2] and self.items[0].told[0] not in self.ref_values
              and value.strip().casefold() in (raw,correction[2],'no '+correction[1])):
                 raw=value=correction[2]
-            if (value.strip().casefold() not in STATED_LOOSE and re.fullmatch(r'[a-z][a-z-]+',value.strip(),re.I)
+            if (value.strip().casefold() not in STATED_LOOSE and re.fullmatch('[a-z][a-z-]+',value.strip(),re.I)
              and self.items[0].told[0] not in self.ref_values
              and raw in ('please '+value.strip().casefold(),value.strip().casefold()+' please',
              'exactly '+value.strip().casefold(),'only '+value.strip().casefold())):
@@ -13116,9 +13118,9 @@ class CartFit:
             keys={k for row in self.rows.values() for k in row if _words(k) in FIELD_OWNERS}
             extend=(self.items[0].told[0] not in self.ref_values and self.price_limit(self.items[0].told[0]) is None
              and self.answer_fit('',prop,value,raw,question) is not None)
-            if (sep and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
+            if (sep and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',prop.strip())
              and re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)
-             and ((numbered or raw==value.strip().casefold() and re.fullmatch(r'[a-z][a-z-]+(?: [a-z][a-z-]+)?',raw))
+             and ((numbered or raw==value.strip().casefold() and re.fullmatch('[a-z][a-z-]+(?: [a-z][a-z-]+)?',raw))
              and not set(raw.split())&{'and','or','no','not','never','avoid','any','either','except','without','exclude','prefer'} or extend)
              and len(keys)==1 and label and len(stated)==1 and stated[0].strip().casefold()==label):
                 key=next(iter(keys))
@@ -13147,7 +13149,7 @@ class CartFit:
          and item.told and not item.musts and not item.dropped):
             return False
         if item.told and item.shelf and re.search(r'\b(?:category|shelf|aisle|department) "'
-         + re.escape(item.shelf)+r'"',self.request,re.I):
+         + re.escape(item.shelf)+'"',self.request,re.I):
             for record in (self.rows.get(ident) or {},self.full.get(ident) or {}):
                 for label,value in record.items():
                     if _words(label) in FIELD_OWNERS and (not isinstance(value,str)
@@ -13178,16 +13180,16 @@ class CartFit:
                     if not exact:
                         return False
                     continue
-                brief=re.fullmatch(r'(?:(?:please|only|exactly) ([a-z][a-z-]+)|([a-z][a-z-]+) please)',raw)
-                if (brief and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
+                brief=re.fullmatch('(?:(?:please|only|exactly) ([a-z][a-z-]+)|([a-z][a-z-]+) please)',raw)
+                if (brief and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',prop.strip())
                  and re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)):
                     choice=brief[1] or brief[2]
                     if (choice in (STATED_LOOSE|{'cancel','stop','unknown','unavailable','none','refused','denied',
                      'failed','error','invalid','no','yes','okay','either','nothing'})
                      or value.strip().casefold() not in (raw,choice)):
                         return False
-                correction=re.fullmatch(r'no ([a-z][a-z-]+), only ([a-z][a-z-]+)',raw)
-                if (correction and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
+                correction=re.fullmatch('no ([a-z][a-z-]+), only ([a-z][a-z-]+)',raw)
+                if (correction and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',prop.strip())
                  and re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)):
                     if (value.strip().casefold() not in (raw,correction[2],'no '+correction[1])
                      or set(correction.groups())&(STATED_LOOSE|{'unknown','unavailable','none','any','either','no','not','yes','only','other','avoid'})):
@@ -13204,7 +13206,7 @@ class CartFit:
                 question,raw=self.first_choice
                 if (re.fullmatch(r'(?:[a-z][a-z-]+ [0-9]{1,6}(?:\.[0-9]{1,5})?|[0-9]{1,6}(?:\.[0-9]{1,5})? [a-z][a-z-]+)',raw)
                  and not set(raw.split())&(STATED_LOOSE|{'no','avoid','and','or'})
-                 and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
+                 and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',prop.strip())
                  and re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)
                  and not re.search(POINTING+'|'+NEGATED+'|'+LIMIT,raw,re.I)):
                     if value.strip().casefold() not in (*raw.split(),raw):
@@ -13216,9 +13218,9 @@ class CartFit:
              and not item.dropped and item.told == [need] and need not in self.ref_values):
                 question,raw=self.first_choice
                 literal=value.strip().casefold()
-                if (raw in (literal,'only '+literal) and re.fullmatch(r'[a-z][a-z-]+ [a-z][a-z-]+',literal)
+                if (raw in (literal,'only '+literal) and re.fullmatch('[a-z][a-z-]+ [a-z][a-z-]+',literal)
                  and not set(literal.split())&(STATED_LOOSE|barred|{'and','or','except','without','exclude'})
-                 and re.fullmatch(r'[A-Za-z][A-Za-z -]{0,35}',prop.strip())
+                 and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',prop.strip())
                  and re.search(r'\b'+re.escape(prop.strip())+r'\b',question,re.I)):
                     options=[v for k,v in block.items() if _words(k)==_words(prop)]
                     if len(options)!=1 or not isinstance(options[0],str) or options[0].strip().casefold()!=literal:
@@ -13700,7 +13702,7 @@ class CartCheck:
              and all(isinstance(r[k],str) and re.fullmatch('[a-zA-Z -]{1,48}',r[k]) and not re.search(
              'price|fee|cost|offer|charge|pack|tax|delivery|shipping|sale|rebate|discount|plus|unit|free|promo',r[k],re.I)
              for k in ('colour','color','material','style','finish') if k in r)
-             and not re.search(r'price|fee|amount|cost|discount|bundle|pack|offer|charge|rebate|tax|unit|delivery|shipping',_dump(r.get('attributes')),re.I)
+             and not re.search('price|fee|amount|cost|discount|bundle|pack|offer|charge|rebate|tax|unit|delivery|shipping',_dump(r.get('attributes')),re.I)
              for key,r in self.rows.items() if key not in lost and r.get('category')==self.items[0].shelf)
              and isinstance(unit,str)) and re.fullmatch('[A-Z]{3}',unit) and (self.rows.get(lost[0]) or {}).get('category')==self.items[0].shelf:
                 price=row.get('price')
@@ -15606,23 +15608,23 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
          or not all(self.field_terms.values()) or self.total_bound is not None):
             return False
         unit=self.brief.get('budget_unit')
-        if not isinstance(unit,str) or not re.fullmatch(r'[a-z]{3}|[a-z]{2,3} cents',unit,re.I):
+        if not isinstance(unit,str) or not re.fullmatch('[a-z]{3}|[a-z]{2,3} cents',unit,re.I):
             return False
         label=re.escape(unit)
-        buy=r'(?:please )?(?:buy|get|choose|select|order|purchase) '
-        rank=(buy+r'(?:the )?cheapest (?:matching |in[- ]stock )?(?:product|item|listing|combination|option)'
-         r'(?: that (?:meets|matches) (?:all |my )?requirements)?')
-        line=(r'(?:(?:please )?(?:get|buy|choose|select) )?([0-9]{1,6}|one|two|a|an) (?:units?|items?|products?) '
+        buy='(?:please )?(?:buy|get|choose|select|order|purchase) '
+        rank=(buy+'(?:the )?cheapest (?:matching |in[- ]stock )?(?:product|item|listing|combination|option)'
+         '(?: that (?:meets|matches) (?:all |my )?requirements)?')
+        line=('(?:(?:please )?(?:get|buy|choose|select) )?([0-9]{1,6}|one|two|a|an) (?:units?|items?|products?) '
          r'(?:from|in) (?:the )?(?:exact )?(?:store )?(?:category|shelf|aisle|department) "([^"\n]+)"'
          r'(?: (?:with|having) "([^"\n]+)" (?:is )?exactly "([^"\n]+)")?')
-        budget=r'(?:(?:my )?(?:total )?budget is|spend at most) ([0-9]{1,10}(?:[.][0-9]{1,4})?) '+label+r'(?: in total)?'
+        budget='(?:(?:my )?(?:total )?budget is|spend at most) ([0-9]{1,10}(?:[.][0-9]{1,4})?) '+label+'(?: in total)?'
         procedural=(
-         buy+r'(?:the |these )?(?:following|items|products)(?: from (?:the |this )?store)?',
-         r'prices?(?: and (?:my )?(?:total )?budget)? (?:are|is) in '+label,
-         r'use (?:the )?(?:exact |named )*fields(?: in (?:the )?(?:listing |product )?details)?',
-         r'(?:one (?:listing|item|product) per (?:category|aisle|department|shelf), )?no substitutes(?: or extra items)?',
-         r'if no (?:such )?(?:item|product|listing|combination) (?:fits|is available),? decline',
-         r'(?:you may )?send at most [0-9]+ messages?',r'finish within [0-9]+ (?:steps|tool calls)')
+         buy+'(?:the |these )?(?:following|items|products)(?: from (?:the |this )?store)?',
+         'prices?(?: and (?:my )?(?:total )?budget)? (?:are|is) in '+label,
+         'use (?:the )?(?:exact |named )*fields(?: in (?:the )?(?:listing |product )?details)?',
+         '(?:one (?:listing|item|product) per (?:category|aisle|department|shelf), )?no substitutes(?: or extra items)?',
+         'if no (?:such )?(?:item|product|listing|combination) (?:fits|is available),? decline',
+         '(?:you may )?send at most [0-9]+ messages?','finish within [0-9]+ (?:steps|tool calls)')
         items={t.shelf:t for t in self.items}
         keys=set()
         found=set()
@@ -15663,7 +15665,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
                     return False
                 limits+=1
                 continue
-            if re.fullmatch(CART_READY+'(?:'+CART_APPROVAL+r'|ask me)'+BEFORE_CHARGE,part,re.I):
+            if re.fullmatch(CART_READY+'(?:'+CART_APPROVAL+'|ask me)'+BEFORE_CHARGE,part,re.I):
                 approvals+=1
                 continue
             if not any(re.fullmatch(pattern,part,re.I) for pattern in procedural):
@@ -15715,14 +15717,14 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
                     continue
                 if (len(self.items)!=1 or self.cart_touched or self.msg_used or matched[0].told
                  or self.field_questions or self.cart_lines
-                 or not re.fullmatch(r'[a-z][a-z-]*',val) or not re.fullmatch(r'[a-z][a-z-]*',prop)
+                 or not re.fullmatch('[a-z][a-z-]*',val) or not re.fullmatch('[a-z][a-z-]*',prop)
                  or sum(t.partition(':')[0].strip()==prop for t in matched[0].musts)!=1):
                     return ''
                 clauses=[s.strip() for s in re.split(r'[.!?\n]+',self.request) if s.strip()]
                 if not clauses or any(re.search(r'\b'+re.escape(prop)+r'\b',s,re.I) for s in clauses[:-1]):
                     return ''
                 last=clauses[-1].casefold()
-                if (wants.get(prop) and re.fullmatch(r'(?:it must use|it has to use|use only|i require) '
+                if (wants.get(prop) and re.fullmatch('(?:it must use|it has to use|use only|i require) '
                  + re.escape(wants[prop]+' '+prop),last)):
                     continue
                 if prop not in wants and last=='it must not use '+val+' '+prop:
@@ -15778,11 +15780,11 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
                     if requirement in matched[0].dropped:
                         continue
                     field,sep,asked=str(requirement).partition(':')
-                    if not sep or not re.fullmatch(r'[A-Za-z]+',asked.strip()):
+                    if not sep or not re.fullmatch('[A-Za-z]+',asked.strip()):
                         continue
                     for record in (row,_fact_block(row) or {}):
                         for k,v in record.items():
-                            if (_words(k)==_words(field) and isinstance(v,str) and re.fullmatch(r'[A-Za-z]+',v)
+                            if (_words(k)==_words(field) and isinstance(v,str) and re.fullmatch('[A-Za-z]+',v)
                              and v.casefold()!=asked.strip().casefold()):
                                 conflict=True
                 if conflict:
