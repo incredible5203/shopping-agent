@@ -809,3 +809,9 @@ The recovery reader now checks the receipt before it can change local cart lines
 ## December 20 · v55 freeze
 
 The [version record](agent_v55.json) pins build `404ddaf224347e2b9da3c6ab52f5455ec0cbab07`. The [second comparison](dist/gate-v55.json) passed against 482 peers. SHA-256 `08cadfbfefd6c5798fa8c40c1b4dfd81e9c2478950ae17de92a7c3108dccf7df` matches source, distribution and archive. No paid evaluation, registration or submission. Release remains on hold.
+
+## December 20 · v56 decision after v55
+
+[Detailed decision](update-plan-agent-v56-2026-12-20.md) · [Study guide](analysis/v56-plan/README.md) · [Reproduction](analysis/v56-plan/replay.md) · [Verified manifest](analysis/v56-plan/out/verified.json)
+
+Select R for local implementation. Factoring seven checks in two groups recovers 590 bytes with unchanged measured decisions. In the payment fixture a fourth response key can allow another payment despite an explicit stop. Changing the shared warning path can also lose valid retries or authorize an exit from replayed evidence. Keep these changes separate from R. Wrong product selection remains the largest measured loss, affecting 80 missed purchases. The working line stays frozen at v55. Release remains on hold.
