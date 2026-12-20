@@ -1,0 +1,5 @@
+# fork_2 v81 submission on emerald hot2
+
+The operator supplied the CLI receipt on 20 December 2026 in Berlin. The file check printed OK. The backend accepted the [frozen artifact](../../../forks/fork_2/agent_v81.py) as `train` on `emerald/hot2`. Version ID transcribed from the receipt is `06b28192-064b-748c-8000-9342aec7f79c`. The backend was `https://api.oroagents.com`. It reported OpenRouter connected and set as default. The next allowed time shown was 21 December 2026, 12:06:26 UTC (13:06:26 Berlin).
+
+The [version record](../../../forks/fork_2/agent_v81.json) and local file agree on 899,316 bytes and SHA-256 `638a5d367ebd9fde9faaea157508779150d3daa8a462087429cb7fc3777cbd94`. Freeze commit `32206d30b656557e3d35ee94af953bc73a71cc98` predates the submission. Its record stays immutable. The [local inventory and comparison](../../../forks/fork_2/build-log-agent-v81-Codex.md) documented the outstanding cautions and advised against submission. The operator chose to submit on the existing hotkey. Acceptance establishes upload status only. There was no authenticated recheck, new upload or paid evaluation in this review.
