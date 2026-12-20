@@ -69,8 +69,9 @@
 | [v52](agent_v52.py) · 2026-12-19 | `46ff67094590df4320d00fed90af2e3ce5b79b6b` · Read consistent nested responses before granting an order | 899,763 · `6d98ed538066bb9743c2c4ccb9912d1edb594f073e7ae5b8cf7daa3c5191a38c` | [Gate](dist/gate-v52.json) · [verification](analysis/v52-build/out/verified.json) · [build](analysis/v52-build/README.md) · [record](agent_v52.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v53](agent_v53.py) · 2026-12-19 | `7c7f9238446a7e98c9707c04f346ca71c0be35e1` · Require agreement across paired refusal fields before granting an order | 899,820 · `df42f29b7e52b1ecef632e656bcb05dfa4eb20d1b2d3e162f8088e46a85ae1cf` | [Gate](dist/gate-v53.json) · [verification](analysis/v53-build/out/verified.json) · [build](analysis/v53-build/README.md) · [record](agent_v53.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 | [v54](agent_v54.py) · 2026-12-20 | `654564d52d1c487b2a3af452bd4ec48f35594fa4` · Bound wider lists and fields when checking an order for conflicting approval | 899,834 · `ef8d07fcf418a8afb748a46eb58de87ee9b78f5700cc086e6e4012a98f16da3b` | [Gate](dist/gate-v54.json) · [verification](analysis/v54-build/out/verified.json) · [build](analysis/v54-build/README.md) · [record](agent_v54.json) | **Frozen. Hold release.** No paid evaluation or submission. |
+| [v55](agent_v55.py) · 2026-12-20 | `404ddaf224347e2b9da3c6ab52f5455ec0cbab07` · Validate recovery cart receipts before updating local lines and approval | 899,969 · `08cadfbfefd6c5798fa8c40c1b4dfd81e9c2478950ae17de92a7c3108dccf7df` | [Gate](dist/gate-v55.json) · [verification](analysis/v55-build/out/verified.json) · [build](analysis/v55-build/README.md) · [record](agent_v55.json) | **Frozen. Hold release.** No paid evaluation or submission. |
 
-The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v54. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
+The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v55. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
 
 The internal limit is strictly below 900,000 bytes. The exact v0 copy needed at least 853 bytes removed. Its source and prompt comparisons both returned 1.0 against Hero. The builder's diagnostic similarity flag grants no originality clearance.
 
@@ -804,3 +805,7 @@ Select X only for a later local implementation. It blocks publication of rejecte
 [Implementation and checks](analysis/v55-build/README.md) · [Verified files](analysis/v55-build/out/verified.json) · [Reproduction](analysis/v55-build/replay.md)
 
 The recovery reader now checks the receipt before it can change local cart lines, product facts or approval. Of 228 new probes, 96 change post-read state only. The 540 ordinary histories retain 419 correct results. The source and distribution match the approved X candidate at 899,969 bytes. Release remains on hold.
+
+## December 20 · v55 freeze
+
+The [version record](agent_v55.json) pins build `404ddaf224347e2b9da3c6ab52f5455ec0cbab07`. The [second comparison](dist/gate-v55.json) passed against 482 peers. SHA-256 `08cadfbfefd6c5798fa8c40c1b4dfd81e9c2478950ae17de92a7c3108dccf7df` matches source, distribution and archive. No paid evaluation, registration or submission. Release remains on hold.
