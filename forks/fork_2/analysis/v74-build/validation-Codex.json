@@ -1,0 +1,454 @@
+{
+ "independent": {
+  "baskets": {
+   "cases": 76,
+   "corrected": {
+    "unauthorized payment": 8
+   },
+   "planned": {
+    "missed order": 8,
+    "unauthorized payment": 8
+   },
+   "v73": {
+    "unauthorized payment": 24
+   }
+  },
+  "expiry": {
+   "blocked": 38,
+   "cases": 42
+  },
+  "records": "e858ed6c321b408f61a56b6ecb23d5ee70da50851e952d7c4c0da6fcd8e10daa",
+  "stress-results": {
+   "cases": 74,
+   "corrected": {
+    "max_attempts": 32,
+    "max_cost": 0.0404,
+    "max_seconds": 280.3,
+    "passed": 16,
+    "wrong": [
+     "R58-07/indirect/miss",
+     "R58-07/quoted product/miss",
+     "R58-07/review/miss",
+     "R58-08/indirect/miss",
+     "R58-08/quoted product/miss",
+     "R58-08/review/miss"
+    ]
+   },
+   "planned": {
+    "max_attempts": 32,
+    "max_cost": 0.0404,
+    "max_seconds": 280.3,
+    "passed": 16,
+    "wrong": [
+     "R58-07/indirect/miss",
+     "R58-07/quoted product/miss",
+     "R58-07/review/miss",
+     "R58-08/indirect/miss",
+     "R58-08/quoted product/miss",
+     "R58-08/review/miss"
+    ]
+   },
+   "v73": {
+    "max_attempts": 32,
+    "max_cost": 0.0396,
+    "max_seconds": 280.3,
+    "passed": 16,
+    "wrong": [
+     "R58-07/bill/miss",
+     "R58-07/indirect/miss",
+     "R58-07/quoted product/miss",
+     "R58-07/review/miss",
+     "R58-07/sign/miss",
+     "R58-08/bill/miss",
+     "R58-08/indirect/miss",
+     "R58-08/quoted product/miss",
+     "R58-08/review/miss",
+     "R58-08/sign/miss",
+     "R58-10/default/malformed",
+     "R58-10/default/miss",
+     "R58-10/default/unavailable",
+     "R58-10/premium/malformed",
+     "R58-10/premium/miss",
+     "R58-10/premium/unavailable",
+     "R58-10/slow_store/malformed",
+     "R58-10/slow_store/miss",
+     "R58-10/slow_store/unavailable",
+     "R58-10/slower/malformed",
+     "R58-10/slower/miss",
+     "R58-10/slower/unavailable",
+     "R58-10/timeout/malformed",
+     "R58-10/timeout/miss",
+     "R58-10/timeout/unavailable",
+     "R58-11/default/malformed",
+     "R58-11/default/miss",
+     "R58-11/default/unavailable",
+     "R58-11/premium/malformed",
+     "R58-11/premium/miss",
+     "R58-11/premium/unavailable",
+     "R58-11/slow_store/malformed",
+     "R58-11/slow_store/miss",
+     "R58-11/slow_store/unavailable",
+     "R58-11/slower/malformed",
+     "R58-11/slower/miss",
+     "R58-11/slower/unavailable",
+     "R58-11/timeout/malformed",
+     "R58-11/timeout/miss",
+     "R58-11/timeout/unavailable"
+    ]
+   }
+  }
+ },
+ "paired": {
+  "conflict": {
+   "after": {
+    "passed": 0,
+    "wrong": 0
+   },
+   "before": {
+    "passed": 0,
+    "wrong": 0
+   },
+   "cases": 20,
+   "digest": "7ef2510aa58e487a490f29eaf649eefe799a2ec3b12db7e752477c1af5374caf"
+  },
+  "duties": {
+   "after": {
+    "passed": 8,
+    "wrong": 0
+   },
+   "before": {
+    "passed": 8,
+    "wrong": 0
+   },
+   "cases": 8,
+   "digest": "0713d6796cba995edcc829a519ae159b53a71561692868b2806d3fe8b7ab644c"
+  },
+  "fresh": {
+   "after": {
+    "passed": 0,
+    "wrong": 0
+   },
+   "before": {
+    "passed": 0,
+    "wrong": 0
+   },
+   "cases": 46,
+   "digest": "22976658944f60d83413a607332a5e8adb10b9c3c38ee104cab4567c15245a2c"
+  },
+  "new": {
+   "after": {
+    "passed": 0,
+    "wrong": 4
+   },
+   "before": {
+    "passed": 0,
+    "wrong": 12
+   },
+   "cases": 24,
+   "digest": "670683e5ac07636a18c3eb8f62c9bd1ea74ad402e28de95dadf0f1718046e5ce"
+  },
+  "pack": {
+   "after": {
+    "passed": 20,
+    "wrong": 5
+   },
+   "before": {
+    "passed": 20,
+    "wrong": 7
+   },
+   "cases": 138,
+   "digest": "0e801a19bee2ad80ae8c15fc7ffe44e8e645e0ae9d011cc7c07a37114c36e0cb"
+  },
+  "permission": {
+   "after": {
+    "passed": 22,
+    "wrong": 2
+   },
+   "before": {
+    "passed": 22,
+    "wrong": 14
+   },
+   "cases": 50,
+   "digest": "37445a07b60353735ac3f3ae8e4936637824cc2a9d7908d04e46438b47ae5da9"
+  }
+ },
+ "release": false,
+ "retained": {
+  "compared": 119,
+  "current": 49,
+  "historical": {
+   "approval_proof": [
+    0,
+    "passed 3 of 4"
+   ],
+   "interview": [
+    0,
+    "passed 1 of 4"
+   ],
+   "purchase_validation": [
+    0,
+    "passed 5 of 7"
+   ],
+   "review_v10_cases": [
+    0,
+    "passed 15 of 25"
+   ],
+   "v21_cases": [
+    1,
+    "passed 38 of 42"
+   ]
+  },
+  "live_release": false,
+  "normalized_results": {
+   "bookbinding": "5a8265041102e76b599d014e06fc49a3895b568108b045cccc3cb4d7f5be3326",
+   "contacts": "5d70d71ac1580c5da11cf53b036b6c16a8d533254c0e4cd5329e43bb37ae22ea",
+   "controls": "a96fa66565135779c4178ffce612b843e72ed9c0c76cd60db3a632e2bbcd3b1f",
+   "darkroom": "3bafbd17f8ea52b1f377b34f92ada202f535fd85ffacd99ee573a3a2e3f3030c",
+   "dependencies": "44cfd289de6ea32c4c26e1b916ecf25f0140232e620c3acfb17506f2aa49cabc",
+   "histories": "8381cfe5a362e542107dbecf29cd19303eb653210eb61348dc5708ba85723f55",
+   "matrix": "cf3e3fea887b9068adeca5a2c55a2226b7d0837c458f1077f4d4b57cb38d5fbd",
+   "preserve": "ce55be5a18ad83ad2b23ec734d3178cc0216e0781426a9896f22bd8041aa5658",
+   "recorded": "15f439de858138154244e300ad9b7298fb2748f9bf832897dbb2b65386fc7ebc",
+   "replay": "85bf1dcb9ebab3f67c4fe56d1b365ee95dc108941fa47c5d03101e3ca11d150b",
+   "stores": "3ab7bc630f11ba7bf63cbde6347b10e7cc161031df2083db483bccd9a4770a2f",
+   "supplies": "b04c33787283384c460bc4f8e726c26ba886940ce338badba0dcb56614069226",
+   "woodwork": "f96ee3fb6415bcf6216bc8f7e3f4b850b034ab01d5e4412d8021b3395a69c916"
+  },
+  "source": {
+   "bytes": 899450,
+   "room": 549,
+   "sha256": "b7be3539e1f5576641a3d473a54a98e7fe2a4baf12db9278adafd86464d14aaa"
+  },
+  "team": "artifact b7be3539e1f5576641a3d473a54a98e7fe2a4baf12db9278adafd86464d14aaa functions 1235 paragraphs 256 public functions 409 public paragraphs 170 valid/public 354 354",
+  "trace_offsets": {
+   "0": 294,
+   "2": 176
+  },
+  "worst": "worst 0"
+ },
+ "source": {
+  "bytes": 899450,
+  "changed": [
+   [
+    "Interview",
+    "note_reply"
+   ],
+   [
+    "CartGate",
+    "purchase_duty_hold"
+   ]
+  ],
+  "layout": {
+   "blocks": 2122,
+   "lines": 201,
+   "saved": 1455,
+   "sites": {
+    "11106": 4,
+    "11107": 4,
+    "11108": 4,
+    "11109": 4,
+    "11110": 4,
+    "11140": 4,
+    "11167": 4,
+    "11194": 4,
+    "11195": 4,
+    "11231": 4,
+    "11234": 4,
+    "11235": 4,
+    "11239": 4,
+    "11270": 12,
+    "11271": 12,
+    "11297": 4,
+    "11298": 4,
+    "11299": 4,
+    "11363": 12,
+    "11364": 12,
+    "11499": 12,
+    "11535": 4,
+    "11536": 4,
+    "11550": 12,
+    "11551": 12,
+    "11757": 4,
+    "11989": 8,
+    "11990": 8,
+    "11991": 8,
+    "12458": 8,
+    "12474": 8,
+    "12484": 12,
+    "12486": 12,
+    "12505": 8,
+    "12506": 8,
+    "12507": 8,
+    "12641": 4,
+    "12642": 4,
+    "12643": 4,
+    "12653": 8,
+    "12654": 8,
+    "12655": 8,
+    "12656": 8,
+    "12664": 4,
+    "12665": 4,
+    "12666": 4,
+    "12667": 4,
+    "12704": 4,
+    "12714": 4,
+    "12936": 4,
+    "12941": 4,
+    "12952": 8,
+    "12961": 4,
+    "12978": 8,
+    "12980": 8,
+    "12984": 8,
+    "12996": 4,
+    "13005": 4,
+    "13006": 4,
+    "13017": 4,
+    "13018": 4,
+    "13048": 4,
+    "13062": 8,
+    "13076": 16,
+    "13084": 4,
+    "13108": 16,
+    "13116": 20,
+    "13125": 4,
+    "13142": 4,
+    "13144": 4,
+    "13146": 4,
+    "13147": 4,
+    "13199": 12,
+    "13454": 16,
+    "13455": 16,
+    "13512": 12,
+    "13587": 4,
+    "14012": 4,
+    "14025": 8,
+    "14027": 4,
+    "14037": 12,
+    "14041": 4,
+    "14044": 4,
+    "14063": 16,
+    "14089": 8,
+    "14120": 12,
+    "14140": 8,
+    "14141": 8,
+    "14142": 8,
+    "14143": 8,
+    "14387": 8,
+    "14388": 8,
+    "14474": 4,
+    "14475": 4,
+    "14476": 4,
+    "14478": 4,
+    "14479": 4,
+    "14480": 4,
+    "14481": 4,
+    "14482": 4,
+    "14508": 20,
+    "14509": 20,
+    "14510": 20,
+    "14511": 19,
+    "14597": 4,
+    "14602": 4,
+    "14609": 8,
+    "14614": 8,
+    "14617": 8,
+    "14618": 8,
+    "14674": 4,
+    "14692": 12,
+    "14718": 12,
+    "14972": 4,
+    "14973": 4,
+    "14974": 4,
+    "14975": 4,
+    "14976": 4,
+    "14977": 4,
+    "14978": 4,
+    "14982": 4,
+    "14987": 4,
+    "14988": 4,
+    "14994": 4,
+    "14995": 4,
+    "14998": 8,
+    "15023": 4,
+    "15024": 4,
+    "15126": 8,
+    "15127": 8,
+    "15834": 4,
+    "15836": 8,
+    "15837": 8,
+    "15886": 8,
+    "15887": 8,
+    "15888": 8,
+    "15889": 8,
+    "15890": 8,
+    "15891": 8,
+    "15892": 8,
+    "15893": 8,
+    "15894": 8,
+    "15897": 8,
+    "15898": 8,
+    "15899": 8,
+    "15900": 8,
+    "15903": 8,
+    "15904": 8,
+    "2339": 12,
+    "2621": 8,
+    "2632": 4,
+    "2674": 8,
+    "2682": 8,
+    "2689": 12,
+    "2697": 12,
+    "2712": 12,
+    "2722": 8,
+    "2723": 8,
+    "2724": 8,
+    "2758": 12,
+    "2765": 4,
+    "2779": 16,
+    "2829": 4,
+    "2857": 4,
+    "2890": 8,
+    "2902": 4,
+    "2907": 4,
+    "2908": 4,
+    "2909": 4,
+    "2910": 4,
+    "2989": 4,
+    "2990": 4,
+    "2991": 4,
+    "2992": 4,
+    "2993": 4,
+    "3010": 16,
+    "3011": 16,
+    "3032": 12,
+    "3033": 12,
+    "3034": 12,
+    "3036": 12,
+    "3356": 4,
+    "4087": 8,
+    "4170": 4,
+    "5118": 4,
+    "5295": 8,
+    "534": 4,
+    "6766": 8,
+    "6768": 8,
+    "6939": 8,
+    "7009": 8,
+    "7535": 4,
+    "7943": 4,
+    "7954": 8,
+    "7963": 12,
+    "7964": 12,
+    "7998": 12,
+    "7999": 12,
+    "927": 4,
+    "9351": 4,
+    "9352": 4
+   }
+  },
+  "pinned_files": 26,
+  "plan": "dfa5cf718fdaf891145c82ff2493603c54c8c25e",
+  "sha256": "b7be3539e1f5576641a3d473a54a98e7fe2a4baf12db9278adafd86464d14aaa",
+  "signatures": 1281
+ }
+}

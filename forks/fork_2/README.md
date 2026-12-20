@@ -10,6 +10,11 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** [U75 implements the v74 approval safeguard](build-log-agent-v74-Codex.md).
+The [independent controls](analysis/v74-build/README.md) detected eight lost valid orders in the first candidate.
+The corrected implementation restores them and prevents 16 unauthorized payments on the same panel.
+Other unsafe cases still block release.
+
 **December 20, 2026.** The [Race 57–59 reassessment](../../winners/research/race59-train-Codex-2026-12-20/README.md)
 and [v73 failure analysis](analysis/v74-plan/review-agent-v73-Codex.md) lead to the [v74 decision](update-plan-agent-v74-Codex-2026-12-20.md).
 [Paired tests](analysis/v74-plan/README.md) support one missing-approval safeguard for an offline build.
