@@ -828,3 +828,9 @@ Source `9a849f5152fe4f4336bdc9944b34b671cbbe7855` implements R. The two helpers 
 The [version record](agent_v56.json) pins build `3be35015cffd9ce4bd3d7b4753d95e75861b2fec`. The [second comparison](dist/gate-v56.json) passed against 484 peers. SHA-256 `dca03ace143af28beeebb90247693fc408fddce61879e445ec615c40cf496b67` matches source, distribution and archive. No paid evaluation, registration or submission. Release remains on hold.
 
 The verified build commit is `c1d63c378262de4acbfa9217f0e72dc205d385ac`. A commit on another line advanced HEAD before the builder read it. The entire fork_4 tree is identical in the two commits.
+
+## December 20 · v57 decision after v56
+
+[Dependency analysis and decision](update-plan-agent-v57-2026-12-20.md) · [Study guide](analysis/v57-plan/README.md) · [Reproduction](analysis/v57-plan/replay.md) · [Verified manifest](analysis/v57-plan/out/verified.json)
+
+Select N for local implementation. A current, fully matched prohibition after a verified payment prefix can stop further calls without granting an exit or another payment. The candidate removes nine repeats in the payment panel and 16 in the warning panel. The historical results are unchanged. Keep ordinal repair, cost and exit authority, independent receipt content and cart replacement separate. Of 80 selection misses, 62 first disagree or lack evidence at entry and 18 do so later. The same combined signal reaches 19 existing correct orders. The working agent remains frozen at v56. Release remains on hold.
