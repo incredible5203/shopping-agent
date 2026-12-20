@@ -980,3 +980,9 @@ The frozen control remains [v65](agent_v65.py) at `007ca8472fb89a67d7c06931a9be6
 [Build evidence](analysis/v66-build/README.md) · [Reproduction](analysis/v66-build/replay.md) · [Verified manifest](analysis/v66-build/out/verified.json) · [Frozen source](agent_v66.py)
 
 Source `d119a24e45462fce8e57eb5214b775dc6f3a4849`, verified build `7bd515a56719bb564b568c505c0d38b9da547663`, freeze input `8a416a10412c76e361d359f6bb93a132726df719`. Both shared comparisons pass, covering 506 and 507 peers. The three files match the selected BT bytes. In 288 additional dispatch checks, unsupported attempts fall from 156 to 48 with 60 correct orders retained. An 80-episode stress test loses 14 raw passes after withholding premature orders and costs an additional 0.221182 modeled units. Uncertain payment retries, wider replies and missed notices remain release blockers. Local evidence only.
+
+## December 20 · v67 planning after the v66 freeze
+
+[Confirmed scope](update-plan-agent-v67-2026-12-20.md) · [Failure analysis and evidence](analysis/v67-plan/README.md) · [Replay](analysis/v67-plan/replay.md) · [Verification](analysis/v67-plan/out/verified.json)
+
+The frozen control remains [v66](agent_v66.py) at `0377b857b111abf2e0ac389c5f6deb6db6bfb114`. Select the disposable 899,989-byte RKY candidate for the next implementation. Check the source and width of possible answers before evaluating any additional grant. On 204, 240 and 144 dispatches this preserves 72, 108 and 72 valid orders and withholds 66, 60 and 24 unsupported attempts. Two earlier designs each lose 48 valid purchases in separate controls. The 128 additional conversations lose 16 raw passes and require more recovery work. Unresolved payments, ambiguous speakers and unverified amendments still block release. No v67 implementation, hosted run or submission.
