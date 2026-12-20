@@ -2,6 +2,10 @@
 
 **Frozen at [v46](agent_v46.py) on 2026-12-20.** [Record](agent_v46.json) · [Verification](analysis/v46/README.md) · No paid evaluation or submission for v46. The operator’s [v45 submission](../../notes/submissions/fork5-v45-ridge-hot1-2026-12-20/README.md) qualified as jasmine, version 3, with 2/2 required successes and a qualifier score of 0.8333. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V47 decision after freezing v46](update-plan-agent-v47-Codex-2026-12-20.md)** · [Protocols](analysis/v47-plan/README.md) · [Function map](analysis/v47-plan/related.csv) · [Format comparisons](analysis/v47-plan/formats.csv) · [Traces](analysis/v47-plan/routes.csv) · [Historical differences](analysis/v47-plan/historical.csv)
+
+NGJL is selected for later implementation. Recognize an explicit merchant restriction, handle floating zero stock only with the coverage checks, and prefer a confirmed equal-price offer under a bounded same-line rule. Wrong orders fall from 416 to 360 in 1,680 hard tasks and from 344 to 148 in 592 new cases. All 880 transfer records are unchanged. The results are offline. V46 remains frozen.
+
 **[V46 decision after freezing v45](update-plan-agent-v46-Codex-2026-12-20.md)** · [Protocols](analysis/v46-plan/README.md) · [Function map](analysis/v46-plan/related.csv) · [Alternatives](analysis/v46-plan/totals.csv) · [Paired histories](analysis/v46-plan/twins.csv) · [Prior losses](analysis/v46-plan/questions.csv)
 
 V46 implements CREDPJHAVQ. It narrows when to ask one property again, checks a conflicting model reading against the shopper's words and visible alternatives, and recognizes two additional forms of later approval. In 496 simulated cases, product hits rise from 270 to 385 and wrong purchases fall from 186 to 63. Four raw hits become holds for approval. The candidate preserves all 192 alternate-need histories and still misses important paraphrases. These are offline results.
