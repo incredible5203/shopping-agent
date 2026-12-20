@@ -1,0 +1,7 @@
+# Protocol for the v80 review
+
+First reproduce the frozen control. Use distinct fixtures for permission, offer interpretation, elapsed contact budget, receipt evidence, actual actions and completeness of the final result. Test single and mixed item types, packs and line counts, strict and inclusive limits, changes during preparation and after the last read, unknown envelopes, quoted cancellation, actor and recipient, two endings and a genuine later grant. Preserve negative controls. Check the first erroneous state against the matched success. Rank mechanisms by irreversible harm and recoverable main-stage orders.
+
+Separate the opening amount reader from the general request scope. Test them independently and together. Reuse an existing quantity grammar only if the stated number and product agree with the interpreted lines. Test incorrect quantities and different names. Do not infer the contents of a pack. Test quote handling separately from payment and cancellation, and shipping questions separately from a later grant. Test interactions with row refusal and customer-coded exceptions. Inspect mixed product interpretation separately from payment policy.
+
+Reject any lost success, new unauthorized change, missed obligation, increased use of attempts, model calls, contacts, steps or cost per visit, or change outside the explained scope. Compare fresh and retained stores, mixed and alternating runs, real-response prefixes and technical checks. Preserve the 0.55 qualification goal separately from main-stage performance. No provider requests.
