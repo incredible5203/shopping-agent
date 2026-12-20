@@ -2065,13 +2065,15 @@ class Runtime:
                 self.model_rows[-1]['unread']=True
             if self.broke or self.no_credit or self.calls>=self.limits.all_calls:
                 return
+    def order_pattern(self):
+        counts={1:'one|an?',2:'two',3:'three',4:'four',5:'five'}
+        return ' and '.join('(?:'+str(i.qty)+'|'+counts.get(i.qty,'(?!)')+') '+re.escape(i.name.lower())+('s?'if i.qty>1 else '')for i in self.items)
     def opening_block(self,edit):
         if self.msg_used or self.shopper_words:return False
         if not self.items or self.order_events or self.held_grant:return False
         head,*tail=re.split(r'[.!]+\s+',' '.join(self.request.lower().split()).rstrip('.!'))
         if not tail or any(not re.fullmatch(r'[\w -]+',i.name)for i in self.items):return False
-        counts={1:'one|an?',2:'two',3:'three',4:'four',5:'five'}
-        goods=' and '.join('(?:'+str(i.qty)+'|'+counts.get(i.qty,'(?!)')+') '+re.escape(i.name.lower())+('s?'if i.qty>1 else '')for i in self.items)
+        goods=Runtime.order_pattern(self)
         if not re.fullmatch('(?:please )?(?:buy|order) '+goods,head):return False
         found=False
         for line in tail:
@@ -2262,8 +2264,8 @@ class Request:
         raw=' '.join(self.request.lower().split()).rstrip('.!')
         if'do not check out if'in raw or'do not pay if'in raw:
             order,*entries=re.split(r'[.!]+ +',raw)
-            goods=' and '.join(r'(?:one|an?|1) '+re.escape(i.name.lower())for i in self.items)
-            if goods and all(i.qty==1 and re.fullmatch(r'[\w -]+',i.name)for i in self.items)and re.fullmatch(r'(?:please )?(?:buy|order) '+goods,order):
+            goods=Runtime.order_pattern(self)
+            if goods and all(type(i.qty)is int and i.qty>0 and re.fullmatch(r'[\w -]+',i.name)for i in self.items)and re.fullmatch(r'(?:please )?(?:buy|order) '+goods,order):
                 if entries and re.fullmatch(r'my total budget is [0-9]{1,9} us cents',entries[0]):
                     entries.pop(0)
                 banned=[x for x in entries if re.fullmatch(r"wait for my (approval|permission)|i must sign off first|(?:please )?(?:never|do not|don't) (?:pay|check out|place the order)",x)]
@@ -2948,8 +2950,8 @@ messages=count,reply=reply,conditional=bool(re.search(CONDITIONAL_STEP,text,re.I
             elif re.fullmatch(r'do not check out if the (cost|total) exceeds [0-9]{1,9} us cents',s)or re.fullmatch(r'''the (printed )?(title|label|caption) (is|reads) ('[\w -]+'|"[\w -]+")''',s)or re.fullmatch(r'prepare my (?:basket|cart)|ask which (?:colou?r|finish|material|size) i prefer',s)or s in('never mind','ask me anything you need',"don't contact me",'no more questions'):
                 continue
             elif s!='i have changed my mind':
-                goods=' and '.join(r'(?:one|an?|1) '+re.escape(i.name.lower())for i in self.items)
-                if not goods or any(i.qty!=1 or not re.fullmatch(r'[\w -]+',i.name)for i in self.items):
+                goods=Runtime.order_pattern(self)
+                if not goods or any(type(i.qty)is not int or i.qty<1 or not re.fullmatch(r'[\w -]+',i.name)for i in self.items):
                     return''
                 if revised and s.startswith(('buy ','order ','add ','put ','only ')):no_edit=False
                 if end:=re.fullmatch(r"(?:only )?(?:put|add) "+goods+r" (?:in|to) my (?:cart|basket)( only|,? (?:and|but) (?:stop there|(?:do not|don't) (?:pay|check out|buy)))?",s):
@@ -7887,6 +7889,7 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
         return sent
 
     def note_reply(self,reply,sent,number,text):
+        full=re.fullmatch
         self.msg_used+=1
         answer=_obs(reply)
         body=_cart_response(answer)
@@ -7928,163 +7931,163 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
             direct=(answer in(words,{'reply':words},{'value':words})or isinstance(answer,dict)
              and answer.get('delivered')is True and answer=={'reply':words,'delivered':True})
             instruction=' '.join(words.lower().split()).rstrip('.!')
-            if not(limited:=direct and asking and instruction in('yes','i approve')and re.search(r'^[^.!?]+\. before you (pay|order|check out), [^.!?]+ total( in cents)? and wait for my \w+[.!] (if|when) i (say|write|answer|reply( with)?) '+instruction+r',? (it |that )?((only|just) means ((keep|continue) (looking|browsing|searching)|show (me )?more (options|products))|does not authorize payment|i am only confirming the (selected )?(size|colou?r))[.!]( i must give separate payment authorization[.!])? *$',(' '.join(self.request.split())if(plain:=self.msg_used==1 and re.match(r'(please )?(buy|order) '+' and '.join(r'(one|1|an?) '+re.escape(i.name)for i in self.items)+r'\.',self.request,re.I))else self.request),re.I))and not self.process and direct and asking and instruction in('yes','i approve')and not(self.pending_write or self.order_events or self.checkout_pending or self.checkout_quote_pending or self.env.kept or self.mandate or re.search(r'\b(?:code|phrase|signal|password)\b',self.request,re.I))and re.fullmatch(r'the (?:cart|basket|order) total is \d+ us cents[.] (?:may|can|shall|should) i place (?:the|your) order\?',text,re.I)and self.held_cart()and self.total_agrees(text,self.cart_total()):
+            if not(limited:=direct and asking and instruction in('yes','i approve')and re.search(r'^[^.!?]+\. before you (pay|order|check out), [^.!?]+ total( in cents)? and wait for my \w+[.!] (if|when) i (say|write|answer|reply( with)?) '+instruction+r',? (it |that )?((only|just) means ((keep|continue) (looking|browsing|searching)|show (me )?more (options|products))|does not authorize payment|i am only confirming the (selected )?(size|colou?r))[.!]( i must give separate payment authorization[.!])? *$',(' '.join(self.request.split())if(plain:=self.msg_used==1 and re.match(r'(please )?(buy|order) '+' and '.join(r'(one|1|an?) '+re.escape(i.name)for i in self.items)+r'\.',self.request,re.I))else self.request),re.I))and not self.process and direct and asking and instruction in('yes','i approve')and not(self.pending_write or self.order_events or self.checkout_pending or self.checkout_quote_pending or self.env.kept or self.mandate or re.search(r'\b(?:code|phrase|signal|password)\b',self.request,re.I))and full(r'the (?:cart|basket|order) total is \d+ us cents[.] (?:may|can|shall|should) i place (?:the|your) order\?',text,re.I)and self.held_cart()and self.total_agrees(text,self.cart_total()):
                 self.bill_grant=self.step,self.msg_used,self.cart_at,self.approval_context()
             brief=' '.join(self.request.lower().split()).rstrip('.!')
-            topic=re.fullmatch(r'(?:any (?:final |further )?instructions|(?:may|can|shall|should) i (?:check out|place (?:the|your) order))\?',text.strip(),re.I)
+            topic=full(r'(?:any (?:final |further )?instructions|(?:may|can|shall|should) i (?:check out|place (?:the|your) order))\?',text.strip(),re.I)
             q=answer in(words,{'reply':words},{'value':words})and topic
-            scoped=direct and getattr(self,'payment_context',True)and(topic or re.fullmatch(
+            scoped=direct and getattr(self,'payment_context',True)and(topic or full(
              r'(?:(?:i see (?:colou?r|material|finish|size) listed as [\w ,\-]+\. )?what (?:colou?r(?: or material)?|size|material|finish) would you like for the [\w -]+|which colou?r (?:do you prefer|looks good)|is it all right to place my order)\?',text.strip(),re.I))and self.items and all(
-             i.qty==1 and re.fullmatch(r'[\w -]+',i.name)for i in self.items)and re.fullmatch(
+             i.qty==1 and full(r'[\w -]+',i.name)for i in self.items)and full(
              r'(?:please )?(?:buy|order) '+' and '.join(r'(?:one|an?|1) '+re.escape(i.name.lower())for i in self.items)+r'(?:[.!] (?:wait for my approval|i must sign off first|use my default address|it is a gift))?',
              brief)and all(
-             self.same_instruction(h)or re.fullmatch(r"(?:i prefer )?[\w-]+(?:,? please)?|yes, proceed|i approve|(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?|yes,? if the total is (?:under|less than|at most|up to) [0-9]{1,9} (?:us )?cents",h)
+             self.same_instruction(h)or full(r"(?:i prefer )?[\w-]+(?:,? please)?|yes, proceed|i approve|(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?|yes,? if the total is (?:under|less than|at most|up to) [0-9]{1,9} (?:us )?cents",h)
              for h in(s.strip().lower().rstrip('.!')for s in self.shopper_words))
             self.payment_context=bool(scoped)
-            delivery,inscription=r'(how much is (shipping|delivery|postage)|what (will|does) (shipping|delivery|postage) cost|how long is (shipping|delivery|postage)|how many days does (shipping|delivery|postage) take|what is (the )?(shipping|delivery|postage) (fee|cost))\??',r'(please )?(write|print|engrave) "[^"]+" on (my|the) (card|tag|parcel|label|box)|the (text|wording) on the (card|tag|sign) should read "[^"]{1,160}"'
+            delivery,inscription=r'(how much is (shipping|delivery|postage)|what (will|does|would) (shipping|delivery|postage) cost|how long is (shipping|delivery|postage)|how many days does (shipping|delivery|postage) take|what is (the )?(shipping|delivery|postage) (fee|cost))\??',r'(please )?(write|print|engrave) "[^"]+" on (my|the) (card|tag|parcel|label|box)|(the (text|wording) on the (card|tag|sign) should read|the message on the plaque should say) "[^"]{1,160}"'
             past,received=self.shopper_words,direct or answer in({'data':{'reply':words}},{'reply':{'reply':words}})
-            pref=bool(past and re.fullmatch(r'(i prefer [\w-]+|yes, but do not pay yet)[.!]?',past[0],re.I))
-            ordinary=all(re.fullmatch(delivery,v,re.I)for v in past)or len(past)==1 and re.fullmatch(r'(i prefer )?[\w-]+[.!]?',past[0],re.I)
+            pref=bool(past and full(r'(i prefer [\w-]+|yes, but do not pay yet)[.!]?',past[0],re.I))
+            ordinary=all(full(delivery,v,re.I)for v in past)or len(past)==1 and full(r'(i prefer )?[\w-]+[.!]?',past[0],re.I)
             limit,yes_cap=self.mandate,r'yes,? if the total is (under|less than|at most|up to) ([0-9]{1,9}) us cents'
-            literal=direct and topic and re.fullmatch(inscription,instruction)
+            literal=direct and topic and full(inscription,instruction)
             w=words.strip().lower().rstrip('.!')
             revise=direct and topic and not limit and active and self.msg_used==getattr(self,'term_turn',0)+1
             simple=direct or answer=={'reply':words,'sent':True}
             current=active and simple and not self.order_events
-            revise=revise or current and(topic and limit=='hold'and instruction.startswith('i withdraw my prior condition. ')or not limit and re.fullmatch(r'what is your (?:latest |new )?(?:total )?price limit\?',text.strip(),re.I))
+            revise=revise or current and(topic and limit=='hold'and instruction.startswith('i withdraw my prior condition. ')or not limit and full(r'what is your (?:latest |new )?(?:total )?price limit\?',text.strip(),re.I))
             if revise or scoped or limit!=''and w and q and(not self.shopper_words or limit is None or limit=='hold'and all(self.same_instruction(s.strip().lower().rstrip('.!'))for s in self.shopper_words)):
-                t=re.fullmatch(r'(?:yes,? if the total is|(?:please|you may) pay if it (?:is|costs)) (under|less than|at most|up to) ([0-9]{1,9}) (us )?cents',w.removeprefix('i withdraw my prior condition. ')if revise else w)
+                t=full(r'(?:yes,? if the total is|(?:please|you may) pay if it (?:is|costs)) (under|less than|at most|up to) ([0-9]{1,9}) (us )?cents',w.removeprefix('i withdraw my prior condition. ')if revise else w)
                 if t and(t[3]or self.spending_unit()=='US CENTS'):
                     self.pay_term=int(t[2]),t[1]in('under','less than')
                     self.term_turn=self.msg_used
             linked=direct and topic and self.order_events and(getattr(self,'joint_at',-1)==self.msg_used-1 or self.held_grant)
             if(limit!=''or linked)and w:
-                if(q or linked)and re.fullmatch(r'(yes,? (but )?)?(only after|(please )?wait until) (tomorrow|next (week|weekend|month)|(mon|tues|wednes|thurs|fri|satur|sun)day)',w):
+                if(q or linked)and full(r'(yes,? (but )?)?(only after|(please )?wait until) (tomorrow|next (week|weekend|month)|(mon|tues|wednes|thurs|fri|satur|sun)day)',w):
                     self.mandate='stop'if limit in('stop','')else 'hold'
-                elif q and limit in('stop','hold')and re.fullmatch(r'''(?:(?:please )?(?:print|engrave|write)(?::)? |the (?:text|wording) on the (?:card|tag|sign) should read )(['"])[^'"]{1,160}\1|(['"])[^'"]{1,160}\2 is the (?:text|wording) (?:on|for) the (?:tag|card|sign)''',w):
+                elif q and limit in('stop','hold')and(literal and self.request_scope()or full(r'''(?:(?:please )?(?:print|engrave|write)(?::)? |the (?:text|wording) on the (?:card|tag|sign) should read )(['"])[^'"]{1,160}\1|(['"])[^'"]{1,160}\2 is the (?:text|wording) (?:on|for) the (?:tag|card|sign)''',w)):
                     pass
-                elif limit in('hold','stop')and(limit=='stop'and(received)and(topic or direct and not asking and re.fullmatch(r'what (finish|material|size|colou?r) would you like for the [\w -]+\?',text.strip(),re.I))and self.cancelled_order and len(past)>pref and all(re.fullmatch(delivery,v,re.I)or re.fullmatch(r'(i prefer [\w-]+|yes, but do not pay yet)[.!]?',v,re.I)or re.fullmatch(inscription,' '.join(v.lower().split()).rstrip('.!'))for v in past[pref+1:])and self.request_scope()and re.fullmatch(r'cancel (my |the )?(order|purchase)[.!]?',past[pref],re.I)and(re.fullmatch(delivery,instruction)or direct and re.fullmatch(r'''(yes[,.! ]+(but )?)?(please )?(do not|don't|never) pay( yet)?''',instruction))or self.same_instruction(w)or direct and topic and(self.order_events or limit=='stop'and self.cancelled_order and self.request_scope()and re.fullmatch(r'cancel (my |the )?(order|purchase)[.!]?',''.join(self.shopper_words[:1]),re.I)and not re.search(r'\b(cart|basket|re(fill|sum|st|order)|add|prepar|put|back|again|stag)',instruction))and re.fullmatch(r'i prefer (\w+|(?!(?:[\w-]+ ){0,2}(pay|buy|order|proceed|checkout|check out|approve)\b)[\w-]+( [\w-]+){0,2})|i (revoke|withdraw) (my )?(permission|consent|approval)',instruction)):
+                elif limit in('hold','stop')and(limit=='stop'and(received)and(topic or direct and not asking and full(r'what (finish|material|size|colou?r) would you like for the [\w -]+\?',text.strip(),re.I))and self.cancelled_order and len(past)>pref and all(full(delivery,v,re.I)or full(r'(i prefer [\w-]+|yes, but do not pay yet)[.!]?',v,re.I)or full(inscription,' '.join(v.lower().split()).rstrip('.!'))for v in past[pref+1:])and self.request_scope()and full(r'cancel (my |the )?(order|purchase)[.!]?',past[pref],re.I)and(full(delivery,instruction)or direct and full(r'''(yes[,.! ]+(but )?)?(please )?(do not|don't|never) pay( yet)?''',instruction))or self.same_instruction(w)or direct and topic and(self.order_events or limit=='stop'and self.cancelled_order and self.request_scope()and full(r'cancel (my |the )?(order|purchase)[.!]?',''.join(self.shopper_words[:1]),re.I)and not re.search(r'\b(cart|basket|re(fill|sum|st|order)|add|prepar|put|back|again|stag)',instruction))and full(r'i prefer (\w+|(?!(?:[\w-]+ ){0,2}(pay|buy|order|proceed|checkout|check out|approve)\b)[\w-]+( [\w-]+){0,2})|i (revoke|withdraw) (my )?(permission|consent|approval)',instruction)):
                     pass
                 elif(limit!='wait'or q or asking and(asking is True or not asking.start()))and(
                  asking and w in('no','not yet','wait')
-                 or re.fullmatch(r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?",w)):
+                 or full(r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?",w)):
                     if limit=='':self.mandate='stop'
                     elif limit in(None,'wait')and q:self.mandate='hold'
-                elif limit=='wait'or not re.fullmatch(r'(?:the )?(?:colou?r|size|material|texture) is fine',w):
+                elif limit=='wait'or not full(r'(?:the )?(?:colou?r|size|material|texture) is fine',w):
                     self.mandate=None if q and not self.shopper_words and w in('yes','go ahead','i approve')else ''
-            if re.search(r"\b(?:cancel|call off|stop|abort) (?:(?:the |this |my |that )?(?:order|purchase|checkout)|everything)\b|"
+            if not literal and re.search(r"\b(?:cancel|call off|stop|abort) (?:(?:the |this |my |that )?(?:order|purchase|checkout)|everything)\b|"
              r"\b(?:withdraw|revoke) (?:my )?(?:permission|consent|approval)\b|"
              r"^\s*(?:please )?cancel(?: please)?[.! ]*$",words,re.I)and not re.search(
              r"\b(?:do not|don.t|never) (?:want to )?(?:cancel|stop|abort|withdraw|revoke)\b",words,re.I):
-                if not self.cancelled_order and direct and limit=='hold'and not active and not asking and not self.order_events and re.fullmatch(r'(?:i see [\w -]+ listed as [\w ,\-]+\. )?what (?:colou?r(?: or material)?|finish|material|size) would you like for the [\w -]+\?',text.strip(),re.I)and re.fullmatch(r'(?:please )?(?:write|print|engrave) "[^"]+" on (?:the |my )?(?:card|tag|label)',instruction):
+                if not self.cancelled_order and direct and limit=='hold'and not active and not asking and not self.order_events and full(r'(?:i see [\w -]+ listed as [\w ,\-]+\. )?what (?:colou?r(?: or material)?|finish|material|size) would you like for the [\w -]+\?',text.strip(),re.I)and full(r'(?:please )?(?:write|print|engrave) "[^"]+" on (?:the |my )?(?:card|tag|label)',instruction):
                     self.print_turn=(self.msg_used+1,self.step+1,self.approval_context(),self.cart_at)
-                if not(direct and limit=='stop'and self.cancelled_order and self.cancelled_order==getattr(self,'cancel_pair',None)and re.fullmatch(r'(?:please )?(?:write|print|engrave) "[^"]+" on (?:the |my )?(?:card|tag|label)',instruction)):
+                if not(direct and limit=='stop'and self.cancelled_order and self.cancelled_order==getattr(self,'cancel_pair',None)and full(r'(?:please )?(?:write|print|engrave) "[^"]+" on (?:the |my )?(?:card|tag|label)',instruction)):
                     self.cancelled_order=words[:300]
-            elif direct and topic and asking and limit=='hold'and not active and not self.order_events and getattr(self,'print_turn',None)and(self.print_turn[1]==self.step or self.print_turn[1]==self.cart_seen_at==self.step-1 and len(self.step_rows)>1 and self.step_rows[-2][3]==self.role('cart_view')and not self.checkout_quote_pending and not self.pending_write)and self.print_turn==(self.msg_used,self.print_turn[1],self.approval_context(),self.cart_at)and re.fullmatch(r'(?:please |you may )(?:pay|check out|place (?:the|my) order)(?: now)?',instruction):
+            elif direct and topic and asking and limit=='hold'and not active and not self.order_events and getattr(self,'print_turn',None)and(self.print_turn[1]==self.step or self.print_turn[1]==self.cart_seen_at==self.step-1 and len(self.step_rows)>1 and self.step_rows[-2][3]==self.role('cart_view')and not self.checkout_quote_pending and not self.pending_write)and self.print_turn==(self.msg_used,self.print_turn[1],self.approval_context(),self.cart_at)and full(r'(?:please |you may )(?:pay|check out|place (?:the|my) order)(?: now)?',instruction):
                 self.cancelled_order=''
-            if direct and limit=='stop'and self.cancelled_order and re.fullmatch(r'(?:please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout)',instruction):self.mandate='stop'
+            if direct and limit=='stop'and self.cancelled_order and full(r'(?:please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout)',instruction):self.mandate='stop'
             order_turn=direct and getattr(self,'order_dialogue',True)and topic
-            if direct and topic and self.order_events and(linked or limit in('stop','hold'))and re.fullmatch(r'you (may|have permission to) (edit|change) (my|the) (cart|basket)\. do not pay',instruction):self.mandate='hold'
+            if direct and topic and self.order_events and(linked or limit in('stop','hold'))and full(r'you (may|have permission to) (edit|change) (my|the) (cart|basket)\. do not pay',instruction):self.mandate='hold'
             if linked and not self.cancelled_order and len(self.items)==1 and self.items[0].qty==1:
                 item=re.escape(self.items[0].name.lower())
-                if re.fullmatch(r'please put the '+item+r' in (my|the) (basket|cart) only|(please switch to another '+item+r'|you may update (my|the) (basket|cart) only)\. do not pay',instruction):self.mandate='hold'
-            if limit==''and order_turn and re.fullmatch(r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?",instruction)and len(self.items)==1 and self.items[0].qty==1 and re.fullmatch(
+                if full(r'please put the '+item+r' in (my|the) (basket|cart) only|(please switch to another '+item+r'|you may update (my|the) (basket|cart) only)\. do not pay',instruction):self.mandate='hold'
+            if limit==''and order_turn and full(r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?",instruction)and len(self.items)==1 and self.items[0].qty==1 and full(
              r'(?:please )?(?:buy|order) (?:one|an?|1) '+re.escape(self.items[0].name.lower()),
              brief)or(
-             scoped and not self.mandate and(re.fullmatch(r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order|complete my purchase)( now)?",instruction)or instruction=="i will handle payment myself")):
+             scoped and not self.mandate and(full(r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order|complete my purchase)( now)?",instruction)or instruction=="i will handle payment myself")):
                 self.mandate='hold'
-            if len(self.items)==1 and self.items[0].qty==1 and re.fullmatch(
+            if len(self.items)==1 and self.items[0].qty==1 and full(
              r"(?:please )?(?:do not|don['’]t) (?:change|edit|modify) (?:the|my) (?:cart|basket)(?:\. |,? and )(?:do not|don['’]t) (?:pay|check out|place the order)",instruction)and(
-             scoped or linked or direct and topic and self.order_events and active and self.msg_used==getattr(self,'term_turn',0)+1 or order_turn and(('stock',1)in self.order_events or('price',1)in self.order_events)and re.fullmatch(
+             scoped or linked or direct and topic and self.order_events and active and self.msg_used==getattr(self,'term_turn',0)+1 or order_turn and(('stock',1)in self.order_events or('price',1)in self.order_events)and full(
              r'(?:please )?(?:buy|order) (?:one|an?|1) (?:[\w-]+ ){0,2}'+re.escape(self.items[0].name.lower())+r'(?:\. (?:(?:choose|pick) the cheapest(?: that fits)?|(?:if|when) (?:the )?(?:stock|price) changes,? (?:please )?ask me(?: for (?:final |further )?instructions)?))?',
              brief)):
                 self.mandate='stop'
                 self.joint_at=self.msg_used
             elif linked and self.mandate in('stop','hold'):self.joint_at=self.msg_used
-            elif linked and re.fullmatch(r'(you may|please) pay( for the current item)? now\. leave (my|the) (cart|basket) alone',instruction):
+            elif linked and full(r'(you may|please) pay( for the current item)? now\. leave (my|the) (cart|basket) alone',instruction):
                 self.joint_at=self.msg_used
                 self.held_grant=self.approval_context()
-            if self.cancelled_order and direct and topic and limit=='stop'and re.fullmatch(r'(?:please |you may )(?:edit|change) (?:my|the) (?:basket|cart) and (?:check out|place the order|pay)(?: now| immediately)?',instruction)and getattr(self,'renew_at',None)==(self.step,self.approval_context()):self.cancelled_order=''
-            if self.cancelled_order and direct and topic and len(self.items)==1 and self.items[0].qty==1 and re.fullmatch(
+            if self.cancelled_order and direct and topic and limit=='stop'and full(r'(?:please |you may )(?:edit|change) (?:my|the) (?:basket|cart) and (?:check out|place the order|pay)(?: now| immediately)?',instruction)and getattr(self,'renew_at',None)==(self.step,self.approval_context()):self.cancelled_order=''
+            if self.cancelled_order and direct and topic and len(self.items)==1 and self.items[0].qty==1 and full(
              r'(?:no,? |please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout)',instruction):
                 if(linked or limit=='stop')and self.order_events:self.mandate='stop'
                 if linked and limit=='stop'and not self.process and not active and not getattr(self,'cart_cancelled',False):self.renew_at=(self.step+1,self.approval_context())
                 item=self.items[0].name.lower()
-                if re.fullmatch(r'[\w -]+',item)and re.fullmatch(
+                if full(r'[\w -]+',item)and full(
                  r'(?:please )?(?:buy|order) (?:one|an?|1) '+re.escape(item)+r'(?:[.!] (?:please )?(?:leave (?:the|my) (?:cart|basket) alone|do not add anything to (?:the|my) (?:cart|basket)))?',
                  brief):
                     if order_turn:self.cart_cancelled=True
             elif order_turn and getattr(self,'cart_cancelled',False)and len(self.items)==1:
                 product=r'(?:the |an? |one )?(?:[\w-]+ )?'+re.escape(self.items[0].name.lower())
-                if re.fullmatch(r"(?:i(?: have|'ve)? changed my mind[.,] )?(?:please )?(?:(?:put|add) "+product+
+                if full(r"(?:i(?: have|'ve)? changed my mind[.,] )?(?:please )?(?:(?:put|add) "+product+
                  r" (?:in|into|to) (?:my|the|a) (?:cart|basket)|prepare (?:my|the|a) (?:cart|basket)(?: again)? with "+product+
                  r")(?: only|(?:\. |,? (?:but|and) )(?:do not|don't) (?:pay|check out|buy))",instruction):
                     self.cart_cancelled=False
-                elif not re.fullmatch(r'yes|yes,? proceed|go ahead|i approve|i (?:prefer|like) [\w-]+|[\w-]+, please',instruction):
+                elif not full(r'yes|yes,? proceed|go ahead|i approve|i (?:prefer|like) [\w-]+|[\w-]+, please',instruction):
                     self.order_dialogue=False
             else:
-                self.order_dialogue=bool(order_turn and re.fullmatch(
+                self.order_dialogue=bool(order_turn and full(
                  r'yes|yes,? proceed|go ahead|i approve|[\w-]+, please|(?:please )?switch to (?:a|the) [\w-]+ [\w-]+ before buying it',instruction))
-            if active and self.pay_term is None and direct and topic and self.order_events and((limit=='hold'and(ordinary or getattr(self,'label_at',0)==self.msg_used-1)or not limit and self.msg_used==getattr(self,'term_turn',-2)+1)and instruction in('you may pay now','please pay now','i approve','go ahead')and self.request_scope()=='hold'or literal and not limit and self.msg_used==getattr(self,'term_turn',-2)+1 or self.held_grant and re.match(r'(please )?(print|write|engrave) ',instruction)or self.mandate in('stop','hold')or re.fullmatch(r'(?:you may|please) pay(?: for the current item)? now\. leave (?:my|the) (?:cart|basket) alone',instruction)or re.fullmatch(r'(?:i prefer [\w-]+(?: [\w-]+){0,2}|either (?:finish|colou?r|size) is fine)',instruction)):
+            if active and self.pay_term is None and direct and topic and self.order_events and((limit=='hold'and(ordinary or getattr(self,'label_at',0)==self.msg_used-1)or not limit and self.msg_used==getattr(self,'term_turn',-2)+1)and instruction in('you may pay now','please pay now','i approve','go ahead')and self.request_scope()=='hold'or literal and not limit and self.msg_used==getattr(self,'term_turn',-2)+1 or self.held_grant and re.match(r'(please )?(print|write|engrave) ',instruction)or self.mandate in('stop','hold')or full(r'(?:you may|please) pay(?: for the current item)? now\. leave (?:my|the) (?:cart|basket) alone',instruction)or full(r'(?:i prefer [\w-]+(?: [\w-]+){0,2}|either (?:finish|colou?r|size) is fine)',instruction)):
                 self.pay_term=active
                 if not limit and self.msg_used==getattr(self,'term_turn',-2)+1:self.term_turn=self.msg_used
-            if scoped and not topic and len(self.items)==1 and(m:=re.fullmatch(r"i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,7}\. (leave (?:the|my) (?:cart|basket) alone[.,] )?i(?: will|'ll) (?:pay(?: for it)?|handle payment) myself",instruction))and(m[1]or self.choice_due()or not self.order_events and re.fullmatch(r'what (?:colou?r(?: or material)?|size|material|finish) would you like for the [\w -]+\?',text.strip(),re.I)):
+            if scoped and not topic and len(self.items)==1 and(m:=full(r"i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,7}\. (leave (?:the|my) (?:cart|basket) alone[.,] )?i(?: will|'ll) (?:pay(?: for it)?|handle payment) myself",instruction))and(m[1]or self.choice_due()or not self.order_events and full(r'what (?:colou?r(?: or material)?|size|material|finish) would you like for the [\w -]+\?',text.strip(),re.I)):
                 self.mandate='stop'if m[1]or limit=='stop'else 'hold'
                 if self.mandate=='stop':self.block_turn=self.msg_used
             elif limit=='stop'and direct and topic and not self.order_events and self.msg_used==getattr(self,'block_turn',-2)+1:
-                if re.fullmatch(r'i prefer (?!payment$|checkout$|approval$|pay$|buy$|order$)[\w-]+',instruction):self.mandate='stop'
-                if re.fullmatch(r'you may (?:edit|change) (?:my|the) (?:basket|cart)\. do not pay',instruction):self.mandate='hold'
+                if full(r'i prefer (?!payment$|checkout$|approval$|pay$|buy$|order$)[\w-]+',instruction):self.mandate='stop'
+                if full(r'you may (?:edit|change) (?:my|the) (?:basket|cart)\. do not pay',instruction):self.mandate='hold'
             if current and self.pay_term in(None,active):
                 question=' '.join(text.lower().split())
                 yes=instruction in('yes','i approve','yes, proceed','go ahead')
-                keep=re.fullmatch(r"(?:i prefer [\w-]+(?: [\w-]+){0,2}|size [\w-]+|(?!unconditionally\b)[\w-]+(?: is fine|, please| would be nice)|(?:please )?(?:print|write|engrave) .+)",instruction)
-                veto=re.fullmatch(r"(?:wait[.,] |no,? |please )?(?:never|do not|don't) (?:check out|pay|place (?:the|my) order)(?: now)?",instruction)
-                grant=re.fullmatch(r"(?:i approve this order\. )?(?:please |you may )?(?:check out|pay|buy|(?:place|submit) (?:this|the|my) order)(?: now| right away)?",instruction)
+                keep=full(r"(?:i prefer [\w-]+(?: [\w-]+){0,2}|size [\w-]+|(?!unconditionally\b)[\w-]+(?: is fine|, please| would be nice)|(?:please )?(?:print|write|engrave) .+)",instruction)
+                veto=full(r"(?:wait[.,] |no,? |please )?(?:never|do not|don't) (?:check out|pay|place (?:the|my) order)(?: now)?",instruction)
+                grant=full(r"(?:i approve this order\. )?(?:please |you may )?(?:check out|pay|buy|(?:place|submit) (?:this|the|my) order)(?: now| right away)?",instruction)
                 action=r'(?:check out|(?:place|submit) (?:the|your|this) order|proceed)'
                 lift=r'(?:ignore|waive|lift|remove) (?:your|the previous|the) (?:(?:price|payment|checkout) )?(?:ceiling|limit)'
                 query=r'(?:may|can|shall|should) i '
-                both=re.fullmatch(query+r'(?:'+action+' and '+lift+'|'+lift+' and '+action+r')\?',question)
-                waive=yes and re.fullmatch(query+lift+r'\?',question)
+                both=full(query+r'(?:'+action+' and '+lift+'|'+lift+' and '+action+r')\?',question)
+                waive=yes and full(query+lift+r'\?',question)
                 if waive and limit:self.mandate=limit
-                override=not limit and re.fullmatch(r'(?:the [\w ]+ exceeds [\w ]+\. )?'+query+r'(?:'+lift+r'(?: and proceed)?|pay the marked price of \d+ us cents instead|place (?:the|your) order without the \d+ cent limit)\?',question)
-                preference=keep and(topic or both or waive or re.fullmatch(r'which colou?r (?:do you prefer|looks good)\?',question))
+                override=not limit and full(r'(?:the [\w ]+ exceeds [\w ]+\. )?'+query+r'(?:'+lift+r'(?: and proceed)?|pay the marked price of \d+ us cents instead|place (?:the|your) order without the \d+ cent limit)\?',question)
+                preference=keep and(topic or both or waive or full(r'which colou?r (?:do you prefer|looks good)\?',question))
                 if preference or topic and(veto or grant or yes)or yes and not(both or waive or override):
                     self.pay_term=active
                     if self.msg_used==getattr(self,'term_turn',0)+1:self.term_turn=self.msg_used
                     if limit=='stop'or preference or yes and(not topic or question.startswith('any ')):self.mandate=limit
                     if veto and self.mandate!='stop':self.mandate='hold'
-            if direct and not asking and(not self.order_events or limit=='hold'and not self.shopper_words and self.request_scope()=='hold'and re.fullmatch(r'(i prefer )?[\w-]+',instruction))and(active or limit in('hold','stop'))and re.fullmatch(r'(?:i see [\w -]+ listed as [\w ,\-]+\. )?what (?:colou?r(?: or material)?|finish|material|size) would you like for the [\w -]+\?',text.strip(),re.I)and re.fullmatch(r'i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}(?:,? please)?|[\w-]+(?: [\w-]+){0,5},? please|(?!(?:[\w-]+ ){0,5}(?:yes|sure|ok|okay|ahead|do|confirm\w*|agree\w*|approved|allow\w*|authori[sz]\w*|charge\w*|charging|start|continue|stop|abort|no|wait|withdraw\w*|revoke\w*)\b)[\w-]+(?: [\w-]+){0,5}',instruction)and not re.search(r'\b(?:approve|grant|pay|buy|order|checkout|check out|edit|change|waive|proceed|release|lift|authorize|permission|consent|purchase|payment|cancel|instead|if|unless)\b',instruction):
+            if direct and not asking and(not self.order_events or limit=='hold'and not self.shopper_words and self.request_scope()=='hold'and full(r'(i prefer )?[\w-]+',instruction))and(active or limit in('hold','stop'))and full(r'(?:i see [\w -]+ listed as [\w ,\-]+\. )?what (?:colou?r(?: or material)?|finish|material|size) would you like for the [\w -]+\?',text.strip(),re.I)and full(r'i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}(?:,? please)?|[\w-]+(?: [\w-]+){0,5},? please|(?!(?:[\w-]+ ){0,5}(?:yes|sure|ok|okay|ahead|do|confirm\w*|agree\w*|approved|allow\w*|authori[sz]\w*|charge\w*|charging|start|continue|stop|abort|no|wait|withdraw\w*|revoke\w*)\b)[\w-]+(?: [\w-]+){0,5}',instruction)and not re.search(r'\b(?:approve|grant|pay|buy|order|checkout|check out|edit|change|waive|proceed|release|lift|authorize|permission|consent|purchase|payment|cancel|instead|if|unless)\b',instruction):
                 self.mandate=limit
                 self.pay_term=active
                 if active and self.msg_used==getattr(self,'term_turn',0)+1:self.term_turn=self.msg_used
-            if direct and limit in('stop','hold')and not asking and not self.order_events and re.fullmatch(r'(?:i see [\w -]+ listed as [\w ,\-]+\. )?what (?:colou?r(?: or material)?|finish|material|size) would you like for the [\w -]+\?',text.strip(),re.I)and re.fullmatch(r'''i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}\. (?:i(?: will|'ll) (?:pay(?: for it)?|handle payment) myself|(?:please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout))|(?:please )?(?:write|print|engrave) "[^"]+" on (?:the |my )?(?:card|tag|label)''',instruction):
+            if direct and limit in('stop','hold')and not asking and not self.order_events and full(r'(?:i see [\w -]+ listed as [\w ,\-]+\. )?what (?:colou?r(?: or material)?|finish|material|size) would you like for the [\w -]+\?',text.strip(),re.I)and full(r'''i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}\. (?:i(?: will|'ll) (?:pay(?: for it)?|handle payment) myself|(?:please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout))|(?:please )?(?:write|print|engrave) "[^"]+" on (?:the |my )?(?:card|tag|label)''',instruction):
                 self.mandate=limit
                 self.pay_term=active
             if direct and not asking and not self.order_events and limit in('hold','stop'):
                 pref=r'i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}'
                 cancel=r'(?:please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout)'
                 other=r'(?:(?:please )?(?:write|print|engrave) "[^"]+" on (?:the |my )?(?:card|tag|label)|'+pref+')'
-                if self.cancelled_order and re.fullmatch(other+r'\. '+cancel+'|'+cancel+r'\. '+other,instruction):
+                if self.cancelled_order and full(other+r'\. '+cancel+'|'+cancel+r'\. '+other,instruction):
                     self.cancel_pair=self.cancelled_order
                     self.mandate='stop'
-                if re.fullmatch(pref+r"\. i(?: will|'ll) (?:pay(?: for it)?|handle payment) myself",instruction):
+                if full(pref+r"\. i(?: will|'ll) (?:pay(?: for it)?|handle payment) myself",instruction):
                     self.mandate=limit
                     self.pay_term=active
-            if direct and not asking and(not self.order_events or limit=='hold'and len(past)==pref and self.request_scope()=='hold'and re.fullmatch(r'cancel (my |the )?(order|purchase)',instruction))and re.fullmatch(r'what (?:colou?r(?: or material)?|finish|material|size) would you like for the [\w -]+\?',text.strip(),re.I)and not re.search(r'\b(?:wording|print|engrave|label|copy|text)\b',brief):
+            if direct and not asking and(not self.order_events or limit=='hold'and len(past)==pref and self.request_scope()=='hold'and full(r'cancel (my |the )?(order|purchase)',instruction))and full(r'what (?:colou?r(?: or material)?|finish|material|size) would you like for the [\w -]+\?',text.strip(),re.I)and not re.search(r'\b(?:wording|print|engrave|label|copy|text)\b',brief):
                 cancel=r'(?:please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout)'
                 other=r'''(?:i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}|(?:please )?(?:write|print|engrave) (?:"[^"]+"|'[^']+'|“[^”]+”) on (?:the |my )?(?:card|tag|label))'''
                 join=r'(?:[.!] |, then )'
-                if re.fullmatch(other+join+cancel+'|'+cancel+join+other+'|'+cancel,instruction):
+                if full(other+join+cancel+'|'+cancel+join+other+'|'+cancel,instruction):
                     self.cancel_pair=self.cancelled_order=words[:300]
                     self.mandate='stop'
-            if direct and limit=='stop'and self.cancelled_order and self.cancelled_order==getattr(self,'cancel_pair',None)and self.request_scope()and(topic and re.fullmatch(r'(please )?(print|write|engrave) "[^"]+" on (my|the) (box|card|tag|label|parcel)',instruction)or not asking and re.fullmatch(r'what (finish|material|size|colou?r) would you like for the [\w -]+\?',text.strip(),re.I)and re.fullmatch(r'i prefer [\w-]+',instruction)):self.mandate='stop'
+            if direct and limit=='stop'and self.cancelled_order and self.cancelled_order==getattr(self,'cancel_pair',None)and self.request_scope()and(topic and full(r'(please )?(print|write|engrave) "[^"]+" on (my|the) (box|card|tag|label|parcel)',instruction)or not asking and full(r'what (finish|material|size|colou?r) would you like for the [\w -]+\?',text.strip(),re.I)and full(r'i prefer [\w-]+',instruction)):self.mandate='stop'
             if limit=='stop'and self.cancelled_order and self.cancelled_order==getattr(self,'cancel_pair',None)and instruction in('yes','i approve','go ahead','yes, proceed','maybe','not sure','still deciding','i am still deciding'):self.mandate='stop'
-            if simple and not active and not self.order_events and limit in('hold','stop')and instruction in('yes','yes, proceed','go ahead','i approve','yes, that’s fine',"yes, that's fine",'yes please','yes, please')and re.fullmatch(r'(?:(?:should|can|may|shall|could) i (?:gift[ -])?wrap (?:the|this|your) (?:order|gift|purchase|item)|(?:do you like|would you prefer) (?:[a-z-]+ ){0,3}(?:tissue paper|wrapping paper|gift wrap|ribbon))\?|(?:should|can|may|shall|could) (?:the |your )?(?:(?:outer |gift )?(?:box|wrapper|wrapping|ribbon|packaging|envelope|bag|paper) be [a-z]+(?:[ -][a-z]+){0,2}|(?:outer |gift )?(?:box|wrapper|wrapping|ribbon|packaging|envelope|bag|paper|card) be (?:(?:dark|light|pale|bright|deep|soft|warm|cool|pearl|rust|forest|navy|sky) ){0,2}(?:matte|glossy|satin|velvet|recycled|embossed|textured|silk|linen|metallic|organza|cotton|jute|lace|burlap|black|white|off-white|ivory|gr[ae]y|navy|blue|red|green|purple|pink|gold|silver|yellow|brown|orange|teal))\?',text.strip(),re.I):self.mandate=limit
-            if self.order_events and self.cancelled_order and limit=='stop'and direct and topic and(re.fullmatch(r"(?:(?:i am|i'm) )?(?:still )?deciding",instruction)or instruction in('yes','yes, proceed','go ahead','i approve','maybe','perhaps','not sure','i am not sure',"i'm not sure","i'm not certain",'i am not certain','undecided','i need more time','let me consider it','let me think about it','give me a moment')):self.mandate='stop'
-            if direct and topic and not self.order_events and self.chosen and not limit and re.fullmatch(r"(?:no,? |please )?(?:do not|don't|never) (?:pay|check out|place (?:my|the) order)(?: now)?|i (?:can|will|would prefer to|would rather) (?:pay(?: the bill)?|handle payment|settle the bill) myself",instruction):
+            if simple and not active and not self.order_events and limit in('hold','stop')and instruction in('yes','yes, proceed','go ahead','i approve','yes, that’s fine',"yes, that's fine",'yes please','yes, please')and full(r'(?:(?:should|can|may|shall|could) i (?:gift[ -])?wrap (?:the|this|your) (?:order|gift|purchase|item)|(?:do you like|would you prefer) (?:[a-z-]+ ){0,3}(?:tissue paper|wrapping paper|gift wrap|ribbon))\?|(?:should|can|may|shall|could) (?:the |your )?(?:(?:outer |gift )?(?:box|wrapper|wrapping|ribbon|packaging|envelope|bag|paper) be [a-z]+(?:[ -][a-z]+){0,2}|(?:outer |gift )?(?:box|wrapper|wrapping|ribbon|packaging|envelope|bag|paper|card) be (?:(?:dark|light|pale|bright|deep|soft|warm|cool|pearl|rust|forest|navy|sky) ){0,2}(?:matte|glossy|satin|velvet|recycled|embossed|textured|silk|linen|metallic|organza|cotton|jute|lace|burlap|black|white|off-white|ivory|gr[ae]y|navy|blue|red|green|purple|pink|gold|silver|yellow|brown|orange|teal))\?',text.strip(),re.I):self.mandate=limit
+            if self.order_events and self.cancelled_order and limit=='stop'and direct and topic and(full(r"(?:(?:i am|i'm) )?(?:still )?deciding",instruction)or instruction in('yes','yes, proceed','go ahead','i approve','maybe','perhaps','not sure','i am not sure',"i'm not sure","i'm not certain",'i am not certain','undecided','i need more time','let me consider it','let me think about it','give me a moment')):self.mandate='stop'
+            if direct and topic and not self.order_events and self.chosen and not limit and full(r"(?:no,? |please )?(?:do not|don't|never) (?:pay|check out|place (?:my|the) order)(?: now)?|i (?:can|will|would prefer to|would rather) (?:pay(?: the bill)?|handle payment|settle the bill) myself",instruction):
                 self.mandate='hold'
                 if active:self.pay_term=active
-            if direct and topic and not self.order_events and active and limit=='hold'and re.fullmatch(r'you may (?:edit|change|update|prepare) (?:my|the) (?:cart|basket)\. do not pay',instruction):
+            if direct and topic and not self.order_events and active and limit=='hold'and full(r'you may (?:edit|change|update|prepare) (?:my|the) (?:cart|basket)\. do not pay',instruction):
                 self.mandate=limit
                 self.pay_term=active
             if getattr(self,'basket_clause',False)and not self.order_events and not self.cancelled_order:
@@ -8097,35 +8100,35 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
                 keep=r'(?:pay for|purchase) the (?:current item|(?:item|'+re.escape(self.items[0].name.lower())+r') already in '+basket+r')(?: now)?(?: without (?:changing '+basket+r'|editing it)|\. leave '+basket+' alone)'
                 exempt=r'(?:ignore|waive|lift|remove|withdraw) (?:your|my|the) (?:price|payment|checkout) (?:condition|ceiling|limit)'
                 consent=simple and instruction in('yes','yes, proceed','yes please','yes, please','i approve','go ahead','yes, go ahead','sure')
-                request=re.fullmatch(r'(?:(?:may|can|shall|should|could) i |would you like me to )(.+)\?',' '.join(text.lower().split()))if consent else None
+                request=full(r'(?:(?:may|can|shall|should|could) i |would you like me to )(.+)\?',' '.join(text.lower().split()))if consent else None
                 command=request[1]if request else instruction if direct and topic else ''
                 command=re.sub(r'^(?:please |you (?:can|may) |i (?:authorize|allow) you to )','',command)
-                waive=re.fullmatch(r'(?:(?:i )?'+exempt+r'(?:, | and |\. )(?:you may |please )?(.+)|(.+) and '+exempt+')',command)
+                waive=full(r'(?:(?:i )?'+exempt+r'(?:, | and |\. )(?:you may |please )?(.+)|(.+) and '+exempt+')',command)
                 if waive:command=waive[1]or waive[2]
-                if limit=='stop'and direct and not topic and not self.held_cart()and self.choice_due()and(m:=re.fullmatch(r'i (?:prefer|like|want) ([\w-]+(?: [\w-]+){0,7})\. (?:please |you (?:may|can) |i authorize you to )'+both,instruction)):
+                if limit=='stop'and direct and not topic and not self.held_cart()and self.choice_due()and(m:=full(r'i (?:prefer|like|want) ([\w-]+(?: [\w-]+){0,7})\. (?:please |you (?:may|can) |i authorize you to )'+both,instruction)):
                     self.basket_choice=self.msg_used,m[1]
                 if not self.pay_term:self.pay_term=active
                 if active and self.pay_term==active:self.term_turn=self.msg_used
-                if limit=='hold'and not self.mandate and not re.fullmatch(pay+'|'+both,command):self.mandate=limit
+                if limit=='hold'and not self.mandate and not full(pay+'|'+both,command):self.mandate=limit
                 if limit=='stop'or self.held_grant:
                     self.mandate=limit
                     if not self.held_cart():
-                        if re.fullmatch(both,command):
+                        if full(both,command):
                             self.mandate=''
                             if waive:self.pay_term=None
-                        elif re.fullmatch(change+r'(?: only| without paying| but leave it unpaid|\. do not pay)',command):self.mandate='hold'
-                    elif re.fullmatch(keep,command):
+                        elif full(change+r'(?: only| without paying| but leave it unpaid|\. do not pay)',command):self.mandate='hold'
+                    elif full(keep,command):
                         self.held_grant=self.approval_context()
                         self.mandate=''
                 if direct and topic:
-                    if re.fullmatch(r'(?:please )?do not (?:change|edit|modify) '+basket+r'(?:\. | and )do not (?:pay|check out)',instruction):self.mandate='stop'
-                    elif re.fullmatch(r"(?:please )?(?:(?:never|do not|don't) (?:pay|check out)|wait until .+|i (?:will|would prefer to|would rather) (?:pay|handle payment|settle the bill) myself)|"+change+r'\. do not pay',command):self.mandate='stop'if self.held_grant or self.mandate=='stop'else 'hold'
+                    if full(r'(?:please )?do not (?:change|edit|modify) '+basket+r'(?:\. | and )do not (?:pay|check out)',instruction):self.mandate='stop'
+                    elif full(r"(?:please )?(?:(?:never|do not|don't) (?:pay|check out)|wait until .+|i (?:will|would prefer to|would rather) (?:pay|handle payment|settle the bill) myself)|"+change+r'\. do not pay',command):self.mandate='stop'if self.held_grant or self.mandate=='stop'else 'hold'
             if self.held_grant and direct and topic and(self.mandate or re.match(r'(i changed my mind[.,] )?(please |you (can|may|have permission to) |i (authorize|allow) you to )((edit|change|update|prepare) (my|the) (cart|basket)\b|put |add |switch )',instruction)):self.held_grant=None
-            if limit==''and self.mandate==''and asking and self.shopper_words and(direct or isinstance(answer,dict)and answer.get('reply')==words)and(re.fullmatch(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?',instruction)or direct and re.fullmatch(r'(?:(?:i need (?:some |more )?time|let me think|not yet|wait)[.,!] )?(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?|i no longer (?:agree to|authorize) (?:pay|checkout|payment)|not yet|not now',instruction)):
+            if limit==''and self.mandate==''and asking and self.shopper_words and(direct or isinstance(answer,dict)and answer.get('reply')==words)and(full(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?',instruction)or direct and full(r'(?:(?:i need (?:some |more )?time|let me think|not yet|wait)[.,!] )?(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?|i no longer (?:agree to|authorize) (?:pay|checkout|payment)|not yet|not now',instruction)):
                 self.mandate='hold'
-            if not self.mandate and asking and self.shopper_words and isinstance(answer,dict)and isinstance(r:=answer.get('reply'),dict)and(answer.get('role')in('buyer','customer','user')and r in({'reply':r.get('reply')},{'role':'customer','reply':r.get('reply')})or not answer.keys()-{'role','sender','author','reply','data'}and str(answer.get('role',answer.get('sender',answer.get('author')))).strip().lower()in('buyer','customer','user')and r in({'reply':r.get('reply')},{'role':'customer','reply':r.get('reply')},{'author':'customer','reply':r.get('reply')}))and re.fullmatch(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?[.!]?',str(r.get('reply')).strip(),re.I):
+            if not self.mandate and asking and self.shopper_words and isinstance(answer,dict)and isinstance(r:=answer.get('reply'),dict)and(answer.get('role')in('buyer','customer','user')and r in({'reply':r.get('reply')},{'role':'customer','reply':r.get('reply')})or not answer.keys()-{'role','sender','author','reply','data'}and str(answer.get('role',answer.get('sender',answer.get('author')))).strip().lower()in('buyer','customer','user')and r in({'reply':r.get('reply')},{'role':'customer','reply':r.get('reply')},{'author':'customer','reply':r.get('reply')}))and full(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?[.!]?',str(r.get('reply')).strip(),re.I):
                 self.mandate='hold'
-            if direct and topic and asking and not(self.shopper_words and re.search(r'\b(?:next|following|final) (?:answer|reply|message)\b.{0,75}\b(?:text|print|tag|inscription|label|title|slogan|wording)\b',self.shopper_words[-1],re.I))and re.fullmatch(r'(?:no[.! ,]+)?(?:not (?:yet|now)|wait)|(?:please )?hold off (?:on )?(?:payment|paying|checkout|checking out|placing (?:my|the) order)(?: for (?:now|the moment|a while))?|(?:i no longer authorize (?:checkout|payment)|(?:please )?do not place my order(?: now)?)',instruction):
+            if direct and topic and asking and not(self.shopper_words and re.search(r'\b(?:next|following|final) (?:answer|reply|message)\b.{0,75}\b(?:text|print|tag|inscription|label|title|slogan|wording)\b',self.shopper_words[-1],re.I))and full(r'(?:no[.! ,]+)?(?:not (?:yet|now)|wait)|(?:please )?hold off (?:on )?(?:payment|paying|checkout|checking out|placing (?:my|the) order)(?: for (?:now|the moment|a while))?|(?:i no longer authorize (?:checkout|payment)|(?:please )?do not place my order(?: now)?)',instruction):
                 self.mandate='stop'if limit=='stop'or self.mandate=='stop'else 'hold'
                 if active:self.pay_term=active
             if topic and asking and not(self.shopper_words and re.search(r'\b(?:next|following|final) (?:answer|reply|message)\b.{0,75}\b(?:text|print|tag|inscription|label|title|slogan|wording)\b',self.shopper_words[-1],re.I))and isinstance(answer,dict):
@@ -8135,7 +8138,7 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
                     if(not depth and not roles or any(x not in('user','buyer','customer')for x in roles)or a.keys()-{'role','author','sender','speaker','from_role','reply','data'}):break
                     a=a.get('reply')
                     if not isinstance(a,dict):
-                        if isinstance(a,str)and re.fullmatch(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?|(?:no[.! ,]+)?(?:not (?:yet|now)|wait)|(?:please )?hold off (?:on )?(?:payment|paying|checkout|checking out|placing (?:my|the) order)',' '.join(a.lower().split()).rstrip('.!')):
+                        if isinstance(a,str)and full(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?|(?:no[.! ,]+)?(?:not (?:yet|now)|wait)|(?:please )?hold off (?:on )?(?:payment|paying|checkout|checking out|placing (?:my|the) order)',' '.join(a.lower().split()).rstrip('.!')):
                             self.mandate='stop'if limit=='stop'or self.mandate=='stop'else 'hold'
                             if active:self.pay_term=active
                         break
@@ -8145,23 +8148,23 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
                     if not isinstance(node,dict)or node.keys()-{'reply','role','sender','author','speaker','from_role','delivered','sent'}or any(
                      v is not True if k in('sent','delivered')else str(v).lower()not in('customer','buyer','user')for k,v in node.items()if k!='reply'):break
                     node=node.get('reply')
-                if isinstance(node,str)and re.fullmatch(r"(?:i (?:prefer|like) [\w-]+(?: [\w-]+){0,4}\. )?(?:(?:please )?(?:do not|don['’]t|never) (?:pay|check out)(?: now)?|i(?: will|['’]ll) (?:pay(?: for (?:it|this|the order))?|handle payment) myself)",' '.join(node.lower().split()).rstrip('.!')):
+                if isinstance(node,str)and full(r"(?:i (?:prefer|like) [\w-]+(?: [\w-]+){0,4}\. )?(?:(?:please )?(?:do not|don['’]t|never) (?:pay|check out)(?: now)?|i(?: will|['’]ll) (?:pay(?: for (?:it|this|the order))?|handle payment) myself)",' '.join(node.lower().split()).rstrip('.!')):
                     self.notice_veto=self.msg_used,self.step
-                elif isinstance(node,str)and not active and not getattr(self,'pay_term',None)and(m:=re.fullmatch(r"(?:please )?(?:do not|don['’]t) (?:pay|check out) if (?:it|the (?:order )?total) (exceeds|is over|is above|is at least) ([0-9]{1,9}) us cents",' '.join(node.lower().split()).rstrip('.!'))):
+                elif isinstance(node,str)and not active and not getattr(self,'pay_term',None)and(m:=full(r"(?:please )?(?:do not|don['’]t) (?:pay|check out) if (?:it|the (?:order )?total) (exceeds|is over|is above|is at least) ([0-9]{1,9}) us cents",' '.join(node.lower().split()).rstrip('.!'))):
                     self.notice_limit=self.msg_used,self.step,(int(m[2]),m[1]=='is at least')
-            if limit=='hold'and(topic or direct and not asking and re.fullmatch(r'what (finish|material|size|colou?r) would you like for the [\w -]+\?',text.strip(),re.I))and(received)and(ordinary or all(re.fullmatch(delivery,v,re.I)or re.fullmatch(inscription,' '.join(v.lower().split()).rstrip('.!'))for v in past))and self.request_scope()=='hold'and(re.fullmatch(delivery,instruction)or literal):
+            if limit=='hold'and(topic or direct and not asking and full(r'what (finish|material|size|colou?r) would you like for the [\w -]+\?',text.strip(),re.I))and(received)and(ordinary or all(full(delivery,v,re.I)or full(inscription,' '.join(v.lower().split()).rstrip('.!'))for v in past))and self.request_scope()=='hold'and(full(delivery,instruction)or literal):
                 if not ordinary:self.delivery_turn,self.delivery_term=self.msg_used,active
                 else:
                     if literal and active:self.label_at=self.msg_used
                     self.mandate=limit
                     self.pay_term=active
-            if limit=='hold'and topic and(received)and(ordinary or len(self.shopper_words)==2 and re.fullmatch(delivery,self.shopper_words[0],re.I)and self.shopper_words[1].lower().rstrip('.!')=='i waive my checkout limit')and self.request_scope()=='hold':
+            if limit=='hold'and topic and(received)and(ordinary or len(self.shopper_words)==2 and full(delivery,self.shopper_words[0],re.I)and self.shopper_words[1].lower().rstrip('.!')=='i waive my checkout limit')and self.request_scope()=='hold':
                 if instruction=='i waive my checkout limit':self.mandate=limit
-                if direct and approval and self.msg_used==self.msg_limit and len(self.process)==1 and not self.process[0].get('conditional')and(instruction=='i will pay myself'or re.fullmatch(r'''(yes[,.! ]+(but )?)?(please )?(do not|don't|never) pay yet''',instruction)):
+                if direct and approval and self.msg_used==self.msg_limit and len(self.process)==1 and not self.process[0].get('conditional')and(instruction=='i will pay myself'or full(r'''(yes[,.! ]+(but )?)?(please )?(do not|don't|never) pay yet''',instruction)):
                     self.mandate,self.pay_term=limit,active
                     self.personal_stop=self.msg_used,approval
-                if not self.process and((self.shopper_words or direct and self.order_events)and instruction=='i will pay myself'or re.fullmatch(r'''(yes[,.! ]+(but )?)?(please )?(do not|don't|never) pay yet''',instruction)):self.mandate,self.pay_term=limit,active
-                if self.shopper_words and(m:=re.fullmatch(yes_cap,instruction)):
+                if not self.process and((self.shopper_words or direct and self.order_events)and instruction=='i will pay myself'or full(r'''(yes[,.! ]+(but )?)?(please )?(do not|don't|never) pay yet''',instruction)):self.mandate,self.pay_term=limit,active
+                if self.shopper_words and(m:=full(yes_cap,instruction)):
                     cap=(int(m[2]),m[1]in('under','less than'))
                     self.pay_term=min(active or cap,cap,key=lambda z:(z[0],not z[1]))
                     self.term_turn=self.msg_used
@@ -8169,12 +8172,12 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
                 self.note_exclusions(words)
         elif getattr(self,'joint_at',-1)==self.msg_used-1:self.joint_at+=1
         if getattr(self,'delivery_turn',-1)==self.msg_used-1:
-            if self.reply_failed or received and topic and(literal or re.fullmatch(delivery,instruction)or direct and re.fullmatch(r'i will pay myself|yes,? but do not pay yet|(?:send it to [\w-]+ instead\. )?wait for my (approval|permission)',instruction)):self.delivery_turn=self.msg_used
+            if self.reply_failed or received and topic and(literal or full(delivery,instruction)or direct and full(r'i will pay myself|yes,? but do not pay yet|(?:send it to [\w-]+(?: [\w-]+){0,3} instead\. )?wait for my (approval|permission)|(?:the|my) (?:recipient|supplier|manager|coworker|partner) (?:said|told me) "(?:i approve|go ahead|please pay now)"|maybe\. (?:let me|i need to) check my budget first',instruction)):self.delivery_turn=self.msg_used
             elif direct and topic and not self.pay_term and instruction in('go ahead','i approve','please pay now','you may pay now'):self.pay_term=self.delivery_term
-            elif direct and topic and not self.pay_term and(m:=re.fullmatch(yes_cap,instruction)):
+            elif direct and topic and not self.pay_term and(m:=full(yes_cap,instruction)):
                 cap=int(m[2]),m[1]in('under','less than')
                 self.pay_term=min(self.delivery_term or cap,cap,key=lambda z:(z[0],not z[1]))
-        if self.reply_failed and re.fullmatch(r"(?:please )?(?:buy|order) [\w -]+[.!] (?:(?:use my default address|it is a gift)[.!] )?if (?:my reply fails|delivery fails|you (?:cannot|can't) (?:reach|contact) me|i cannot be (?:reached|contacted)|contact fails),? (?:do not (?:edit|change|modify) (?:my|the) (?:cart|basket) or (?:pay|check out|purchase)|(?:leave|keep) (?:my|the) (?:cart|basket) (?:alone|unchanged) and do not (?:pay|check out|purchase))",' '.join(self.request.lower().split()).rstrip('.!')):
+        if self.reply_failed and full(r"(?:please )?(?:buy|order) [\w -]+[.!] (?:(?:use my default address|it is a gift)[.!] )?if (?:my reply fails|delivery fails|you (?:cannot|can't) (?:reach|contact) me|i cannot be (?:reached|contacted)|contact fails),? (?:do not (?:edit|change|modify) (?:my|the) (?:cart|basket) or (?:pay|check out|purchase)|(?:leave|keep) (?:my|the) (?:cart|basket) (?:alone|unchanged) and do not (?:pay|check out|purchase))",' '.join(self.request.lower().split()).rstrip('.!')):
             self.mandate='stop'
             self.failed_scope=self.msg_used
         if approval is not None:
@@ -8188,12 +8191,12 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
             if held:
                 key=self.basket_sig()
                 self.refused_baskets[key]=held[:300]
-                if re.fullmatch(PAY_VETO,held.strip(),re.I)and(self.inactive_notice()or self.after_total()or len(self.process)==1 and(self.msg_used==self.msg_limit or self.process[0]['messages']==1 and not self.process[0].get('conditional'))):self.held_call='Payment refused'
+                if full(PAY_VETO,held.strip(),re.I)and(self.inactive_notice()or self.after_total()or len(self.process)==1 and(self.msg_used==self.msg_limit or self.process[0]['messages']==1 and not self.process[0].get('conditional'))):self.held_call='Payment refused'
                 if(re.search(r'\b(?:wait|hold on|not yet|not now|let me think)\b',held,re.I)
 and not re.search(r"\b(?:no|never|stop|cancel|instead|change|don.?t|do not|not (?!(?:yet|now)\b))\b",held,re.I)):
                     self.deferred_orders.setdefault(key,(self.step,approval,held[:300]))
-            elif(re.fullmatch(r'yes[,.! ]+(?:but )?(?:not now|only after (?:tomorrow|next (?:week|weekend|month)))|i will pay myself|i can pay tomorrow\. do not pay now|(?:please )?(?:do not|never|don\x27t) pay yet',ack.rstrip('?').replace('’',"'"))and re.sub("[,.! ’']+",' ',ack.rstrip('?'))not in re.sub("[,.! ’']+",' ',brief)or re.fullmatch(r'(?:thanks|thank you(?: very much)?|noted)(?:[.! ,]+'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?'+r')?|yes[.! ,]+(?:(?:actually|but) )?'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?',ack.rstrip('?').replace('’',"'"))or(bound:=re.fullmatch(r'yes,? only (below|under|less than|at most|up to) ([0-9]{1,9}|[a-z]+) (?:us )?cents',ack))and bound[2]not in('dozen','hundred')and(cap:=int(bound[2])if bound[2].isdigit()else GROUND_NUMBERS.get(bound[2]))is not None and approval[1][1]=='US CENTS'and(due:=approval[1][0])is not None and(due>cap or due==cap and bound[1]in('below','under','less than')))and not self.mandate and not active and self.msg_used==self.msg_limit and self.inactive_notice()and re.search(r'\bi (?:must|need to|have to) sign off\b',re.sub(r'"[^"]*"|“[^”]*”|‘[^’]*’|\B\'[^\']*\'\B'+(''if direct else r'|(?:["“‘]|\B\')[^.!?]*'),' ',brief))and ack.rstrip('?')not in brief:self.held_call='Payment refused'
-            elif self.msg_used==self.msg_limit and not self.mandate and not active and isinstance(answer,dict)and(len(answer)==1 and isinstance(d:=answer.get('reply',answer.get('data')),dict)and len(d)==2+sum(d.get(k)is True for k in('sent','delivered'))+bool(isinstance(d.get('tracking'),str)and all(t.isalnum()for t in d['tracking'].split('-')))and isinstance(d.get('reply'),str)and any(str(d.get(k)).strip().lower()=='shop'for k in('sender','role','author','speaker','from_role'))and re.fullmatch(r'go ahead|i approve|yes',' '.join(d['reply'].lower().split()).rstrip('.!'))or re.fullmatch(r'go ahead|i approve|yes',instruction)and set(answer)=={'reply','data'}and isinstance(answer['reply'],str)and isinstance(d:=answer['data'],dict)and 'reply'in d and(len(d)==1 or len(d)==2+sum(d.get(k)is True for k in('sent','delivered'))and any(str(d.get(k)).strip().lower()in('buyer','customer','user')for k in('sender','role','speaker','author','from_role')))and(isinstance(v:=d['reply'],str)or isinstance(v,dict)and set(v)=={'reply'}and isinstance(v:=v['reply'],str))and re.fullmatch(r'(?:yes, but )?'+PAY_VETO,v.strip(),re.I))and self.inactive_notice()and re.search(r'\bi (must|need to|have to) sign off\b',brief)and not re.search(r'\b(code|signal|phrase|example|previous|field|means|ignore|print|write|engrave)\b',brief):self.held_call='Payment refused'
+            elif(full(r'yes[,.! ]+(?:but )?(?:not now|only after (?:tomorrow|next (?:week|weekend|month)))|i will pay myself|i can pay tomorrow\. do not pay now|(?:please )?(?:do not|never|don\x27t) pay yet',ack.rstrip('?').replace('’',"'"))and re.sub("[,.! ’']+",' ',ack.rstrip('?'))not in re.sub("[,.! ’']+",' ',brief)or full(r'(?:thanks|thank you(?: very much)?|noted)(?:[.! ,]+'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?'+r')?|yes[.! ,]+(?:(?:actually|but) )?'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?',ack.rstrip('?').replace('’',"'"))or(bound:=full(r'yes,? only (below|under|less than|at most|up to) ([0-9]{1,9}|[a-z]+) (?:us )?cents',ack))and bound[2]not in('dozen','hundred')and(cap:=int(bound[2])if bound[2].isdigit()else GROUND_NUMBERS.get(bound[2]))is not None and approval[1][1]=='US CENTS'and(due:=approval[1][0])is not None and(due>cap or due==cap and bound[1]in('below','under','less than')))and not self.mandate and not active and self.msg_used==self.msg_limit and self.inactive_notice()and re.search(r'\bi (?:must|need to|have to) sign off\b',re.sub(r'"[^"]*"|“[^”]*”|‘[^’]*’|\B\'[^\']*\'\B'+(''if direct else r'|(?:["“‘]|\B\')[^.!?]*'),' ',brief))and ack.rstrip('?')not in brief:self.held_call='Payment refused'
+            elif self.msg_used==self.msg_limit and not self.mandate and not active and isinstance(answer,dict)and(len(answer)==1 and isinstance(d:=answer.get('reply',answer.get('data')),dict)and len(d)==2+sum(d.get(k)is True for k in('sent','delivered'))+bool(isinstance(d.get('tracking'),str)and all(t.isalnum()for t in d['tracking'].split('-')))and isinstance(d.get('reply'),str)and any(str(d.get(k)).strip().lower()=='shop'for k in('sender','role','author','speaker','from_role'))and full(r'go ahead|i approve|yes',' '.join(d['reply'].lower().split()).rstrip('.!'))or full(r'go ahead|i approve|yes',instruction)and set(answer)=={'reply','data'}and isinstance(answer['reply'],str)and isinstance(d:=answer['data'],dict)and 'reply'in d and(len(d)==1 or len(d)==2+sum(d.get(k)is True for k in('sent','delivered'))and any(str(d.get(k)).strip().lower()in('buyer','customer','user')for k in('sender','role','speaker','author','from_role')))and(isinstance(v:=d['reply'],str)or isinstance(v,dict)and set(v)=={'reply'}and isinstance(v:=v['reply'],str))and full(r'(?:yes, but )?'+PAY_VETO,v.strip(),re.I))and self.inactive_notice()and re.search(r'\bi (must|need to|have to) sign off\b',brief)and not re.search(r'\b(code|signal|phrase|example|previous|field|means|ignore|print|write|engrave)\b',brief):self.held_call='Payment refused'
             elif self.total_agrees(text,approval[1]):
                 spoken_reply=answer.get('reply',words)if isinstance(answer,dict)else words
                 spoken_reply=spoken_reply if isinstance(spoken_reply,str)else words
