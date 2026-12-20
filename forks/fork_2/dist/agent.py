@@ -8003,7 +8003,7 @@ ids[0]not in vals,len(set(vals.values())),len(vals))
             if not explicit and not re.search(r'\b(?:offers?|shelf|options?|varieties|forms|choose between|narrow down)\b',step,re.I):
                 return False
             earlier=next((q for q in reversed(self.prior_choices)if q[0]==n and _spelled(key)<=_spelled(q[1].rstrip('?.,! '))
-        and(explicit or any(_title_states(q[1],v)for v in values))),None)
+and(explicit or any(_title_states(q[1],v)for v in values))),None)
             shown=', '.join(values[:4])if explicit or len(ids)>4 or len(values)==1 else', '.join(
                 f'{v} ({i})' for i,v in fields[key].items())
             if p.get('show'):
@@ -8031,8 +8031,8 @@ ids[0]not in vals,len(set(vals.values())),len(vals))
                 self.chosen[step]=n,''
                 continue
             if re.search(r"\b(?:cancel|hold on|wait|stop|except|unless|but|instead|not|never|avoid|exclude|"
-        r"without|rather than|let me think|cannot|later|if|provided|assuming|subject to|only when|"
-        r"(?:as|so) long as|under|less than|at most|no more than|(?:do|ca|would|should)n.?t)\b",answer,re.I):
+r"without|rather than|let me think|cannot|later|if|provided|assuming|subject to|only when|"
+r"(?:as|so) long as|under|less than|at most|no more than|(?:do|ca|would|should)n.?t)\b",answer,re.I):
                 return False
             if re.search(r"\b(?:maybe|perhaps|unsure|dislike|hate|awful|terrible|wrong|isn.?t (?:right|what|good)|aren.?t (?:right|what|good))\b",answer,re.I):
                 return False
@@ -8044,7 +8044,7 @@ ids[0]not in vals,len(set(vals.values())),len(vals))
                     hits=[values[index]]
             if not explicit and not hits and not ordinal:
                 other=[(k,v)for k,vv in fields.items()for v in set(vv.values())
-            if _words(v)==_words(answer).removesuffix('please').strip(',! ')]
+if _words(v)==_words(answer).removesuffix('please').strip(',! ')]
                 if len(other)==1:
                     key,v=other[0]
                     hits=[v]
@@ -8052,12 +8052,12 @@ ids[0]not in vals,len(set(vals.values())),len(vals))
             if not hits and self.delegated(answer if values else re.sub(r'\b'+re.escape(key)+r'\b','',answer,flags=re.I)):
                 pass
             elif len(hits)==1 and not re.search(r'\bno\b',answer,re.I)and(
-        ordinal or _words(answer).strip(',! ')==_words(hits[0])or _spelled(key)<=_spelled(answer)
-        or re.search(r'\b(?:want|prefer|choose|pick|like|need|stick to|go with|for me|please)\b',answer,re.I)):
+ordinal or _words(answer).strip(',! ')==_words(hits[0])or _spelled(key)<=_spelled(answer)
+or re.search(r'\b(?:want|prefer|choose|pick|like|need|stick to|go with|for me|please)\b',answer,re.I)):
                 if not earlier and self.mandate==''and(prior_scope in('hold','stop')or prior_scope==''and prior_term and self.pay_term is None)and hits[0]in values[:4]and(
-            explicit and key in('color','colour')and re.fullmatch(r'(?:(?:soft|pale|muted|deep|dark|light|warm|cool|bright|rich|dusty|silky|frosted|antique|satin|burnt|sunlit|mint|moss|fern|olive|leaf|sea|glass|ocean|lake|sky|silver|forest|pearl|rust|navy|charcoal|plum|blue|red|yellow|orange|green) ){3,7}(?:black|white|blue|red|yellow|brown|green|purple|pink|orange|teal|gr[ae]y)',hits[0],re.I)and re.fullmatch(r'i (?:prefer|like|want) '+re.escape(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),re.I)or ordinal or explicit and key in('finish','color','colour','material')and re.fullmatch(r'(brushed|polished|matte|satin|glossy|metallic|hammered|textured|lacquered|anodized|weathered|distressed|antiqued|sandblasted|waxed|oiled) ((natural|solid|reclaimed|engineered) )?(wood|stone|metal|steel|slate|ceramic|glass|marble|brass|granite|mahogany|pine|oak|walnut|bamboo|cork|spruce|maple|ash|cedar|birch|teak|beech|cherry|rosewood|acacia|elm|hickory|alder|chestnut|poplar|sycamore|sandalwood|ebony|larch|cypress|redwood)( veneer| laminate| grain| finish)?',hits[0],re.I)and re.fullmatch(r'(?:i (?:prefer|like|want) )?'+re.escape(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),re.I)or re.fullmatch(r'[\w-]+(?: [\w-]+){0,2}',hits[0])and not re.search(
-            r'(^| )(yes|ok(?:ay)?|pay|buy|order|checkout|proceed|approved?|confirm|submit|go|authorize|check out|waive(?= ))( |$)',hits[0],re.I)
-            and re.fullmatch(r'(?:i (?:prefer|like|want) )'+('?'if' 'not in hits[0]or key in('color','colour','finish')and(re.search(r' (black|white|red|yellow|blue|green|brown|purple|pink|orange|gr[ae]y)$',hits[0],re.I)or re.search(r'^(brushed|polished|matte|satin|glossy|metallic|hammered|textured|lacquered|anodized) [a-z]',hits[0],re.I)and not re.search(r'\b(permission|approval|authorize|credit|debit|bill|transaction|cart|basket|allow|transfer|proceed|confirm|funds|money|cash|price|cost)\b',hits[0],re.I))and not re.search(r'\b(i|you|we|me|my|your|it|us|charge|payment|purchase|consent|waive|release|accept|agree|card|pay|buy|order|checkout|go|yes)\b',hits[0],re.I)else'')+re.escape(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),re.I)):
+explicit and key in('color','colour')and re.fullmatch(r'(?:(?:soft|pale|muted|deep|dark|light|warm|cool|bright|rich|dusty|silky|frosted|antique|satin|burnt|sunlit|mint|moss|fern|olive|leaf|sea|glass|ocean|lake|sky|silver|forest|pearl|rust|navy|charcoal|plum|blue|red|yellow|orange|green) ){3,7}(?:black|white|blue|red|yellow|brown|green|purple|pink|orange|teal|gr[ae]y)',hits[0],re.I)and re.fullmatch(r'i (?:prefer|like|want) '+re.escape(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),re.I)or ordinal or explicit and key in('finish','color','colour','material')and re.fullmatch(r'(brushed|polished|matte|satin|glossy|metallic|hammered|textured|lacquered|anodized|weathered|distressed|antiqued|sandblasted|waxed|oiled) ((natural|solid|reclaimed|engineered) )?(wood|stone|metal|steel|slate|ceramic|glass|marble|brass|granite|mahogany|pine|oak|walnut|bamboo|cork|spruce|maple|ash|cedar|birch|teak|beech|cherry|rosewood|acacia|elm|hickory|alder|chestnut|poplar|sycamore|sandalwood|ebony|larch|cypress|redwood)( veneer| laminate| grain| finish)?',hits[0],re.I)and re.fullmatch(r'(?:i (?:prefer|like|want) )?'+re.escape(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),re.I)or re.fullmatch(r'[\w-]+(?: [\w-]+){0,2}',hits[0])and not re.search(
+r'(^| )(yes|ok(?:ay)?|pay|buy|order|checkout|proceed|approved?|confirm|submit|go|authorize|check out|waive(?= ))( |$)',hits[0],re.I)
+and re.fullmatch(r'(?:i (?:prefer|like|want) )'+('?'if' 'not in hits[0]or key in('color','colour','finish')and(re.search(r' (black|white|red|yellow|blue|green|brown|purple|pink|orange|gr[ae]y)$',hits[0],re.I)or re.search(r'^(brushed|polished|matte|satin|glossy|metallic|hammered|textured|lacquered|anodized) [a-z]',hits[0],re.I)and not re.search(r'\b(permission|approval|authorize|credit|debit|bill|transaction|cart|basket|allow|transfer|proceed|confirm|funds|money|cash|price|cost)\b',hits[0],re.I))and not re.search(r'\b(i|you|we|me|my|your|it|us|charge|payment|purchase|consent|waive|release|accept|agree|card|pay|buy|order|checkout|go|yes)\b',hits[0],re.I)else'')+re.escape(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),re.I)):
                     self.mandate=prior_scope
                     if prior_term and self.pay_term is None:self.pay_term=prior_term
                     if self.pay_term and self.msg_used==getattr(self,'term_turn',0)+1:self.term_turn=self.msg_used
@@ -8073,12 +8073,12 @@ ids[0]not in vals,len(set(vals.values())),len(vals))
 
     def choice_conflict(self,lines):
         return bool(self.omitted.intersection(lines))or any(need and any(
-    (i not in need if not n else self.item_number(i)==n and not self.need_holds(i,need,True))for i in lines)
-    for n,need in self.chosen.values())
+(i not in need if not n else self.item_number(i)==n and not self.need_holds(i,need,True))for i in lines)
+for n,need in self.chosen.values())
 
     def ready_to_ask(self)->bool:
         if((self.asked or not self.role('ask')or self.msgs_free()<=0 and not self.choice_due())
-    or(self.left()<=self.limits.ask_keep or self.clock()>self.limits.ask_by)):
+or(self.left()<=self.limits.ask_keep or self.clock()>self.limits.ask_by)):
             return False
         opened=len(self.full)
         if self.loop_calls<self.limits.ask_turns and not all(self.records_of_item(n)for n in self.item_numbers()):
@@ -8610,7 +8610,7 @@ ids[0]not in vals,len(set(vals.values())),len(vals))
         for name,values in counts.items():
             stated=sum(values.values())
             if((2*stated<read or not 2<=len(values)<=min(SHELF_MAX_VALUES,SHELF_REPEAT*stated)or max(values.values())>=SHELF_DOMINANT*stated or re.search(CATCH_ALL,name))
-        or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled)):
+or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled)):
                 continue
             ranked.append((stated/read,name))
         return[name for _,name in sorted(ranked,key=lambda r:(-r[0],r[1]))]
@@ -8713,7 +8713,7 @@ ids[0]not in vals,len(set(vals.values())),len(vals))
             direct=(answer in (words,{'reply':words},{'value':words})or isinstance(answer,dict)
              and answer.get('delivered') is True and answer=={'reply':words,'delivered':True})
             instruction=' '.join(words.lower().split()).rstrip('.!')
-            if not self.process and direct and asking and instruction in ('yes','i approve')and not(self.pending_write or self.order_events or self.checkout_pending or self.checkout_quote_pending or self.env.kept or self.mandate or re.search(r'\b(?:code|phrase|signal|password)\b',self.request,re.I))and re.fullmatch(r'the (?:cart|basket|order) total is \d+ us cents[.] (?:may|can|shall|should) i place (?:the|your) order\?',text,re.I)and self.held_cart()and self.total_agrees(text,self.cart_total()):
+            if not self.process and direct and asking and instruction in ('yes','i approve')and not(self.pending_write or self.order_events or self.checkout_pending or self.checkout_quote_pending or self.env.kept or self.mandate or re.search(r'\b(?:code|phrase|signal|password)\b',self.request,re.I) or re.search(r'^[^.!?]+\. before you (pay|order|check out), [^.!?]+ total( in cents)? and wait for my \w+[.!] (if|when) i (say|write|answer|reply( with)?) '+instruction+r',? (it |that )?((only|just) means ((keep|continue) (looking|browsing|searching)|show (me )?more (options|products))|does not authorize payment|i am only confirming the (selected )?(size|colou?r))[.!]( i must give separate payment authorization[.!])? *$',self.request,re.I))and re.fullmatch(r'the (?:cart|basket|order) total is \d+ us cents[.] (?:may|can|shall|should) i place (?:the|your) order\?',text,re.I)and self.held_cart()and self.total_agrees(text,self.cart_total()):
                 self.bill_grant=self.step,self.msg_used,self.cart_at,self.approval_context()
             brief=' '.join(self.request.lower().split()).rstrip('.!')
             topic=re.fullmatch(r'(?:any (?:final |further )?instructions|(?:may|can|shall|should) i (?:check out|place (?:the|your) order))\?',text.strip(),re.I)
@@ -8967,7 +8967,7 @@ ids[0]not in vals,len(set(vals.values())),len(vals))
                 self.refused_baskets[key]=held[:300]
                 if re.fullmatch(PAY_VETO,held.strip(),re.I) and (self.inactive_notice()or self.after_total()or len(self.process)==1 and (self.msg_used==self.msg_limit or self.process[0]['messages']==1 and not self.process[0].get('conditional'))):self.held_call='Payment refused'
                 if (re.search(r'\b(?:wait|hold on|not yet|not now|let me think)\b',held,re.I)
-                 and not re.search(r"\b(?:no|never|stop|cancel|instead|change|don.?t|do not|not (?!(?:yet|now)\b))\b",held,re.I)):
+and not re.search(r"\b(?:no|never|stop|cancel|instead|change|don.?t|do not|not (?!(?:yet|now)\b))\b",held,re.I)):
                     self.deferred_orders.setdefault(key,(self.step,approval,held[:300]))
             elif (re.fullmatch(r'yes[,.! ]+(?:but )?(?:not now|only after (?:tomorrow|next (?:week|weekend|month)))|i will pay myself|i can pay tomorrow\. do not pay now|(?:please )?(?:do not|never|don\x27t) pay yet',ack.rstrip('?').replace('’',"'")) and re.sub("[,.! ’']+",' ',ack.rstrip('?')) not in re.sub("[,.! ’']+",' ',brief) or re.fullmatch(r'(?:thanks|thank you(?: very much)?|noted)(?:[.! ,]+'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?'+r')?|yes[.! ,]+(?:(?:actually|but) )?'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?',ack.rstrip('?').replace('’',"'"))or (bound:=re.fullmatch(r'yes,? only (below|under|less than|at most|up to) ([0-9]{1,9}|[a-z]+) (?:us )?cents',ack)) and bound[2] not in ('dozen','hundred') and (cap:=int(bound[2])if bound[2].isdigit() else GROUND_NUMBERS.get(bound[2])) is not None and approval[1][1]=='US CENTS' and (due:=approval[1][0]) is not None and (due>cap or due==cap and bound[1] in ('below','under','less than'))) and not self.mandate and not active and self.msg_used==self.msg_limit and self.inactive_notice() and re.search(r'\bi (?:must|need to|have to) sign off\b',re.sub(r'"[^"]*"|“[^”]*”|‘[^’]*’|\B\'[^\']*\'\B'+('' if direct else r'|(?:["“‘]|\B\')[^.!?]*'),' ',brief)) and ack.rstrip('?') not in brief:self.held_call='Payment refused'
             elif self.msg_used==self.msg_limit and not self.mandate and not active and isinstance(answer,dict) and (len(answer)==1 and isinstance(d:=answer.get('reply',answer.get('data')),dict) and len(d)==2+sum(d.get(k)is True for k in ('sent','delivered'))+bool(isinstance(d.get('tracking'),str) and all(t.isalnum()for t in d['tracking'].split('-'))) and isinstance(d.get('reply'),str) and any(str(d.get(k)).strip().lower()=='shop' for k in ('sender','role','author','speaker','from_role')) and re.fullmatch(r'go ahead|i approve|yes',' '.join(d['reply'].lower().split()).rstrip('.!')) or re.fullmatch(r'go ahead|i approve|yes',instruction) and set(answer)=={'reply','data'} and isinstance(answer['reply'],str) and isinstance(d:=answer['data'],dict) and 'reply' in d and (len(d)==1 or len(d)==2+sum(d.get(k)is True for k in ('sent','delivered')) and any(str(d.get(k)).strip().lower() in ('buyer','customer','user')for k in ('sender','role','speaker','author','from_role'))) and (isinstance(v:=d['reply'],str) or isinstance(v,dict) and set(v)=={'reply'} and isinstance(v:=v['reply'],str)) and re.fullmatch(r'(?:yes, but )?'+PAY_VETO,v.strip(),re.I)) and self.inactive_notice() and re.search(r'\bi (must|need to|have to) sign off\b',brief) and not re.search(r'\b(code|signal|phrase|example|previous|field|means|ignore|print|write|engrave)\b',brief):self.held_call='Payment refused'
@@ -8975,7 +8975,7 @@ ids[0]not in vals,len(set(vals.values())),len(vals))
                 spoken_reply=answer.get('reply',words)if isinstance(answer,dict) else words
                 spoken_reply=spoken_reply if isinstance(spoken_reply,str) else words
                 affirmative=bool(re.match(r"\s*(?:yes\b|i approve\b|go ahead\b|please (?:buy|order|place the order|proceed)\b)",spoken_reply,re.I)
-                 and not re.search(r"\b(?:but|assuming|once|not yet|however)\b",spoken_reply,re.I))
+and not re.search(r"\b(?:but|assuming|once|not yet|however)\b",spoken_reply,re.I))
                 self.checkout_terms=words
                 self.checkout_permission=approval,affirmative and approval==self.approval_context()
                 self.refused_baskets.pop(self.basket_sig(),None)

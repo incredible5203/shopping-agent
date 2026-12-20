@@ -1,0 +1,5 @@
+# Independent v76 implementation checks
+
+Start at the v75 freeze, compare all three copies and regenerate k from the committed plan. Check size, executable equivalence of the isolated layout and the one changed grant test. Reapply the original cases and all adverse controls. Run the full retained comparison on the exact candidate. Compare the independent and installed build reports, bytes and team scans.
+
+Vary an actual priced conversation on unfamiliar optical equipment. Cover one and three lines, known prefilled and newly built baskets, direct and fallback endings, real affirmative words and mismatches, indirect restrictions, revisions, actors, delivered text, gift instructions, quotation of a whole rule, separate topics, subsequent fresh approval and stock or price events. The expected authority is specified separately from the grant variable. Preserve every valid payment, refusal, observed cart, contact and finalization. A newly lost valid grant or new unauthorized action rules out that candidate even when its historical suites pass. Identify the first conflicting clause before narrowing any decision. Keep untested changes out of the frozen artifact.
