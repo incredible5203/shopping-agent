@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** The [v70 build](build-log-agent-v70-Codex.md)
+preserves a checkout ceiling through a scoped grant and protects the cart
+after cancellation. It checks sender, conflict and timing at sign-off.
+[Independent trials](analysis/v70-build/README.md) gain 96 of 364 optical
+store visits and 112 of 648 fixed drum orders without a lost success.
+Unauthorized payments and cart changes remain.
+
 **December 19, 2026.** The [v69 review](analysis/v70-plan/review-agent-v69-Codex.md)
 and [v70 plan](update-plan-agent-v70-Codex-2026-12-19.md) trace lost restrictions,
 sender attribution and delayed payment. [Offline comparisons](analysis/v70-plan/README.md)
