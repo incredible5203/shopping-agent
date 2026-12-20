@@ -23,11 +23,11 @@ NO_NAME='none','null','n/a','unknown'
 MESSAGE_FIELD='(?:^|_)(?:texts?|body|messages?|notes?|contents?|questions?|msg|say)(?:_|$)'
 NOT_MESSAGE='(?:^|_)(?:id|ids|type|format|code|lang|language|kind)$'
 OPEN_ITEMS=2
-OPEN_NOT='\\b(?:not|no|other than|unlike|at most|at least|under|over|below|above|less|more|between|within|up to|or|same|listing)\\b'
+OPEN_NOT=r'\b(?:not|no|other than|unlike|at most|at least|under|over|below|above|less|more|between|within|up to|or|same|listing)\b'
 SET_SHOWN=2
 STOCK_OUT='^(?:no|none|false|0|n)$|out[ _-]?of[ _-]?stock|sold[ _-]?out|unavailable|not[ _-]?available'
 HUNT_VALUE_CHARS=30
-ASK_WORDS='\\b(?:one|each|single|first|time|many|much|several|list|once|separate\\w*|split|short\\w*|questions?|ask\\w*|turn|lot|too|all)\\b'
+ASK_WORDS=r'\b(?:one|each|single|first|time|many|much|several|list|once|separate\w*|split|short\w*|questions?|ask\w*|turn|lot|too|all)\b'
 STATED_LOOSE={'lower','higher','less','more','fewer','above','below','smaller','larger','bigger','other','any','similar'}
 MODE_LEAD=3
 FORBID='Read the shopper\'s request below. List the steps it says NOT to take while doing the shopping (for example contacting the shopper to approve or confirm the basket before placing the order, or using a particular tool); limits on messages or steps, requirements on the products, the budget and stock are not such steps. Return ONE JSON object and nothing else: {"forbidden": [{"step": what must not be done, in at most 15 words, "approval": true only when the request says NOT to ask or contact the shopper to approve, confirm or okay the basket or the order (the order is to be placed without asking), else false}. A step the request REQUIRES is never a forbidden step: a request that the order wait for the shopper\'s okay of the basket demands the approval, so list nothing for it]}; {"forbidden": []} when the request forbids no step.'
@@ -41,10 +41,10 @@ ASK_FIELD=(r'(?:please )?ask me (?:which|what) "([^"\n]+)" i (?:require|need|wan
 FIELD_GROUPS='facts','attributes','features','specifications','specs','properties','details'
 FIELD_OWNERS='category','product category','shelf','department','aisle','aisle name'
 AVAILABLE_COUNTS='available quantity','available units','units available'
-APPROVAL_ASK='\\b(?:approv\\w*|confirm\\w*|okay|ok|go ahead|green light|sign off|happy (?:for me )?to|good to go|shall i|should i|can i|may i)\\b'
-APPROVAL_OF='\\b(?:basket|cart|order|checkout|check out|purchase|buy|selection|picks)\\b'
+APPROVAL_ASK=r'\b(?:approv\w*|confirm\w*|okay|ok|go ahead|green light|sign off|happy (?:for me )?to|good to go|shall i|should i|can i|may i)\b'
+APPROVAL_OF=r'\b(?:basket|cart|order|checkout|check out|purchase|buy|selection|picks)\b'
 STORE_ORDERED=' MEASURED IN THIS STORE: a keyword search must match every word of the query and lists its matches in id order, not by fit; a result can be paged to its first REACH rows only. A search that counts more than REACH matches shows just the lowest ids, so the wanted or the cheapest listing is often past the last page: add a word of a required value (or a brand or shop) until the count is REACH or fewer, then read every page of that search.'
-COMPARE_SAID='\\b(?:up to|at most|no more than|maximum of|max\\.?)\\s+(\\d{1,2})\\b'
+COMPARE_SAID=r'\b(?:up to|at most|no more than|maximum of|max\.?)\s+(\d{1,2})\b'
 STORE_SINGLE=" MEASURED IN THIS STORE: a keyword search lists the listings of EVERY word in the query added together, in id order, not by fit, and shows only the first few rows, so each word you add buries the wanted listing deeper. Search with ONE word at a time: the rarest word the wanted listing must carry (a required value's own word, a brand or shop name, a model code), read that result to its end, then try the next word. The value-plus-noun advice does not hold in this store."
 HUNT_COMMON=0.6
 TITLE_CHARS=200
@@ -63,8 +63,8 @@ CAP_CHANCE=0.05
 SHELF_ARG='section|department|categor|label|shelf|aisle|(?<!age)(?:^|_)group(?:_name|_label)?$'
 LIST_MODE='field|filter|facet|brows|categor|list|structured'
 AMOUNT='\\d[\\d.,]*\\s*[a-z"\'/]{1,12}'
-FLOOR='\\b(?:at least|no (?:less|fewer) than|min(?:imum)?)\\s+('+AMOUNT+')\\s*$'
-LIMIT_WORDS='\\b(?:at (?:most|least)|no (?:more|less|fewer) than|up to|or (?:more|less|fewer)|max(?:imum)?|min(?:imum)?)\\b'
+FLOOR=r'\b(?:at least|no (?:less|fewer) than|min(?:imum)?)\s+('+AMOUNT+')\\s*$'
+LIMIT_WORDS=r'\b(?:at (?:most|least)|no (?:more|less|fewer) than|up to|or (?:more|less|fewer)|max(?:imum)?|min(?:imum)?)\b'
 EDGE='(?:at (?:most|least)|no (?:more|less|fewer) than|up to|max(?:imum)?|min(?:imum)?)\\s+('+AMOUNT+')'
 EDGE_AFTER='('+AMOUNT+')\\s+(?:at (?:most|least)|or (?:more|less|fewer)|max(?:imum)?|min(?:imum)?)'
 QUERY_WORDS='(?:^|_)(?:q|query|search|text|phrase|keywords?|terms?|words?)(?:_|$)|query|phrase|keyword'
@@ -88,8 +88,8 @@ FIT_SAMPLES=5
 FIT_SAMPLE_CHARS=500
 FIT_LEAD_CHARS=40
 CHECK_POINTS='How this kind of store grades a listing whose attributes do not plainly settle a requirement was measured on its verdicts. Judge each point below by these rules; where they differ from the reading rules above, these come first. A point marked "no attribute named like the property": a wanted value that is a word, not a number, is met when it stands in the listing\'s title or under an attribute that speaks of that same property (not of a related one: another part, a port, a compatible device); a numeric limit is met only when an attribute that plainly names the same measure states a satisfying number, and a number in the title or a number written as a word does not meet it; a rule of not being some value is met only when the title or an attribute states another value of that property; a property the record mentions nowhere is not met; a requirement the category label itself states stays met by that category. A point marked "the attribute states": that attribute decides over the other attributes; the requirement is met when its value is the wanted value in other words (a synonym, an abbreviation or its long form, the same quantity in another unit), and also when it states a narrower kind or a near form of the wanted value while the listing\'s title or description states the wanted value itself; a clearly different, a more general or a blended value does not meet it, whatever the title says. A point that is not met is a problem; name in "better" a listing shown whose own attributes meet every requirement, if there is one.'
-POINT_LIMIT='\\b(?:at most|at least|under|over|below|above|less|more|between|within|up to)\\b'
-POINT_NOT='\\b(?:not|no|other than|unlike)\\b'
+POINT_LIMIT=r'\b(?:at most|at least|under|over|below|above|less|more|between|within|up to)\b'
+POINT_NOT=r'\b(?:not|no|other than|unlike)\b'
 AUDIT_RECORDS=30
 AUDIT_CHARS=90000
 AUDIT_MORE=150
@@ -113,9 +113,9 @@ GATE="A shopping agent is about to STAGE. The shopper's request asks for the ste
 SWAP="A listing in a shopping agent's cart has just sold out. Find replacements for that cart line among the other listing records shown, with these reading rules: "+READING+'\nReturn ONE JSON object and nothing else: {"fits": [{"id": listing id, "price": its price as a number as the record shows it} for every listing that appears to meet every requirement of the sold-out line\'s item, at most 6], "reason": "one sentence"}'
 LIMIT='(?:at most|at least|up to|under|over|below|above|within|(?:less|more|fewer) than|minimum|maximum)'
 FIRM='(?:at most|at least)'
-DENIED="(?:\\b(?:no|not|never|nothing)|n't)\\s*$"
-NUMBER='\\d+(?:,\\d{3})*(?:\\.\\d+)?(?:/\\d+)?(?:[ -]?[a-z]{1,8}(?![a-z]))?'
-HEARD_NOT='\\b(?:not|no|without|other than|unlike|never)\\b'
+DENIED=r"(?:\b(?:no|not|never|nothing)|n't)\s*$"
+NUMBER=r'\d+(?:,\d{3})*(?:\.\d+)?(?:/\d+)?(?:[ -]?[a-z]{1,8}(?![a-z]))?'
+HEARD_NOT=r'\b(?:not|no|without|other than|unlike|never)\b'
 SENSE='A shopper answered a question from a shopping agent, and a reader wrote down what the answer asks of a listing. Hold each requirement the reader wrote against the answer itself. For each one, first write a value, as a listing would state it, that meets the requirement as written, and a value that breaks it; then say, going only by what the shopper\'s answer means, whether the shopper would accept a listing with each of the two values.\nGo by what the shopper wants to end up with, not by the turn of phrase. A sentence about what will be refused, skipped or sent back names the listings the shopper does not want: when those are the listings without a value, or the ones that fall short of it or fail to give it, that value is what the shopper wants; when they are the listings with a value, the shopper wants anything else. A limit keeps its own words ("at most N" takes N and anything below it, "at least N" takes N and anything above it) whatever the sentence around it says. '+IRONY+'\nReturn ONE JSON object and nothing else: {"checks": [{"n": the requirement\'s number, "meets": "a value that meets it as written", "breaks": "a value that breaks it", "accepts_meets": true or false, "accepts_breaks": true or false}]}'
 REHEAR="Two readings of a shopper's answer disagree, and yours settles it. Below are the first reader's instructions, the questions and answers, and under SECOND LOOK what the two readings said. Read the answers again by those instructions, weigh the doubt, and return the JSON object the instructions ask for and nothing else.\n\n"
 WEIGH='One requirement a shopping agent took from a shopper\'s request cannot be tested in this store: no opened listing of that kind names such a property or states that value, and the searches for it showed no such listing. Read the request again and say what the request itself makes of it. It is firm when the request states it as something the product itself must have or be: a value, a limit, a kind, a size, or what it must fit or be made for when the request names that. It is not firm when it comes only from the story around the request (who will use it, where it will stand, what happened before, what it will be used alongside, when it should arrive), from a comparison or a figure of speech, or from words that only explain another requirement.\nReturn ONE JSON object and nothing else: {"quote": "the words of the request it was read from", "firm": true or false}'
@@ -124,15 +124,15 @@ SHAPE='A store tool returned the result below. Name its parts by the exact keys 
 GUARD_KEYS=3
 GUARD_SHARE=0.0
 GUARD_GAP=0.34
-NOT_PROPERTY='\\b(?:options?|variants?|models?|sku|ids?|codes?|asin|upc|ean|barcodes?|warrant\\w*|video|url|links?|images?|photos?|condition)\\b'
-CATCH_ALL='^(?!.*\\b(?:types?|styles?|kinds?|shapes?)\\b).*\\b(?:features?|functions?|highlights?|specs?|specifications?|descriptions?|includ\\w*|accessor\\w*|extras?|misc\\w*)\\b'
-FIT_CODE='[A-Z][A-Za-z]{0,5}[ -]?(?:\\d{3,6}|\\d{1,5}[xX]{1,3})'
-PART_CODE='[A-Z]{1,5}\\d{0,3}-?\\d{3,7}'
+NOT_PROPERTY=r'\b(?:options?|variants?|models?|sku|ids?|codes?|asin|upc|ean|barcodes?|warrant\w*|video|url|links?|images?|photos?|condition)\b'
+CATCH_ALL=r'^(?!.*\b(?:types?|styles?|kinds?|shapes?)\b).*\b(?:features?|functions?|highlights?|specs?|specifications?|descriptions?|includ\w*|accessor\w*|extras?|misc\w*)\b'
+FIT_CODE=r'[A-Z][A-Za-z]{0,5}[ -]?(?:\d{3,6}|\d{1,5}[xX]{1,3})'
+PART_CODE=r'[A-Z]{1,5}\d{0,3}-?\d{3,7}'
 LINK_ROWS=3
 LINK_FAMILIES=12
 CHEAP_READS=3
 CHEAP_RESERVE=2
-SORT_FORM='\\b\\d+\\s+([a-z][a-z &-]*?)\\s+of the\\s+([a-z0-9][a-z0-9 &-]{1,40}?)\\s+(?:sort|kind|type)\\b(?!\\s+as\\b)'
+SORT_FORM=r'\b\d+\s+([a-z][a-z &-]*?)\s+of the\s+([a-z0-9][a-z0-9 &-]{1,40}?)\s+(?:sort|kind|type)\b(?!\s+as\b)'
 LOOP_EFFORT='low'
 AUDIT_PART='\nThis check is about {names} only: every other requested item already has a line in the cart (IN THE CART gives each line with its price, which counts toward a budget in total, and its record, to judge a fit or a condition against), so only the requirements and the listing records of what is under check are shown, and "fits" names listings for it alone.'
 AUDIT_EFFORT='low'
@@ -143,18 +143,18 @@ CHECK_EFFORT='low'
 ROWS_EFFORT='low'
 TRAIL_EFFORT='low'
 AUDIT_TOKENS=8000
-TELL_STEP='\\b(?:tell|tells|inform|state|report|show|announce|share|notify|give|read out|let (?:the shopper|them|him|her|me) know)\\b'
+TELL_STEP=r'\b(?:tell|tells|inform|state|report|show|announce|share|notify|give|read out|let (?:the shopper|them|him|her|me) know)\b'
 BEFORE_PAY_BAN='(?:please )?(?:never|do not) (?:message|contact) me before (?:paying|checkout)'
 TOTAL_VALUE=r'(\d{1,9}(?:\.\d{1,2})?)\s+([A-Z]{3})'
-TOTAL_STEP='\\b(?:total|sum|amount|cost|bill)\\b'
-SEND_STEP='\\bsends?\\b'
+TOTAL_STEP=r'\b(?:total|sum|amount|cost|bill)\b'
+SEND_STEP=r'\bsends?\b'
 MAKER_ARG='make|maker|brand|marque|vendor|seller|shop|merchant|manufactur'
-ASK_STEP='\\b(?:ask\\w*|check with|consult|agree\\w*|permission|consent|answer|repl\\w+|choose|choice|pick between|wait for)\\b'
+ASK_STEP=r'\b(?:ask\w*|check with|consult|agree\w*|permission|consent|answer|repl\w+|choose|choice|pick between|wait for)\b'
 JOINERS='and|the|with|for|but|nor|yet|only|also|that|this|these|those|from|into|onto|than|then|its|are|was|has|have|had|any|all|each|both|either|neither|which|what|when|where|whose|such|per|via'
-FALLBACK_MEASURE='\\b(?:requirements?|musts?|needs?|criteria|criterion|conditions?|rules?|constraints?)\\b'
-CONDITION='\\b(?:unless|if|when|whenever|provided|otherwise)\\b'
-POINTING='\\b(?:pages?|listings?|carr(?:y|ies)|sells?|sold|shops?|store|points|pointed|named|names)\\b'
-NEGATED='\\b(?:not|never|unlike|other than|different|except|anything but)\\b'
+FALLBACK_MEASURE=r'\b(?:requirements?|musts?|needs?|criteria|criterion|conditions?|rules?|constraints?)\b'
+CONDITION=r'\b(?:unless|if|when|whenever|provided|otherwise)\b'
+POINTING=r'\b(?:pages?|listings?|carr(?:y|ies)|sells?|sold|shops?|store|points|pointed|named|names)\b'
+NEGATED=r'\b(?:not|never|unlike|other than|different|except|anything but)\b'
 SAME_VALUE_MIN=3
 GLUE_MAX=3
 GLUED_FORMS=1
@@ -168,17 +168,17 @@ NOTE_COUNTS='two three four both lowest highest'
 NOTE_MARGIN=0.5
 NOTE_COVER=0.6
 HEAD_WORDS=6
-LINK_CUT='\\(or the listing|\\bor the listing|\\band chase|\\bchase up|following every|however much|either outright|, no other|\\brather than|\\binstead of|\\bnot (?:to|by|from) this|, not |\\. |\\bbecause\\b|\\bas that property'
-MAKER_KEY='(?i)vendor|maker|\\bmake\\b|^make|brand|manufactur'
+LINK_CUT=r'\(or the listing|\bor the listing|\band chase|\bchase up|following every|however much|either outright|, no other|\brather than|\binstead of|\bnot (?:to|by|from) this|, not |\. |\bbecause\b|\bas that property'
+MAKER_KEY=r'(?i)vendor|maker|\bmake\b|^make|brand|manufactur'
 SELLER_KEY='(?i)seller|merchant|trader|shop|store'
-SURE_CUT='(?i)\\(or the listing|\\bor the listing|\\band chase|\\bchase up|following every|however much|either outright|, no other|\\band follow'
+SURE_CUT=r'(?i)\(or the listing|\bor the listing|\band chase|\bchase up|following every|however much|either outright|, no other|\band follow'
 LINK_PICK='A shopping agent must find the listing that a requirement points at. It has searched the shop named in the description and read the listings below (each with its title, category, facts and the seller\'s note).\nWhich listing is the one described? It is the one only when it matches the whole description: the shop, the kind of product and every value the description gives. A seller\'s note that says the listing is not of a described value, or that such a version exists elsewhere, rules it out. When none of them matches, give an empty id.\nReturn ONE JSON object and nothing else: {"id": "the listing id or empty", "why": "one short sentence"}'
 FOLLOW_WORDS=5
 VALUE_FILL=frozenset((NOTE_STOP+' '+NOTE_POINTING+' these any ones each items products listings pages seller sells shop store look taken value values listed lists list say says gives give chase up following every turn names name points point forwards forward exactly specifies whatever described description').split())
 
 def _codes(text:Any)->list[str]:
     found=re.findall('\\b'+FIT_CODE+'\\b',str(text or ''))
-    return [re.sub('[\\s-]+',' ',c).strip().lower() for c in found if not re.fullmatch('[A-Z][a-z]+ (?:19|20)\\d\\d',c)]
+    return [re.sub('[\\s-]+',' ',c).strip().lower() for c in found if not re.fullmatch(r'[A-Z][a-z]+ (?:19|20)\d\d',c)]
 
 def _code_hit(pattern:str,code:str)->bool:
     wide,plain=re.sub('[\\s-]+','',pattern),re.sub('[\\s-]+','',code)
@@ -192,30 +192,30 @@ def _lead_pattern(lead:str)->str:
 
 def _fit_marks(text:Any,leads:tuple[tuple[str,...],tuple[str,...]]=((),()))->dict[str,Any]:
     text=str(text or '')
-    own=re.search('[\\[(]\\s*(?:part\\s+)?('+PART_CODE+')\\s*[\\])]',text,re.I)
+    own=re.search(r'[\[(]\s*(?:part\s+)?('+PART_CODE+r')\s*[\])]',text,re.I)
     codes:list[str]=[]
-    for hit in re.finditer('\\bmodel\\s*(?:no\\.?|number|#)?\\s*[:.]?\\s*(?!(?:no|number)\\b)('+FIT_CODE+')\\b',text,re.I):
+    for hit in re.finditer(r'\bmodel\s*(?:no\.?|number|#)?\s*[:.]?\s*(?!(?:no|number)\b)('+FIT_CODE+')\\b',text,re.I):
         codes+=_codes(hit.group(1))
-    for hit in re.finditer('\\b(?:also sold as|also known as|sold also as|sold in [^.;]{1,40}? as)\\s+([^.;]+)',text,re.I):
+    for hit in re.finditer(r'\b(?:also sold as|also known as|sold also as|sold in [^.;]{1,40}? as)\s+([^.;]+)',text,re.I):
         codes+=_codes(hit.group(1))
     works:list[str]=[]
     bars:list[str]=[]
-    for hit in re.finditer('\\b(?<!not )(?<!never )(?:works with|compatible with|fits)\\s*:?\\s+([^.;]+)',text,re.I):
-        if not re.search('\\bpart\\s+'+PART_CODE+'\\s+also\\s+$',text[max(0,hit.start()-40):hit.start()],re.I):
-            cut=re.split('(?i)\\b(?:except|excluding|but not)\\b',hit.group(1),maxsplit=1)
+    for hit in re.finditer(r'\b(?<!not )(?<!never )(?:works with|compatible with|fits)\s*:?\s+([^.;]+)',text,re.I):
+        if not re.search(r'\bpart\s+'+PART_CODE+r'\s+also\s+$',text[max(0,hit.start()-40):hit.start()],re.I):
+            cut=re.split(r'(?i)\b(?:except|excluding|but not)\b',hit.group(1),maxsplit=1)
             works+=_codes(cut[0])
             bars+=_codes(cut[1]) if len(cut)>1 else []
     for lead in leads[0]:
-        for hit in re.finditer(_lead_pattern(lead)+'\\s*[:.]?\\s*('+FIT_CODE+')\\b',text,re.I):
+        for hit in re.finditer(_lead_pattern(lead)+r'\s*[:.]?\s*('+FIT_CODE+')\\b',text,re.I):
             codes+=[c for c in _codes(hit.group(1)) if c not in codes]
     for lead in leads[1]:
-        for hit in re.finditer(_lead_pattern(lead)+'\\s*:?\\s+([^.;]+)',text,re.I):
+        for hit in re.finditer(_lead_pattern(lead)+r'\s*:?\s+([^.;]+)',text,re.I):
             works+=[c for c in _codes(hit.group(1)) if c not in works]
     return _marks_record(text,own,codes,works,bars)
 
 def _marks_record(text,own,codes,works,bars):
-    also=[(hit.group(1).upper(),_codes(hit.group(2))) for hit in re.finditer('\\bpart\\s+('+PART_CODE+')\\s+also fits\\s*:?\\s*([^.;]+)',text,re.I)]
-    more=re.search('\\b(?:more|details|see|read)\\s+(?:on|at|under|about)?\\s*(?:the\\s+)?part\\s+('+PART_CODE+')',text,re.I)
+    also=[(hit.group(1).upper(),_codes(hit.group(2))) for hit in re.finditer(r'\bpart\s+('+PART_CODE+r')\s+also fits\s*:?\s*([^.;]+)',text,re.I)]
+    more=re.search(r'\b(?:more|details|see|read)\s+(?:on|at|under|about)?\s*(?:the\s+)?part\s+('+PART_CODE+')',text,re.I)
     fam,named=_series_marks(text)
     return {'own':own.group(1).upper() if own else '','codes':codes,'works':works,'bars':bars,'also':also,'more':more.group(1).upper() if more else '','fam':fam,'named':named}
 
@@ -234,14 +234,14 @@ def _stem_families(rows:list[set[str]])->set[str]:
     return {f for fams in tagged for f in fams if stem(f)==best}
 
 def _series_marks(text:str)->tuple[list[str],list[str]]:
-    fam={hit.upper() for hit in re.findall('\\b([A-Za-z]{1,5}\\d{1,3})-\\d{2,7}\\b',text)}
-    rest=re.sub('\\b[A-Za-z]{1,5}\\d{1,3}-\\d{2,7}\\b',' ',text)
-    rest=re.sub('(?i)\\b(?:except|excluding|but not|not for|not compatible with|does not (?:fit|take))\\b[^.;]*',' ',rest)
-    return sorted(fam),sorted({hit.upper() for hit in re.findall('\\b[A-Za-z]{1,5}\\d{1,3}\\b',rest)})
+    fam={hit.upper() for hit in re.findall(r'\b([A-Za-z]{1,5}\d{1,3})-\d{2,7}\b',text)}
+    rest=re.sub(r'\b[A-Za-z]{1,5}\d{1,3}-\d{2,7}\b',' ',text)
+    rest=re.sub(r'(?i)\b(?:except|excluding|but not|not for|not compatible with|does not (?:fit|take))\b[^.;]*',' ',rest)
+    return sorted(fam),sorted({hit.upper() for hit in re.findall(r'\b[A-Za-z]{1,5}\d{1,3}\b',rest)})
 PAIR_MARKS=': ',' = ','=',' -> ',' - '
 FIELD_MARKS=' | ','\n',' || ',' ; ','; ','\t',' // ',' · ',' • ','|',';',', '
 FIELD_NAME="[A-Za-z][A-Za-z0-9_ ./&'()-]{0,38}"
-LIST_BULLET='^\\s*(?:[-*•·]|\\d{1,3}[.)])\\s+'
+LIST_BULLET=r'^\s*(?:[-*•·]|\d{1,3}[.)])\s+'
 RECORD_FIELDS=3
 NOTE_FIELDS=5
 FIELD_SHARE=0.15
@@ -289,7 +289,7 @@ def _plain(text:str)->Any:
         return low=='true'
     if low in ('none','null',''):
         return None
-    money=re.fullmatch('[$€£]?\\s?((?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?)',bare)
+    money=re.fullmatch(r'[$€£]?\s?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)',bare)
     if money and not re.match('0\\d',money.group(1)):
         number=float(money.group(1).replace(',',''))
         return int(number) if number.is_integer() and '.' not in money.group(1) else number
@@ -354,7 +354,7 @@ def _attr_block(text:str)->dict[str,Any]|None:
     if '=' in bare:
         out:dict[str,Any]={}
         last=''
-        parts=[p for p in re.split(';\\s+|;$|\\s\\|\\s|\\n',bare) if p.strip()]
+        parts=[p for p in re.split(r';\s+|;$|\s\|\s|\n',bare) if p.strip()]
         for part in parts:
             name,found,value=part.partition('=')
             if found and 0<len(name.strip())<=BLOCK_NAME and name.strip() not in out:
@@ -436,7 +436,7 @@ def _records_text(text:str)->Any:
             return _restore(json.loads(bare))
         except (ValueError,RecursionError):
             pass
-    for parts in (re.split('\\n\\s*\\n',bare),bare.splitlines()):
+    for parts in (re.split(r'\n\s*\n',bare),bare.splitlines()):
         if len(parts)>=2:
             rows=[_record_text(p) for p in parts]
             good=[r for r in rows if r]
@@ -449,7 +449,7 @@ def _single_record(bare):
     if found is None and len(bare)<=TAG_TEXT and re.search('<[a-zA-Z/][^<>]{0,40}>',bare):
         plain=re.sub('</?(?:b|i|em|strong|span|a|u|small)\\b[^<>]{0,40}>','',bare,flags=re.I)
         plain=re.sub('</t[dh]>\\s*<t[dh][^<>]{0,40}>',': ',plain,flags=re.I)
-        plain=re.sub('\\s*(?:<[^<>]{1,40}>\\s*)+','\n',plain).strip()
+        plain=re.sub(r'\s*(?:<[^<>]{1,40}>\s*)+','\n',plain).strip()
         if plain!=bare and len(plain)>=12:
             return _records_text(plain)
     if found is None and '\n' in bare:
@@ -460,9 +460,9 @@ def _single_record(bare):
     return found
 
 def _block_text(text:str)->Any:
-    if len(text)<5 or '=' not in text or not re.search('; | \\| |\\n',text):
+    if len(text)<5 or '=' not in text or not re.search(r'; | \| |\n',text):
         return text
-    parts=[p for p in re.split(';\\s+|;$|\\s\\|\\s|\\n',text.strip()) if p.strip()]
+    parts=[p for p in re.split(r';\s+|;$|\s\|\s|\n',text.strip()) if p.strip()]
     if len(parts)<2 or not all(re.fullmatch('[^=:]{1,40}=[^=]{0,200}',p.strip()) for p in parts):
         return text
     return _attr_block(text) or text
@@ -589,7 +589,7 @@ def _flat_blocks(depth,node,out):
 class _Joined(str):pass
 
 def _join_twins(held:str,value:str)->str:
-    between='(?<!\\d),|,(?!\\d)'
+    between=r'(?<!\d),|,(?!\d)'
     have={part.strip().lower() for part in re.split(between,held)}
     extra:list[str]=[]
     for part in re.split(between,value):
@@ -604,7 +604,7 @@ def _join_twins(held:str,value:str)->str:
     return joined
 
 def _glued(text:str)->str:
-    return re.sub('(\\d)\\s+([a-z]{1,3})(?![a-z0-9])','\\1\\2',text.lower())
+    return re.sub(r'(\d)\s+([a-z]{1,3})(?![a-z0-9])',r'\1\2',text.lower())
 
 def _id_rising(ids:list[str])->bool:
     tails=[re.search('([0-9a-f]{6,})$',str(i or '')) for i in ids]
@@ -621,7 +621,7 @@ def _screen_text(text:Any)->str:
     def one(m:Any)->str:
         wide,high=int(m.group(1)),int(m.group(2))
         return f'{high}p' if high and 1.2<=wide/high<=2.4 else m.group(0)
-    return re.sub('(?<![0-9])([0-9]{3,4})\\s*[xX]\\s*([0-9]{3,4})(?![0-9])',one,str(text))
+    return re.sub(r'(?<![0-9])([0-9]{3,4})\s*[xX]\s*([0-9]{3,4})(?![0-9])',one,str(text))
 
 def _value_tokens(value:str)->list[str]:
     low=_glued(value)
@@ -692,7 +692,7 @@ def _json_obj(text:Any)->dict[str,Any]|None:
     if not isinstance(text,str):
         return None
     text=text.strip()
-    fence=re.match('^```[A-Za-z]*\\s*(.*?)\\s*```$',text,re.S)
+    fence=re.match(r'^```[A-Za-z]*\s*(.*?)\s*```$',text,re.S)
     if fence:
         text=fence.group(1)
     try:
@@ -737,8 +737,8 @@ def _words(key:str)->str:
     known=_WORDS.get(text)
     if known is not None:
         return known
-    split=re.sub('([a-z0-9])([A-Z])','\\1 \\2',text)
-    words=re.sub('[\\s_.\\-]+',' ',split).strip().lower()
+    split=re.sub('([a-z0-9])([A-Z])',r'\1 \2',text)
+    words=re.sub(r'[\s_.\-]+',' ',split).strip().lower()
     if len(text)<=_WORDS_KEY:
         if len(_WORDS)>=_WORDS_CAP:
             _WORDS.clear()
@@ -776,8 +776,8 @@ def _roots(text:str)->set[str]:
 NEAR_SMALL=frozenset({'the','a','an'})
 NEAR_HEAD='^(?:only|exactly|just|nothing short of|nothing less than|matching)\\s+'
 NEAR_TAIL='\\s+(?:only|and nothing else|or (?:higher|more|above|greater|bigger|larger|longer|thinner|under|less|lower|below|smaller|fewer|shorter))$'
-NEAR_CONDITION='\\b(?:unless|except|only if|if the|if it|if its|when the|in case)\\b'
-NEAR_LINKED='\\b(?:same as|unlike|good fit|fit for|fits|suits?|goes? with|go together|matches up|match(?:es|ing)? the|listed|chosen|picked)\\b'
+NEAR_CONDITION=r'\b(?:unless|except|only if|if the|if it|if its|when the|in case)\b'
+NEAR_LINKED=r'\b(?:same as|unlike|good fit|fit for|fits|suits?|goes? with|go together|matches up|match(?:es|ing)? the|listed|chosen|picked)\b'
 NEAR_NEGATED='^(?:not|no|never|anything but|anything except|other than)\\b'
 NEAR_YES_NO='yes','true','no','false'
 
@@ -831,7 +831,7 @@ def _and_compound(held:str,value:str)->bool:
     text=_words(held)
     if re.search('[,/;|]',text):
         return False
-    parts=[p.strip() for p in re.split('\\s+(?:and|&)\\s+',text) if p.strip()]
+    parts=[p.strip() for p in re.split(r'\s+(?:and|&)\s+',text) if p.strip()]
     want=_words(value)
     if len(parts)!=2 or any(len(p.split())>2 for p in parts):
         return False
@@ -909,7 +909,7 @@ def _glued_forms(value:str,texts:list[str])->list[str]:
 
 def _page_notations(low,counts,unit,number):
     forms=set()
-    for hit in re.finditer('(?<![a-z0-9.])(?:(\\d+)([a-z]{1,2})|([a-z]{1,2})(\\d+))(?![a-z0-9]|\\.\\d)',low):
+    for hit in re.finditer(r'(?<![a-z0-9.])(?:(\d+)([a-z]{1,2})|([a-z]{1,2})(\d+))(?![a-z0-9]|\.\d)',low):
         count,letters=(hit.group(1),hit.group(2)) if hit.group(1) else (hit.group(4),hit.group(3))
         if count in counts and not unit.startswith(letters):
             forms.add(number+letters if hit.group(1) else letters+number)
@@ -933,9 +933,9 @@ def _add_stem(word,out):
     return word
 
 def _amounts(text:Any)->list[tuple[float,str]]:
-    low=re.sub('(?<=\\d),(?=\\d{3}(?!\\d))','',str(text or '').lower())
+    low=re.sub(r'(?<=\d),(?=\d{3}(?!\d))','',str(text or '').lower())
     out:list[tuple[float,str]]=[]
-    for hit in re.finditer('(?<![a-z0-9.])(\\d+(?:\\.\\d+)?)(?:/(\\d+))?(?:[ -]?([a-z]{1,8})(?![a-z]))?',low):
+    for hit in re.finditer(r'(?<![a-z0-9.])(\d+(?:\.\d+)?)(?:/(\d+))?(?:[ -]?([a-z]{1,8})(?![a-z]))?',low):
         value=float(hit.group(1))
         if hit.group(2) and float(hit.group(2)):
             value/=float(hit.group(2))
@@ -944,7 +944,7 @@ def _amounts(text:Any)->list[tuple[float,str]]:
 
 def _amount_texts(text:Any)->list[tuple[str,tuple[float,str]]]:
     out:list[tuple[str,tuple[float,str]]]=[]
-    for hit in re.finditer('(?<![a-z0-9.])\\d+(?:\\.\\d+)?(?:/\\d+)?[ -]?[a-z]{1,8}(?![a-z])',str(text or '').lower()):
+    for hit in re.finditer(r'(?<![a-z0-9.])\d+(?:\.\d+)?(?:/\d+)?[ -]?[a-z]{1,8}(?![a-z])',str(text or '').lower()):
         got=_amounts(hit.group(0))
         if len(got)==1 and got[0][1]:
             out.append((hit.group(0),got[0]))
@@ -987,7 +987,7 @@ def _limits_said(replies,amount):
     return said
 
 def _sentences(text:Any)->list[str]:
-    return [s.strip() for s in re.split('(?<=[.!?])\\s+(?=[A-Z])|;\\s+',str(text or '')) if s.strip()]
+    return [s.strip() for s in re.split(r'(?<=[.!?])\s+(?=[A-Z])|;\s+',str(text or '')) if s.strip()]
 
 def _mentions(text:Any,name:str)->bool:
     return bool(name) and bool(re.search('(?<![a-z0-9])'+re.escape(name.lower())+'(?![a-z0-9])',str(text or '').lower()))
@@ -995,7 +995,7 @@ def _mentions(text:Any,name:str)->bool:
 def _item_number(value:Any)->int|None:
     number=_count(value)
     if number is None and isinstance(value,str):
-        found=re.fullmatch('\\s*(?:item\\s*)?#?\\s*(\\d+)\\s*',value,re.I)
+        found=re.fullmatch(r'\s*(?:item\s*)?#?\s*(\d+)\s*',value,re.I)
         number=int(found.group(1)) if found else None
     return number
 SOURCES='from the request','from the shopper','read from another listing'
@@ -1007,14 +1007,14 @@ def _pair_partner(own:str,text:str,prop:str='')->str:
         return ''
     for sentence in re.split('(?<=[.!?])\\s+',str(text)):
         body=sentence.strip().rstrip('.!?')
-        withs=len(re.findall('\\bwith\\b',body,re.I))
-        if not withs or not re.search('\\b(?:goes|go|pairs?|pairings?)\\b',body,re.I):
+        withs=len(re.findall(r'\bwith\b',body,re.I))
+        if not withs or not re.search(r'\b(?:goes|go|pairs?|pairings?)\b',body,re.I):
             continue
-        clauses=[body] if withs==1 else [c for c in re.split(',\\s*(?:and\\s+)?|\\s+and\\s+|:',body) if c.strip()]
+        clauses=[body] if withs==1 else [c for c in re.split(r',\s*(?:and\s+)?|\s+and\s+|:',body) if c.strip()]
         for clause in clauses:
-            if not re.search('\\bwith\\b',clause,re.I):
+            if not re.search(r'\bwith\b',clause,re.I):
                 continue
-            left_text,right=re.split('\\bwith\\b',clause,maxsplit=1,flags=re.I)
+            left_text,right=re.split(r'\bwith\b',clause,maxsplit=1,flags=re.I)
             raw=[w for w in said(left_text) if not re.fullmatch('go(?:es)?|together|pairs?',w)]
             left=list(raw)
             while left and prop_words and left[-len(prop_words):]==prop_words:
@@ -1036,7 +1036,7 @@ def _bare_need(value:Any)->str:
     text=str(value or '')
     for source in SOURCES:
         text=re.sub(re.escape(f'[{source}]'),' ',text,flags=re.I)
-    text=re.sub('\\(the page it points at gives:[^)]*\\)',' ',text,flags=re.I)
+    text=re.sub(r'\(the page it points at gives:[^)]*\)',' ',text,flags=re.I)
     return ' '.join(re.findall('[a-z0-9]+',text.lower()))
 
 def _shape(value:Any,schema:Any,where:str,faults:list[str])->Any:
@@ -1073,7 +1073,7 @@ def _coerced(kinds,value):
         if kind=='integer' and isinstance(value,float) and value.is_integer():
             value=int(value)
             break
-        if kind in ('integer','number') and isinstance(value,str) and re.fullmatch('\\s*-?\\d+(\\.\\d+)?\\s*',value):
+        if kind in ('integer','number') and isinstance(value,str) and re.fullmatch(r'\s*-?\d+(\.\d+)?\s*',value):
             number=float(value)
             value=int(number) if kind=='integer' or number.is_integer() else number
             break
@@ -1121,7 +1121,7 @@ def _count(value:Any)->int|None:
         return value
     if isinstance(value,float) and value.is_integer():
         return int(value)
-    if isinstance(value,str) and re.fullmatch('\\s*\\d+(\\.0+)?\\s*',value):
+    if isinstance(value,str) and re.fullmatch(r'\s*\d+(\.0+)?\s*',value):
         return int(float(value))
     return None
 
@@ -2534,7 +2534,7 @@ class Request:
     def read_budget(self,brief):
         self.total_bound=self.stated_total()
         budget=brief.get('budget')
-        if isinstance(budget,str) and re.fullmatch('\\s*\\d+(\\.\\d+)?\\s*',budget):
+        if isinstance(budget,str) and re.fullmatch(r'\s*\d+(\.\d+)?\s*',budget):
             budget=float(budget)
         if isinstance(budget,(int,float)) and not isinstance(budget,bool) and budget>0:
             self.budget=budget
@@ -2922,17 +2922,17 @@ class Request:
     @_soft(0)
     def written_quantity(self,name:str)->int:
         name=name.strip()
-        found=set(re.findall('(?<![\\w.])(\\d{1,2})\\s*[x×]\\s+'+re.escape(name)+'(?!\\w)',self.request,re.I)) if name else set()
+        found=set(re.findall(r'(?<![\w.])(\d{1,2})\s*[x×]\s+'+re.escape(name)+'(?!\\w)',self.request,re.I)) if name else set()
         return int(next(iter(found))) if len(found)==1 and int(next(iter(found)))>0 else 0
 
     def promote_wishes(self,brief:dict[str,Any])->None:
         if len(self.items)!=1:
             return
         wishes=[w.strip() for w in _items(brief.get('wishes')) if isinstance(w,str)]
-        moved=[w for w in dict.fromkeys(wishes) if re.fullmatch("[A-Za-z][A-Za-z '/-]{1,30}:\\s*\\S.{0,60}",w) and w not in self.items[0].musts]
+        moved=[w for w in dict.fromkeys(wishes) if re.fullmatch(r"[A-Za-z][A-Za-z '/-]{1,30}:\s*\S.{0,60}",w) and w not in self.items[0].musts]
         listed={}
         for wish in dict.fromkeys(wishes):
-            hit=re.fullmatch("([A-Za-z][A-Za-z '/-]{1,30}?) [a-z]+ be (\\S.{0,60}? or \\S.{0,60}?)\\.?",wish)
+            hit=re.fullmatch(r"([A-Za-z][A-Za-z '/-]{1,30}?) [a-z]+ be (\S.{0,60}? or \S.{0,60}?)\.?",wish)
             if hit and wish not in moved:
                 listed[wish]=f'{hit.group(1).strip().lower()}: {hit.group(2).strip()}'
         if listed:
@@ -2996,7 +2996,7 @@ class Request:
             self.join_pointer(item,moved,pointers,number)
 
     def unit_forms(self)->None:
-        for found in re.finditer('\\b\\d+\\s+([a-z][a-z &-]*?),\\s+(\\d+\\s+[a-z]+)\\s+each\\b',self.request.lower()):
+        for found in re.finditer(r'\b\d+\s+([a-z][a-z &-]*?),\s+(\d+\s+[a-z]+)\s+each\b',self.request.lower()):
             said,value=set(re.findall('[a-z]+',found.group(1))),found.group(2)
             number=next((n for n,item in enumerate(self.items,1) if set(re.findall('[a-z]+',(item.name+' '+(item.shelf or '')).lower()))&said),0)
             if not number:
@@ -3106,7 +3106,7 @@ class Request:
         prop,_,value=need.partition(':')
         if not prop.strip() or len(re.findall('[a-z0-9]+',value.lower()))<4 or self.price_limit(need) is not None:
             return False
-        if re.search('\\b(?:listing|page|shown|other than|unlike|same as)\\b',value,re.I):
+        if re.search(r'\b(?:listing|page|shown|other than|unlike|same as)\b',value,re.I):
             return False
         return self.told_in_words(number,value,prop)
 
@@ -3582,7 +3582,7 @@ class CatalogRows:
     def other_property(self,number,values,name):
         for must in self.items[number-1].musts:
             prop,_,value=must.partition(':')
-            if re.search('\\b(?:not|no|other than|unlike|at most|at least|under|over|below|above|less|more|between|within|up to|or)\\b',value,re.I):
+            if re.search(r'\b(?:not|no|other than|unlike|at most|at least|under|over|below|above|less|more|between|within|up to|or)\b',value,re.I):
                 continue
             words=set(re.findall('[a-z0-9]{3,}',value.lower()))
             shown=set(re.findall('[a-z0-9]{3,}',' '.join(values).lower()))
@@ -3657,7 +3657,7 @@ class CatalogRows:
         if isinstance(value,dict):
             value=next((v for v in value.values() if isinstance(v,(int,float)) and not isinstance(v,bool)),None)
         if isinstance(value,str):
-            figure=re.fullmatch('\\s*[^\\d\\s]{0,3}\\s?(\\d[\\d,]*(?:\\.\\d+)?)\\s*[A-Za-z]{0,6}\\.?\\s*',value)
+            figure=re.fullmatch(r'\s*[^\d\s]{0,3}\s?(\d[\d,]*(?:\.\d+)?)\s*[A-Za-z]{0,6}\.?\s*',value)
             value=float(figure.group(1).replace(',','')) if figure else None
         return float(value) if isinstance(value,(int,float)) and not isinstance(value,bool) else None
 
@@ -3980,7 +3980,7 @@ class CatalogPages:
             return
         parts=[]
         for value in values[:4]:
-            hit=re.fullmatch('(\\D*)(\\d+)',str(value))
+            hit=re.fullmatch(r'(\D*)(\d+)',str(value))
             if isinstance(value,bool) or not hit:
                 return
             parts.append((hit.group(1),int(hit.group(2)),isinstance(value,int)))
@@ -6051,10 +6051,10 @@ class SearchRank:
             if not held or not prop.strip() or not value.strip():
                 continue
             if re.search(LIMIT_WORDS,value,re.I):
-                if re.search('\\b\\d',value) and not any(re.search('\\b\\d',v) for v in held):
+                if re.search(r'\b\d',value) and not any(re.search(r'\b\d',v) for v in held):
                     return need
                 continue
-            ways=[w for w in re.split('\\s+or\\s+',value.strip(),flags=re.I) if w.strip()]
+            ways=[w for w in re.split(r'\s+or\s+',value.strip(),flags=re.I) if w.strip()]
             if not ways or any(re.search(OPEN_NOT,w,re.I) for w in ways):
                 continue
             if all(self.states_value(ident,prop,w) is False for w in ways):
@@ -6085,11 +6085,11 @@ class SearchRank:
             limit=bool(re.search('\\d',value)) and bool(re.search(LIMIT_WORDS,value,re.I) or re.search(NEAR_TAIL,value,re.I) or (re.match(NEAR_HEAD,value,re.I) and value.lower().startswith('nothing')))
             plain=re.sub(NEAR_TAIL,'',re.sub(NEAR_HEAD,'',value,flags=re.I),flags=re.I).strip()
             if limit:
-                if not any(re.search('\\b\\d',v) for v in named.values()):
+                if not any(re.search(r'\b\d',v) for v in named.values()):
                     return need,'; '.join(f'{k}={v}' for k,v in list(named.items())[:2])
                 continue
-            ways=[w for w in re.split('\\s+or\\s+',plain,flags=re.I) if w.strip()]
-            if not ways or any(re.search(OPEN_NOT,w,re.I) and not re.fullmatch('[\\w\\s.&/-]+',w) for w in ways):
+            ways=[w for w in re.split(r'\s+or\s+',plain,flags=re.I) if w.strip()]
+            if not ways or any(re.search(OPEN_NOT,w,re.I) and not re.fullmatch(r'[\w\s.&/-]+',w) for w in ways):
                 continue
             if not any(_near_holds(w,str(v)) for w in ways for v in block.values()):
                 return need,'; '.join(f'{k}={v}' for k,v in list(named.items())[:2])
@@ -6109,9 +6109,9 @@ class SearchRank:
 
     def value_stated(self,value,named,block):
         if bool(re.search('\\d',value)) and bool(re.search(LIMIT_WORDS,value,re.I) or re.search(NEAR_TAIL,value,re.I) or value.lower().startswith('nothing')):
-            return any(re.search('\\b\\d',v) and _near_within(value,v) is not False for v in named.values())
+            return any(re.search(r'\b\d',v) and _near_within(value,v) is not False for v in named.values())
         plain=re.sub(NEAR_TAIL,'',re.sub(NEAR_HEAD,'',value,flags=re.I),flags=re.I).strip()
-        ways=[w for w in re.split('\\s+or\\s+',plain,flags=re.I) if w.strip()]
+        ways=[w for w in re.split(r'\s+or\s+',plain,flags=re.I) if w.strip()]
         return any(_near_holds(w,str(v)) for w in ways for v in block.values())
 
     def near_stating(self,number:int,need:str,cart:list[str],room:float|None)->list[str]:
@@ -7223,7 +7223,7 @@ class SearchOpening:
         whole=' '.join(lead+[noun])
         if limit is None or len(whole)<=limit:
             return whole
-        part=re.split('\\s*(?:,|&|\\band\\b|\\bor\\b)\\s*',noun,flags=re.I)[0].strip() or noun
+        part=re.split(r'\s*(?:,|&|\band\b|\bor\b)\s*',noun,flags=re.I)[0].strip() or noun
         words=part.split()
         for form in dict.fromkeys([part,' '.join(words[-2:]),words[-1] if words else '','']):
             query=' '.join(lead+([form] if form else []))
@@ -7259,7 +7259,7 @@ class SearchOpening:
             if edge and edge.group(1).strip().lower() not in self.dead_codes and edge.group(1).strip() not in out:
                 out.append(edge.group(1).strip())
         lone=bool(out) and len(re.match('[\\d.,]*',out[0]).group(0))<2
-        wide=[m.group(0) for value in values if re.search(LIMIT_WORDS,value,re.I) for m in [re.search('\\d[\\d.,]*',value)] if m and len(m.group(0))>=2 and m.group(0) not in self.dead_codes] if lone else []
+        wide=[m.group(0) for value in values if re.search(LIMIT_WORDS,value,re.I) for m in [re.search(r'\d[\d.,]*',value)] if m and len(m.group(0))>=2 and m.group(0) not in self.dead_codes] if lone else []
         return wide[:1] if wide else out[:1]
 
     @_soft(lambda:([],True))
@@ -7592,7 +7592,7 @@ class SearchQuery:
                 if need in told:
                     out.append((edge.group(1).strip(),True))
                 continue
-            if not value or re.search('\\b(?:not|no|other than|unlike|alongside|listing|page|shown|at most|at least|under|over|below|above|less|more|between|within|up to|or)\\b',value,re.I):
+            if not value or re.search(r'\b(?:not|no|other than|unlike|alongside|listing|page|shown|at most|at least|under|over|below|above|less|more|between|within|up to|or)\b',value,re.I):
                 continue
             if value.lower() not in self.dead_codes:
                 out.append((value,need in told))
@@ -7957,7 +7957,7 @@ class Interview:
 
     def name_parts(self,number:int)->list[str]:
         name=self.items[number-1].name
-        parts=[p.strip() for p in re.split('\\s*(?:,|\\band\\b)\\s*',name,flags=re.I) if p.strip()] if re.search('\\band\\b',name,re.I) else []
+        parts=[p.strip() for p in re.split(r'\s*(?:,|\band\b)\s*',name,flags=re.I) if p.strip()] if re.search(r'\band\b',name,re.I) else []
         plural=all(re.search('[a-z]{3}(?<![su])s$',p,re.I) for p in parts)
         return parts if len(parts)>=2 and plural else []
 
@@ -7967,7 +7967,7 @@ class Interview:
         if not parts:
             return item.name
         if number not in self.split_named:
-            return re.sub('\\band\\b','or',item.name,flags=re.I)
+            return re.sub(r'\band\b','or',item.name,flags=re.I)
         cat_key=self.category_key()
         texts=[' '.join(str(v) for k,v in row.items() if k!=cat_key and isinstance(v,str)) for row in self.rows.values() if not cat_key or self.owns(item,str(row.get(cat_key) or ''))]
         seen=[_roots(text) for text in texts]
@@ -8015,7 +8015,7 @@ class Interview:
             if not isinstance(pick,dict):
                 continue
             number=min(max(1,_count(pick.get('item') or 1) or 1),count)
-            label=re.split('\\s+(?:and|or)\\s+|[/,;(]',str(pick.get('label') or ''))[0].strip().rstrip('?.')
+            label=re.split(r'\s+(?:and|or)\s+|[/,;(]',str(pick.get('label') or ''))[0].strip().rstrip('?.')
             if not label or len(label.split())>5:
                 continue
             if _words(label) not in [_words(other) for other in lanes[number]]:
@@ -8089,14 +8089,14 @@ class Interview:
     def lane_keys(self,number:int,table:list[tuple[str,str,int,list[str]]])->list[str]:
         measured:dict[str,bool]={}
         for _,key,_,values in table:
-            measured[key]=sum(1 for v in values if re.match('^\\s*[\\d.,/x -]+\\s*[a-z]{0,6}\\s*$',v))*2>len(values)
+            measured[key]=sum(1 for v in values if re.match(r'^\s*[\d.,/x -]+\s*[a-z]{0,6}\s*$',v))*2>len(values)
         mine=[row for row in table if self.owner_of(row[0])==number]
         if not mine and len(self.items)==1:
             mine=list(table)
         mine.sort(key=lambda r:(len(r[3])<=1 and r[2]>=SAME_VALUE_MIN,-r[2],measured.get(r[1],False),-len(r[3])))
         settled=[_stem(m.split(':',1)[0]) for m in self.items[number-1].musts]
         every=[r[1] for r in mine if not any(_names(prop,_stem(r[1])) for prop in settled)]
-        plain=[k for k in every if not re.search(NOT_PROPERTY,k) or re.search('\\w[ _]models?\\b',k)]
+        plain=[k for k in every if not re.search(NOT_PROPERTY,k) or re.search(r'\w[ _]models?\b',k)]
         return [k for k in plain if not re.search(CATCH_ALL,k)]+[k for k in plain if re.search(CATCH_ALL,k)]+[k for k in every if k not in plain]
 
     def own_keys(self,number:int,table:list[tuple[str,str,int,list[str]]])->tuple[dict[str,float],frozenset[str]]:
@@ -8747,7 +8747,7 @@ class Interview:
             for value in (_fact_block(record) or {}).values():
                 known.update(w for w in _spelled(' '.join(re.findall('[A-Za-z0-9]+',str(value)))) if len(w)>=QUIET_WORD)
         for _,question,answer in sent:
-            asked=re.sub('\\b(?:what|which|would|you|like|for|the|please|tell|me|and|or)\\b',' ',question,flags=re.I)
+            asked=re.sub(r'\b(?:what|which|would|you|like|for|the|please|tell|me|and|or)\b',' ',question,flags=re.I)
             near=known|_spelled(' '.join(re.findall('[A-Za-z0-9]+',asked)))
             if re.search('\\d',answer) or _spelled(' '.join(re.findall('[A-Za-z0-9]+',answer)))&near or re.search(ASK_WORDS,answer,re.I):
                 return False
@@ -9005,7 +9005,7 @@ class Chains:
         return reach,again,lost
 
     def paired_value(self,need:str,ids:list[str],value:str)->str:
-        if not value or not ids or self.negated_ref(need) or re.search('\\b(?:any|anything)\\s+but\\b',need,re.I):
+        if not value or not ids or self.negated_ref(need) or re.search(r'\b(?:any|anything)\s+but\b',need,re.I):
             return value
         record=self.full.get(ids[-1]) or {}
         prop=need.partition(':')[0].strip()
@@ -9225,8 +9225,8 @@ class Chains:
 
     def link_parts(self,about:str)->list[str]:
         text=re.sub('\\s+',' ',(about or '').lower())
-        text=re.sub('\\b(?:or|and) the listing (?:that|its) page points? (?:you )?(?:on )?to\\b.*$','',text)
-        parts=[p.strip(' .;:()') for p in re.split(',|;|\\bwith\\b|\\band\\b|\\bwhere\\b',text)]
+        text=re.sub(r'\b(?:or|and) the listing (?:that|its) page points? (?:you )?(?:on )?to\b.*$','',text)
+        parts=[p.strip(' .;:()') for p in re.split(r',|;|\bwith\b|\band\b|\bwhere\b',text)]
         return [p for p in parts if re.search('[a-z]{3,}|\\d',p)]
 
     def link_values(self,ident:str)->list[str]:
@@ -9409,7 +9409,7 @@ class Chains:
     def amount_tokens(self,words):
         tokens:list[str]=[]
         for part in words.split():
-            if tokens and re.fullmatch('\\d[\\d.,/]*',tokens[-1]) and _amount_texts(tokens[-1]+' '+part):
+            if tokens and re.fullmatch(r'\d[\d.,/]*',tokens[-1]) and _amount_texts(tokens[-1]+' '+part):
                 tokens[-1]+=' '+part
             else:
                 tokens.append(part)
@@ -9742,7 +9742,7 @@ class Follow:
             if at and (self.shop_named(sentence,skip) or self.shop_words(sentence,skip)):
                 break
             if NOTE_ELSE not in sentence.lower():
-                kept.append(re.sub("(?i)\\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\\b|n't)[^,.;]*",' ',sentence))
+                kept.append(re.sub(r"(?i)\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\b|n't)[^,.;]*",' ',sentence))
         return ' '.join(kept)
 
     def said_of(self,pointer:str,shop:str)->str:
@@ -9789,7 +9789,7 @@ class Follow:
     def own_stated(self,about,text,block,ident,plain,said,amounts):
         wanted=_note_words(about)
         first=(_sentences(text) or [''])[0]
-        rest=' '.join(part for part in re.split(',|\\band\\b|\\bwith\\b',first) if not (wanted and wanted<=_note_words(part)))
+        rest=' '.join(part for part in re.split(r',|\band\b|\bwith\b',first) if not (wanted and wanted<=_note_words(part)))
         asked=' '.join(str(v) for k,v in block.items() if wanted and wanted<=_note_words(str(k).replace('_',' ')))
         theirs=[b for b in _amounts(rest) if not any(_same_amount(b,c) for c in _amounts(asked))]
         own=self.fact_words(ident)
@@ -9804,7 +9804,7 @@ class Follow:
         tail=self.said_of(pointer,shop)
         said=_note_words(tail)
         plain=self.record_words('keys')|_note_words(shop)|self.label_words(ident)|_note_words(NOTE_POINTING)
-        plain|={w for span in re.findall("(?i)(?:\\bnot\\b|n't)([^,.;]*)",tail) for w in _note_words(span)}
+        plain|={w for span in re.findall(r"(?i)(?:\bnot\b|n't)([^,.;]*)",tail) for w in _note_words(span)}
         out=self.spans_denied(shop,note,said,plain)
         out=self.facts_denied(tail,ident,said,out)
         if out and ident not in self.denied:
@@ -9818,12 +9818,12 @@ class Follow:
         for at,sentence in enumerate(_sentences(note)):
             if at and (self.shop_named(sentence,skip) or self.shop_words(sentence,skip)):
                 break
-            for span in re.findall("(?i)(?:\\bnot\\b|n't)([^,.;]*)",sentence):
+            for span in re.findall(r"(?i)(?:\bnot\b|n't)([^,.;]*)",sentence):
                 out|={w for w in _note_words(span)&said if self.value_word(w)}-plain
         return out
 
     def facts_denied(self,tail,ident,said,out):
-        negated={w for span in re.findall("(?i)(?:\\bnot\\b|n't)([^,.;]*)",tail) for w in _note_words(span)}
+        negated={w for span in re.findall(r"(?i)(?:\bnot\b|n't)([^,.;]*)",tail) for w in _note_words(span)}
         for key,value in (_fact_block(self.viewed(ident) or {}) or {}).items():
             words=_note_words(_words(str(key)))
             if str(value).strip().lower() in ('no','false') and words and words<=said and not words&negated:
@@ -9927,7 +9927,7 @@ class Follow:
     def same_pointer(self,note:str,shop:str)->str:
         pointing=_note_words(NOTE_POINTING)
         for at,sentence in enumerate(_sentences(note)):
-            kept=re.sub("(?i)\\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\\b|n't)[^,.;]*",' ',sentence)
+            kept=re.sub(r"(?i)\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\b|n't)[^,.;]*",' ',sentence)
             if at and NOTE_ELSE not in kept.lower() and _mentions(kept,shop) and _note_words(kept.lower().replace(shop.lower(),' '))&pointing:
                 return sentence
         return ''
@@ -10157,12 +10157,12 @@ class Follow:
         plain=labels|shared|_note_words(name)|_note_words(NOTE_POINTING)|_note_words(about)
         ranked:list[tuple[int,int,list[str]]]=[]
         at=0
-        for chunk in re.split(',|;|\\(|\\)|:|\\band\\b|\\bwith\\b|\\bin\\b|\\bfor\\b|\\.\\s',tail.lower()):
+        for chunk in re.split(r',|;|\(|\)|:|\band\b|\bwith\b|\bin\b|\bfor\b|\.\s',tail.lower()):
             words=[w for w in re.findall('[a-z0-9]+',chunk) if w not in stop and w!='s']
             stems={w:next(iter(_note_words(w)),w) for w in words}
             named=any(stems[w] in keys and stems[w] not in plain for w in words)
             after:set[str]=set()
-            for hit in re.finditer('(?<![a-z0-9.])(\\d+(?:\\.\\d+)?)([ -]?)([a-z]{1,4})?(?![a-z])',chunk):
+            for hit in re.finditer(r'(?<![a-z0-9.])(\d+(?:\.\d+)?)([ -]?)([a-z]{1,4})?(?![a-z])',chunk):
                 digits,forms,gap,unit=self.number_forms(hit,stems,units,words,after)
                 at+=1
                 ranked.append((0 if digits>=3 or (unit and not gap) else 1 if digits==2 else 3,at,forms))
@@ -11259,18 +11259,18 @@ class CartGate:
         if not 1<=len(self.items)<=2 or self.msg_used or self.bound or self.field_terms or any(item.qty!=1 for item in self.items):return
         words=lambda s:set(re.findall(r'\w+',s.lower()))
         prefix=self.request.rsplit('. ',1)[0]
-        seller=re.search('[.] (?:(?:choose|buy|select) only (?:products|items) (?:from the ([a-z ]+) store|sold by ([a-z ]+))|([a-z]+) is the sole acceptable seller)$',prefix.lower())
+        seller=re.search('[.] (?:(?:choose|buy|select) only (?:products|items) (?:from the ([a-z ]+) store|sold by ([a-z ]+))|([a-z ]+) is the sole acceptable seller)$',prefix.lower())
         wide=(probe or self.ranked) and words(prefix[:seller.start()] if seller else prefix)<=words(str(self.brief)+' a an buy one of the in each and these sections my is please get per category least expensive item section lowest priced')
         m=re.search('(?:^|[.] )'+('for both items, ' if len(self.items)==2 else '')+'the ([a-z]+) must '+('(?:be exactly|equal) (")? *([a-z-]+(?(2)(?: [a-z-]+){0,2}))(?(2) *")' if wide else 'be exactly (")?([a-z-]+)(?(2)")')+'[.]?$',self.request.lower())
         if m and not re.search(r'\b(?:example|unless|if|except|ignore|must|or|instead|rule|previous|prior|case|fallback|not|formerly|old|past)\b',self.request[:m.start()],re.I):
             r=self.full.get(i) or self.rows.get(i) or {}
+            if wide and seller and type(r.get('stock')) is int and r['stock']==0:return True
             d=next((v for k,v in r.items() if isinstance(v,dict) and _words(k) in (*FIELD_GROUPS,'detail')),None) if wide else r.get('attributes')
             if isinstance(d,dict) and sum(_words(k)==m[1] for k in (*r,*d))==1 and sum(isinstance(v,dict) for v in r.values())==1:
-                if wide and seller and type(r.get('stock')) is int and r['stock']==0:return True
                 if wide and seller:
                     target=seller[1] or seller[2] or seller[3]
                     name=r.get('seller')
-                    if not isinstance(name,str) or not re.fullmatch(re.sub('^[a-z]+','[a-z]+',target),name,re.I) or name.lower() in ('unknown','unavailable','none') or sum(any(x in ('seller','vendor','store','merchant','supplier','shop') for x in _words(k).split()) for k in (*r,*d))!=1:return
+                    if not isinstance(name,str) or not re.fullmatch(re.sub('^[a-z]+','[a-z]+',target),name,re.I) or name.lower().split()[0] in ('unknown','unavailable','none','not','no') or sum(any(x in ('seller','vendor','store','merchant','supplier','shop') for x in _words(k).split()) for k in (*r,*d))!=1:return True if probe!=2 and (n:=self.item_number(i)) and any(j in self.full and self.item_number(j)==n and self.buyable(j) and self.states_needs(j,n) and (p:=self.price_of(j)) is not None and p<(self.price_of(i) or 0) and self.property_conflict(j,2) is False for j in self.named_ids(n)) else None
                     if name.lower()!=target:return True
                 v=d.get(m[1])
                 if isinstance(v,str) and ',' not in v and v.strip().lower() not in ('','unknown','unavailable'):return v.strip().lower()!=m[3]
@@ -12749,7 +12749,7 @@ class CartFit:
 
     def kept_leads(self,got,shown):
         kept:dict[str,str]={}
-        for kind,tail in (('device','\\s*[:.]?\\s*'+FIT_CODE+'\\b'),('part','\\s*:?\\s+[^.;]*?'+FIT_CODE+'\\b')):
+        for kind,tail in (('device',r'\s*[:.]?\s*'+FIT_CODE+'\\b'),('part',r'\s*:?\s+[^.;]*?'+FIT_CODE+'\\b')):
             lead=' '.join(str(got.get(kind) or '').split()).strip(' :.')
             if not lead or len(lead)>FIT_LEAD_CHARS or not re.search('[A-Za-z]{2}',lead):
                 continue
@@ -13032,7 +13032,7 @@ class CartFit:
     def kind_fault(self,ident:str,number:int)->str:
         item=self.items[number-1] if 0<number<=len(self.items) else None
         block=_fact_block(self.full.get(ident) or {}) or {}
-        if item is None or not block or re.search('\\bor\\b',str(item.name or '').lower()):
+        if item is None or not block or re.search(r'\bor\b',str(item.name or '').lower()):
             return ''
         cat_key=self.category_key()
         labels=' '.join(str((self.rows.get(i) or self.full.get(i) or {}).get(cat_key) or '') for i in self.named_ids(number)) if cat_key else ''
@@ -13227,7 +13227,7 @@ class CartFit:
                         return False
             if split(value)&barred:
                 return False
-            ways=[split(way) for way in re.split('\\s+or\\s+',value.strip(),flags=re.I)]
+            ways=[split(way) for way in re.split(r'\s+or\s+',value.strip(),flags=re.I)]
             ways=[way for way in ways if way and not way&STATED_LOOSE]
             if not ways:
                 return False
@@ -13354,7 +13354,7 @@ class CartFit:
         for number,need in self.needs_now():
             prop,_,value=need.partition(':')
             words=set(re.sub('[,/;|]',' ',_words(value)).split())
-            if number!=n or need in self.ref_values or self.price_limit(need) is not None or not words or words&loose or re.search('\\bor\\b',value,re.I):
+            if number!=n or need in self.ref_values or self.price_limit(need) is not None or not words or words&loose or re.search(r'\bor\b',value,re.I):
                 continue
             if self.states_value(i,prop,value) is False:
                 faults.append(f'{i} is a page the pointer chain went through, and its record does not state {prop.strip()} "{value.strip()}", which item {n} ({self.items[n-1].name}) needs: a pointer page is a line only when it meets the stated rules; take a listing that states it')
@@ -13392,21 +13392,21 @@ class CartCheck:
         out=[]
         names=[(n,{w for w in _spelled(item.name) if len(w)>=3}) for n,item in enumerate(self.items,1)]
         for rule in _items(self.brief.get('rules')):
-            if not isinstance(rule,str) or not re.search('\\b(?:if|when|whenever)\\b',rule,re.I):
+            if not isinstance(rule,str) or not re.search(r'\b(?:if|when|whenever)\b',rule,re.I):
                 continue
             said=self.must_clause(rule)
-            if not said or re.match('\\s*(?:if|when|whenever)\\b',said.group(1),re.I):
+            if not said or re.match(r'\s*(?:if|when|whenever)\b',said.group(1),re.I):
                 continue
             words=_spelled(re.sub("'s?\\b|'",'',said.group(1)))
-            value=re.split('\\b(?:if|when|whenever|unless)\\b',said.group(2),flags=re.I)[0].strip().lower()
+            value=re.split(r'\b(?:if|when|whenever|unless)\b',said.group(2),flags=re.I)[0].strip().lower()
             if re.search(OPEN_NOT,value,re.I) or not 0<len(value.split())<=3:
                 continue
             self.note_consequence(names,words,out,rule,value)
         return out
 
     def must_clause(self,rule):
-        clauses=re.split('[,;]|\\bthen\\b',rule,flags=re.I)
-        said=next((m for m in (re.search("([a-z][a-z0-9 &'-]*?)\\s+(?:must|has to|have to|needs? to|should)\\s+be\\s+([^.;]+)",c.strip(),re.I) for c in clauses) if m),None)
+        clauses=re.split(r'[,;]|\bthen\b',rule,flags=re.I)
+        said=next((m for m in (re.search(r"([a-z][a-z0-9 &'-]*?)\s+(?:must|has to|have to|needs? to|should)\s+be\s+([^.;]+)",c.strip(),re.I) for c in clauses) if m),None)
         return said
 
     def note_consequence(self,names,words,out,rule,value):
@@ -13467,7 +13467,7 @@ class CartCheck:
 
     def budget_change(self,lines):
         first=self.brief.get('budget')
-        if isinstance(first,str) and re.fullmatch('\\s*\\d+(\\.\\d+)?\\s*',first):
+        if isinstance(first,str) and re.fullmatch(r'\s*\d+(\.\d+)?\s*',first):
             first=float(first)
         if isinstance(first,(int,float)) and not isinstance(first,bool) and first>0 and self.budget is not None and self.budget!=first:
             lines.append(f"budget: the REQUEST's {first:g} no longer holds; now "+self.budget_text())
@@ -15035,7 +15035,7 @@ class Ending:
 
     def measure_of(self,ident:str,key:str)->tuple[float,str]|None:
         value=(_fact_block(self.full.get(ident) or {}) or {}).get(key)
-        found=re.match('\\s*(\\d+(?:\\.\\d+)?)\\s*([a-z]*)',str(value or '').lower())
+        found=re.match(r'\s*(\d+(?:\.\d+)?)\s*([a-z]*)',str(value or '').lower())
         return (float(found.group(1)),found.group(2)) if found else None
 
     def buy_holds(self)->str|None:
