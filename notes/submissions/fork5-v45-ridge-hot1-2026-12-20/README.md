@@ -1,0 +1,5 @@
+# fork_5 v45 · jasmine version 3 · 20 December 2026
+
+The operator submitted [v45](../../../forks/fork_5/agent_v45.py) from `ridge/hot1`. The [CLI receipt](receipt.json) shows acceptance with OpenRouter connected and selected. The local SHA-256 and 897,264 bytes match the [freeze](../../../forks/fork_5/agent_v45.json). That manifest describes the earlier freeze and stays unchanged. The public status does not independently expose the submitted file bytes.
+
+[ORO version 06b2818f-d1dd-796f-8000-39a04826feb4](https://api.oroagents.com/v1/public/agent-versions/06b2818f-d1dd-796f-8000-39a04826feb4/status) was submitted at 18:05:49 UTC. The [first public observation](running.json) had two active runs. The [next observation](eligible.json) shows suite 160 closed with two of two required successes, `ELIGIBLE`, active qualifier and final score 0.8333. The main race score was still absent. The CLI gave 21 December 2026 at 12:05:51 UTC as the next allowed submission time. No further submission or paid evaluation was made here.
