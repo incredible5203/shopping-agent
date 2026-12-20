@@ -1,0 +1,629 @@
+{
+ "free_dropped": [
+  "color: grey"
+ ],
+ "pairs": [
+  {
+   "expected_same": true,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    }
+   ],
+   "text": [
+    "width: at most 1 m",
+    "width: at most 1 m"
+   ],
+   "tokens": true,
+   "v73_stored": [
+    "width: at most 1 m"
+   ]
+  },
+  {
+   "expected_same": true,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "cm",
+     "value": "100"
+    }
+   ],
+   "text": [
+    "width: at most 1 m",
+    "width: at most 100 cm"
+   ],
+   "tokens": false,
+   "v73_stored": [
+    "width: at most 1 m",
+    "width: at most 100 cm"
+   ]
+  },
+  {
+   "expected_same": true,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "mm",
+     "value": "1000"
+    }
+   ],
+   "text": [
+    "width: at most 1 m",
+    "width: no wider than 1000 mm"
+   ],
+   "tokens": false,
+   "v73_stored": [
+    "width: at most 1 m",
+    "width: no wider than 1000 mm"
+   ]
+  },
+  {
+   "expected_same": true,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "colour",
+     "line": 1,
+     "op": "=",
+     "reference": null,
+     "unit": "",
+     "value": "grey"
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "colour",
+     "line": 1,
+     "op": "=",
+     "reference": null,
+     "unit": "",
+     "value": "grey"
+    }
+   ],
+   "text": [
+    "color: grey",
+    "colour: grey"
+   ],
+   "tokens": false,
+   "v73_stored": [
+    "color: grey",
+    "colour: grey"
+   ]
+  },
+  {
+   "expected_same": true,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "finish",
+     "line": 1,
+     "op": "match",
+     "reference": [
+      "A",
+      "B"
+     ],
+     "unit": "",
+     "value": null
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "finish",
+     "line": 1,
+     "op": "match",
+     "reference": [
+      "A",
+      "B"
+     ],
+     "unit": "",
+     "value": null
+    }
+   ],
+   "text": [
+    "finish: same as listing A",
+    "finish: match the page linked by A"
+   ],
+   "tokens": false,
+   "v73_stored": [
+    "finish: same as listing A",
+    "finish: match the page linked by A"
+   ]
+  },
+  {
+   "expected_same": true,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "=",
+     "reference": null,
+     "unit": "in",
+     "value": "1"
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "=",
+     "reference": null,
+     "unit": "mm",
+     "value": "25.4"
+    }
+   ],
+   "text": [
+    "width: exactly 1 inch",
+    "width: 25.4 mm"
+   ],
+   "tokens": false,
+   "v73_stored": [
+    "width: exactly 1 inch",
+    "width: 25.4 mm"
+   ]
+  },
+  {
+   "expected_same": false,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    }
+   ],
+   "text": [
+    "width: at most 1 m",
+    "width: under 1 m"
+   ],
+   "tokens": false,
+   "v73_stored": [
+    "width: at most 1 m",
+    "width: under 1 m"
+   ]
+  },
+  {
+   "expected_same": false,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": ">=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    }
+   ],
+   "text": [
+    "width: at most 1 m",
+    "width: at least 1 m"
+   ],
+   "tokens": false,
+   "v73_stored": [
+    "width: at most 1 m",
+    "width: at least 1 m"
+   ]
+  },
+  {
+   "expected_same": false,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "in",
+     "value": "1"
+    }
+   ],
+   "text": [
+    "width: at most 1 m",
+    "width: at most 1 in"
+   ],
+   "tokens": false,
+   "v73_stored": [
+    "width: at most 1 m",
+    "width: at most 1 in"
+   ]
+  },
+  {
+   "expected_same": false,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 2,
+     "op": "<=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    }
+   ],
+   "text": [
+    "width: at most 1 m",
+    "width: at most 1 m"
+   ],
+   "tokens": true
+  },
+  {
+   "expected_same": false,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    },
+    {
+     "actor": "customer",
+     "epoch": 2,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    }
+   ],
+   "text": [
+    "width: at most 1 m",
+    "width: at most 1 m"
+   ],
+   "tokens": true
+  },
+  {
+   "expected_same": false,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    },
+    {
+     "actor": "shop",
+     "epoch": 1,
+     "field": "width",
+     "line": 1,
+     "op": "<=",
+     "reference": null,
+     "unit": "m",
+     "value": "1"
+    }
+   ],
+   "text": [
+    "width: at most 1 m",
+    "width: at most 1 m"
+   ],
+   "tokens": true
+  },
+  {
+   "expected_same": false,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "colour",
+     "line": 1,
+     "op": "=",
+     "reference": null,
+     "unit": "",
+     "value": "grey"
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "colour",
+     "line": 1,
+     "op": "!=",
+     "reference": null,
+     "unit": "",
+     "value": "grey"
+    }
+   ],
+   "text": [
+    "color: grey",
+    "colour: not grey"
+   ],
+   "tokens": false,
+   "v73_stored": [
+    "color: grey",
+    "colour: not grey"
+   ]
+  },
+  {
+   "expected_same": false,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "colour",
+     "line": 1,
+     "op": "=",
+     "reference": null,
+     "unit": "",
+     "value": "grey"
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "trim colour",
+     "line": 1,
+     "op": "=",
+     "reference": null,
+     "unit": "",
+     "value": "grey"
+    }
+   ],
+   "text": [
+    "color: grey",
+    "trim color: grey"
+   ],
+   "tokens": false,
+   "v73_stored": [
+    "color: grey",
+    "trim color: grey"
+   ]
+  },
+  {
+   "expected_same": false,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "finish",
+     "line": 1,
+     "op": "match",
+     "reference": [
+      "A",
+      "B"
+     ],
+     "unit": "",
+     "value": null
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "finish",
+     "line": 1,
+     "op": "match",
+     "reference": [
+      "A",
+      "C"
+     ],
+     "unit": "",
+     "value": null
+    }
+   ],
+   "text": [
+    "finish: same as listing A",
+    "finish: same as listing A"
+   ],
+   "tokens": true
+  },
+  {
+   "expected_same": false,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "finish",
+     "line": 1,
+     "op": "match",
+     "reference": [
+      "A",
+      "B"
+     ],
+     "unit": "",
+     "value": null
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "finish",
+     "line": 1,
+     "op": "exclude",
+     "reference": [
+      "A",
+      "B"
+     ],
+     "unit": "",
+     "value": null
+    }
+   ],
+   "text": [
+    "finish: same as listing A",
+    "finish: different from listing A"
+   ],
+   "tokens": false,
+   "v73_stored": [
+    "finish: same as listing A",
+    "finish: different from listing A"
+   ]
+  },
+  {
+   "expected_same": false,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "plug",
+     "line": 1,
+     "op": "=",
+     "reference": null,
+     "unit": "",
+     "value": "a-c"
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "plug",
+     "line": 1,
+     "op": "=",
+     "reference": null,
+     "unit": "",
+     "value": "c-a"
+    }
+   ],
+   "text": [
+    "plug: USB A to USB C",
+    "plug: USB C to USB A"
+   ],
+   "tokens": true,
+   "v73_stored": [
+    "plug: USB A to USB C",
+    "plug: USB C to USB A"
+   ]
+  },
+  {
+   "expected_same": false,
+   "slots": [
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "capacity",
+     "line": 1,
+     "op": "=",
+     "reference": null,
+     "unit": "MB",
+     "value": "700"
+    },
+    {
+     "actor": "customer",
+     "epoch": 1,
+     "field": "capacity",
+     "line": 1,
+     "op": ">=",
+     "reference": null,
+     "unit": "MB",
+     "value": "700"
+    }
+   ],
+   "text": [
+    "capacity: 700 MB",
+    "capacity: 700 MB or more"
+   ],
+   "tokens": false,
+   "v73_stored": [
+    "capacity: 700 MB",
+    "capacity: 700 MB or more"
+   ]
+  }
+ ],
+ "quiet": {
+  "Anything works for me.": true,
+  "Blue.": false,
+  "Color must be grey.": false,
+  "Grey.": false,
+  "Not blue.": false,
+  "One question at a time.": false,
+  "Please make it grey.": false
+ }
+}
