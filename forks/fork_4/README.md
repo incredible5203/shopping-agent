@@ -894,3 +894,9 @@ Select only the opening and object changes in the negative purchase clause. The 
 Both physical files reproduce the 888 selected records and 18,328 historical behavior observations each. The 23 correct-reader simulations stay at 17 passes. On a new 84-case panel, 26 conflicts no longer produce orders. The remaining 58 cases match fully. Withheld purchases lose 14 simulator points and can require up to 13 more calls. Indirect objections and procedures omitted from the brief remain exposed.
 
 Verification commit `9435a8ef5d7c9871de96d959182425a837a33fbe`. The [archive](agent_v60.py) matches the source and distribution at `9435a8ef5d7c9871de96d959182425a837a33fbe`. The second local gate compared 491 peers. All three SHA-256 values are `004e2ce32ffb0e51c31dc52141f8b3fcb61b15d13c3676874aad08e72cbe8ce8`. No paid evaluation, submission or release.
+
+## December 20 · v61 decision after freezing v60
+
+[Decision and risk review](update-plan-agent-v61-2026-12-20.md) · [Study](analysis/v61-plan/README.md) · [Reproduction](analysis/v61-plan/replay.md) · [Evidence manifest](analysis/v61-plan/out/verified.json)
+
+The frozen control is `7cd795081af257b0d9861eaa6b7761d6963fe92b`. Select E alone for the next implementation. On 1,176 paired records it avoids 220 model calls and preserves every observed order, decline, incomplete finish, customer message, action argument and grade. It changes only the optional work pass after a blocked order. Ending the main loop early loses six completed declines on a separate comparison. Procedure reconstruction, message budgets, semantic edits, unknown charges and interrupted finishes remain independent work. The current agent, distribution and archive remain v60. No submission or paid evaluation.
