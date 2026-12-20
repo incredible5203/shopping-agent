@@ -9682,7 +9682,7 @@ class CartGate:
         v,u=filter(None,m.groups())
         self._once=u==q[2] and float(v)==float(q[1])==self.cart_total() and self.rows.get(i,{}).get('currency')==(self.money or u.upper())==u.upper()
         return self._once
-    if re.fullmatch(r"(?:please understand that )?(?:i|we) (?:cannot|can't|will not|won't) (?:(?:approve|confirm|authori[sz]e) (?:that|this|the) (?:sum|total|amount|order|payment|purchase)|give (?:you )?permission to (?:place (?:the|this) order|order|purchase|buy))[,.;!:]\s*(?:please )?(?:go ahead|proceed|place (?:this|the|my) order)",r):self.pause_quote=self.step;return False
+    if re.fullmatch(r"(?:please understand that )?(?:i|we) (?:cannot|can't|will not|won't) (?:(?:approve|confirm|authori[sz]e) (?:that|this|the) (?:sum|total|amount|order|payment|purchase)|give (?:you )?permission to (?:place (?:the|this) order|order|purchase|buy))\s*[,.;!:]+\s*(?:yes[,! ]+)?(?:please )?(?:go ahead|proceed|place (?:this|the|my) order)",r):self.pause_quote=self.step;return False
     if re.match(r"(?:(?:sorry|at the moment)[, ]+)?(?:(?:i|we) (?:just )?)?(?:cannot|can't|won't|(?:am|are) unable to) (?:approve|authori[sz]e|consent|agree|confirm|order|pay|buy)(?: (?:it|this|that|to (?:it|that|this)|(?:the |this |that |my )?(?:order|purchase|payment|total|price|amount|transaction)))?(?: (?:just yet|right now))?\s*[,.;!:]",r,re.A):return False
     if re.search(r"\b(?:no|not|never|unless|if|but|except|only|wait|instead|change\w*|before|don't|cancel|provided|after|when|hold|pause|stop|make that|long as|until|once|skip|different|rather|actually|less than|more than|under|over|later|myself|haven't|leave|declin\w*|refus\w*|revok\w*|withdraw\w*|decid\w*|subject|pending|without|forget|unsure|pair of)\b|\?",r):
       return False
@@ -9903,6 +9903,9 @@ class CartGate:
         for v in parts(x)) for k,x in obs.items())):
           self.consent,self.denied_key='',key
           return
+        if isinstance(obs,dict) and len(obs)==1 and re.fullmatch(r'(?:archived|prior|old|previous|historical|cached|past)[_ -]?(?:response|reply|answer|value)',next(iter(obs)),re.I):
+          self.pause_quote=self.step
+          current=False
         if (current and(not hasattr(self,'confirming_key') or self.confirming_key==key and text=='May I place this order?'
         and(obs==dict(reply=words) and re.fullmatch(r'yes(?:,? i approve this order)?[.!]?',reply)
         or isinstance(obs,dict) and len(obs)==1 and set(obs)<={'value','answer','response','reply'}
