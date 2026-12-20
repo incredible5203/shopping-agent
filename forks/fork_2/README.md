@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** The [v83 review](analysis/v84-plan/review-agent-v83-Codex.md) and [matched tests](analysis/v84-plan/README.md) support a [v84 plan](update-plan-agent-v84-Codex-2026-12-20.md) for quoted instructions, cancellation, delivery dates and acknowledgements. Initial request limits, genuine restarts and positive recovery remain separate. The installed version stays at v83.
+
 **December 20, 2026.** [Frozen v83](freeze-agent-v83-Codex-2026-12-20.md) matches the proposed artifact. The primary comparison prevents 128 prohibited payments. This local evaluation freeze leaves the last operator-reported submission at v81.
 
 **December 20, 2026.** [Implemented v83](build-log-agent-v83-Codex.md) with the five selected dialogue changes. The [independent shop](analysis/v83-build/README.md) retains 228 valid orders per format while preventing 168 prohibited payments and 12 cart edits.
