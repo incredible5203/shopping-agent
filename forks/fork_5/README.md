@@ -2,6 +2,10 @@
 
 **Frozen at [v44](agent_v44.py) on 2026-12-20.** [Record](agent_v44.json) · [Verification](analysis/v44/README.md) · No paid evaluation or submission for v44. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V45 decision after freezing v44](update-plan-agent-v45-Codex-2026-12-20.md)** · [Protocols](analysis/v45-plan/README.md) · [Function map](analysis/v45-plan/related.csv) · [Alternatives](analysis/v45-plan/totals.csv) · [Authority checks](analysis/v45-plan/proof.csv) · [Outstanding questions](analysis/v45-plan/questions.csv)
+
+AGSCRTVN is selected for later implementation. It records new approval requirements, rejects stale receipts, closes questions after direct cancellation and recognizes two additional final stops. Across 480 simulated cases it prevents 128 orders without the newly required approval, 12 cancelled orders and 100 prohibited follow-ups. Product hits fall from 188 to 92. The 96 losses required an unapproved or cancelled purchase or a prohibited question. No tested late instruction matches the 2,998 archived replies. The study establishes no race-score improvement. V44 remains frozen.
+
 **[V44 decision after freezing v43](update-plan-agent-v44-Codex-2026-12-20.md)** · [Protocols](analysis/v44-plan/README.md) · [Function map](analysis/v44-plan/related.csv) · [Trials](analysis/v44-plan/totals.csv) · [Hidden preferences](analysis/v44-plan/twins.csv) · [Replayed differences](analysis/v44-plan/changes.csv)
 
 V44 implements QLRS. It separates a ban on questions from a ban on all contact and holds an order when a required property is still missing. On 488 simulated cases, follow-ups after the eight recognized stops fall from 212 to zero, and purchases missing a recognized prerequisite fall from 120 to zero. Raw target hits fall from 200 to 130. All 70 lost hits depended on a prohibited question. The 48 stored or already suitable controls retain their purchases. No selected stop pattern matches the 2,998 archived replies.
