@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** [Implemented v83](build-log-agent-v83-Codex.md) with the five selected dialogue changes. The [independent shop](analysis/v83-build/README.md) retains 228 valid orders per format while preventing 168 prohibited payments and 12 cart edits.
+
 **December 20, 2026.** The [v82 review](analysis/v83-plan/review-agent-v82-Codex.md) and [paired experiments](analysis/v83-plan/README.md) support a [five-change v83 plan](update-plan-agent-v83-Codex-2026-12-20.md).
 The proposed dialogue changes preserve an existing payment wait and price through more customer replies. Additional cancellation, product and recovery defects remain open. The installed version stays at v82.
 
