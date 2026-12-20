@@ -10,6 +10,9 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** [v76 implementation decision](update-plan-agent-v76-Codex-2026-12-20.md) limits a fallback payment grant when the customer gives an affirmative word a different meaning.
+The [v75 review](analysis/v76-plan/review-agent-v75-Codex.md) and [comparative tests](analysis/v76-plan/README.md) separate permission, repeated answers and last-contact failures. v75 remains frozen for evaluation.
+
 **December 20, 2026.** [Frozen v75](freeze-agent-v75-Codex-2026-12-20.md) reduces repeated calls after a definitive approval block.
 The artifact is for offline evaluation. No paid run or submission.
 
