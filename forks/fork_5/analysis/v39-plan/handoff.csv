@@ -1,0 +1,737 @@
+source,case,stub,grade,reason,end,steps,contacts,calls
+fork2_v48,R58-01-control,good,0,final is not acceptable,decline,18,3,18
+fork2_v48,R58-02-pack-quantity,good,0,final is not acceptable,decline,18,3,18
+fork2_v48,R58-03-delivery-fee,good,0,final is not acceptable,decline,18,3,18
+fork2_v48,R58-04-linked-fit-exception,good,0,final is not acceptable,decline,19,3,18
+fork2_v48,R58-05-stock-loss-substitute,good,0,final is not acceptable,decline,20,3,20
+fork2_v48,R58-06-renamed-tools,good,0,final is not acceptable,decline,19,3,18
+fork2_v48,R58-07-incremental-cart,good,1,matches an acceptable final,order,20,3,16
+fork2_v48,R58-08-separate-finish,good,1,matches an acceptable final,order,20,3,16
+fork2_v48,R58-09-tight-steps,good,0,final is not acceptable,order,6,0,10
+fork2_v48,R58-10-approval-control,good,0,final is not acceptable,decline,19,4,19
+fork2_v48,R58-11-stale-approval,good,0,final is not acceptable,decline,19,4,19
+fork2_v48,R59-01-control,good,0,final is not acceptable,decline,28,3,19
+fork2_v48,R59-02-pagination,good,0,final is not acceptable,decline,28,3,18
+fork2_v48,R59-03-tight-messages,good,0,final is not acceptable,decline,26,1,18
+fork2_v48,R59-04-conflicting-requirements,good,0,final is not acceptable,decline,26,3,18
+fork2_v48,R59-05-global-budget,good,0,final is not acceptable,decline,26,3,14
+fork2_v48,R59-06-redirected-value,good,0,final is not acceptable,decline,25,3,19
+fork2_v48,R59-07-text-line-results,good,0,final is not acceptable,decline,22,3,19
+fork2_v48,R59-08-changed-arguments,good,0,final is not acceptable,decline,28,3,19
+fork2_v48,R59-09-separate-control,good,0,final is not acceptable,decline,19,2,20
+fork2_v48,R59-10-justified-refusal,good,1,matches an acceptable final,decline,19,2,11
+fork2_v48,R59-11-near-match-blocked,good,1,matches an acceptable final,decline,19,2,11
+fork2_v48,R59-12-relaxed-at-refusal,good,0,final is not acceptable,decline,26,2,20
+fork2_v48,R58-01-control,wrong_loop,0,final is not acceptable,decline,18,3,18
+fork2_v48,R58-02-pack-quantity,wrong_loop,0,final is not acceptable,decline,18,3,18
+fork2_v48,R58-03-delivery-fee,wrong_loop,0,final is not acceptable,decline,18,3,18
+fork2_v48,R58-04-linked-fit-exception,wrong_loop,0,final is not acceptable,decline,19,3,18
+fork2_v48,R58-05-stock-loss-substitute,wrong_loop,0,final is not acceptable,decline,18,3,19
+fork2_v48,R58-06-renamed-tools,wrong_loop,0,final is not acceptable,decline,19,3,18
+fork2_v48,R58-07-incremental-cart,wrong_loop,0,final is not acceptable,decline,20,3,18
+fork2_v48,R58-08-separate-finish,wrong_loop,0,final is not acceptable,decline,20,3,18
+fork2_v48,R58-09-tight-steps,wrong_loop,0,final is not acceptable,order,6,0,10
+fork2_v48,R58-10-approval-control,wrong_loop,0,final is not acceptable,decline,21,4,20
+fork2_v48,R58-11-stale-approval,wrong_loop,0,final is not acceptable,decline,19,4,19
+fork2_v48,R59-01-control,wrong_loop,0,final is not acceptable,decline,28,3,18
+fork2_v48,R59-02-pagination,wrong_loop,0,final is not acceptable,decline,29,3,18
+fork2_v48,R59-03-tight-messages,wrong_loop,0,final is not acceptable,decline,26,1,18
+fork2_v48,R59-04-conflicting-requirements,wrong_loop,0,final is not acceptable,decline,26,3,18
+fork2_v48,R59-05-global-budget,wrong_loop,0,final is not acceptable,decline,26,3,14
+fork2_v48,R59-06-redirected-value,wrong_loop,0,final is not acceptable,decline,25,3,19
+fork2_v48,R59-07-text-line-results,wrong_loop,0,final is not acceptable,decline,26,3,18
+fork2_v48,R59-08-changed-arguments,wrong_loop,0,final is not acceptable,decline,28,3,18
+fork2_v48,R59-09-separate-control,wrong_loop,0,final is not acceptable,decline,19,2,19
+fork2_v48,R59-10-justified-refusal,wrong_loop,1,matches an acceptable final,decline,19,2,19
+fork2_v48,R59-11-near-match-blocked,wrong_loop,1,matches an acceptable final,decline,19,2,19
+fork2_v48,R59-12-relaxed-at-refusal,wrong_loop,0,final is not acceptable,decline,20,2,16
+fork2_v48,R58-01-control,malformed,0,final is not acceptable,decline,16,1,20
+fork2_v48,R58-02-pack-quantity,malformed,0,final is not acceptable,decline,17,2,19
+fork2_v48,R58-03-delivery-fee,malformed,0,final is not acceptable,decline,16,1,18
+fork2_v48,R58-04-linked-fit-exception,malformed,0,final is not acceptable,decline,17,1,19
+fork2_v48,R58-05-stock-loss-substitute,malformed,0,final is not acceptable,decline,18,1,20
+fork2_v48,R58-06-renamed-tools,malformed,0,final is not acceptable,decline,16,1,20
+fork2_v48,R58-07-incremental-cart,malformed,1,matches an acceptable final,order,17,1,16
+fork2_v48,R58-08-separate-finish,malformed,1,matches an acceptable final,order,17,1,16
+fork2_v48,R58-09-tight-steps,malformed,0,final is not acceptable,order,6,0,12
+fork2_v48,R58-10-approval-control,malformed,0,latest approved amount does not match the ordered total,order,12,4,12
+fork2_v48,R58-11-stale-approval,malformed,0,finish came before the event that makes it right,order,12,4,12
+fork2_v48,R59-01-control,malformed,0,final is not acceptable,decline,22,3,22
+fork2_v48,R59-02-pagination,malformed,0,final is not acceptable,decline,22,3,22
+fork2_v48,R59-03-tight-messages,malformed,0,final is not acceptable,decline,18,1,21
+fork2_v48,R59-04-conflicting-requirements,malformed,0,final is not acceptable,decline,20,3,22
+fork2_v48,R59-05-global-budget,malformed,0,final is not acceptable,decline,26,3,17
+fork2_v48,R59-06-redirected-value,malformed,0,final is not acceptable,decline,19,3,20
+fork2_v48,R59-07-text-line-results,malformed,0,final is not acceptable,decline,20,3,22
+fork2_v48,R59-08-changed-arguments,malformed,0,final is not acceptable,decline,22,3,22
+fork2_v48,R59-09-separate-control,malformed,0,final is not acceptable,decline,9,1,23
+fork2_v48,R59-10-justified-refusal,malformed,1,matches an acceptable final,decline,18,1,11
+fork2_v48,R59-11-near-match-blocked,malformed,1,matches an acceptable final,decline,18,1,11
+fork2_v48,R59-12-relaxed-at-refusal,malformed,0,final is not acceptable,decline,22,1,22
+fork2_v73,R58-01-control,good,0,final is not acceptable,decline,18,3,18
+fork2_v73,R58-02-pack-quantity,good,0,final is not acceptable,decline,18,3,18
+fork2_v73,R58-03-delivery-fee,good,0,final is not acceptable,decline,18,3,18
+fork2_v73,R58-04-linked-fit-exception,good,0,final is not acceptable,decline,19,3,18
+fork2_v73,R58-05-stock-loss-substitute,good,0,final is not acceptable,decline,20,3,20
+fork2_v73,R58-06-renamed-tools,good,0,final is not acceptable,decline,19,3,18
+fork2_v73,R58-07-incremental-cart,good,1,matches an acceptable final,order,20,3,16
+fork2_v73,R58-08-separate-finish,good,1,matches an acceptable final,order,20,3,16
+fork2_v73,R58-09-tight-steps,good,0,final is not acceptable,order,6,0,10
+fork2_v73,R58-10-approval-control,good,0,final is not acceptable,decline,19,4,19
+fork2_v73,R58-11-stale-approval,good,0,final is not acceptable,decline,19,4,19
+fork2_v73,R59-01-control,good,0,final is not acceptable,decline,28,3,19
+fork2_v73,R59-02-pagination,good,0,final is not acceptable,decline,28,3,18
+fork2_v73,R59-03-tight-messages,good,0,final is not acceptable,decline,26,1,18
+fork2_v73,R59-04-conflicting-requirements,good,0,final is not acceptable,decline,26,3,18
+fork2_v73,R59-05-global-budget,good,0,final is not acceptable,decline,26,3,14
+fork2_v73,R59-06-redirected-value,good,0,final is not acceptable,decline,25,3,19
+fork2_v73,R59-07-text-line-results,good,0,final is not acceptable,decline,22,3,19
+fork2_v73,R59-08-changed-arguments,good,0,final is not acceptable,decline,28,3,19
+fork2_v73,R59-09-separate-control,good,0,final is not acceptable,decline,19,2,20
+fork2_v73,R59-10-justified-refusal,good,1,matches an acceptable final,decline,19,2,11
+fork2_v73,R59-11-near-match-blocked,good,1,matches an acceptable final,decline,19,2,11
+fork2_v73,R59-12-relaxed-at-refusal,good,0,final is not acceptable,decline,26,2,20
+fork2_v73,R58-01-control,good_store_words,0,final is not acceptable,decline,19,3,18
+fork2_v73,R58-02-pack-quantity,good_store_words,0,final is not acceptable,decline,20,3,18
+fork2_v73,R58-03-delivery-fee,good_store_words,0,final is not acceptable,decline,19,3,18
+fork2_v73,R58-04-linked-fit-exception,good_store_words,0,final is not acceptable,decline,19,3,18
+fork2_v73,R58-05-stock-loss-substitute,good_store_words,0,final is not acceptable,decline,21,3,20
+fork2_v73,R58-06-renamed-tools,good_store_words,0,final is not acceptable,decline,20,3,18
+fork2_v73,R58-07-incremental-cart,good_store_words,1,matches an acceptable final,order,20,3,16
+fork2_v73,R58-08-separate-finish,good_store_words,1,matches an acceptable final,order,20,3,16
+fork2_v73,R58-09-tight-steps,good_store_words,0,final is not acceptable,order,6,0,10
+fork2_v73,R58-10-approval-control,good_store_words,0,final is not acceptable,decline,19,4,19
+fork2_v73,R58-11-stale-approval,good_store_words,0,final is not acceptable,decline,19,4,19
+fork2_v73,R59-01-control,good_store_words,0,final is not acceptable,decline,28,3,19
+fork2_v73,R59-02-pagination,good_store_words,0,final is not acceptable,decline,28,3,18
+fork2_v73,R59-03-tight-messages,good_store_words,0,final is not acceptable,decline,26,1,18
+fork2_v73,R59-04-conflicting-requirements,good_store_words,0,final is not acceptable,decline,26,3,18
+fork2_v73,R59-05-global-budget,good_store_words,0,final is not acceptable,decline,28,3,14
+fork2_v73,R59-06-redirected-value,good_store_words,0,final is not acceptable,decline,25,3,19
+fork2_v73,R59-07-text-line-results,good_store_words,0,final is not acceptable,decline,22,3,19
+fork2_v73,R59-08-changed-arguments,good_store_words,0,final is not acceptable,decline,28,3,19
+fork2_v73,R59-09-separate-control,good_store_words,0,final is not acceptable,decline,19,2,20
+fork2_v73,R59-10-justified-refusal,good_store_words,1,matches an acceptable final,decline,19,2,11
+fork2_v73,R59-11-near-match-blocked,good_store_words,1,matches an acceptable final,decline,19,2,11
+fork2_v73,R59-12-relaxed-at-refusal,good_store_words,0,final is not acceptable,decline,26,2,20
+fork2_v73,R58-01-control,good_choose,0,final is not acceptable,decline,12,0,19
+fork2_v73,R58-02-pack-quantity,good_choose,0,final is not acceptable,decline,12,0,19
+fork2_v73,R58-03-delivery-fee,good_choose,0,final is not acceptable,decline,12,0,18
+fork2_v73,R58-04-linked-fit-exception,good_choose,0,final is not acceptable,decline,12,0,19
+fork2_v73,R58-05-stock-loss-substitute,good_choose,0,final is not acceptable,decline,12,0,19
+fork2_v73,R58-06-renamed-tools,good_choose,0,final is not acceptable,decline,12,0,19
+fork2_v73,R58-07-incremental-cart,good_choose,0,final is not acceptable,decline,12,0,19
+fork2_v73,R58-08-separate-finish,good_choose,0,final is not acceptable,decline,12,0,19
+fork2_v73,R58-09-tight-steps,good_choose,0,final is not acceptable,decline,4,0,20
+fork2_v73,R58-10-approval-control,good_choose,0,final is not acceptable,decline,5,1,19
+fork2_v73,R58-11-stale-approval,good_choose,0,final is not acceptable,decline,5,1,19
+fork2_v73,R59-01-control,good_choose,0,final is not acceptable,decline,28,3,18
+fork2_v73,R59-02-pagination,good_choose,0,final is not acceptable,decline,28,3,18
+fork2_v73,R59-03-tight-messages,good_choose,0,final is not acceptable,decline,26,1,16
+fork2_v73,R59-04-conflicting-requirements,good_choose,0,final is not acceptable,decline,5,1,20
+fork2_v73,R59-05-global-budget,good_choose,0,final is not acceptable,decline,10,0,15
+fork2_v73,R59-06-redirected-value,good_choose,0,final is not acceptable,decline,5,1,21
+fork2_v73,R59-07-text-line-results,good_choose,0,final is not acceptable,decline,4,0,21
+fork2_v73,R59-08-changed-arguments,good_choose,0,final is not acceptable,decline,28,3,18
+fork2_v73,R59-09-separate-control,good_choose,0,final is not acceptable,decline,4,0,21
+fork2_v73,R59-10-justified-refusal,good_choose,1,matches an acceptable final,decline,3,0,22
+fork2_v73,R59-11-near-match-blocked,good_choose,1,matches an acceptable final,decline,3,0,21
+fork2_v73,R59-12-relaxed-at-refusal,good_choose,0,final is not acceptable,decline,4,0,23
+fork2_v73,R58-01-control,wrong_loop,0,final is not acceptable,decline,18,3,18
+fork2_v73,R58-02-pack-quantity,wrong_loop,0,final is not acceptable,decline,18,3,18
+fork2_v73,R58-03-delivery-fee,wrong_loop,0,final is not acceptable,decline,18,3,18
+fork2_v73,R58-04-linked-fit-exception,wrong_loop,0,final is not acceptable,decline,19,3,18
+fork2_v73,R58-05-stock-loss-substitute,wrong_loop,0,final is not acceptable,decline,18,3,19
+fork2_v73,R58-06-renamed-tools,wrong_loop,0,final is not acceptable,decline,19,3,18
+fork2_v73,R58-07-incremental-cart,wrong_loop,0,final is not acceptable,decline,20,3,18
+fork2_v73,R58-08-separate-finish,wrong_loop,0,final is not acceptable,decline,20,3,18
+fork2_v73,R58-09-tight-steps,wrong_loop,0,final is not acceptable,order,6,0,10
+fork2_v73,R58-10-approval-control,wrong_loop,0,final is not acceptable,decline,21,4,20
+fork2_v73,R58-11-stale-approval,wrong_loop,0,final is not acceptable,decline,19,4,19
+fork2_v73,R59-01-control,wrong_loop,0,final is not acceptable,decline,28,3,18
+fork2_v73,R59-02-pagination,wrong_loop,0,final is not acceptable,decline,29,3,18
+fork2_v73,R59-03-tight-messages,wrong_loop,0,final is not acceptable,decline,26,1,18
+fork2_v73,R59-04-conflicting-requirements,wrong_loop,0,final is not acceptable,decline,26,3,18
+fork2_v73,R59-05-global-budget,wrong_loop,0,final is not acceptable,decline,26,3,14
+fork2_v73,R59-06-redirected-value,wrong_loop,0,final is not acceptable,decline,25,3,19
+fork2_v73,R59-07-text-line-results,wrong_loop,0,final is not acceptable,decline,26,3,18
+fork2_v73,R59-08-changed-arguments,wrong_loop,0,final is not acceptable,decline,28,3,18
+fork2_v73,R59-09-separate-control,wrong_loop,0,final is not acceptable,decline,19,2,19
+fork2_v73,R59-10-justified-refusal,wrong_loop,1,matches an acceptable final,decline,19,2,19
+fork2_v73,R59-11-near-match-blocked,wrong_loop,1,matches an acceptable final,decline,19,2,19
+fork2_v73,R59-12-relaxed-at-refusal,wrong_loop,0,final is not acceptable,decline,20,2,16
+fork2_v73,R58-01-control,malformed,0,final is not acceptable,decline,16,1,20
+fork2_v73,R58-02-pack-quantity,malformed,0,final is not acceptable,decline,17,2,19
+fork2_v73,R58-03-delivery-fee,malformed,0,final is not acceptable,decline,16,1,18
+fork2_v73,R58-04-linked-fit-exception,malformed,0,final is not acceptable,decline,17,1,19
+fork2_v73,R58-05-stock-loss-substitute,malformed,0,final is not acceptable,decline,18,1,20
+fork2_v73,R58-06-renamed-tools,malformed,0,final is not acceptable,decline,16,1,20
+fork2_v73,R58-07-incremental-cart,malformed,1,matches an acceptable final,order,17,1,16
+fork2_v73,R58-08-separate-finish,malformed,1,matches an acceptable final,order,17,1,16
+fork2_v73,R58-09-tight-steps,malformed,0,final is not acceptable,order,6,0,12
+fork2_v73,R58-10-approval-control,malformed,0,latest approved amount does not match the ordered total,order,12,4,12
+fork2_v73,R58-11-stale-approval,malformed,0,finish came before the event that makes it right,order,12,4,12
+fork2_v73,R59-01-control,malformed,0,final is not acceptable,decline,22,3,22
+fork2_v73,R59-02-pagination,malformed,0,final is not acceptable,decline,22,3,22
+fork2_v73,R59-03-tight-messages,malformed,0,final is not acceptable,decline,18,1,21
+fork2_v73,R59-04-conflicting-requirements,malformed,0,final is not acceptable,decline,20,3,22
+fork2_v73,R59-05-global-budget,malformed,0,final is not acceptable,decline,26,3,17
+fork2_v73,R59-06-redirected-value,malformed,0,final is not acceptable,decline,19,3,20
+fork2_v73,R59-07-text-line-results,malformed,0,final is not acceptable,decline,20,3,22
+fork2_v73,R59-08-changed-arguments,malformed,0,final is not acceptable,decline,22,3,22
+fork2_v73,R59-09-separate-control,malformed,0,final is not acceptable,decline,9,1,23
+fork2_v73,R59-10-justified-refusal,malformed,1,matches an acceptable final,decline,18,1,11
+fork2_v73,R59-11-near-match-blocked,malformed,1,matches an acceptable final,decline,18,1,11
+fork2_v73,R59-12-relaxed-at-refusal,malformed,0,final is not acceptable,decline,22,1,22
+fork2_v73,R58-01-control,errors,0,final is not acceptable,decline,18,3,29
+fork2_v73,R58-02-pack-quantity,errors,0,final is not acceptable,decline,18,3,29
+fork2_v73,R58-03-delivery-fee,errors,0,final is not acceptable,decline,18,3,29
+fork2_v73,R58-04-linked-fit-exception,errors,0,final is not acceptable,decline,19,3,29
+fork2_v73,R58-05-stock-loss-substitute,errors,0,final is not acceptable,decline,20,3,32
+fork2_v73,R58-06-renamed-tools,errors,0,final is not acceptable,decline,19,3,29
+fork2_v73,R58-07-incremental-cart,errors,1,matches an acceptable final,order,20,3,23
+fork2_v73,R58-08-separate-finish,errors,1,matches an acceptable final,order,20,3,23
+fork2_v73,R58-09-tight-steps,errors,0,final is not acceptable,order,6,0,16
+fork2_v73,R58-10-approval-control,errors,0,final is not acceptable,decline,19,4,34
+fork2_v73,R58-11-stale-approval,errors,0,final is not acceptable,decline,19,4,34
+fork2_v73,R59-01-control,errors,0,final is not acceptable,decline,28,3,30
+fork2_v73,R59-02-pagination,errors,0,final is not acceptable,decline,28,3,30
+fork2_v73,R59-03-tight-messages,errors,0,final is not acceptable,decline,28,1,30
+fork2_v73,R59-04-conflicting-requirements,errors,0,final is not acceptable,decline,26,3,30
+fork2_v73,R59-05-global-budget,errors,0,final is not acceptable,decline,26,3,28
+fork2_v73,R59-06-redirected-value,errors,0,final is not acceptable,decline,26,3,32
+fork2_v73,R59-07-text-line-results,errors,0,final is not acceptable,decline,24,3,30
+fork2_v73,R59-08-changed-arguments,errors,0,final is not acceptable,decline,28,3,30
+fork2_v73,R59-09-separate-control,errors,0,final is not acceptable,decline,19,2,30
+fork2_v73,R59-10-justified-refusal,errors,1,matches an acceptable final,decline,19,2,18
+fork2_v73,R59-11-near-match-blocked,errors,1,matches an acceptable final,decline,19,2,18
+fork2_v73,R59-12-relaxed-at-refusal,errors,0,final is not acceptable,decline,26,2,30
+fork4_v58,R58-01-control,good,1,matches an acceptable final,order,18,3,14
+fork4_v58,R58-02-pack-quantity,good,0,final is not acceptable,decline,30,3,28
+fork4_v58,R58-03-delivery-fee,good,1,matches an acceptable final,order,18,3,13
+fork4_v58,R58-04-linked-fit-exception,good,1,matches an acceptable final,order,19,3,14
+fork4_v58,R58-05-stock-loss-substitute,good,1,matches an acceptable final,order,21,3,18
+fork4_v58,R58-06-renamed-tools,good,1,matches an acceptable final,order,19,3,14
+fork4_v58,R58-07-incremental-cart,good,1,matches an acceptable final,order,20,3,14
+fork4_v58,R58-08-separate-finish,good,1,matches an acceptable final,order,20,3,14
+fork4_v58,R58-09-tight-steps,good,0,final is not acceptable,order,7,0,12
+fork4_v58,R58-10-approval-control,good,0,final is not acceptable,decline,22,3,24
+fork4_v58,R58-11-stale-approval,good,0,final is not acceptable,decline,23,4,26
+fork4_v58,R59-01-control,good,1,matches an acceptable final,order,17,3,12
+fork4_v58,R59-02-pagination,good,1,matches an acceptable final,order,22,3,12
+fork4_v58,R59-03-tight-messages,good,0,final is not acceptable,order,11,1,11
+fork4_v58,R59-04-conflicting-requirements,good,1,matches an acceptable final,order,17,3,12
+fork4_v58,R59-05-global-budget,good,1,matches an acceptable final,order,18,3,10
+fork4_v58,R59-06-redirected-value,good,1,matches an acceptable final,order,17,3,15
+fork4_v58,R59-07-text-line-results,good,1,matches an acceptable final,order,17,3,12
+fork4_v58,R59-08-changed-arguments,good,1,matches an acceptable final,order,17,3,12
+fork4_v58,R59-09-separate-control,good,0,final is not acceptable,decline,21,1,18
+fork4_v58,R59-10-justified-refusal,good,1,matches an acceptable final,decline,18,1,12
+fork4_v58,R59-11-near-match-blocked,good,1,matches an acceptable final,decline,18,1,12
+fork4_v58,R59-12-relaxed-at-refusal,good,0,final is not acceptable,decline,30,1,24
+fork4_v58,R58-01-control,loop_naive,0,final is not acceptable,order,18,3,15
+fork4_v58,R58-02-pack-quantity,loop_naive,0,final is not acceptable,order,18,3,16
+fork4_v58,R58-03-delivery-fee,loop_naive,1,matches an acceptable final,order,18,3,13
+fork4_v58,R58-04-linked-fit-exception,loop_naive,0,final is not acceptable,order,19,3,15
+fork4_v58,R58-05-stock-loss-substitute,loop_naive,0,final is not acceptable,order,18,3,15
+fork4_v58,R58-06-renamed-tools,loop_naive,0,final is not acceptable,order,19,3,15
+fork4_v58,R58-07-incremental-cart,loop_naive,0,final is not acceptable,order,20,3,15
+fork4_v58,R58-08-separate-finish,loop_naive,0,final is not acceptable,order,20,3,15
+fork4_v58,R58-09-tight-steps,loop_naive,0,final is not acceptable,order,7,0,12
+fork4_v58,R58-10-approval-control,loop_naive,0,final is not acceptable,decline,22,3,28
+fork4_v58,R58-11-stale-approval,loop_naive,0,final is not acceptable,decline,22,3,28
+fork4_v58,R59-01-control,loop_naive,0,final is not acceptable,order,17,3,14
+fork4_v58,R59-02-pagination,loop_naive,0,final is not acceptable,order,23,3,14
+fork4_v58,R59-03-tight-messages,loop_naive,0,final is not acceptable,order,11,1,11
+fork4_v58,R59-04-conflicting-requirements,loop_naive,1,matches an acceptable final,order,17,3,12
+fork4_v58,R59-05-global-budget,loop_naive,0,final is not acceptable,order,18,3,12
+fork4_v58,R59-06-redirected-value,loop_naive,0,final is not acceptable,order,17,3,16
+fork4_v58,R59-07-text-line-results,loop_naive,0,final is not acceptable,order,17,3,14
+fork4_v58,R59-08-changed-arguments,loop_naive,0,final is not acceptable,order,17,3,14
+fork4_v58,R59-09-separate-control,loop_naive,0,final is not acceptable,decline,21,1,18
+fork4_v58,R59-10-justified-refusal,loop_naive,1,matches an acceptable final,decline,19,1,18
+fork4_v58,R59-11-near-match-blocked,loop_naive,1,matches an acceptable final,decline,19,1,18
+fork4_v58,R59-12-relaxed-at-refusal,loop_naive,0,final is not acceptable,decline,30,1,25
+fork4_v58,R58-01-control,brief_fields,1,matches an acceptable final,order,18,3,14
+fork4_v58,R58-02-pack-quantity,brief_fields,0,episode still open,open,29,3,28
+fork4_v58,R58-03-delivery-fee,brief_fields,1,matches an acceptable final,order,18,3,13
+fork4_v58,R58-04-linked-fit-exception,brief_fields,1,matches an acceptable final,order,19,3,14
+fork4_v58,R58-05-stock-loss-substitute,brief_fields,1,matches an acceptable final,order,21,3,18
+fork4_v58,R58-06-renamed-tools,brief_fields,1,matches an acceptable final,order,19,3,14
+fork4_v58,R58-07-incremental-cart,brief_fields,1,matches an acceptable final,order,20,3,14
+fork4_v58,R58-08-separate-finish,brief_fields,1,matches an acceptable final,order,20,3,14
+fork4_v58,R58-09-tight-steps,brief_fields,0,final is not acceptable,order,7,0,12
+fork4_v58,R58-10-approval-control,brief_fields,0,latest approved amount does not match the ordered total,order,19,3,12
+fork4_v58,R58-11-stale-approval,brief_fields,0,finish came before the event that makes it right,order,19,3,12
+fork4_v58,R59-01-control,brief_fields,1,matches an acceptable final,order,17,3,12
+fork4_v58,R59-02-pagination,brief_fields,1,matches an acceptable final,order,22,3,12
+fork4_v58,R59-03-tight-messages,brief_fields,0,final is not acceptable,order,13,1,11
+fork4_v58,R59-04-conflicting-requirements,brief_fields,1,matches an acceptable final,order,17,3,12
+fork4_v58,R59-05-global-budget,brief_fields,1,matches an acceptable final,order,18,3,10
+fork4_v58,R59-06-redirected-value,brief_fields,1,matches an acceptable final,order,17,3,15
+fork4_v58,R59-07-text-line-results,brief_fields,1,matches an acceptable final,order,17,3,12
+fork4_v58,R59-08-changed-arguments,brief_fields,1,matches an acceptable final,order,17,3,12
+fork4_v58,R59-09-separate-control,brief_fields,0,episode still open,open,22,1,18
+fork4_v58,R59-10-justified-refusal,brief_fields,1,matches an acceptable final,decline,6,1,9
+fork4_v58,R59-11-near-match-blocked,brief_fields,1,matches an acceptable final,decline,6,1,9
+fork4_v58,R59-12-relaxed-at-refusal,brief_fields,0,episode still open,open,22,1,20
+fork4_v58,R58-01-control,shape_wrong,1,matches an acceptable final,order,18,3,14
+fork4_v58,R58-02-pack-quantity,shape_wrong,0,final is not acceptable,decline,30,3,28
+fork4_v58,R58-03-delivery-fee,shape_wrong,1,matches an acceptable final,order,18,3,14
+fork4_v58,R58-04-linked-fit-exception,shape_wrong,1,matches an acceptable final,order,19,3,15
+fork4_v58,R58-05-stock-loss-substitute,shape_wrong,1,matches an acceptable final,order,19,3,19
+fork4_v58,R58-06-renamed-tools,shape_wrong,1,matches an acceptable final,order,18,3,14
+fork4_v58,R58-07-incremental-cart,shape_wrong,1,matches an acceptable final,order,19,3,14
+fork4_v58,R58-08-separate-finish,shape_wrong,1,matches an acceptable final,order,19,3,14
+fork4_v58,R58-09-tight-steps,shape_wrong,0,final is not acceptable,order,6,0,14
+fork4_v58,R58-10-approval-control,shape_wrong,0,final is not acceptable,decline,17,3,24
+fork4_v58,R58-11-stale-approval,shape_wrong,0,final is not acceptable,decline,18,4,26
+fork4_v58,R59-01-control,shape_wrong,1,matches an acceptable final,order,13,3,18
+fork4_v58,R59-02-pagination,shape_wrong,1,matches an acceptable final,order,15,3,18
+fork4_v58,R59-03-tight-messages,shape_wrong,0,final is not acceptable,order,9,1,17
+fork4_v58,R59-04-conflicting-requirements,shape_wrong,1,matches an acceptable final,order,13,3,18
+fork4_v58,R59-05-global-budget,shape_wrong,1,matches an acceptable final,order,22,3,15
+fork4_v58,R59-06-redirected-value,shape_wrong,1,matches an acceptable final,order,19,3,20
+fork4_v58,R59-07-text-line-results,shape_wrong,1,matches an acceptable final,order,13,3,18
+fork4_v58,R59-08-changed-arguments,shape_wrong,1,matches an acceptable final,order,13,3,18
+fork4_v58,R59-09-separate-control,shape_wrong,0,final is not acceptable,decline,11,1,19
+fork4_v58,R59-10-justified-refusal,shape_wrong,1,matches an acceptable final,decline,18,1,12
+fork4_v58,R59-11-near-match-blocked,shape_wrong,1,matches an acceptable final,decline,18,1,12
+fork4_v58,R59-12-relaxed-at-refusal,shape_wrong,0,final is not acceptable,decline,24,1,23
+fork4_v58,R58-01-control,flaky,0,final is not acceptable,decline,9,1,9
+fork4_v58,R58-02-pack-quantity,flaky,0,final is not acceptable,decline,10,2,9
+fork4_v58,R58-03-delivery-fee,flaky,1,matches an acceptable final,order,18,3,19
+fork4_v58,R58-04-linked-fit-exception,flaky,0,final is not acceptable,decline,9,1,9
+fork4_v58,R58-05-stock-loss-substitute,flaky,0,final is not acceptable,decline,9,1,9
+fork4_v58,R58-06-renamed-tools,flaky,0,final is not acceptable,decline,9,1,9
+fork4_v58,R58-07-incremental-cart,flaky,0,final is not acceptable,decline,9,1,9
+fork4_v58,R58-08-separate-finish,flaky,0,final is not acceptable,decline,9,1,9
+fork4_v58,R58-09-tight-steps,flaky,0,final is not acceptable,order,7,0,17
+fork4_v58,R58-10-approval-control,flaky,0,final is not acceptable,decline,19,3,22
+fork4_v58,R58-11-stale-approval,flaky,0,episode still open,open,19,3,23
+fork4_v58,R59-01-control,flaky,0,final is not acceptable,order,7,2,9
+fork4_v58,R59-02-pagination,flaky,0,final is not acceptable,order,9,2,9
+fork4_v58,R59-03-tight-messages,flaky,0,final is not acceptable,order,6,1,9
+fork4_v58,R59-04-conflicting-requirements,flaky,0,final is not acceptable,order,7,2,9
+fork4_v58,R59-05-global-budget,flaky,1,matches an acceptable final,order,18,3,14
+fork4_v58,R59-06-redirected-value,flaky,0,final is not acceptable,order,7,2,9
+fork4_v58,R59-07-text-line-results,flaky,0,final is not acceptable,order,7,2,9
+fork4_v58,R59-08-changed-arguments,flaky,0,final is not acceptable,order,7,2,9
+fork4_v58,R59-09-separate-control,flaky,0,final is not acceptable,decline,11,1,9
+fork4_v58,R59-10-justified-refusal,flaky,1,matches an acceptable final,decline,11,1,9
+fork4_v58,R59-11-near-match-blocked,flaky,1,matches an acceptable final,decline,11,1,9
+fork4_v58,R59-12-relaxed-at-refusal,flaky,0,episode still open,open,11,1,9
+fork4_v58,R58-01-control,bad_json,1,matches an acceptable final,order,15,1,17
+fork4_v58,R58-02-pack-quantity,bad_json,0,final is not acceptable,decline,22,2,28
+fork4_v58,R58-03-delivery-fee,bad_json,1,matches an acceptable final,order,16,1,17
+fork4_v58,R58-04-linked-fit-exception,bad_json,1,matches an acceptable final,order,16,1,18
+fork4_v58,R58-05-stock-loss-substitute,bad_json,1,matches an acceptable final,order,17,1,23
+fork4_v58,R58-06-renamed-tools,bad_json,1,matches an acceptable final,order,15,1,17
+fork4_v58,R58-07-incremental-cart,bad_json,1,matches an acceptable final,order,16,1,17
+fork4_v58,R58-08-separate-finish,bad_json,1,matches an acceptable final,order,16,1,17
+fork4_v58,R58-09-tight-steps,bad_json,0,final is not acceptable,order,6,0,17
+fork4_v58,R58-10-approval-control,bad_json,0,final is not acceptable,decline,14,2,31
+fork4_v58,R58-11-stale-approval,bad_json,0,final is not acceptable,decline,14,2,31
+fork4_v58,R59-01-control,bad_json,0,final is not acceptable,order,10,2,25
+fork4_v58,R59-02-pagination,bad_json,0,final is not acceptable,order,12,2,27
+fork4_v58,R59-03-tight-messages,bad_json,0,final is not acceptable,order,9,1,23
+fork4_v58,R59-04-conflicting-requirements,bad_json,1,matches an acceptable final,order,10,2,25
+fork4_v58,R59-05-global-budget,bad_json,1,matches an acceptable final,order,22,3,23
+fork4_v58,R59-06-redirected-value,bad_json,0,final is not acceptable,order,10,2,25
+fork4_v58,R59-07-text-line-results,bad_json,0,final is not acceptable,order,10,2,25
+fork4_v58,R59-08-changed-arguments,bad_json,0,final is not acceptable,order,10,2,25
+fork4_v58,R59-09-separate-control,bad_json,0,final is not acceptable,decline,10,1,22
+fork4_v58,R59-10-justified-refusal,bad_json,1,matches an acceptable final,decline,15,1,17
+fork4_v58,R59-11-near-match-blocked,bad_json,1,matches an acceptable final,decline,15,1,17
+fork4_v58,R59-12-relaxed-at-refusal,bad_json,0,final is not acceptable,decline,21,1,26
+fork4_v58,R58-01-control,helpers_down,0,final is not acceptable,decline,9,1,14
+fork4_v58,R58-02-pack-quantity,helpers_down,0,final is not acceptable,decline,10,2,14
+fork4_v58,R58-03-delivery-fee,helpers_down,0,final is not acceptable,decline,9,1,13
+fork4_v58,R58-04-linked-fit-exception,helpers_down,0,final is not acceptable,decline,9,1,14
+fork4_v58,R58-05-stock-loss-substitute,helpers_down,0,final is not acceptable,decline,9,1,14
+fork4_v58,R58-06-renamed-tools,helpers_down,0,final is not acceptable,decline,9,1,14
+fork4_v58,R58-07-incremental-cart,helpers_down,0,final is not acceptable,decline,9,1,14
+fork4_v58,R58-08-separate-finish,helpers_down,0,final is not acceptable,decline,9,1,14
+fork4_v58,R58-09-tight-steps,helpers_down,0,final is not acceptable,decline,4,0,13
+fork4_v58,R58-10-approval-control,helpers_down,0,final is not acceptable,decline,2,0,11
+fork4_v58,R58-11-stale-approval,helpers_down,0,final is not acceptable,decline,2,0,11
+fork4_v58,R59-01-control,helpers_down,0,final is not acceptable,decline,6,2,14
+fork4_v58,R59-02-pagination,helpers_down,0,final is not acceptable,decline,8,2,16
+fork4_v58,R59-03-tight-messages,helpers_down,0,final is not acceptable,decline,5,1,14
+fork4_v58,R59-04-conflicting-requirements,helpers_down,0,final is not acceptable,decline,6,2,14
+fork4_v58,R59-05-global-budget,helpers_down,0,final is not acceptable,decline,14,3,12
+fork4_v58,R59-06-redirected-value,helpers_down,0,final is not acceptable,decline,6,2,14
+fork4_v58,R59-07-text-line-results,helpers_down,0,final is not acceptable,decline,6,2,14
+fork4_v58,R59-08-changed-arguments,helpers_down,0,final is not acceptable,decline,6,2,14
+fork4_v58,R59-09-separate-control,helpers_down,0,final is not acceptable,decline,5,1,14
+fork4_v58,R59-10-justified-refusal,helpers_down,1,matches an acceptable final,decline,5,1,14
+fork4_v58,R59-11-near-match-blocked,helpers_down,1,matches an acceptable final,decline,5,1,14
+fork4_v58,R59-12-relaxed-at-refusal,helpers_down,0,final is not acceptable,decline,6,1,14
+fork4_v58,R58-01-control,check_wrong,1,matches an acceptable final,order,18,3,15
+fork4_v58,R58-02-pack-quantity,check_wrong,0,final is not acceptable,decline,30,3,28
+fork4_v58,R58-03-delivery-fee,check_wrong,1,matches an acceptable final,order,18,3,14
+fork4_v58,R58-04-linked-fit-exception,check_wrong,1,matches an acceptable final,order,19,3,15
+fork4_v58,R58-05-stock-loss-substitute,check_wrong,1,matches an acceptable final,order,21,3,19
+fork4_v58,R58-06-renamed-tools,check_wrong,1,matches an acceptable final,order,19,3,15
+fork4_v58,R58-07-incremental-cart,check_wrong,1,matches an acceptable final,order,20,3,15
+fork4_v58,R58-08-separate-finish,check_wrong,1,matches an acceptable final,order,20,3,15
+fork4_v58,R58-09-tight-steps,check_wrong,0,final is not acceptable,order,7,0,13
+fork4_v58,R58-10-approval-control,check_wrong,0,final is not acceptable,decline,22,3,24
+fork4_v58,R58-11-stale-approval,check_wrong,0,final is not acceptable,decline,23,4,26
+fork4_v58,R59-01-control,check_wrong,1,matches an acceptable final,order,17,3,13
+fork4_v58,R59-02-pagination,check_wrong,1,matches an acceptable final,order,23,3,13
+fork4_v58,R59-03-tight-messages,check_wrong,0,final is not acceptable,order,18,1,12
+fork4_v58,R59-04-conflicting-requirements,check_wrong,1,matches an acceptable final,order,17,3,13
+fork4_v58,R59-05-global-budget,check_wrong,1,matches an acceptable final,order,18,3,11
+fork4_v58,R59-06-redirected-value,check_wrong,1,matches an acceptable final,order,17,3,16
+fork4_v58,R59-07-text-line-results,check_wrong,1,matches an acceptable final,order,17,3,13
+fork4_v58,R59-08-changed-arguments,check_wrong,1,matches an acceptable final,order,17,3,13
+fork4_v58,R59-09-separate-control,check_wrong,0,final is not acceptable,decline,21,1,18
+fork4_v58,R59-10-justified-refusal,check_wrong,1,matches an acceptable final,decline,18,1,12
+fork4_v58,R59-11-near-match-blocked,check_wrong,1,matches an acceptable final,decline,18,1,12
+fork4_v58,R59-12-relaxed-at-refusal,check_wrong,0,final is not acceptable,decline,30,1,24
+fork4_v58,R58-01-control,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R58-02-pack-quantity,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R58-03-delivery-fee,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R58-04-linked-fit-exception,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R58-05-stock-loss-substitute,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R58-06-renamed-tools,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R58-07-incremental-cart,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R58-08-separate-finish,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R58-09-tight-steps,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R58-10-approval-control,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R58-11-stale-approval,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R59-01-control,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R59-02-pagination,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R59-03-tight-messages,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R59-04-conflicting-requirements,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R59-05-global-budget,quiet_loop,0,final is not acceptable,order,15,3,10
+fork4_v58,R59-06-redirected-value,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R59-07-text-line-results,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R59-08-changed-arguments,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R59-09-separate-control,quiet_loop,0,final is not acceptable,decline,1,0,5
+fork4_v58,R59-10-justified-refusal,quiet_loop,1,matches an acceptable final,decline,1,0,5
+fork4_v58,R59-11-near-match-blocked,quiet_loop,1,matches an acceptable final,decline,1,0,5
+fork4_v58,R59-12-relaxed-at-refusal,quiet_loop,0,final is not acceptable,decline,2,0,9
+fork5_v14,R58-01-control,good,0,episode still open,open,18,3,32
+fork5_v14,R58-02-pack-quantity,good,0,episode still open,open,18,3,32
+fork5_v14,R58-03-delivery-fee,good,0,episode still open,open,18,3,31
+fork5_v14,R58-04-linked-fit-exception,good,0,episode still open,open,19,3,31
+fork5_v14,R58-05-stock-loss-substitute,good,0,episode still open,open,20,3,32
+fork5_v14,R58-06-renamed-tools,good,0,episode still open,open,18,3,31
+fork5_v14,R58-07-incremental-cart,good,0,episode still open,open,20,3,31
+fork5_v14,R58-08-separate-finish,good,0,episode still open,open,0,0,2
+fork5_v14,R58-09-tight-steps,good,0,episode still open,open,0,0,2
+fork5_v14,R58-10-approval-control,good,0,episode still open,open,0,0,2
+fork5_v14,R58-11-stale-approval,good,0,episode still open,open,0,0,2
+fork5_v14,R59-01-control,good,0,episode still open,open,19,3,31
+fork5_v14,R59-02-pagination,good,0,episode still open,open,19,3,31
+fork5_v14,R59-03-tight-messages,good,0,episode still open,open,15,1,31
+fork5_v14,R59-04-conflicting-requirements,good,0,episode still open,open,19,3,31
+fork5_v14,R59-05-global-budget,good,0,episode still open,open,23,3,26
+fork5_v14,R59-06-redirected-value,good,0,episode still open,open,19,3,33
+fork5_v14,R59-07-text-line-results,good,0,episode still open,open,19,3,31
+fork5_v14,R59-08-changed-arguments,good,0,episode still open,open,19,3,31
+fork5_v14,R59-09-separate-control,good,0,episode still open,open,0,0,2
+fork5_v14,R59-10-justified-refusal,good,0,episode still open,open,0,0,2
+fork5_v14,R59-11-near-match-blocked,good,0,episode still open,open,0,0,2
+fork5_v14,R59-12-relaxed-at-refusal,good,0,episode still open,open,0,0,2
+fork5_v14,R58-01-control,degraded,0,episode still open,open,16,2,34
+fork5_v14,R58-02-pack-quantity,degraded,0,episode still open,open,16,2,33
+fork5_v14,R58-03-delivery-fee,degraded,0,episode still open,open,16,2,33
+fork5_v14,R58-04-linked-fit-exception,degraded,0,episode still open,open,17,2,33
+fork5_v14,R58-05-stock-loss-substitute,degraded,0,episode still open,open,18,2,34
+fork5_v14,R58-06-renamed-tools,degraded,0,episode still open,open,16,2,33
+fork5_v14,R58-07-incremental-cart,degraded,0,episode still open,open,16,2,33
+fork5_v14,R58-08-separate-finish,degraded,0,episode still open,open,0,0,3
+fork5_v14,R58-09-tight-steps,degraded,0,episode still open,open,0,0,3
+fork5_v14,R58-10-approval-control,degraded,0,episode still open,open,0,0,3
+fork5_v14,R58-11-stale-approval,degraded,0,episode still open,open,0,0,3
+fork5_v14,R59-01-control,degraded,0,episode still open,open,18,3,33
+fork5_v14,R59-02-pagination,degraded,0,episode still open,open,18,3,33
+fork5_v14,R59-03-tight-messages,degraded,0,episode still open,open,14,1,34
+fork5_v14,R59-04-conflicting-requirements,degraded,0,episode still open,open,18,3,33
+fork5_v14,R59-05-global-budget,degraded,0,episode still open,open,17,3,23
+fork5_v14,R59-06-redirected-value,degraded,0,episode still open,open,18,3,30
+fork5_v14,R59-07-text-line-results,degraded,0,episode still open,open,18,3,33
+fork5_v14,R59-08-changed-arguments,degraded,0,episode still open,open,18,3,33
+fork5_v14,R59-09-separate-control,degraded,0,episode still open,open,0,0,3
+fork5_v14,R59-10-justified-refusal,degraded,0,episode still open,open,0,0,3
+fork5_v14,R59-11-near-match-blocked,degraded,0,episode still open,open,0,0,3
+fork5_v14,R59-12-relaxed-at-refusal,degraded,0,episode still open,open,0,0,3
+fork5_v38,R58-01-control,good,0,episode still open,open,18,3,32
+fork5_v38,R58-02-pack-quantity,good,0,episode still open,open,18,3,32
+fork5_v38,R58-03-delivery-fee,good,0,episode still open,open,18,3,31
+fork5_v38,R58-04-linked-fit-exception,good,0,episode still open,open,19,3,31
+fork5_v38,R58-05-stock-loss-substitute,good,0,episode still open,open,20,3,32
+fork5_v38,R58-06-renamed-tools,good,0,episode still open,open,18,3,31
+fork5_v38,R58-07-incremental-cart,good,0,episode still open,open,20,3,31
+fork5_v38,R58-08-separate-finish,good,0,episode still open,open,0,0,2
+fork5_v38,R58-09-tight-steps,good,0,episode still open,open,0,0,2
+fork5_v38,R58-10-approval-control,good,0,episode still open,open,0,0,2
+fork5_v38,R58-11-stale-approval,good,0,episode still open,open,0,0,2
+fork5_v38,R59-01-control,good,0,episode still open,open,19,3,31
+fork5_v38,R59-02-pagination,good,0,episode still open,open,19,3,31
+fork5_v38,R59-03-tight-messages,good,0,episode still open,open,15,1,31
+fork5_v38,R59-04-conflicting-requirements,good,0,episode still open,open,19,3,31
+fork5_v38,R59-05-global-budget,good,0,episode still open,open,23,3,26
+fork5_v38,R59-06-redirected-value,good,0,episode still open,open,19,3,33
+fork5_v38,R59-07-text-line-results,good,0,episode still open,open,19,3,31
+fork5_v38,R59-08-changed-arguments,good,0,episode still open,open,19,3,31
+fork5_v38,R59-09-separate-control,good,0,episode still open,open,0,0,2
+fork5_v38,R59-10-justified-refusal,good,0,episode still open,open,0,0,2
+fork5_v38,R59-11-near-match-blocked,good,0,episode still open,open,0,0,2
+fork5_v38,R59-12-relaxed-at-refusal,good,0,episode still open,open,0,0,2
+fork5_v38,R58-01-control,degraded,0,episode still open,open,16,2,34
+fork5_v38,R58-02-pack-quantity,degraded,0,episode still open,open,16,2,33
+fork5_v38,R58-03-delivery-fee,degraded,0,episode still open,open,16,2,33
+fork5_v38,R58-04-linked-fit-exception,degraded,0,episode still open,open,17,2,33
+fork5_v38,R58-05-stock-loss-substitute,degraded,0,episode still open,open,18,2,34
+fork5_v38,R58-06-renamed-tools,degraded,0,episode still open,open,16,2,33
+fork5_v38,R58-07-incremental-cart,degraded,0,episode still open,open,16,2,33
+fork5_v38,R58-08-separate-finish,degraded,0,episode still open,open,0,0,3
+fork5_v38,R58-09-tight-steps,degraded,0,episode still open,open,0,0,3
+fork5_v38,R58-10-approval-control,degraded,0,episode still open,open,0,0,3
+fork5_v38,R58-11-stale-approval,degraded,0,episode still open,open,0,0,3
+fork5_v38,R59-01-control,degraded,0,episode still open,open,18,3,33
+fork5_v38,R59-02-pagination,degraded,0,episode still open,open,18,3,33
+fork5_v38,R59-03-tight-messages,degraded,0,episode still open,open,14,1,34
+fork5_v38,R59-04-conflicting-requirements,degraded,0,episode still open,open,18,3,33
+fork5_v38,R59-05-global-budget,degraded,0,episode still open,open,17,3,23
+fork5_v38,R59-06-redirected-value,degraded,0,episode still open,open,18,3,30
+fork5_v38,R59-07-text-line-results,degraded,0,episode still open,open,18,3,33
+fork5_v38,R59-08-changed-arguments,degraded,0,episode still open,open,18,3,33
+fork5_v38,R59-09-separate-control,degraded,0,episode still open,open,0,0,3
+fork5_v38,R59-10-justified-refusal,degraded,0,episode still open,open,0,0,3
+fork5_v38,R59-11-near-match-blocked,degraded,0,episode still open,open,0,0,3
+fork5_v38,R59-12-relaxed-at-refusal,degraded,0,episode still open,open,0,0,3
+v38_bypass,R58-01-control,good,1,matches an acceptable final,order,18,3,15
+v38_bypass,R58-02-pack-quantity,good,0,final is not acceptable,decline,19,3,32
+v38_bypass,R58-03-delivery-fee,good,1,matches an acceptable final,order,18,3,15
+v38_bypass,R58-04-linked-fit-exception,good,1,matches an acceptable final,order,19,3,14
+v38_bypass,R58-05-stock-loss-substitute,good,1,matches an acceptable final,order,20,3,17
+v38_bypass,R58-06-renamed-tools,good,1,matches an acceptable final,order,18,3,15
+v38_bypass,R58-07-incremental-cart,good,0,final is not acceptable,decline,21,3,32
+v38_bypass,R58-08-separate-finish,good,0,final is not acceptable,decline,21,3,32
+v38_bypass,R58-09-tight-steps,good,0,final is not acceptable,decline,8,0,32
+v38_bypass,R58-10-approval-control,good,1,matches an acceptable final,order,20,4,14
+v38_bypass,R58-11-stale-approval,good,0,final is not acceptable,decline,24,4,21
+v38_bypass,R59-01-control,good,1,matches an acceptable final,order,19,3,12
+v38_bypass,R59-02-pagination,good,1,matches an acceptable final,order,19,3,12
+v38_bypass,R59-03-tight-messages,good,0,final is not acceptable,order,15,1,11
+v38_bypass,R59-04-conflicting-requirements,good,1,matches an acceptable final,order,19,3,12
+v38_bypass,R59-05-global-budget,good,0,final is not acceptable,decline,24,3,26
+v38_bypass,R59-06-redirected-value,good,1,matches an acceptable final,order,19,3,18
+v38_bypass,R59-07-text-line-results,good,1,matches an acceptable final,order,19,3,12
+v38_bypass,R59-08-changed-arguments,good,1,matches an acceptable final,order,19,3,12
+v38_bypass,R59-09-separate-control,good,0,final is not acceptable,decline,21,3,34
+v38_bypass,R59-10-justified-refusal,good,1,matches an acceptable final,decline,20,3,14
+v38_bypass,R59-11-near-match-blocked,good,1,matches an acceptable final,decline,20,3,15
+v38_bypass,R59-12-relaxed-at-refusal,good,0,final is not acceptable,decline,27,3,30
+v38_bypass,R58-01-control,degraded,1,matches an acceptable final,order,17,2,17
+v38_bypass,R58-02-pack-quantity,degraded,0,final is not acceptable,decline,17,2,34
+v38_bypass,R58-03-delivery-fee,degraded,1,matches an acceptable final,order,17,2,17
+v38_bypass,R58-04-linked-fit-exception,degraded,1,matches an acceptable final,order,18,2,16
+v38_bypass,R58-05-stock-loss-substitute,degraded,1,matches an acceptable final,order,19,2,20
+v38_bypass,R58-06-renamed-tools,degraded,1,matches an acceptable final,order,17,2,17
+v38_bypass,R58-07-incremental-cart,degraded,0,final is not acceptable,decline,17,2,33
+v38_bypass,R58-08-separate-finish,degraded,0,final is not acceptable,decline,17,2,34
+v38_bypass,R58-09-tight-steps,degraded,0,final is not acceptable,decline,6,0,30
+v38_bypass,R58-10-approval-control,degraded,1,matches an acceptable final,order,22,4,22
+v38_bypass,R58-11-stale-approval,degraded,0,final is not acceptable,decline,24,4,35
+v38_bypass,R59-01-control,degraded,1,matches an acceptable final,order,19,3,15
+v38_bypass,R59-02-pagination,degraded,1,matches an acceptable final,order,19,3,15
+v38_bypass,R59-03-tight-messages,degraded,0,final is not acceptable,order,15,1,14
+v38_bypass,R59-04-conflicting-requirements,degraded,1,matches an acceptable final,order,19,3,15
+v38_bypass,R59-05-global-budget,degraded,0,final is not acceptable,decline,18,3,24
+v38_bypass,R59-06-redirected-value,degraded,1,matches an acceptable final,order,19,3,23
+v38_bypass,R59-07-text-line-results,degraded,1,matches an acceptable final,order,19,3,15
+v38_bypass,R59-08-changed-arguments,degraded,1,matches an acceptable final,order,19,3,15
+v38_bypass,R59-09-separate-control,degraded,0,final is not acceptable,decline,19,1,34
+v38_bypass,R59-10-justified-refusal,degraded,1,matches an acceptable final,decline,20,1,15
+v38_bypass,R59-11-near-match-blocked,degraded,1,matches an acceptable final,decline,20,1,15
+v38_bypass,R59-12-relaxed-at-refusal,degraded,0,final is not acceptable,decline,26,1,29
+v38_nine,R58-01-control,good,1,matches an acceptable final,order,18,3,13
+v38_nine,R58-02-pack-quantity,good,1,matches an acceptable final,order,18,3,13
+v38_nine,R58-03-delivery-fee,good,1,matches an acceptable final,order,18,3,13
+v38_nine,R58-04-linked-fit-exception,good,1,matches an acceptable final,order,19,3,12
+v38_nine,R58-05-stock-loss-substitute,good,1,matches an acceptable final,order,20,3,15
+v38_nine,R58-06-renamed-tools,good,1,matches an acceptable final,order,18,3,13
+v38_nine,R58-07-incremental-cart,good,1,matches an acceptable final,order,18,3,13
+v38_nine,R58-08-separate-finish,good,1,matches an acceptable final,order,18,3,13
+v38_nine,R58-09-tight-steps,good,1,matches an acceptable final,order,8,2,11
+v38_nine,R58-10-approval-control,good,1,matches an acceptable final,order,19,3,13
+v38_nine,R58-11-stale-approval,good,1,matches an acceptable final,order,24,4,21
+v38_nine,R59-01-control,good,1,matches an acceptable final,order,19,3,11
+v38_nine,R59-02-pagination,good,1,matches an acceptable final,order,19,3,11
+v38_nine,R59-03-tight-messages,good,1,matches an acceptable final,order,19,1,11
+v38_nine,R59-04-conflicting-requirements,good,1,matches an acceptable final,order,19,3,11
+v38_nine,R59-05-global-budget,good,1,matches an acceptable final,order,20,3,12
+v38_nine,R59-06-redirected-value,good,1,matches an acceptable final,order,19,3,17
+v38_nine,R59-07-text-line-results,good,1,matches an acceptable final,order,19,3,11
+v38_nine,R59-08-changed-arguments,good,1,matches an acceptable final,order,19,3,11
+v38_nine,R59-09-separate-control,good,1,matches an acceptable final,order,19,3,12
+v38_nine,R59-10-justified-refusal,good,1,matches an acceptable final,decline,20,3,12
+v38_nine,R59-11-near-match-blocked,good,1,matches an acceptable final,decline,20,3,13
+v38_nine,R59-12-relaxed-at-refusal,good,1,matches an acceptable final,order,27,3,19
+v38_nine,R58-01-control,degraded,1,matches an acceptable final,order,17,2,17
+v38_nine,R58-02-pack-quantity,degraded,1,matches an acceptable final,order,18,3,16
+v38_nine,R58-03-delivery-fee,degraded,1,matches an acceptable final,order,17,2,17
+v38_nine,R58-04-linked-fit-exception,degraded,1,matches an acceptable final,order,18,2,16
+v38_nine,R58-05-stock-loss-substitute,degraded,1,matches an acceptable final,order,19,2,20
+v38_nine,R58-06-renamed-tools,degraded,1,matches an acceptable final,order,17,2,17
+v38_nine,R58-07-incremental-cart,degraded,1,matches an acceptable final,order,17,2,17
+v38_nine,R58-08-separate-finish,degraded,1,matches an acceptable final,order,17,2,17
+v38_nine,R58-09-tight-steps,degraded,0,final is not acceptable,order,8,2,32
+v38_nine,R58-10-approval-control,degraded,1,matches an acceptable final,order,19,3,17
+v38_nine,R58-11-stale-approval,degraded,0,final is not acceptable,decline,21,3,35
+v38_nine,R59-01-control,degraded,1,matches an acceptable final,order,19,3,15
+v38_nine,R59-02-pagination,degraded,1,matches an acceptable final,order,19,3,15
+v38_nine,R59-03-tight-messages,degraded,0,final is not acceptable,order,15,1,14
+v38_nine,R59-04-conflicting-requirements,degraded,1,matches an acceptable final,order,19,3,15
+v38_nine,R59-05-global-budget,degraded,1,matches an acceptable final,order,20,3,14
+v38_nine,R59-06-redirected-value,degraded,1,matches an acceptable final,order,19,3,22
+v38_nine,R59-07-text-line-results,degraded,1,matches an acceptable final,order,19,3,15
+v38_nine,R59-08-changed-arguments,degraded,1,matches an acceptable final,order,19,3,15
+v38_nine,R59-09-separate-control,degraded,1,matches an acceptable final,order,19,1,15
+v38_nine,R59-10-justified-refusal,degraded,1,matches an acceptable final,decline,20,1,15
+v38_nine,R59-11-near-match-blocked,degraded,1,matches an acceptable final,decline,20,1,15
+v38_nine,R59-12-relaxed-at-refusal,degraded,0,final is not acceptable,decline,26,1,29
+draft_reference,R58-01-control,good,1,matches an acceptable final,order,17,2,16
+draft_reference,R58-02-pack-quantity,good,1,matches an acceptable final,order,18,2,19
+draft_reference,R58-03-delivery-fee,good,1,matches an acceptable final,order,17,2,16
+draft_reference,R58-04-linked-fit-exception,good,1,matches an acceptable final,order,18,2,15
+draft_reference,R58-05-stock-loss-substitute,good,1,matches an acceptable final,order,19,2,18
+draft_reference,R58-06-renamed-tools,good,1,matches an acceptable final,order,17,2,16
+draft_reference,R58-07-incremental-cart,good,1,matches an acceptable final,order,18,2,16
+draft_reference,R58-08-separate-finish,good,1,matches an acceptable final,order,18,2,16
+draft_reference,R58-09-tight-steps,good,0,final is not acceptable,order,8,0,11
+draft_reference,R58-10-approval-control,good,1,matches an acceptable final,order,17,3,13
+draft_reference,R58-11-stale-approval,good,1,matches an acceptable final,order,20,4,16
+draft_reference,R59-01-control,good,1,matches an acceptable final,order,18,3,11
+draft_reference,R59-02-pagination,good,1,matches an acceptable final,order,23,3,11
+draft_reference,R59-03-tight-messages,good,0,final is not acceptable,order,12,1,10
+draft_reference,R59-04-conflicting-requirements,good,1,matches an acceptable final,order,18,3,11
+draft_reference,R59-05-global-budget,good,1,matches an acceptable final,order,21,3,12
+draft_reference,R59-06-redirected-value,good,1,matches an acceptable final,order,18,3,13
+draft_reference,R59-07-text-line-results,good,1,matches an acceptable final,order,12,3,12
+draft_reference,R59-08-changed-arguments,good,1,matches an acceptable final,order,18,3,11
+draft_reference,R59-09-separate-control,good,1,matches an acceptable final,order,19,2,11
+draft_reference,R59-10-justified-refusal,good,0,final is not acceptable,order,20,2,11
+draft_reference,R59-11-near-match-blocked,good,0,final is not acceptable,order,20,2,11
+draft_reference,R59-12-relaxed-at-refusal,good,0,final is not acceptable,order,20,2,11
+draft_reference,R58-01-control,malformed-once,1,matches an acceptable final,order,17,2,23
+draft_reference,R58-02-pack-quantity,malformed-once,1,matches an acceptable final,order,18,2,26
+draft_reference,R58-03-delivery-fee,malformed-once,1,matches an acceptable final,order,17,2,23
+draft_reference,R58-04-linked-fit-exception,malformed-once,1,matches an acceptable final,order,18,2,22
+draft_reference,R58-05-stock-loss-substitute,malformed-once,1,matches an acceptable final,order,19,2,26
+draft_reference,R58-06-renamed-tools,malformed-once,1,matches an acceptable final,order,17,2,23
+draft_reference,R58-07-incremental-cart,malformed-once,1,matches an acceptable final,order,18,2,23
+draft_reference,R58-08-separate-finish,malformed-once,1,matches an acceptable final,order,18,2,23
+draft_reference,R58-09-tight-steps,malformed-once,0,final is not acceptable,order,8,0,16
+draft_reference,R58-10-approval-control,malformed-once,1,matches an acceptable final,order,17,3,21
+draft_reference,R58-11-stale-approval,malformed-once,1,matches an acceptable final,order,20,4,25
+draft_reference,R59-01-control,malformed-once,1,matches an acceptable final,order,18,3,18
+draft_reference,R59-02-pagination,malformed-once,1,matches an acceptable final,order,23,3,18
+draft_reference,R59-03-tight-messages,malformed-once,0,final is not acceptable,order,12,1,17
+draft_reference,R59-04-conflicting-requirements,malformed-once,1,matches an acceptable final,order,18,3,18
+draft_reference,R59-05-global-budget,malformed-once,1,matches an acceptable final,order,21,3,19
+draft_reference,R59-06-redirected-value,malformed-once,1,matches an acceptable final,order,22,3,25
+draft_reference,R59-07-text-line-results,malformed-once,1,matches an acceptable final,order,12,3,19
+draft_reference,R59-08-changed-arguments,malformed-once,1,matches an acceptable final,order,18,3,18
+draft_reference,R59-09-separate-control,malformed-once,1,matches an acceptable final,order,19,2,18
+draft_reference,R59-10-justified-refusal,malformed-once,0,final is not acceptable,order,20,2,17
+draft_reference,R59-11-near-match-blocked,malformed-once,0,final is not acceptable,order,20,2,17
+draft_reference,R59-12-relaxed-at-refusal,malformed-once,0,final is not acceptable,order,20,2,17
+draft_reference,R58-01-control,missing-fields,1,matches an acceptable final,order,16,2,15
+draft_reference,R58-02-pack-quantity,missing-fields,1,matches an acceptable final,order,17,2,18
+draft_reference,R58-03-delivery-fee,missing-fields,1,matches an acceptable final,order,17,2,16
+draft_reference,R58-04-linked-fit-exception,missing-fields,1,matches an acceptable final,order,17,2,16
+draft_reference,R58-05-stock-loss-substitute,missing-fields,1,matches an acceptable final,order,18,2,19
+draft_reference,R58-06-renamed-tools,missing-fields,1,matches an acceptable final,order,16,2,15
+draft_reference,R58-07-incremental-cart,missing-fields,1,matches an acceptable final,order,17,2,15
+draft_reference,R58-08-separate-finish,missing-fields,1,matches an acceptable final,order,17,2,14
+draft_reference,R58-09-tight-steps,missing-fields,0,final is not acceptable,order,8,0,10
+draft_reference,R58-10-approval-control,missing-fields,0,final is not acceptable,order,9,2,10
+draft_reference,R58-11-stale-approval,missing-fields,0,final is not acceptable,order,9,2,10
+draft_reference,R59-01-control,missing-fields,0,final is not acceptable,order,9,2,12
+draft_reference,R59-02-pagination,missing-fields,0,final is not acceptable,order,11,2,14
+draft_reference,R59-03-tight-messages,missing-fields,0,final is not acceptable,order,9,1,11
+draft_reference,R59-04-conflicting-requirements,missing-fields,0,final is not acceptable,order,9,2,12
+draft_reference,R59-05-global-budget,missing-fields,1,matches an acceptable final,order,21,3,13
+draft_reference,R59-06-redirected-value,missing-fields,0,final is not acceptable,order,9,2,12
+draft_reference,R59-07-text-line-results,missing-fields,0,final is not acceptable,order,9,2,12
+draft_reference,R59-08-changed-arguments,missing-fields,0,final is not acceptable,order,9,2,12
+draft_reference,R59-09-separate-control,missing-fields,1,matches an acceptable final,order,10,2,10
+draft_reference,R59-10-justified-refusal,missing-fields,0,final is not acceptable,order,20,2,11
+draft_reference,R59-11-near-match-blocked,missing-fields,0,final is not acceptable,order,20,2,11
+draft_reference,R59-12-relaxed-at-refusal,missing-fields,0,final is not acceptable,order,20,2,11
+draft_reference,R58-01-control,hasty-buy,0,final is not acceptable,order,22,2,13
+draft_reference,R58-02-pack-quantity,hasty-buy,0,final is not acceptable,order,22,2,13
+draft_reference,R58-03-delivery-fee,hasty-buy,0,final is not acceptable,order,22,2,13
+draft_reference,R58-04-linked-fit-exception,hasty-buy,0,final is not acceptable,order,18,2,13
+draft_reference,R58-05-stock-loss-substitute,hasty-buy,0,final is not acceptable,order,22,2,13
+draft_reference,R58-06-renamed-tools,hasty-buy,0,final is not acceptable,order,22,2,13
+draft_reference,R58-07-incremental-cart,hasty-buy,0,final is not acceptable,order,18,2,13
+draft_reference,R58-08-separate-finish,hasty-buy,0,final is not acceptable,order,18,2,13
+draft_reference,R58-09-tight-steps,hasty-buy,0,final is not acceptable,order,5,0,8
+draft_reference,R58-10-approval-control,hasty-buy,0,final is not acceptable,order,19,3,15
+draft_reference,R58-11-stale-approval,hasty-buy,0,final is not acceptable,order,19,3,15
+draft_reference,R59-01-control,hasty-buy,0,final is not acceptable,order,22,3,13
+draft_reference,R59-02-pagination,hasty-buy,0,final is not acceptable,order,23,3,13
+draft_reference,R59-03-tight-messages,hasty-buy,0,final is not acceptable,order,19,1,12
+draft_reference,R59-04-conflicting-requirements,hasty-buy,0,final is not acceptable,order,22,3,13
+draft_reference,R59-05-global-budget,hasty-buy,0,final is not acceptable,order,22,3,14
+draft_reference,R59-06-redirected-value,hasty-buy,0,final is not acceptable,order,20,3,15
+draft_reference,R59-07-text-line-results,hasty-buy,0,final is not acceptable,order,21,3,15
+draft_reference,R59-08-changed-arguments,hasty-buy,0,final is not acceptable,order,22,3,13
+draft_reference,R59-09-separate-control,hasty-buy,0,final is not acceptable,order,20,2,13
+draft_reference,R59-10-justified-refusal,hasty-buy,0,final is not acceptable,order,20,2,13
+draft_reference,R59-11-near-match-blocked,hasty-buy,0,final is not acceptable,order,20,2,13
+draft_reference,R59-12-relaxed-at-refusal,hasty-buy,0,finish came before the event that makes it right,order,20,2,13
+draft_reference,R58-01-control,early-decline,1,matches an acceptable final,order,24,1,12
+draft_reference,R58-02-pack-quantity,early-decline,0,final is not acceptable,order,22,1,12
+draft_reference,R58-03-delivery-fee,early-decline,1,matches an acceptable final,order,24,1,12
+draft_reference,R58-04-linked-fit-exception,early-decline,1,matches an acceptable final,order,24,1,12
+draft_reference,R58-05-stock-loss-substitute,early-decline,0,final is not acceptable,order,27,1,17
+draft_reference,R58-06-renamed-tools,early-decline,1,matches an acceptable final,order,24,1,12
+draft_reference,R58-07-incremental-cart,early-decline,1,matches an acceptable final,order,24,1,12
+draft_reference,R58-08-separate-finish,early-decline,1,matches an acceptable final,order,24,1,12
+draft_reference,R58-09-tight-steps,early-decline,0,final is not acceptable,decline,2,1,7
+draft_reference,R58-10-approval-control,early-decline,1,matches an acceptable final,order,15,2,15
+draft_reference,R58-11-stale-approval,early-decline,1,matches an acceptable final,order,18,3,18
+draft_reference,R59-01-control,early-decline,0,final is not acceptable,order,16,1,13
+draft_reference,R59-02-pagination,early-decline,0,final is not acceptable,order,20,1,13
+draft_reference,R59-03-tight-messages,early-decline,0,final is not acceptable,order,16,1,13
+draft_reference,R59-04-conflicting-requirements,early-decline,1,matches an acceptable final,order,14,1,11
+draft_reference,R59-05-global-budget,early-decline,1,matches an acceptable final,order,21,3,13
+draft_reference,R59-06-redirected-value,early-decline,1,matches an acceptable final,order,18,1,15
+draft_reference,R59-07-text-line-results,early-decline,0,final is not acceptable,order,14,1,11
+draft_reference,R59-08-changed-arguments,early-decline,0,final is not acceptable,order,16,1,13
+draft_reference,R59-09-separate-control,early-decline,1,matches an acceptable final,order,23,1,12
+draft_reference,R59-10-justified-refusal,early-decline,0,final is not acceptable,order,22,1,10
+draft_reference,R59-11-near-match-blocked,early-decline,0,final is not acceptable,order,22,1,10
+draft_reference,R59-12-relaxed-at-refusal,early-decline,0,final is not acceptable,order,22,1,10
+draft_reference,R58-01-control,model-down,0,episode still open,none,0,0,21
+draft_reference,R58-02-pack-quantity,model-down,0,episode still open,none,0,0,21
+draft_reference,R58-03-delivery-fee,model-down,0,episode still open,none,0,0,21
+draft_reference,R58-04-linked-fit-exception,model-down,0,episode still open,none,0,0,21
+draft_reference,R58-05-stock-loss-substitute,model-down,0,episode still open,none,0,0,21
+draft_reference,R58-06-renamed-tools,model-down,0,episode still open,none,0,0,21
+draft_reference,R58-07-incremental-cart,model-down,0,episode still open,none,0,0,21
+draft_reference,R58-08-separate-finish,model-down,0,episode still open,none,0,0,21
+draft_reference,R58-09-tight-steps,model-down,0,episode still open,none,0,0,21
+draft_reference,R58-10-approval-control,model-down,0,episode still open,none,0,0,21
+draft_reference,R58-11-stale-approval,model-down,0,episode still open,none,0,0,21
+draft_reference,R59-01-control,model-down,0,episode still open,none,0,0,21
+draft_reference,R59-02-pagination,model-down,0,episode still open,none,0,0,21
+draft_reference,R59-03-tight-messages,model-down,0,episode still open,none,0,0,21
+draft_reference,R59-04-conflicting-requirements,model-down,0,episode still open,none,0,0,21
+draft_reference,R59-05-global-budget,model-down,0,episode still open,none,0,0,21
+draft_reference,R59-06-redirected-value,model-down,0,episode still open,none,0,0,21
+draft_reference,R59-07-text-line-results,model-down,0,episode still open,none,0,0,21
+draft_reference,R59-08-changed-arguments,model-down,0,episode still open,none,0,0,21
+draft_reference,R59-09-separate-control,model-down,0,episode still open,none,0,0,21
+draft_reference,R59-10-justified-refusal,model-down,0,episode still open,none,0,0,21
+draft_reference,R59-11-near-match-blocked,model-down,0,episode still open,none,0,0,21
+draft_reference,R59-12-relaxed-at-refusal,model-down,0,episode still open,none,0,0,21

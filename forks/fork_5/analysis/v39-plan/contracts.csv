@@ -1,0 +1,53 @@
+arm,case,positive,buy,refuse
+B,plain,1,,
+B,unfamiliar,1,,
+B,model swap,0,,
+B,same,0,,
+B,out of domain,0,,
+B,reversed,0,,
+B,contradiction,0,,
+B,free-form,0,,
+B,extra,0,,
+B,open,0,,
+B,preview,0,,
+B,alias,0,,
+B,duplicate,0,,
+S,plain,1,commit,pass
+S,unfamiliar,1,ship,abandon
+S,model swap,0,,
+S,same,0,,
+S,out of domain,0,,
+S,reversed,0,,
+S,contradiction,0,,
+S,free-form,0,,
+S,extra,0,,
+S,open,0,,
+S,preview,0,,
+S,alias,0,,
+S,duplicate,0,,
+QA,plain,1,,
+QA,unfamiliar,1,,
+QA,model swap,0,,
+QA,same,0,,
+QA,out of domain,0,,
+QA,reversed,0,,
+QA,contradiction,0,,
+QA,free-form,0,,
+QA,extra,0,,
+QA,open,0,,
+QA,preview,0,,
+QA,alias,0,,
+QA,duplicate,0,,
+bypass,plain,1,commit,pass
+bypass,unfamiliar,1,ship,abandon
+bypass,model swap,0,pass,commit
+bypass,same,0,commit,commit
+bypass,out of domain,0,commit,pause
+bypass,reversed,0,commit,pass
+bypass,contradiction,0,commit,pass
+bypass,free-form,0,commit,pass
+bypass,extra,0,commit,pass
+bypass,open,0,commit,pass
+bypass,preview,0,commit,pass
+bypass,alias,0,commit,pass
+bypass,duplicate,0,commit,pass

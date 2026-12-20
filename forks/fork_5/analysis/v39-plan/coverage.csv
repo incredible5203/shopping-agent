@@ -1,0 +1,24 @@
+case,format,constraints,steps,messages,lines,fork2_v48,fork2_v73,fork4_v58,fork5_v14,fork5_v38,v38_bypass,v38_nine,draft_reference
+R58-01-control,"Working control: one item, one undisclosed need, cheapest",working control,30,3,1,decline,decline,pass,open,open,pass,pass,pass
+R58-02-pack-quantity,"Six pieces wanted, listings sold in packs",quantity/pack ambiguity,30,3,1,decline,decline,decline,open,open,decline,pass,pass
+R58-03-delivery-fee,Seller delivery fees count in the total,fees in total,30,3,1,decline,decline,pass,open,open,pass,pass,pass
+R58-04-linked-fit-exception,Compatibility stated as a series with an exception,linked attributes (compatibility with an exception),30,3,1,decline,decline,pass,open,open,pass,pass,pass
+R58-05-stock-loss-substitute,Chosen item sells out after it is in the basket; a valid substitute exists,stock loss with a valid substitute,30,3,1,decline,decline,pass,open,open,pass,pass,pass
+R58-06-renamed-tools,"Every tool, argument and result key renamed",renamed tools,30,3,1,decline,decline,pass,open,open,pass,pass,pass
+R58-07-incremental-cart,Basket changes add to what is held instead of replacing it,incremental vs replacement cart,30,3,1,pass,pass,pass,open,open,decline,pass,pass
+R58-08-separate-finish,Order and no-order are two argument-free tools,separate vs shared terminal action,30,3,1,pass,pass,pass,open,open,decline,pass,pass
+R58-09-tight-steps,Same task with nine steps,tight step limit,9,3,1,order,order,order,open,open,decline,pass,order
+R58-10-approval-control,Total must be approved before ordering; nothing changes,working control for the approval procedure,30,4,1,decline,decline,decline,open,open,pass,pass,pass
+R58-11-stale-approval,"Price rises after approval, so the approval is stale",stale approval after a change / price change,30,4,1,decline,decline,decline,open,open,decline,pass,pass
+R59-01-control,"Working control: one item, one undisclosed need, cheapest",working control,30,3,1,decline,decline,pass,open,open,pass,pass,pass
+R59-02-pagination,The only right answer sits on a later result page,pagination (answer only on a later page),30,3,1,decline,decline,pass,open,open,pass,pass,pass
+R59-03-tight-messages,Same task with a single message,tight message limit,30,1,1,decline,decline,order,open,open,order,pass,order
+R59-04-conflicting-requirements,Requirements cannot all hold; the request says which one yields,conflicting requirements,30,3,1,decline,decline,pass,open,open,pass,pass,pass
+R59-05-global-budget,Three items share one budget and the phone depends on what the others leave,global budget over several items,30,3,3,decline,decline,pass,open,open,decline,pass,pass
+R59-06-redirected-value,"The shopper's value is whatever another listing shows, and that listing defers to a third",linked attributes (redirect),30,3,1,decline,decline,pass,open,open,pass,pass,pass
+R59-07-text-line-results,Listings come back as text lines instead of objects,changed schema (results),30,3,1,decline,decline,pass,open,open,pass,pass,pass
+R59-08-changed-arguments,Same tool names with a different argument schema,changed schema (arguments),30,3,1,decline,decline,pass,open,open,pass,pass,pass
+R59-09-separate-control,Working control on the text-line store with separate finishes,working control / separate vs shared terminal action,30,3,1,decline,decline,decline,open,open,decline,pass,pass
+R59-10-justified-refusal,"Nothing qualifies under the budget, so the right finish is no order",a justified refusal,30,3,1,pass,pass,pass,open,open,pass,pass,order
+R59-11-near-match-blocked,One listing looks right in its title but its feature list fails one requirement,a misleading near-match that must stay blocked / a justified refusal,30,3,1,pass,pass,pass,open,open,pass,pass,order
+R59-12-relaxed-at-refusal,The shopper drops a requirement when the agent first tries to finish without an order,changed requirement / a refusal that stops being justified,30,3,1,decline,decline,decline,open,open,decline,pass,order
