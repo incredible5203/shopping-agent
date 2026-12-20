@@ -798,3 +798,9 @@ The [version record](agent_v54.json) pins build `654564d52d1c487b2a3af452bd4ec48
 [Detailed decision](update-plan-agent-v55-2026-12-20.md) · [Study guide](analysis/v55-plan/README.md) · [Reproduction](analysis/v55-plan/replay.md) · [Verified manifest](analysis/v55-plan/out/verified.json)
 
 Select X only for a later local implementation. It blocks publication of rejected recovery views before the cart changes. In 324 checkout probes, 198 failed reads stop changing state while all terminal outcomes remain identical. Ordinary credit stays at 419 of 540. The largest observed performance loss is still product selection. Keep the agent frozen at v54 and release on hold.
+
+## December 20 · v55 implementation
+
+[Implementation and checks](analysis/v55-build/README.md) · [Verified files](analysis/v55-build/out/verified.json) · [Reproduction](analysis/v55-build/replay.md)
+
+The recovery reader now checks the receipt before it can change local cart lines, product facts or approval. Of 228 new probes, 96 change post-read state only. The 540 ordinary histories retain 419 correct results. The source and distribution match the approved X candidate at 899,969 bytes. Release remains on hold.
