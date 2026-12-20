@@ -10,6 +10,10 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** The [submitted v81 review](analysis/v82-plan/review-agent-v81-Codex.md) traces payment, cancellation, product and recovery failures.
+The [v82 decision](update-plan-agent-v82-Codex-2026-12-20.md) selects eight changes after [comparisons](analysis/v82-plan/README.md) with the submitted agent, including tests of equivalent replies and customer-defined cart instructions.
+The working, distribution and versioned files remain at v81.
+
 **December 20, 2026.** ORO accepted [v81](agent_v81.py) as `train` on `emerald/hot2` according to the operator’s [receipt](../../notes/submissions/fork2-v81-emerald-hot2-2026-12-20/README.md).
 
 **December 20, 2026.** [Frozen v81](freeze-agent-v81-Codex-2026-12-20.md) applies waiting instructions and price limits to multiple quantities.
