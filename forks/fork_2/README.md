@@ -10,6 +10,9 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** The [v77 failure review](analysis/v78-plan/review-agent-v77-Codex.md) separates cart edits after cancellation from payments after a delivery question.
+The [v78 decision](update-plan-agent-v78-Codex-2026-12-20.md) selects the [tested changes](analysis/v78-plan/README.md) that preserve later genuine approvals. v77 remains installed and frozen for offline evaluation.
+
 **December 20, 2026.** [Frozen v77](freeze-agent-v77-Codex-2026-12-20.md) distinguishes an answer from permission to pay.
 The artifact is for offline evaluation. No paid run or submission.
 
