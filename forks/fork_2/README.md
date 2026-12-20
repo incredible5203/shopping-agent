@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** The [v71 build](build-log-agent-v71-Codex.md)
+preserves cancellation and payment restrictions across delivery questions,
+checks new price limits, and separates shop replies from buyer approval.
+The [new studies](analysis/v71-build/README.md) gain 82 decisions in 300
+mosaic visits and 244 in 720 easel orders with no lost successes. The
+remaining unsafe actions block release.
+
 **December 20, 2026.** The [v70 review](analysis/v71-plan/review-agent-v70-Codex.md)
 and [v71 plan](update-plan-agent-v71-Codex-2026-12-20.md) trace lost limits,
 cart stops, conflicting approvals and changes to a quoted offer.
