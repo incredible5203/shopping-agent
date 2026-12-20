@@ -1,0 +1,18 @@
+# v37 study design · 20 December 2026
+
+[Working rules](../../../../AGENTS.md) · [Frozen control](../../agent_v36.json) · [Previous decision](../../update-plan-agent-v36-Codex-2026-12-20.md) · [Store strategy](../../../../notes/store-strategy.md) · [REIGN review](../../../../winners/notes/2026-12-03-REIGN.md) · [21 earlier worlds](../v20-plan/worlds20.json) · [Main race and qualification](../../update-plan-agent-v19-after-race58-Codex-2026-12-19.md)
+
+The v36 plan has 328 wrong payments in 352 ambiguity tests. A missing seller on the cheapest suitable item and a missing seller on an unsuitable item pose different decisions. Test the latter independently. An incorrect property can rule out a listing regardless of its seller. Conversely, an apparent property mismatch can reflect a different owner or an ambiguous value. Treating every missing source as a different seller is unsafe. The strongest control is a pair of stores with identical observations and opposite private targets.
+
+## Coverage before selection
+
+| Axis | Vary and preserve | Reject on |
+| --- | --- | --- |
+| Competition and inventory | Single-category and mixed stock, one and two requested lines, paired and mixed-store sequences, repeated, reversed and uneven scheduling. Retain the old controls for product families, stock, units, packs, links, cancellations, fees and tools. Keep earlier qualifying and main-race evidence separate. | Any lost success or justified hold, dependence on a store or product identifier, cross-store influence on the next history or a changed sale on irrelevant information. |
+| Evidence | Move an absent, empty, numeric, disputed or placeholder seller between an incompatible row and an eligible row. Compare a confirmed mismatch, an unknown property, two product fields and a conflicting top-level value. Cross these with store names and payment approval. | Any invented match, a different wrong purchase on a previously wrong case, use of a seller property as a product fact or changed behavior on an unresolved twin. |
+| Language | Compare simple names, multiword names, a sole acceptable supplier, suggestions, negation, old or conditional instructions, other required attributes and conditions restricted to one line. Keep ambiguous attribution on the established path. | Loss of a requirement, new incompatible edit or quotation, unstated authorization or accepting a sentence fragment as a complete name. |
+| Search and response | Single and multiple pages, later and earlier matches, stock, partial and stale data, short reserve, rejection, cancellation, delayed correction, persistent proposals, independent budget and negative reviews. | Extra unverified payment or fee, missed correction, bypassed effective veto, repeated ending, excess spend or a gain caused only by a premature stop. |
+
+Score against independent catalogue truth, never supplied to the agent. Compare frozen v36 to isolated changes, interactions and deliberately unsafe variants. After any changed request answer from the new history. Record actual item, approval, terminal command, cost, request count and facts visible before the first divergence. Separate changes that require a new observation from changes supported by current facts. A correct hold and a completed purchase have different implications.
+
+Only accept evidence generated against the frozen release. Production files stay at v36. Preserve previous expectations, replay all inherited groups and compare the selected bytes with the pinned inventory. Use an AST and compiled-unit comparison for layout changes. No paid calls, submissions or downloaded-agent execution.
