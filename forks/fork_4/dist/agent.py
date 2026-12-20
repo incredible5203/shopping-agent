@@ -1940,8 +1940,7 @@ class Runtime:
     return (d.get('replayed') is False and d.get('finished') is False
     and set(d)=={'step','observation','finished','replayed'} and type(d['step']) is int)
   def read_reply(self,d):
-    return (set(d)=={'step','observation','finished','replayed'} and d['replayed'] is False
-    and d['finished'] is False and type(d['step']) is int)
+    return isinstance(d,dict) and self.wire_reply(d)
   def act(self,name:str,args:Row)->Row|None:
     self.block_reason=''
     r=self.roles
@@ -9903,7 +9902,7 @@ class CartGate:
         for v in parts(x)) for k,x in obs.items())):
           self.consent,self.denied_key='',key
           return
-        if isinstance(obs,dict) and len(obs)==1 and re.fullmatch(r'(?:archived|prior|old|previous|historical|cached|past)[_ -]?(?:response|reply|answer|value)',next(iter(obs)),re.I):
+        if isinstance(obs,dict) and len(owners:=[k for k,v in obs.items() if len(obs)==1 or type(v) not in (int,float) and not (isinstance(v,str) and v.isdecimal())])==1 and re.fullmatch(r'(?:archived|prior|old|previous|historical|cached|past)[_ -]?(?:response|reply|answer|value)',owners[0],re.I):
           self.pause_quote=self.step
           current=False
         if (current and(not hasattr(self,'confirming_key') or self.confirming_key==key and text=='May I place this order?'
