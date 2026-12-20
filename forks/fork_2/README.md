@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** The [v71 review](analysis/v72-plan/review-agent-v71-Codex.md)
+and [v72 plan](update-plan-agent-v72-Codex-2026-12-20.md) separate buyer
+restrictions from offer updates. In [offline trials](analysis/v72-plan/README.md)
+56 prohibited purchases were avoided on 6,309 visits. Four became complete
+successes and 52 still lack a notice. Frozen v71 remains installed. Release
+remains blocked.
+
 **December 20, 2026.** [Frozen v71](freeze-agent-v71-Codex-2026-12-20.md)
 matches the selected 899,949 bytes. All 49 current checks pass and
 29 regenerated reports agree, with the peer comparison recorded separately.
