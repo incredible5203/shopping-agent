@@ -7,10 +7,12 @@ Parts:
  B  request text rewritten to the ONLY phrasing the new validator accepts (synthetic, not the recorded text) + twins
 """
 import sys, os, re, copy, types, time, json
+from pathlib import Path
 sys.dont_write_bytecode = True
 os.environ['ORO_PARITY_ARTIFACTS'] = '0'
-FB = '/work/_tensor/oro/private/oro/notes/review-evidence/kevin-probes/r12-4ff492d/review-multi/fork_b'
-sys.path.insert(0, FB)
+ROOT = Path(__file__).resolve().parents[5]
+FB = ROOT / 'notes/review-evidence/kevin-probes/r12-4ff492d/review-multi/fork_b'
+sys.path.insert(0, str(FB))
 import tf6_public as tp
 import test_multi_r3_remediation as m3
 h, end = m3.h, m3.end
