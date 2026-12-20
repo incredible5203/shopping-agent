@@ -9867,6 +9867,7 @@ class CartGate:
     answer=next((v for k,v in obs.items() if isinstance(v,str) and re.search('reply|answer|response',k,re.I)),None) if isinstance(obs,dict) else None
     words=answer if answer is not None else self.spoken(obs)
     self.last_message=words
+    plain=obs==dict(reply=words)
     self.evidence_line(f'message to the shopper {text!r} -> reply {words[:300]!r}','send')
     self.trace.append(dict(kind='ask',q=text,a=words[:300]))
     reply=words.lower().strip().replace('’',"'")
@@ -9879,7 +9880,7 @@ class CartGate:
       row=self.rows.get(sku,{})
       if n==1 and len({str(x) for x in(self.money,row.get('currency')) if x})==1 and str(row.get('title') or '').lower()==item.name.lower() and self.unit_question(text,item) and self.quote_matches(text,True) and self.direct_order(item):
         self.stop_key=self.msg_used,self.order_key()
-    self.received=obs=={'delivered':True} and obs['delivered'] is True or obs==dict(reply=words) and reply.strip(' .!') in('ok','okay','thanks','thank you','got it','understood','received')
+    self.received=obs=={'delivered':True} and obs['delivered'] is True or plain and reply.strip(' .!') in('ok','okay','thanks','thank you','got it','understood','received')
     if self.withdrawn(reply,current and(obs=={'reply':words} or self.rejected_variant and obs in({'answer':words},{'response':words})) and delivery) or hasattr(self,'cancel_at'):
       self.consent=''
       return
@@ -9889,25 +9890,26 @@ class CartGate:
       if total is not None and self.quote_matches(text,True):
         self.told_key=key
       if self.order_question(text):
+        channels={'reply','answer','response','value'}
         def parts(z,n=3,b=8):
-          if n and(isinstance(z,list) and 0<len(z)<=b or isinstance(z,dict) and 0<len(z)<=b and set(z)<={'reply','answer','response','value'}):
+          if n and(isinstance(z,list) and 0<len(z)<=b or isinstance(z,dict) and 0<len(z)<=b and set(z)<=channels):
             return [v for i in (z if isinstance(z,list) else z.values()) for v in parts(i,n-1,b//len(z))]
           return [z]
-        if (not hasattr(self,'confirming_key') and isinstance(obs,dict) and any(k in('value','reply','answer','response') and all(isinstance(v,str)
+        if (not hasattr(self,'confirming_key') and isinstance(obs,dict) and any(k in channels and all(isinstance(v,str)
         and (current and words in obs.values() if v is not x else not self.gate_due('end')) and v.strip().casefold()!=words.strip().casefold()
         and (v is not x and re.fullmatch(cancel_text,v.strip().replace("’","'"),re.I) or re.fullmatch(r"\s*(?:i (?:revoke|withdraw|rescind|take back) my (?:approval|permission|consent|authori[sz]ation)|(?:on second thought,? |actually,? )?(?:please )?(?:wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|wait until my (?:spouse|partner) (?:calls|replies|confirms|approves|signs off)|(?:wait|hold off) until i (?:give (?:you )?the go[ -]ahead|approve|confirm|reply(?: to this request)?|respond|have (?:confirmed|approved|replied|reviewed (?:the|my) (?:price|total|amount)))|(?:do not|don['’]t) (?:submit|place) (?:this|the|my) order yet|suspend (?:the|my|this) (?:purchase|order|transaction) until i (?:can )?(?:check|verify|review) my (?:balance|budget)|(?:put (?:my|this|the) purchase on hold|hold (?:my|this|the) (?:purchase|order) until i (?:reply|confirm)))|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*",v,re.I))
         for v in parts(x)) for k,x in obs.items())):
           self.consent,self.denied_key='',key
           return
-        if isinstance(obs,dict) and any(re.fullmatch(r'(?:archived|prior|old|previous|historical|cached|past)[_ -]?(?:response|reply|answer|value)',k,re.I) for k in obs) and (
+        if isinstance(obs,dict) and any(re.fullmatch(r'(?:archived|prior|old|previous|historical|cached|past'+('|history|former|earlier|preceding' if len(obs)<3 else '')+r')[_ -]?(?:response|reply|answer|value)',k,re.I) for k in obs) and (
         not (live:=[x for k,v in obs.items() if (k=='message' or re.fullmatch(r'(?:(?:current|actual|live|new|active|shopper|user|buyer|client|customer|member|visitor|guest|purchaser|consumer)[_ -]?)?(?:response|reply|answer|value)',k,re.I)) for x in parts(v)])
         or not all(isinstance(v,str) and self.grants(v,text) for v in live)):
           if current and delivery and(direct or self.read_reply(delivery)) and delivery['step']==self.step and any(type(v)==str and re.fullmatch(cancel_text,v.strip().replace("’","'"),re.I) for v in live):self.cancel_at=self.msg_used
           self.pause_quote=self.step
           current=False
         if (current and(not hasattr(self,'confirming_key') or self.confirming_key==key and text=='May I place this order?'
-        and(obs==dict(reply=words) and re.fullmatch(r'yes(?:,? i approve this order)?[.!]?',reply)
-        or isinstance(obs,dict) and len(obs)==1 and set(obs)<={'value','answer','response','reply'}
+        and(plain and re.fullmatch(r'yes(?:,? i approve this order)?[.!]?',reply)
+        or isinstance(obs,dict) and len(obs)==1 and set(obs)<=channels
         and isinstance(raw:=next(iter(obs.values())),str)
         and(approval:=re.fullmatch(r'(?:yes,? )?i (?:approve|confirm) (?:this|the|my) (?:cart|basket|order)[.!] (.+)',raw.strip().lower()))
         and(self.direct_reply(approval[1]) or re.fullmatch(r'you may place (?:my|this|the) order[.!]?',approval[1])) and re.search(r'\bplace (?:my|this|the) order\b',approval[1])))
@@ -9915,14 +9917,14 @@ class CartGate:
         re.fullmatch(r'The order totals \+?[0-9][0-9, ]{0,15}(?:\.00)? US cents\. May I place this order\?',text)
         and re.search(r'\bUS cents\b',self.request,re.I) and self.cart_lines and type(delivery)==dict
         and self.wire_reply(delivery) and delivery['step']==self.step
-        and isinstance(obs,dict) and len(obs)==1 and set(obs)<={'value','answer','response','reply'} and next(iter(obs.values()))==words
-        else text,obs==dict(reply=words)) or direct and obs==dict(reply=words) and self.limited(words,text))):
-          if obs==dict(reply=words) and self.direct_reply(reply) and self.charge_conflict(text,direct):
+        and isinstance(obs,dict) and len(obs)==1 and set(obs)<=channels and next(iter(obs.values()))==words
+        else text,plain) or direct and plain and self.limited(words,text))):
+          if plain and self.direct_reply(reply) and self.charge_conflict(text,direct):
             self.consent,self.denied_key='',key
             return
           self.consent,self.denied_key=key,''
           self.approved_scope=self.approval_scope(text)
-          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and obs==dict(reply=words) and not getattr(self,'_once',False)
+          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not getattr(self,'_once',False)
           and self.direct_reply(reply)):
             if not direct:
               self.delivered_order=self.simple_sale(text,delivered=True) or self.simple_sale(text,receipt=True,delivered=True)
