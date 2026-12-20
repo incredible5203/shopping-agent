@@ -924,3 +924,9 @@ The frozen reference is `c5f65de3c190c07e417b7c17274bd514267b8247`. Select ABZ f
 Both physical files reproduce the 1,692 paired records, 141 additional diagnostics and 18,328 historical observations each. The targeted groups transmit 181 fewer buy calls and lose 95 raw product passes under substituted replies. Calls increase by 1,107. The ordinary scripted result stays at 17/23. An intervening “Yes”, archived replies, missing duties and interruptions on the last decline remain risks.
 
 Verification commit `2c5fbcb106f354daf9f87f78c04b456609ab5111`. The [archive](agent_v62.py) matches the source and distribution at `2c5fbcb106f354daf9f87f78c04b456609ab5111`. The second local gate compared 497 peers. All three SHA-256 values are `73042329d26c5ed1d7c02ecce3b600a650ca45cc828c22de73147af997169150`. No paid evaluation, submission or release.
+
+## December 20 · v63 decision after freezing v62
+
+[Decision and risk review](update-plan-agent-v63-2026-12-20.md) · [Study](analysis/v63-plan/README.md) · [Reproduction](analysis/v63-plan/replay.md) · [Evidence manifest](analysis/v63-plan/out/verified.json)
+
+The frozen control is `2bf8c73876ac45298c16d288aaa1ded6624c7f37`. Select PZ for the next implementation. Keep the existing step pause for a denial followed by a short affirmative bridge and withhold purchase authorization from single historical response fields. In 120 pressure cases the trial preserves 18 later approved purchases and suppresses purchases on 54 unresolved replies. A separate 128-case sweep with a guaranteed later positive answer recovers 40 correct purchases. The original 1,692 pairs lose nine raw passes under conflicting replies and require 84 additional calls. The ordinary result stays at 17/23. A broader positive rule introduces 24 new wrong product orders. The working code remains v62. No paid evaluation, submission or release.
