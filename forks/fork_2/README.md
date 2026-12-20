@@ -10,6 +10,9 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** [Frozen v82](freeze-agent-v82-Codex-2026-12-20.md) preserves the tested dialogue restrictions and removes the additional detail calls on the earlier store checks.
+This is a local evaluation freeze. The most recent operator-supplied receipt remains v81.
+
 **December 20, 2026.** [U83 implements v82](build-log-agent-v82-Codex.md) with eight changes to payment holds, limits, cancellation and terminal reads.
 The [new aquarium tests](analysis/v82-build/README.md) preserve all 120 valid purchases in each description format. Labeled replies and modified shipping questions still expose payment errors.
 
