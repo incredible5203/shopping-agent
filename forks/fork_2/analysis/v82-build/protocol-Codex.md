@@ -1,0 +1,5 @@
+# v82 implementation checks
+
+Regenerate the decision at ae392945c. Compare all trial bytes and reverse the selected AST edits to frozen v81. Require UTF-8 below 900,000 bytes, accepted originality and static checks, exactly the planned per-visit results, historical controls and an independently rebuilt distribution. Compare the archived evidence before accepting new measurements.
+
+The new store sells aquarium pumps and tubes with an unrelated listing. Vary mixed quantities, a single product, original cart, detail density, direct checkout versus ordinary completion and the order in which the histories execute. Exercise a shipping inquiry with different qualifiers, labeled and unlabeled replies, third parties, price limits, replacement, cancellation, cart-only signs, a later grant and printable text. Keep the buyer's intended action fixed. Retain all errors. Reject a lost win, a new unauthorized action or an increase in cost, steps, contacts or attempts. Preserve legitimate successful orders and require the adverse alternatives to expose a loss. A freeze is for offline evaluation only.

@@ -10,6 +10,9 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** [U83 implements v82](build-log-agent-v82-Codex.md) with eight changes to payment holds, limits, cancellation and terminal reads.
+The [new aquarium tests](analysis/v82-build/README.md) preserve all 120 valid purchases in each description format. Labeled replies and modified shipping questions still expose payment errors.
+
 **December 20, 2026.** The [submitted v81 review](analysis/v82-plan/review-agent-v81-Codex.md) traces payment, cancellation, product and recovery failures.
 The [v82 decision](update-plan-agent-v82-Codex-2026-12-20.md) selects eight changes after [comparisons](analysis/v82-plan/README.md) with the submitted agent, including tests of equivalent replies and customer-defined cart instructions.
 The working, distribution and versioned files remain at v81.
