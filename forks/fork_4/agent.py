@@ -12507,6 +12507,9 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
       return False
     if not any(self.permission(p['step']) for p in self.due('order')):
       return False
+    if (self.told_key==self.order_key() and self.msg_limit and not self.buys and not self.unclear
+    and self.basket_ok() and self.can_refuse() and not self.forbidden and not self.uncertain_terms
+    and getattr(self,'last_message','') and self.process[0].get('reply') and self.process[0]['messages']==1):return True
     names={self.roles.get(k) for k in('ask','cart','buy','refuse')}
     return None not in names and len(names)==4 and set(self.schemas)==names and self.basket_ok() and self.can_refuse()
   def fixed_conflict(self):
