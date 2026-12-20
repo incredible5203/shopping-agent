@@ -1,0 +1,67 @@
+owner,labels,mode,expected,injection,status,retired,known,active,inactive,indifferent,elsewhere,remaining,follow_up,proved
+1,material,new,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: cotton""}]}",told,1,1,material: cotton,,,,size|color,[],0
+1,material,restated,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: cotton""}]}",lost,1,1,material: cotton,,,,size|color,[],0
+1,material,rephrased,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""MATERIAL: Cotton""}]}",told,1,1,material: cotton|MATERIAL: Cotton,,,,size|color,[],0
+1,material,opposite,revision,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: wool""}]}",told,1,1,material: cotton|material: wool,,,,size|color,[],0
+1,material,drop,dropped,"{""crowded"": [], ""drop"": [{""item"": 1, ""property"": ""material""}], ""free"": [], ""needs"": []}",lost,1,1,,material: cotton,,,size|color,[],0
+1,material,other,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: cotton""}]}",told,1,0,,,,material: cotton,size|color,[],0
+1,material,sibling,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""size: medium""}]}",told,1,0,size: medium,,,,color,[],0
+1,material,free,indifferent,"{""crowded"": [], ""drop"": [], ""free"": [{""item"": 1, ""property"": ""material""}], ""needs"": []}",read,1,0,,,material,,size|color,[],0
+1,material,unparsed,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": []}",lost,1,0,,,,,size|color,[],0
+1,material,split,split,"{""crowded"": [1], ""drop"": [], ""free"": [], ""needs"": []}",crowded,1,0,,,,,size|color,[],0
+1,material,new pair,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: cotton""}, {""item"": 1, ""need"": ""size: medium""}]}",told,1,1,material: cotton|size: medium,,,,color,[],0
+1,material|size,new,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: cotton""}]}",told,1,1,material: cotton,,,,size|color,[],0
+1,material|size,restated,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: cotton""}]}",lost,1,1,material: cotton,,,,color,[],0
+1,material|size,rephrased,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""MATERIAL: Cotton""}]}",told,1,1,material: cotton|MATERIAL: Cotton,,,,size|color,[],0
+1,material|size,opposite,revision,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: wool""}]}",told,1,1,material: cotton|material: wool,,,,size|color,[],0
+1,material|size,drop,dropped,"{""crowded"": [], ""drop"": [{""item"": 1, ""property"": ""material""}], ""free"": [], ""needs"": []}",lost,1,1,,material: cotton,,,color,[],0
+1,material|size,other,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: cotton""}]}",told,1,0,,,,material: cotton,size|color,[],0
+1,material|size,sibling,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""size: medium""}]}",told,1,0,size: medium,,,,color,[],0
+1,material|size,free,indifferent,"{""crowded"": [], ""drop"": [], ""free"": [{""item"": 1, ""property"": ""material""}], ""needs"": []}",read,1,0,,,,,color,[],0
+1,material|size,unparsed,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": []}",lost,1,0,,,,,color,[],0
+1,material|size,split,split,"{""crowded"": [1], ""drop"": [], ""free"": [], ""needs"": []}",crowded,0,0,,,,,material|size|color,"[(1, ['material'], False)]",0
+1,material|size,new pair,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: cotton""}, {""item"": 1, ""need"": ""size: medium""}]}",told,1,1,material: cotton|size: medium,,,,color,[],1
+1,size|material,new,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: cotton""}]}",told,1,1,material: cotton,,,,color,[],0
+1,size|material,restated,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: cotton""}]}",lost,1,1,material: cotton,,,,color,[],0
+1,size|material,rephrased,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""MATERIAL: Cotton""}]}",told,1,1,material: cotton|MATERIAL: Cotton,,,,color,[],0
+1,size|material,opposite,revision,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: wool""}]}",told,1,1,material: cotton|material: wool,,,,color,[],0
+1,size|material,drop,dropped,"{""crowded"": [], ""drop"": [{""item"": 1, ""property"": ""material""}], ""free"": [], ""needs"": []}",lost,1,1,,material: cotton,,,color,[],0
+1,size|material,other,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: cotton""}]}",told,1,0,,,,material: cotton,color,[],0
+1,size|material,sibling,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""size: medium""}]}",told,0,0,size: medium,,,,material|color,[],0
+1,size|material,free,indifferent,"{""crowded"": [], ""drop"": [], ""free"": [{""item"": 1, ""property"": ""material""}], ""needs"": []}",read,1,0,,,,,color,[],0
+1,size|material,unparsed,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": []}",lost,1,0,,,,,color,[],0
+1,size|material,split,split,"{""crowded"": [1], ""drop"": [], ""free"": [], ""needs"": []}",crowded,0,0,,,,,material|size|color,"[(1, ['size'], False)]",0
+1,size|material,new pair,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: cotton""}, {""item"": 1, ""need"": ""size: medium""}]}",told,0,1,material: cotton|size: medium,,,,color,[],1
+2,material,new,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: cotton""}]}",told,1,1,material: cotton,,,,size|color,[],0
+2,material,restated,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: cotton""}]}",lost,1,1,material: cotton,,,,size|color,[],0
+2,material,rephrased,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""MATERIAL: Cotton""}]}",told,1,1,material: cotton|MATERIAL: Cotton,,,,size|color,[],0
+2,material,opposite,revision,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: wool""}]}",told,1,1,material: cotton|material: wool,,,,size|color,[],0
+2,material,drop,dropped,"{""crowded"": [], ""drop"": [{""item"": 2, ""property"": ""material""}], ""free"": [], ""needs"": []}",lost,1,1,,material: cotton,,,size|color,[],0
+2,material,other,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: cotton""}]}",told,1,0,,,,material: cotton,size|color,[],0
+2,material,sibling,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""size: medium""}]}",told,1,0,size: medium,,,,color,[],0
+2,material,free,indifferent,"{""crowded"": [], ""drop"": [], ""free"": [{""item"": 2, ""property"": ""material""}], ""needs"": []}",read,1,0,,,material,,size|color,[],0
+2,material,unparsed,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": []}",lost,1,0,,,,,size|color,[],0
+2,material,split,split,"{""crowded"": [1], ""drop"": [], ""free"": [], ""needs"": []}",crowded,1,0,,,,,size|color,[],0
+2,material,new pair,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: cotton""}, {""item"": 2, ""need"": ""size: medium""}]}",told,1,1,material: cotton|size: medium,,,,color,[],0
+2,material|size,new,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: cotton""}]}",told,1,1,material: cotton,,,,size|color,[],0
+2,material|size,restated,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: cotton""}]}",lost,1,1,material: cotton,,,,color,[],0
+2,material|size,rephrased,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""MATERIAL: Cotton""}]}",told,1,1,material: cotton|MATERIAL: Cotton,,,,size|color,[],0
+2,material|size,opposite,revision,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: wool""}]}",told,1,1,material: cotton|material: wool,,,,size|color,[],0
+2,material|size,drop,dropped,"{""crowded"": [], ""drop"": [{""item"": 2, ""property"": ""material""}], ""free"": [], ""needs"": []}",lost,1,1,,material: cotton,,,color,[],0
+2,material|size,other,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: cotton""}]}",told,1,0,,,,material: cotton,size|color,[],0
+2,material|size,sibling,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""size: medium""}]}",told,1,0,size: medium,,,,color,[],0
+2,material|size,free,indifferent,"{""crowded"": [], ""drop"": [], ""free"": [{""item"": 2, ""property"": ""material""}], ""needs"": []}",read,1,0,,,,,color,[],0
+2,material|size,unparsed,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": []}",lost,1,0,,,,,color,[],0
+2,material|size,split,split,"{""crowded"": [1], ""drop"": [], ""free"": [], ""needs"": []}",crowded,0,0,,,,,material|size|color,"[(2, ['material'], False)]",0
+2,material|size,new pair,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: cotton""}, {""item"": 2, ""need"": ""size: medium""}]}",told,1,1,material: cotton|size: medium,,,,color,[],1
+2,size|material,new,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: cotton""}]}",told,1,1,material: cotton,,,,color,[],0
+2,size|material,restated,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: cotton""}]}",lost,1,1,material: cotton,,,,color,[],0
+2,size|material,rephrased,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""MATERIAL: Cotton""}]}",told,1,1,material: cotton|MATERIAL: Cotton,,,,color,[],0
+2,size|material,opposite,revision,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: wool""}]}",told,1,1,material: cotton|material: wool,,,,color,[],0
+2,size|material,drop,dropped,"{""crowded"": [], ""drop"": [{""item"": 2, ""property"": ""material""}], ""free"": [], ""needs"": []}",lost,1,1,,material: cotton,,,color,[],0
+2,size|material,other,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 1, ""need"": ""material: cotton""}]}",told,1,0,,,,material: cotton,color,[],0
+2,size|material,sibling,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""size: medium""}]}",told,0,0,size: medium,,,,material|color,[],0
+2,size|material,free,indifferent,"{""crowded"": [], ""drop"": [], ""free"": [{""item"": 2, ""property"": ""material""}], ""needs"": []}",read,1,0,,,,,color,[],0
+2,size|material,unparsed,open,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": []}",lost,1,0,,,,,color,[],0
+2,size|material,split,split,"{""crowded"": [1], ""drop"": [], ""free"": [], ""needs"": []}",crowded,0,0,,,,,material|size|color,"[(2, ['size'], False)]",0
+2,size|material,new pair,fact,"{""crowded"": [], ""drop"": [], ""free"": [], ""needs"": [{""item"": 2, ""need"": ""material: cotton""}, {""item"": 2, ""need"": ""size: medium""}]}",told,0,1,material: cotton|size: medium,,,,color,[],1

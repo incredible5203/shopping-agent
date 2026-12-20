@@ -2,6 +2,10 @@
 
 **Frozen at [v39](agent_v39.py) on 2026-12-20.** [Record](agent_v39.json) · [Verification](analysis/v39/README.md) · No paid evaluation or submission for v39. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V40 decision after freezing v39](update-plan-agent-v40-Codex-2026-12-20.md)** · [Tests and limits](analysis/v40-plan/README.md) · [Function map](analysis/v40-plan/related.csv) · [Worlds](analysis/v40-plan/worlds.csv) · [Answer state](analysis/v40-plan/state.csv) · [Question changes](analysis/v40-plan/changes.csv) · [Contact rules](analysis/v40-plan/duties.csv) · [Cart comparisons](analysis/v40-plan/baskets.csv) · [Decision and hashes](analysis/v40-plan/summary.json)
+
+Only the bounded preference sentence in trial R is selected for v40. Scripted product matches rose from 60 to 72 of 72, from 186 to 222 of 360 on new wording and from 120 to 152 of 256 on two-word fields. No previous target was lost. The 36 missed topics in the wording panel, contact-scope failures and 416 wrong orders on a separate hard panel remain. The next decision does not change purchase authority. No v40 release exists.
+
 **[V39 decision after the interrupted Claude review](update-plan-agent-v39-Codex-2026-12-20.md)** · [Study and reproduction](analysis/v39-plan/README.md) · [Competition](analysis/v39-plan/competition.csv) · [2,998 replies](analysis/v39-plan/dialogue.csv) · [Dependency map](analysis/v39-plan/related.csv) · [Paired checks](analysis/v39-plan/summary.json)
 
 **[Revised scope after the v38 replay](analysis/v39-plan/after-v38/README.md)** · [1,680 purchase traces](analysis/v39-plan/after-v38/purchase.csv) · [Compound questions](analysis/v39-plan/after-v38/scope.csv) · [Controls and counts](analysis/v39-plan/after-v38/summary.json)
