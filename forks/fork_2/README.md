@@ -10,6 +10,9 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** The [v78 failure review](analysis/v79-plan/review-agent-v78-Codex.md) traces lost price ceilings, repeated cart reads and missed customer requirements.
+The [v79 decision](update-plan-agent-v79-Codex-2026-12-20.md) selects four [tested changes](analysis/v79-plan/README.md) to payment and cart safeguards. v78 remains installed and frozen for offline evaluation.
+
 **December 20, 2026.** [Frozen v78](freeze-agent-v78-Codex-2026-12-20.md) preserves cancellations and blocks payments after specified informational replies.
 The artifact is for offline evaluation. No paid run or submission.
 

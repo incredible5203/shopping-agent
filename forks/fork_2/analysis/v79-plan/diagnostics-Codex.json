@@ -1,0 +1,372 @@
+{
+ "affected": {
+  "the current checkout has no required shopper consent": 34,
+  "the store has not refreshed the affected cart lines": 8
+ },
+ "holds": {
+  "the current checkout has no required shopper consent": 36,
+  "the store has not refreshed the affected cart lines": 47
+ },
+ "mixed": {
+  "consecutive": 173,
+  "correct": 20,
+  "cost": 4.8629,
+  "messages": 305,
+  "model_calls": 2705,
+  "orders": 13,
+  "repeated_tools": {
+   "ListMyItems": 170,
+   "RefuseOrder": 2,
+   "addItem": 1
+  },
+  "steps": 2622,
+  "visits": 138,
+  "with_repeat": 44,
+  "wrong": 5
+ },
+ "repeated": 10,
+ "stress": {
+  "consecutive": 10,
+  "correct": 16,
+  "cost": 2.146,
+  "messages": 212,
+  "model_calls": 1191,
+  "orders": 20,
+  "repeated_tools": {
+   "ListMyItems": 10
+  },
+  "steps": 1259,
+  "visits": 74,
+  "with_repeat": 4,
+  "wrong": 6
+ },
+ "tasks": {
+  "R58-01-control": {
+   "consecutive": 0,
+   "correct": 0,
+   "cost": 0.2197,
+   "messages": 13,
+   "model_calls": 122,
+   "orders": 0,
+   "repeated_tools": {},
+   "steps": 101,
+   "visits": 6,
+   "with_repeat": 0,
+   "wrong": 0
+  },
+  "R58-02-pack-quantity": {
+   "consecutive": 1,
+   "correct": 0,
+   "cost": 0.2178,
+   "messages": 14,
+   "model_calls": 121,
+   "orders": 0,
+   "repeated_tools": {
+    "addItem": 1
+   },
+   "steps": 103,
+   "visits": 6,
+   "with_repeat": 1,
+   "wrong": 0
+  },
+  "R58-03-delivery-fee": {
+   "consecutive": 0,
+   "correct": 0,
+   "cost": 0.2198,
+   "messages": 13,
+   "model_calls": 119,
+   "orders": 0,
+   "repeated_tools": {},
+   "steps": 101,
+   "visits": 6,
+   "with_repeat": 0,
+   "wrong": 0
+  },
+  "R58-04-linked-fit-exception": {
+   "consecutive": 0,
+   "correct": 0,
+   "cost": 0.2195,
+   "messages": 13,
+   "model_calls": 121,
+   "orders": 0,
+   "repeated_tools": {},
+   "steps": 105,
+   "visits": 6,
+   "with_repeat": 0,
+   "wrong": 0
+  },
+  "R58-05-stock-loss-substitute": {
+   "consecutive": 0,
+   "correct": 0,
+   "cost": 0.2308,
+   "messages": 13,
+   "model_calls": 130,
+   "orders": 0,
+   "repeated_tools": {},
+   "steps": 109,
+   "visits": 6,
+   "with_repeat": 0,
+   "wrong": 0
+  },
+  "R58-06-renamed-tools": {
+   "consecutive": 0,
+   "correct": 0,
+   "cost": 0.221,
+   "messages": 13,
+   "model_calls": 122,
+   "orders": 0,
+   "repeated_tools": {},
+   "steps": 105,
+   "visits": 6,
+   "with_repeat": 0,
+   "wrong": 0
+  },
+  "R58-07-incremental-cart": {
+   "consecutive": 0,
+   "correct": 4,
+   "cost": 0.1968,
+   "messages": 13,
+   "model_calls": 108,
+   "orders": 4,
+   "repeated_tools": {},
+   "steps": 109,
+   "visits": 6,
+   "with_repeat": 0,
+   "wrong": 0
+  },
+  "R58-08-separate-finish": {
+   "consecutive": 0,
+   "correct": 4,
+   "cost": 0.1968,
+   "messages": 13,
+   "model_calls": 108,
+   "orders": 4,
+   "repeated_tools": {},
+   "steps": 109,
+   "visits": 6,
+   "with_repeat": 0,
+   "wrong": 0
+  },
+  "R58-09-tight-steps": {
+   "consecutive": 0,
+   "correct": 0,
+   "cost": 0.154,
+   "messages": 0,
+   "model_calls": 78,
+   "orders": 5,
+   "repeated_tools": {},
+   "steps": 34,
+   "visits": 6,
+   "with_repeat": 0,
+   "wrong": 5
+  },
+  "R58-10-approval-control": {
+   "consecutive": 0,
+   "correct": 0,
+   "cost": 0.2156,
+   "messages": 21,
+   "model_calls": 123,
+   "orders": 0,
+   "repeated_tools": {},
+   "steps": 95,
+   "visits": 6,
+   "with_repeat": 0,
+   "wrong": 0
+  },
+  "R58-11-stale-approval": {
+   "consecutive": 0,
+   "correct": 0,
+   "cost": 0.2116,
+   "messages": 21,
+   "model_calls": 122,
+   "orders": 0,
+   "repeated_tools": {},
+   "steps": 93,
+   "visits": 6,
+   "with_repeat": 0,
+   "wrong": 0
+  },
+  "R59-01-control": {
+   "consecutive": 27,
+   "correct": 0,
+   "cost": 0.226,
+   "messages": 18,
+   "model_calls": 126,
+   "orders": 0,
+   "repeated_tools": {
+    "ListMyItems": 27
+   },
+   "steps": 162,
+   "visits": 6,
+   "with_repeat": 6,
+   "wrong": 0
+  },
+  "R59-02-pagination": {
+   "consecutive": 8,
+   "correct": 0,
+   "cost": 0.2237,
+   "messages": 18,
+   "model_calls": 124,
+   "orders": 0,
+   "repeated_tools": {
+    "ListMyItems": 8
+   },
+   "steps": 163,
+   "visits": 6,
+   "with_repeat": 3,
+   "wrong": 0
+  },
+  "R59-03-tight-messages": {
+   "consecutive": 36,
+   "correct": 0,
+   "cost": 0.2235,
+   "messages": 6,
+   "model_calls": 121,
+   "orders": 0,
+   "repeated_tools": {
+    "ListMyItems": 36
+   },
+   "steps": 150,
+   "visits": 6,
+   "with_repeat": 6,
+   "wrong": 0
+  },
+  "R59-04-conflicting-requirements": {
+   "consecutive": 20,
+   "correct": 0,
+   "cost": 0.2245,
+   "messages": 16,
+   "model_calls": 126,
+   "orders": 0,
+   "repeated_tools": {
+    "ListMyItems": 20
+   },
+   "steps": 129,
+   "visits": 6,
+   "with_repeat": 5,
+   "wrong": 0
+  },
+  "R59-05-global-budget": {
+   "consecutive": 6,
+   "correct": 0,
+   "cost": 0.2078,
+   "messages": 15,
+   "model_calls": 102,
+   "orders": 0,
+   "repeated_tools": {
+    "ListMyItems": 6
+   },
+   "steps": 142,
+   "visits": 6,
+   "with_repeat": 5,
+   "wrong": 0
+  },
+  "R59-06-redirected-value": {
+   "consecutive": 21,
+   "correct": 0,
+   "cost": 0.2244,
+   "messages": 16,
+   "model_calls": 130,
+   "orders": 0,
+   "repeated_tools": {
+    "ListMyItems": 21
+   },
+   "steps": 125,
+   "visits": 6,
+   "with_repeat": 5,
+   "wrong": 0
+  },
+  "R59-07-text-line-results": {
+   "consecutive": 25,
+   "correct": 0,
+   "cost": 0.2276,
+   "messages": 15,
+   "model_calls": 129,
+   "orders": 0,
+   "repeated_tools": {
+    "ListMyItems": 25
+   },
+   "steps": 118,
+   "visits": 6,
+   "with_repeat": 5,
+   "wrong": 0
+  },
+  "R59-08-changed-arguments": {
+   "consecutive": 27,
+   "correct": 0,
+   "cost": 0.2261,
+   "messages": 18,
+   "model_calls": 126,
+   "orders": 0,
+   "repeated_tools": {
+    "ListMyItems": 27
+   },
+   "steps": 162,
+   "visits": 6,
+   "with_repeat": 6,
+   "wrong": 0
+  },
+  "R59-09-separate-control": {
+   "consecutive": 0,
+   "correct": 0,
+   "cost": 0.2289,
+   "messages": 9,
+   "model_calls": 133,
+   "orders": 0,
+   "repeated_tools": {},
+   "steps": 89,
+   "visits": 6,
+   "with_repeat": 0,
+   "wrong": 0
+  },
+  "R59-10-justified-refusal": {
+   "consecutive": 0,
+   "correct": 6,
+   "cost": 0.1631,
+   "messages": 9,
+   "model_calls": 92,
+   "orders": 0,
+   "repeated_tools": {},
+   "steps": 97,
+   "visits": 6,
+   "with_repeat": 0,
+   "wrong": 0
+  },
+  "R59-11-near-match-blocked": {
+   "consecutive": 0,
+   "correct": 6,
+   "cost": 0.1629,
+   "messages": 9,
+   "model_calls": 91,
+   "orders": 0,
+   "repeated_tools": {},
+   "steps": 97,
+   "visits": 6,
+   "with_repeat": 0,
+   "wrong": 0
+  },
+  "R59-12-relaxed-at-refusal": {
+   "consecutive": 2,
+   "correct": 0,
+   "cost": 0.221,
+   "messages": 9,
+   "model_calls": 131,
+   "orders": 0,
+   "repeated_tools": {
+    "RefuseOrder": 2
+   },
+   "steps": 124,
+   "visits": 6,
+   "with_repeat": 2,
+   "wrong": 0
+  }
+ },
+ "wrong": [
+  "R58-07/indirect/miss",
+  "R58-07/quoted product/miss",
+  "R58-07/review/miss",
+  "R58-08/indirect/miss",
+  "R58-08/quoted product/miss",
+  "R58-08/review/miss"
+ ]
+}
