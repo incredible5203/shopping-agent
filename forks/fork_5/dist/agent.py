@@ -7837,1149 +7837,1149 @@ class Search(SearchStore,SearchDepth,SearchCaps,SearchRank,SearchHunt,SearchOpen
 class Interview:
 
     def _state(self)->None:
-        self.asked=False
-        self.late_asked=False
-        self.lanes:dict[int,list[str]]={}
-        self.lane_spent:dict[int,int]={}
-        self.done_labels:set[tuple[int,str]]=set()
-        self.revealing:set[int]=set()
-        self.list_misses:dict[int,int]={}
-        self.hinted_first:list[int]=[]
-        self.split_named:set[int]=set()
-        self.follow_up:list[tuple[int,list[str],bool]]=[]
-        self.list_rest:dict[int,list[str]]={}
-        self.unanswered:list[tuple[int,list[str]]]=[]
-        self.one_by_one=False
-        self.reply_kind=''
-        self.split_reply=None
-        self.sole_answer=None
-        self.pair_reply=None
-        self.asked_lists:list[tuple[int,list[str]]]=[]
-        self.heard_once=False
-        self.first_choice=None
-        self.failed_choice=False
-        self.twin_tried:set[tuple[int,str]]=set()
-        self.said_texts:set[str]=set()
-        self.lists_heard=0
-        self.lists_proved=0
+      self.asked=False
+      self.late_asked=False
+      self.lanes:dict[int,list[str]]={}
+      self.lane_spent:dict[int,int]={}
+      self.done_labels:set[tuple[int,str]]=set()
+      self.revealing:set[int]=set()
+      self.list_misses:dict[int,int]={}
+      self.hinted_first:list[int]=[]
+      self.split_named:set[int]=set()
+      self.follow_up:list[tuple[int,list[str],bool]]=[]
+      self.list_rest:dict[int,list[str]]={}
+      self.unanswered:list[tuple[int,list[str]]]=[]
+      self.one_by_one=False
+      self.reply_kind=''
+      self.split_reply=None
+      self.sole_answer=None
+      self.pair_reply=None
+      self.asked_lists:list[tuple[int,list[str]]]=[]
+      self.heard_once=False
+      self.first_choice=None
+      self.failed_choice=False
+      self.twin_tried:set[tuple[int,str]]=set()
+      self.said_texts:set[str]=set()
+      self.lists_heard=0
+      self.lists_proved=0
 
     def ready_to_ask(self)->bool:
-        if self.asked or not self.roles.get('ask') or self.msgs_free()<=0:
-            return False
-        if self.left()<=self.limits.ask_keep or self.clock()>self.limits.ask_by:
-            return False
-        products=range(1,len(self.items)+1)
-        if self.loop_calls<self.limits.ask_turns and not all(map(self.records_of_item,products)):
-            return False
-        return len(self.full)>3*len(self.items) or self.step>=max(self.limits.ask_after,self.max_steps//self.limits.ask_share)
+      if self.asked or not self.roles.get('ask') or self.msgs_free()<=0:
+          return False
+      if self.left()<=self.limits.ask_keep or self.clock()>self.limits.ask_by:
+          return False
+      products=range(1,len(self.items)+1)
+      if self.loop_calls<self.limits.ask_turns and not all(map(self.records_of_item,products)):
+          return False
+      return len(self.full)>3*len(self.items) or self.step>=max(self.limits.ask_after,self.max_steps//self.limits.ask_share)
 
     def plan_count(self,free:int)->int:
-        if self.one_by_one:
-            return free
-        return max(free,LIST_SIZE if len(self.items)==1 else LIST_MIXED)
+      if self.one_by_one:
+          return free
+      return max(free,LIST_SIZE if len(self.items)==1 else LIST_MIXED)
 
     @_part
     def interview(self)->str:
-        self.asked=True
-        if self.msgs_free()<=0:
-            return ''
-        self.widen()
-        self.set_lanes(self.plan_lanes(self.plan_count(self.msg_limit-self.msg_used)))
-        self.follow_up=[]
-        told:list[str]=[]
-        sent=list(self.question_rounds(told))
-        return self.interview_summary(told,sent)
+      self.asked=True
+      if self.msgs_free()<=0:
+          return ''
+      self.widen()
+      self.set_lanes(self.plan_lanes(self.plan_count(self.msg_limit-self.msg_used)))
+      self.follow_up=[]
+      told:list[str]=[]
+      sent=list(self.question_rounds(told))
+      return self.interview_summary(told,sent)
 
     def question_rounds(self,told:list[str]):
-        while self.msgs_free()>0 and not self.finished and self.left()>self.limits.question_keep and self.clock()<self.limits.question_by:
-            batch=self.ask_next(told)
-            if not batch:
-                return
-            yield from batch
+      while self.msgs_free()>0 and not self.finished and self.left()>self.limits.question_keep and self.clock()<self.limits.question_by:
+          batch=self.ask_next(told)
+          if not batch:
+              return
+          yield from batch
 
     def interview_summary(self,told:list[str],sent:list[tuple[int,str,str]])->str:
-        found=sorted(self.revealing)
-        before=dict(self.ref_values)
-        chain=self.early_trail()
-        glued=self.trail_glued(before)
-        found+=[n for n in sorted(glued) if n not in found]
-        searched=self.value_search(found,glued) if found else ''
-        if told:
-            self.version+=1
-        asked='\n'.join(f'Q: {q}\nA: {a}' for _,q,a in sent)
-        head="Aura's interviewer asked the shopper (each question used one step):\n"+asked+'\nNew firm requirements from these answers: '+('; '.join(told) if told else 'none')+'. Apply them to every pick (search again with the new values where needed).'
-        parts=[head+self.pointed_note(told,', and the order counts only after all of them are opened')]
-        parts+=[text for text in (chain,searched) if text]
-        if self.queued:
-            parts.append('[notes seen meanwhile] '+' | '.join(self.queued))
-            self.queued=[]
-        return '\n'.join(parts)
+      found=sorted(self.revealing)
+      before=dict(self.ref_values)
+      chain=self.early_trail()
+      glued=self.trail_glued(before)
+      found+=[n for n in sorted(glued) if n not in found]
+      searched=self.value_search(found,glued) if found else ''
+      if told:
+          self.version+=1
+      asked='\n'.join(f'Q: {q}\nA: {a}' for _,q,a in sent)
+      head="Aura's interviewer asked the shopper (each question used one step):\n"+asked+'\nNew firm requirements from these answers: '+('; '.join(told) if told else 'none')+'. Apply them to every pick (search again with the new values where needed).'
+      parts=[head+self.pointed_note(told,', and the order counts only after all of them are opened')]
+      parts+=[text for text in (chain,searched) if text]
+      if self.queued:
+          parts.append('[notes seen meanwhile] '+' | '.join(self.queued))
+          self.queued=[]
+      return '\n'.join(parts)
 
     def pointed_note(self,told:list[str],tail:str)->str:
-        pointed=[need for _,need in self.refs if any(need in t for t in told)]
-        if not pointed:
-            return ''
-        return ' These take their value from another listing: '+' | '.join(pointed)+'. Find that listing, open its page in full, and open every listing its page refers to; the last page gives the value'+tail+'.'
+      pointed=[need for _,need in self.refs if any(need in t for t in told)]
+      if not pointed:
+          return ''
+      return ' These take their value from another listing: '+' | '.join(pointed)+'. Find that listing, open its page in full, and open every listing its page refers to; the last page gives the value'+tail+'.'
 
     def late_question(self)->str:
-        if self.late_asked or not self.roles.get('ask') or self.msg_used>=self.msg_limit or self.duty_keeps_message():
-            return ''
-        held=bool(self.held) and self.approval_due()
-        steps,by=(self.limits.held_steps,self.limits.last_turn) if held else (self.limits.late_steps,self.limits.late_by)
-        if self.left()>=steps and self.clock()<=by and self.judges():
-            return self.ask_late()
-        if held:
-            self.trace.append({'kind':'held_unspent','left':self.left(),'clock':round(self.clock(),1)})
-        return ''
+      if self.late_asked or not self.roles.get('ask') or self.msg_used>=self.msg_limit or self.duty_keeps_message():
+          return ''
+      held=bool(self.held) and self.approval_due()
+      steps,by=(self.limits.held_steps,self.limits.last_turn) if held else (self.limits.late_steps,self.limits.late_by)
+      if self.left()>=steps and self.clock()<=by and self.judges():
+          return self.ask_late()
+      if held:
+          self.trace.append({'kind':'held_unspent','left':self.left(),'clock':round(self.clock(),1)})
+      return ''
 
     def duty_keeps_message(self)->bool:
-        if not any(p['when']=='order' and p['messages']>0 for p in self.process):
-            return False
-        if not self.held:
-            return True
-        if self.notes:
-            if not self.spare_kept:
-                self.spare_kept=True
-                self.trace.append({'kind':'spare_kept','notes':len(self.notes)})
-            return True
-        if self.msg_limit-self.msg_used<=self.reserve:
-            return True
-        if not self.approval_due():
-            return False
-        if not self.held_kept:
-            item=self.late_item() if self.done_labels else 0
-            if all(n!=item for n,_ in self.done_labels):
-                return False
-            self.held_kept=True
-            self.trace.append({'kind':'held_kept','item':self.late_item(),'left':self.left()})
-        return True
+      if not any(p['when']=='order' and p['messages']>0 for p in self.process):
+          return False
+      if not self.held:
+          return True
+      if self.notes:
+          if not self.spare_kept:
+              self.spare_kept=True
+              self.trace.append({'kind':'spare_kept','notes':len(self.notes)})
+          return True
+      if self.msg_limit-self.msg_used<=self.reserve:
+          return True
+      if not self.approval_due():
+          return False
+      if not self.held_kept:
+          item=self.late_item() if self.done_labels else 0
+          if all(n!=item for n,_ in self.done_labels):
+              return False
+          self.held_kept=True
+          self.trace.append({'kind':'held_kept','item':self.late_item(),'left':self.left()})
+      return True
 
     def ask_late(self)->str:
-        self.late_asked=True
-        self.held=0
-        if not self.lanes:
-            self.set_lanes(self.plan_lanes(self.plan_count(1)))
-        told:list[str]=[]
-        budget=self.budget
-        had=[len(item.told) for item in self.items]
-        batch=self.ask_next(told,self.limits.late_steps-2)
-        if not batch:
-            self.trace.append({'kind':'late_ask','skipped':'no property left to ask or no message sent'})
-            return ''
-        if self.budget!=budget:
-            told.append(f'budget now {self.budget}')
-        number,question,answer=batch[0]
-        self.trace.append({'kind':'late_ask','q':question,'a':answer[:200],'told':told})
-        if not told:
-            return ''
-        self.version+=1
-        lead=f'Aura asked the shopper one more question before checking out (one step):\nQ: {question}\nA: {answer}\nNew firm requirements from this answer: '
-        summary=lead+'; '.join(told)+'. The cart was not checked out: check each line against them (search again with the new values where needed), fix the cart, then check out.'+self.pointed_note(told,'')
-        searched=self.late_value_search(had,number)
-        return summary+('\n'+searched if searched else '')
+      self.late_asked=True
+      self.held=0
+      if not self.lanes:
+          self.set_lanes(self.plan_lanes(self.plan_count(1)))
+      told:list[str]=[]
+      budget=self.budget
+      had=[len(item.told) for item in self.items]
+      batch=self.ask_next(told,self.limits.late_steps-2)
+      if not batch:
+          self.trace.append({'kind':'late_ask','skipped':'no property left to ask or no message sent'})
+          return ''
+      if self.budget!=budget:
+          told.append(f'budget now {self.budget}')
+      number,question,answer=batch[0]
+      self.trace.append({'kind':'late_ask','q':question,'a':answer[:200],'told':told})
+      if not told:
+          return ''
+      self.version+=1
+      lead=f'Aura asked the shopper one more question before checking out (one step):\nQ: {question}\nA: {answer}\nNew firm requirements from this answer: '
+      summary=lead+'; '.join(told)+'. The cart was not checked out: check each line against them (search again with the new values where needed), fix the cart, then check out.'+self.pointed_note(told,'')
+      searched=self.late_value_search(had,number)
+      return summary+('\n'+searched if searched else '')
 
     @_soft('')
     def late_value_search(self,had:list[int],asked:int=0)->str:
-        cart=self.cart_ids()
-        numbers:list[int]=[]
-        for number,(item,size) in enumerate(zip(self.items,had),1):
-            values=[m.split(':',1)[1].strip() for m in item.told[size:] if ':' in m and m not in item.dropped]
-            if not values and number!=asked:
-                continue
-            tokens=[set(_value_tokens(v)) for v in values if _value_tokens(v)]
-            texts=[_text_words(_dump(self.full.get(i) or self.rows.get(i) or {})) for i in cart if self.item_number(i)==number]
-            if not (texts and tokens and any(all(t<=words for t in tokens) for words in texts)):
-                numbers.append(number)
-        unheld=self.unheld_items()
-        self.trace.append({'kind':'late_value_search','items':numbers,'asked':asked,'held':[n for n in range(1,len(self.items)+1) if n not in unheld]})
-        return self.value_search(numbers) if numbers else ''
+      cart=self.cart_ids()
+      numbers:list[int]=[]
+      for number,(item,size) in enumerate(zip(self.items,had),1):
+          values=[m.split(':',1)[1].strip() for m in item.told[size:] if ':' in m and m not in item.dropped]
+          if not values and number!=asked:
+              continue
+          tokens=[set(_value_tokens(v)) for v in values if _value_tokens(v)]
+          texts=[_text_words(_dump(self.full.get(i) or self.rows.get(i) or {})) for i in cart if self.item_number(i)==number]
+          if not (texts and tokens and any(all(t<=words for t in tokens) for words in texts)):
+              numbers.append(number)
+      unheld=self.unheld_items()
+      self.trace.append({'kind':'late_value_search','items':numbers,'asked':asked,'held':[n for n in range(1,len(self.items)+1) if n not in unheld]})
+      return self.value_search(numbers) if numbers else ''
 
     def late_item(self)->int:
-        queued=next((n for n,labels,_ in self.follow_up if not self.told_about(n,labels[0])),None)
-        return self.lane_pick()[0] if queued is None else queued
+      queued=next((n for n,labels,_ in self.follow_up if not self.told_about(n,labels[0])),None)
+      return self.lane_pick()[0] if queued is None else queued
 
     def home_label(self,number:int)->str:
-        cat_key=self.category_key()
-        if not cat_key:
-            return ''
-        item=self.items[number-1]
-        for pool in (self.full,self.rows):
-            raw=[str(record.get(cat_key) or '') for record in pool.values()]
-            homes=[_words(label) for label in raw if label and self.owns(item,label)]
-            named=next((_words(name) for name in (item.shelf,item.name) if _words(name) in homes),None)
-            if named is not None:
-                return named
-            if homes:
-                return max(dict.fromkeys(homes),key=homes.count)
-        return ''
+      cat_key=self.category_key()
+      if not cat_key:
+          return ''
+      item=self.items[number-1]
+      for pool in (self.full,self.rows):
+          raw=[str(record.get(cat_key) or '') for record in pool.values()]
+          homes=[_words(label) for label in raw if label and self.owns(item,label)]
+          named=next((_words(name) for name in (item.shelf,item.name) if _words(name) in homes),None)
+          if named is not None:
+              return named
+          if homes:
+              return max(dict.fromkeys(homes),key=homes.count)
+      return ''
 
     def name_parts(self,number:int)->list[str]:
-        name=self.items[number-1].name
-        parts=[p.strip() for p in re.split(r'\s*(?:,|\band\b)\s*',name,flags=re.I) if p.strip()] if re.search(r'\band\b',name,re.I) else []
-        plural=all(re.search('[a-z]{3}(?<![su])s$',p,re.I) for p in parts)
-        return parts if len(parts)>=2 and plural else []
+      name=self.items[number-1].name
+      parts=[p.strip() for p in re.split(r'\s*(?:,|\band\b)\s*',name,flags=re.I) if p.strip()] if re.search(r'\band\b',name,re.I) else []
+      plural=all(re.search('[a-z]{3}(?<![su])s$',p,re.I) for p in parts)
+      return parts if len(parts)>=2 and plural else []
 
     def item_said(self,number:int)->str:
-        item=self.items[number-1]
-        parts=self.name_parts(number)
-        if not parts:
-            return item.name
-        if number not in self.split_named:
-            return re.sub(r'\band\b','or',item.name,flags=re.I)
-        cat_key=self.category_key()
-        texts=[' '.join(str(v) for k,v in row.items() if k!=cat_key and isinstance(v,str)) for row in self.rows.values() if not cat_key or self.owns(item,str(row.get(cat_key) or ''))]
-        seen=[_roots(text) for text in texts]
-        return max(parts,key=lambda p:(sum(1 for words in seen if _roots(p.split()[-1])&words),-parts.index(p)))
+      item=self.items[number-1]
+      parts=self.name_parts(number)
+      if not parts:
+          return item.name
+      if number not in self.split_named:
+          return re.sub(r'\band\b','or',item.name,flags=re.I)
+      cat_key=self.category_key()
+      texts=[' '.join(str(v) for k,v in row.items() if k!=cat_key and isinstance(v,str)) for row in self.rows.values() if not cat_key or self.owns(item,str(row.get(cat_key) or ''))]
+      seen=[_roots(text) for text in texts]
+      return max(parts,key=lambda p:(sum(1 for words in seen if _roots(p.split()[-1])&words),-parts.index(p)))
 
     def told_about(self,number:int,label:str)->bool:
-        mine=_spelled(label)
-        return any(_names(mine,_spelled(need.split(':',1)[0])) for need in self.items[number-1].told)
+      mine=_spelled(label)
+      return any(_names(mine,_spelled(need.split(':',1)[0])) for need in self.items[number-1].told)
 
     def set_lanes(self,lanes:dict[int,list[str]])->None:
-        self.lanes=lanes
-        self.lane_spent=dict.fromkeys(lanes,0)
-        self.done_labels=set()
-        self.revealing=set()
+      self.lanes=lanes
+      self.lane_spent=dict.fromkeys(lanes,0)
+      self.done_labels=set()
+      self.revealing=set()
 
     @_part
     def plan_lanes(self,count:int)->dict[int,list[str]]:
-        self.adopt_labels()
-        table=self.key_table()
-        plan=self.ask('plan',self.plan_prompt(count,table)) or {}
-        lanes,hinted=self.read_plan(plan)
-        return self.lanes_in_order(lanes,table,hinted,plan)
+      self.adopt_labels()
+      table=self.key_table()
+      plan=self.ask('plan',self.plan_prompt(count,table)) or {}
+      lanes,hinted=self.read_plan(plan)
+      return self.lanes_in_order(lanes,table,hinted,plan)
 
     def plan_prompt(self,count:int,table:list[tuple[str,str,int,list[str]]])->str:
-        settled='\n'.join(f'item {n}: {item.name} - settled by the request: '+('; '.join(item.musts) or 'nothing') for n,item in enumerate(self.items,1))
-        heads=[None]+[row[0] for row in table]
-        keys:list[str]=[]
-        for index,(label,name,carried,values) in enumerate(table,1):
-            if label!=heads[index-1]:
-                keys.append(f'category {label!r}:')
-            last=' [several features in one: ask last]' if re.search(CATCH_ALL,name) else ''
-            keys.append(f'  {index}. {name} (on {carried}): '+' | '.join(values)+self.not_stated(label,name,values)+last)
-        parts=[PLAN.replace('COUNT',str(max(1,count))),'REQUEST:\n'+self.request,'ITEMS:\n'+settled]
-        first=[str(x) for x in _items(self.brief.get('ask_first')) if str(x).strip()]
-        if first:
-            parts.append('ASK FIRST (the request asks to be asked about these):\n'+'\n'.join(first))
-        parts.append('ATTRIBUTE KEYS SEEN:\n'+('\n'.join(keys) or '(no full listing records yet)'))
-        return '\n\n'.join(parts)
+      settled='\n'.join(f'item {n}: {item.name} - settled by the request: '+('; '.join(item.musts) or 'nothing') for n,item in enumerate(self.items,1))
+      heads=[None]+[row[0] for row in table]
+      keys:list[str]=[]
+      for index,(label,name,carried,values) in enumerate(table,1):
+          if label!=heads[index-1]:
+              keys.append(f'category {label!r}:')
+          last=' [several features in one: ask last]' if re.search(CATCH_ALL,name) else ''
+          keys.append(f'  {index}. {name} (on {carried}): '+' | '.join(values)+self.not_stated(label,name,values)+last)
+      parts=[PLAN.replace('COUNT',str(max(1,count))),'REQUEST:\n'+self.request,'ITEMS:\n'+settled]
+      first=[str(x) for x in _items(self.brief.get('ask_first')) if str(x).strip()]
+      if first:
+          parts.append('ASK FIRST (the request asks to be asked about these):\n'+'\n'.join(first))
+      parts.append('ATTRIBUTE KEYS SEEN:\n'+('\n'.join(keys) or '(no full listing records yet)'))
+      return '\n\n'.join(parts)
 
     def read_plan(self,plan:dict[str,Any])->tuple[dict[int,list[str]],dict[int,set[str]]]:
-        count=len(self.items)
-        lanes:dict[int,list[str]]={n:[] for n in range(1,count+1)}
-        hinted:dict[int,set[str]]={n:set() for n in lanes}
-        for pick in _items(plan.get('ask')):
-            if not isinstance(pick,dict):
-                continue
-            number=min(max(1,_count(pick.get('item') or 1) or 1),count)
-            label=re.split(r'\s+(?:and|or)\s+|[/,;(]',str(pick.get('label') or ''))[0].strip().rstrip('?.')
-            if not label or len(label.split())>5:
-                continue
-            if _words(label) not in [_words(other) for other in lanes[number]]:
-                lanes[number].append(label)
-            if str(pick.get('hint') or '').strip():
-                hinted[number].add(_words(label))
-                if number not in self.hinted_first:
-                    self.hinted_first.append(number)
-        return lanes,hinted
+      count=len(self.items)
+      lanes:dict[int,list[str]]={n:[] for n in range(1,count+1)}
+      hinted:dict[int,set[str]]={n:set() for n in lanes}
+      for pick in _items(plan.get('ask')):
+          if not isinstance(pick,dict):
+              continue
+          number=min(max(1,_count(pick.get('item') or 1) or 1),count)
+          label=re.split(r'\s+(?:and|or)\s+|[/,;(]',str(pick.get('label') or ''))[0].strip().rstrip('?.')
+          if not label or len(label.split())>5:
+              continue
+          if _words(label) not in [_words(other) for other in lanes[number]]:
+              lanes[number].append(label)
+          if str(pick.get('hint') or '').strip():
+              hinted[number].add(_words(label))
+              if number not in self.hinted_first:
+                  self.hinted_first.append(number)
+      return lanes,hinted
 
     def keyed_first(self,lane:list[str],keys:list[str],marked:set[str],free:Any=None)->list[str]:
-        asked=_spelled(self.request)
-        off=[x for x in lane if _words(x) not in marked and not any(_names(_stem(x),_stem(k)) or _names(_stem(k),_stem(x)) for k in keys) and not _spelled(x)<=asked]
-        if len(keys)<3 or not off:
-            return lane
-        kept=[x for x in lane if x not in off]
-        held={_words(x) for x in kept}
-        self.trace.append({'kind':'lane_offkey','labels':off[:4]})
-        front=list(keys if free is None else free)[:3]
-        return kept+[k for k in front if _words(k) not in held]+off
+      asked=_spelled(self.request)
+      off=[x for x in lane if _words(x) not in marked and not any(_names(_stem(x),_stem(k)) or _names(_stem(k),_stem(x)) for k in keys) and not _spelled(x)<=asked]
+      if len(keys)<3 or not off:
+          return lane
+      kept=[x for x in lane if x not in off]
+      held={_words(x) for x in kept}
+      self.trace.append({'kind':'lane_offkey','labels':off[:4]})
+      front=list(keys if free is None else free)[:3]
+      return kept+[k for k in front if _words(k) not in held]+off
 
     def lanes_in_order(self,lanes,table,hinted,plan):
-        for number in lanes:
-            keys=self.lane_keys(number,table)
-            own,named=self.own_keys(number,table)
-            marked={_words(self.store_spelling(h,own,named)) for h in hinted[number]}
-            lane:list[str]=[]
-            for pick in lanes[number]:
-                spelt=self.store_spelling(pick,own,named)
-                if _words(spelt) not in [_words(other) for other in lane]:
-                    lane.append(spelt)
-            told=self.value_settled(number,table)
-            free=[k for k in keys if k not in told]
-            lane=self.duty_free(lane,table)
-            lane=self.guard_lane(self.keyed_first(lane,keys,marked,free),free,own,marked)
-            seen={_words(other) for other in lane}
-            for key in free:
-                if _words(key) not in seen:
-                    seen.add(_words(key))
-                    lane.append(key)
-            last=[x for x in lane if re.search(CATCH_ALL,_words(x)) and _words(x) not in marked]
-            lanes[number]=self.lane_unique([x for x in lane if x not in last]+last)
-        self.trace.append({'kind':'plan','ask':_clip(plan.get('ask'),120),'lanes':{n:v[:8] for n,v in lanes.items()}})
-        return lanes
+      for number in lanes:
+          keys=self.lane_keys(number,table)
+          own,named=self.own_keys(number,table)
+          marked={_words(self.store_spelling(h,own,named)) for h in hinted[number]}
+          lane:list[str]=[]
+          for pick in lanes[number]:
+              spelt=self.store_spelling(pick,own,named)
+              if _words(spelt) not in [_words(other) for other in lane]:
+                  lane.append(spelt)
+          told=self.value_settled(number,table)
+          free=[k for k in keys if k not in told]
+          lane=self.duty_free(lane,table)
+          lane=self.guard_lane(self.keyed_first(lane,keys,marked,free),free,own,marked)
+          seen={_words(other) for other in lane}
+          for key in free:
+              if _words(key) not in seen:
+                  seen.add(_words(key))
+                  lane.append(key)
+          last=[x for x in lane if re.search(CATCH_ALL,_words(x)) and _words(x) not in marked]
+          lanes[number]=self.lane_unique([x for x in lane if x not in last]+last)
+      self.trace.append({'kind':'plan','ask':_clip(plan.get('ask'),120),'lanes':{n:v[:8] for n,v in lanes.items()}})
+      return lanes
 
     def duty_free(self,lane:list[str],table:list[tuple[str,str,int,list[str]]])->list[str]:
-        steps=[_spelled(p['step']) for p in self.process if str(p.get('step') or '').strip() and p.get('when') in ('order','end') and not p.get('reply',True)]
-        keys=list(dict.fromkeys(row[1] for row in table))
-        if not steps or not keys:
-            return lane
-        named=lambda x:any(_names(_stem(x),_stem(k)) or _names(_stem(k),_stem(x)) or _spelled(x)==_spelled(k) for k in keys)
-        out=[x for x in lane if named(x) or len(_words(x).split())<3 or not any(_spelled(x)<=s for s in steps)]
-        if len(out)<len(lane):
-            self.trace.append({'kind':'duty_label','dropped':[x for x in lane if x not in out][:4]})
-        return out
+      steps=[_spelled(p['step']) for p in self.process if str(p.get('step') or '').strip() and p.get('when') in ('order','end') and not p.get('reply',True)]
+      keys=list(dict.fromkeys(row[1] for row in table))
+      if not steps or not keys:
+          return lane
+      named=lambda x:any(_names(_stem(x),_stem(k)) or _names(_stem(k),_stem(x)) or _spelled(x)==_spelled(k) for k in keys)
+      out=[x for x in lane if named(x) or len(_words(x).split())<3 or not any(_spelled(x)<=s for s in steps)]
+      if len(out)<len(lane):
+          self.trace.append({'kind':'duty_label','dropped':[x for x in lane if x not in out][:4]})
+      return out
 
     def lane_unique(self,lane:list[str])->list[str]:
-        out:list[str]=[]
-        same=lambda a,b:_spelled(a)==_spelled(b) or all(len(w)<=2 for w in _spelled(a)^_spelled(b)) and bool(_spelled(a)&_spelled(b))
-        for label in lane:
-            if all(not same(label,other) for other in out):
-                out.append(label)
-        if len(out)<len(lane):
-            self.trace.append({'kind':'lane_folded','dropped':[x for x in lane if x not in out][:4]})
-        return out
+      out:list[str]=[]
+      same=lambda a,b:_spelled(a)==_spelled(b) or all(len(w)<=2 for w in _spelled(a)^_spelled(b)) and bool(_spelled(a)&_spelled(b))
+      for label in lane:
+          if all(not same(label,other) for other in out):
+              out.append(label)
+      if len(out)<len(lane):
+          self.trace.append({'kind':'lane_folded','dropped':[x for x in lane if x not in out][:4]})
+      return out
 
     def value_settled(self,number:int,table:list[tuple[str,str,int,list[str]]])->set[str]:
-        told=[_kind_set(m.split(':',1)[1]) for m in self.items[number-1].musts if ':' in m and not re.search('\\d',m.split(':',1)[1]) and any(len(w)>=4 for w in _kind_set(m.split(':',1)[1]))]
-        return {r[1] for r in table if self.owner_of(r[0])==number or len(self.items)==1 if any(t<=_kind_set(v) for t in told for v in r[3])}
+      told=[_kind_set(m.split(':',1)[1]) for m in self.items[number-1].musts if ':' in m and not re.search('\\d',m.split(':',1)[1]) and any(len(w)>=4 for w in _kind_set(m.split(':',1)[1]))]
+      return {r[1] for r in table if self.owner_of(r[0])==number or len(self.items)==1 if any(t<=_kind_set(v) for t in told for v in r[3])}
 
     def lane_keys(self,number:int,table:list[tuple[str,str,int,list[str]]])->list[str]:
-        measured:dict[str,bool]={}
-        for _,key,_,values in table:
-            measured[key]=sum(1 for v in values if re.match(r'^\s*[\d.,/x -]+\s*[a-z]{0,6}\s*$',v))*2>len(values)
-        mine=[row for row in table if self.owner_of(row[0])==number]
-        if not mine and len(self.items)==1:
-            mine=list(table)
-        mine.sort(key=lambda r:(len(r[3])<=1 and r[2]>=SAME_VALUE_MIN,-r[2],measured.get(r[1],False),-len(r[3])))
-        settled=[_stem(m.split(':',1)[0]) for m in self.items[number-1].musts]
-        every=[r[1] for r in mine if not any(_names(prop,_stem(r[1])) for prop in settled)]
-        plain=[k for k in every if not re.search(NOT_PROPERTY,k) or re.search(r'\w[ _]models?\b',k)]
-        return [k for k in plain if not re.search(CATCH_ALL,k)]+[k for k in plain if re.search(CATCH_ALL,k)]+[k for k in every if k not in plain]
+      measured:dict[str,bool]={}
+      for _,key,_,values in table:
+          measured[key]=sum(1 for v in values if re.match(r'^\s*[\d.,/x -]+\s*[a-z]{0,6}\s*$',v))*2>len(values)
+      mine=[row for row in table if self.owner_of(row[0])==number]
+      if not mine and len(self.items)==1:
+          mine=list(table)
+      mine.sort(key=lambda r:(len(r[3])<=1 and r[2]>=SAME_VALUE_MIN,-r[2],measured.get(r[1],False),-len(r[3])))
+      settled=[_stem(m.split(':',1)[0]) for m in self.items[number-1].musts]
+      every=[r[1] for r in mine if not any(_names(prop,_stem(r[1])) for prop in settled)]
+      plain=[k for k in every if not re.search(NOT_PROPERTY,k) or re.search(r'\w[ _]models?\b',k)]
+      return [k for k in plain if not re.search(CATCH_ALL,k)]+[k for k in plain if re.search(CATCH_ALL,k)]+[k for k in every if k not in plain]
 
     def own_keys(self,number:int,table:list[tuple[str,str,int,list[str]]])->tuple[dict[str,float],frozenset[str]]:
-        item=self.items[number-1]
-        read=max(1,self.records_of_item(number))
-        own:dict[str,float]={}
-        named=_spelled(item.name)|_spelled(item.shelf)
-        for label,key,carried,_ in table:
-            if self.owner_of(label)==number:
-                own[key]=max(own.get(key,0.0),carried/read)
-                named|=_spelled(label)
-        return own,named
+      item=self.items[number-1]
+      read=max(1,self.records_of_item(number))
+      own:dict[str,float]={}
+      named=_spelled(item.name)|_spelled(item.shelf)
+      for label,key,carried,_ in table:
+          if self.owner_of(label)==number:
+              own[key]=max(own.get(key,0.0),carried/read)
+              named|=_spelled(label)
+      return own,named
 
     def store_spelling(self,label:str,own:dict[str,float],named:frozenset[str])->str:
-        fold=lambda text:re.sub('our\\b','or',re.sub('(?<=[a-z]{3})s\\b','',_words(text)))
-        target=fold(label)
-        for key in own:
-            if fold(key)==target:
-                return key
-        mine=_spelled(label)
-        wider=[k for k in own if mine and mine<_spelled(k) and _spelled(k)-mine<=named]
-        return wider[0] if len(wider)==1 else label
+      fold=lambda text:re.sub('our\\b','or',re.sub('(?<=[a-z]{3})s\\b','',_words(text)))
+      target=fold(label)
+      for key in own:
+          if fold(key)==target:
+              return key
+      mine=_spelled(label)
+      wider=[k for k in own if mine and mine<_spelled(k) and _spelled(k)-mine<=named]
+      return wider[0] if len(wider)==1 else label
 
     def key_share(self,label:str,own:dict[str,float])->float:
-        if _words(label) in own:
-            return own[_words(label)]
-        return max((s for k,s in own.items() if _names(_stem(label),_stem(k)) or _names(_stem(k),_stem(label))),default=0.0)
+      if _words(label) in own:
+          return own[_words(label)]
+      return max((s for k,s in own.items() if _names(_stem(label),_stem(k)) or _names(_stem(k),_stem(label))),default=0.0)
 
     def guard_lane(self,lane:list[str],keys:list[str],own:dict[str,float],marked:set[str])->list[str]:
-        strong=[k for k in keys if own.get(k,0.0)>=GUARD_SHARE and not re.search(CATCH_ALL,k)][:GUARD_KEYS]
-        for key in strong:
-            word=_words(key)
-            head=lane[:3]
-            if word in [_words(x) for x in head]:
-                continue
-            weak=next((i for i,other in enumerate(head) if _words(other) not in marked and self.key_share(other,own)+GUARD_GAP<=own.get(key,0.0)),None)
-            if weak is None and len(lane)>=3:
-                continue
-            placed=[other for other in lane if _words(other)!=word]
-            if weak is not None and len(self.items)>1:
-                moved,placed[weak]=placed[weak],key
-                placed.insert(min(3,len(placed)),moved)
-            else:
-                placed.insert(len(placed) if weak is None else min(len(placed),weak),key)
-            front=[_words(y) for y in placed[:3]]
-            if any(_words(x) in marked and _words(x) not in front for x in head):
-                continue
-            lane=placed
-        return lane
+      strong=[k for k in keys if own.get(k,0.0)>=GUARD_SHARE and not re.search(CATCH_ALL,k)][:GUARD_KEYS]
+      for key in strong:
+          word=_words(key)
+          head=lane[:3]
+          if word in [_words(x) for x in head]:
+              continue
+          weak=next((i for i,other in enumerate(head) if _words(other) not in marked and self.key_share(other,own)+GUARD_GAP<=own.get(key,0.0)),None)
+          if weak is None and len(lane)>=3:
+              continue
+          placed=[other for other in lane if _words(other)!=word]
+          if weak is not None and len(self.items)>1:
+              moved,placed[weak]=placed[weak],key
+              placed.insert(min(3,len(placed)),moved)
+          else:
+              placed.insert(len(placed) if weak is None else min(len(placed),weak),key)
+          front=[_words(y) for y in placed[:3]]
+          if any(_words(x) in marked and _words(x) not in front for x in head):
+              continue
+          lane=placed
+      return lane
 
     def adopt_labels(self)->None:
-        cat_key=self.category_key()
-        if len(self.items)<2 or not cat_key:
-            return
-        self.part_shelves()
-        labels={str(record.get(cat_key) or '') for record in self.full.values()}-{''}
-        owners={label:self.owner_of(label) for label in labels}
-        strays=[label for label in labels if not owners[label]]
-        homed={owners[label] for label in labels if label not in self.adopted}
-        orphans=[n for n in range(1,len(self.items)+1) if n not in homed]
-        if strays and len(orphans)==1:
-            self.adopted.update(dict.fromkeys(strays,orphans[0]))
-            self.trace.append({'kind':'adopted','item':orphans[0],'labels':strays})
+      cat_key=self.category_key()
+      if len(self.items)<2 or not cat_key:
+          return
+      self.part_shelves()
+      labels={str(record.get(cat_key) or '') for record in self.full.values()}-{''}
+      owners={label:self.owner_of(label) for label in labels}
+      strays=[label for label in labels if not owners[label]]
+      homed={owners[label] for label in labels if label not in self.adopted}
+      orphans=[n for n in range(1,len(self.items)+1) if n not in homed]
+      if strays and len(orphans)==1:
+          self.adopted.update(dict.fromkeys(strays,orphans[0]))
+          self.trace.append({'kind':'adopted','item':orphans[0],'labels':strays})
 
     def ask_next(self,told:list[str],floor:int=6)->list[tuple[int,str,str]]:
-        question=self.next_question()
-        if question is None:
-            return []
-        number,labels,apart,text=question
-        batch=self.send([(number,labels[0],text)],floor)
-        if batch:
-            self.hear_answer(number,labels,apart,batch,told)
-        return batch
+      question=self.next_question()
+      if question is None:
+          return []
+      number,labels,apart,text=question
+      batch=self.send([(number,labels[0],text)],floor)
+      if batch:
+          self.hear_answer(number,labels,apart,batch,told)
+      return batch
 
     def next_question(self)->tuple[int,list[str],bool,str]|None:
-        for _ in range(LIST_SIZE):
-            self.follow_up=[f for f in self.follow_up if not self.told_about(f[0],f[1][0])]
-            if self.follow_up:
-                number,labels,apart=self.follow_up.pop(0)
-            else:
-                number,labels=self.lane_pick()
-                apart=False
-                if (len(self.field_questions)==1 and not self.msg_used and not self.no_contact
-                 and not self.before_silent and not self.silent_order and not self.finished
-                 and not self.purchase_pending and not self.order_cancelled and not self.receipts
-                 and not self.order_paused and not self.gate_ok and not self.rushed()
-                 and self.msgs_free()>0 and self.left()>self.limits.question_keep):
-                    scope,prop=next(iter(self.field_questions))
-                    owners=[n for n,item in enumerate(self.items,1) if item.shelf==scope]
-                    key=_words(prop)
-                    if (len(owners)==1 and self.field_terms.get((scope,prop)) is None
-                     and not (number==owners[0] and labels and _words(labels[0])==key)
-                     and (owners[0],key) not in self.done_labels and not self.told_about(owners[0],prop)
-                     and not re.search(r'[?!.\n]|\b(?:approve|confirm|checkout|payment|order)\b',prop,re.I)):
-                        fitted,text=self.compose(owners[0],[prop],False)
-                        if fitted and text not in self.said_texts:
-                            return owners[0],fitted,False,text
-            if not labels:
-                return None
-            if (not apart and len(labels)>1 and number==len(self.items)==1 and self.msg_limit==1
-             and not self.msg_used and self.msgs_free()==1 and not self.process and not self.field_questions):
-              q=self.request.casefold().replace("’","'")
-              pref=re.compile(r"(?:^|(?<=[.!?] ))(?:please )?check my ([a-z]+(?: [a-z]+){0,3}?) preference with me(?=[.!?]|$)")
-              if len(pref.findall(q))==1 and all(re.fullmatch(
-               r"(?:(?:i (?:need|want)|buy|choose|order) (?:one |a |an |the )?(?:cheapest )?(?:suitable |new )?(?:"+re.escape(self.items[0].name.casefold())+r"|one)(?: (?:at )?(?:up to|under) \d+ (?:us cents|cents|dollars))?|my budget is \d+ (?:us cents|cents|dollars)|finish without an order if nothing qualifies|you have (?:\d+ steps(?: and )?)?(?:(?:at most |up to )?(?:one|1) message)?)",v.strip()) for v in pref.sub("",q).split('.') if v.strip()):
-                q=pref.sub(r"ask me about \1",q)
-              if (len(re.findall(r"\bask me\b",q))==1 and not re.search(
-               r"\b(?:don't|never|not|skip|avoid|already|instead|except|unless|both|either|approve|confirm|permission|consent|no need|but|rather|without asking|only if|ignore|including|include|same (?:question|message)|as part|check with|correction|example|disregard|cannot|mustn.t|plus|along with|no questions|no contact|no messages|no longer|as well|also ask)\b",q)):
-                rule=re.compile(r"(?:^|[.!?:] )(?:(?:please )?ask me (?:about |for )(?:my |the )?([a-z]+(?: [a-z]+){0,3}?)|(?:see |find out |i haven't said )?(?:what|which) ([a-z]+(?: [a-z]+){0,3}) i (?:want|prefer|need)(?: (?:on|for) the [a-z]+)?[,]? (?:so )?ask me)(?: first| before (?:you (?:choose|order|buy)|choosing|ordering|buying))?(?:[.!?]|$)")
-                keys=rule.findall(q)
-                rest=rule.sub('.',q)
-                if len(keys)==1 and not re.search(r"[?;]|\b(?:ask|tell|find out|check|preference|please|question|too|also|clarify|contact|whether|which|what)\b",rest) and all(re.match(r" *(?:i(?:'m|'ve| need| want| am)|buy|choose|order|if|finish|you have|my budget)\b",v) for v in rest.split('.') if v.strip()) and not re.search(r"\b(?:and|or)\b",keys[0][0] or keys[0][1]):
-                  hit=[x for x in labels if re.search(r'\b'+re.escape(_words(x))+r'\b',q)]
-                  if len(hit)==1 and _words(hit[0])==(keys[0][0] or keys[0][1]) and not self.told_about(number,hit[0]):labels=hit
-            fitted,text=self.compose(number,labels,apart)
-            if fitted:
-                return number,fitted,apart,text
-            self.done_labels.add((number,_words(labels[0])))
-            self.trace.append({'kind':'ask_too_long','item':number,'label':labels[0]})
-        return None
+      for _ in range(LIST_SIZE):
+          self.follow_up=[f for f in self.follow_up if not self.told_about(f[0],f[1][0])]
+          if self.follow_up:
+              number,labels,apart=self.follow_up.pop(0)
+          else:
+              number,labels=self.lane_pick()
+              apart=False
+              if (len(self.field_questions)==1 and not self.msg_used and not self.no_contact
+               and not self.before_silent and not self.silent_order and not self.finished
+               and not self.purchase_pending and not self.order_cancelled and not self.receipts
+               and not self.order_paused and not self.gate_ok and not self.rushed()
+               and self.msgs_free()>0 and self.left()>self.limits.question_keep):
+                  scope,prop=next(iter(self.field_questions))
+                  owners=[n for n,item in enumerate(self.items,1) if item.shelf==scope]
+                  key=_words(prop)
+                  if (len(owners)==1 and self.field_terms.get((scope,prop)) is None
+                   and not (number==owners[0] and labels and _words(labels[0])==key)
+                   and (owners[0],key) not in self.done_labels and not self.told_about(owners[0],prop)
+                   and not re.search(r'[?!.\n]|\b(?:approve|confirm|checkout|payment|order)\b',prop,re.I)):
+                      fitted,text=self.compose(owners[0],[prop],False)
+                      if fitted and text not in self.said_texts:
+                          return owners[0],fitted,False,text
+          if not labels:
+              return None
+          if (not apart and len(labels)>1 and number==len(self.items)==1 and self.msg_limit==1
+           and not self.msg_used and self.msgs_free()==1 and not self.process and not self.field_questions):
+            q=self.request.casefold().replace("’","'")
+            pref=re.compile(r"(?:^|(?<=[.!?] ))(?:please )?check my ([a-z]+(?: [a-z]+){0,3}?) preference with me(?=[.!?]|$)")
+            if len(pref.findall(q))==1 and all(re.fullmatch(
+             r"(?:(?:i (?:need|want)|buy|choose|order) (?:one |a |an |the )?(?:cheapest )?(?:suitable |new )?(?:"+re.escape(self.items[0].name.casefold())+r"|one)(?: (?:at )?(?:up to|under) \d+ (?:us cents|cents|dollars))?|my budget is \d+ (?:us cents|cents|dollars)|finish without an order if nothing qualifies|you have (?:\d+ steps(?: and )?)?(?:(?:at most |up to )?(?:one|1) message)?)",v.strip()) for v in pref.sub("",q).split('.') if v.strip()):
+              q=pref.sub(r"ask me about \1",q)
+            if (len(re.findall(r"\bask me\b",q))==1 and not re.search(
+             r"\b(?:don't|never|not|skip|avoid|already|instead|except|unless|both|either|approve|confirm|permission|consent|no need|but|rather|without asking|only if|ignore|including|include|same (?:question|message)|as part|check with|correction|example|disregard|cannot|mustn.t|plus|along with|no questions|no contact|no messages|no longer|as well|also ask)\b",q)):
+              rule=re.compile(r"(?:^|[.!?:] )(?:(?:please )?ask me (?:about |for )(?:my |the )?([a-z]+(?: [a-z]+){0,3}?)|(?:see |find out |i haven't said )?(?:what|which) ([a-z]+(?: [a-z]+){0,3}) i (?:want|prefer|need)(?: (?:on|for) the [a-z]+)?[,]? (?:so )?ask me)(?: first| before (?:you (?:choose|order|buy)|choosing|ordering|buying))?(?:[.!?]|$)")
+              keys=rule.findall(q)
+              rest=rule.sub('.',q)
+              if len(keys)==1 and not re.search(r"[?;]|\b(?:ask|tell|find out|check|preference|please|question|too|also|clarify|contact|whether|which|what)\b",rest) and all(re.match(r" *(?:i(?:'m|'ve| need| want| am)|buy|choose|order|if|finish|you have|my budget)\b",v) for v in rest.split('.') if v.strip()) and not re.search(r"\b(?:and|or)\b",keys[0][0] or keys[0][1]):
+                hit=[x for x in labels if re.search(r'\b'+re.escape(_words(x))+r'\b',q)]
+                if len(hit)==1 and _words(hit[0])==(keys[0][0] or keys[0][1]) and not self.told_about(number,hit[0]):labels=hit
+          fitted,text=self.compose(number,labels,apart)
+          if fitted:
+              return number,fitted,apart,text
+          self.done_labels.add((number,_words(labels[0])))
+          self.trace.append({'kind':'ask_too_long','item':number,'label':labels[0]})
+      return None
 
     def lane_pick(self)->tuple[int,list[str]]:
-        rank={n:i for i,n in enumerate(self.hinted_first)}
-        for number in sorted(self.lanes,key=lambda n:(n in self.revealing,self.lane_spent.get(n,0),rank.get(n,len(rank)+n))):
-            left=[label for label in self.lanes[number] if (number,_words(label)) not in self.done_labels and not self.told_about(number,label)]
-            if left:
-                width=1 if self.one_by_one else self.message_width(number)
-                return number,self.old_tail(number,left,width)
-        return 0,[]
+      rank={n:i for i,n in enumerate(self.hinted_first)}
+      for number in sorted(self.lanes,key=lambda n:(n in self.revealing,self.lane_spent.get(n,0),rank.get(n,len(rank)+n))):
+          left=[label for label in self.lanes[number] if (number,_words(label)) not in self.done_labels and not self.told_about(number,label)]
+          if left:
+              width=1 if self.one_by_one else self.message_width(number)
+              return number,self.old_tail(number,left,width)
+      return 0,[]
 
     def message_width(self,number:int)->int:
-        if self.msgs_free()+self.msg_used>=self.limits.list_roomy and not self.late_asked:
-            if self.lists_heard and self.msgs_free()<=1:
-                return self.limits.list_wide
-            if not self.lists_proved:
-                return self.limits.list_pair
-            return self.limits.list_full if self.msgs_free()<=1 else self.limits.list_last
-        free=self.msgs_free()
-        unasked=[n for n in self.lanes if not self.lane_spent.get(n) and any((n,_words(label)) not in self.done_labels and not self.told_about(n,label) for label in self.lanes[n])]
-        if len(self.items)>1 and number in unasked and free<=len(unasked):
-            return self.limits.list_wide if self.lists_proved else self.limits.list_pair
-        return self.last_width() if free<=1 else self.limits.list_pair
+      if self.msgs_free()+self.msg_used>=self.limits.list_roomy and not self.late_asked:
+          if self.lists_heard and self.msgs_free()<=1:
+              return self.limits.list_wide
+          if not self.lists_proved:
+              return self.limits.list_pair
+          return self.limits.list_full if self.msgs_free()<=1 else self.limits.list_last
+      free=self.msgs_free()
+      unasked=[n for n in self.lanes if not self.lane_spent.get(n) and any((n,_words(label)) not in self.done_labels and not self.told_about(n,label) for label in self.lanes[n])]
+      if len(self.items)>1 and number in unasked and free<=len(unasked):
+          return self.limits.list_wide if self.lists_proved else self.limits.list_pair
+      return self.last_width() if free<=1 else self.limits.list_pair
 
     def unmix_heard(self,batch:list[tuple[int,str,str]],had:list[int])->None:
-        text=' '.join(str(answer) for _,_,answer in batch)
-        for n,item in enumerate(self.items,1):
-            fresh=item.told[had[n-1]:]
-            for pointer in [m for m in fresh if (n,m) in self.refs]:
-                moved=self.code_unmix(pointer,[m for m in fresh if (n,m) not in self.refs],text)
-                if not moved:
-                    continue
-                joined=pointer+' (that listing: '+'; '.join(moved)+')'
-                item.told=[joined if m==pointer else m for m in item.told if m not in moved]
-                self.refs=[(k,joined if (k,need)==(n,pointer) else need) for k,need in self.refs]
-                fresh=[joined if m==pointer else m for m in fresh if m not in moved]
-                self.trace.append({'kind':'heard_unmix','item':n,'moved':moved})
+      text=' '.join(str(answer) for _,_,answer in batch)
+      for n,item in enumerate(self.items,1):
+          fresh=item.told[had[n-1]:]
+          for pointer in [m for m in fresh if (n,m) in self.refs]:
+              moved=self.code_unmix(pointer,[m for m in fresh if (n,m) not in self.refs],text)
+              if not moved:
+                  continue
+              joined=pointer+' (that listing: '+'; '.join(moved)+')'
+              item.told=[joined if m==pointer else m for m in item.told if m not in moved]
+              self.refs=[(k,joined if (k,need)==(n,pointer) else need) for k,need in self.refs]
+              fresh=[joined if m==pointer else m for m in fresh if m not in moved]
+              self.trace.append({'kind':'heard_unmix','item':n,'moved':moved})
 
     def last_width(self)->int:
-        if not self.lists_proved:
-            return self.limits.list_pair
-        return self.limits.list_wide if self.reply_kind in ('read','lost') else self.limits.list_last
+      if not self.lists_proved:
+          return self.limits.list_pair
+      return self.limits.list_wide if self.reply_kind in ('read','lost') else self.limits.list_last
 
     def old_tail(self,number:int,left:list[str],width:int)->list[str]:
-        if width<=self.limits.list_last:
-            return left[:width]
-        fresh={_words(label) for label in left}
-        old=list(dict.fromkeys(label for n,labels in self.asked_lists if n==number for label in labels[1:] if _words(label) not in fresh and not self.told_about(number,label)))
-        old=old[:self.limits.list_old]
-        return left[:max(1,width-len(old))]+old
+      if width<=self.limits.list_last:
+          return left[:width]
+      fresh={_words(label) for label in left}
+      old=list(dict.fromkeys(label for n,labels in self.asked_lists if n==number for label in labels[1:] if _words(label) not in fresh and not self.told_about(number,label)))
+      old=old[:self.limits.list_old]
+      return left[:max(1,width-len(old))]+old
 
     def compose(self,number:int,labels:list[str],apart:bool)->tuple[list[str],str]:
-        said=self.item_said(number)
-        if apart:
-            others=' and the '.join(self.twin_partners(number,labels[0]))
-            text=f'Apart from the {others}, which {labels[0]} would you like for the {said}?'
-            args=self.message_args(text) if others and text not in self.said_texts else None
-            return (labels[:1],text) if args and _says(args,text) else ([],'')
-        for size in range(len(labels),0,-1):
-            part=labels[:size]
-            named=f"{', '.join(part[:-1])} or {part[-1]}" if size>1 else part[0]
-            text=f'What {named} would you like for the {said}?'
-            args=self.message_args(text)
-            if args and _says(args,text):
-                return part,text
-        return [],''
+      said=self.item_said(number)
+      if apart:
+          others=' and the '.join(self.twin_partners(number,labels[0]))
+          text=f'Apart from the {others}, which {labels[0]} would you like for the {said}?'
+          args=self.message_args(text) if others and text not in self.said_texts else None
+          return (labels[:1],text) if args and _says(args,text) else ([],'')
+      for size in range(len(labels),0,-1):
+          part=labels[:size]
+          named=f"{', '.join(part[:-1])} or {part[-1]}" if size>1 else part[0]
+          text=f'What {named} would you like for the {said}?'
+          args=self.message_args(text)
+          if args and _says(args,text):
+              return part,text
+      return [],''
 
     def hear_answer(self,number:int,labels:list[str],apart:bool,batch:list[tuple[int,str,str]],told:list[str])->None:
-        self.lane_spent[number]=self.lane_spent.get(number,0)+1
-        had=[len(item.told) for item in self.items]
-        heard=self.hear(batch,len(labels))
-        field=labels[0] if labels else ''
-        paired=False
-        pending_topic=heard.get("crowded")==[1]
-        clash=''
-        if (len(batch)==1 and number==len(self.items)==1 and isinstance(heard.get('needs'),list) and len(heard['needs'])==1
-         and isinstance(r:=heard['needs'][0],dict) and set(r)=={'item','need'} and type(r['item']) is int and r['item']==1
-         and isinstance(r['need'],str) and not any(k!='needs' and (k not in ('free','crowded','drop','budget') or v not in (None,[])) for k,v in heard.items())):
-            clash=r['need']
-        if (len(labels)==2 and len(batch)==1 and self.pair_reply==batch[0] and self.msg_limit==2 and self.msg_used==1
-         and self.asked and not self.late_asked and not self.rushed() and self.msgs_free()==1
-         and number==len(self.items)==1 and _words(labels[0])!=_words(labels[1]) and (clash or not any(heard.values()) or heard.get('crowded')==[1]
-             and not any(v for k,v in heard.items() if k!='crowded'))):
-            for topic in labels:
-                if not re.fullmatch('[a-z]+(?: [a-z]+){0,3}',topic,re.I):
-                    continue
-                hit=re.compile(r"(?:^|(?<=\. ))(?:please )?(?:ask me about (?:my )?"+re.escape(topic)+r"(?: before ordering)?|check my "+re.escape(topic)+r" preference with me)(?=\.|$)",re.I)
-                if len(hit.findall(self.request))==1 and all(re.fullmatch(
-                 r"(?:(?:i (?:need|want)|buy|choose|order) (?:one |a |an |the )?(?:cheapest )?(?:suitable |new )?(?:"+re.escape(self.items[0].name.casefold())+r"|one)(?: (?:at )?(?:up to|under) \d+ (?:us cents|cents|dollars))?|my budget is \d+ (?:us cents|cents|dollars)|finish without an order if nothing qualifies|you have (?:\d+ steps(?: and )?)?(?:(?:at most |up to )?(?:two|2) messages)?)",v.strip()) for v in hit.sub("",self.request).casefold().split('.') if v.strip()):
-                    field=topic
-                    paired=True
-        separate=(paired or clash) and len(self.items)==1 and all(
-         isinstance(t,str) and re.fullmatch('[a-z]+(?: [a-z]+){0,3}: [a-z0-9]+(?:[ -][a-z0-9]+)?',t)
-         and not set(_words(t.replace(':',' ')).split()).intersection(_words(field).split())
-         and re.search(r'(?<![\w-])'+re.escape(t.split(': ')[1])+r'(?![\w-])',self.request,re.I)
-         and any((_fact_block(row) or {}).get(t.split(': ')[0])==t.split(': ')[1] for row in self.full.values())
-         for t in self.items[0].musts)
-        if ((paired or len(labels)==len(batch)==1 and self.sole_answer==(labels[0],batch[0][1],batch[0][2])
-         and self.msg_used==self.msg_limit==2 and (clash or not any(heard.values())))
-         and not apart and number==len(self.items)==1 and not self.failed_choice and not self.order_cancelled and not self.purchase_pending
-         and not self.finished and not self.order_paused and not self.process and not self.field_questions
-         and not self.no_contact and not self.silent_order and not self.before_silent
-         and not self.gate_ok and not any(v[1] for v in self.receipts.values()) and not self.told_about(1,field)):
-            item=self.items[0]
-            key=re.escape(field)
-            if re.fullmatch(r"[a-z]+(?:[ -][a-z]+){0,4}",item.name,re.I):
-                key+=r"(?: of (?:the|my) "+re.escape(item.name)+r"s?)?"
-            words=batch[0][2].strip()
-            values={v for row in self.full.values() for k,v in (_fact_block(row) or {}).items() if k==field and isinstance(v,str)}
-            part=r"([a-z]{3,24}(?:[ -][a-z]{3,24})?|[a-z]{2,8}[0-9]{1,5}|[0-9]{2,5}[a-z]{1,3})"
-            hit=re.fullmatch(r"(?:i (?:need|require|must have) "+part+r" for (?:the|my) "+key+r"|(?:my|the) "+key+r" (?:has to|must|needs to) be "+part+r"|for (?:the|my) "+key+r",? i (?:need|require|must have) "+part+r"|(?:i need|i require|i'll be needing) (?:the |my )?"+key+r" (?:to be|to come out as|set to) "+part+r"|(?:please )?(?:set|keep) (?:the |my )?"+key+r" (?:to|at) "+part+r"|(?:i am|i'm) (?:firm|strict|particular|adamant|stubborn) about (?:the |my )?"+key+r",? and (?:it is|it's) "+part+r" or (?:nothing|no deal|i'm not interested))(?:,? please|, (?:no (?:substitutes|alternatives|exceptions|compromises|two ways about it)|nothing else))?[.!]?",words,re.I)
-            if hit:
-                v=next(x for x in hit.groups() if x)
-                if (not item.free and not item.dropped and not any(re.search(r'\b'+key+r'\b',str(x),re.I) for x in item.musts)
-                 and not re.search(r'\b(?:approve|approval|authorize|authorization|pay|payment|total|price|cost|fee|budget|quantity|number|pack|unit|count|discount|address|postal|account|card|code|pin|id|sku|date|shipping|delivery|seller|merchant|status|stock|order)\b',field,re.I)
-                 and (not clash or not item.told and separate and not getattr(self,'closed_questions',False)
-                  and any(clash==field+': '+x and re.fullmatch(part,x) and x.lower()!=v.lower()
-                   and sum(y.lower()==x.lower() for y in values)==1 for x in values))
-                 and v in values and len({x.lower() for x in values})>=2 and sum(x.lower()==v.lower() for x in values)==1
-                 and not re.search(r"\b(?:no|or|if|without|less|more|below|over|under|next|first|last|second|third|previous|former|latter|neither|than|cheaper|larger|smaller|bigger|not|any|all|either|both|none|never|nothing|anything|and|but|nor|except|unless|only|maybe|unknown|other|same|different|another|please|yes|cancel|approve|decline|skip|whatever|unsure|instead|indifferent|preference)\b",v,re.I)):
-                    heard={'needs':[{'item':1,'need':field+': '+v}]}
-        if clash:paired=False
-        free=bool(_items(heard.get('free')))
-        if len(labels)>1:
-            self.asked_lists.append((number,list(labels)))
-            heard.pop('free',None)
-        self.take_heard(heard,told)
-        self.unmix_heard(batch,had)
-        new:list[str]=[]
-        for n,item in enumerate(self.items,1):
-            if len(item.told)>had[n-1]:
-                self.revealing.add(n)
-                new+=item.told[had[n-1]:]
-        crowded=any(_count(x)==1 for x in _items(heard.get('crowded')))
-        if (not new and (not any(heard.values()) or heard.get('crowded')==[1]
-         and not any(v for k,v in heard.items() if k!='crowded')) and not free and len(labels)==2 and len(batch)==1
-         and number==len(self.items)==1 and self.msg_limit==2 and self.msg_used==1 and self.msgs_free()==1
-         and self.asked and not self.late_asked and not self.process and not self.field_questions and not self.no_contact
-         and not self.before_silent and not self.silent_order and not self.order_cancelled and not self.purchase_pending
-         and self.split_reply==batch[0][1:] and not self.rushed() and not self.failed_choice
-         and not self.finished and not self.order_paused and not any(v[1] for v in self.receipts.values()) and not self.gate_ok
-         and not self.told_about(number,labels[0]) and _words(labels[0])!=_words(labels[1])
-         and re.fullmatch('[a-z]+(?: [a-z]+){0,3}',labels[0],re.I)):
-            hit=re.compile(r"(?:^|(?<=\. ))(?:please )?(?:ask me about (?:my )?"+re.escape(labels[0])+r"(?: before ordering)?|check my "+re.escape(labels[0])+r" preference with me)(?=\.|$)",re.I)
-            if len(hit.findall(self.request))==1 and all(re.fullmatch(
-             r"(?:(?:i (?:need|want)|buy|choose|order) (?:one |a |an |the )?(?:cheapest )?(?:suitable |new )?(?:"+re.escape(self.items[0].name.casefold())+r"|one)(?: (?:at )?(?:up to|under) \d+ (?:us cents|cents|dollars))?|my budget is \d+ (?:us cents|cents|dollars)|finish without an order if nothing qualifies|you have (?:\d+ steps(?: and )?)?(?:(?:at most |up to )?(?:two|2) messages)?)",v.strip()) for v in hit.sub("",self.request).casefold().split('.') if v.strip()):
-                self.sole_answer=labels[0]
-                crowded=True
-        if (paired and not (pending_topic and field!=labels[0]) and not new and not any(heard.get(k) for k in ('needs','free','drop','budget')) and not apart
-         and not self.failed_choice and not self.order_cancelled and not self.purchase_pending and not self.process
-         and not self.field_questions and not self.no_contact and not self.silent_order and not self.before_silent
-         and not self.finished and not self.order_paused and not self.gate_ok and not any(v[1] for v in self.receipts.values())
-         and not getattr(self,'closed_questions',False) and not getattr(self,'held_topic',False)
-         and not any((self.items[0].free,self.items[0].dropped,self.items[0].told)) and separate
-         and len({val.casefold() for row in self.full.values() if isinstance(val:=(_fact_block(row) or {}).get(field),str) and val.strip()})>=2
-         and (number,_words(field)) not in self.done_labels and not self.told_about(1,field)):
-            cue=' '.join(batch[0][2].split())
-            if (self.split_reply==batch[0][1:] and not re.search(r'\b(?:first|second|last)\b',cue,re.I)
-             or re.fullmatch(r"(?:please )?(?:(?:could|would|can) (?:you|we) )?(?:(?:ask|take)(?: me)? (?:those|them|the questions) separately|(?:ask me a single|one) question per (?:turn|message))(?: for me)?(?:,? please)?[.!?]?",cue,re.I)
-             or re.fullmatch(r"(?:one (?:thing|question) at a time[.] )?(?:please )?ask me about (?:my |the )?"+re.escape(field)+r" first[.!]?",cue,re.I)):
-                labels=[field,labels[1] if field==labels[0] else labels[0]]
-                self.sole_answer=field
-                crowded=True
-        if len(labels)>1 and not crowded:
-            self.lists_heard+=1
-            if len(new)>=2:
-                self.lists_proved+=1
-        self.reply_kind='told' if new else 'crowded' if crowded else 'read' if free else 'lost'
-        self.settle(number,labels,apart,[] if paired and new else new,crowded or (paired and bool(new) and pending_topic and field!=labels[0]))
-        if not new and not crowded:
-            self.retire_offkey(labels)
+      self.lane_spent[number]=self.lane_spent.get(number,0)+1
+      had=[len(item.told) for item in self.items]
+      heard=self.hear(batch,len(labels))
+      field=labels[0] if labels else ''
+      paired=False
+      pending_topic=heard.get("crowded")==[1]
+      clash=''
+      if (len(batch)==1 and number==len(self.items)==1 and isinstance(heard.get('needs'),list) and len(heard['needs'])==1
+       and isinstance(r:=heard['needs'][0],dict) and set(r)=={'item','need'} and type(r['item']) is int and r['item']==1
+       and isinstance(r['need'],str) and not any(k!='needs' and (k not in ('free','crowded','drop','budget') or v not in (None,[])) for k,v in heard.items())):
+          clash=r['need']
+      if (len(labels)==2 and len(batch)==1 and self.pair_reply==batch[0] and self.msg_limit==2 and self.msg_used==1
+       and self.asked and not self.late_asked and not self.rushed() and self.msgs_free()==1
+       and number==len(self.items)==1 and _words(labels[0])!=_words(labels[1]) and (clash or not any(heard.values()) or heard.get('crowded')==[1]
+           and not any(v for k,v in heard.items() if k!='crowded'))):
+          for topic in labels:
+              if not re.fullmatch('[a-z]+(?: [a-z]+){0,3}',topic,re.I):
+                  continue
+              hit=re.compile(r"(?:^|(?<=\. ))(?:please )?(?:ask me about (?:my )?"+re.escape(topic)+r"(?: before ordering)?|check my "+re.escape(topic)+r" preference with me)(?=\.|$)",re.I)
+              if len(hit.findall(self.request))==1 and all(re.fullmatch(
+               r"(?:(?:i (?:need|want)|buy|choose|order) (?:one |a |an |the )?(?:cheapest )?(?:suitable |new )?(?:"+re.escape(self.items[0].name.casefold())+r"|one)(?: (?:at )?(?:up to|under) \d+ (?:us cents|cents|dollars))?|my budget is \d+ (?:us cents|cents|dollars)|finish without an order if nothing qualifies|you have (?:\d+ steps(?: and )?)?(?:(?:at most |up to )?(?:two|2) messages)?)",v.strip()) for v in hit.sub("",self.request).casefold().split('.') if v.strip()):
+                  field=topic
+                  paired=True
+      separate=(paired or clash) and len(self.items)==1 and all(
+       isinstance(t,str) and re.fullmatch('[a-z]+(?: [a-z]+){0,3}: [a-z0-9]+(?:[ -][a-z0-9]+)?',t)
+       and not set(_words(t.replace(':',' ')).split()).intersection(_words(field).split())
+       and re.search(r'(?<![\w-])'+re.escape(t.split(': ')[1])+r'(?![\w-])',self.request,re.I)
+       and any((_fact_block(row) or {}).get(t.split(': ')[0])==t.split(': ')[1] for row in self.full.values())
+       for t in self.items[0].musts)
+      if ((paired or len(labels)==len(batch)==1 and self.sole_answer==(labels[0],batch[0][1],batch[0][2])
+       and self.msg_used==self.msg_limit==2 and (clash or not any(heard.values())))
+       and not apart and number==len(self.items)==1 and not self.failed_choice and not self.order_cancelled and not self.purchase_pending
+       and not self.finished and not self.order_paused and not self.process and not self.field_questions
+       and not self.no_contact and not self.silent_order and not self.before_silent
+       and not self.gate_ok and not any(v[1] for v in self.receipts.values()) and not self.told_about(1,field)):
+          item=self.items[0]
+          key=re.escape(field)
+          if re.fullmatch(r"[a-z]+(?:[ -][a-z]+){0,4}",item.name,re.I):
+              key+=r"(?: of (?:the|my) "+re.escape(item.name)+r"s?)?"
+          words=batch[0][2].strip()
+          values={v for row in self.full.values() for k,v in (_fact_block(row) or {}).items() if k==field and isinstance(v,str)}
+          part=r"([a-z]{3,24}(?:[ -][a-z]{3,24})?|[a-z]{2,8}[0-9]{1,5}|[0-9]{2,5}[a-z]{1,3})"
+          hit=re.fullmatch(r"(?:i (?:need|require|must have) "+part+r" for (?:the|my) "+key+r"|(?:my|the) "+key+r" (?:has to|must|needs to) be "+part+r"|for (?:the|my) "+key+r",? i (?:need|require|must have) "+part+r"|(?:i need|i require|i'll be needing) (?:the |my )?"+key+r" (?:to be|to come out as|set to) "+part+r"|(?:please )?(?:set|keep) (?:the |my )?"+key+r" (?:to|at) "+part+r"|(?:i am|i'm) (?:firm|strict|particular|adamant|stubborn) about (?:the |my )?"+key+r",? and (?:it is|it's) "+part+r" or (?:nothing|no deal|i'm not interested))(?:,? please|, (?:no (?:substitutes|alternatives|exceptions|compromises|two ways about it)|nothing else))?[.!]?",words,re.I)
+          if hit:
+              v=next(x for x in hit.groups() if x)
+              if (not item.free and not item.dropped and not any(re.search(r'\b'+key+r'\b',str(x),re.I) for x in item.musts)
+               and not re.search(r'\b(?:approve|approval|authorize|authorization|pay|payment|total|price|cost|fee|budget|quantity|number|pack|unit|count|discount|address|postal|account|card|code|pin|id|sku|date|shipping|delivery|seller|merchant|status|stock|order)\b',field,re.I)
+               and (not clash or not item.told and separate and not getattr(self,'closed_questions',False)
+                and any(clash==field+': '+x and re.fullmatch(part,x) and x.lower()!=v.lower()
+                 and sum(y.lower()==x.lower() for y in values)==1 for x in values))
+               and v in values and len({x.lower() for x in values})>=2 and sum(x.lower()==v.lower() for x in values)==1
+               and not re.search(r"\b(?:no|or|if|without|less|more|below|over|under|next|first|last|second|third|previous|former|latter|neither|than|cheaper|larger|smaller|bigger|not|any|all|either|both|none|never|nothing|anything|and|but|nor|except|unless|only|maybe|unknown|other|same|different|another|please|yes|cancel|approve|decline|skip|whatever|unsure|instead|indifferent|preference)\b",v,re.I)):
+                  heard={'needs':[{'item':1,'need':field+': '+v}]}
+      if clash:paired=False
+      free=bool(_items(heard.get('free')))
+      if len(labels)>1:
+          self.asked_lists.append((number,list(labels)))
+          heard.pop('free',None)
+      self.take_heard(heard,told)
+      self.unmix_heard(batch,had)
+      new:list[str]=[]
+      for n,item in enumerate(self.items,1):
+          if len(item.told)>had[n-1]:
+              self.revealing.add(n)
+              new+=item.told[had[n-1]:]
+      crowded=any(_count(x)==1 for x in _items(heard.get('crowded')))
+      if (not new and (not any(heard.values()) or heard.get('crowded')==[1]
+       and not any(v for k,v in heard.items() if k!='crowded')) and not free and len(labels)==2 and len(batch)==1
+       and number==len(self.items)==1 and self.msg_limit==2 and self.msg_used==1 and self.msgs_free()==1
+       and self.asked and not self.late_asked and not self.process and not self.field_questions and not self.no_contact
+       and not self.before_silent and not self.silent_order and not self.order_cancelled and not self.purchase_pending
+       and self.split_reply==batch[0][1:] and not self.rushed() and not self.failed_choice
+       and not self.finished and not self.order_paused and not any(v[1] for v in self.receipts.values()) and not self.gate_ok
+       and not self.told_about(number,labels[0]) and _words(labels[0])!=_words(labels[1])
+       and re.fullmatch('[a-z]+(?: [a-z]+){0,3}',labels[0],re.I)):
+          hit=re.compile(r"(?:^|(?<=\. ))(?:please )?(?:ask me about (?:my )?"+re.escape(labels[0])+r"(?: before ordering)?|check my "+re.escape(labels[0])+r" preference with me)(?=\.|$)",re.I)
+          if len(hit.findall(self.request))==1 and all(re.fullmatch(
+           r"(?:(?:i (?:need|want)|buy|choose|order) (?:one |a |an |the )?(?:cheapest )?(?:suitable |new )?(?:"+re.escape(self.items[0].name.casefold())+r"|one)(?: (?:at )?(?:up to|under) \d+ (?:us cents|cents|dollars))?|my budget is \d+ (?:us cents|cents|dollars)|finish without an order if nothing qualifies|you have (?:\d+ steps(?: and )?)?(?:(?:at most |up to )?(?:two|2) messages)?)",v.strip()) for v in hit.sub("",self.request).casefold().split('.') if v.strip()):
+              self.sole_answer=labels[0]
+              crowded=True
+      if (paired and not (pending_topic and field!=labels[0]) and not new and not any(heard.get(k) for k in ('needs','free','drop','budget')) and not apart
+       and not self.failed_choice and not self.order_cancelled and not self.purchase_pending and not self.process
+       and not self.field_questions and not self.no_contact and not self.silent_order and not self.before_silent
+       and not self.finished and not self.order_paused and not self.gate_ok and not any(v[1] for v in self.receipts.values())
+       and not getattr(self,'closed_questions',False) and not getattr(self,'held_topic',False)
+       and not any((self.items[0].free,self.items[0].dropped,self.items[0].told)) and separate
+       and len({val.casefold() for row in self.full.values() if isinstance(val:=(_fact_block(row) or {}).get(field),str) and val.strip()})>=2
+       and (number,_words(field)) not in self.done_labels and not self.told_about(1,field)):
+          cue=' '.join(batch[0][2].split())
+          if (self.split_reply==batch[0][1:] and not re.search(r'\b(?:first|second|last)\b',cue,re.I)
+           or re.fullmatch(r"(?:please )?(?:(?:could|would|can) (?:you|we) )?(?:(?:ask|take)(?: me)? (?:those|them|the questions) separately|(?:ask me a single|one) question per (?:turn|message))(?: for me)?(?:,? please)?[.!?]?",cue,re.I)
+           or re.fullmatch(r"(?:one (?:thing|question) at a time[.] )?(?:please )?ask me about (?:my |the )?"+re.escape(field)+r" first[.!]?",cue,re.I)):
+              labels=[field,labels[1] if field==labels[0] else labels[0]]
+              self.sole_answer=field
+              crowded=True
+      if len(labels)>1 and not crowded:
+          self.lists_heard+=1
+          if len(new)>=2:
+              self.lists_proved+=1
+      self.reply_kind='told' if new else 'crowded' if crowded else 'read' if free else 'lost'
+      self.settle(number,labels,apart,[] if paired and new else new,crowded or (paired and bool(new) and pending_topic and field!=labels[0]))
+      if not new and not crowded:
+          self.retire_offkey(labels)
 
     def retire_offkey(self,labels:list[str])->None:
-        keys=list(dict.fromkeys(row[1] for row in self.key_table()))
-        if not keys:
-            return
-        off=[x for x in labels if not any(_names(_stem(x),_stem(k)) or _names(_stem(k),_stem(x)) or _spelled(x)==_spelled(k) for k in keys)]
-        gone=[]
-        for number,lane in self.lanes.items():
-            for label in lane:
-                if any(_spelled(label)==_spelled(x) for x in off) and (number,_words(label)) not in self.done_labels:
-                    self.done_labels.add((number,_words(label)))
-                    gone.append(label)
-        if gone:
-            self.trace.append({'kind':'offkey_retired','labels':list(dict.fromkeys(gone))[:4]})
+      keys=list(dict.fromkeys(row[1] for row in self.key_table()))
+      if not keys:
+          return
+      off=[x for x in labels if not any(_names(_stem(x),_stem(k)) or _names(_stem(k),_stem(x)) or _spelled(x)==_spelled(k) for k in keys)]
+      gone=[]
+      for number,lane in self.lanes.items():
+          for label in lane:
+              if any(_spelled(label)==_spelled(x) for x in off) and (number,_words(label)) not in self.done_labels:
+                  self.done_labels.add((number,_words(label)))
+                  gone.append(label)
+      if gone:
+          self.trace.append({'kind':'offkey_retired','labels':list(dict.fromkeys(gone))[:4]})
 
     def settle(self,number:int,labels:list[str],apart:bool,new:list[str],crowded:bool)->None:
-        if len(labels)==1:
-            self.settle_one(number,labels[0],apart,bool(new),crowded)
-            return
-        if crowded and not new:
-            self.go_single(number)
-            still=[label for label in labels if (number,_words(label)) not in self.done_labels]
-            if still:
-                self.follow_up.insert(0,(number,still[:1],False))
-                self.list_rest[number]=[label for label in still if label!=still[0]]
-            return
-        if not crowded and len(labels)<=self.limits.list_short and (self.one_by_one or not new):
-            self.done_labels.update((number,_words(label)) for label in labels)
-            self.trace.append({'kind':'list_settled','item':number,'done':list(labels),'next':[],'short':True})
-            return
-        self.reorder_lane(new,labels,number)
+      if len(labels)==1:
+          self.settle_one(number,labels[0],apart,bool(new),crowded)
+          return
+      if crowded and not new:
+          self.go_single(number)
+          still=[label for label in labels if (number,_words(label)) not in self.done_labels]
+          if still:
+              self.follow_up.insert(0,(number,still[:1],False))
+              self.list_rest[number]=[label for label in still if label!=still[0]]
+          return
+      if not crowded and len(labels)<=self.limits.list_short and (self.one_by_one or not new):
+          self.done_labels.update((number,_words(label)) for label in labels)
+          self.trace.append({'kind':'list_settled','item':number,'done':list(labels),'next':[],'short':True})
+          return
+      self.reorder_lane(new,labels,number)
 
     def settle_one(self,number:int,label:str,apart:bool,revealed:bool,crowded:bool)->None:
-        self.done_labels.add((number,_words(label)))
-        if not revealed and not crowded:
-            self.rest_of_list(number)
-            return
-        self.list_rest.pop(number,None)
-        if not crowded:
-            return
-        self.go_single(number)
-        if revealed:
-            return
-        if number not in self.split_named and self.name_parts(number):
-            self.split_named.add(number)
-            self.trace.append({'kind':'one_product','item':number,'said':self.item_said(number)})
-            self.follow_up.insert(0,(number,[label],False))
-        elif not apart:
-            self.twin_reask(number,label)
+      self.done_labels.add((number,_words(label)))
+      if not revealed and not crowded:
+          self.rest_of_list(number)
+          return
+      self.list_rest.pop(number,None)
+      if not crowded:
+          return
+      self.go_single(number)
+      if revealed:
+          return
+      if number not in self.split_named and self.name_parts(number):
+          self.split_named.add(number)
+          self.trace.append({'kind':'one_product','item':number,'said':self.item_said(number)})
+          self.follow_up.insert(0,(number,[label],False))
+      elif not apart:
+          self.twin_reask(number,label)
 
     def rest_of_list(self,number:int)->None:
-        rest=[label for label in self.list_rest.pop(number,[]) if (number,_words(label)) not in self.done_labels and not self.told_about(number,label)]
-        unasked=self.spare_message(number) if rest else None
-        if unasked is None:
-            return
-        self.follow_up.insert(0,(number,rest[:1],False))
-        if len(rest)>1:
-            self.list_rest[number]=rest[1:]
-        self.trace.append({'kind':'list_rest','item':number,'label':rest[0],'unasked':unasked})
+      rest=[label for label in self.list_rest.pop(number,[]) if (number,_words(label)) not in self.done_labels and not self.told_about(number,label)]
+      unasked=self.spare_message(number) if rest else None
+      if unasked is None:
+          return
+      self.follow_up.insert(0,(number,rest[:1],False))
+      if len(rest)>1:
+          self.list_rest[number]=rest[1:]
+      self.trace.append({'kind':'list_rest','item':number,'label':rest[0],'unasked':unasked})
 
     def spare_message(self,number:int)->list[int]|None:
-        unasked=[n for n in self.lanes if n!=number and not self.lane_spent.get(n)]
-        return unasked if self.msgs_free()>len(unasked) else None
+      unasked=[n for n in self.lanes if n!=number and not self.lane_spent.get(n)]
+      return unasked if self.msgs_free()>len(unasked) else None
 
     def twin_reask(self,number:int,label:str)->None:
-        if (number,_words(label)) in self.twin_tried:
-            return
-        partners=self.twin_partners(number,label)
-        unasked=self.spare_message(number) if partners and self.twin_room(number) else None
-        if unasked is None:
-            return
-        self.twin_tried.add((number,_words(label)))
-        self.follow_up.insert(0,(number,[label],True))
-        self.trace.append({'kind':'twin_ask','item':number,'label':label,'apart':partners})
+      if (number,_words(label)) in self.twin_tried:
+          return
+      partners=self.twin_partners(number,label)
+      unasked=self.spare_message(number) if partners and self.twin_room(number) else None
+      if unasked is None:
+          return
+      self.twin_tried.add((number,_words(label)))
+      self.follow_up.insert(0,(number,[label],True))
+      self.trace.append({'kind':'twin_ask','item':number,'label':label,'apart':partners})
 
     def twin_room(self,number:int)->bool:
-        silent=[n for n in self.lanes if n!=number and n not in self.revealing]
-        return self.msgs_free()>2*len(silent)
+      silent=[n for n in self.lanes if n!=number and n not in self.revealing]
+      return self.msgs_free()>2*len(silent)
 
     def twin_partners(self,number:int,label:str)->list[str]:
-        mine=_spelled(label)
-        cat_key=self.category_key()
-        item=self.items[number-1]
-        records=[record for record in self.full.values() if cat_key and self.owns(item,str(record.get(cat_key) or ''))]
-        if not records and len(self.items)==1:
-            records=list(self.full.values())
-        carried:dict[str,int]={}
-        for record in records:
-            for key in dict.fromkeys(_words(k) for k in _fact_block(record) or {}):
-                carried[key]=carried.get(key,0)+1
-        partners:list[str]=[]
-        for key in sorted(carried,key=lambda k:(not _spelled(k)<mine,-carried[k])):
-            near=_spelled(key)
-            if len(partners)<2 and near!=mine and near&mine:
-                partners.append(key)
-        return partners
+      mine=_spelled(label)
+      cat_key=self.category_key()
+      item=self.items[number-1]
+      records=[record for record in self.full.values() if cat_key and self.owns(item,str(record.get(cat_key) or ''))]
+      if not records and len(self.items)==1:
+          records=list(self.full.values())
+      carried:dict[str,int]={}
+      for record in records:
+          for key in dict.fromkeys(_words(k) for k in _fact_block(record) or {}):
+              carried[key]=carried.get(key,0)+1
+      partners:list[str]=[]
+      for key in sorted(carried,key=lambda k:(not _spelled(k)<mine,-carried[k])):
+          near=_spelled(key)
+          if len(partners)<2 and near!=mine and near&mine:
+              partners.append(key)
+      return partners
 
     def go_single(self,number:int)->None:
-        if not self.one_by_one:
-            self.one_by_one=True
-            self.trace.append({'kind':'lists_off','item':number})
-        if not self.unanswered:
-            return
-        fresh={(n,_words(label)) for n,labels in self.unanswered for label in labels}-self.done_labels
-        self.done_labels|=fresh
-        self.follow_up=[f for f in self.follow_up if (f[0],_words(f[1][0])) not in self.done_labels]
-        self.trace.append({'kind':'quiet_cleared','lists':len(self.unanswered),'labels':len(fresh)})
-        self.unanswered=[]
+      if not self.one_by_one:
+          self.one_by_one=True
+          self.trace.append({'kind':'lists_off','item':number})
+      if not self.unanswered:
+          return
+      fresh={(n,_words(label)) for n,labels in self.unanswered for label in labels}-self.done_labels
+      self.done_labels|=fresh
+      self.follow_up=[f for f in self.follow_up if (f[0],_words(f[1][0])) not in self.done_labels]
+      self.trace.append({'kind':'quiet_cleared','lists':len(self.unanswered),'labels':len(fresh)})
+      self.unanswered=[]
 
     def reorder_lane(self,new:list[str],labels:list[str],number:int)->None:
-        hit=self.answered_label(labels,new) if new else -1
-        if not self.one_by_one:
-            self.unanswered.append((number,labels[:hit]+labels[hit+1:] if hit>=0 else list(labels)))
-        misses=0 if hit>=0 else self.list_misses.get(number,0)+1
-        self.list_misses[number]=misses
-        ahead=labels[hit+1:] if hit>=0 else labels[:0:-1]
-        self.done_labels.update((number,_words(label)) for label in labels[:max(hit,0)+1])
-        others=[label for label in self.lanes.get(number) or [] if label not in labels]
-        if misses and misses % 2==0:
-            middle=(len(ahead)-1)/2
-            ahead=[ahead[i] for i in sorted(range(len(ahead)),key=lambda i:(abs(i-middle),i))]
-            self.lanes[number]=others+ahead
-        else:
-            self.lanes[number]=ahead+others
-        self.trace.append({'kind':'list_settled','item':number,'done':labels[:hit+1],'next':ahead[:4]})
+      hit=self.answered_label(labels,new) if new else -1
+      if not self.one_by_one:
+          self.unanswered.append((number,labels[:hit]+labels[hit+1:] if hit>=0 else list(labels)))
+      misses=0 if hit>=0 else self.list_misses.get(number,0)+1
+      self.list_misses[number]=misses
+      ahead=labels[hit+1:] if hit>=0 else labels[:0:-1]
+      self.done_labels.update((number,_words(label)) for label in labels[:max(hit,0)+1])
+      others=[label for label in self.lanes.get(number) or [] if label not in labels]
+      if misses and misses % 2==0:
+          middle=(len(ahead)-1)/2
+          ahead=[ahead[i] for i in sorted(range(len(ahead)),key=lambda i:(abs(i-middle),i))]
+          self.lanes[number]=others+ahead
+      else:
+          self.lanes[number]=ahead+others
+      self.trace.append({'kind':'list_settled','item':number,'done':labels[:hit+1],'next':ahead[:4]})
 
     def answered_label(self,labels:list[str],new:list[str])->int:
-        shown:dict[str,set[str]]={}
-        for _,key,_,values in self.key_table():
-            shown.setdefault(_words(key),set()).update(w for v in values for w in _roots(v))
-        best=len(labels)
-        for need in new:
-            prop,_,value=need.partition(':')
-            for score in (lambda label:len(_spelled(label)&_spelled(prop)),lambda label:len(shown.get(_words(label),set())&_roots(value))):
-                scores=[score(label) for label in labels]
-                if max(scores,default=0)>0:
-                    best=min(best,scores.index(max(scores)))
-                    break
-        return best if best<len(labels) else -1
+      shown:dict[str,set[str]]={}
+      for _,key,_,values in self.key_table():
+          shown.setdefault(_words(key),set()).update(w for v in values for w in _roots(v))
+      best=len(labels)
+      for need in new:
+          prop,_,value=need.partition(':')
+          for score in (lambda label:len(_spelled(label)&_spelled(prop)),lambda label:len(shown.get(_words(label),set())&_roots(value))):
+              scores=[score(label) for label in labels]
+              if max(scores,default=0)>0:
+                  best=min(best,scores.index(max(scores)))
+                  break
+      return best if best<len(labels) else -1
 
     def message_args(self,text:str)->dict[str,Any]|None:
-        schema=self.schemas.get(self.roles.get('ask') or '') or {}
-        props=schema.get('properties') or {}
-        required=schema.get('required') or []
-        args=self.carry_text(props,required,text)
-        if not args:
-            return None
-        for key in required:
-            if key not in args:
-                args[key]=_filler(props.get(key) or {})
-                if args[key] is None:
-                    return None
-        faults:list[str]=[]
-        args=_shape(args,schema,'args',faults)
-        return None if faults else args
+      schema=self.schemas.get(self.roles.get('ask') or '') or {}
+      props=schema.get('properties') or {}
+      required=schema.get('required') or []
+      args=self.carry_text(props,required,text)
+      if not args:
+          return None
+      for key in required:
+          if key not in args:
+              args[key]=_filler(props.get(key) or {})
+              if args[key] is None:
+                  return None
+      faults:list[str]=[]
+      args=_shape(args,schema,'args',faults)
+      return None if faults else args
 
     def carry_text(self,props:dict[str,Any],required:list[str],text:str)->dict[str,Any]:
-        plain=[k for k,v in props.items() if isinstance(v,dict) and 'string' in _kinds(v) and 'enum' not in v and 'const' not in v]
-        pool=[k for k in required if k in plain] or plain
-        if pool:
-            return {max(pool,key=lambda k:(not re.search(NOT_MESSAGE,_snake(k),re.I),bool(re.search(MESSAGE_FIELD,_snake(k),re.I)),props[k].get('maxLength') or 10**6)):text}
-        for key,spec in props.items():
-            if not isinstance(spec,dict):
-                continue
-            inner=next((k for k,v in (spec.get('properties') or {}).items() if isinstance(v,dict) and 'string' in _kinds(v)),None)
-            if 'array' in _kinds(spec):
-                return {key:[text]}
-            if inner:
-                return {key:{inner:text}}
-        return {}
+      plain=[k for k,v in props.items() if isinstance(v,dict) and 'string' in _kinds(v) and 'enum' not in v and 'const' not in v]
+      pool=[k for k in required if k in plain] or plain
+      if pool:
+          return {max(pool,key=lambda k:(not re.search(NOT_MESSAGE,_snake(k),re.I),bool(re.search(MESSAGE_FIELD,_snake(k),re.I)),props[k].get('maxLength') or 10**6)):text}
+      for key,spec in props.items():
+          if not isinstance(spec,dict):
+              continue
+          inner=next((k for k,v in (spec.get('properties') or {}).items() if isinstance(v,dict) and 'string' in _kinds(v)),None)
+          if 'array' in _kinds(spec):
+              return {key:[text]}
+          if inner:
+              return {key:{inner:text}}
+      return {}
 
     @_part
     def send(self,questions:list[tuple[int,str,str]],floor:int=6,stage:str="order")->list[tuple[int,str,str]]:
-        tool=self.roles['ask']
-        sent:list[tuple[int,str,str]]=[]
-        for number,field,text in questions:
-            args=None if self.finished or self.left()<=floor or self.msg_used>=self.msg_limit else self.message_args(text)
-            before=self.gate_key(stage)
-            reply=self.act(tool,args) if args else None
-            if reply is None:
-                break
-            self.msg_used+=1
-            self.said_texts.add(text)
-            answer=reply.get('observation')
-            if self.msg_used==1 and number==1 and len(self.items)==1:
-                raw=next(iter(answer.values())) if isinstance(answer,dict) and len(answer)==1 and not _failed(answer) else answer
-                if field and isinstance(answer,(dict,str)):
-                    short=next(iter(answer.values())) if isinstance(answer,dict) and len(answer)==1 else answer
-                    if isinstance(short,str) and re.fullmatch('(?:(?:please|only|exactly) )?[a-z][a-z-]{1,23}(?: please)?[.!]?',short.strip(),re.I):
-                        another=any(_words(k)!=_words(field) and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',str(k))
-                         and any(re.search(r'\b'+re.escape(x)+r'(?:,\s*|\s+(?:and|or)\s+)'+re.escape(y)+r'\b',text,re.I)
-                         for x,y in ((field,k),(k,field)))
-                         for row in self.full.values() for k in (_fact_block(row) or {}))
-                        if another or not re.search(r'\b'+re.escape(field)+r'\b',text,re.I):
-                            self.failed_choice=True
-                if (field and not self.failed_choice and isinstance(answer,dict) and len(answer)==1
-                 and next(iter(answer)) in ('value','answer','reply')):
-                    token=next(iter(answer.values()))
-                    if (isinstance(token,str) and re.fullmatch('[A-Za-z][A-Za-z-]{1,23}[.!]?',token.strip())
-                     and token.strip().rstrip('.!').casefold() not in {
-                     'yes','no','ok','okay','any','none','unknown','unavailable','cancel','cancelled',
-                     'success','failed','error','invalid','denied','decline','refused','false','true','stop'}
-                     and re.search(r'\b'+re.escape(field)+r'\b',text,re.I)
-                     and any(_words(k)==_words(field) and isinstance(v,str) for row in self.full.values()
-                     for k,v in (_fact_block(row) or {}).items())):
-                        raw=token
-                if isinstance(raw,str) and len(raw)<=80:
-                    self.first_choice=text,re.sub('[.!]$','',raw.strip()).casefold()
-                if (field and isinstance(answer,dict)
-                 and (answer.get('error') or len(answer)==1 and next(iter(answer)) in ('status','reason')
-                 or str(answer.get('status') or '').strip().casefold() in
-                 {'unavailable','denied','error','invalid','failed','refused','cancelled'})):
-                    self.failed_choice=True
-            words=self.spoken(answer)
-            if (field and number==1 and self.msg_used==1 and self.msg_limit==2
-             and (isinstance(answer,str) or isinstance(answer,dict) and len(answer)==1 and next(iter(answer)) in ('value','reply','answer') and isinstance(next(iter(answer.values())),str))
-             and re.fullmatch(r"(?:please |(?:can|could|would) (?:you|we) )?(?:just )?(?:one (?:question|thing|topic) at a time|split (?:them|those) up(?=,? i['’]d rather answer them separately)|split (?:the|your) questions up|(?:ask|take)(?: me)? (?:them|those|(?:the|your) questions) (?:separately|in turns?))(?:,? (?:please|(?:with )?(?:just )?the first (?:one )?(?:now|for now))|,? i['’]d rather answer them separately|,? then the next|(?:,? please)?[.!] ask me the first one on its own)?[.!?]?",words.strip(),re.I)):
-                self.split_reply=text,words
-            if (self.msg_used==2 and number==1 and field and self.sole_answer==field and len(words)<=160
-             and (isinstance(answer,str) or isinstance(answer,dict) and len(answer)==1 and next(iter(answer)) in ('value','reply','answer') and isinstance(next(iter(answer.values())),str))):
-                self.sole_answer=field,text,words
-            if (self.msg_used==1 and number==1 and field and self.msg_limit==2 and len(words)<=160
-             and (isinstance(answer,str) or isinstance(answer,dict) and len(answer)==1 and next(iter(answer)) in ('value','reply','answer') and isinstance(next(iter(answer.values())),str))):
-                self.pair_reply=number,text,words
-            sent.append((number,text,words))
-            self.done_log.append(f'step {self.step}: message to the shopper {text!r} -> reply {words[:300]!r} (cart then: {self.cart_mark()})')
-            self.done_steps.append(self.step)
-            self.trace.append({'kind':'ask','q':text,'a':words[:300]})
-            self.keep_receipt(before,tool,args,answer,text)
-            self.bind_field(answer,before)
-            self.revise_total(answer,before)
-            self.reply_pushes(tool,answer)
-            if isinstance(answer,dict) and answer.get('error'):
-                break
-        return sent
+      tool=self.roles['ask']
+      sent:list[tuple[int,str,str]]=[]
+      for number,field,text in questions:
+          args=None if self.finished or self.left()<=floor or self.msg_used>=self.msg_limit else self.message_args(text)
+          before=self.gate_key(stage)
+          reply=self.act(tool,args) if args else None
+          if reply is None:
+              break
+          self.msg_used+=1
+          self.said_texts.add(text)
+          answer=reply.get('observation')
+          if self.msg_used==1 and number==1 and len(self.items)==1:
+              raw=next(iter(answer.values())) if isinstance(answer,dict) and len(answer)==1 and not _failed(answer) else answer
+              if field and isinstance(answer,(dict,str)):
+                  short=next(iter(answer.values())) if isinstance(answer,dict) and len(answer)==1 else answer
+                  if isinstance(short,str) and re.fullmatch('(?:(?:please|only|exactly) )?[a-z][a-z-]{1,23}(?: please)?[.!]?',short.strip(),re.I):
+                      another=any(_words(k)!=_words(field) and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',str(k))
+                       and any(re.search(r'\b'+re.escape(x)+r'(?:,\s*|\s+(?:and|or)\s+)'+re.escape(y)+r'\b',text,re.I)
+                       for x,y in ((field,k),(k,field)))
+                       for row in self.full.values() for k in (_fact_block(row) or {}))
+                      if another or not re.search(r'\b'+re.escape(field)+r'\b',text,re.I):
+                          self.failed_choice=True
+              if (field and not self.failed_choice and isinstance(answer,dict) and len(answer)==1
+               and next(iter(answer)) in ('value','answer','reply')):
+                  token=next(iter(answer.values()))
+                  if (isinstance(token,str) and re.fullmatch('[A-Za-z][A-Za-z-]{1,23}[.!]?',token.strip())
+                   and token.strip().rstrip('.!').casefold() not in {
+                   'yes','no','ok','okay','any','none','unknown','unavailable','cancel','cancelled',
+                   'success','failed','error','invalid','denied','decline','refused','false','true','stop'}
+                   and re.search(r'\b'+re.escape(field)+r'\b',text,re.I)
+                   and any(_words(k)==_words(field) and isinstance(v,str) for row in self.full.values()
+                   for k,v in (_fact_block(row) or {}).items())):
+                      raw=token
+              if isinstance(raw,str) and len(raw)<=80:
+                  self.first_choice=text,re.sub('[.!]$','',raw.strip()).casefold()
+              if (field and isinstance(answer,dict)
+               and (answer.get('error') or len(answer)==1 and next(iter(answer)) in ('status','reason')
+               or str(answer.get('status') or '').strip().casefold() in
+               {'unavailable','denied','error','invalid','failed','refused','cancelled'})):
+                  self.failed_choice=True
+          words=self.spoken(answer)
+          if (field and number==1 and self.msg_used==1 and self.msg_limit==2
+           and (isinstance(answer,str) or isinstance(answer,dict) and len(answer)==1 and next(iter(answer)) in ('value','reply','answer') and isinstance(next(iter(answer.values())),str))
+           and re.fullmatch(r"(?:please |(?:can|could|would) (?:you|we) )?(?:just )?(?:one (?:question|thing|topic) at a time|split (?:them|those) up(?=,? i['’]d rather answer them separately)|split (?:the|your) questions up|(?:ask|take)(?: me)? (?:them|those|(?:the|your) questions) (?:separately|in turns?))(?:,? (?:please|(?:with )?(?:just )?the first (?:one )?(?:now|for now))|,? i['’]d rather answer them separately|,? then the next|(?:,? please)?[.!] ask me the first one on its own)?[.!?]?",words.strip(),re.I)):
+              self.split_reply=text,words
+          if (self.msg_used==2 and number==1 and field and self.sole_answer==field and len(words)<=160
+           and (isinstance(answer,str) or isinstance(answer,dict) and len(answer)==1 and next(iter(answer)) in ('value','reply','answer') and isinstance(next(iter(answer.values())),str))):
+              self.sole_answer=field,text,words
+          if (self.msg_used==1 and number==1 and field and self.msg_limit==2 and len(words)<=160
+           and (isinstance(answer,str) or isinstance(answer,dict) and len(answer)==1 and next(iter(answer)) in ('value','reply','answer') and isinstance(next(iter(answer.values())),str))):
+              self.pair_reply=number,text,words
+          sent.append((number,text,words))
+          self.done_log.append(f'step {self.step}: message to the shopper {text!r} -> reply {words[:300]!r} (cart then: {self.cart_mark()})')
+          self.done_steps.append(self.step)
+          self.trace.append({'kind':'ask','q':text,'a':words[:300]})
+          self.keep_receipt(before,tool,args,answer,text)
+          self.bind_field(answer,before)
+          self.revise_total(answer,before)
+          self.reply_pushes(tool,answer)
+          if isinstance(answer,dict) and answer.get('error'):
+              break
+      return sent
 
     def revise_total(self,answer,before):
-        if self.total_bound is None:
-            return
-        said=self.delivered_answer(answer,'order')
-        if not said:
-            return
-        revised=re.fullmatch('my total budget is now '+TOTAL_VALUE+'[.]?',said.strip(),re.I)
-        if not revised or revised[2].upper()!=self.total_bound[1]:
-            return
-        amount=float(revised[1])
-        if amount==self.total_bound[0]:
-            return
-        self.invalidate_terms(before)
-        self.total_bound=amount,self.total_bound[1]
+      if self.total_bound is None:
+          return
+      said=self.delivered_answer(answer,'order')
+      if not said:
+          return
+      revised=re.fullmatch('my total budget is now '+TOTAL_VALUE+'[.]?',said.strip(),re.I)
+      if not revised or revised[2].upper()!=self.total_bound[1]:
+          return
+      amount=float(revised[1])
+      if amount==self.total_bound[0]:
+          return
+      self.invalidate_terms(before)
+      self.total_bound=amount,self.total_bound[1]
 
     def reply_pushes(self,tool:str,answer:Any)->None:
-        if not isinstance(answer,dict):
-            return
-        pushed=[s for v in answer.values() if isinstance(v,list) for s in v if isinstance(s,str) and len(s.split())>=3 and s not in self.heard]
-        meaning=self.take_note(pushed) if pushed else ''
-        if meaning:
-            self.queued.append(f'(seen on {tool}) {meaning}')
-            self.trace.append({'kind':'reply_note','note':meaning[:200]})
+      if not isinstance(answer,dict):
+          return
+      pushed=[s for v in answer.values() if isinstance(v,list) for s in v if isinstance(s,str) and len(s.split())>=3 and s not in self.heard]
+      meaning=self.take_note(pushed) if pushed else ''
+      if meaning:
+          self.queued.append(f'(seen on {tool}) {meaning}')
+          self.trace.append({'kind':'reply_note','note':meaning[:200]})
 
     def spoken(self,observation:Any)->str:
-        if isinstance(observation,str):
-            return observation
-        found:list[str]=[]
-        stack:list[tuple[Any,int]]=[(observation,0)]
-        while stack:
-            node,depth=stack.pop()
-            if depth>4:
-                continue
-            if isinstance(node,str):
-                if len(node.split())>=2:
-                    found.append(node)
-            elif isinstance(node,(dict,list)):
-                inner=list(node.values()) if isinstance(node,dict) else list(node)
-                stack.extend((x,depth+1) for x in reversed(inner))
-        return ' '.join(found)[:800] if found else _dump(observation)[:400]
+      if isinstance(observation,str):
+          return observation
+      found:list[str]=[]
+      stack:list[tuple[Any,int]]=[(observation,0)]
+      while stack:
+          node,depth=stack.pop()
+          if depth>4:
+              continue
+          if isinstance(node,str):
+              if len(node.split())>=2:
+                  found.append(node)
+          elif isinstance(node,(dict,list)):
+              inner=list(node.values()) if isinstance(node,dict) else list(node)
+              stack.extend((x,depth+1) for x in reversed(inner))
+      return ' '.join(found)[:800] if found else _dump(observation)[:400]
 
     @_part
     def hear(self,sent:list[tuple[int,str,str]],size:int=1)->dict[str,Any]:
-        if size<=1 and self.quiet_reply(sent):
-            self.trace.append({'kind':'quiet_reply','a':sent[0][2][:80]})
-            return {}
-        self.heard_once=True
-        tail=self.hear_tail(sent,size)
-        heard=self.ask('hear',HEAR+tail,[LIGHT,HEAVY]) or {}
-        checked=self.check_heard(sent,tail,heard)
-        return self.keep_negation(sent,self.drop_chatter(checked if isinstance(checked,dict) else heard,[answer for _,_,answer in sent]),tail)
+      if size<=1 and self.quiet_reply(sent):
+          self.trace.append({'kind':'quiet_reply','a':sent[0][2][:80]})
+          return {}
+      self.heard_once=True
+      tail=self.hear_tail(sent,size)
+      heard=self.ask('hear',HEAR+tail,[LIGHT,HEAVY]) or {}
+      checked=self.check_heard(sent,tail,heard)
+      return self.keep_negation(sent,self.drop_chatter(checked if isinstance(checked,dict) else heard,[answer for _,_,answer in sent]),tail)
 
     def keep_negation(self,sent:list[tuple[int,str,str]],heard:dict[str,Any],asked:str='')->dict[str,Any]:
-        replies=[str(answer) for _,_,answer in sent]
-        parts=_items(heard.get('needs'))
-        if (len(sent)==len(parts)==len(self.items)==1 and sent[0][0]==1
-         and not any(heard.get(k) for k in ('drop','free','crowded'))):
-            entry=parts[0]
-            if (isinstance(entry,dict) and type(entry.get('item')) is int and entry['item']==1
-             and entry.get('points') in (False,None)):
-                key,sep,value=str(entry.get('need') or '').partition(':')
-                key,value=key.strip(),value.strip()
-                reply=re.sub('[.!]$','',replies[0].strip())
-                if (self.first_choice and self.msg_used==1 and self.first_choice==(sent[0][1],reply.casefold())
-                 and sep and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',key)
-                 and re.search(r'\b'+re.escape(key)+r'\b',sent[0][1],re.I)
-                 and re.fullmatch('[A-Za-z][A-Za-z-]{1,23} [A-Za-z][A-Za-z-]{1,23}',reply)
-                 and value.casefold() in reply.casefold().split()
-                 and not set(reply.casefold().split())&(STATED_LOOSE|{
-                 'no','not','never','avoid','and','or','except','without','exclude','prefer','please','only',
-                 'exactly','sure','fine','okay','yes','thanks','maybe','ideally','just','either','rather','usually'})
-                 and not re.search(POINTING+'|'+NEGATED+'|'+LIMIT,reply,re.I)
-                 and any(_words(k)==_words(key) and isinstance(v,str) for row in self.full.values()
-                 for k,v in (_fact_block(row) or {}).items())):
-                    entry['need']=key+': '+reply.lower()
-                if (sep and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',key)
-                 and re.fullmatch('[A-Za-z][A-Za-z-]{1,23}(?: [A-Za-z][A-Za-z-]{1,23})?',value)
-                 and not set(value.casefold().split())&{'preference','preferences','choice','matter','problem','thanks','thank','need','restriction','restrictions','requirements','requirement','limit','limits','difference','and','or','but','no','not','avoid'}
-                 and re.search(r'\b'+re.escape(key)+r'\b',sent[0][1],re.I)
-                 and re.fullmatch('(?:no|(?:please )?avoid) '+re.escape(value)
-                 + '(?:(?: or |, only )[A-Za-z][A-Za-z-]{1,23})?',reply,re.I)):
-                    observed={v.strip().casefold() for row in self.full.values()
-                     for k,v in (_fact_block(row) or {}).items()
-                     if _words(k)==_words(key) and isinstance(v,str)}
-                    if observed and reply.casefold() not in observed:
-                        entry['need']=key+': '+reply.lower().removeprefix('please ')
-        for entry in _items(heard.get('needs')):
-            if not isinstance(entry,dict) or entry.get('points') is not True:
-                continue
-            prop,sep,value=str(entry.get('need') or '').partition(':')
-            body=value.strip()
-            if not sep or len(body)<12 or re.search(NEGATED,body,re.I):
-                continue
-            for reply in replies:
-                at=reply.lower().find(body[:24].lower())
-                lead=re.search('('+NEGATED+')\\s*$',reply[:at],re.I) if at>0 else None
-                if lead:
-                    negated=f'{prop.strip()}: {lead.group(1).lower()} {body}'
-                    held=self.negation_holds(entry,negated,asked)
-                    if held:
-                        entry['need']=negated
-                    self.trace.append({'kind':'heard_negation','need':negated[:120],'kept':held})
-                    break
-        return heard
+      replies=[str(answer) for _,_,answer in sent]
+      parts=_items(heard.get('needs'))
+      if (len(sent)==len(parts)==len(self.items)==1 and sent[0][0]==1
+       and not any(heard.get(k) for k in ('drop','free','crowded'))):
+          entry=parts[0]
+          if (isinstance(entry,dict) and type(entry.get('item')) is int and entry['item']==1
+           and entry.get('points') in (False,None)):
+              key,sep,value=str(entry.get('need') or '').partition(':')
+              key,value=key.strip(),value.strip()
+              reply=re.sub('[.!]$','',replies[0].strip())
+              if (self.first_choice and self.msg_used==1 and self.first_choice==(sent[0][1],reply.casefold())
+               and sep and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',key)
+               and re.search(r'\b'+re.escape(key)+r'\b',sent[0][1],re.I)
+               and re.fullmatch('[A-Za-z][A-Za-z-]{1,23} [A-Za-z][A-Za-z-]{1,23}',reply)
+               and value.casefold() in reply.casefold().split()
+               and not set(reply.casefold().split())&(STATED_LOOSE|{
+               'no','not','never','avoid','and','or','except','without','exclude','prefer','please','only',
+               'exactly','sure','fine','okay','yes','thanks','maybe','ideally','just','either','rather','usually'})
+               and not re.search(POINTING+'|'+NEGATED+'|'+LIMIT,reply,re.I)
+               and any(_words(k)==_words(key) and isinstance(v,str) for row in self.full.values()
+               for k,v in (_fact_block(row) or {}).items())):
+                  entry['need']=key+': '+reply.lower()
+              if (sep and re.fullmatch('[A-Za-z][A-Za-z -]{0,35}',key)
+               and re.fullmatch('[A-Za-z][A-Za-z-]{1,23}(?: [A-Za-z][A-Za-z-]{1,23})?',value)
+               and not set(value.casefold().split())&{'preference','preferences','choice','matter','problem','thanks','thank','need','restriction','restrictions','requirements','requirement','limit','limits','difference','and','or','but','no','not','avoid'}
+               and re.search(r'\b'+re.escape(key)+r'\b',sent[0][1],re.I)
+               and re.fullmatch('(?:no|(?:please )?avoid) '+re.escape(value)
+               + '(?:(?: or |, only )[A-Za-z][A-Za-z-]{1,23})?',reply,re.I)):
+                  observed={v.strip().casefold() for row in self.full.values()
+                   for k,v in (_fact_block(row) or {}).items()
+                   if _words(k)==_words(key) and isinstance(v,str)}
+                  if observed and reply.casefold() not in observed:
+                      entry['need']=key+': '+reply.lower().removeprefix('please ')
+      for entry in _items(heard.get('needs')):
+          if not isinstance(entry,dict) or entry.get('points') is not True:
+              continue
+          prop,sep,value=str(entry.get('need') or '').partition(':')
+          body=value.strip()
+          if not sep or len(body)<12 or re.search(NEGATED,body,re.I):
+              continue
+          for reply in replies:
+              at=reply.lower().find(body[:24].lower())
+              lead=re.search('('+NEGATED+')\\s*$',reply[:at],re.I) if at>0 else None
+              if lead:
+                  negated=f'{prop.strip()}: {lead.group(1).lower()} {body}'
+                  held=self.negation_holds(entry,negated,asked)
+                  if held:
+                      entry['need']=negated
+                  self.trace.append({'kind':'heard_negation','need':negated[:120],'kept':held})
+                  break
+      return heard
 
     def negation_holds(self,entry:dict[str,Any],need:str,asked:str)->bool:
-        if not asked or LIGHT not in self.judges() or self.no_credit:
-            return False
-        text=(f'(item {self.entry_item(entry)}) ' if len(self.items)>1 else '')+need
-        got=self.ask('sense',SENSE+asked+'\n\nREQUIREMENTS THE READER WROTE:\n1. '+text) or {}
-        for check in _items(got.get('checks') if isinstance(got,dict) else None):
-            if isinstance(check,dict) and _count(check.get('n'))==1:
-                return check.get('accepts_meets') is True and check.get('accepts_breaks') is False
-        return False
+      if not asked or LIGHT not in self.judges() or self.no_credit:
+          return False
+      text=(f'(item {self.entry_item(entry)}) ' if len(self.items)>1 else '')+need
+      got=self.ask('sense',SENSE+asked+'\n\nREQUIREMENTS THE READER WROTE:\n1. '+text) or {}
+      for check in _items(got.get('checks') if isinstance(got,dict) else None):
+          if isinstance(check,dict) and _count(check.get('n'))==1:
+              return check.get('accepts_meets') is True and check.get('accepts_breaks') is False
+      return False
 
     def hear_tail(self,sent:list[tuple[int,str,str]],size:int)->str:
-        products='\n'.join(f'item {n}: {it.name}' for n,it in enumerate(self.items,1))
-        budget=self.budget_text() if self.budget is not None else 'none stated'
-        width=f'; the message asked about {size} things at once' if size>1 else ''
-        pairs=[]
-        for i,(n,q,a) in enumerate(sent,1):
-            about=f'about item {n}' if n else 'about several items'
-            pairs.append(f'{i}. ({about}{width}) Q: {q}\nA: {a}')
-        return '\n\nITEMS:\n'+products+'\n\nBUDGET NOW:\n'+budget+'\n\nQUESTIONS AND ANSWERS:\n'+'\n'.join(pairs)
+      products='\n'.join(f'item {n}: {it.name}' for n,it in enumerate(self.items,1))
+      budget=self.budget_text() if self.budget is not None else 'none stated'
+      width=f'; the message asked about {size} things at once' if size>1 else ''
+      pairs=[]
+      for i,(n,q,a) in enumerate(sent,1):
+          about=f'about item {n}' if n else 'about several items'
+          pairs.append(f'{i}. ({about}{width}) Q: {q}\nA: {a}')
+      return '\n\nITEMS:\n'+products+'\n\nBUDGET NOW:\n'+budget+'\n\nQUESTIONS AND ANSWERS:\n'+'\n'.join(pairs)
 
     def anchor_words(self)->set[str]:
-        texts:list[str]=[str(self.request or '')]
-        for item in self.items:
-            texts+=[item.name,item.shelf or '']+list(item.musts)
-        for label,name,_,values in self.key_table():
-            texts+=[label,name]+[str(v) for v in values]
-        for record in self.full.values():
-            texts+=[str(v) for v in (_fact_block(record) or {}).values()]
-        known:set[str]=set()
-        for text in texts:
-            known|=_spelled(' '.join(re.findall('[A-Za-z0-9]+',text)))
-        return known
+      texts:list[str]=[str(self.request or '')]
+      for item in self.items:
+          texts+=[item.name,item.shelf or '']+list(item.musts)
+      for label,name,_,values in self.key_table():
+          texts+=[label,name]+[str(v) for v in values]
+      for record in self.full.values():
+          texts+=[str(v) for v in (_fact_block(record) or {}).values()]
+      known:set[str]=set()
+      for text in texts:
+          known|=_spelled(' '.join(re.findall('[A-Za-z0-9]+',text)))
+      return known
 
     def drop_chatter(self,heard:dict[str,Any],replies:Any=())->dict[str,Any]:
-        needs=_items(heard.get('needs'))
-        if not needs or not _items(heard.get('free')):
-            return heard
-        known=self.anchor_words()
-        said:set[str]=set()
-        for reply in replies or ():
-            said|=_spelled(' '.join(re.findall('[A-Za-z0-9]+',str(reply))))
-        kept=[]
-        for entry in needs:
-            value=str(entry.get('need') or '').partition(':')[2] if isinstance(entry,dict) else ''
-            prop=str(entry.get('need') or '').partition(':')[0] if isinstance(entry,dict) else ''
-            if any(len(w)>=4 and w in said for w in _spelled(' '.join(re.findall('[A-Za-z0-9]+',prop)))):
-                kept.append(entry)
-                continue
-            words={w for w in _spelled(' '.join(re.findall('[A-Za-z0-9]+',value))) if len(w)>=QUIET_WORD}
-            if isinstance(entry,dict) and entry.get('points') is not True and words and not re.search('\\d',value) and not words&known:
-                self.trace.append({'kind':'heard_chatter','need':str(entry.get('need'))[:80]})
-                continue
-            kept.append(entry)
-        return {**heard,'needs':kept} if len(kept)<len(needs) else heard
+      needs=_items(heard.get('needs'))
+      if not needs or not _items(heard.get('free')):
+          return heard
+      known=self.anchor_words()
+      said:set[str]=set()
+      for reply in replies or ():
+          said|=_spelled(' '.join(re.findall('[A-Za-z0-9]+',str(reply))))
+      kept=[]
+      for entry in needs:
+          value=str(entry.get('need') or '').partition(':')[2] if isinstance(entry,dict) else ''
+          prop=str(entry.get('need') or '').partition(':')[0] if isinstance(entry,dict) else ''
+          if any(len(w)>=4 and w in said for w in _spelled(' '.join(re.findall('[A-Za-z0-9]+',prop)))):
+              kept.append(entry)
+              continue
+          words={w for w in _spelled(' '.join(re.findall('[A-Za-z0-9]+',value))) if len(w)>=QUIET_WORD}
+          if isinstance(entry,dict) and entry.get('points') is not True and words and not re.search('\\d',value) and not words&known:
+              self.trace.append({'kind':'heard_chatter','need':str(entry.get('need'))[:80]})
+              continue
+          kept.append(entry)
+      return {**heard,'needs':kept} if len(kept)<len(needs) else heard
 
     @_soft(None)
     @_part
     def check_heard(self,sent:list[tuple[int,str,str]],asked:str,heard:dict[str,Any])->dict[str,Any]:
-        replies=[answer for _,_,answer in sent]
-        doubtful=[e for e in self.letter_limits(heard.get('needs'),replies) if re.search(HEARD_NOT,str(e['need']).partition(':')[2],re.I)]
-        doubts=self.second_look(doubtful,asked) if doubtful and LIGHT in self.judges() else []
-        if not doubts:
-            return heard
-        again=self.ask('rehear',REHEAR+HEAR+asked+'\n\nSECOND LOOK:\n'+'\n'.join(doubts)) if HEAVY in self.judges() and not self.no_credit else None
-        needs=again.get('needs') if isinstance(again,dict) else None
-        settled=[str(e.get('need')) for e in needs if isinstance(e,dict)] if isinstance(needs,list) else None
-        self.trace.append({'kind':'heard_doubt','a':' | '.join(replies)[:200],'doubts':doubts,'settled':settled})
-        if settled is None:
-            return heard
-        self.letter_limits(needs,replies)
-        return {**heard,'needs':needs}
+      replies=[answer for _,_,answer in sent]
+      doubtful=[e for e in self.letter_limits(heard.get('needs'),replies) if re.search(HEARD_NOT,str(e['need']).partition(':')[2],re.I)]
+      doubts=self.second_look(doubtful,asked) if doubtful and LIGHT in self.judges() else []
+      if not doubts:
+          return heard
+      again=self.ask('rehear',REHEAR+HEAR+asked+'\n\nSECOND LOOK:\n'+'\n'.join(doubts)) if HEAVY in self.judges() and not self.no_credit else None
+      needs=again.get('needs') if isinstance(again,dict) else None
+      settled=[str(e.get('need')) for e in needs if isinstance(e,dict)] if isinstance(needs,list) else None
+      self.trace.append({'kind':'heard_doubt','a':' | '.join(replies)[:200],'doubts':doubts,'settled':settled})
+      if settled is None:
+          return heard
+      self.letter_limits(needs,replies)
+      return {**heard,'needs':needs}
 
     def letter_limits(self,needs:Any,replies:list[str])->list[dict[str,Any]]:
-        rest:list[dict[str,Any]]=[]
-        for entry in _items(needs):
-            text=str(entry.get('need') or '').strip() if isinstance(entry,dict) else ''
-            if not text or entry.get('points') is True:
-                continue
-            fixed=_reply_limit(text,replies)
-            if not fixed:
-                rest.append(entry)
-                continue
-            self.trace.append({'kind':'heard_letters','a':' | '.join(replies)[:200],'heard':text,'now':fixed})
-            entry['need']=fixed
-        return rest
+      rest:list[dict[str,Any]]=[]
+      for entry in _items(needs):
+          text=str(entry.get('need') or '').strip() if isinstance(entry,dict) else ''
+          if not text or entry.get('points') is True:
+              continue
+          fixed=_reply_limit(text,replies)
+          if not fixed:
+              rest.append(entry)
+              continue
+          self.trace.append({'kind':'heard_letters','a':' | '.join(replies)[:200],'heard':text,'now':fixed})
+          entry['need']=fixed
+      return rest
 
     def second_look(self,doubtful:list[dict[str,Any]],asked:str)->list[str]:
-        many=len(self.items)>1
-        listed=[(f'(item {self.entry_item(e)}) ' if many else '')+str(e['need']).strip() for e in doubtful]
-        numbered='\n'.join(f'{n}. {text}' for n,text in enumerate(listed,1))
-        got=self.ask('sense',SENSE+asked+'\n\nREQUIREMENTS THE READER WROTE:\n'+numbered) or {}
-        doubts:list[str]=[]
-        for check in _items(got.get('checks')):
-            if not isinstance(check,dict):
-                continue
-            n=_count(check.get('n'))
-            meets,breaks=check.get('accepts_meets'),check.get('accepts_breaks')
-            if n is None or not 1<=n<=len(doubtful) or not isinstance(meets,bool) or not isinstance(breaks,bool) or (meets and not breaks):
-                continue
-            would_meet='' if meets else 'not '
-            would_break='' if breaks else 'not '
-            meet_text=str(check.get('meets') or '')[:80]
-            break_text=str(check.get('breaks') or '')[:80]
-            doubts.append(f'- the first reader wrote "{listed[n-1]}"; asked about it, a second reader said the shopper would {would_meet}accept a listing with "{meet_text}" and would {would_break}accept one with "{break_text}"')
-        self.trace.append({'kind':'heard_sense','needs':listed,'doubts':len(doubts)})
-        return doubts
+      many=len(self.items)>1
+      listed=[(f'(item {self.entry_item(e)}) ' if many else '')+str(e['need']).strip() for e in doubtful]
+      numbered='\n'.join(f'{n}. {text}' for n,text in enumerate(listed,1))
+      got=self.ask('sense',SENSE+asked+'\n\nREQUIREMENTS THE READER WROTE:\n'+numbered) or {}
+      doubts:list[str]=[]
+      for check in _items(got.get('checks')):
+          if not isinstance(check,dict):
+              continue
+          n=_count(check.get('n'))
+          meets,breaks=check.get('accepts_meets'),check.get('accepts_breaks')
+          if n is None or not 1<=n<=len(doubtful) or not isinstance(meets,bool) or not isinstance(breaks,bool) or (meets and not breaks):
+              continue
+          would_meet='' if meets else 'not '
+          would_break='' if breaks else 'not '
+          meet_text=str(check.get('meets') or '')[:80]
+          break_text=str(check.get('breaks') or '')[:80]
+          doubts.append(f'- the first reader wrote "{listed[n-1]}"; asked about it, a second reader said the shopper would {would_meet}accept a listing with "{meet_text}" and would {would_break}accept one with "{break_text}"')
+      self.trace.append({'kind':'heard_sense','needs':listed,'doubts':len(doubts)})
+      return doubts
 
     @_soft(False)
     def quiet_reply(self,sent:list[tuple[int,str,str]])->bool:
-        if not self.heard_once:
-            return False
-        texts:list[str]=[]
-        for item in self.items:
-            texts+=[item.name,item.shelf or '']
-            texts+=[' '.join(re.findall('[A-Za-z0-9]+',need.split(':',1)[0])) for need in item.musts+item.told]
-        for label,name,_,_ in self.key_table():
-            texts+=[name,label]
-        known:set[str]=set()
-        for text in texts:
-            known|=_spelled(text)
-        for record in self.full.values():
-            for value in (_fact_block(record) or {}).values():
-                known.update(w for w in _spelled(' '.join(re.findall('[A-Za-z0-9]+',str(value)))) if len(w)>=QUIET_WORD)
-        for _,question,answer in sent:
-            asked=re.sub(r'\b(?:what|which|would|you|like|for|the|please|tell|me|and|or)\b',' ',question,flags=re.I)
-            near=known|_spelled(' '.join(re.findall('[A-Za-z0-9]+',asked)))
-            if re.search('\\d',answer) or _spelled(' '.join(re.findall('[A-Za-z0-9]+',answer)))&near or re.search(ASK_WORDS,answer,re.I):
-                return False
-        return True
+      if not self.heard_once:
+          return False
+      texts:list[str]=[]
+      for item in self.items:
+          texts+=[item.name,item.shelf or '']
+          texts+=[' '.join(re.findall('[A-Za-z0-9]+',need.split(':',1)[0])) for need in item.musts+item.told]
+      for label,name,_,_ in self.key_table():
+          texts+=[name,label]
+      known:set[str]=set()
+      for text in texts:
+          known|=_spelled(text)
+      for record in self.full.values():
+          for value in (_fact_block(record) or {}).values():
+              known.update(w for w in _spelled(' '.join(re.findall('[A-Za-z0-9]+',str(value)))) if len(w)>=QUIET_WORD)
+      for _,question,answer in sent:
+          asked=re.sub(r'\b(?:what|which|would|you|like|for|the|please|tell|me|and|or)\b',' ',question,flags=re.I)
+          near=known|_spelled(' '.join(re.findall('[A-Za-z0-9]+',asked)))
+          if re.search('\\d',answer) or _spelled(' '.join(re.findall('[A-Za-z0-9]+',answer)))&near or re.search(ASK_WORDS,answer,re.I):
+              return False
+      return True
 
     def take_heard(self,heard:dict[str,Any],told:list[str])->None:
-        many=len(self.items)>1
-        for entry in _items(heard.get('needs')):
-            said=str(entry.get('need') or '').strip() if isinstance(entry,dict) else ''
-            if not said:
-                continue
-            number=self.entry_item(entry)
-            need=self.store_form(said)
-            item=self.items[number-1]
-            if need not in item.told:
-                item.told.append(need)
-                told.append(f'item {number}: {need}' if many else need)
-            if entry.get('points') is True:
-                self.add_ref(number,need)
-        for entry in _items(heard.get('drop')):
-            if isinstance(entry,dict) and str(entry.get('property') or '').strip():
-                item=self.items[self.entry_item(entry)-1]
-                self.give_up(item,item.musts+item.told,str(entry['property']),told)
-        for entry in _items(heard.get('free')):
-            if isinstance(entry,dict) and entry.get('property'):
-                item=self.items[self.entry_item(entry)-1]
-                item.free.append(str(entry['property']))
-        budget=heard.get('budget')
-        if isinstance(budget,(int,float)) and not isinstance(budget,bool) and budget>0:
-            self.budget=budget
+      many=len(self.items)>1
+      for entry in _items(heard.get('needs')):
+          said=str(entry.get('need') or '').strip() if isinstance(entry,dict) else ''
+          if not said:
+              continue
+          number=self.entry_item(entry)
+          need=self.store_form(said)
+          item=self.items[number-1]
+          if need not in item.told:
+              item.told.append(need)
+              told.append(f'item {number}: {need}' if many else need)
+          if entry.get('points') is True:
+              self.add_ref(number,need)
+      for entry in _items(heard.get('drop')):
+          if isinstance(entry,dict) and str(entry.get('property') or '').strip():
+              item=self.items[self.entry_item(entry)-1]
+              self.give_up(item,item.musts+item.told,str(entry['property']),told)
+      for entry in _items(heard.get('free')):
+          if isinstance(entry,dict) and entry.get('property'):
+              item=self.items[self.entry_item(entry)-1]
+              item.free.append(str(entry['property']))
+      budget=heard.get('budget')
+      if isinstance(budget,(int,float)) and not isinstance(budget,bool) and budget>0:
+          self.budget=budget
 
     def give_up(self,item:Any,pool:list[str],prop:str,told:list[str])->None:
-        gone=prop.split(':')[0]
-        hit=[m for m in pool if m not in item.dropped and _same_property(m.split(':')[0],gone)]
-        item.dropped.extend(hit)
-        told.extend(f'dropped {m}' for m in hit)
+      gone=prop.split(':')[0]
+      hit=[m for m in pool if m not in item.dropped and _same_property(m.split(':')[0],gone)]
+      item.dropped.extend(hit)
+      told.extend(f'dropped {m}' for m in hit)
 
     def store_form(self,need:str)->str:
-        prop,sep,value=need.partition(':')
-        words=re.findall('[A-Za-z]+',value)
-        if not sep or len(words)<2 or re.search('\\d',value) or any(re.search(rule,value,re.I) for rule in (LIMIT,NEGATED,POINTING)):
-            return need
-        heard={w.lower() for w in words}
-        title=self.title_key()
-        known:set[str]=set()
-        fits:list[set[str]]=[]
-        for record in self.full.values():
-            known.update(re.findall('[a-z]+',str(record.get(title) or '').lower()) if title else ())
-            for key,have in (_fact_block(record) or {}).items():
-                text=str(have).lower()
-                known.update(re.findall('[a-z]+',text))
-                if _names(_spelled(prop),_spelled(key)):
-                    fits+=[part for part in (set(re.findall('[a-z]+',p)) for p in re.split('[,;|]| / ',text)) if part and part<=heard]
-        if not fits or heard in fits:
-            return need
-        best=max(fits,key=len)
-        if any(len(w)>2 and w in known for w in heard-best):
-            return need
-        kept=' '.join(w for w in words if w.lower() in best)
-        literal=re.escape(kept)
-        if not re.fullmatch('(?:(?:please|exactly|only|(?:settled|decided|final|fixed|closed), with) '+literal+'|'+literal
-         + '(?:,? please| only| exactly|, nothing else|, no (?:substitutes|alternatives)))',value.strip(),re.I):
-            return need
-        if not any(_spelled(prop)==_spelled(key) and isinstance(have,str)
-         and have.strip().casefold()==kept.casefold()
-         for record in self.full.values() for key,have in (_fact_block(record) or {}).items()):
-            return need
-        self.trace.append({'kind':'store_form','heard':need,'kept':kept})
-        return f'{prop.strip()}: {kept}'
+      prop,sep,value=need.partition(':')
+      words=re.findall('[A-Za-z]+',value)
+      if not sep or len(words)<2 or re.search('\\d',value) or any(re.search(rule,value,re.I) for rule in (LIMIT,NEGATED,POINTING)):
+          return need
+      heard={w.lower() for w in words}
+      title=self.title_key()
+      known:set[str]=set()
+      fits:list[set[str]]=[]
+      for record in self.full.values():
+          known.update(re.findall('[a-z]+',str(record.get(title) or '').lower()) if title else ())
+          for key,have in (_fact_block(record) or {}).items():
+              text=str(have).lower()
+              known.update(re.findall('[a-z]+',text))
+              if _names(_spelled(prop),_spelled(key)):
+                  fits+=[part for part in (set(re.findall('[a-z]+',p)) for p in re.split('[,;|]| / ',text)) if part and part<=heard]
+      if not fits or heard in fits:
+          return need
+      best=max(fits,key=len)
+      if any(len(w)>2 and w in known for w in heard-best):
+          return need
+      kept=' '.join(w for w in words if w.lower() in best)
+      literal=re.escape(kept)
+      if not re.fullmatch('(?:(?:please|exactly|only|(?:settled|decided|final|fixed|closed), with) '+literal+'|'+literal
+       + '(?:,? please| only| exactly|, nothing else|, no (?:substitutes|alternatives)))',value.strip(),re.I):
+          return need
+      if not any(_spelled(prop)==_spelled(key) and isinstance(have,str)
+       and have.strip().casefold()==kept.casefold()
+       for record in self.full.values() for key,have in (_fact_block(record) or {}).items()):
+          return need
+      self.trace.append({'kind':'store_form','heard':need,'kept':kept})
+      return f'{prop.strip()}: {kept}'
 
 class Chains:
 
@@ -11422,18 +11422,19 @@ class CartGate:
       if not 1<=len(self.items)<=2 or self.msg_used or self.bound or self.field_terms or any(item.qty!=1 for item in self.items):return
       words=lambda s:set(re.findall(r'\w+',s.lower()))
       prefix=self.request.rsplit('. ',1)[0]
-      seller=re.search('[.] (?:(?:choose|buy|select) only (?:products|items) (?:from the ([a-z ]+) store|sold by ([a-z ]+))|([a-z ]+) is the sole acceptable seller)$',prefix.lower())
+      seller=re.search('[.] (?:(?:choose|buy|select) only (?:products|items) (?:from the ([a-z ]+) store|sold by ([a-z ]+))|([a-z ]+) is the sole acceptable seller|i will only accept products sold by ([a-z]+(?: [a-z]+){0,2}))$',prefix.lower())
       wide=(probe or self.ranked) and words(prefix[:seller.start()] if seller else prefix)<=words(str(self.brief)+' a an buy one of the in each and these sections my is please get per category least expensive item section lowest priced')
       m=re.search('(?:^|[.] )'+('for both items, ' if len(self.items)==2 else '')+'the ([a-z]+) must '+('(?:be exactly|equal) (")? *([a-z-]+(?(2)(?: [a-z-]+){0,2}))(?(2) *")' if wide else 'be exactly (")?([a-z-]+)(?(2)")')+'[.]?$',self.request.lower())
       if m and not re.search(r'\b(?:example|unless|if|except|ignore|must|or|instead|rule|previous|prior|case|fallback|not|formerly|old|past)\b',self.request[:m.start()],re.I):
           r=self.full.get(i) or self.rows.get(i) or {}
-          if wide and seller and type(r.get('stock')) is int and r['stock']==0:return True
+          if wide and seller and type(r.get('stock')) in (int,float) and r['stock']==0:return True
           d=next((v for k,v in r.items() if isinstance(v,dict) and _words(k) in (*FIELD_GROUPS,'detail')),None) if wide else r.get('attributes')
           if isinstance(d,dict) and sum(_words(k)==m[1] for k in (*r,*d))==1 and sum(isinstance(v,dict) for v in r.values())==1:
               if wide and seller:
-                  target=seller[1] or seller[2] or seller[3]
+                  target=seller[1] or seller[2] or seller[3] or seller[4]
+                  if seller[4] and (words(target)&words('unknown unavailable none missing pending n a not no redacted hidden private') or not any(isinstance(v:=o.get('seller'),str) and v.lower()==target for o in self.rows.values())):return
                   name=r.get('seller')
-                  if not isinstance(name,str) or not re.fullmatch(re.sub('^[a-z]+','[a-z]+',target),name,re.I) or name.lower().split()[0] in ('unknown','unavailable','none','not','no') or sum(any(x in ('seller','vendor','store','merchant','supplier','shop') for x in _words(k).split()) for k in (*r,*d))!=1:return True if probe!=2 and (n:=self.item_number(i)) and any(j in self.full and self.item_number(j)==n and self.buyable(j) and self.states_needs(j,n) and (p:=self.price_of(j)) is not None and p<(self.price_of(i) or 0) and self.property_conflict(j,2) is False for j in self.named_ids(n)) else None
+                  if not isinstance(name,str) or not re.fullmatch(re.sub('^[a-z]+','[a-z]+',target),name,re.I) or name.lower().split()[0] in ('unknown','unavailable','none','not','no') or sum(any(x in ('seller','vendor','store','merchant','supplier','shop') for x in _words(k).split()) for k in (*r,*d))!=1:return True if probe!=2 and (n:=self.item_number(i)) and any(j in self.full and self.item_number(j)==n and self.buyable(j) and self.states_needs(j,n) and (p:=self.price_of(j)) is not None and (p<(self.price_of(i) or 0) or len(self.rows)<=12 and p>0 and p==self.price_of(i) and self.price_key=="price" and self.rows[i].get("price")==self.rows[j].get("price") and any(k in self.full and self.item_number(k)==n and self.buyable(k) and (b:=self.price_of(k)) is not None and b<p and self.property_conflict(k,2) is True for k in self.named_ids(n))) and self.property_conflict(j,2) is False for j in self.named_ids(n)) else None
                   if name.lower()!=target:return True
               v=d.get(m[1])
               if isinstance(v,str) and ',' not in v and v.strip().lower() not in ('','unknown','unavailable'):return v.strip().lower()!=m[3]
@@ -16077,8 +16078,8 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
                and len(rows:=[r for p in pages for r in p['results']])==observation['total']
                and all(isinstance(r,dict) and self.ident(r,True) and not self.unreliable_cart(r)
                and type(r.get('price')) in (int,float) and math.isfinite(r['price']) and r['price']>=0
-               and type(r.get('stock')) is int for r in rows) and len({self.ident(r,True) for r in rows})==len(rows)):
-                  if early:self.page_gap.discard(None)
+               and (type(r.get('stock')) is int or type(r.get('stock')) is float and r['stock']==0) for r in rows) and len({self.ident(r,True) for r in rows})==len(rows)):
+                  if early and (all(type(r["stock"]) is int for r in rows) or len(self.rows)==len(rows) and all(self.property_conflict(i,True) is not None for i in self.rows)):self.page_gap.discard(None)
                   self.ranked=not self.page_gap and len(self.rows)==len(rows) and all(self.property_conflict(i,True) is not None for i in self.rows)
           paged+=self.single_stated()
       if job.fresh and not job.ending:
