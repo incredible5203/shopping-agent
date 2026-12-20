@@ -8199,6 +8199,10 @@ class Interview:
             if (not apart and len(labels)>1 and number==len(self.items)==1 and self.msg_limit==1
              and not self.msg_used and self.msgs_free()==1 and not self.process and not self.field_questions):
               q=self.request.casefold().replace("’","'")
+              pref=re.compile(r"(?:^|(?<=[.!?] ))(?:please )?check my ([a-z]+(?: [a-z]+){0,3}?) preference with me(?=[.!?]|$)")
+              if len(pref.findall(q))==1 and all(re.fullmatch(
+               r"(?:(?:i (?:need|want)|buy|choose|order) (?:one |a |an |the )?(?:cheapest )?(?:suitable |new )?(?:"+re.escape(self.items[0].name.casefold())+r"|one)(?: (?:at )?(?:up to|under) \d+ (?:us cents|cents|dollars))?|my budget is \d+ (?:us cents|cents|dollars)|finish without an order if nothing qualifies|you have (?:\d+ steps(?: and )?)?(?:(?:at most |up to )?(?:one|1) message)?)",v.strip()) for v in pref.sub("",q).split('.') if v.strip()):
+                q=pref.sub(r"ask me about \1",q)
               if (len(re.findall(r"\bask me\b",q))==1 and not re.search(
                r"\b(?:don't|never|not|skip|avoid|already|instead|except|unless|both|either|approve|confirm|permission|consent|no need|but|rather|without asking|only if|ignore|including|include|same (?:question|message)|as part|check with|correction|example|disregard|cannot|mustn.t|plus|along with|no questions|no contact|no messages|no longer|as well|also ask)\b",q)):
                 rule=re.compile(r"(?:^|[.!?:] )(?:(?:please )?ask me (?:about |for )(?:my |the )?([a-z]+(?: [a-z]+){0,3}?)|(?:see |find out |i haven't said )?(?:what|which) ([a-z]+(?: [a-z]+){0,3}) i (?:want|prefer|need)(?: (?:on|for) the [a-z]+)?[,]? (?:so )?ask me)(?: first| before (?:you (?:choose|order|buy)|choosing|ordering|buying))?(?:[.!?]|$)")
@@ -12166,536 +12170,536 @@ class CartGate:
 class CartLines:
 
     def _state(self)->None:
-        self.cart_touched=False
-        self.cart_at=-1
-        self.cart_seen_at=-1
-        self.cart_view:Any=None
-        self.cart_lines:dict[str,int]={}
-        self.carted_at:dict[str,int]={}
-        self.dropped_from:dict[int,tuple[str,int]]={}
-        self.first_carted:dict[str,int]={}
-        self.lesser_warned:set[tuple[str,str]]=set()
-        self.swap=None
-        self.claim=None
-        self.id_args:set[tuple[str,str]]=set()
-        self.cart_said=''
-        self.units_key=''
-        self.units_pool:set[str]|None=None
+      self.cart_touched=False
+      self.cart_at=-1
+      self.cart_seen_at=-1
+      self.cart_view:Any=None
+      self.cart_lines:dict[str,int]={}
+      self.carted_at:dict[str,int]={}
+      self.dropped_from:dict[int,tuple[str,int]]={}
+      self.first_carted:dict[str,int]={}
+      self.lesser_warned:set[tuple[str,str]]=set()
+      self.swap=None
+      self.claim=None
+      self.id_args:set[tuple[str,str]]=set()
+      self.cart_said=''
+      self.units_key=''
+      self.units_pool:set[str]|None=None
 
     def cart_text(self)->str:
-        if self.cart_view is not None and self.cart_seen_at>=self.cart_at:
-            return _dump(_clip(self.cart_view,300))[:3000]
-        return "lines by Aura's record of the cart calls (listing: units): "+_dump(self.cart_lines)
+      if self.cart_view is not None and self.cart_seen_at>=self.cart_at:
+          return _dump(_clip(self.cart_view,300))[:3000]
+      return "lines by Aura's record of the cart calls (listing: units): "+_dump(self.cart_lines)
 
     @_soft('')
     def cart_account(self)->str:
-        ids=[i for i in self.cart_ids() if (self.held_units(i) or 0)>0]
-        if not ids:
-            return ''
-        memo=dict(self.owners_seen)
-        try:
-            owners=self.line_owners(ids)
-        finally:
-            self.owners_seen=memo
-        many=len(self.items)>1
-        lines=[]
-        total=0.0
-        priced=True
-        for ident in ids:
-            units=self.held_units(ident)
-            mine=owners[ident]
-            text=(f'item {mine[0]}: ' if many and len(mine)==1 else '')+f'{ident} x{units}'
-            if len(mine)==1 and sum(1 for other in ids if owners[other]==mine)==1 and units!=self.items[mine[0]-1].qty:
-                text+=f' (asked: x{self.items[mine[0]-1].qty})'
-            priced,text,total=self.priced_text(ident,total,units,text,priced)
-            lines.append(text)
-        text="[cart now, by Aura's count] "+'; '.join(lines)
-        if priced and len(lines)>1 and self.brief.get('budget_scope')!='each':
-            text+=f' | total {total:.10g}'
-        held={mine[0] for mine in owners.values() if len(mine)==1}
-        missing=[n for n in range(1,len(self.items)+1) if n not in held]
-        if many and missing and all(len(mine)==1 for mine in owners.values()):
-            text+=' | no line yet: '+', '.join(f'item {n}' for n in missing)
-        return text
+      ids=[i for i in self.cart_ids() if (self.held_units(i) or 0)>0]
+      if not ids:
+          return ''
+      memo=dict(self.owners_seen)
+      try:
+          owners=self.line_owners(ids)
+      finally:
+          self.owners_seen=memo
+      many=len(self.items)>1
+      lines=[]
+      total=0.0
+      priced=True
+      for ident in ids:
+          units=self.held_units(ident)
+          mine=owners[ident]
+          text=(f'item {mine[0]}: ' if many and len(mine)==1 else '')+f'{ident} x{units}'
+          if len(mine)==1 and sum(1 for other in ids if owners[other]==mine)==1 and units!=self.items[mine[0]-1].qty:
+              text+=f' (asked: x{self.items[mine[0]-1].qty})'
+          priced,text,total=self.priced_text(ident,total,units,text,priced)
+          lines.append(text)
+      text="[cart now, by Aura's count] "+'; '.join(lines)
+      if priced and len(lines)>1 and self.brief.get('budget_scope')!='each':
+          text+=f' | total {total:.10g}'
+      held={mine[0] for mine in owners.values() if len(mine)==1}
+      missing=[n for n in range(1,len(self.items)+1) if n not in held]
+      if many and missing and all(len(mine)==1 for mine in owners.values()):
+          text+=' | no line yet: '+', '.join(f'item {n}' for n in missing)
+      return text
 
     def line_owners(self,ids):
-        cat_key=self.category_key()
-        owners={i:[n for n,item in enumerate(self.items,1) if cat_key and self.owns(item,str((self.rows.get(i) or {}).get(cat_key) or ''))] for i in ids}
-        return owners
+      cat_key=self.category_key()
+      owners={i:[n for n,item in enumerate(self.items,1) if cat_key and self.owns(item,str((self.rows.get(i) or {}).get(cat_key) or ''))] for i in ids}
+      return owners
 
     def priced_text(self,ident,total,units,text,priced):
-        price=self.price_of(ident)
-        if price is None:
-            priced=False
-        else:
-            total+=price*units
-            text+=f' at {price:.10g}'+(f' = {price*units:.10g}' if units!=1 else '')
-        if self.sold_out(ident):
-            text+=', sold out'
-        return priced,text,total
+      price=self.price_of(ident)
+      if price is None:
+          priced=False
+      else:
+          total+=price*units
+          text+=f' at {price:.10g}'+(f' = {price*units:.10g}' if units!=1 else '')
+      if self.sold_out(ident):
+          text+=', sold out'
+      return priced,text,total
 
     def held_units(self,ident:str)->int:
-        if self.cart_view is not None and self.cart_seen_at>=self.cart_at:
-            stack:list[Any]=[self.cart_view]
-            while stack:
-                node=stack.pop()
-                if isinstance(node,dict):
-                    if ident in [v.strip() for v in node.values() if isinstance(v,str)]:
-                        counts=self.unit_counts(node)
-                        if len(counts)==1:
-                            return counts[0]
-                    stack+=[v for v in node.values() if isinstance(v,(dict,list))]
-                elif isinstance(node,list):
-                    stack+=node
-        return self.cart_lines.get(ident,1)
+      if self.cart_view is not None and self.cart_seen_at>=self.cart_at:
+          stack:list[Any]=[self.cart_view]
+          while stack:
+              node=stack.pop()
+              if isinstance(node,dict):
+                  if ident in [v.strip() for v in node.values() if isinstance(v,str)]:
+                      counts=self.unit_counts(node)
+                      if len(counts)==1:
+                          return counts[0]
+                  stack+=[v for v in node.values() if isinstance(v,(dict,list))]
+              elif isinstance(node,list):
+                  stack+=node
+      return self.cart_lines.get(ident,1)
 
     def unit_counts(self,node):
-        held=node.get(self.units_key) if self.units_key else None
-        if not isinstance(held,(str,bool)) and _count(held) is not None:
-            return [_count(held)]
-        counts=[_count(v) for k,v in node.items()
-         if k!=self.price_key and _words(k) not in AVAILABLE_COUNTS
-         and not isinstance(v,(str,bool)) and _count(v) is not None
-         and re.search(r'\b(?:qty|quantity|count|units?)\b',_words(k))]
-        return counts
+      held=node.get(self.units_key) if self.units_key else None
+      if not isinstance(held,(str,bool)) and _count(held) is not None:
+          return [_count(held)]
+      counts=[_count(v) for k,v in node.items()
+       if k!=self.price_key and _words(k) not in AVAILABLE_COUNTS
+       and not isinstance(v,(str,bool)) and _count(v) is not None
+       and re.search(r'\b(?:qty|quantity|count|units?)\b',_words(k))]
+      return counts
 
     def learn_units(self,lines:list[tuple[str,int|None]],seen:Any)->None:
-        sent={i:c for i,c in lines if isinstance(c,int) and c>0}
-        pool:set[str]|None=None
-        stack:list[Any]=[seen] if sent else []
-        while stack:
-            node=stack.pop()
-            if isinstance(node,list):
-                stack+=node
-                continue
-            if not isinstance(node,dict):
-                continue
-            ident=next((v.strip() for v in node.values() if isinstance(v,str) and v.strip() in sent),None)
-            if ident:
-                keys={k for k,v in node.items()
-                 if k!=self.price_key and _words(k) not in AVAILABLE_COUNTS
-                 and not isinstance(v,(str,bool)) and _count(v)==sent[ident]}
-                pool=keys if pool is None else pool&keys
-            stack+=[v for v in node.values() if isinstance(v,(dict,list))]
-        if not pool:
-            return
-        if self.units_pool and self.units_pool&pool:
-            pool=self.units_pool&pool
-        self.units_pool=pool
-        if len(pool)==1:
-            self.units_key=next(iter(pool))
+      sent={i:c for i,c in lines if isinstance(c,int) and c>0}
+      pool:set[str]|None=None
+      stack:list[Any]=[seen] if sent else []
+      while stack:
+          node=stack.pop()
+          if isinstance(node,list):
+              stack+=node
+              continue
+          if not isinstance(node,dict):
+              continue
+          ident=next((v.strip() for v in node.values() if isinstance(v,str) and v.strip() in sent),None)
+          if ident:
+              keys={k for k,v in node.items()
+               if k!=self.price_key and _words(k) not in AVAILABLE_COUNTS
+               and not isinstance(v,(str,bool)) and _count(v)==sent[ident]}
+              pool=keys if pool is None else pool&keys
+          stack+=[v for v in node.values() if isinstance(v,(dict,list))]
+      if not pool:
+          return
+      if self.units_pool and self.units_pool&pool:
+          pool=self.units_pool&pool
+      self.units_pool=pool
+      if len(pool)==1:
+          self.units_key=next(iter(pool))
 
     def cart_ids(self)->list[str]:
-        if self.cart_view is not None and self.cart_seen_at>=self.cart_at:
-            text=_dump(self.cart_view)
-            return [i for i in self.rows if i in text]
-        return list(self.cart_lines)
+      if self.cart_view is not None and self.cart_seen_at>=self.cart_at:
+          text=_dump(self.cart_view)
+          return [i for i in self.rows if i in text]
+      return list(self.cart_lines)
 
     def cheaper_read(self,cart:list[str])->list[str]:
-        if self.brief.get('pick')!='cheapest':
-            return []
-        out:list[str]=[]
-        for line in cart:
-            number=self.item_number(line)
-            price=self.price_of(line)
-            if not number or price is None:
-                continue
-            pool=self.cheaper_fits(number,cart,out,price,line)
-            out+=sorted(pool,key=lambda i:self.price_of(i) or 0.0)[:self.limits.cheaper_read]
-        return out
+      if self.brief.get('pick')!='cheapest':
+          return []
+      out:list[str]=[]
+      for line in cart:
+          number=self.item_number(line)
+          price=self.price_of(line)
+          if not number or price is None:
+              continue
+          pool=self.cheaper_fits(number,cart,out,price,line)
+          out+=sorted(pool,key=lambda i:self.price_of(i) or 0.0)[:self.limits.cheaper_read]
+      return out
 
     def cheaper_fits(self,number,cart,out,price,line):
-        pool=[i for i in self.named_ids(number) if i in self.full and i not in cart and i not in out and self.buyable(i) and self.price_of(i) is not None and (self.price_of(i) or 0.0)<price-1e-09]
-        pool=[i for i in pool if self.unstated_need(i,number) is None and self.text_fit(i,number) is not False]
-        if self.bound:
-            pool=[i for i in pool if not self.fit_faults([c for c in cart if c!=line]+[i])]
-        stated=self.line_stated_needs(line,number)
-        return [i for i in pool if self.states_all(i,stated,number)] if stated else pool
+      pool=[i for i in self.named_ids(number) if i in self.full and i not in cart and i not in out and self.buyable(i) and self.price_of(i) is not None and (self.price_of(i) or 0.0)<price-1e-09]
+      pool=[i for i in pool if self.unstated_need(i,number) is None and self.text_fit(i,number) is not False]
+      if self.bound:
+          pool=[i for i in pool if not self.fit_faults([c for c in cart if c!=line]+[i])]
+      stated=self.line_stated_needs(line,number)
+      return [i for i in pool if self.states_all(i,stated,number)] if stated else pool
 
     def line_stated_needs(self,line:str,number:int)->list[str]:
-        pointed={need for _,need in self.refs}
-        plain=[need for owner,need in self.needs_now() if owner==number and need not in pointed and need not in self.ref_values and self.price_limit(need) is None and not re.search(NEGATED,need,re.I)]
-        return [need for need in plain if self.states_all(line,[need],number)]
+      pointed={need for _,need in self.refs}
+      plain=[need for owner,need in self.needs_now() if owner==number and need not in pointed and need not in self.ref_values and self.price_limit(need) is None and not re.search(NEGATED,need,re.I)]
+      return [need for need in plain if self.states_all(line,[need],number)]
 
     def states_all(self,ident:str,needs:list[str],number:int)->bool:
-        block=_fact_block(self.full.get(ident) or {}) or {}
-        return bool(block) and all(self.near_states(ident,need) or self.title_value(ident,block,number,need) for need in needs)
+      block=_fact_block(self.full.get(ident) or {}) or {}
+      return bool(block) and all(self.near_states(ident,need) or self.title_value(ident,block,number,need) for need in needs)
 
     def others(self,skip:list[str],limit:int=30,first:list[str]|None=None)->str:
-        lines=[]
-        head,order=self.showing_order(first)
-        for ident in head+[i for i in order if i not in head]:
-            if ident in skip or self.sold_out(ident):
-                continue
-            record=self.full.get(ident) or self.rows.get(ident)
-            lines.append(_dump(_clip(record,160))[:900])
-            if len(lines)>=limit:
-                break
-        return '\n'.join(lines)
+      lines=[]
+      head,order=self.showing_order(first)
+      for ident in head+[i for i in order if i not in head]:
+          if ident in skip or self.sold_out(ident):
+              continue
+          record=self.full.get(ident) or self.rows.get(ident)
+          lines.append(_dump(_clip(record,160))[:900])
+          if len(lines)>=limit:
+              break
+      return '\n'.join(lines)
 
     def showing_order(self,first):
-        order=list(reversed(self.seen_order))
-        if self.brief.get('pick')=='cheapest':
-            order.sort(key=lambda i:(i not in self.full,self.price_rank(i)))
-        head=list(first or [])
-        return head,order
+      order=list(reversed(self.seen_order))
+      if self.brief.get('pick')=='cheapest':
+          order.sort(key=lambda i:(i not in self.full,self.price_rank(i)))
+      head=list(first or [])
+      return head,order
 
     @_part
     def set_cart(self,lines:dict[str,int],keep:int)->bool:
-        cart=self.roles.get('cart') or ''
-        calls=self.cart_calls(lines,[]) if cart else None
-        if not calls or len(calls)+keep>self.left():
-            return False
-        for args in calls:
-            faults:list[str]=[]
-            args=_shape(args,self.schemas.get(cart),'args',faults)
-            reply=None if faults else self.act(cart,args)
-            if reply is None:
-                return False
-            self.note_cart(cart,args,reply.get('observation'))
-            if self.finished:
-                return False
-        return True
+      cart=self.roles.get('cart') or ''
+      calls=self.cart_calls(lines,[]) if cart else None
+      if not calls or len(calls)+keep>self.left():
+          return False
+      for args in calls:
+          faults:list[str]=[]
+          args=_shape(args,self.schemas.get(cart),'args',faults)
+          reply=None if faults else self.act(cart,args)
+          if reply is None:
+              return False
+          self.note_cart(cart,args,reply.get('observation'))
+          if self.finished:
+              return False
+      return True
 
     def count_fixes(self)->list[tuple[str,int,int]]:
-        cat_key=self.category_key()
-        if not cat_key:
-            return []
-        out=[]
-        for ident in self.cart_ids():
-            have=self.held_units(ident) or 0
-            mine,owners=self.sole_owner_lines(ident,cat_key)
-            if have>0 and len(owners)==1 and len(mine)==1 and have!=self.items[owners[0]-1].qty and not self.sold_out(ident):
-                out.append((ident,have,self.items[owners[0]-1].qty))
-        return out
+      cat_key=self.category_key()
+      if not cat_key:
+          return []
+      out=[]
+      for ident in self.cart_ids():
+          have=self.held_units(ident) or 0
+          mine,owners=self.sole_owner_lines(ident,cat_key)
+          if have>0 and len(owners)==1 and len(mine)==1 and have!=self.items[owners[0]-1].qty and not self.sold_out(ident):
+              out.append((ident,have,self.items[owners[0]-1].qty))
+      return out
 
     def sole_owner_lines(self,ident,cat_key):
-        owners=[n for n,item in enumerate(self.items,1) if self.owns(item,str((self.rows.get(ident) or {}).get(cat_key) or ''))]
-        mine=[i for i in self.cart_ids() if (self.cart_lines.get(i,1) or 0)>0 and len(owners)==1 and self.owns(self.items[owners[0]-1],str((self.rows.get(i) or {}).get(cat_key) or ''))]
-        return mine,owners
+      owners=[n for n,item in enumerate(self.items,1) if self.owns(item,str((self.rows.get(ident) or {}).get(cat_key) or ''))]
+      mine=[i for i in self.cart_ids() if (self.cart_lines.get(i,1) or 0)>0 and len(owners)==1 and self.owns(self.items[owners[0]-1],str((self.rows.get(i) or {}).get(cat_key) or ''))]
+      return mine,owners
 
     @_part
     def fix_counts(self,wrong:list[tuple[str,int,int]])->list[str]:
-        name=self.roles.get('cart') or ''
-        schema=self.schemas.get(name) or {}
-        props=schema.get('properties') or {}
-        count,mode,target=self.count_keys(props,name,schema)
-        if not name or not target or not count:
-            return []
-        calls:list[dict[str,Any]]=[]
-        for ident,have,want in wrong:
-            if self.cart_sets(name):
-                calls.append({target:ident,count:want})
-            elif mode:
-                options=[str(o) for o in props[mode]['enum']]
-                off=next((o for o in options if re.search('remov|delet|drop|clear|take',o,re.I)),options[1])
-                on=next((o for o in options if o!=off),options[0])
-                calls+=[{target:ident,mode:off,count:have},{target:ident,mode:on,count:want}]
-            else:
-                return []
-        if len(calls)+self.limits.fix_calls_keep>self.left():
-            return []
-        return self.run_count_calls(calls,schema,name)
+      name=self.roles.get('cart') or ''
+      schema=self.schemas.get(name) or {}
+      props=schema.get('properties') or {}
+      count,mode,target=self.count_keys(props,name,schema)
+      if not name or not target or not count:
+          return []
+      calls:list[dict[str,Any]]=[]
+      for ident,have,want in wrong:
+          if self.cart_sets(name):
+              calls.append({target:ident,count:want})
+          elif mode:
+              options=[str(o) for o in props[mode]['enum']]
+              off=next((o for o in options if re.search('remov|delet|drop|clear|take',o,re.I)),options[1])
+              on=next((o for o in options if o!=off),options[0])
+              calls+=[{target:ident,mode:off,count:have},{target:ident,mode:on,count:want}]
+          else:
+              return []
+      if len(calls)+self.limits.fix_calls_keep>self.left():
+          return []
+      return self.run_count_calls(calls,schema,name)
 
     def count_keys(self,props,name,schema):
-        texts=_free_texts(props)
-        target=next((k for t,k in sorted(self.id_args) if t==name and k in texts),None) or next((k for k in schema.get('required') or [] if k in texts),None) or (texts[0] if len(texts)==1 else None)
-        count=next((k for k,v in props.items() if isinstance(v,dict) and 'integer' in _kinds(v)),None)
-        mode=next((k for k,v in props.items() if isinstance(v,dict) and isinstance(v.get('enum'),list) and len(v['enum'])>=2),None)
-        return count,mode,target
+      texts=_free_texts(props)
+      target=next((k for t,k in sorted(self.id_args) if t==name and k in texts),None) or next((k for k in schema.get('required') or [] if k in texts),None) or (texts[0] if len(texts)==1 else None)
+      count=next((k for k,v in props.items() if isinstance(v,dict) and 'integer' in _kinds(v)),None)
+      mode=next((k for k,v in props.items() if isinstance(v,dict) and isinstance(v.get('enum'),list) and len(v['enum'])>=2),None)
+      return count,mode,target
 
     def run_count_calls(self,calls,schema,name):
-        done=[]
-        for args in calls:
-            faults:list[str]=[]
-            args=_shape(args,schema,'args',faults)
-            if faults:
-                break
-            reply=self.act(name,args)
-            if reply is None or self.finished:
-                break
-            self.note_cart(name,args,reply.get('observation'))
-            self.cart_said=_dump(reply.get('observation'))
-            self.observe(name,reply.get('observation'))
-            done.append(_dump(args)+' -> '+self.show(reply.get('observation'))[:300])
-        self.trace.append({'kind':'count_fix','calls':done})
-        return done
+      done=[]
+      for args in calls:
+          faults:list[str]=[]
+          args=_shape(args,schema,'args',faults)
+          if faults:
+              break
+          reply=self.act(name,args)
+          if reply is None or self.finished:
+              break
+          self.note_cart(name,args,reply.get('observation'))
+          self.cart_said=_dump(reply.get('observation'))
+          self.observe(name,reply.get('observation'))
+          done.append(_dump(args)+' -> '+self.show(reply.get('observation'))[:300])
+      self.trace.append({'kind':'count_fix','calls':done})
+      return done
 
     def cart_calls(self,lines:dict[str,int],drop:list[str])->list[dict[str,Any]]|None:
-        name=self.roles.get('cart') or ''
-        schema=self.schemas.get(name) or {}
-        props=schema.get('properties') or {}
-        for key,spec in props.items():
-            shape=spec.get('items') if isinstance(spec,dict) and 'array' in _kinds(spec) else None
-            if isinstance(shape,dict) and isinstance(shape.get('properties'),dict):
-                inner=shape['properties']
-                id_key=next((k for k,s in inner.items() if isinstance(s,dict) and 'string' in _kinds(s) and 'enum' not in s),None)
-                count_key=next((k for k,s in inner.items() if isinstance(s,dict) and 'integer' in _kinds(s)),None)
-                if not id_key:
-                    return None
-                return [{key:[{id_key:i,**({count_key:n} if count_key else {})} for i,n in lines.items()]}]
-        count,mode,target=self.line_keys(props,name,schema)
-        if not target:
-            return None
-        calls:list[dict[str,Any]]=[]
-        for ident in drop:
-            have=self.cart_lines.get(ident,1)
-            if mode:
-                calls.append({target:ident,mode:props[mode]['enum'][1],**({count:have} if count else {})})
-            elif count and self.cart_sets(name):
-                calls.append({target:ident,count:0})
-            elif count and isinstance(props[count].get('minimum'),int) and props[count]['minimum'] <= -have:
-                calls.append({target:ident,count:-have})
-            else:
-                return None
-        return self.adding_calls(lines,name,calls,target,mode,props,count)
+      name=self.roles.get('cart') or ''
+      schema=self.schemas.get(name) or {}
+      props=schema.get('properties') or {}
+      for key,spec in props.items():
+          shape=spec.get('items') if isinstance(spec,dict) and 'array' in _kinds(spec) else None
+          if isinstance(shape,dict) and isinstance(shape.get('properties'),dict):
+              inner=shape['properties']
+              id_key=next((k for k,s in inner.items() if isinstance(s,dict) and 'string' in _kinds(s) and 'enum' not in s),None)
+              count_key=next((k for k,s in inner.items() if isinstance(s,dict) and 'integer' in _kinds(s)),None)
+              if not id_key:
+                  return None
+              return [{key:[{id_key:i,**({count_key:n} if count_key else {})} for i,n in lines.items()]}]
+      count,mode,target=self.line_keys(props,name,schema)
+      if not target:
+          return None
+      calls:list[dict[str,Any]]=[]
+      for ident in drop:
+          have=self.cart_lines.get(ident,1)
+          if mode:
+              calls.append({target:ident,mode:props[mode]['enum'][1],**({count:have} if count else {})})
+          elif count and self.cart_sets(name):
+              calls.append({target:ident,count:0})
+          elif count and isinstance(props[count].get('minimum'),int) and props[count]['minimum'] <= -have:
+              calls.append({target:ident,count:-have})
+          else:
+              return None
+      return self.adding_calls(lines,name,calls,target,mode,props,count)
 
     def line_keys(self,props,name,schema):
-        texts=[k for k,s in props.items() if isinstance(s,dict) and 'string' in _kinds(s) and 'enum' not in s]
-        target=next((k for t,k in sorted(self.id_args) if t==name and k in texts),None) or next((k for k in schema.get('required') or [] if k in texts),None) or (texts[0] if len(texts)==1 else None)
-        count=next((k for k,s in props.items() if isinstance(s,dict) and 'integer' in _kinds(s)),None)
-        mode=next((k for k,s in props.items() if isinstance(s,dict) and isinstance(s.get('enum'),list) and len(s['enum'])>=2),None)
-        return count,mode,target
+      texts=[k for k,s in props.items() if isinstance(s,dict) and 'string' in _kinds(s) and 'enum' not in s]
+      target=next((k for t,k in sorted(self.id_args) if t==name and k in texts),None) or next((k for k in schema.get('required') or [] if k in texts),None) or (texts[0] if len(texts)==1 else None)
+      count=next((k for k,s in props.items() if isinstance(s,dict) and 'integer' in _kinds(s)),None)
+      mode=next((k for k,s in props.items() if isinstance(s,dict) and isinstance(s.get('enum'),list) and len(s['enum'])>=2),None)
+      return count,mode,target
 
     def adding_calls(self,lines,name,calls,target,mode,props,count):
-        for ident,want in lines.items():
-            have=self.cart_lines.get(ident,0) if ident in self.cart_ids() else 0
-            if have==want:
-                continue
-            if have and not self.cart_sets(name):
-                return None
-            calls.append({target:ident,**({mode:props[mode]['enum'][0]} if mode else {}),**({count:want} if count else {})})
-        return calls
+      for ident,want in lines.items():
+          have=self.cart_lines.get(ident,0) if ident in self.cart_ids() else 0
+          if have==want:
+              continue
+          if have and not self.cart_sets(name):
+              return None
+          calls.append({target:ident,**({mode:props[mode]['enum'][0]} if mode else {}),**({count:want} if count else {})})
+      return calls
 
     def resolve_ids(self,name:str,args:dict[str,Any])->tuple[dict[str,Any],str]:
-        if name not in {self.roles.get(r) for r in ('cart','open','offer','compare')}-{None} or not self.id_key:
-            return args,''
-        free=self.free_id_keys(name)
-        if len(free)!=1 or (name!=self.roles.get('cart') and (name,free[0]) not in self.id_args):
-            return args,''
+      if name not in {self.roles.get(r) for r in ('cart','open','offer','compare')}-{None} or not self.id_key:
+          return args,''
+      free=self.free_id_keys(name)
+      if len(free)!=1 or (name!=self.roles.get('cart') and (name,free[0]) not in self.id_args):
+          return args,''
 
-        def fix(value:Any)->tuple[Any,str]:
-            if isinstance(value,str) and value.strip() in self.rows:
-                return value.strip(),''
-            if not isinstance(value,str) or _id_like(value,True) or len(value.strip())<8:
-                return value,''
-            low=value.strip().lower()
-            hits=[i for i,row in self.rows.items() if any(k!=self.id_key and isinstance(v,str) and v.strip().lower().startswith(low) for k,v in row.items())]
-            if len(hits)==1:
-                return hits[0],''
-            if hits:
-                return value,f"several listings carry the text {value!r} ({', '.join(hits[:6])}); pass one listing id"
-            return value,f'{value!r} is not a listing id; pass the id from the result rows (their {self.id_key} field)'
-        return self.mend_values(args,free,fix)
+      def fix(value:Any)->tuple[Any,str]:
+          if isinstance(value,str) and value.strip() in self.rows:
+              return value.strip(),''
+          if not isinstance(value,str) or _id_like(value,True) or len(value.strip())<8:
+              return value,''
+          low=value.strip().lower()
+          hits=[i for i,row in self.rows.items() if any(k!=self.id_key and isinstance(v,str) and v.strip().lower().startswith(low) for k,v in row.items())]
+          if len(hits)==1:
+              return hits[0],''
+          if hits:
+              return value,f"several listings carry the text {value!r} ({', '.join(hits[:6])}); pass one listing id"
+          return value,f'{value!r} is not a listing id; pass the id from the result rows (their {self.id_key} field)'
+      return self.mend_values(args,free,fix)
 
     def free_id_keys(self,name):
-        props=(self.schemas.get(name) or {}).get('properties') or {}
-        free=[k for k,v in props.items() if isinstance(v,dict) and ('string' in _kinds(v) or 'array' in _kinds(v)) and 'enum' not in v]
-        return free
+      props=(self.schemas.get(name) or {}).get('properties') or {}
+      free=[k for k,v in props.items() if isinstance(v,dict) and ('string' in _kinds(v) or 'array' in _kinds(v)) and 'enum' not in v]
+      return free
 
     def mend_values(self,args,free,fix):
-        out=dict(args)
-        for key in free:
-            if key not in args:
-                continue
-            fixed=[fix(v) for v in args[key]] if isinstance(args[key],list) else [fix(args[key])]
-            problem=next((p for _,p in fixed if p),'')
-            if problem:
-                return args,problem
-            out[key]=[v for v,_ in fixed] if isinstance(args[key],list) else fixed[0][0]
-        return out,''
+      out=dict(args)
+      for key in free:
+          if key not in args:
+              continue
+          fixed=[fix(v) for v in args[key]] if isinstance(args[key],list) else [fix(args[key])]
+          problem=next((p for _,p in fixed if p),'')
+          if problem:
+              return args,problem
+          out[key]=[v for v,_ in fixed] if isinstance(args[key],list) else fixed[0][0]
+      return out,''
 
     def cart_sets(self,name:str)->bool:
-        props=self.schemas.get(name,{}).get('properties') or {}
-        if any(isinstance(s,dict) and isinstance(s.get('enum'),list) and len(s['enum'])>=2 for s in props.values()):
-            return False
-        return any(isinstance(s,dict) and 'integer' in _kinds(s) and s.get('minimum')==0 for s in props.values())
+      props=self.schemas.get(name,{}).get('properties') or {}
+      if any(isinstance(s,dict) and isinstance(s.get('enum'),list) and len(s['enum'])>=2 for s in props.values()):
+          return False
+      return any(isinstance(s,dict) and 'integer' in _kinds(s) and s.get('minimum')==0 for s in props.values())
 
     def whole_removal(self,name:str,args:dict[str,Any])->dict[str,Any]:
-        spec=self.schemas.get(name,{}).get('properties') or {}
-        count=next((k for k,v in spec.items() if isinstance(v,dict) and 'integer' in _kinds(v)),None)
-        removal=any(isinstance((spec.get(k) or {}).get('enum'),list) and v in spec[k]['enum'][1:] for k,v in args.items())
-        ident=next((v for v in args.values() if isinstance(v,str) and v in self.cart_lines),None)
-        return {**args,count:min(self.cart_lines[ident],spec[count].get('maximum',self.cart_lines[ident]))} if count and removal and ident and count not in args else args
+      spec=self.schemas.get(name,{}).get('properties') or {}
+      count=next((k for k,v in spec.items() if isinstance(v,dict) and 'integer' in _kinds(v)),None)
+      removal=any(isinstance((spec.get(k) or {}).get('enum'),list) and v in spec[k]['enum'][1:] for k,v in args.items())
+      ident=next((v for v in args.values() if isinstance(v,str) and v in self.cart_lines),None)
+      return {**args,count:min(self.cart_lines[ident],spec[count].get('maximum',self.cart_lines[ident]))} if count and removal and ident and count not in args else args
 
     def refused_unchanged(self,seen,snapshot):
-        if seen.get('applied') is not False or snapshot is None or snapshot[4] or snapshot[5]:
-            return False
-        lines=[v for k,v in seen.items() if isinstance(v,list)]
-        if len(lines)!=1 or not lines[0] or any(not isinstance(t,dict) or set(t) != {self.id_key,self.units_key} for t in lines[0]):
-            return False
-        for key in seen:
-            if _words(key) not in ('ok','applied','cart','basket','selection','lines','items','amount due','total','order total','cart total'):
-                return False
-        old=self.order_view()
-        return not old[4] and old[2] is not None and snapshot[0]==old[0] and snapshot[2]==old[2]
+      if seen.get('applied') is not False or snapshot is None or snapshot[4] or snapshot[5]:
+          return False
+      lines=[v for k,v in seen.items() if isinstance(v,list)]
+      if len(lines)!=1 or not lines[0] or any(not isinstance(t,dict) or set(t) != {self.id_key,self.units_key} for t in lines[0]):
+          return False
+      for key in seen:
+          if _words(key) not in ('ok','applied','cart','basket','selection','lines','items','amount due','total','order total','cart total'):
+              return False
+      old=self.order_view()
+      return not old[4] and old[2] is not None and snapshot[0]==old[0] and snapshot[2]==old[2]
 
     def note_cart(self,name:str,args:dict[str,Any],seen:Any=None)->None:
-        swap,self.swap=self.swap,None
-        if _cart_refused(seen) or (isinstance(seen,dict) and (seen.get('error') or seen.get('partial') is True or
-         seen.get('ok') is False or seen.get('success') is False or seen.get('applied') is False)):
-            self.trace.append({'kind':'cart_refused','tool':name,'reply':_clip(seen,200)})
-            receipt=seen
-            if not self.field_terms and seen.get('applied') is False and seen.get('ok') is False:
-                receipt={k:v for k,v in seen.items() if k not in ('ok','applied')}
-            snapshot=self.read_basket(receipt)
-            if (seen.get('partial') is True or seen.get('applied') is True or
-             (snapshot is not None and not self.refused_unchanged(seen,snapshot))):
-                self.cart_at=self.step
-                self.cart_seen_at=-1
-                self.recent_cart=None
-                self.cart_uncertain=True
-            return
-        prior_issue=self.cart_touched and bool(self.cart_lines) and bool(self.order_view()[-1])
-        reserved=(isinstance(seen,dict) and seen.get('reserved') is True)
-        self.reserved_at=self.step if reserved and self.live_lock(seen) else None
-        self.locks=()
-        if reserved and ('price_locked' in seen or 'stock_reserved' in seen):
-            self.locks=seen.get('price_locked') is True,seen.get('stock_reserved') is True
-        self.recent_cart=None
-        self.cart_touched=True
-        self.cart_at=self.step
-        spec=self.schemas.get(name,{}).get('properties') or {}
-        removal=False
-        for key,value in args.items():
-            options=(spec.get(key) or {}).get('enum')
-            if isinstance(options,list) and len(options)>=2 and value in options[1:]:
-                removal=True
-        loose_count=next((_count(v) for v in args.values() if _count(v) is not None and not isinstance(v,str)),None)
-        lines:list[tuple[str,int|None]]=[]
-        whole=False
-        for key,value in args.items():
-            if isinstance(value,list):
-                shape=(spec.get(key) or {}).get('items') or {}
-                if not value and isinstance(shape,dict) and (shape.get('type')=='object' or 'properties' in shape):
-                    whole=True
-                for line in value:
-                    if isinstance(line,dict):
-                        whole=True
-                        ident=next((v for v in line.values() if isinstance(v,str) and v in self.rows),None)
-                        count=next((_count(v) for v in line.values() if _count(v) is not None and not isinstance(v,str)),1)
-                        if ident:
-                            lines.append((ident,count))
-                    elif isinstance(line,str) and line in self.rows:
-                        lines.append((line,loose_count))
-            elif isinstance(value,str) and value in self.rows:
-                lines.append((value,loose_count))
-        self.learn_units(lines,seen)
-        self.claim=None
-        if (not removal and len(lines)==1 and lines[0][1] and lines[0][1]>0 and
-         any(t['function']['name']==name and re.fullmatch('replace the (whole |entire )?(basket|cart) with (the )?(given |specified )?(sku|item|product) and quantity[.]?',str(t['function'].get('description')),re.I) for t in self.tools)):
-            self.claim=dict(lines)
-        self.recent_cart=self.read_basket(seen)
-        self.cart_uncertain=self.recent_cart is None and not (isinstance(seen,dict) and (seen.get('ok') is True or seen.get('applied') is True))
-        if self.recent_cart is None and self.unreliable_cart(seen):
-            self.cart_uncertain=True
-            self.reserved_at=None
-        if swap and args.get(self.id_key)==next(iter(swap)):
-            s=self.recent_cart
-            self.cart_uncertain=not s or s[0]!=swap or s[2] is None and not s[1]
-            whole=not self.cart_uncertain and not s[4]
-        if whole:
-            self.cart_lines={i:c for i,c in lines if c and c>0}
-            for ident in self.cart_lines:
-                self.first_carted.setdefault(ident,self.step)
-            return
-        sets=self.cart_sets(name)
-        for ident,count in lines:
-            self.count_line(ident,removal,spec,count,sets)
-        if (self.recent_cart is None and not self.cart_uncertain and not removal
-         and len(lines)==1 and isinstance(seen,dict)):
-            target=lines[0][0]
-            sizes,totals=[],[]
-            disputed=self.id_key in seen and seen[self.id_key]!=target
-            for key,value in seen.items():
-                label=_words(key)
-                if label in ('qty','quantity','count','units','pieces'):
-                    sizes.append(value)
-                if label in ('total','amount due','order total','cart total'):
-                    totals.append(self.amount_of(value))
-                if self.added_charge(label,value) or self.unreliable_cart(value):
-                    disputed=True
-            if (disputed or (sizes and (len(sizes)!=1 or type(sizes[0]) is not int
-             or sizes[0]!=self.cart_lines.get(target)))
-             or (totals and (None in totals or set(totals) != {self.order_view()[2]}))):
-                self.cart_uncertain=True
-                self.reserved_at=None
-        incremental=prior_issue and self.recent_cart is None and not self.cart_uncertain
-        if incremental:
-            self.cart_uncertain=True
-            self.reserved_at=None
-        if (self.cart_uncertain and not removal and len(lines)==1 and isinstance(seen,dict)
-         and lines[0][1] and lines[0][1]>0 and self.id_key
-         and seen.get(self.id_key)==lines[0][0]
-         and _words(self.units_key) in ('qty','quantity','units','count')
-         and type(seen.get(self.units_key)) is int and seen[self.units_key]>0
-         and seen[self.units_key]==self.cart_lines.get(lines[0][0])):
-            fields={self.id_key,self.units_key}
-            if seen.keys()==fields or (incremental and len(seen)==3
-             and seen.keys()-fields in ({'ok'},{'applied'})):
-                self.echo_at=self.cart_at
+      swap,self.swap=self.swap,None
+      if _cart_refused(seen) or (isinstance(seen,dict) and (seen.get('error') or seen.get('partial') is True or
+       seen.get('ok') is False or seen.get('success') is False or seen.get('applied') is False)):
+          self.trace.append({'kind':'cart_refused','tool':name,'reply':_clip(seen,200)})
+          receipt=seen
+          if not self.field_terms and seen.get('applied') is False and seen.get('ok') is False:
+              receipt={k:v for k,v in seen.items() if k not in ('ok','applied')}
+          snapshot=self.read_basket(receipt)
+          if (seen.get('partial') is True or seen.get('applied') is True or
+           (snapshot is not None and not self.refused_unchanged(seen,snapshot))):
+              self.cart_at=self.step
+              self.cart_seen_at=-1
+              self.recent_cart=None
+              self.cart_uncertain=True
+          return
+      prior_issue=self.cart_touched and bool(self.cart_lines) and bool(self.order_view()[-1])
+      reserved=(isinstance(seen,dict) and seen.get('reserved') is True)
+      self.reserved_at=self.step if reserved and self.live_lock(seen) else None
+      self.locks=()
+      if reserved and ('price_locked' in seen or 'stock_reserved' in seen):
+          self.locks=seen.get('price_locked') is True,seen.get('stock_reserved') is True
+      self.recent_cart=None
+      self.cart_touched=True
+      self.cart_at=self.step
+      spec=self.schemas.get(name,{}).get('properties') or {}
+      removal=False
+      for key,value in args.items():
+          options=(spec.get(key) or {}).get('enum')
+          if isinstance(options,list) and len(options)>=2 and value in options[1:]:
+              removal=True
+      loose_count=next((_count(v) for v in args.values() if _count(v) is not None and not isinstance(v,str)),None)
+      lines:list[tuple[str,int|None]]=[]
+      whole=False
+      for key,value in args.items():
+          if isinstance(value,list):
+              shape=(spec.get(key) or {}).get('items') or {}
+              if not value and isinstance(shape,dict) and (shape.get('type')=='object' or 'properties' in shape):
+                  whole=True
+              for line in value:
+                  if isinstance(line,dict):
+                      whole=True
+                      ident=next((v for v in line.values() if isinstance(v,str) and v in self.rows),None)
+                      count=next((_count(v) for v in line.values() if _count(v) is not None and not isinstance(v,str)),1)
+                      if ident:
+                          lines.append((ident,count))
+                  elif isinstance(line,str) and line in self.rows:
+                      lines.append((line,loose_count))
+          elif isinstance(value,str) and value in self.rows:
+              lines.append((value,loose_count))
+      self.learn_units(lines,seen)
+      self.claim=None
+      if (not removal and len(lines)==1 and lines[0][1] and lines[0][1]>0 and
+       any(t['function']['name']==name and re.fullmatch('replace the (whole |entire )?(basket|cart) with (the )?(given |specified )?(sku|item|product) and quantity[.]?',str(t['function'].get('description')),re.I) for t in self.tools)):
+          self.claim=dict(lines)
+      self.recent_cart=self.read_basket(seen)
+      self.cart_uncertain=self.recent_cart is None and not (isinstance(seen,dict) and (seen.get('ok') is True or seen.get('applied') is True))
+      if self.recent_cart is None and self.unreliable_cart(seen):
+          self.cart_uncertain=True
+          self.reserved_at=None
+      if swap and args.get(self.id_key)==next(iter(swap)):
+          s=self.recent_cart
+          self.cart_uncertain=not s or s[0]!=swap or s[2] is None and not s[1]
+          whole=not self.cart_uncertain and not s[4]
+      if whole:
+          self.cart_lines={i:c for i,c in lines if c and c>0}
+          for ident in self.cart_lines:
+              self.first_carted.setdefault(ident,self.step)
+          return
+      sets=self.cart_sets(name)
+      for ident,count in lines:
+          self.count_line(ident,removal,spec,count,sets)
+      if (self.recent_cart is None and not self.cart_uncertain and not removal
+       and len(lines)==1 and isinstance(seen,dict)):
+          target=lines[0][0]
+          sizes,totals=[],[]
+          disputed=self.id_key in seen and seen[self.id_key]!=target
+          for key,value in seen.items():
+              label=_words(key)
+              if label in ('qty','quantity','count','units','pieces'):
+                  sizes.append(value)
+              if label in ('total','amount due','order total','cart total'):
+                  totals.append(self.amount_of(value))
+              if self.added_charge(label,value) or self.unreliable_cart(value):
+                  disputed=True
+          if (disputed or (sizes and (len(sizes)!=1 or type(sizes[0]) is not int
+           or sizes[0]!=self.cart_lines.get(target)))
+           or (totals and (None in totals or set(totals) != {self.order_view()[2]}))):
+              self.cart_uncertain=True
+              self.reserved_at=None
+      incremental=prior_issue and self.recent_cart is None and not self.cart_uncertain
+      if incremental:
+          self.cart_uncertain=True
+          self.reserved_at=None
+      if (self.cart_uncertain and not removal and len(lines)==1 and isinstance(seen,dict)
+       and lines[0][1] and lines[0][1]>0 and self.id_key
+       and seen.get(self.id_key)==lines[0][0]
+       and _words(self.units_key) in ('qty','quantity','units','count')
+       and type(seen.get(self.units_key)) is int and seen[self.units_key]>0
+       and seen[self.units_key]==self.cart_lines.get(lines[0][0])):
+          fields={self.id_key,self.units_key}
+          if seen.keys()==fields or (incremental and len(seen)==3
+           and seen.keys()-fields in ({'ok'},{'applied'})):
+              self.echo_at=self.cart_at
 
     def count_line(self,ident,removal,spec,count,sets):
-        have=self.cart_lines.get(ident,0)
-        if removal:
-            have=have-(count or 1) if any('integer' in _kinds(v) for v in spec.values() if isinstance(v,dict)) else have-count if count else 0
-        elif sets:
-            have=count if count is not None else 1
-        else:
-            have=have+(count if count is not None else 1)
-        if have>0:
-            if not removal:
-                self.carted_at[ident]=self.step
-                self.first_carted.setdefault(ident,self.step)
-            self.cart_lines[ident]=have
-        else:
-            self.cart_lines.pop(ident,None)
-            self.dropped_from[self.item_number(ident)]=ident,self.step
+      have=self.cart_lines.get(ident,0)
+      if removal:
+          have=have-(count or 1) if any('integer' in _kinds(v) for v in spec.values() if isinstance(v,dict)) else have-count if count else 0
+      elif sets:
+          have=count if count is not None else 1
+      else:
+          have=have+(count if count is not None else 1)
+      if have>0:
+          if not removal:
+              self.carted_at[ident]=self.step
+              self.first_carted.setdefault(ident,self.step)
+          self.cart_lines[ident]=have
+      else:
+          self.cart_lines.pop(ident,None)
+          self.dropped_from[self.item_number(ident)]=ident,self.step
 
     def second_line(self,name:str,args:dict[str,Any])->str:
-        spec=(self.schemas.get(name) or {}).get('properties') or {}
-        if any(isinstance((spec.get(k) or {}).get('enum'),list) and value in (spec.get(k) or {}).get('enum')[1:] for k,value in args.items()):
-            return ''
-        new=next((v for v in args.values() if isinstance(v,str) and v in self.rows),None)
-        number=self.item_number(new) if new else 0
-        cat_key=self.category_key()
-        label=str((self.rows.get(new) or {}).get(cat_key) or '') if new and cat_key else ''
-        if not number or not label or sum(1 for item in self.items if self.owns(item,label))!=1 or (number,new) in self.lesser_warned:
-            return ''
-        held=[i for i in self.cart_ids() if i!=new and self.item_number(i)==number and (self.held_units(i) or 0)>=self.items[number-1].qty]
-        if not held:
-            return ''
-        line=self.items[0]
-        row=self.rows[new]
-        if (len(self.items)==len(self.cart_lines)==line.qty==1 and self.dispatch_hold.startswith('unverified budget')
-         and not (self.process or self.msg_used)
-         and set(row)=={self.id_key,'title','category','price','stock','currency'}
-         and args=={self.id_key:new,self.units_key:1} and re.fullmatch(r'(\w+ )?'+re.escape(_words(line.name)),_words(row['title']))
-         and type(stock:=row['stock']) is int and stock>0 and (self.listed_price(new) or math.inf)<=(self.money_cap() or 0)
-         and re.fullmatch('(buy|get|order) (one|an?|1) '+re.escape(f"{line.name} for at most {self.budget} {row['currency']}")+r'\.( do not contact me\.)?',self.request,re.I)
-         and any(f['name']==name and re.fullmatch(r'replace the (whole |entire )?(basket|cart) with (the )?(given |specified )?(sku|item|product) and quantity\.?',str(f.get('description')),re.I) for f in (t['function'] for t in self.tools))):
-            self.swap={new:1}
-            return ''
-        self.lesser_warned.add((number,new))
-        self.trace.append({'kind':'second_line','item':number,'held':held[0],'new':new})
-        return f'Not run (no step used): item {number} ({self.items[number-1].name}) is already in the cart as {held[0]} at its quantity {self.items[number-1].qty}, and each item must be ONE cart line. If {new} should replace it, take {held[0]} off first, then add {new}.\nCart now: '+self.cart_text()
+      spec=(self.schemas.get(name) or {}).get('properties') or {}
+      if any(isinstance((spec.get(k) or {}).get('enum'),list) and value in (spec.get(k) or {}).get('enum')[1:] for k,value in args.items()):
+          return ''
+      new=next((v for v in args.values() if isinstance(v,str) and v in self.rows),None)
+      number=self.item_number(new) if new else 0
+      cat_key=self.category_key()
+      label=str((self.rows.get(new) or {}).get(cat_key) or '') if new and cat_key else ''
+      if not number or not label or sum(1 for item in self.items if self.owns(item,label))!=1 or (number,new) in self.lesser_warned:
+          return ''
+      held=[i for i in self.cart_ids() if i!=new and self.item_number(i)==number and (self.held_units(i) or 0)>=self.items[number-1].qty]
+      if not held:
+          return ''
+      line=self.items[0]
+      row=self.rows[new]
+      if (len(self.items)==len(self.cart_lines)==line.qty==1 and self.dispatch_hold.startswith('unverified budget')
+       and not (self.process or self.msg_used)
+       and set(row)=={self.id_key,'title','category','price','stock','currency'}
+       and args=={self.id_key:new,self.units_key:1} and re.fullmatch(r'(\w+ )?'+re.escape(_words(line.name)),_words(row['title']))
+       and type(stock:=row['stock']) is int and stock>0 and (self.listed_price(new) or math.inf)<=(self.money_cap() or 0)
+       and re.fullmatch('(buy|get|order) (one|an?|1) '+re.escape(f"{line.name} for at most {self.budget} {row['currency']}")+r'\.( do not contact me\.)?',self.request,re.I)
+       and any(f['name']==name and re.fullmatch(r'replace the (whole |entire )?(basket|cart) with (the )?(given |specified )?(sku|item|product) and quantity\.?',str(f.get('description')),re.I) for f in (t['function'] for t in self.tools))):
+          self.swap={new:1}
+          return ''
+      self.lesser_warned.add((number,new))
+      self.trace.append({'kind':'second_line','item':number,'held':held[0],'new':new})
+      return f'Not run (no step used): item {number} ({self.items[number-1].name}) is already in the cart as {held[0]} at its quantity {self.items[number-1].qty}, and each item must be ONE cart line. If {new} should replace it, take {held[0]} off first, then add {new}.\nCart now: '+self.cart_text()
 
     def swap_onto_lesser(self,name:str,args:dict[str,Any])->str:
-        spec=(self.schemas.get(name) or {}).get('properties') or {}
-        if any(isinstance((spec.get(k) or {}).get('enum'),list) and value in (spec.get(k) or {}).get('enum')[1:] for k,value in args.items()):
-            return ''
-        new=next((v for v in args.values() if isinstance(v,str) and v in self.full),None)
-        number=self.item_number(new) if new else 0
-        old,at=self.dropped_from.get(number,('',-1))
-        if not number or not old or old==new or old in self.cart_ids() or (old,new) in self.lesser_warned:
-            return ''
-        stated=self.line_stated_needs(old,number)
-        missing=[need for need in stated if not self.states_all(new,[need],number)]
-        if not missing:
-            return ''
-        self.lesser_warned.add((old,new))
-        self.trace.append({'kind':'swap_onto_lesser','old':old,'new':new,'missing':missing})
-        return f"Not run (no step used): {new}'s record does not state {'; '.join(missing)}, which {old} (taken off the cart at step {at}) states, and the order is judged on each record's own attributes. Put {old} back, or add a listing whose record states them; send this add again only if you are sure."
+      spec=(self.schemas.get(name) or {}).get('properties') or {}
+      if any(isinstance((spec.get(k) or {}).get('enum'),list) and value in (spec.get(k) or {}).get('enum')[1:] for k,value in args.items()):
+          return ''
+      new=next((v for v in args.values() if isinstance(v,str) and v in self.full),None)
+      number=self.item_number(new) if new else 0
+      old,at=self.dropped_from.get(number,('',-1))
+      if not number or not old or old==new or old in self.cart_ids() or (old,new) in self.lesser_warned:
+          return ''
+      stated=self.line_stated_needs(old,number)
+      missing=[need for need in stated if not self.states_all(new,[need],number)]
+      if not missing:
+          return ''
+      self.lesser_warned.add((old,new))
+      self.trace.append({'kind':'swap_onto_lesser','old':old,'new':new,'missing':missing})
+      return f"Not run (no step used): {new}'s record does not state {'; '.join(missing)}, which {old} (taken off the cart at step {at}) states, and the order is judged on each record's own attributes. Put {old} back, or add a listing whose record states them; send this add again only if you are sure."
 
 class CartFit:
 
