@@ -1,0 +1,44 @@
+# fork_4 v61 · Build and verification
+
+December 20, 2026 · [Confirmed plan](../../update-plan-agent-v61-2026-12-20.md) · [Study](../v61-plan/README.md) · [Replay](replay.md) · [Manifest](out/verified.json)
+
+## Identity and scope
+
+[Source](../../agent.py) committed at `3fdc96537a7510e2cecaaaa87d8861f4adb2e750` implements E, selected at `1c5ba62857ef946f51f549ade9921f2b5678a7ad`. The [v60 control](../../agent_v60.py) was frozen at `7cd795081af257b0d9861eaa6b7761d6963fe92b`, SHA-256 `004e2ce32ffb0e51c31dc52141f8b3fcb61b15d13c3676874aad08e72cbe8ce8`. The v61 source and distribution have 899,269 bytes and SHA-256 `2a140f6a2ef70f96df21ae600c9880505353106009ec832332b446bb460fe673`, leaving 730 usable bytes. Removing exactly the additional return condition reproduces v60 byte for byte. Of 1,241 class methods, only [Loom.recovery_spent](../../agent.py#L12503) changed. No changes to state fields, model configuration, prompts or tool contracts.
+
+After the size check, [source](out/origin-source.json) and [distribution](out/origin-distribution.json) each passed the local team check with 181 comparisons, 166 distinct peer hashes and no unexplained match. The [first public comparison](out/gate.json) covers 491 peers. These local checks cannot guarantee server acceptance.
+
+## What executes
+
+The [entry traces](out/reachability.json) for both actual files begin at `agent_main`. They cover a rejected order on the last allowed contact, an ordinary purchase, a rejected order with contact room and a one-question purchase. In the first case [finish](../../agent.py#L12056) reaches the added return and [end_episode](../../agent.py#L12522) leaves out the second work pass. The final gate and refusal still execute. With a remaining contact the method returns false and the second pass remains. A current quote alone cannot grant permission.
+
+Both [physical](out/matches-source-MATRIX.json) [files](out/matches-distribution-MATRIX.json) reproduced all 1,176 [study records](../v61-plan/out/verified.json) per file. The subset comparisons include [permissions](out/matches-source-APPROVAL.json), [procedures](out/matches-source-DUTY.json), [quotes and limits](out/matches-source-EFFORT.json), [price changes](out/matches-source-PRICES.json) and [full observations](out/matches-source-LAST.json). The additional 138 method, schedule and intervention controls per file consist of 21 predicate checks, 16 interrupted declines including simulated repeats, nine instrumented paths, 80 budget trials and 12 phrase contexts.
+
+Across the 1,176 records, model calls fall from 20,312 to 20,092. The 124 differences affect 116 declines and eight unfinished cases. No order, grade, tool argument, contact, action count or terminal outcome changes. The modeled cost decreases by 0.460799 across those records. The 72 reserved records agree on every observation and save 30 calls. Results still include 17/23 in good mode, 90/207 over nine modes, 116/178 on the interface panel, 15 wrong orders in the naive loop, four wrong orders in the procedure fault panel and two rejected messages in the missing-budget R59-03 episode. These overlapping panels cannot estimate live success.
+
+## New checks on the fixed implementation
+
+The independent store checks cover 79 paired cases, plus 18 diagnostic states. The [source](out/supplement-source.json) and [distribution](out/supplement-distribution.json) agree. Compare action arguments, delivery order, new events, attempts and completion separately.
+
+| Control and evidence | Outcome and limitations |
+| --- | --- |
+| [Forty additional cases on v60](out/supplement-v60.json) and [v61](out/supplement-source.json) | With or without a price event, stock loss, a first-refusal interruption and varying reader, step and message constraints, 20 records save 70 calls in total. The same six interruptions stay unfinished. The other 34 cases decline. The first 16 test delayed reader availability, which alone does not recover the order. |
+| [Changes to the transmitted sequence](out/supplement-source.json) | In four cases with 21 steps and one contact, the old recovery reader requests a decline. v60 first reads four more product detail records, including an alternative. v61 omits those reads and sends the identical decline at step 13 instead of 17. The returned receipt differs only in step. No order, validity, price or eligibility gain was observed from those four reads. A reader that could use them to change a duty remains a separate risk. |
+| [Reader delayed until the second work pass](out/second-source.json) | The second reader explicitly proposes an amount question and an order. All 16 runs still end in a decline as on [v60](out/second-v60.json). A proposed model call does not establish delivery. |
+| [Delay at the actual gate](out/delayed-source.json) | All 16 records reproduce [v60](out/delayed-v60.json). After one missed reading, R58-10 recovers a valid order at step 21. The same delay on R58-11 yields an attempt and a subsequent decline after repricing. Two or three missed readings still lose the order. No negative reply transmits an order. |
+| [Mixed and reversed schedule](out/schedule-source.json) | Seven scenarios are compared individually, then in both orders in one loaded module. They include a shared budget for three products, a redirected property, a pack, a valid refusal, a changed requirement and both permission requests. The same decisions and actions are retained. The two permission cases save four calls combined. |
+| [State changes](out/boundary-new-source.json) against [v60](out/boundary-new-v60.json) | A new option at the same price changes the order key. Additional items, unknown terms, stale quote, unavailable refusal, remaining contact, end duty and pending grouped work preserve recovery. Changing only a row’s variant string or substituting an unrelated last message leaves the key unchanged and still suppresses optional work. These are isolated predicate observations. No altered state reaches the store. Validate turn provenance and variant identity independently before any extension. |
+
+## Historical regression and runtime
+
+Each [source](out/jobs-source.json) and [distribution](out/jobs-distribution.json) suite contains 191 programs. The 146 behavior groups cover 18,328 observations per file. Another 34 compare earlier matrices and 11 cover controls and resources. Both reproduce [68 proposal records](out/panels-source.json), [570 variations](out/fresh-source.json), [request stability](out/repeat-checks.json), direct and grouped transports, fee, seller, mixed basket and receipt cases. The inherited method inventory uses its original historical base and now additionally reports Loom.recovery_spent. The v60 comparison separately verifies the single new return path. The proposal reader adjusts diagnostic source coordinates only after checking corresponding instructions.
+
+[Integrated](out/integrated-source.json) and [direct](out/history-source.json) histories retain 703 and 578 runs per file, including costs and actions. In 540 integrated singles there are 331 correct orders, 88 supported declines, 115 missed purchases and six unfinished episodes. The [archived replay](out/receipts-source.json) matches the [earlier detailed record](../v58-build/out/receipts-source.json) with 65/74 complete episodes and 1,146/1,254 requests. Reuse stops at the first changed request. The remaining nine tails are unknown.
+
+The [two inherited timing checks](out/timing.json) found no review flag. Two further comparisons with v60 ([first](out/clock-busy.json), [second](out/clock-repeat.json)) rotated the three files through 12 rounds of eight decisions. Median elapsed time changed by −1.257 to +2.840 ms per decision, with process CPU medians from +0.036 to +0.324 ms. All action identities agreed and results are within the 20 ms review threshold. The shared machine was busy. These timings do not predict hosted latency.
+
+The new entry condition narrows the point of optimization to a gate that already failed. Independent probes identify limitations in what the current key can prove. Last-message text alone does not establish that it came from the quoted turn. A changed row description is different from a changed cart option. The replacement controls leave no evidence that an unapproved order became possible. Keep these questions open for further investigation. An early interruption remains a real completion failure.
+
+The first historical process ended with status 143 after both 504-row fee comparisons and both sequence controls. The cause of the signal is unknown. The remaining supported wording, role and market runs were executed again from their original definitions for both files. The saved verifier requires all six missing outputs, checks their full reference digests and rejects a partial run.
+
+All evidence is local. No live inference, paid evaluation, submission or release. The v51 submission hold remains in force.
