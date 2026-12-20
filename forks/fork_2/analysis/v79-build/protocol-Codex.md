@@ -1,0 +1,7 @@
+# Independent v79 tests
+
+Pin the reviewed v78 and the selected v79 source. Prove the layout reduction separately. Reverse the specific AST changes and require the remaining program to be identical. Run fresh isolated and alternating episodes against each, followed by the full historical comparisons and the common build.
+
+Use a musical instrument supplier with one and three related goods. Vary empty and complete baskets, zero and two spare contacts, fallback and explicit checkout, unknown quote text, cancellation, an explicit buyer signal, a seller, a failed message before and after the first veto, consecutive failures, a refusal, a late grant, a changed recipient, a different amount, replacement, waiver and compound grant. Grade actual writes, submitted amount, receipt, contacts, attempts, steps, model use, charge and ending. A store task with explicit edit permission must still allow the edit. Measure old and new failures separately.
+
+Independently change the cart receipt schema and use actual reads on either side of a fee change. Compare below, equal and above, strict and inclusive, an equal-total replacement and a changed recipient. Separate an unreported price movement from a rejected observation. Include an affirmative and a decline on identical goods. Expose ambiguous and nested replies. An additional permission or a lost valid transaction, missing duty or increased per-visit spending or actions rejects the update. No live service or paid model is used.
