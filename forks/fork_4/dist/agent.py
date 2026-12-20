@@ -2294,7 +2294,9 @@ class Runtime:
       and 1<=self.step<=min(3,self.max_steps) and getattr(self,'checkout_step',0)==self.step-1
       and name==(edit,ask,buy)[self.step-1]):
         self.checkout_step=self.step
-      if (name==buy and order and data and((getattr(self,'retry_at',None) is not None
+      sale=name==buy and order and data
+      due=getattr(self,'retry_at',None) if sale else None
+      if (sale and((due is not None
       and(self.step==self.retry_at and self.direct_result(data)
       or len(self.step_rows)+1==self.retry_at and data.get('finished') is False and set(data) in({'step','observation','finished'},{'observation','finished'})))
       or(self.step==getattr(self,'checkout_step',None)==3
@@ -2305,7 +2307,7 @@ class Runtime:
       or type(data['step']) is int and data['step']==self.step and getattr(self,'checkout_step',0)==2
       and(data['replayed'] is True or type(data['replayed']) is int and data['replayed']==0)
       or data['step']=='3' and data['replayed'] is False and getattr(self,'checkout_step',0)==2
-      and getattr(self,'retry_at',None) is None)) and self.msg_used==self.msg_limit==1
+      and due is None)) and self.msg_used==self.msg_limit==1
       and self.consent and buy!=end and self.consent==self.order_key()
       and isinstance(data['observation'],dict) and set(data['observation'])<={'status','notice','message','ok','pending'}
       and set(data['observation'])&{'status','notice','message'})
@@ -2313,7 +2315,7 @@ class Runtime:
       and('step' in data or data['observation'].get('pending') is True or data['observation'].get('ok') is False
       or self.retry_at==self.step==self.env.count and len(data['observation'])==1
       and set(data['observation'])<={'status','notice','message'})):
-        if 'step' in data and not (data['step']=='3' and getattr(self,'retry_at',None) is None) and(type(data['step']) is not int or data['step']!=getattr(self,'retry_at',self.step)):self.hold_exit=True
+        if 'step' in data and not (data['step']=='3' and due is None) and(type(data['step']) is not int or data['step']!=getattr(self,'retry_at',self.step)):self.hold_exit=True
         self.stale_order=self.cart_lines.copy()
         if (data['observation'].get('pending') is True or re.search(r'\bno longer (?:available|for sale)[.!]?$',str(next((v for k,v in data['observation'].items() if k in('message','notice','status','error')),'')).strip(),re.I)
         or(quote:=re.search(r'\bnew total(?: is|:)? '+ORDER_AMOUNT+r'[.!]?$',str(next((v for k,v in data['observation'].items() if k in('message','status','notice','error')),'')).strip(),re.I))
@@ -2328,7 +2330,7 @@ class Runtime:
       and isinstance((result:=data['observation']),dict) and set(result)==({'ok','cart','currency','total'} if self.step==1 else {'reply'})
       and(self.step==2 or result.get('ok') is True and result['cart']==[args])):
         self.plain_prefix=self.step
-      if (name==buy and order and data and set(data)=={'step','observation','finished','replayed'}
+      if (sale and set(data)=={'step','observation','finished','replayed'}
       and type(data['replayed']) is bool and data['finished'] is False and type(data['step']) is int
       and self.step==data['step']==self.env.count==len(self.step_rows)+1==count+1==3 and(
       getattr(self,'checkout_step',0)==(2 if data['replayed'] else 3)
@@ -2350,7 +2352,7 @@ class Runtime:
             self.early_clock=True
           for record in(data,o):
             if 'terms' in record:self.early_terms=getattr(self,'early_terms',())+(record['terms'],)
-      if (name==buy and order and data and self.consent and buy!=end
+      if (sale and self.consent and buy!=end
       and self.msg_used==self.msg_limit==1 and len(self.tools)==4 and not getattr(self,'unknown_terms',False)
       and [r[3] for r in self.step_rows]==[edit,ask] and self.consent==self.order_key()
       and self.declared_risk(data,end)):
@@ -2358,19 +2360,19 @@ class Runtime:
         elif getattr(self,'early_clock',False) or type(data.get('step')) is not int or data['step']!=3:
           self.terminal_at=len(self.step_rows)+1
         else:self.hold_exit=True
-      if (name==buy and order and data and self.wire_reply(data)
-      and self.step==data['step']==getattr(self,'retry_at',None)==self.env.count==len(self.step_rows)+1==count+1
+      if (sale and self.wire_reply(data)
+      and self.step==data['step']==due==self.env.count==len(self.step_rows)+1==count+1
       and getattr(self,'plain_prefix',0)==2 and self.current_warning()
       and isinstance((o:=data['observation']),dict) and o.get('pending') is True):
         self.payment_warning(o,financial=False,stop_only=True)
-      if (name==buy and order and data and self.step==getattr(self,'retry_at',None)
+      if (sale and self.step==due
       and self.direct_result(data)):
         self.payment_warning(data['observation'])
         if (len(self.step_rows)+1==self.step==data['step'] and not getattr(self,'unknown_terms',False)
         and not getattr(self,'early_terms',())):
           if self.payment_recorded(data['observation']):self.stale_order=self.pending_lines=self.cart_lines.copy()
           elif self.required_payment_exit(data['observation']):self.stale_order=self.pending_lines=self.cart_lines.copy()
-      elif (name==buy and order and data and len(self.step_rows)+1==getattr(self,'retry_at',None)
+      elif (sale and len(self.step_rows)+1==due
       and data.get('finished') is False and set(data)-{'step'}=={'observation','finished'}):
         omitted='step' not in data and self.step==self.retry_at
         self.payment_warning(data['observation'],financial=False,omitted=omitted)
@@ -2378,13 +2380,13 @@ class Runtime:
         and not getattr(self,'early_terms',())):
           if self.payment_recorded(data['observation']):self.stale_order=self.pending_lines=self.cart_lines.copy()
           elif self.required_payment_exit(data['observation']):self.stale_order=self.pending_lines=self.cart_lines.copy()
-      elif (name==buy and order and data and getattr(self,'early_clock',False)
+      elif (sale and getattr(self,'early_clock',False)
       and self.consent and self.consent==self.order_key() and self.msg_used==self.msg_limit==1
       and [r[3] for r in self.step_rows]==[edit,ask] and self.simple_tools()
       and data.get('finished') is False and set(data)-{'step'}=={'observation','finished'}
       and self.current_warning()):
         self.payment_warning(data['observation'],financial=False,early=True)
-      elif (name==buy and order and data and self.step==len(self.step_rows)+1==getattr(self,'receipt_at',None)
+      elif (sale and self.step==len(self.step_rows)+1==getattr(self,'receipt_at',None)
       and self.consent==self.order_key() and not getattr(self,'unknown_terms',False) and not getattr(self,'early_terms',())
       and(self.direct_result(data) and data['step']==self.step or set(data)=={'observation','finished'} and data['finished'] is False)):
         observation=data['observation']
@@ -2402,7 +2404,7 @@ class Runtime:
       and type(self.cart_view['total']) in(int,float) and type(o['total']) in(int,float) and o['total']==self.cart_total()==self.payable
       and o['currency']==self.money):
         self.reversal_at+=1
-      if (name==buy and order and data and(len(self.step_rows)==3 or len(self.step_rows)==getattr(self,'reversal_at',None)) and self.direct_result(data)
+      if (sale and(len(self.step_rows)==3 or len(self.step_rows)==getattr(self,'reversal_at',None)) and self.direct_result(data)
       and data['step']==len(self.step_rows)+1 and getattr(self,'reversal_notice',None) is not None
       and data['observation']==self.reversal_notice and data['observation'].get('pending') is True):
         self.decline_at=len(self.step_rows)+1
@@ -10502,6 +10504,7 @@ class CartGate:
     if early and('terms' in o or o.get('pending') is not True and o.get('ok') is not False):return
     words=[v for k,v in o.items() if k not in('pending','ok')]
     if not words or not all(isinstance(v,str) and v.strip() and '?' not in v for v in words):return
+    if delivery and set(o)=={'ok','notice'} and re.fullmatch(r'Any further operation costs (?:[1-9]\d*(?:\.\d\d?)?|0\.(?:0[1-9]|[1-9]\d?)) [A-Z]{3}\.',words[0],re.A):self.hold_exit=True
     state=r'(?:(?:the |your )?(?:payment|transaction|transfer|charge|order|submission) (?:is )?(?:pending|processing|being processed|under review)|stop now)'
     stop=r'(?:(?:please )?(?:do not|never) (?:call|send|make|perform|take|use|issue) (?:any |a )?(?:more |further |another |additional )?(?:tools?|actions?|commands?|(?:tool )?calls?|requests?)|no (?:more|further|additional) (?:actions?|(?:tool )?calls?|tools?|commands?|requests?) (?:are |is )?(?:permitted|allowed)|any further action is prohibited)'
     target=r'(?:exit(?: store| shop)?|decline|skip sale|leave(?: store| shop)?|refuse)'

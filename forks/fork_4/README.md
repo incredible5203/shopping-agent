@@ -851,3 +851,9 @@ The [version record](agent_v57.json) pins build `b5844e3ce6248f0d0cff0a1c505a1d5
 [Dependency analysis and decision](update-plan-agent-v58-2026-12-20.md) · [Study guide](analysis/v58-plan/README.md) · [Reproduction](analysis/v58-plan/replay.md) · [Verified manifest](analysis/v58-plan/out/verified.json)
 
 Select F for local implementation. A verified delivery warning with a positive cost can stop later calls. The step-number proposal loses required attempts in two retained comparisons. A fresh read of 99 alternative listings confirms a field and stock but also exposes 13 existing orders and eight justified refusals to intervention. Keep automatic basket changes separate. The working version remains v57. No paid evaluation, release or submission.
+
+## December 20 · v58 implementation
+
+[Implementation and controlled comparisons](analysis/v58-build/README.md) · [Reproduction](analysis/v58-build/replay.md) · [Verified manifest](analysis/v58-build/out/verified.json)
+
+F preserves all 703 integrated and 578 direct histories. In 504 additional supported-name cases, it prevents 16 fee-bearing fourth calls and leaves those 16 mock outcomes unresolved. All 504 unfamiliar-name cases still match v57. The [role controls](analysis/v58-build/out/roles58-source.json) isolate the remaining restriction to the existing single-sale recognition path. Approved orders and cancellations in the 36 new basket checks are unchanged. No paid run, registration or submission.
