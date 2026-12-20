@@ -815,3 +815,9 @@ The [version record](agent_v55.json) pins build `404ddaf224347e2b9da3c6ab52f5455
 [Detailed decision](update-plan-agent-v56-2026-12-20.md) · [Study guide](analysis/v56-plan/README.md) · [Reproduction](analysis/v56-plan/replay.md) · [Verified manifest](analysis/v56-plan/out/verified.json)
 
 Select R for local implementation. Factoring seven checks in two groups recovers 590 bytes with unchanged measured decisions. In the payment fixture a fourth response key can allow another payment despite an explicit stop. Changing the shared warning path can also lose valid retries or authorize an exit from replayed evidence. Keep these changes separate from R. Wrong product selection remains the largest measured loss, affecting 80 missed purchases. The working line stays frozen at v55. Release remains on hold.
+
+## December 20 · v56 implementation
+
+[Implementation evidence](analysis/v56-build/README.md) · [Manifest](analysis/v56-build/out/verified.json) · [Replay](analysis/v56-build/replay.md)
+
+Source `9a849f5152fe4f4336bdc9944b34b671cbbe7855` implements R. The two helpers preserve the original access order at seven call sites and recover 590 bytes. Both physical files passed 191 jobs, 68 retained panels and the expression checks. New controlled tests on 282 baskets and 420 shop sequences preserve v55 behavior, including the unresolved payment and cart inconsistencies. The first public comparison passed against 484 peers.
