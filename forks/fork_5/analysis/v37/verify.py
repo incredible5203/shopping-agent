@@ -78,6 +78,12 @@ def verify(name,live=False,full=False):
     rows={k:runs.digest(k,runs.expected(k)) for k in runs.GROUPS+runs.EXTRA}
     for path,kind in [('agent.py','agent'),('dist/agent.py','dist')]:
         assert read(kind+'-tests.json')==dict(sha256=SHA,source=path,groups=rows)
+    resumed=read('dist-resume.json')
+    assert resumed['source']=='dist/agent.py' and resumed['sha256']==SHA
+    before,after=resumed['completed'],resumed['replayed']
+    assert len(before)==219 and len(after)==12 and set(before).isdisjoint(after)
+    assert set(before).union(after)==rows.keys()
+    assert all(rows[k]['digest'][:12]==v for k,v in before.items())
     if full:assert runs.run(name,runs.order()+list(runs.EXTRA))==rows
     if name=='agent_v37.py':frozen(checks)
     print('Verified',len(rows),'groups on both files',name,SIZE,SHA,flush=True)
