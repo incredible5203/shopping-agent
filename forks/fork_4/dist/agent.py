@@ -9681,7 +9681,7 @@ class CartGate:
         v,u=filter(None,m.groups())
         self._once=u==q[2] and float(v)==float(q[1])==self.cart_total() and self.rows.get(i,{}).get('currency')==(self.money or u.upper())==u.upper()
         return self._once
-    if re.match(r"(?:i |we )?(?:cannot|can't|won't) (?:approve|authori[sz]e|consent|agree|confirm|order|pay|buy)(?: (?:it|this|that|(?:the |this |that |my )?(?:order|purchase|payment|total|price)))?\s*[,.;!:]",r,re.A):return False
+    if re.match(r"(?:(?:sorry|at the moment)[, ]+)?(?:(?:i|we) (?:just )?)?(?:cannot|can't|won't|(?:am|are) unable to) (?:approve|authori[sz]e|consent|agree|confirm|order|pay|buy)(?: (?:it|this|that|to (?:it|that|this)|(?:the |this |that |my )?(?:order|purchase|payment|total|price|amount|transaction)))?(?: (?:just yet|right now))?\s*[,.;!:]",r,re.A):return False
     if re.search(r"\b(?:no|not|never|unless|if|but|except|only|wait|instead|change\w*|before|don't|cancel|provided|after|when|hold|pause|stop|make that|long as|until|once|skip|different|rather|actually|less than|more than|under|over|later|myself|haven't|leave|declin\w*|refus\w*|revok\w*|withdraw\w*|decid\w*|subject|pending|without|forget|unsure|pair of)\b|\?",r):
       return False
     if re.fullmatch(r'(?:yes|sure|ok(?:ay)?|approved|absolutely)(?:[,! ]+(?:please|of course|i approve))?',r):
