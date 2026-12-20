@@ -845,3 +845,9 @@ The local working files implement N, 899,892 bytes, SHA-256 `e909ab4ddad64d07815
 ## December 20 · v57 freeze
 
 The [version record](agent_v57.json) pins build `b5844e3ce6248f0d0cff0a1c505a1d5a3551df0d`. The [second comparison](dist/gate-v57.json) passed against 485 peers. SHA-256 `e909ab4ddad64d07815e36b8f8a77dd3ced845a6ac191feaa4428d9ce34f191e` matches source, distribution and archive. No paid evaluation, registration or submission. Release remains on hold.
+
+## December 20 · v58 decision after v57
+
+[Dependency analysis and decision](update-plan-agent-v58-2026-12-20.md) · [Study guide](analysis/v58-plan/README.md) · [Reproduction](analysis/v58-plan/replay.md) · [Verified manifest](analysis/v58-plan/out/verified.json)
+
+Select F for local implementation. A verified delivery warning with a positive cost can stop later calls. The step-number proposal loses required attempts in two retained comparisons. A fresh read of 99 alternative listings confirms a field and stock but also exposes 13 existing orders and eight justified refusals to intervention. Keep automatic basket changes separate. The working version remains v57. No paid evaluation, release or submission.
