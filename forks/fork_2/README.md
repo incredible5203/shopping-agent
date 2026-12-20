@@ -10,6 +10,10 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** [Frozen v73](freeze-agent-v73-Codex-2026-12-20.md)
+matches the selected 899,502 bytes. All 49 current technical checks pass.
+The order safety check continues to block release. No paid run or submission.
+
 **December 20, 2026.** [U74, v73 implementation](build-log-agent-v73-Codex.md)
 preserves checkout restrictions across short answers and quoted labels and distinguishes seller acknowledgements from buyer approval.
 The [independent build checks](analysis/v73-build/README.md) include darkroom and woodworking orders.
@@ -1946,6 +1950,7 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v66](agent_v66.py) ([record](agent_v66.json)) | 2026-12-19 | U67. [Preserve a cancelled stop and withhold payment on unconfirmed final replies](freeze-agent-v66-Codex-2026-12-19.md) | `8914ecd2a` | 899,998 | `a65012ac61ee8fff5baa1b49c31a1f9d2d6db4c6b370d8d10c4583ee92f74c5d` | [Passed locally](dist/gate-v66.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v67](agent_v67.py) ([record](agent_v67.json)) | 2026-12-19 | U68. [Withhold payment after a scoped veto or an unmet final price limit](freeze-agent-v67-Codex-2026-12-19.md) | `40a7374ba` | 899,959 | `ea18f9d8d4d3cda3421e09a39f9c1f54308e2c4600edec5c0efed0463be3577b` | [Passed locally](dist/gate-v67.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v68](agent_v68.py) ([record](agent_v68.json)) | 2026-12-19 | U69. [Preserve cancelled carts through delivery inquiries and respect final payment delays](freeze-agent-v68-Codex-2026-12-19.md) | `b3f3cc789` | 899,729 | `f76f342ab42dff36c2517c9a7cee2a2fe1d59eba86450628776daaeb138e5a83` | [Passed locally](dist/gate-v68.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
+| [v73](agent_v73.py) ([record](agent_v73.json)) | 2026-12-20 | U74. [Preserve checkout conditions and distinguish final buyer replies](freeze-agent-v73-Codex-2026-12-20.md) | `824252977` | 899,502 | `c3150ebca8588443457e72722fc274bad439e63d55eca21d4dbae17870157954` | [Passed locally](dist/gate-v73.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v72](agent_v72.py) ([record](agent_v72.json)) | 2026-12-20 | U73. [Preserve order limits and verify final buyer restrictions](freeze-agent-v72-Codex-2026-12-20.md) | `ca46378ee` | 899,806 | `028fd8658e53e8b7ee273281db3626a3780da80f5a29fadd4e35a826ca97c2a8` | [Passed locally](dist/gate-v72.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v71](agent_v71.py) ([record](agent_v71.json)) | 2026-12-20 | U72. [Keep scoped holds and verify buyer approval](freeze-agent-v71-Codex-2026-12-20.md) | `64d39db78` | 899,949 | `0067c1f38141960d75552f1e3da5e55f25518b79df624bbe13180fd40ecfd33f` | [Passed locally](dist/gate-v71.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
 | [v70](agent_v70.py) ([record](agent_v70.json)) | 2026-12-20 | U71. [Preserve scoped checkout limits and verify final approvals](freeze-agent-v70-Codex-2026-12-20.md) | `d65a1f05f` | 899,826 | `96027452b922df32c61cd25b8a23a86acdc390f8b454da5007aad6cef24acb5b` | [Passed locally](dist/gate-v70.json) | None | None | Frozen for evaluation. Not submitted. Unsafe paths remain. |
