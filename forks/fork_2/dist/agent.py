@@ -15905,7 +15905,7 @@ and len(self.process)==1 and self.total_done(self.process)and not self.process[0
 and not(self.pending_write or self.env.kept or self.checkout_pending or self.checkout_quote_pending)
 and self.is_refuse(self.role('refuse'),self.brief.get('refuse_args')or{})):
                 self.decline_now(self.role('refuse'))
-            if((self.held_call=='Payment refused'or self.held_call in('Payment withheld','Shopping cancelled')and self.msg_used>=self.msg_limit)and len(calls)==1
+            if((self.held_call=='Payment refused'or (self.held_call in('Payment withheld','Shopping cancelled')or self.held_call=='the current checkout has no required shopper consent'==getattr(self,'checkout_blocked',None)and calls[0]['function']['name']==self.role('buy')and not(self.checkout_pending or self.checkout_quote_pending or self.order_events))and self.msg_used>=self.msg_limit)and len(calls)==1
 and not(self.pending_write or self.env.kept or self.process and self.held_call!='Payment refused')
 and self.is_refuse(self.role('refuse'),self.brief.get('refuse_args')or{})):
                 self.decline_now(self.role('refuse'))

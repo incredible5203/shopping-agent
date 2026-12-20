@@ -10,11 +10,15 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** [U76 implements the v75 decision](build-log-agent-v75-Codex.md).
+The [independent tests](analysis/v75-build/README.md) check earlier refusal after the final available contact.
+Outstanding payment and cart authorization errors still block release.
+
 **December 20, 2026.** The [v74 failure analysis](analysis/v75-plan/review-agent-v74-Codex.md)
 and [paired trials](analysis/v75-plan/README.md) support one [v75 change](update-plan-agent-v75-Codex-2026-12-20.md).
 Stop repeated blocked payments only after contact is exhausted and no unresolved work remains.
 The 74 stress runs save 184 simulated model attempts. Wider approval and interview changes failed independent controls.
-The working, distribution and frozen programs remain v74. Release is blocked.
+The reference at this decision was v74. Release remains blocked.
 
 **December 20, 2026.** [Frozen v74](freeze-agent-v74-Codex-2026-12-20.md) checks original approval duties and the current bill.
 All 49 current technical checks passed. Outstanding unauthorized actions block release. No paid run or submission.

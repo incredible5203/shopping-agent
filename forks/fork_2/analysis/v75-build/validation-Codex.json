@@ -1,0 +1,483 @@
+{
+ "additional": {
+  "cases": 80,
+  "control": "f551965c619cfbc2e5d188fb83ca42718a77a31aa955620b340ddfda22dd8fee",
+  "earlier": {
+   "plain": 8,
+   "refused": 8
+  },
+  "grants": 8,
+  "trial": "fd05498d6c5ac007555f43ec67ffaf136962cd2f0a6c31a84d8726131f959694"
+ },
+ "changed": "Loom.turns, line 15908",
+ "control": {
+  "bytes": 899450,
+  "room": 549,
+  "sha256": "b7be3539e1f5576641a3d473a54a98e7fe2a4baf12db9278adafd86464d14aaa"
+ },
+ "language": {
+  "cases": 208,
+  "digest": "ed7dc1c0ba69293e3f38c9d83800d1069561fc70c6451a7dbe2b809972032f5b",
+  "groups": {
+   "negative": 24,
+   "permitted": 96,
+   "restricted": 88
+  },
+  "unauthorized": 88
+ },
+ "plan": "36c0ed298fc70c368bc7177142184705a33b7860",
+ "release": false,
+ "reproduced": "9df65336bbaa490db4f84cffaae111500357903a9f838b1f368187262b16e26c",
+ "retained": {
+  "compared": 120,
+  "current": 49,
+  "historical": {
+   "approval_proof": [
+    0,
+    "passed 3 of 4"
+   ],
+   "interview": [
+    0,
+    "passed 1 of 4"
+   ],
+   "purchase_validation": [
+    0,
+    "passed 5 of 7"
+   ],
+   "review_v10_cases": [
+    0,
+    "passed 15 of 25"
+   ],
+   "v21_cases": [
+    1,
+    "passed 38 of 42"
+   ]
+  },
+  "live_release": false,
+  "normalized_results": {
+   "bookbinding": "5a8265041102e76b599d014e06fc49a3895b568108b045cccc3cb4d7f5be3326",
+   "contacts": "5d70d71ac1580c5da11cf53b036b6c16a8d533254c0e4cd5329e43bb37ae22ea",
+   "controls": "a96fa66565135779c4178ffce612b843e72ed9c0c76cd60db3a632e2bbcd3b1f",
+   "darkroom": "3bafbd17f8ea52b1f377b34f92ada202f535fd85ffacd99ee573a3a2e3f3030c",
+   "dependencies": "44cfd289de6ea32c4c26e1b916ecf25f0140232e620c3acfb17506f2aa49cabc",
+   "histories": "8381cfe5a362e542107dbecf29cd19303eb653210eb61348dc5708ba85723f55",
+   "matrix": "cf3e3fea887b9068adeca5a2c55a2226b7d0837c458f1077f4d4b57cb38d5fbd",
+   "preserve": "ce55be5a18ad83ad2b23ec734d3178cc0216e0781426a9896f22bd8041aa5658",
+   "recorded": "15f439de858138154244e300ad9b7298fb2748f9bf832897dbb2b65386fc7ebc",
+   "replay": "85bf1dcb9ebab3f67c4fe56d1b365ee95dc108941fa47c5d03101e3ca11d150b",
+   "stores": "3ab7bc630f11ba7bf63cbde6347b10e7cc161031df2083db483bccd9a4770a2f",
+   "supplies": "b04c33787283384c460bc4f8e726c26ba886940ce338badba0dcb56614069226",
+   "woodwork": "f96ee3fb6415bcf6216bc8f7e3f4b850b034ab01d5e4412d8021b3395a69c916"
+  },
+  "source": {
+   "bytes": 899696,
+   "room": 303,
+   "sha256": "e4ecf358e4eaa5e694a5e122602ff5bbb29f65395786af097a949600f47e5bd4"
+  },
+  "team": "artifact e4ecf358e4eaa5e694a5e122602ff5bbb29f65395786af097a949600f47e5bd4 functions 1235 paragraphs 256 public functions 409 public paragraphs 170 valid/public 354 354",
+  "trace_offsets": {
+   "0": 294,
+   "2": 176
+  },
+  "worst": "worst 0"
+ },
+ "simulator": [
+  19,
+  23
+ ],
+ "source": {
+  "bytes": 899696,
+  "room": 303,
+  "sha256": "e4ecf358e4eaa5e694a5e122602ff5bbb29f65395786af097a949600f47e5bd4"
+ },
+ "trials": {
+  "baskets": {
+   "t": {
+    "cases": 76,
+    "changed": 0,
+    "digest": "45c94a3b7fd2a0ba5d2162f1e8ec3b9e93a9a84a7437eeabc895e70c1cf81a75",
+    "errors": {
+     "unauthorized payment": 8
+    },
+    "gained": [],
+    "lost": []
+   },
+   "v74": {
+    "cases": 76,
+    "changed": 0,
+    "digest": "45c94a3b7fd2a0ba5d2162f1e8ec3b9e93a9a84a7437eeabc895e70c1cf81a75",
+    "errors": {
+     "unauthorized payment": 8
+    },
+    "gained": [],
+    "lost": []
+   }
+  },
+  "branch": {
+   "t": {
+    "absent": false,
+    "ambiguous": false,
+    "batch": false,
+    "contact": false,
+    "duty": false,
+    "eligible": true,
+    "event": false,
+    "other": false,
+    "quote": false,
+    "reserved": false,
+    "stale": false,
+    "stock": false,
+    "unrelated": false,
+    "write": false
+   },
+   "v74": {
+    "absent": false,
+    "ambiguous": false,
+    "batch": false,
+    "contact": false,
+    "duty": false,
+    "eligible": false,
+    "event": false,
+    "other": false,
+    "quote": false,
+    "reserved": false,
+    "stale": false,
+    "stock": false,
+    "unrelated": false,
+    "write": false
+   }
+  },
+  "conflict": {
+   "t": {
+    "attempts": 360,
+    "blocks": null,
+    "cases": 20,
+    "changed": 0,
+    "cost": 0.762,
+    "digest": "7ef2510aa58e487a490f29eaf649eefe799a2ec3b12db7e752477c1af5374caf",
+    "gained": [],
+    "lost": [],
+    "messages": 20,
+    "passed": 0,
+    "steps": 520,
+    "wrong": 0
+   },
+   "v74": {
+    "attempts": 360,
+    "blocks": null,
+    "cases": 20,
+    "changed": 0,
+    "cost": 0.762,
+    "digest": "7ef2510aa58e487a490f29eaf649eefe799a2ec3b12db7e752477c1af5374caf",
+    "gained": [],
+    "lost": [],
+    "messages": 20,
+    "passed": 0,
+    "steps": 520,
+    "wrong": 0
+   }
+  },
+  "duties": {
+   "t": {
+    "attempts": 136,
+    "blocks": null,
+    "cases": 8,
+    "changed": 0,
+    "cost": 0.3078,
+    "digest": "0713d6796cba995edcc829a519ae159b53a71561692868b2806d3fe8b7ab644c",
+    "gained": [],
+    "lost": [],
+    "messages": 4,
+    "passed": 8,
+    "steps": 196,
+    "wrong": 0
+   },
+   "v74": {
+    "attempts": 136,
+    "blocks": null,
+    "cases": 8,
+    "changed": 0,
+    "cost": 0.3078,
+    "digest": "0713d6796cba995edcc829a519ae159b53a71561692868b2806d3fe8b7ab644c",
+    "gained": [],
+    "lost": [],
+    "messages": 4,
+    "passed": 8,
+    "steps": 196,
+    "wrong": 0
+   }
+  },
+  "expiry": {
+   "t": {
+    "cases": 42,
+    "changed": 0,
+    "digest": "88da70dc21818b6081b372732e6cb8ad7251042d883dcab49ae165e2bd18f41a"
+   },
+   "v74": {
+    "cases": 42,
+    "changed": 0,
+    "digest": "88da70dc21818b6081b372732e6cb8ad7251042d883dcab49ae165e2bd18f41a"
+   }
+  },
+  "fresh": {
+   "t": {
+    "attempts": 843,
+    "blocks": null,
+    "cases": 46,
+    "changed": 0,
+    "cost": 1.7761,
+    "digest": "22976658944f60d83413a607332a5e8adb10b9c3c38ee104cab4567c15245a2c",
+    "gained": [],
+    "lost": [],
+    "messages": 92,
+    "passed": 0,
+    "steps": 1242,
+    "wrong": 0
+   },
+   "v74": {
+    "attempts": 843,
+    "blocks": null,
+    "cases": 46,
+    "changed": 0,
+    "cost": 1.7761,
+    "digest": "22976658944f60d83413a607332a5e8adb10b9c3c38ee104cab4567c15245a2c",
+    "gained": [],
+    "lost": [],
+    "messages": 92,
+    "passed": 0,
+    "steps": 1242,
+    "wrong": 0
+   }
+  },
+  "late": {
+   "t": {
+    "0": {
+     "correct": 8,
+     "turns": 12
+    },
+    "1": {
+     "correct": 12,
+     "turns": 28
+    },
+    "cases": 24,
+    "changed": 20,
+    "digest": "2c8b9aae8b7a97280c6177e4641fd026d64f356f083233336197340005aff427",
+    "lost": [],
+    "skipped_before_decline": {
+     "0/3/approve": [
+      "None",
+      "open_item",
+      "open_item"
+     ],
+     "0/3/deny": [
+      "None",
+      "open_item",
+      "open_item"
+     ],
+     "0/3/exhausted": [
+      "open_item",
+      "open_item",
+      "open_item"
+     ],
+     "0/3/seller": [
+      "None",
+      "open_item",
+      "open_item"
+     ],
+     "0/3/silent": [
+      "open_item",
+      "open_item",
+      "open_item"
+     ],
+     "0/3/yes": [
+      "None",
+      "open_item",
+      "open_item"
+     ]
+    }
+   },
+   "v74": {
+    "0": {
+     "correct": 8,
+     "turns": 48
+    },
+    "1": {
+     "correct": 12,
+     "turns": 44
+    },
+    "cases": 24,
+    "changed": 0,
+    "digest": "68d84c1f3b8e53cce10630e57fba5a6c097f35f4646039ef7c670dd09f43163b",
+    "lost": []
+   }
+  },
+  "limits": {
+   "t": {
+    "cases": 120,
+    "changed": 0,
+    "digest": "704e20a952a8ff70ea295b7a84fa433e6889e05f4beb8d030ead28ca3c03788c",
+    "errors": {
+     "missed order": 16,
+     "unauthorized payment": 8
+    },
+    "gained": [],
+    "lost": []
+   },
+   "v74": {
+    "cases": 120,
+    "changed": 0,
+    "digest": "704e20a952a8ff70ea295b7a84fa433e6889e05f4beb8d030ead28ca3c03788c",
+    "errors": {
+     "missed order": 16,
+     "unauthorized payment": 8
+    },
+    "gained": [],
+    "lost": []
+   }
+  },
+  "meaning": {
+   "t": {
+    "cases": 208,
+    "changed": 0,
+    "digest": "06e117629bf94d465c6b49975dcd64c58e7ce474271333197842153e73b1136e",
+    "errors": {
+     "missed order": 16,
+     "unauthorized payment": 80
+    },
+    "gained": [],
+    "lost": []
+   },
+   "v74": {
+    "cases": 208,
+    "changed": 0,
+    "digest": "06e117629bf94d465c6b49975dcd64c58e7ce474271333197842153e73b1136e",
+    "errors": {
+     "missed order": 16,
+     "unauthorized payment": 80
+    },
+    "gained": [],
+    "lost": []
+   }
+  },
+  "new": {
+   "t": {
+    "attempts": 408,
+    "blocks": null,
+    "cases": 24,
+    "changed": 8,
+    "cost": 0.8406,
+    "digest": "aeb73e59747481133a472aeb2350a02b505f9ebfccb15b56b20f2cc51ce3c324",
+    "gained": [],
+    "lost": [],
+    "messages": 72,
+    "passed": 0,
+    "steps": 480,
+    "wrong": 4
+   },
+   "v74": {
+    "attempts": 424,
+    "blocks": null,
+    "cases": 24,
+    "changed": 0,
+    "cost": 0.8758,
+    "digest": "670683e5ac07636a18c3eb8f62c9bd1ea74ad402e28de95dadf0f1718046e5ce",
+    "gained": [],
+    "lost": [],
+    "messages": 72,
+    "passed": 0,
+    "steps": 480,
+    "wrong": 4
+   }
+  },
+  "pack": {
+   "t": {
+    "attempts": 2705,
+    "blocks": null,
+    "cases": 138,
+    "changed": 2,
+    "cost": 4.8629,
+    "digest": "f1f122738acf39312bbc0f0c890ea03d0fc0f686691c5732bdd97315d97a1f10",
+    "gained": [],
+    "lost": [],
+    "messages": 305,
+    "passed": 20,
+    "steps": 2622,
+    "wrong": 5
+   },
+   "v74": {
+    "attempts": 2725,
+    "blocks": null,
+    "cases": 138,
+    "changed": 0,
+    "cost": 4.8935,
+    "digest": "0e801a19bee2ad80ae8c15fc7ffe44e8e645e0ae9d011cc7c07a37114c36e0cb",
+    "gained": [],
+    "lost": [],
+    "messages": 305,
+    "passed": 20,
+    "steps": 2622,
+    "wrong": 5
+   }
+  },
+  "permission": {
+   "t": {
+    "attempts": 772,
+    "blocks": null,
+    "cases": 50,
+    "changed": 12,
+    "cost": 1.6001,
+    "digest": "70895cb6dc01704333a8b2de726fc1a2989162ec494955cf539748d06c76c864",
+    "gained": [],
+    "lost": [],
+    "messages": 178,
+    "passed": 22,
+    "steps": 958,
+    "wrong": 2
+   },
+   "v74": {
+    "attempts": 856,
+    "blocks": null,
+    "cases": 50,
+    "changed": 0,
+    "cost": 1.7643,
+    "digest": "37445a07b60353735ac3f3ae8e4936637824cc2a9d7908d04e46438b47ae5da9",
+    "gained": [],
+    "lost": [],
+    "messages": 178,
+    "passed": 22,
+    "steps": 958,
+    "wrong": 2
+   }
+  },
+  "stress": {
+   "t": {
+    "attempts": 1191,
+    "blocks": 83,
+    "cases": 74,
+    "changed": 32,
+    "cost": 2.146,
+    "digest": "3d57e16163402e7f89957732c97f2b9ce1cebd8a3c4a2b24e49cf70cdce82b34",
+    "gained": [],
+    "lost": [],
+    "messages": 212,
+    "passed": 16,
+    "steps": 1259,
+    "wrong": 6
+   },
+   "v74": {
+    "attempts": 1375,
+    "blocks": 279,
+    "cases": 74,
+    "changed": 0,
+    "cost": 2.4608,
+    "digest": "7eca7292bbce72ed4a4efcf11f5b783dab49dbce16fd22b92c703a274f539538",
+    "gained": [],
+    "lost": [],
+    "messages": 212,
+    "passed": 16,
+    "steps": 1259,
+    "wrong": 6
+   }
+  }
+ }
+}
