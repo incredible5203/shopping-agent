@@ -2,6 +2,10 @@
 
 **Frozen at [v45](agent_v45.py) on 2026-12-20.** [Record](agent_v45.json) · [Verification](analysis/v45/README.md) · No paid evaluation or submission for v45. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V46 decision after freezing v45](update-plan-agent-v46-Codex-2026-12-20.md)** · [Protocols](analysis/v46-plan/README.md) · [Function map](analysis/v46-plan/related.csv) · [Alternatives](analysis/v46-plan/totals.csv) · [Paired histories](analysis/v46-plan/twins.csv) · [Prior losses](analysis/v46-plan/questions.csv)
+
+CREDPJHAVQ is selected for later implementation. It narrows when to ask one property again, checks a conflicting model reading against the shopper's words and visible alternatives, and recognizes two additional forms of later approval. In 496 simulated cases, product hits rise from 270 to 385 and wrong purchases fall from 186 to 63. Four raw hits become holds for approval. The candidate preserves all 192 alternate-need histories and still misses important paraphrases. These are offline results. V45 remains frozen.
+
 **[V45 decision after freezing v44](update-plan-agent-v45-Codex-2026-12-20.md)** · [Protocols](analysis/v45-plan/README.md) · [Function map](analysis/v45-plan/related.csv) · [Alternatives](analysis/v45-plan/totals.csv) · [Authority checks](analysis/v45-plan/proof.csv) · [Outstanding questions](analysis/v45-plan/questions.csv)
 
 V45 implements AGSCRTVN. It records new approval requirements, rejects stale receipts, closes questions after direct cancellation and recognizes two additional final stops. Across 480 simulated cases it prevents 128 orders without the newly required approval, 12 cancelled orders and 100 prohibited follow-ups. Product hits fall from 188 to 92. The 96 losses required an unapproved or cancelled purchase or a prohibited question. No tested late instruction matches the 2,998 archived replies. The study establishes no race-score improvement.
