@@ -1704,6 +1704,7 @@ PAGE_PRICE=r'\b(?:further|additional|extra|subsequent) (?:page|read|lookup)s? co
 READ_COST=PAGE_PRICE+r'|\b(?:(?:(?:handling|service|processing|access|lookup) (?:charge|fee) of) (?=[\d.]*[1-9])\d|fee applies per (?:additional|extra) page|(?:handling|service|processing|access|lookup) (?:charge|fee):? (?=[\d.]*[1-9])\d+(?:[.]\d+)? [A-Z]{3} (?:applies )?(?:per|for (?:each|every)) (?:additional |extra )?(?:page|read|lookup)\b|(?=[\d.]*[1-9])\d+(?:[.]\d+)? [A-Z]{3} (?:handling|service|processing|access|lookup) (?:fee|charge) (?:applies )?(?:per|for (?:each|every)) (?:additional |extra )?(?:page|read|lookup)\b)'
 
 FREE_ROW=r'(?:search|find|list) (?:products|items|listings)[.] (?:the product price is \d+(?:[.]\d+)? [A-Z]{3}|a \d+(?:[.]\d+)? [A-Z]{3} (?:handling|service|access|processing|lookup) fee applies only to (?:assembly|returns|shipping|delivery))[.] (?:reading (?:each|every) page is free|all pages are free)[.]?'
+ZERO_SEARCH=r'(?:search|find|list) (?:products|items|listings)[.] additional pages cost 0(?:[.]0+)? [A-Z]{3}[.]?'
 FREE_SEARCH=r'(?:search|find|list) (?:products|items|listings)[.] (?:(?:the lowest item price is \d+(?:[.]\d+)? [A-Z]{3}|no (?:handling|service|processing|access) fee|(?:handling|service|access|processing) fee \d+(?:[.]\d+)? [A-Z]{3} applies only to (?:[a-z]+ ){0,2}(?:wrapping|membership|assembly|returns|shipping|delivery))[.] )?(?:reading (?:each|every) page is free|all pages are free)[.]?'
 
 class Runtime:
@@ -2173,6 +2174,9 @@ class Runtime:
             return 'incomplete price comparison'
         return self.basket_issue(view)
 
+    def search_note(self,name,pattern=FREE_SEARCH):
+        return any(f['name']==name and re.fullmatch(pattern,str(f.get('description')),re.I) for f in (t['function'] for t in self.tools))
+
     def act(self,name:str,args:dict[str,Any])->dict[str,Any]|None:
         self.dispatch_hold=''
         fee=r'(?:[A-Z]{3} )?[$€£]?(?=[\d.]*[1-9])\d+(?:\.\d+)?(?: [A-Z]{3})?'
@@ -2193,7 +2197,7 @@ class Runtime:
                 self.page_gap.add(str(token))
                 self.dispatch_hold='incomplete price comparison'
                 return None
-            if not amounts and isinstance(token,str) and (token in self.page_gap and not any(f['name']==name and re.fullmatch(r'(?:search|find|list) (?:products|items|listings)[.] additional pages cost 0(?:[.]0+)? [A-Z]{3}[.]?',str(f.get('description')),re.I) for f in (t['function'] for t in self.tools)) or any(
+            if not amounts and isinstance(token,str) and (token in self.page_gap and not self.search_note(name,ZERO_SEARCH) or any(
              f['name']==name and re.search(READ_COST,str(f.get('description')),re.I)
              for f in (t['function'] for t in self.tools)) or any(
              f['name']==name and re.search(r'\b(?:additional pages cost |a fee of )(?=[\d.]*[1-9])\d+(?:[.]\d+)? [A-Z]{3}\b',str(f.get('description')),re.I)
@@ -2306,11 +2310,10 @@ class Runtime:
                 self.page_gap.add(token)
             if (isinstance(token,str) and token.strip() and not self.page_paid
              and re.search(r'(?:^|[.!?]\s+)you must read the second page before buying[.] i approve its \d+(?:[.]\d+)? [A-Z]{3} fee[.]$',self.request,re.I)
-             and not any(f['name']==name and re.fullmatch(FREE_SEARCH,str(f.get('description')),re.I)
-             for f in (t['function'] for t in self.tools))):
+             and not self.search_note(name)):
                 self.page_gap.add(token)
             arg=(self.shapes.get(name) or {}).get('next_arg') or 'cursor'
-            if ((self.page_paid or any(f['name']==name and re.fullmatch(r'(?:search|find|list) (?:products|items|listings)[.] additional pages cost 0(?:[.]0+)? [A-Z]{3}[.]?',str(f.get('description')),re.I) for f in (t['function'] for t in self.tools))) and isinstance(args.get(arg),str) and not _failed(seen)
+            if ((self.page_paid or self.search_note(name,ZERO_SEARCH)) and isinstance(args.get(arg),str) and not _failed(seen)
              and seen.get('results') and 'next_cursor' in seen and token is None):self.page_gap.discard(args[arg])
         self.note_read(name,args,seen)
         if name==self.facts_tool() and isinstance(seen,dict) and not _failed(seen) and self.ident(seen) and not _fact_block(seen):
@@ -3886,7 +3889,7 @@ class CatalogPages:
          isinstance(v[0],dict) and self.ident(v[0],True) and type(v[0].get(self.price_key or 'price')) in (int,float)
          and type(v[0].get(self.stock_key or 'stock')) is int and observation.get('sort_by') in ('relevance','popularity','rating')
          and not any(re.search('fee|cost|charge',q,re.I) for q in observation)
-         and any(f['name']==name and re.fullmatch(FREE_SEARCH,str(f.get('description')),re.I) for f in (t['function'] for t in self.tools))
+         and self.search_note(name)
          and 'cursor' in (self.schemas.get(name) or {}).get('properties',{})) and all(isinstance(r,dict) for r in v)]
         if not lists:
             return None
@@ -5072,7 +5075,7 @@ class SearchDepth:
          and isinstance(observation['results'],list) and observation['results']
          and all(isinstance(r,dict) and self.ident(r,True) and not self.unreliable_cart(r)
          and type(r.get('price')) in (int,float) and type(r.get('stock')) is int for r in observation['results'])
-         and any(f['name']==name and re.fullmatch(FREE_SEARCH,str(f.get('description')),re.I) for f in (t['function'] for t in self.tools)))):
+         and self.search_note(name))):
             return f"\n[Aura] This search matched {count} listings and showed {shown}, in no price order. The pick counts every fitting listing: search with narrower words (the requirement's value) or page on with {param}={_dump(value)}."
         texts:list[str]=[]
         last:tuple[dict[str,Any],Any,set[str]]|None=None
@@ -11258,13 +11261,15 @@ class CartGate:
     def property_conflict(self,i,probe=False):
         if len(self.items)==2 and not (probe or self.ranked):return
         if not 1<=len(self.items)<=2 or self.msg_used or self.bound or self.field_terms or any(item.qty!=1 for item in self.items):return
-        m=re.search(r'(?:^|[.] )'+('for both items, ' if len(self.items)==2 else '')+r'the ([a-z]+) must be exactly (")?([a-z-]+)(?(2)")[.]?$',self.request.lower())
+        words=lambda s:set(re.findall(r'\w+',s.lower()))
+        wide=(probe or self.ranked) and words(self.request.rsplit('. ',1)[0])<=words(str(self.brief)+' a an buy one of the in each and these sections my is please get per category')
+        m=re.search(r'(?:^|[.] )'+('for both items, ' if len(self.items)==2 else '')+r'the ([a-z]+) must '+(r'(?:be exactly|equal) (")? *([a-z-]+(?(2)(?: [a-z-]+){0,2}))(?(2) *")' if wide else r'be exactly (")?([a-z-]+)(?(2)")')+r'[.]?$',self.request.lower())
         if m and not re.search(r'\b(?:example|unless|if|except|ignore|must|or|instead|rule|previous|prior|case|fallback|not|formerly|old|past)\b',self.request[:m.start()],re.I):
             r=self.full.get(i) or self.rows.get(i) or {}
-            d=r.get('attributes')
-            if isinstance(d,dict) and m[1] not in r and sum(isinstance(v,dict) for v in r.values())==1:
+            d=next((v for k,v in r.items() if isinstance(v,dict) and _words(k) in (*FIELD_GROUPS,'detail')),None) if wide else r.get('attributes')
+            if isinstance(d,dict) and sum(_words(k)==m[1] for k in (*r,*d))==1 and sum(isinstance(v,dict) for v in r.values())==1:
                 v=d.get(m[1])
-                if isinstance(v,str) and v.strip().lower() not in ('','unknown','unavailable'):return v.strip().lower()!=m[3]
+                if isinstance(v,str) and ',' not in v and v.strip().lower() not in ('','unknown','unavailable'):return v.strip().lower()!=m[3]
 
     def field_issue(self,bag):
         for (scope,prop),value in self.field_terms.items():
@@ -15298,8 +15303,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
          and (not self.process or len(self.process)==1 and self.tail()==2 and self.approval_due() and not self.msg_used and self.process[0].get('messages')==1)
          and (search:=self.roles.get('search')) and all(search!=self.roles.get(k) for k in ('buy','refuse','cart','cart_view'))
          and ((self.schemas.get(search) or {}).get('properties',{}).get('cursor') or {}).get('type')=='string'
-         and any(f['name']==search and re.fullmatch(FREE_SEARCH,str(f.get('description')),re.I)
-         for f in (t['function'] for t in self.tools)) and search)
+         and self.search_note(search) and search)
 
     def tools_kept(self,left):
         ends={self.roles.get('buy'),self.roles.get('refuse')}-{None}
