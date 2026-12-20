@@ -10846,9 +10846,9 @@ class CartGate:
       if total is not None and self.quote_matches(text,True):
         self.told_key=key
       if self.order_question(text):
-        def parts(z,n=3):
-          if n and(isinstance(z,list) and 0<len(z)<=2 or isinstance(z,dict) and 0<len(z)<=2 and set(z)<={'reply','answer','response','value'}):
-            return [v for i in (z if isinstance(z,list) else z.values()) for v in parts(i,n-1)]
+        def parts(z,n=3,b=8):
+          if n and(isinstance(z,list) and 0<len(z)<=b or isinstance(z,dict) and 0<len(z)<=b and set(z)<={'reply','answer','response','value'}):
+            return [v for i in (z if isinstance(z,list) else z.values()) for v in parts(i,n-1,b//len(z))]
           return [z]
         if (not hasattr(self,'confirming_key') and isinstance(obs,dict) and any(k in('value','reply','answer','response') and all(isinstance(v,str)
         and (current and words in obs.values() if v is not x else not self.gate_due('end')) and v.strip().casefold()!=words.strip().casefold()
