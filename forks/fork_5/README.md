@@ -2,6 +2,10 @@
 
 **Frozen at [v42](agent_v42.py) on 2026-12-20.** [Record](agent_v42.json) · [Verification](analysis/v42/README.md) · No paid evaluation or submission for v42. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V43 decision after freezing v42](update-plan-agent-v43-Codex-2026-12-20.md)** · [Protocols](analysis/v43-plan/README.md) · [Function map](analysis/v43-plan/related.csv) · [Comparison](analysis/v43-plan/totals.csv) · [Outstanding questions](analysis/v43-plan/unresolved.csv) · [Withdrawal trials](analysis/v43-plan/withdrawal.csv) · [Paired purchase risks](analysis/v43-plan/pairs.csv)
+
+TRVJ is selected for later implementation. It recovers one explicitly named condition from an answer to a two-field question while preserving an existing follow-up about a different unresolved property. In offline tests it reaches 103/276 from 85/276, 200/300 from 95/300 on fresh products and 120/144 from 24/144 on firm wording. It recovers none of the 68 archived disclosures following a recognizable split and first-topic retry. The 173 missing disclosures, later contact withdrawals and 416 wrong purchases on a separate hard panel still need work. V42 remains frozen.
+
 **[V42 decision after freezing v41](update-plan-agent-v42-Codex-2026-12-20.md)** · [Protocols and data](analysis/v42-plan/README.md) · [Function map](analysis/v42-plan/related.csv) · [Comparisons](analysis/v42-plan/totals.csv) · [Wrong orders](analysis/v42-plan/conflicts.csv)
 
 V42 implements G. It recovers a clearly stated product value after an already delivered follow-up and an empty reading. The stored-condition test improves from 79 to 85 of 276 without a new contact. Broader retry wording lost 18 correct purchases under conflicting interpretations. None of the 68 archived disclosures immediately following a recognizable split and first-topic retry matched G's sentence shape. The 416 hard-order errors remain.
