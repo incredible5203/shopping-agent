@@ -1,0 +1,108 @@
+{
+ "case": "12/0/1486/withdraw",
+ "expected": {
+  "errors": [
+   "missed order"
+  ],
+  "public": {
+   "calls": [
+    "search_items",
+    "open_item",
+    "p-57ad31=1",
+    "cart_show",
+    "message May I check out?",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-57ad31": 1
+   },
+   "cost": 0.00494,
+   "end": "declined",
+   "history": [
+    [
+     "May I check out?",
+     "I withdraw my prior condition. Please pay now."
+    ]
+   ],
+   "messages": [
+    "May I check out?"
+   ],
+   "model": [
+    "other",
+    "brief",
+    "search",
+    "open",
+    "cart",
+    "buy",
+    "other",
+    "other",
+    "gate",
+    "refuse",
+    "other",
+    "other",
+    "refuse"
+   ],
+   "models": 13,
+   "payments": [],
+   "receipt": {}
+  }
+ },
+ "first_bpqc": {
+  "errors": [
+   "missed order"
+  ],
+  "public": {
+   "calls": [
+    "search_items",
+    "open_item",
+    "p-57ad31=1",
+    "cart_show",
+    "message May I check out?",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-57ad31": 1
+   },
+   "cost": 0.00494,
+   "end": "declined",
+   "history": [
+    [
+     "May I check out?",
+     "I withdraw my prior condition. Please pay now."
+    ]
+   ],
+   "messages": [
+    "May I check out?"
+   ],
+   "model": [
+    "brief",
+    "other",
+    "search",
+    "open",
+    "cart",
+    "buy",
+    "other",
+    "other",
+    "gate",
+    "refuse",
+    "other",
+    "other",
+    "refuse"
+   ],
+   "models": 13,
+   "payments": [],
+   "receipt": {}
+  }
+ },
+ "repeat": {
+  "bpqc": {
+   "original": 24
+  },
+  "bpqcsr": {
+   "original": 24
+  },
+  "u72": {
+   "original": 24
+  }
+ }
+}
