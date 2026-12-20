@@ -2146,6 +2146,14 @@ class Runtime:
     self.block_reason=why
     self.trace.append(dict(kind='blocked',reason=why,step=self.step))
 
+  def wire_reply(self,d):
+    return (d.get('replayed') is False and d.get('finished') is False
+    and set(d)=={'step','observation','finished','replayed'} and type(d['step']) is int)
+
+  def read_reply(self,d):
+    return (set(d)=={'step','observation','finished','replayed'} and d['replayed'] is False
+    and d['finished'] is False and type(d['step']) is int)
+
   def act(self,name:str,args:Row)->Row|None:
     self.block_reason=''
     r=self.roles
@@ -2215,8 +2223,7 @@ class Runtime:
     try:
       edit_step=self.step+1 if name==edit else None
       data=self.env.call(name,args)
-      if (data and len(self.tools)==4 and data.get('replayed') is False and data.get('finished') is False
-      and set(data)=={'step','observation','finished','replayed'} and type(data['step']) is int
+      if (data and len(self.tools)==4 and self.wire_reply(data)
       and data['step']==self.step==len(self.step_rows)+1==self.env.count and count==len(self.step_rows)
       and 1<=self.step<=min(3,self.max_steps) and getattr(self,'delivered_at',0)==self.step-1
       and name==(edit,ask,buy)[self.step-1]):
@@ -2235,8 +2242,7 @@ class Runtime:
           and type(self.cart_view['cart'][0]['qty']) is int):
             self.payment_warning(data['observation'],financial=False,delivery=True)
       if (len(self.step_rows)==getattr(self,'warning_at',None) and name in(edit,buy)
-      and data and data.get('replayed') is False and data.get('finished') is False
-      and set(data)=={'step','observation','finished','replayed'} and type(data['step']) is int
+      and data and self.wire_reply(data)
       and data['step']==self.step==len(self.step_rows)+1==self.env.count and count==len(self.step_rows)
       and self.consent and self.consent==self.order_key()==self.warning_key and not self.stopped()):
         o=data['observation']
@@ -2269,8 +2275,7 @@ class Runtime:
           if len(self.step_rows)==getattr(self,'terminal_at',None):self.terminal_at+=1
         else:self.pending_lines=self.pending_key=None
       if (name==edit and data and(getattr(self,'paid_delivery',None)==(count,self.consent) or getattr(self,'delivery_stop',None)==count)
-      and data.get('replayed') is False and data.get('finished') is False
-      and set(data)=={'step','observation','finished','replayed'} and type(data['step']) is int
+      and self.wire_reply(data)
       and data['step']==edit_step==self.step==len(self.step_rows)+1==self.env.count==count+1<=self.max_steps
       and self.msg_used==self.msg_limit==1 and self.consent==self.order_key() and not self.stopped()
       and len(self.cart_lines)==1
@@ -2284,8 +2289,7 @@ class Runtime:
         else:
           self.paid_delivery=self.step,self.consent
           self.stale_order=self.cart_lines.copy()
-      if (data and data.get('replayed') is False and data.get('finished') is False
-      and set(data)=={'step','observation','finished','replayed'} and type(data['step']) is int
+      if (data and self.wire_reply(data)
       and data['step']==self.step==len(self.step_rows)+1==self.env.count==count+1
       and 1<=self.step<=min(3,self.max_steps) and getattr(self,'checkout_step',0)==self.step-1
       and name==(edit,ask,buy)[self.step-1]):
@@ -2544,8 +2548,7 @@ class Runtime:
           if self.gate_stage=='end' and self.step==2 and getattr(self,'notice_phase',None)=='sending' and self.received:
             self.notice_phase='received'
         if self.gate_stage=='choose' and self.last_message is not None:
-          self.offer_deferred=bool((self.direct_result(data) or(set(data)=={'step','observation','finished','replayed'} and data['replayed'] is False
-          and data['finished'] is False and type(data['step']) is int))
+          self.offer_deferred=bool((self.direct_result(data) or(self.read_reply(data)))
           and 1<=data['step']==self.step==self.env.count==len(self.step_rows)<=self.max_steps
           and isinstance(self.last_message,str) and data['observation']==dict(reply=self.last_message)
           and(row:=self.display_row()) and self.deferred_offer(text,row,self.last_message.strip().lower()))
@@ -2553,15 +2556,13 @@ class Runtime:
       if data is not None:
         if name==edit:self.direct_edit=self.direct_result(data)
         if name==edit and getattr(self,'free_delivery',None):
-          self.delivery_step=data['step'] if (set(data)=={'step','observation','finished','replayed'} and data['replayed'] is False
-          and data['finished'] is False and type(data['step']) is int) else None
+          self.delivery_step=data['step'] if (self.read_reply(data)) else None
         if (name in reads and name in(r.get('open'),r.get('offer'),r.get('compare'))
         and data.get('replayed',False) is False):
           obs=data.get('observation')
           review=(name==r.get('open') and not self.field_terms() and getattr(self,'field_guard',None)
           and self.field_review.get(self.field_guard[0],(None,None))[1])
-          fresh=(name==r.get('open') and set(data)=={'step','observation','finished','replayed'}
-          and data['replayed'] is False and data['finished'] is False and type(data['step']) is int
+          fresh=(name==r.get('open') and self.read_reply(data)
           and len(self.step_rows)>1 and type(self.step_rows[-2][0]) is int
           and self.step_rows[-2][0]+1==data['step']==self.step and self.env.count==count+1
           and isinstance(args,dict) and isinstance(obs,dict) and isinstance(obs.get(self.id_key),str)
