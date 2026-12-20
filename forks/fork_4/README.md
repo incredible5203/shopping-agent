@@ -879,3 +879,9 @@ Keep v58 frozen. Select blank-line recovery, a narrow check for conflicting perm
 Both physical files reproduce the 559 plan observations and 18,328 historical behavior observations each. The 23 correct-reader simulations improve from 16 to 17 passes. On a new 12-reply conflict panel, purchase attempts fall from eleven to zero while eight valid qualifiers keep their orders. Seven of fifteen earlier boundary cases still order. Blocking a conflict can take three additional steps and eleven model calls.
 
 The verification commit is `db00d3aae6f0fe062a4d80f9d9bc11849f16ef94`. The [archive](agent_v59.py) matches the source and distribution at `ce84d52ea242c0304c51257e2f0a3fe6f6276b32`. The second local gate compared 489 peers. All three SHA-256 values are `d1d5a23803937920deb04d68fa797957735c7d753b6ac253a5861291a3867336`. No paid evaluation, submission or release.
+
+## December 20 · v60 decision after the v59 freeze
+
+[Decision, dependencies and rollback](update-plan-agent-v60-2026-12-20.md) · [Trial guide](analysis/v60-plan/README.md) · [Reproduction](analysis/v60-plan/replay.md) · [Manifest](analysis/v60-plan/out/verified.json)
+
+Select only the opening and object changes in the negative purchase clause. The disposable PT trial prevents 23 purchases following contradictory replies in 180 records and six second attempts after price changes. These protections lose simulator credit and consume extra calls. All observed valid approvals remain. Seven of twelve indirect conflicts still order, and missing procedures can still bypass approval. Defer inferred procedures, persistent denials, positive grants and automatic semantic merging. Keep v59 frozen and the submission hold in place.
