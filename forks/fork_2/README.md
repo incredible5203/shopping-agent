@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** The [v70 review](analysis/v71-plan/review-agent-v70-Codex.md)
+and [v71 plan](update-plan-agent-v71-Codex-2026-12-20.md) trace lost limits,
+cart stops, conflicting approvals and changes to a quoted offer.
+[Offline comparisons](analysis/v71-plan/README.md) correct 48 of 6,309 store
+visits. In 3,128 fixed histories unauthorized payments fall from 304 to 24
+and unauthorized edits from 96 to 32. The [audited trial](analysis/v71-plan/audit-Codex.json)
+is for evaluation. Frozen v70 remains installed. Release is blocked.
+
 **December 20, 2026.** [Frozen v70](freeze-agent-v70-Codex-2026-12-20.md)
 matches the selected 899,826 bytes. All 49 current checks pass and all
 25 regenerated reports agree. The release check rejects the remaining

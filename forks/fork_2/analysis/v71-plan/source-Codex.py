@@ -1,0 +1,58 @@
+"""Independently verify the freeze, size, layout, program manifest and source boundary."""
+from pathlib import Path
+from hashlib import sha256
+import sys,runpy,json,ast,gc
+D=Path(__file__).parent
+F=Path("forks/fork_2")
+A=F/"analysis"
+T=runpy.run_path(str(D/"trials-Codex.py"))
+ARM="hcwnasbt"
+PIN="0067c1f38141960d75552f1e3da5e55f25518b79df624bbe13180fd40ecfd33f"
+
+def shape(src):
+    node=ast.parse(src)
+    signatures=sorted((f.name,ast.dump(f.args)) for f in ast.walk(node) if isinstance(f,(ast.FunctionDef,ast.AsyncFunctionDef)))
+    m,=[f for c in node.body if isinstance(c,ast.ClassDef) and c.name=="Interview"
+        for f in c.body if isinstance(f,ast.FunctionDef) and f.name=="note_reply"]
+    body=ast.dump(m)
+    m.body=[]
+    return ast.dump(node),signatures,body
+
+def run(root):
+    read=lambda name:json.loads((root/(name+"-Codex.json" if (root/(name+"-Codex.json")).is_file() else name+".json")).read_bytes())
+    frozen=(F/"agent_v70.py").read_text()
+    assert len(frozen.encode())==899826 and T["H"](frozen)==T["PIN"]
+    if "--working" in sys.argv:assert (F/"agent.py").read_bytes()==(F/"dist/agent.py").read_bytes()==frozen.encode()
+    manifest=read("sources")
+    programs=T["programs"](frozen)
+    assert set(programs)==set(manifest["trials"]) and T["H"](programs["base"])==manifest["control"]
+    for k,v in programs.items():
+        n=len(v.encode())
+        assert n<900000 and manifest["trials"][k]==dict(sha256=T["H"](v),bytes=n,room=899999-n)
+        if (root/"arms").exists():assert (root/"arms"/(k+".py")).read_bytes()==v.encode()
+    layout=read("layout")
+    assert json.loads(json.dumps(T["layout"](frozen)))==layout
+    assert (layout["saved"],layout["lines"],layout["blocks"])==(1106,912,2115)
+    selected=programs[ARM]
+    assert T["H"](selected)==PIN and len(selected.encode())==899949
+    before=shape(frozen)
+    after=shape(selected)
+    assert before[:2]==after[:2] and before[2]!=after[2]
+    base=programs["layout"]
+    delta={k:len(v.encode())-len(base.encode()) for k,v in programs.items() if k in T["ARMS"]}
+    only=programs["shared"]
+    assert only.count("            ordinary="+T["PRIOR"]+"\n")==1
+    restored=only.replace("            ordinary="+T["PRIOR"]+"\n","")
+    left,right=restored.split("    def note_reply(",1)
+    right,end=right.split("    def take_heard(",1)
+    assert right.count("ordinary")==2
+    assert left+"    def note_reply("+right.replace("ordinary",T["PRIOR"])+"    def take_heard("+end==base
+    assert delta[ARM]-delta["hcwna"]==delta["sbt"]-delta["shared"]
+    return dict(control=T["PIN"],candidate=manifest["trials"][ARM],programs=len(programs),delta=delta,
+                signatures=len(before[1]),changed=["Interview.note_reply"],blocks=layout["blocks"],saved=layout["saved"])
+
+if __name__=="__main__":
+    if not __debug__:raise SystemExit("Require assertions")
+    gc.disable()
+    try:print(json.dumps(run(Path(sys.argv[1])),sort_keys=True))
+    finally:gc.enable()
