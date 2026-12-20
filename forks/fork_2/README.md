@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 20, 2026.** The [v72 implementation](build-log-agent-v72-Codex.md)
+retains price and cancellation conditions, checks personal payment at
+checkout and separates supported buyer replies from shop metadata.
+[Independent checks](analysis/v72-build/README.md) cover aquarium supplies
+and drafting orders. Some unsafe payments and edits remain.
+
 **December 20, 2026.** The [v71 review](analysis/v72-plan/review-agent-v71-Codex.md)
 and [v72 plan](update-plan-agent-v72-Codex-2026-12-20.md) separate buyer
 restrictions from offer updates. In [offline trials](analysis/v72-plan/README.md)
