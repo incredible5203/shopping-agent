@@ -586,7 +586,7 @@ def _flat_blocks(depth,node,out):
     if depth<=3:
         out={k:_flat_block(v) if isinstance(v,dict) and any(isinstance(x,dict) for x in v.values()) and not any(isinstance(x,list) for x in v.values()) and isinstance(next(iter(v.values()),None),(dict,str,int,float)) and len(node)>=RECORD_FIELDS and not _holds_id(v) else v for k,v in out.items()}
     return out
-_FIRST_SPELLING:dict[str,str]={}
+class _Joined(str):pass
 
 def _join_twins(held:str,value:str)->str:
     between='(?<!\\d),|,(?!\\d)'
@@ -599,7 +599,8 @@ def _join_twins(held:str,value:str)->str:
     if not extra:
         return held
     joined=(f'{held}, ' if held.strip() else '')+', '.join(extra)
-    _FIRST_SPELLING[joined]=_FIRST_SPELLING.get(held,held)
+    joined=_Joined(joined)
+    joined.original=getattr(held,'original',held)
     return joined
 
 def _glued(text:str)->str:
@@ -2165,7 +2166,7 @@ class Runtime:
         for w in [(_fact_block(self.rows[i]) or {}).get(k)] if w)
         for i in self.cheaper_read(list(view[0])))):
             return 'later cheaper choice'
-        if self.page_paid and (bounds:=re.findall(r'(?:^|(?<=[.!?])\s+)my total budget is (\d+(?:\.\d+)?) ([A-Z]{3})[.]',self.request,re.I)+re.findall(r'(?:^|(?<=[.!?])\s+)my (?:overall budget|total spending limit) is (\d+(?:\.\d+)?) ([A-Z]{3})[.](?= (?:(?:you must |please )?(?:read|check) the (?:next|second) page\b|my (?:overall budget|total spending limit) is ))',self.request,re.I)):
+        if self.page_paid and (bounds:=self.page_limits()):
             amount,unit=self.page_paid.split()
             if (len(bounds)!=1 or bounds[0][1].upper()!=unit.upper() or view[2] is None or
              view[2]+float(amount)>float(bounds[0][0])+1e-9):
@@ -2174,8 +2175,11 @@ class Runtime:
             return 'incomplete price comparison'
         return self.basket_issue(view)
 
-    def search_note(self,name,pattern=FREE_SEARCH):
-        return any(f['name']==name and re.fullmatch(pattern,str(f.get('description')),re.I) for f in (t['function'] for t in self.tools))
+    def page_limits(self):
+        return re.findall(r'(?:^|(?<=[.!?])\s+)my total budget is (\d+(?:\.\d+)?) ([A-Z]{3})[.]',self.request,re.I)+re.findall(r'(?:^|(?<=[.!?])\s+)my (?:overall budget|total spending limit) is (\d+(?:\.\d+)?) ([A-Z]{3})[.](?= (?:(?:you must |please )?(?:read|check) the (?:next|second) page\b|my (?:overall budget|total spending limit) is ))',self.request,re.I)
+
+    def search_note(self,name,pattern=FREE_SEARCH,match=re.fullmatch):
+        return any(f['name']==name and match(pattern,str(f.get('description')),re.I) for f in (t['function'] for t in self.tools))
 
     def act(self,name:str,args:dict[str,Any])->dict[str,Any]|None:
         self.dispatch_hold=''
@@ -2187,28 +2191,20 @@ class Runtime:
              r'\b(?:additional pages cost |a fee of )((?=[\d.]*[1-9])\d+(?:\.\d+)? [A-Z]{3})(?: applies to every additional read)?[.]?(?: results (?:may be paginated|are (?:sorted|listed|returned) (?:in (?:relevance|price|rating|alphabetical) order|by (?:price|name|rating)))[.]?)?$',str(f.get('description')).strip(),re.I)]
             amounts=[m[1] for m in quotes]
             flagged=isinstance(token,str) and token in self.page_fees
-            if amounts and any(f['name']==name and re.search(r'\b(?![^.]*?(?:\d[.]\d+[^.]*)? applies only to (?:[a-z]+ ){0,2}(?:wrapping|membership|assembly|returns|shipping|delivery|engraving)[.])(?:other (?:fees|charges) apply|(?:(?:handling|service|processing|access|lookup) (?:fee|charge)|surcharge|additional read costs):? (?:of )?(?=[\d.]*[1-9])\d+(?:[.]\d+)?|(?=[\d.]*[1-9])\d+(?:[.]\d+)? [a-z]{3} (?:handling|service|processing|access|lookup) (?:fee|charge))\b',
-             str(f.get('description')),re.I) for f in (t['function'] for t in self.tools)):
+            if (amounts and self.search_note(name,r'\b(?![^.]*?(?:\d[.]\d+[^.]*)? applies only to (?:[a-z]+ ){0,2}(?:wrapping|membership|assembly|returns|shipping|delivery|engraving)[.])(?:other (?:fees|charges) apply|(?:(?:handling|service|processing|access|lookup) (?:fee|charge)|surcharge|additional read costs):? (?:of )?(?=[\d.]*[1-9])\d+(?:[.]\d+)?|(?=[\d.]*[1-9])\d+(?:[.]\d+)? [a-z]{3} (?:handling|service|processing|access|lookup) (?:fee|charge))\b',re.search)
+             or any(re.search(PAGE_PRICE,m.string[:m.start()],re.I) for m in quotes) or amounts and sum(len(re.findall(r'\b(?:additional pages cost |a fee of )\d',str(f.get('description')),re.I))
+             for f in (t['function'] for t in self.tools) if f['name']==name)!=1):
                 self.page_gap.add(str(token))
                 self.dispatch_hold='incomplete price comparison'
                 return None
-            if any(re.search(PAGE_PRICE,m.string[:m.start()],re.I) for m in quotes) or amounts and sum(len(re.findall(r'\b(?:additional pages cost |a fee of )\d',str(f.get('description')),re.I))
-             for f in (t['function'] for t in self.tools) if f['name']==name)!=1:
-                self.page_gap.add(str(token))
-                self.dispatch_hold='incomplete price comparison'
-                return None
-            if not amounts and isinstance(token,str) and (token in self.page_gap and not self.search_note(name,ZERO_SEARCH) or any(
-             f['name']==name and re.search(READ_COST,str(f.get('description')),re.I)
-             for f in (t['function'] for t in self.tools)) or any(
-             f['name']==name and re.search(r'\b(?:additional pages cost |a fee of )(?=[\d.]*[1-9])\d+(?:[.]\d+)? [A-Z]{3}\b',str(f.get('description')),re.I)
-             for f in (t['function'] for t in self.tools))):
+            if not amounts and isinstance(token,str) and (token in self.page_gap and not self.search_note(name,ZERO_SEARCH) or self.search_note(name,READ_COST,re.search) or self.search_note(name,r'\b(?:additional pages cost |a fee of )(?=[\d.]*[1-9])\d+(?:[.]\d+)? [A-Z]{3}\b',re.search)):
                 self.page_gap.add(token)
                 return None
             if amounts or flagged:
                 allowed=(not flagged and not self.page_paid and len(amounts)==1 and
                  re.search(r'(?:^|[.!?]\s+)(?:(?:you must |please )?(?:read|check) the (?:next|second) page(?: before buying)?[.] I approve its '+re.escape(amounts[0])+r' fee|I approve the '+re.escape(amounts[0])+r' fee for the next page)[.]?$',self.request,re.I)
                  and not re.search(r'\b(?:never|not|no|unless|except|without|avoid|if)\b',self.request,re.I))
-                limits=re.findall(r'(?:^|(?<=[.!?])\s+)my total budget is (\d+(?:\.\d+)?) ([A-Z]{3})[.]',self.request,re.I)+re.findall(r'(?:^|(?<=[.!?])\s+)my (?:overall budget|total spending limit) is (\d+(?:\.\d+)?) ([A-Z]{3})[.](?= (?:(?:you must |please )?(?:read|check) the (?:next|second) page\b|my (?:overall budget|total spending limit) is ))',self.request,re.I)
+                limits=self.page_limits()
                 if allowed and limits:
                     x,u=amounts[0].split()
                     allowed=len(limits)==1 and u.upper()==limits[0][1].upper() and float(x)<=float(limits[0][0])
@@ -3539,7 +3535,7 @@ class CatalogRows:
                 slot['n']+=1
                 text=str(value).strip().lower()
                 slot['per'][ident]=text
-                slot['plain'][ident]=_FIRST_SPELLING.get(str(value).strip(),text).strip().lower()
+                slot['plain'][ident]=getattr(value,'original',text).strip().lower()
                 if text not in slot['values']:
                     slot['values'].append(text)
         return self.table_of(groups)
@@ -11262,12 +11258,18 @@ class CartGate:
         if len(self.items)==2 and not (probe or self.ranked):return
         if not 1<=len(self.items)<=2 or self.msg_used or self.bound or self.field_terms or any(item.qty!=1 for item in self.items):return
         words=lambda s:set(re.findall(r'\w+',s.lower()))
-        wide=(probe or self.ranked) and words(self.request.rsplit('. ',1)[0])<=words(str(self.brief)+' a an buy one of the in each and these sections my is please get per category')
+        prefix=self.request.rsplit('. ',1)[0]
+        seller=re.search(r'[.] (?:choose|buy|select) only (?:products|items) (?:from the ([a-z]+) store|sold by ([a-z]+))$',prefix.lower())
+        wide=(probe or self.ranked) and words(prefix[:seller.start()] if seller else prefix)<=words(str(self.brief)+' a an buy one of the in each and these sections my is please get per category least expensive item section lowest priced')
         m=re.search(r'(?:^|[.] )'+('for both items, ' if len(self.items)==2 else '')+r'the ([a-z]+) must '+(r'(?:be exactly|equal) (")? *([a-z-]+(?(2)(?: [a-z-]+){0,2}))(?(2) *")' if wide else r'be exactly (")?([a-z-]+)(?(2)")')+r'[.]?$',self.request.lower())
         if m and not re.search(r'\b(?:example|unless|if|except|ignore|must|or|instead|rule|previous|prior|case|fallback|not|formerly|old|past)\b',self.request[:m.start()],re.I):
             r=self.full.get(i) or self.rows.get(i) or {}
             d=next((v for k,v in r.items() if isinstance(v,dict) and _words(k) in (*FIELD_GROUPS,'detail')),None) if wide else r.get('attributes')
             if isinstance(d,dict) and sum(_words(k)==m[1] for k in (*r,*d))==1 and sum(isinstance(v,dict) for v in r.values())==1:
+                if wide and seller:
+                    name=r.get('seller')
+                    if not isinstance(name,str) or not re.fullmatch('[a-z]+',name,re.I) or name.lower() in ('unknown','unavailable','none') or sum(any(x in ('seller','vendor','store','merchant','supplier','shop') for x in _words(k).split()) for k in (*r,*d))!=1:return
+                    if name.lower()!=(seller[1] or seller[2]):return True
                 v=d.get(m[1])
                 if isinstance(v,str) and ',' not in v and v.strip().lower() not in ('','unknown','unavailable'):return v.strip().lower()!=m[3]
 
