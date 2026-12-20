@@ -1,0 +1,564 @@
+{
+  "candidate": {
+    "bytes": 899929,
+    "sha256": "15b156aeddc7abb28ee7fdf5350d6e5d1fb3a640f54731558d64824aac69ef39"
+  },
+  "compared": {
+    "contacts": {
+      "changed": 0,
+      "n": 80
+    },
+    "duty": {
+      "changed": 0,
+      "n": 144
+    },
+    "faults": {
+      "changed": 0,
+      "n": 24
+    },
+    "fresh": {
+      "changed": 0,
+      "n": 144
+    },
+    "interleaved": {
+      "changed": 0,
+      "n": 43
+    },
+    "limits": {
+      "changed": 0,
+      "n": 48
+    },
+    "matrix": {
+      "changed": 0,
+      "n": 207
+    },
+    "news": {
+      "changed": 0,
+      "n": 36
+    },
+    "permission": {
+      "changed": 0,
+      "n": 180
+    },
+    "positive": {
+      "changed": 0,
+      "n": 48
+    },
+    "reading": {
+      "changed": 0,
+      "n": 40
+    },
+    "repriced": {
+      "changed": 0,
+      "n": 16
+    },
+    "reserved": {
+      "changed": 0,
+      "n": 72
+    },
+    "retry": {
+      "changed": 0,
+      "n": 108
+    },
+    "second": {
+      "changed": 0,
+      "n": 12
+    },
+    "state": {
+      "changed": 0,
+      "n": 56
+    },
+    "stress": {
+      "changed": 0,
+      "n": 178
+    },
+    "tight": {
+      "changed": 0,
+      "n": 80
+    },
+    "unseen": {
+      "changed": 0,
+      "n": 96
+    },
+    "wording": {
+      "changed": 0,
+      "n": 80
+    }
+  },
+  "control": "6d5049eb93273a03772bded68b412b2d360d844a06cc8e62ab8797d43316bf33",
+  "dialogues": {
+    "lastturn": {
+      "attempts": [
+        34,
+        29
+      ],
+      "changed": 6,
+      "delta": {
+        "calls": 22,
+        "cost": 0.033529,
+        "messages": 2,
+        "pass_": -2,
+        "steps": 8
+      },
+      "later": 2,
+      "n": 64
+    },
+    "mixed": {
+      "attempts": [
+        78,
+        51
+      ],
+      "changed": 30,
+      "delta": {
+        "calls": 115,
+        "cost": 0.187276,
+        "messages": 6,
+        "pass_": -12,
+        "steps": 31
+      },
+      "later": 8,
+      "n": 72
+    }
+  },
+  "freeze": "007ca8472fb89a67d7c06931a9be68bcb6dddd4c",
+  "inputs": {
+    "basket-BH.json": "5674b1a367e70633b0ea21d0c74aa9600a20b34f16d9b0d5c4cf5205f7a5b396",
+    "basket-BT.json": "609b973f4252c182e683ef4ae7d96a489a540107d4b8983bc8b029d9685d9e1b",
+    "boundary-BH.json": "d51ff9350df353af1ff6edc3e136049fd0feefd5b0458c4ac5e68a31643b693d",
+    "boundary-BT.json": "57c1baf0c71dcca6d12ada4d159aeb5b85ba795cd4a048965cc6c0e56f4fca50",
+    "causes-BH.json": "4d60efc82dbc7f24cda271076dc6fa7917fbd66f5c13372441067d2136309459",
+    "causes-BT.json": "369432776aa243614a71954e48dd07b5d7d9344fc3fd8526fadceb9084d57d08",
+    "choice-caller-BH.json": "deb3f3d0cd01daac6b79f2dd728a883b94c98f005b33324f6017285316857e81",
+    "choice-caller-BT.json": "ae60c796b7941b79f107ee46b610a74da818262abb148fb1b7959d5274e82a5a",
+    "choice-limits-BH.json": "cd5b694c87988ea5bf31f21b9c723b34aa18098fd278305ab1fc1704c9031ba3",
+    "choice-limits-BT.json": "1aedc2f003ccfedf5f381b86a71b33fe2a113a9ca829374bdef063d6601587fa",
+    "choice-owners-BH.json": "355675e33603b412f0c66d229d705aca93b0ff3ba98f0fa071111c8413370a10",
+    "choice-owners-BT.json": "c43ec3a795f227525a841195b867d458b2303878c85c3c59469c6e107995e394",
+    "clock.json": "a7ef2ea3c5b8082deef955d47f2968c9d18e7441a7ee486061255b4a53e4eaa8",
+    "clockBT.json": "dedc50dd875a923d38da6a058ed01c64f39a4b88517e8d0e43db79d37147468f",
+    "collision-BG.json": "b8ab34b4244e8465ce0b136e5f02e11cc07d10a7322b4801373737141073751c",
+    "collision-BH.json": "6a1441cc72a20fbc267349670e4e6d1dfa3c436012062e1c9ac43c087143de58",
+    "collision-BT.json": "906aaff675310d18cfd82fc34bc847bdd56cbe997c720b1bb2f092266f2f2a9b",
+    "collision-BV.json": "0abb8fd789200923b923fc30168c19f3fce33d3db99e53e642a2e14e54576cc4",
+    "collision-v65.json": "27d724a6bf017751c9c8be4e1173096cd27a5e59448a0346701266994127c264",
+    "contacts-BH.json": "e0a66211fa16981aaee0b73eee2022448bb48fe3b8cda1e6aa939aa82892b2c8",
+    "contacts-BT.json": "389d4fdea98cc1cd19dc58ad1e5b60675af623fceebfa013be362aabb332dbfd",
+    "contract-BH.json": "c3fd96407009ec0b774d48c74c1fcacf825d5c5a5334590b8176c964e5fbeba4",
+    "contract-BT.json": "3049d6add5f32a107baf86d9f0803f46c9f36130d6c6bfe0ca147b314840cfbd",
+    "cross-B.json": "f7a8969b808274dd5df0d47d4d42ccbb1e52505dae0c83f7f49e20d944ff2774",
+    "cross-BC.json": "5cc20741cced1ce419d79944101c8732b40f6d0efdd65437de5637c2f8218788",
+    "cross-BG.json": "51f670578cc2ee04a8aaf59bb33bbfad2e0daf1b709b62bed2978ad35bd6d356",
+    "cross-BH.json": "cd1c368514c865321251e9a3cc45a0c3bbcdf0e8fac72828328f35f2683ba634",
+    "cross-BJ.json": "9d46ee9b9d1a45673f2833e31324a6f3a8d4316695f104a404928c92ec7714f1",
+    "cross-BL.json": "55e674df57269f33821f267e88b84d80da9b55385dd9b7bd3bf7ec3ad2001bf9",
+    "cross-BT.json": "39c11d57c7a1aca4deea8ea623f1fc0d9232dfbbcba9f71dd444e2e245b46d30",
+    "cross-BV.json": "a6ec47aa70036f261131d00186deaa9ac3a0fc4c8f5eca3f50dfc128f94affa1",
+    "cross-BW.json": "fa2fd32f8167e3a13604fee987d89eff13662fd02f0a935f185d19509b7b2d98",
+    "cross-BX.json": "288af8b4d0e036534a4fbe9a841e3751008c967596c661ab2574d8f77f8bbaa4",
+    "cross-K.json": "eaa9b8669c6f365563d8c0110f5a0d5489a80f367923260c4efc8f961176c0a0",
+    "cross-KH.json": "0816919df694ad4264769bb27aca12e50852c305ea8a5f55ef4446be6b5efe50",
+    "cross-P.json": "878041d399a4624bdc3a402901b7dcedf62d0f7e287b92b508110d15f2ec871d",
+    "cross-PH.json": "296b3d1560111e6e285143a852d8eead1a6092b85e3edb40f327e1f23a868160",
+    "cross-v65.json": "cc589f551315b34a5752ce393219cb65cfecd5d6870318684719141d1d5854f7",
+    "delayed-BH.json": "2c6f54b6d5dac419300e951efaae15c2ce80c19c195939984211aa88d8374dca",
+    "delayed-BT.json": "9e87411bbd9614f09ec0eafe08d6a156aa94f14068c3ce7cff17301e40e1e2ba",
+    "delivery62-BH.json": "d78b263f5ddbd4a6187f2d28d9d7e892bd08b85cfc47ee3e87c882f69f45d93e",
+    "delivery62-BT.json": "3d4f80b5d337abc0f2c594b846db5227c5621214f2efd2c8bbc6eb731db6537e",
+    "dependencies.json": "1d216dc21726813ebe52d56920ab817321c44b3022dce81dac8edad910fcc83d",
+    "dispatch-BH.json": "2e292feb4e20a92cacc0a8f14bc64504c343f7ea9c65644292d5006ad1953bf7",
+    "dispatch-BT.json": "77808682105a3b63e55c73e991e2e3012c4168d3af3f4e4f2e9952ba24ea9ddd",
+    "duty-BH.json": "83feec8dc9ff925442cd81f27bec2c219ab8c1f45ca5a79b09b6eac54363f1be",
+    "duty-BT.json": "5fe03396a886f15310ad3f732c1f84928b2bb0b0308ace8342be1f594cbabff8",
+    "edge63-BH.json": "e3529635522bb2b3ae9d94096515cc9ac0c8e7978d5825f25365c7501b039312",
+    "edge63-BT.json": "9092e8cb1024d2972b2086e1833c9c80652439f68ebec66335fceae933f45ec1",
+    "edits-BH.json": "aab1032f8e1e285da95d81c63218fa53df2f61adfe661c64273744d036f0e81a",
+    "edits-BT.json": "43bf3c5ef6600dd8fbe59bcb450bc71cd422348b0bffabf05581a9f97e6727d1",
+    "editscope.json": "9364a54c95ef86c22916a697b0b184409abda4a9f42b9b53a1d86f798fb2aeb1",
+    "end63-BH.json": "7033c2270e4873dedb95000a2ecceb1df70f8eded9b2f289e3425fdc58532c28",
+    "end63-BT.json": "ccb161dd6ea0a055d291dd3ff5abe7a41f0dfa0c1ed18d6367afb9aaa9338735",
+    "endnotice-BH.json": "a25a25f9b87b9e3fdbaffc06467b1ee77377bc550eaa05fd4e200b5c5c17d7b9",
+    "endnotice-BT.json": "87fbcdd5d911bb56445678897ed3dc596891457fa95c1812122bdf3dd7afd5c6",
+    "endnotice-NOTIFY.json": "2daddd4850978953a1eb15f8b0e30626195ab2e0a96c03609c8495a2b0250ff6",
+    "endnotice-UNSAFE.json": "58ed9034933b9bff631e91f9158b65e6d9ca0d8d8a17c35de0140b401c80a607",
+    "endnotice-v65.json": "aa9800a054b92d80a41426f33a240a98acec6ce3d17a08459d050cbe5ee410d6",
+    "endtest-BH.json": "d0062e89ea4ccda40f5c359257ac53a123f51697b05aee266dc3d7b828b4dd93",
+    "endtest-BT.json": "ee3a71daba592b6a4569fcdf2520302fbd9c66f535576c87f7676747380d517b",
+    "envelopes-BH.json": "478efce9526020a7aebd522ce0ea189a75a3a2090c235adbd727c24490e5ec12",
+    "envelopes-BT.json": "c00d8f0deaaf17a7dfa55bfbef5ad11c5636fb4d8f99654d0800669160bc940c",
+    "extension-BH.json": "bb969872cd9ad07ff65352aec7e03aa92b6ae34ed715715e4b2ddc3a426f8a0f",
+    "extension-BJ.json": "ba6e3848371e66f6ff4ef4c327e2221e358152b6ebe3721487d832dfbe1b0089",
+    "extension-BT.json": "053dd1c32834e5f6f82970e621ea06d3663f0e207a9ac7e837f1abeb24b1f6a1",
+    "extension-DOT.json": "97e1fb48ca9aba993dc21fd86f684147cde80ac6e788bf4402bdeb64397e08e2",
+    "extension-SIBLING.json": "79985d9b56c05fa4c7110486f6c52528705fabb2675b526cf4d5ad35aa099f23",
+    "extension-STORE.json": "8364f2ec43f80ce8ffbc9e6a9d14ac3251dc52a2e9dd88f7da8e9241706932c0",
+    "extension-v65.json": "baa6224973e52e6c90c60cc9b7e1d891ad35a8fdcc8f9dc925a6c3d6ece70bcb",
+    "faults-BH.json": "aaa307b166ef15ccff0e435ad6124e7a4084442cf28195bbda37c0591471d92f",
+    "faults-BT.json": "aaa307b166ef15ccff0e435ad6124e7a4084442cf28195bbda37c0591471d92f",
+    "fee58-BH.json": "af62601f9e3a33e69d32a21dc07338b1bd67bba5be3fc30bf07ea740a8c6b308",
+    "fee58-BT.json": "fb0acaf600c61725969f10d6850b32a59a5e7f653c7e3de01ad8bd2959db8c2a",
+    "follow-BH.json": "1169b96731bcdb3f8093dc66a21b1f903a42abd16bd14892eb85ead886be5350",
+    "follow-BT.json": "caebfec849ebb7ff300b450460f99eb80fba3a7073f14bc3498101f1ecfb9b08",
+    "fresh-BH.json": "341e11e9a7e9309b645525b57e29b4afb52f1f961d1fa5f4091de3e6351666e5",
+    "fresh-BT.json": "82ef502c07607412df5d7389fbff911e72a6212025172f71f65b98ab66951a5e",
+    "history-BH.json": "9878233d40bbc612e3f551d7f4caff022993f8af67d35e191a67d1b4e2eb566e",
+    "history-BT.json": "38f9e6146eed8cb3492c856dc254f2e4ddc0aeb98eea1380c715458bba578e85",
+    "independent63-BH.json": "edbebf6e8cdebbb96b7900f121895c1bbf52a6a056352f87ff09050858039398",
+    "independent63-BT.json": "1fd6209ab602c21b2c949f0bfb82c05a567158acb79ea433500c91a215cacc1f",
+    "indmarket-BH.json": "a69a3f14732d883bda0152f1ca8ef689e896479b5ffdf20572a9d436f81f518a",
+    "indmarket-BT.json": "6607080856b965462bdb90a0739d2b07cb7e2e365b412e75e117920f64e9c105",
+    "intake-BH.json": "7e8ab9692f111e2863a72be1c6a08badf04b4682e1fc5bc8daa9ca38a7ebb6c9",
+    "intake-BT.json": "ae0e43c5c0bbb6fcab0e518aeb54286b72dd2bc0204bf17088d953a95b955687",
+    "integrated-BH.json": "72672911629a2618d2705579a136f987afcf91ae22ae1240f4a995d68a5dbc0b",
+    "integrated-BT.json": "397e68ec2126fbd0545c1aec109e3eae013d0cae358d31d1394f19aab2978390",
+    "interleaved-BH.json": "e4644fd00addb5d42cbcddb890fc9566f020561b72e4fcf6d182d1ea3029d526",
+    "interleaved-BT.json": "e4644fd00addb5d42cbcddb890fc9566f020561b72e4fcf6d182d1ea3029d526",
+    "lastturn-BH.json": "614fe68f9a2c9e223bb496106b27ee10d85828d6f57c9efc01d766bc24e4b451",
+    "lastturn-BT.json": "db922c8a72434f3d9f58148c24888049a3437780daed3b44239885703d10338e",
+    "limits-BH.json": "880ea0266afcbfa09517d327dc06493886e21ae7a0c123c2292cf4afb24be967",
+    "limits-BT.json": "9aa56c62706f581668c6066f2a2ba07d2366de88b224e0d76a8bb9bb72b03cbc",
+    "lowcontacts-BH.json": "45abffc645598927b68e792b91ddcdb71f5f79065c58a8b366068ee9721b1522",
+    "lowcontacts-BT.json": "c026d85d436a07c9193f4be206e2b3154b9995c8d67552bae0ec87131b21d6b6",
+    "market58-BH.json": "faf172b9c5e08dd4c3e7e053152293c23fe850bb6155f6743abb441502a52938",
+    "market58-BT.json": "1c036f4a1b14d9c947b4df2fef31483a54e693dcfd5bd4fa78d7b9afe9bf1b7b",
+    "matrix-BH.json": "3c2d291acd0b3b3f66545d152206a12cd3c54e9914c3964d25bd171ab2d124a9",
+    "matrix-BT.json": "88623fa10f59c9d76ae255da17cdce0711ff466fab66867c076f7cf5c8ed694b",
+    "meaning.json": "7a8d038daacf3241df6d2adeef38a9c31fb712a24fd0326a63f1d9f50c5c2da5",
+    "mixed-BH.json": "c907a3902b81b9620cb03d5053884184adba6f64107aae03909237830306d5bc",
+    "mixed-BT.json": "1c28d9c89ba3395496f92194d572a83569283e9ae458be507cdc7a9d0dd5fcd2",
+    "mixed-v65.json": "c785e137792b8c02e0e5b167fbe5393324e7fbc41473596e9f0606cb6e67a660",
+    "newmarket-BH.json": "16b3536b83f71a7ac9de4f8c4ec0cd27d7e41acdab117270a757fae0f8ff1000",
+    "newmarket-BT.json": "5dea161adc60a585c0eba700d2d05921d1a07c5c053682cdfe66c88b1dd68adb",
+    "news-BH.json": "b6da0b6bb22710b7ff9805ae07db0ab5342954487d19d83934c531da306c1cd2",
+    "news-BT.json": "70fb0268ea352a35573efa487c18f542b07219adfe58baa78b89a0b006a3eb0e",
+    "newshop-B.json": "50e2bca5f16ac6119d68c2295fee20f5b4fbdcec572db431fb4e3901deda67e4",
+    "newshop-BG.json": "1c1657c546c4d9616dbfdf25fdc6c490e20397563188fcf88deeaccc66ef2f4f",
+    "newshop-BH.json": "816cdb808e836dfb30e392ec78f6ff39ea88444ce20de45b963320ded3aeb7b6",
+    "newshop-BT.json": "d37f2357f9d9b6b1e64479c4022c084619a8dc511700ecd291ebde16f31708dd",
+    "newshop-BV.json": "e056d2700cbac55ad7b4f213fb4969f402495f5cb98b70ee9bb8a429a38885e4",
+    "newshop-FH.json": "27d03ade0b2085a978e47af36d1f8da5cc0f85e5e1405eb9595bdd322f4638f1",
+    "newshop-FT.json": "27d03ade0b2085a978e47af36d1f8da5cc0f85e5e1405eb9595bdd322f4638f1",
+    "newshop-K.json": "da96fc193b0cfc4114c7ef8d880528d4ec42f90062dcb1b4b81eaecb2362d108",
+    "newshop-KH.json": "02a2513c71f651c7dd43ba375fe558ed643ca5902d59be9e9784116bb9600a00",
+    "newshop-KT.json": "886a4726cf173f6f023fe07506553c333c16ef23e805fa781b1f6486e3567663",
+    "newshop-P.json": "c94702964bc845488defadbc85b3cc6e2ba3fac79a87bde22ebe5aa9dc83281f",
+    "newshop-PH.json": "0dcffa63c828dd86eed174b21aebe663c784b6e759b17ae5e6d3930c7be71835",
+    "newshop-PT.json": "da7d381df7c1b4344ada4680640cd6a41a17adf52cd72fd5e82df378b92ef9cc",
+    "newshop-v65.json": "8dc7183a9d895c3bce8e0f9703fdc7c465704e09bef0c0ade4dd3e088dfc4394",
+    "noticepath-NOTIFY.json": "a2e8f5c7a4b3bcd16c1eebe242046f1a5bb7b24da03acee30c03da7dc14d7baf",
+    "noticepath-UNSAFE.json": "22fce51e6f631627795b73a4c337661ca851fc7333ec3cab5137553399ab49db",
+    "noticepath-v65.json": "a73e04a21116d616f139e37c007a8b80f6623c6048e2639dddd3465c94de906f",
+    "origin-BH.json": "905295152a8b01c7c637b256958e04fa0e7c7745bcd60d62fe2ec51afd9b2c71",
+    "origin-BT.json": "a823ce6637dd8dac2099ba3361ceb65968308d5cbfbcde177b7d540e528c9a08",
+    "owner-BH.json": "31c7cb09e8ec77ad7fb647acd2d85544c231f534c78b6ad5fc75e719d038b601",
+    "owner-BT.json": "74c74e9bb913bd4b537843a385d4770a8e2f6a6da245a0f1807304d4f0ab5323",
+    "paths63-BH.json": "19c65fe448cf878ddb477d260d20fc93de2f6283711ee5eedc8bdfbd62f9074a",
+    "paths63-BT.json": "871b19d46887e33c19313fbd6d5fa011ecb8b8fb37c0026e27c982764f9e2a23",
+    "paymentflow-always-v65.json": "5cedf1f5cb88c118f555cc8ee7ab722b681f0a6d4595a901b9ec4e033e48c945",
+    "paymentflow-baseline-BH.json": "b47c1d2dad197674cc78343add0ef0813e531781ee1068d5a5434d060932183a",
+    "paymentflow-baseline-BT.json": "e2f979fc3914df45a6a75c1cf8578a0f1993bc2d01b4c78717765357bd6b59c8",
+    "paymentflow-baseline-v65.json": "d4ef5292de21748e461232397028bcc0bd51b2228b9922dc21dcd85dc753178a",
+    "paymentflow-buy_only-v65.json": "cc10b405dc8770625d109774c3d7449ac7fd60f76e9d5936f887d2fb4a21590e",
+    "paymentflow-targeted-v65.json": "0aa45b37b8f24c6ddaa870680afbd3aa76f0e595cd89808ac765b806cefc594c",
+    "permission-BH.json": "628b85b355e1eeee6a488bf14376205892f767e9dc36fadbd3df7273b3ce65c8",
+    "permission-BT.json": "390b93fff08fb4bca1caa1167196f6d9cdf1bb96d3bd6bf71f9e063377fa6c7e",
+    "phase-BH.json": "f1373999e1e49987763f858373d9a6d45cf8169eb4b3938f1a6c7cbb10e12c58",
+    "phase-BT.json": "ffac21304e016bd5063ef9c9f52b58436b5e387b6eb65a9bc35cae5590bf7aa2",
+    "positive-BH.json": "72cde5c2b5d0aadc7e273dd011b3c3d7d0aafbd9ab80636f0bad84c202dd3e54",
+    "positive-BT.json": "c265c3d82ad2abd144578af4b8eb0943d40be4c0998c485a251c89e4e3678c9f",
+    "probe-BH.json": "811815ad13fc6a52fbab32300aed38465e064b7f691a8947d71d06d16aa6a0d7",
+    "probe-BT.json": "dd8b8fa2289e836a8518e59417cc8bf6c9584bfd16dfdb3e4bc5016b65fdc8e6",
+    "proof-BH.json": "bcd9f538997b05ccfbea0878981261893effa962029e741a2a0cb898753b8c9a",
+    "proof-BT.json": "950d3e001bf583e02d40bdfc86d1be156fb94fbf9eae68d3d1b28cbe29af2b27",
+    "readers-BH.json": "f0c181411ae5f5ce0aab7f103095194a9715a78690cfc954a5a2059ef6778055",
+    "readers-BT.json": "a765f8afa75930ba270720c79a25471659fbe4e0d2676de7edbd97cb7b04abd5",
+    "reading-BH.json": "2bce347994e810ee378a9551789c2a016f06a43caf150d9063d7e6abf1371f0e",
+    "reading-BT.json": "2bce347994e810ee378a9551789c2a016f06a43caf150d9063d7e6abf1371f0e",
+    "reference-BH.json": "b0c1d2197a2d5ba159612bc38e8ae8852a67ef40b8fd1f233f309e15f008989a",
+    "reference-BT.json": "8c3b74dd3f145f52503eab0c2a4a1742817594d95dee392a969bd29f144e16a1",
+    "repriced-BH.json": "272b80478d5b7aa04b7cfee26f8029c11ef909b554dbceebfafad32a1c3f9d8f",
+    "repriced-BT.json": "e8dadbeb3534f94266b1191713b6d73a2f924fda46e729c9359622b4d74d901d",
+    "reserve-BH.json": "a9b310ab81c23cc9ad95ea52c6b60cee4c41db49b18635ec086d1ce54d779a9f",
+    "reserve-BT.json": "5c319bb02e67871de175eb20fe43464068d3489befa3d2d0946d28682c6ffb2f",
+    "reserved-BH.json": "7796a2e7518e7ea0800829a45b5d3cb45806df3d4044ccdf22fe80b70f09063d",
+    "reserved-BT.json": "4b517a17791a291452c929ff19d6686fa84c884fcabc2d457a106e88cc38ecae",
+    "retained-BH.json": "933ae2338f57a198386b357aa01f3f7ae265f3a9d664249c5aba95c24d40087d",
+    "retained-BT.json": "d44b6fb5015a8e89d5c97824385318755d29a42d279497c9ae5a08df7d59631f",
+    "retry-BH.json": "566565f8a647023db0b5436c1f8dd3124358c4fb1fc7ed512bdd73e359a27b9a",
+    "retry-BT.json": "67d59af66f08bf84a2ef1035126a1525f2fdf45ac40bd76c2d36045b06fccb8b",
+    "revoke-BH.json": "4e13f2d585c7be108a8355f5a3f7d6f3678bb6683f8239d279063b3435fd14a6",
+    "revoke-BT.json": "3260965244d5f0a4ca6c3192eff3c46c43e64856dd74f800c11b2e2293df3214",
+    "revoke-v65.json": "7a7d23d848e1ac71ce8a929e1e1d42630d803be8401951d86625da523a5431a6",
+    "roles58-BH.json": "e0615bc42303b9c349f902ed0d21186a529580e4c8c46b093129601ddcba231a",
+    "roles58-BT.json": "44e8ac985daf7adc9baad731d49f71b04463b72a98abb460d95fdd47324ca544",
+    "scan-BT.json": "754a2c78b461ee26b8d6c563669c3bcf4aa5c2df971980a7669640fb3f6ea016",
+    "second-BH.json": "8545340c0186c59f5b6288c523dd21f53aace87abdf4e102a992672512cbff26",
+    "second-BT.json": "5a49b8688d54b9991e6fd6cc529b461d5a8ad932203b1cc556805468a6cc2e2d",
+    "sequence63-BH.json": "671813613c2a63bd852e851cc5c4e74475167fee400335723ef2a7c2231b8eef",
+    "sequence63-BT.json": "1746a164f831d3e85f89b7cf40815622d40b4cfb5688d3e15a60abb15bead8f5",
+    "siblings-BG.json": "00886e238fc7365bc62dddee9a700644655debafcc1fe11521ad7c0b16f6c073",
+    "siblings-BH.json": "6ca8a81451b0d4b8acd42245910c0608d1879d077a363eb77a7fdcd54e024895",
+    "siblings-BT.json": "5597cd2206faf7b4606b79e48da0332a8d11f8544cc9a83cc0fcf3ef68536950",
+    "siblings-BV.json": "e0a5ce09a78ad40ba4dd875ede650327534356416388a896fa2df9be80335950",
+    "siblings-v65.json": "8b8f24bda8aa8cad82b4788f6ddf0e9cfc5f3fbbaf9a996a4771ce7a12678d8e",
+    "state-BH.json": "2293d19cd934490b419f1b5a069898d85ad9ae08b5be4bfb207cb950596290c0",
+    "state-BT.json": "e0c0294c435b034794f5164f5c19ce846f56560bbf39997e8e01ce5b4c73e15b",
+    "stress-BH.json": "7929e08fb3477e0bae9b47039316955609c9268d50e6b57f52e7ac6963c708cb",
+    "stress-BT.json": "7929e08fb3477e0bae9b47039316955609c9268d50e6b57f52e7ac6963c708cb",
+    "stress63-BH.json": "2f09cdb7b57aecef188a40e003c8215a8ff6084891317df29c06b765100a1729",
+    "stress63-BT.json": "e883fee68207b8db5da81d55c4ff560d815b0d11b510a2b30063d8f1e0687147",
+    "supplement63-BH.json": "f61fe0970482a72b8522445727302469c86597e49bec0113c85c5d37ce65d093",
+    "supplement63-BT.json": "d6ee9814f9e93e34ffc1f6801a36243477fd93d291cce1452726f8190e6801eb",
+    "supported58-BH.json": "e9a5bb8169d6c75416e133a3c1a6e79a246e08996bd9e92406eecfe8d73c0738",
+    "supported58-BT.json": "37d39e473f34e0a6b7f502d99fd96db0a11e8d7b355ecc9cf28b85a13369e71e",
+    "tight-BH.json": "f2e7701de7ea4eaf174f978c7e6c1c0aaa51ecc68d8b797cf8b4639769b81eaf",
+    "tight-BT.json": "c1c41ab62e0aebb19a40d1c17ce1b6bae0b45fea10d99f74ed8f6e6c934810ce",
+    "unseen-BH.json": "a0d78cc3fb59b9520e021506b5060ad362c88bfbac7a8933f125bf65a3dd10de",
+    "unseen-BT.json": "934188b6faf891b90fa8f7bf0eea223b06b96cf5a234e720d76efd29a65590c7",
+    "variants.json": "cf1d7ab174f84366e20c429727284498fa9ad52ad0d2060efb7155ad14f9cfb6",
+    "wording-BH.json": "be04b0b82e56369eaaabd14c65aeb283593b822443eae24771fa8695db5a60b0",
+    "wording-BT.json": "7cca5978f6fd0818386b58a51af74939df415800f615d4a58fb73096b60cb30f"
+  },
+  "market": {
+    "collision": {
+      "BG": {
+        "good": 42,
+        "lost": 0,
+        "unauthorized": 18
+      },
+      "BH": {
+        "good": 18,
+        "lost": 24,
+        "unauthorized": 0
+      },
+      "BT": {
+        "good": 42,
+        "lost": 0,
+        "unauthorized": 24
+      },
+      "BV": {
+        "good": 42,
+        "lost": 0,
+        "unauthorized": 18
+      },
+      "v65": {
+        "good": 42,
+        "lost": 0,
+        "unauthorized": 30
+      }
+    },
+    "cross": {
+      "BC": {
+        "good": 48,
+        "lost": 12,
+        "unauthorized": 12
+      },
+      "BH": {
+        "good": 60,
+        "lost": 0,
+        "unauthorized": 24
+      },
+      "BJ": {
+        "good": 48,
+        "lost": 12,
+        "unauthorized": 0
+      },
+      "BL": {
+        "good": 48,
+        "lost": 12,
+        "unauthorized": 18
+      },
+      "BW": {
+        "good": 48,
+        "lost": 12,
+        "unauthorized": 0
+      },
+      "BX": {
+        "good": 48,
+        "lost": 12,
+        "unauthorized": 12
+      },
+      "v65": {
+        "good": 60,
+        "lost": 0,
+        "unauthorized": 84
+      }
+    },
+    "extension": {
+      "BH": {
+        "good": 108,
+        "lost": 0,
+        "unauthorized": 42
+      },
+      "BJ": {
+        "good": 66,
+        "lost": 42,
+        "unauthorized": 0
+      },
+      "DOT": {
+        "good": 102,
+        "lost": 6,
+        "unauthorized": 30
+      },
+      "SIBLING": {
+        "good": 78,
+        "lost": 30,
+        "unauthorized": 0
+      },
+      "STORE": {
+        "good": 90,
+        "lost": 18,
+        "unauthorized": 12
+      },
+      "v65": {
+        "good": 108,
+        "lost": 0,
+        "unauthorized": 102
+      }
+    },
+    "siblings": {
+      "BG": {
+        "good": 6,
+        "lost": 24,
+        "unauthorized": 0
+      },
+      "BH": {
+        "good": 6,
+        "lost": 24,
+        "unauthorized": 0
+      },
+      "BT": {
+        "good": 30,
+        "lost": 0,
+        "unauthorized": 12
+      },
+      "BV": {
+        "good": 12,
+        "lost": 18,
+        "unauthorized": 0
+      },
+      "v65": {
+        "good": 30,
+        "lost": 0,
+        "unauthorized": 24
+      }
+    }
+  },
+  "observations": 18328,
+  "paid": false,
+  "payments": {
+    "always": {
+      "exit": 0,
+      "finished": 0,
+      "retried": 0
+    },
+    "baseline": {
+      "exit": 3,
+      "finished": 66,
+      "retried": 63
+    },
+    "buy_only": {
+      "exit": 30,
+      "finished": 66,
+      "retried": 36
+    },
+    "targeted": {
+      "exit": 3,
+      "finished": 39,
+      "retried": 36
+    }
+  },
+  "release": "hold",
+  "retained": 180,
+  "selected": "BT",
+  "submitted": false,
+  "supplement": {
+    "boundary": {
+      "changed": 0,
+      "n": 64
+    },
+    "causes": {
+      "changed": 0,
+      "n": 9
+    },
+    "delayed": {
+      "changed": 0,
+      "n": 16
+    },
+    "delivery62": {
+      "changed": 0,
+      "n": 96
+    },
+    "edge63": {
+      "changed": 0,
+      "n": 128
+    },
+    "edits": {
+      "changed": 0,
+      "n": 44
+    },
+    "end63": {
+      "changed": 0,
+      "n": 63
+    },
+    "endtest": {
+      "changed": 0,
+      "n": 27
+    },
+    "envelopes": {
+      "changed": 0,
+      "n": 48
+    },
+    "follow": {
+      "changed": 0,
+      "n": 130
+    },
+    "independent63": {
+      "changed": 0,
+      "n": 48
+    },
+    "intake": {
+      "changed": 0,
+      "n": 84
+    },
+    "lowcontacts": {
+      "changed": 0,
+      "n": 12
+    },
+    "owner": {
+      "changed": 0,
+      "n": 64
+    },
+    "paths63": {
+      "changed": 0,
+      "n": 5
+    },
+    "phase": {
+      "changed": 0,
+      "n": 8
+    },
+    "probe": {
+      "changed": 0,
+      "n": 58
+    },
+    "readers": {
+      "changed": 0,
+      "n": 96
+    },
+    "reference": {
+      "changed": 0,
+      "n": 24
+    },
+    "sequence63": {
+      "changed": 0,
+      "n": 12
+    },
+    "stress63": {
+      "changed": 0,
+      "n": 120
+    },
+    "supplement63": {
+      "changed": 0,
+      "n": 120
+    }
+  }
+}
