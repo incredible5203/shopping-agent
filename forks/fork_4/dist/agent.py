@@ -2358,6 +2358,11 @@ class Runtime:
         elif getattr(self,'early_clock',False) or type(data.get('step')) is not int or data['step']!=3:
           self.terminal_at=len(self.step_rows)+1
         else:self.hold_exit=True
+      if (name==buy and order and data and self.wire_reply(data)
+      and self.step==data['step']==getattr(self,'retry_at',None)==self.env.count==len(self.step_rows)+1==count+1
+      and getattr(self,'plain_prefix',0)==2 and self.current_warning()
+      and isinstance((o:=data['observation']),dict) and o.get('pending') is True):
+        self.payment_warning(o,financial=False,stop_only=True)
       if (name==buy and order and data and self.step==getattr(self,'retry_at',None)
       and self.direct_result(data)):
         self.payment_warning(data['observation'])
@@ -10487,7 +10492,7 @@ class CartGate:
       return self.stale_checkout(record) and any(isinstance(v,str) and 'discontinued' in v.lower() for v in record.values())
     return False
 
-  def payment_warning(self,o,financial=True,early=False,omitted=False,delivery=False):
+  def payment_warning(self,o,financial=True,early=False,omitted=False,delivery=False,stop_only=False):
     if ((financial or omitted) and not (getattr(self,'early_terms',()) or getattr(self,'unknown_terms',False))
     and self.permanent_stock_loss(o)):
       self.stale_order=self.pending_lines=self.cart_lines.copy()
@@ -10505,16 +10510,18 @@ class CartGate:
     forbid=action+' '+effect+r'|(?:do not|never) (?:exit|leave|close)(?: the (?:session|store))?'
     no_retry=r'(?:(?:please )?(?:do not|never) (?:retry|re-?submit|attempt payment again)|no further payment attempts are (?:permitted|allowed))'
     safe=r'(?:(?:you (?:must|may) (?:now )?)?(?:exit|close|leave)(?: the store| the session| this session| safely)?|use exit store to finish|exiting will not reverse the charge)'
-    if delivery or len(words)==1 and 'terms' not in o and not (getattr(self,'early_terms',()) or getattr(self,'unknown_terms',False)):
+    if delivery or stop_only or len(words)==1 and 'terms' not in o and not (getattr(self,'early_terms',()) or getattr(self,'unknown_terms',False)):
       progress=r'(?:the |your )?(?:transaction|payment|transfer|charge|order) (?:is )?in progress'
       blanket=r'(?:do not|never) (?:use|send|make|perform|issue|take) (?:any )?(?:more|further|additional) (?:actions|tools|commands|requests|calls)'
       prefix=progress+r'[.!;] '+no_retry+r'[.!;] '
-      if delivery:
+      if delivery or stop_only:
         if (('pending' in o)!=('ok' in o) and 'terms' not in o
         and(len(words)==2 and any(re.fullmatch(state+r'[.!]?',w,re.I) for w in words)
         and any(re.fullmatch(stop+r'[.!]?',w,re.I) for w in words)
         or len(words)==1 and re.fullmatch('(?:'+state+r'[.!;] |'+prefix+')(?:'+stop+'|'+blanket+r')[.!]?',words[0],re.I))):
-          self.delivery_stop=self.step
+          if stop_only:self.hold_exit=True
+          else:self.delivery_stop=self.step
+        if stop_only:return
         if (o.get('pending') is True and re.fullmatch(state+r'[.!]?',o.get('status',''),re.I)
         and(set(o) in({'pending','status','message'},{'pending','status','notice'})
         and re.fullmatch(action+' '+effect+r'[.!]?',o.get('message',o.get('notice')),re.I)

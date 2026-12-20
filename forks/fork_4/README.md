@@ -834,3 +834,9 @@ The verified build commit is `c1d63c378262de4acbfa9217f0e72dc205d385ac`. A commi
 [Dependency analysis and decision](update-plan-agent-v57-2026-12-20.md) · [Study guide](analysis/v57-plan/README.md) · [Reproduction](analysis/v57-plan/replay.md) · [Verified manifest](analysis/v57-plan/out/verified.json)
 
 Select N for local implementation. A current, fully matched prohibition after a verified payment prefix can stop further calls without granting an exit or another payment. The candidate removes nine repeats in the payment panel and 16 in the warning panel. The historical results are unchanged. Keep ordinal repair, cost and exit authority, independent receipt content and cart replacement separate. Of 80 selection misses, 62 first disagree or lack evidence at entry and 18 do so later. The same combined signal reaches 19 existing correct orders. The working agent remains frozen at v56. Release remains on hold.
+
+## December 20 · v57 implementation
+
+[Implementation evidence](analysis/v57-build/README.md) · [Manifest](analysis/v57-build/out/verified.json) · [Replay](analysis/v57-build/replay.md)
+
+The local working files implement N, 899,892 bytes, SHA-256 `e909ab4ddad64d07815e36b8f8a77dd3ced845a6ac191feaa4428d9ce34f191e`. The 260 new shop cases remove eight prohibited payment retries and eight mock completions. All other 252 shop cases agree with v56. The 540 integrated histories retain 331 correct orders, 88 correct refusals, 115 missed orders and six unfinished prefixes. Uncertain payment state, expired approval, out-of-order replies and product selection remain open. Local verification does not authorize submission.
