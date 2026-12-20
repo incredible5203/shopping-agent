@@ -2451,6 +2451,9 @@ class Runtime:
       self.verify_receipt=self.verify_receipt()
     if getattr(self,'rescue_log',None) is not None:
       self.recall_products(data,name,args)
+    if (n:=getattr(self,'view_due',0)) and not self.recorded(data,n):
+      self.cart_view=self.rescue_log=None;self.cart_seen_at,self.unclear,self.consent=-1,True,''
+      return data
     if name==ask:
       if data is not None or self.broke:
         self.msg_used+=1
@@ -12656,6 +12659,10 @@ class Cart(CartGate,CartLines,CartFit,CartCheck,CartFill):
 
 class Ending:
 
+  def recorded(self,d,n=0):
+    return (isinstance(d,dict) and set(d)=={'step','observation','finished','replayed'} and d['finished'] is False
+    and d['replayed'] is False and type(d['step'])==int and d['step']==self.step==len(self.step_rows) and(not n or n==self.step and not self.env.kept and not self.env.unused))
+
   def recall_products(self,data,name,args):
     if not self.rescue_log and not re.search(r'\bcheapest in-stock combination\b',self.request,re.I):
       self.rescue_log=None
@@ -12664,8 +12671,7 @@ class Ending:
       self.rescue_log=None
       return
     if name not in(self.roles.get('search'),self.roles.get('open'),self.pair_tool,self.ask_tool,self.cart_tool,self.roles.get('cart_view')):return
-    if (not isinstance(data,dict) or set(data)!={'step','observation','finished','replayed'} or data['finished'] is not False
-    or data['replayed'] is not False or type(data['step'])!=int or data['step']!=self.step or self.step!=len(self.step_rows)):
+    if not self.recorded(data):
       self.rescue_log=None
     elif isinstance(data['observation'],dict):
       self.rescue_log.append((name,args,data['observation']))
@@ -12680,13 +12686,13 @@ class Ending:
     _shape(args,self.schemas[name],'args',faults)
     if faults or self.env.kept or self.env.unused:return
     before=self.step
-    receipt=self.act(name,args)
+    self.view_due=before+1 if name==self.roles.get('cart_view') else 0
+    try:receipt=self.act(name,args)
+    finally:del self.view_due
     if receipt and(type(receipt.get('step'))!=int or receipt['step']!=before+1):
       self.env.broke=True
       return
-    if (receipt and set(receipt)=={'step','observation','finished','replayed'} and receipt['finished'] is False
-    and receipt['replayed'] is False and type(receipt['step'])==int
-    and receipt['step']==self.step==len(self.step_rows)==before+1 and not self.env.kept and not self.env.unused):
+    if self.recorded(receipt,before+1):
       if self.rescue_log and name==self.roles.get('open'):return self.rescue_log[-1][2]
       return receipt['observation']
 
