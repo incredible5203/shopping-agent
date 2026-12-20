@@ -792,3 +792,9 @@ Apply LM in CartGate.message_evidence. Source and distribution match the planned
 ## December 20 · v54 freeze
 
 The [version record](agent_v54.json) pins build `654564d52d1c487b2a3af452bd4ec48f35594fa4`. The [second gate](dist/gate-v54.json) passed against 482 peers. SHA-256 `ef8d07fcf418a8afb748a46eb58de87ee9b78f5700cc086e6e4012a98f16da3b` matches source, distribution and archive. No paid evaluation, registration or submission. Release remains on hold.
+
+## December 20 · v55 decision after v54
+
+[Detailed decision](update-plan-agent-v55-2026-12-20.md) · [Study guide](analysis/v55-plan/README.md) · [Reproduction](analysis/v55-plan/replay.md) · [Verified manifest](analysis/v55-plan/out/verified.json)
+
+Select X only for a later local implementation. It blocks publication of rejected recovery views before the cart changes. In 324 checkout probes, 198 failed reads stop changing state while all terminal outcomes remain identical. Ordinary credit stays at 419 of 540. The largest observed performance loss is still product selection. Keep the agent frozen at v54 and release on hold.
