@@ -864,3 +864,9 @@ F preserves all 703 integrated and 578 direct histories. In 504 additional suppo
 The [version record](agent_v58.json) pins build `82425297784d645b20e689962b3b423ca7f1bbf0`. The [second local comparison](dist/gate-v58.json) passed against 486 peers. SHA-256 `b09c340ca74e2b73d45acb773cd4c84caeb7fce3f2a37557530a861693234cad` matches the source, distribution and archive. The freeze preserves the submission hold. No new paid or live result is claimed.
 
 The verified fork_4 build was committed as `0557b7c07e76568a1b2d97960c13996bf6259adc`. The shared builder records the repository revision at freeze time. The intervening commit affected only fork_2. The fork_4 trees at the two revisions are identical.
+
+## December 20 · v59 decision after the interrupted Claude review
+
+[Competition and dialogue reassessment](../../winners/research/race57-59-fork4-reassessment-2026-12-20.md) · [Confirmed local scope](update-plan-agent-v59-2026-12-20.md) · [Paired experiments](analysis/v59-plan/README.md) · [Reproduction](analysis/v59-plan/replay.md) · [Evidence manifest](analysis/v59-plan/out/verified.json)
+
+Keep v58 frozen. Select blank-line recovery, a narrow check for conflicting permission and a single explicitly requested property when only one contact exists and no procedure is recorded. Defer broader grants, receipt reinterpretation and automatic semantic merging. The selected disposable trial improves one of 23 scenarios under correct scripted replies and preserves both justified declines. Seven of 15 additional denial variants still result in an order. Submission remains on hold.
