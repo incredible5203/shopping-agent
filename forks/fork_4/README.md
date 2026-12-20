@@ -909,3 +909,9 @@ The frozen control is `7cd795081af257b0d9861eaa6b7761d6963fe92b`. Select E alone
 Both physical files reproduce the 1,176 selected records and 18,328 historical observations each. The 220 saved calls preserve orders, customer questions, grades and completion. An interruption on the last decline can still leave the task open. The additional observations and remaining gaps are recorded with the build.
 
 Verification commit `b231b9ded6a328341710f66fbf1502417e918f18`. The [archive](agent_v61.py) matches the source and distribution at `b231b9ded6a328341710f66fbf1502417e918f18`. The second local gate compared 493 peers. All three SHA-256 values are `2a140f6a2ef70f96df21ae600c9880505353106009ec832332b446bb460fe673`. No paid evaluation, submission or release.
+
+## December 20 · v62 decision after freezing v61
+
+[Decision, dependencies and rollback](update-plan-agent-v62-2026-12-20.md) · [Paired study](analysis/v62-plan/README.md) · [Reproduction](analysis/v62-plan/replay.md) · [Evidence manifest](analysis/v62-plan/out/verified.json)
+
+The frozen reference is `c5f65de3c190c07e417b7c17274bd514267b8247`. Select ABZ for implementation. A direct denial followed by a bare instruction to proceed withholds permission and pauses the current approval step. Across 108 follow-up cases the selected trial retains 16 later confirmed orders across both price schedules. The two simpler alternatives each retain only eight. The 1,692 paired records include 46 additional contacts and 95 fewer raw product passes under scripted replies. The [108 direct basket controls](analysis/v62-plan/out/basket-ABZ.json) separately withhold 36 attempts without approval. General purchase accuracy remains unresolved. The working code remains v61. No paid run, submission or release.
