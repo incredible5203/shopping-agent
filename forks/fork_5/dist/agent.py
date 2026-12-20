@@ -2311,10 +2311,10 @@ class Runtime:
 
     def note_seen(self,data,name,args):
         seen=data.get('observation')
-        if name==self.roles.get('ask') and isinstance(seen,(dict,str)) and re.search(r"\b(?:ask|asking|contact|contacting|questions|message|messages|messaging|before|without|after|cancel|forget|question)\b",str(seen),re.I) and not any(k in ('stale','partial','reservation status') and v for k,v in self.result_fields(seen)) and (said:=self.delivered_answer(seen,'order')):
+        if name==self.roles.get('ask') and isinstance(seen,(dict,str)) and re.search(r"\b(?:ask|asking|contact|contacting|questions|message|messages|messaging|before|without|after|cancel|call off|forget|question)\b",str(seen),re.I) and not any(k in ('stale','partial','reservation status') and v for k,v in self.result_fields(seen)) and (said:=self.delivered_answer(seen,'order')):
             phrase=' '.join(said.split())
             phrase=re.sub(r"^i (?:am unsure|don't know|do not know) about (?:my |the )?[a-z]+(?: [a-z]+){0,3}[.] (?=(?:never|do not) (?:pay|buy|order) without )","",phrase,flags=re.I)
-            if re.fullmatch(r"(?:please )?check with me before charging (?:the|my) card[.!]?",phrase,re.I):
+            if re.fullmatch(r"(?:please )?(?:check with me before charging (?:the|my) card|(?:get|obtain) my (?:permission|approval) before taking payment|ask me before you charge me)[.!]?",phrase,re.I):
                 phrase='Ask me before paying.'
 
             condition=re.search(r"\b(?:before|without|after)\b",phrase,re.I) and self.explicit_duties(phrase)
@@ -2323,7 +2323,7 @@ class Runtime:
                     self.process.append(dict(when='order',step='Obtain my explicit approval before paying.',messages=1,reply=True))
                 self.keep_messages()
                 self.approval_turn=self.step
-            if re.fullmatch(r"(?:please )?(?:cancel (?:this|the|my) (?:order|purchase)|forget (?:this|the|my) (?:order|purchase))(?:,? please)?[.!]?",phrase,re.I):
+            if re.fullmatch(r"(?:please )?(?:(?:i want to )?(?:cancel|call off) (?:this|the|my) (?:order|purchase)|forget (?:this|the|my) (?:order|purchase))(?:,? please)?[.!]?",phrase,re.I):
                 self.order_cancelled=True
                 self.closed_questions=True
             if re.fullmatch(r"(?:that is the last question i want to hear|the [a-z]+(?: [a-z]+){0,3} is important[.] no more questions)[.!]?",phrase,re.I):
@@ -11422,17 +11422,17 @@ class CartGate:
       if not 1<=len(self.items)<=2 or self.msg_used or self.bound or self.field_terms or any(item.qty!=1 for item in self.items):return
       words=lambda s:set(re.findall(r'\w+',s.lower()))
       prefix=self.request.rsplit('. ',1)[0]
-      seller=re.search('[.] (?:(?:choose|buy|select) only (?:products|items) (?:from the ([a-z ]+) store|sold by ([a-z ]+))|([a-z ]+) is the sole acceptable seller|i will only accept products sold by ([a-z]+(?: [a-z]+){0,2}))$',prefix.lower())
+      seller=re.search('[.] (?:(?:choose|buy|select) only (?:products|items) (?:from the ([a-z ]+) store|sold by ([a-z ]+))|([a-z ]+) is the sole acceptable seller|(?:i will only accept products sold by|please (?:buy|choose) only (?:products|items) sold by) ([a-z]+(?: [a-z]+){0,2})|only (?:products|items) sold by ([a-z]+(?: [a-z]+){0,2}) are acceptable)$',prefix.lower())
       wide=(probe or self.ranked) and words(prefix[:seller.start()] if seller else prefix)<=words(str(self.brief)+' a an buy one of the in each and these sections my is please get per category least expensive item section lowest priced')
       m=re.search('(?:^|[.] )'+('for both items, ' if len(self.items)==2 else '')+'the ([a-z]+) must '+('(?:be exactly|equal) (")? *([a-z-]+(?(2)(?: [a-z-]+){0,2}))(?(2) *")' if wide else 'be exactly (")?([a-z-]+)(?(2)")')+'[.]?$',self.request.lower())
       if m and not re.search(r'\b(?:example|unless|if|except|ignore|must|or|instead|rule|previous|prior|case|fallback|not|formerly|old|past)\b',self.request[:m.start()],re.I):
           r=self.full.get(i) or self.rows.get(i) or {}
-          if wide and seller and type(r.get('stock')) in (int,float) and r['stock']==0:return True
+          if wide and seller and (r.get('stock') is False or type(r.get('stock')) in (int,float) and r['stock']==0):return True
           d=next((v for k,v in r.items() if isinstance(v,dict) and _words(k) in (*FIELD_GROUPS,'detail')),None) if wide else r.get('attributes')
           if isinstance(d,dict) and sum(_words(k)==m[1] for k in (*r,*d))==1 and sum(isinstance(v,dict) for v in r.values())==1:
               if wide and seller:
-                  target=seller[1] or seller[2] or seller[3] or seller[4]
-                  if seller[4] and (words(target)&words('unknown unavailable none missing pending n a not no redacted hidden private') or not any(isinstance(v:=o.get('seller'),str) and v.lower()==target for o in self.rows.values())):return
+                  target=seller[1] or seller[2] or seller[3] or seller[4] or seller[5]
+                  if (seller[4] or seller[5]) and (words(target)&words('unknown unavailable none missing pending n a not no redacted hidden private') or not any(isinstance(v:=o.get('seller'),str) and v.lower()==target for o in self.rows.values())):return
                   name=r.get('seller')
                   if not isinstance(name,str) or not re.fullmatch(re.sub('^[a-z]+','[a-z]+',target),name,re.I) or name.lower().split()[0] in ('unknown','unavailable','none','not','no') or sum(any(x in ('seller','vendor','store','merchant','supplier','shop') for x in _words(k).split()) for k in (*r,*d))!=1:return True if probe!=2 and (n:=self.item_number(i)) and any(j in self.full and self.item_number(j)==n and self.buyable(j) and self.states_needs(j,n) and (p:=self.price_of(j)) is not None and (p<(self.price_of(i) or 0) or len(self.rows)<=12 and p>0 and p==self.price_of(i) and self.price_key=="price" and self.rows[i].get("price")==self.rows[j].get("price") and any(k in self.full and self.item_number(k)==n and self.buyable(k) and (b:=self.price_of(k)) is not None and b<p and self.property_conflict(k,2) is True for k in self.named_ids(n))) and self.property_conflict(j,2) is False for j in self.named_ids(n)) else None
                   if name.lower()!=target:return True
@@ -16078,7 +16078,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
                and len(rows:=[r for p in pages for r in p['results']])==observation['total']
                and all(isinstance(r,dict) and self.ident(r,True) and not self.unreliable_cart(r)
                and type(r.get('price')) in (int,float) and math.isfinite(r['price']) and r['price']>=0
-               and (type(r.get('stock')) is int or type(r.get('stock')) is float and r['stock']==0) for r in rows) and len({self.ident(r,True) for r in rows})==len(rows)):
+               and (r.get('stock') is False or (type(r.get('stock')) is int or type(r.get('stock')) is float and r['stock']==0)) for r in rows) and len({self.ident(r,True) for r in rows})==len(rows)):
                   if early and (all(type(r["stock"]) is int for r in rows) or len(self.rows)==len(rows) and all(self.property_conflict(i,True) is not None for i in self.rows)):self.page_gap.discard(None)
                   self.ranked=not self.page_gap and len(self.rows)==len(rows) and all(self.property_conflict(i,True) is not None for i in self.rows)
           paged+=self.single_stated()
