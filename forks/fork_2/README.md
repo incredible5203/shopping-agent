@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** [Frozen v88](freeze-agent-v88-Codex-2026-12-21.md) matches the [verified build](analysis/v88-build/validation-Codex.json) at 899,075 bytes. Evaluation only. No submission or paid run.
+
 **December 21, 2026.** [Implemented v88](build-log-agent-v88-Codex.md) to preserve payment and cart restrictions across equivalent conditional price clauses. The [independent field shop](analysis/v88-build/meridian-results-Codex.md) recovered 576 of 3,072 local contracts without losing a successful purchase. Unauthorized edits and charges remain.
 
 **December 21, 2026.** The [v87 failure review](analysis/v88-plan/review-agent-v87-Codex.md) and [paired experiments](analysis/v88-plan/README.md) support a [v88 plan](update-plan-agent-v88-Codex-2026-12-21.md) for protecting equivalent price clauses during cancellation and payment checks. The selected trial recovers 752 of 4,576 contracts with no lost success. Applying the same wording change to every caller loses 16 lawful purchases in separate controls. Frozen v87 remains installed.
