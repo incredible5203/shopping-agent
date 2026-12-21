@@ -1,8 +1,22 @@
-# kite · fork_4 v83 preflight on ridge/hot2
+# kite · fork_4 v83 accepted on ridge/hot2
 
 December 21, 2026 · [Frozen candidate](../../../forks/fork_4/agent_v83.py) · [Local record](../../../forks/fork_4/agent_v83.json) · [Build](../../../forks/fork_4/analysis/v83-build/README.md) · [Previous accepted kite](../fork4-v63-ridge-hot2-2026-12-20/README.md)
 
-**Recommended with cautions.** Continue the existing kite line on ridge/hot2. This was the working assumption for the requested commands, based on the earlier operator receipt. The operator decides the upload. No new submission, receipt, pin, inference credential change, paid run or remote version is recorded here.
+## Operator receipt and qualification
+
+The operator's terminal shows `agent_v83.py`, 899,994 bytes, the checksum below, `OK` and `ACCEPTED` for `06b296a7-bc62-7945-8000-11cf566ad291`. The accompanying message says v82. The archived v82 is 899,999 bytes and starts with digest `c51293bc`. The visible command and verified bytes identify v83. The authenticated version listing contains kite v1 and v2. The status endpoint confirms the account and version ID and supplies no independent source digest.
+
+| UTC on December 21 | Verified state |
+| --- | --- |
+| 18:05:47 | Server submission time for kite v2. |
+| [18:07:58](status-initial.json) | RUNNING, one success of two required and one active. |
+| [18:14:03](status.json) | ELIGIBLE, two successes of two, qualification closed, final score 0.7834. Active qualifier true. The racing version ID equals this receipt. The selected ID was null. |
+
+These are read-only snapshots. The qualification result gives no per-task attribution or main-race score. The operator submitted the file. The review made no change to the account, credentials or selection. The frozen build record describes its earlier local state.
+
+## Before the operator upload
+
+**Recommended with cautions.** Continue the existing kite line on ridge/hot2. This was the working assumption for the requested commands, based on the earlier operator receipt. The operator decides the upload. The preflight ended before the operator submitted the file.
 
 | Check | Observation |
 | --- | --- |
