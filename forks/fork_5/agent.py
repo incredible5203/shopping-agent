@@ -2923,6 +2923,10 @@ class Request:
               key,accept,decline=modes
               brief.update(buy_args={key:accept},refuse_args={key:decline})
 
+      for t in self.tools:
+          f=t['function']
+          if not buy==leave==f['name'] and re.match(r'(?:(?:finish|end|close) the (?:task|session|visit):|to finish,) [a-z]+ (?:orders the (?:basket|cart)|(?:places|submits) the order)(?:,| or) [a-z]+ (?:ends without an order|leaves the store)\b',' '.join(str(f.get('description')).lower().split())):
+              self.unassigned_end.add(f['name'])
       for name in self.schemas:
           ends=self.roles.get('buy'),self.roles.get('refuse')
           if (name not in ends or not all(ends)) and (
@@ -8418,7 +8422,7 @@ class Interview:
                r"(?:(?:i (?:need|want)|buy|choose|order) (?:one |a |an |the )?(?:cheapest )?(?:suitable |new )?(?:"+re.escape(self.items[0].name.casefold())+r"|one)(?: (?:at )?(?:up to|under) \d+ (?:us cents|cents|dollars))?|my budget is \d+ (?:us cents|cents|dollars)|finish without an order if nothing qualifies|you have (?:\d+ steps(?: and )?)?(?:(?:at most |up to )?(?:two|2) messages)?)",v.strip()) for v in hit.sub("",self.request).casefold().split('.') if v.strip()):
                   field=topic
                   paired=True
-      separate=(paired or clash) and len(self.items)==1 and all(
+      separate=(paired or clash or not any(heard.values())) and len(self.items)==1 and all(
        isinstance(t,str) and re.fullmatch('[a-z]+(?: [a-z]+){0,3}: [a-z0-9]+(?:[ -][a-z0-9]+)?',t)
        and not set(_words(t.replace(':',' ')).split()).intersection(_words(field).split())
        and re.search(r'(?<![\w-])'+re.escape(t.split(': ')[1])+r'(?![\w-])',self.request,re.I)
@@ -8438,7 +8442,7 @@ class Interview:
           values={v for row in self.full.values() for k,v in (_fact_block(row) or {}).items() if k==field and isinstance(v,str)}
           part=r"([a-z]{3,24}(?:[ -][a-z]{3,24})?|[a-z]{2,8}[0-9]{1,5}|[0-9]{2,5}[a-z]{1,3})"
           hit=re.fullmatch(r"(?:i (?:need|require|must have) "+part+r" for (?:the|my) "+key+r"|(?:my|the) "+key+r" (?:has to|must|needs to) be "+part+r"|for (?:the|my) "+key+r",? i (?:need|require|must have) "+part+r"|(?:i need|i require|i'll be needing) (?:the |my )?"+key+r" (?:to be|to come out as|set to) "+part+r"|(?:please )?(?:set|keep) (?:the |my )?"+key+r" (?:to|at) "+part+r"|(?:i am|i'm) (?:firm|strict|particular|adamant|stubborn) about (?:the |my )?"+key+r",? and (?:it is|it's) "+part+r" or (?:nothing|no deal|i'm not interested))(?:,? please|, (?:no (?:substitutes|alternatives|exceptions|compromises|two ways about it)|nothing else))?[.!]?",words,re.I)
-          if (not hit and not paired and (rev:=re.fullmatch(part+r"\? (?:actually,? |no, )(?:make that|use) "+part+r"[.!]?",words,re.I))
+          if (not hit and not paired and (rev:=re.fullmatch(r"not "+part+r"[.] (?:my|the) "+re.escape(field)+r" must be "+part+r"[.!]?",words,re.I) or re.fullmatch(part+r"\? (?:actually,? |no, )(?:make that|use) "+part+r"[.!]?",words,re.I))
            and rev[1] in values and rev[1].lower()!=rev[2].lower() and not item.told and separate
            and not getattr(self,'closed_questions',False) and not getattr(self,'held_topic',False)):
               hit=re.fullmatch(part,rev[2])
