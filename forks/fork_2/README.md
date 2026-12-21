@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** [Frozen v84](freeze-agent-v84-Codex-2026-12-21.md) matches the proposed artifact. The primary set stays at 7,024/7,392. The 232 improvements in the medal shop are from a separate local comparison. The last operator-reported submission remains v81.
+
 **December 21, 2026.** [Implemented v84](build-log-agent-v84-Codex.md) with six dialogue changes. The [new shop](analysis/v84-build/README.md) recovers 24 genuine purchases and prevents 132 unauthorized charges and 30 edits per description format.
 
 **December 20, 2026.** The [v83 review](analysis/v84-plan/review-agent-v83-Codex.md) and [matched tests](analysis/v84-plan/README.md) support a [v84 plan](update-plan-agent-v84-Codex-2026-12-20.md) for quoted instructions, cancellation, delivery dates and acknowledgements. Initial request limits, genuine restarts and positive recovery remain separate. The installed version stays at v83.
