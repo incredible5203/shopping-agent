@@ -9867,6 +9867,7 @@ class CartGate:
     answer=next((v for k,v in obs.items() if isinstance(v,str) and re.search('reply|answer|response',k,re.I)),None) if isinstance(obs,dict) else None
     words=answer if answer is not None else self.spoken(obs)
     self.last_message=words
+    alt=obs in(dict(answer=words),dict(response=words))
     plain=obs==dict(reply=words)
     self.evidence_line(f'message to the shopper {text!r} -> reply {words[:300]!r}','send')
     self.trace.append(dict(kind='ask',q=text,a=words[:300]))
@@ -9874,14 +9875,14 @@ class CartGate:
     cancel_text=r"(?:no[.,! ]+)?(?:please )?(?:cancel (?:my |the |this )?(?:order|purchase)|(?:do not|don't|never) place (?:an? |the |my |this )?order)[.!]*"
     if answer is not None and any(k.lower() in('reply','answer','response') and isinstance(v,str) and v!=words and re.fullmatch(cancel_text,v.strip().replace('’',"'"),re.I) for k,v in obs.items()):
       self.cancel_at=getattr(self,'cancel_at',self.msg_used if self.gate_stage!='end' else -1)
-    if obs in(dict(reply=words),dict(answer=words),dict(response=words)) and re.fullmatch(cancel_text,reply) and self.order_question(text) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty:
+    if (plain or alt) and re.fullmatch(cancel_text,reply) and self.order_question(text) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty:
       sku,n=next(iter(self.cart_lines.items()))
       item=self.items[0]
       row=self.rows.get(sku,{})
       if n==1 and len({str(x) for x in(self.money,row.get('currency')) if x})==1 and str(row.get('title') or '').lower()==item.name.lower() and self.unit_question(text,item) and self.quote_matches(text,True) and self.direct_order(item):
         self.stop_key=self.msg_used,self.order_key()
     self.received=obs=={'delivered':True} and obs['delivered'] is True or plain and reply.strip(' .!') in('ok','okay','thanks','thank you','got it','understood','received')
-    if self.withdrawn(reply,current and(obs=={'reply':words} or self.rejected_variant and obs in({'answer':words},{'response':words})) and delivery) or hasattr(self,'cancel_at'):
+    if self.withdrawn(reply,current and(plain or self.rejected_variant and alt) and delivery) or hasattr(self,'cancel_at'):
       self.consent=''
       return
     key=self.order_key()
@@ -9890,6 +9891,7 @@ class CartGate:
       if total is not None and self.quote_matches(text,True):
         self.told_key=key
       if self.order_question(text):
+        suffix='(?:response|reply|answer|value)'
         channels={'reply','answer','response','value'}
         def parts(z,n=3,b=8):
           if n and(isinstance(z,list) and 0<len(z)<=b or isinstance(z,dict) and 0<len(z)<=b and set(z)<=channels):
@@ -9901,12 +9903,12 @@ class CartGate:
         for v in parts(x)) for k,x in obs.items())):
           self.consent,self.denied_key='',key
           return
-        if isinstance(obs,dict) and any(re.fullmatch(r'(?:archived|prior|old|previous|historical|cached|past'+('|history|former|earlier|preceding' if len(obs)<3 else '')+r')[_ -]?(?:response|reply|answer|value)',k,re.I) for k in obs) and (
-        not (live:=[x for k,v in obs.items() if (k=='message' or re.fullmatch(r'(?:(?:current|actual|live|new|active|shopper|user|buyer|client|customer|member|visitor|guest|purchaser|consumer)[_ -]?)?(?:response|reply|answer|value)',k,re.I)) for x in parts(v)])
-        or not all(isinstance(v,str) and self.grants(v,text) for v in live)):
-          if current and delivery and(direct or self.read_reply(delivery)) and delivery['step']==self.step and any(type(v)==str and re.fullmatch(cancel_text,v.strip().replace("’","'"),re.I) for v in live):self.cancel_at=self.msg_used
-          self.pause_quote=self.step
-          current=False
+        if isinstance(obs,dict) and (age:={m[1] for k in obs if (m:=re.fullmatch(r'(?:(archived|prior|old|previous|historical|cached|past)|history|former|earlier|preceding)[_ -]?'+suffix,k,re.I))}):
+          live=[x for k,v in obs.items() if (k=='message' or re.fullmatch(r'(?:(?:current|actual|live|new|active|shopper|user|buyer|client|customer|member|visitor|guest|purchaser|consumer)[_ -]?)?'+suffix,k,re.I)) for x in parts(v)]
+          if (any(age) or len(obs)<3 or len(live)==1 and sum(1 for k in obs if re.search('message|'+suffix,k,re.I))<3) and (not live or not all(isinstance(v,str) and self.grants(v,text) for v in live)):
+            if current and delivery and(direct or self.read_reply(delivery)) and delivery['step']==self.step and any(type(v)==str and re.fullmatch(cancel_text,v.strip().replace("’","'"),re.I) for v in live):self.cancel_at=self.msg_used
+            self.pause_quote=self.step
+            current=False
         if (current and(not hasattr(self,'confirming_key') or self.confirming_key==key and text=='May I place this order?'
         and(plain and re.fullmatch(r'yes(?:,? i approve this order)?[.!]?',reply)
         or isinstance(obs,dict) and len(obs)==1 and set(obs)<=channels
