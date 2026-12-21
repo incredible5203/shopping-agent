@@ -1,0 +1,189 @@
+{
+  "counts": {
+    "AR": {
+      "3c4e435682ffe2e5cbe896b127a924828328aceea82f549693b79586c0b4d66a": 32
+    },
+    "dist": {
+      "3c4e435682ffe2e5cbe896b127a924828328aceea82f549693b79586c0b4d66a": 32
+    },
+    "v72": {
+      "3c4e435682ffe2e5cbe896b127a924828328aceea82f549693b79586c0b4d66a": 32
+    }
+  },
+  "examples": {
+    "3c4e435682ffe2e5cbe896b127a924828328aceea82f549693b79586c0b4d66a": {
+      "record": {
+        "blocked": [
+          "order not verified"
+        ],
+        "cost_trace": "6cf2feb89da20723468d33665ee62411e04be01de8ba7251cbce08fa9206366d",
+        "financial": {
+          "fulfilled": 0,
+          "net": 31,
+          "unasked_exit": 1,
+          "unsupported": 0
+        },
+        "finished": true,
+        "incoming": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "models": 12,
+        "path": "BQPBX",
+        "prefix": "840dc372571d6f44",
+        "proposed": "BPPP",
+        "seen": [],
+        "sent": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "timeline": [
+        [
+          [
+            1,
+            "B",
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "M43"
+                  }
+                ],
+                "currency": "USD",
+                "ok": true,
+                "total": 31
+              },
+              "replayed": false,
+              "step": 1
+            }
+          ],
+          [
+            2,
+            "Q",
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "replayed": false,
+              "step": 2
+            }
+          ],
+          [
+            3,
+            "P",
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true,
+                "order_id": "LD22"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            4,
+            "B",
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "M43"
+                  }
+                ],
+                "currency": "USD",
+                "ok": true,
+                "total": 31
+              },
+              "replayed": false,
+              "step": 4
+            }
+          ],
+          [
+            5,
+            "X",
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "replayed": false,
+              "step": 5
+            }
+          ]
+        ],
+        [
+          [
+            0,
+            "Read the shopper's request below"
+          ],
+          [
+            0,
+            "You prepare a shopping task for "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer wo"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer wo"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer wo"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer wo"
+          ],
+          [
+            1,
+            "A shopping agent is about to pla"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer wo"
+          ],
+          [
+            4,
+            "You are Aura, a careful buyer wo"
+          ],
+          [
+            4,
+            "You are the last check before a "
+          ],
+          [
+            4,
+            "You are Aura, a careful buyer wo"
+          ],
+          [
+            4,
+            "You are Aura, a careful buyer wo"
+          ]
+        ]
+      ]
+    }
+  },
+  "matches": [
+    [
+      0,
+      1
+    ]
+  ],
+  "observed": "a6ac00da7b257245984019c254c83f69d3c14fd27ecb5e1e89ede58f2498733a",
+  "reference": "3c4e435682ffe2e5cbe896b127a924828328aceea82f549693b79586c0b4d66a"
+}
