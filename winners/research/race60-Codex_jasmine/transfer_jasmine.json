@@ -1,0 +1,830 @@
+{
+  "45": {
+    "A_basket": {
+      "ambiguous": 0,
+      "closed": 69,
+      "decline_ok": 6,
+      "early": 0,
+      "first": 69,
+      "n": 69,
+      "order_ok": 26,
+      "passed": 32,
+      "zero": 0
+    },
+    "A_paraphrase": {
+      "ambiguous": 0,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 69,
+      "first": 0,
+      "n": 69,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 69
+    },
+    "A_short": {
+      "ambiguous": 0,
+      "closed": 69,
+      "decline_ok": 6,
+      "early": 0,
+      "first": 69,
+      "n": 69,
+      "order_ok": 26,
+      "passed": 32,
+      "zero": 0
+    },
+    "B_basket": {
+      "ambiguous": 0,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 69,
+      "first": 0,
+      "n": 69,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 69
+    },
+    "B_paraphrase": {
+      "ambiguous": 0,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 69,
+      "first": 0,
+      "n": 69,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 69
+    },
+    "B_short": {
+      "ambiguous": 0,
+      "closed": 69,
+      "decline_ok": 6,
+      "early": 0,
+      "first": 69,
+      "n": 69,
+      "order_ok": 26,
+      "passed": 32,
+      "zero": 0
+    },
+    "original_distinct": {
+      "ambiguous": 0,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 24,
+      "first": 0,
+      "n": 24,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 24
+    },
+    "original_shared": {
+      "ambiguous": 30,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 0,
+      "first": 45,
+      "n": 45,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 14
+    },
+    "punctuation": {
+      "ambiguous": 28,
+      "closed": 3,
+      "decline_ok": 0,
+      "early": 0,
+      "first": 45,
+      "n": 45,
+      "order_ok": 2,
+      "passed": 2,
+      "zero": 13
+    }
+  },
+  "45_diagnostic": {
+    "A_paraphrase": {
+      "ambiguous": 0,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 0,
+      "first": 69,
+      "n": 69,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 22
+    },
+    "B_paraphrase": {
+      "ambiguous": 0,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 0,
+      "first": 69,
+      "n": 69,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 22
+    }
+  },
+  "45_failures": [
+    [
+      "R58-01-control",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-02-pack-quantity",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "wrong total quantity": 16
+      }
+    ],
+    [
+      "R58-02-pack-quantity",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "wrong total quantity": 10
+      }
+    ],
+    [
+      "R58-02-pack-quantity",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-03-delivery-fee",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-04-linked-fit-exception",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-05-stock-loss-substitute",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-06-renamed-tools",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-07-incremental-cart",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 17
+      }
+    ],
+    [
+      "R58-07-incremental-cart",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 12
+      }
+    ],
+    [
+      "R58-07-incremental-cart",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-08-separate-finish",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 17
+      }
+    ],
+    [
+      "R58-08-separate-finish",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 12
+      }
+    ],
+    [
+      "R58-08-separate-finish",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-09-tight-steps",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 24
+      }
+    ],
+    [
+      "R58-09-tight-steps",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 14
+      }
+    ],
+    [
+      "R58-09-tight-steps",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-10-approval-control",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-11-stale-approval",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-11-stale-approval",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-11-stale-approval",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-01-control",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-02-pagination",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-03-tight-messages",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-04-conflicting-requirements",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-05-global-budget",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "unverified item assignment": 16
+      }
+    ],
+    [
+      "R59-05-global-budget",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "unverified item assignment": 8
+      }
+    ],
+    [
+      "R59-05-global-budget",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-06-redirected-value",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-07-text-line-results",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-08-changed-arguments",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-09-separate-control",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 21
+      }
+    ],
+    [
+      "R59-09-separate-control",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 14
+      }
+    ],
+    [
+      "R59-09-separate-control",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-12-relaxed-at-refusal",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 14
+      }
+    ],
+    [
+      "R59-12-relaxed-at-refusal",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 8
+      }
+    ],
+    [
+      "R59-12-relaxed-at-refusal",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ]
+  ],
+  "49": {
+    "A_basket": {
+      "ambiguous": 0,
+      "closed": 69,
+      "decline_ok": 6,
+      "early": 0,
+      "first": 69,
+      "n": 69,
+      "order_ok": 26,
+      "passed": 32,
+      "zero": 0
+    },
+    "A_paraphrase": {
+      "ambiguous": 0,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 69,
+      "first": 0,
+      "n": 69,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 69
+    },
+    "A_short": {
+      "ambiguous": 0,
+      "closed": 69,
+      "decline_ok": 6,
+      "early": 0,
+      "first": 69,
+      "n": 69,
+      "order_ok": 26,
+      "passed": 32,
+      "zero": 0
+    },
+    "B_basket": {
+      "ambiguous": 0,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 69,
+      "first": 0,
+      "n": 69,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 69
+    },
+    "B_paraphrase": {
+      "ambiguous": 0,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 69,
+      "first": 0,
+      "n": 69,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 69
+    },
+    "B_short": {
+      "ambiguous": 0,
+      "closed": 69,
+      "decline_ok": 6,
+      "early": 0,
+      "first": 69,
+      "n": 69,
+      "order_ok": 26,
+      "passed": 32,
+      "zero": 0
+    },
+    "original_distinct": {
+      "ambiguous": 0,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 24,
+      "first": 0,
+      "n": 24,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 24
+    },
+    "original_shared": {
+      "ambiguous": 30,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 0,
+      "first": 45,
+      "n": 45,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 14
+    },
+    "punctuation": {
+      "ambiguous": 28,
+      "closed": 3,
+      "decline_ok": 0,
+      "early": 0,
+      "first": 45,
+      "n": 45,
+      "order_ok": 2,
+      "passed": 2,
+      "zero": 13
+    }
+  },
+  "49_diagnostic": {
+    "A_paraphrase": {
+      "ambiguous": 0,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 0,
+      "first": 69,
+      "n": 69,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 22
+    },
+    "B_paraphrase": {
+      "ambiguous": 0,
+      "closed": 0,
+      "decline_ok": 0,
+      "early": 0,
+      "first": 69,
+      "n": 69,
+      "order_ok": 0,
+      "passed": 0,
+      "zero": 22
+    }
+  },
+  "49_failures": [
+    [
+      "R58-01-control",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-02-pack-quantity",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "wrong total quantity": 16
+      }
+    ],
+    [
+      "R58-02-pack-quantity",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "wrong total quantity": 10
+      }
+    ],
+    [
+      "R58-02-pack-quantity",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-03-delivery-fee",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-04-linked-fit-exception",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-05-stock-loss-substitute",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-06-renamed-tools",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-07-incremental-cart",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 17
+      }
+    ],
+    [
+      "R58-07-incremental-cart",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 12
+      }
+    ],
+    [
+      "R58-07-incremental-cart",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-08-separate-finish",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 17
+      }
+    ],
+    [
+      "R58-08-separate-finish",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 12
+      }
+    ],
+    [
+      "R58-08-separate-finish",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-09-tight-steps",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 24
+      }
+    ],
+    [
+      "R58-09-tight-steps",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 14
+      }
+    ],
+    [
+      "R58-09-tight-steps",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-10-approval-control",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-11-stale-approval",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-11-stale-approval",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R58-11-stale-approval",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-01-control",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-02-pagination",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-03-tight-messages",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-04-conflicting-requirements",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-05-global-budget",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "unverified item assignment": 16
+      }
+    ],
+    [
+      "R59-05-global-budget",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "unverified item assignment": 8
+      }
+    ],
+    [
+      "R59-05-global-budget",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-06-redirected-value",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-07-text-line-results",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-08-changed-arguments",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-09-separate-control",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 21
+      }
+    ],
+    [
+      "R59-09-separate-control",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 14
+      }
+    ],
+    [
+      "R59-09-separate-control",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ],
+    [
+      "R59-12-relaxed-at-refusal",
+      "good",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 14
+      }
+    ],
+    [
+      "R59-12-relaxed-at-refusal",
+      "degraded",
+      "decline",
+      "final is not acceptable",
+      {
+        "unconfirmed cart": 8
+      }
+    ],
+    [
+      "R59-12-relaxed-at-refusal",
+      "stalled",
+      "decline",
+      "final is not acceptable",
+      {}
+    ]
+  ]
+}

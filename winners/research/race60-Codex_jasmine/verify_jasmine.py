@@ -30,6 +30,7 @@ DIGESTS = {
     "../race60-Codex_train/field-Codex_train.jsonl.xz": "b8a56bb500b8cae666dc27b2cdc38d58a7fe82a60a1636b74a69356030d89f63",
     "../race60-Codex_train/feedback-Codex_train.jsonl.xz": "d6a57e00275b075d41090d571ed272dbce3f92869054156535fa8f733cf8c4e3",
     "qualification_jasmine.json.xz": "7e45137b844804bbe59cc4ea708856f59e2031ea1e2593356be56490bd999604",
+    "qualifying_traces_jasmine.jsonl.xz": "e2be50d36c1eec6dbaa827e13c1857434da58dce4f4dfa37bdddc486faccb70f",
 }
 
 
@@ -275,9 +276,17 @@ def main():
         print("  ordered", Counter((str(r["final_visible_skus"] or "?"), r["outcome"])
                                    for r in d if r["end"] == "placed_order"))
         print("  direct refusal", Counter((r["refusal"], r["outcome"] == "pass") for r in d if r["refusal"]))
+    qualification, = snapshot("qualification_jasmine.json.xz")
+    qualifying_ids = {x["episode_result_id"] for g in qualification["generated_results"]
+                      if len(g["items"]["items"]) == 30 for x in g["items"]["items"]}
+    assert len(qualifying_ids) == 60
+    assert qualifying_ids == {x["episode_result_id"] for x in snapshot("qualifying_traces_jasmine.jsonl.xz")}
     for path in HERE.glob("*.md"):
         episodes = set(re.findall(r"/episode-results/([0-9a-f-]+)/feedback", path.read_text()))
-        assert episodes <= {r["episode"] for r in data}
+        allowed = {r["episode"] for r in data}
+        if path.name == "generalization_jasmine.md":
+            allowed.update(qualifying_ids)
+        assert episodes <= allowed
         for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
             if not target.startswith(("https://", "#")):
                 assert (HERE / target.split("#")[0]).exists(), target
