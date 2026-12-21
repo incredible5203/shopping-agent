@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** [Frozen v85](freeze-agent-v85-Codex-2026-12-21.md) matches the [verified build](analysis/v85-build/validation-Codex.json) at 899,230 bytes. Evaluation only. No submission or paid run.
+
 **December 21, 2026.** [Implemented v85](build-log-agent-v85-Codex.md) with scoped price and payer holds and repeated withdrawal protection. The [independent weaving shop](analysis/v85-build/blind-results-Codex.md) improved from 72 to 144 of 396 local contracts. Unauthorized edits remain a release blocker.
 
 **December 21, 2026.** The [revised v85 decision](update-plan-agent-v85-Codex-2026-12-21.md) combines the [payment safeguards](analysis/v85-plan/README.md) with item-specific handling of repeated withdrawals. The [Race 60 reassessment and trials](analysis/v85-reassessment/README.md) rule out changing cart command order until cancellation reliably stops edits. Frozen v84 remains installed.
