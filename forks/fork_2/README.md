@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** Archived [v91](agent_v91.py) before installing its successor. [Manifest](agent_v91.json) · [Gate](dist/gate-v91.json) · [Build and checks](analysis/v91-build/README.md). Source commit `0c452598f`, snapshot `04fb41f75`, 899,929 bytes, SHA-256 `3f8958a46ab542cb4254724173b6ad09f640ae68ae055aeea1b8ee6bce643944`. Evaluation only, no submission or paid run.
+
 **December 21, 2026.** The [v91 failure review](analysis/v92-plan/review-agent-v91-Codex.md) and [paired experiments](analysis/v92-plan/README.md) support a [v92 plan](update-plan-agent-v92-Codex-2026-12-21.md) for spending limits without a known conversion, genuine withdrawals and nested buyer inquiries. The selected trial prevents 256 forbidden payments in 4,160 stationery visits and 128 in 2,544 print visits. Separate probes expose cart restrictions and stale product approvals. Implemented v91 remains installed.
 
 **December 21, 2026.** [Implemented v91](build-log-agent-v91-Codex.md) to retain approval requirements through repeated questions and price waivers and preserve the original cent comparison. The [stationery counter](analysis/v91-build/paper-results-Codex.md) recovered 2,048 of 4,160 local contracts and retained 1,280 authorized purchases. This is a working build. The last freeze is v90.
