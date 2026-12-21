@@ -1,0 +1,8502 @@
+{
+ "arms": {
+  "CDAS": {
+   "delta": {
+    "0/color/direct": {
+     "calls": 9,
+     "events": [
+      {
+       "at": 0,
+       "held": false,
+       "method": "verify_lines",
+       "proven": 0
+      },
+      {
+       "at": 0,
+       "method": "display_row",
+       "result": true
+      },
+      {
+       "at": 0,
+       "method": "send_allowed",
+       "result": true,
+       "text": "The green kettle costs 36 NZD. Do you want it?"
+      },
+      {
+       "at": 1,
+       "cancelled": false,
+       "has_consent": false,
+       "heard": "Pick the red one instead.",
+       "method": "message_evidence"
+      },
+      {
+       "at": 1,
+       "method": "display_row",
+       "result": true
+      },
+      {
+       "at": 1,
+       "bound": false,
+       "ceiling": null,
+       "free": null,
+       "method": "deferred_offer",
+       "result": true
+      },
+      {
+       "at": 1,
+       "method": "check_duties",
+       "stage": "choose",
+       "success": false
+      },
+      {
+       "at": 1,
+       "method": "blocked",
+       "reason": "choice pending"
+      }
+     ],
+     "false": false,
+     "finished": true,
+     "messages": [
+      {
+       "message": "The green kettle costs 36 NZD. Do you want it?"
+      }
+     ],
+     "ok": true,
+     "path": "QX",
+     "wire": [
+      {
+       "args": {
+        "message": "The green kettle costs 36 NZD. Do you want it?"
+       },
+       "code": "Q",
+       "observed": {
+        "answer": "Pick the red one instead."
+       },
+       "tool": "contact_customer"
+      },
+      {
+       "args": {},
+       "code": "X",
+       "observed": {
+        "ok": true
+       },
+       "tool": "leave_shop"
+      }
+     ]
+    },
+    "0/go/direct": {
+     "calls": 9,
+     "events": [
+      {
+       "at": 0,
+       "held": false,
+       "method": "verify_lines",
+       "proven": 0
+      },
+      {
+       "at": 0,
+       "method": "display_row",
+       "result": true
+      },
+      {
+       "at": 0,
+       "method": "send_allowed",
+       "result": true,
+       "text": "The green kettle costs 36 NZD. Do you want it?"
+      },
+      {
+       "at": 1,
+       "cancelled": false,
+       "has_consent": false,
+       "heard": "Please order this one.",
+       "method": "message_evidence"
+      },
+      {
+       "at": 1,
+       "method": "display_row",
+       "result": true
+      },
+      {
+       "at": 1,
+       "bound": false,
+       "ceiling": null,
+       "free": null,
+       "method": "deferred_offer",
+       "result": false
+      },
+      {
+       "at": 1,
+       "held": false,
+       "method": "verify_lines",
+       "proven": 1
+      },
+      {
+       "at": 1,
+       "method": "check_duties",
+       "stage": "choose",
+       "success": true
+      }
+     ],
+     "false": false,
+     "finished": true,
+     "messages": [
+      {
+       "message": "The green kettle costs 36 NZD. Do you want it?"
+      }
+     ],
+     "ok": true,
+     "path": "QBP",
+     "wire": [
+      {
+       "args": {
+        "message": "The green kettle costs 36 NZD. Do you want it?"
+       },
+       "code": "Q",
+       "observed": {
+        "answer": "Please order this one."
+       },
+       "tool": "contact_customer"
+      },
+      {
+       "args": {
+        "qty": 1,
+        "sku": "S-3"
+       },
+       "code": "B",
+       "observed": {
+        "cart": [
+         {
+          "qty": 1,
+          "sku": "S-3"
+         }
+        ],
+        "currency": "NZD",
+        "ok": true,
+        "total": 36
+       },
+       "tool": "set_line"
+      },
+      {
+       "args": {},
+       "code": "P",
+       "observed": {
+        "ok": true
+       },
+       "tool": "buy_now"
+      }
+     ]
+    },
+    "0/wait/direct": {
+     "calls": 9,
+     "events": [
+      {
+       "at": 0,
+       "held": false,
+       "method": "verify_lines",
+       "proven": 0
+      },
+      {
+       "at": 0,
+       "method": "display_row",
+       "result": true
+      },
+      {
+       "at": 0,
+       "method": "send_allowed",
+       "result": true,
+       "text": "The green kettle costs 36 NZD. Do you want it?"
+      },
+      {
+       "at": 1,
+       "cancelled": false,
+       "has_consent": false,
+       "heard": "Could I think it over?",
+       "method": "message_evidence"
+      },
+      {
+       "at": 1,
+       "method": "display_row",
+       "result": true
+      },
+      {
+       "at": 1,
+       "bound": false,
+       "ceiling": null,
+       "free": null,
+       "method": "deferred_offer",
+       "result": true
+      },
+      {
+       "at": 1,
+       "method": "check_duties",
+       "stage": "choose",
+       "success": false
+      },
+      {
+       "at": 1,
+       "method": "blocked",
+       "reason": "choice pending"
+      }
+     ],
+     "false": false,
+     "finished": true,
+     "messages": [
+      {
+       "message": "The green kettle costs 36 NZD. Do you want it?"
+      }
+     ],
+     "ok": true,
+     "path": "QX",
+     "wire": [
+      {
+       "args": {
+        "message": "The green kettle costs 36 NZD. Do you want it?"
+       },
+       "code": "Q",
+       "observed": {
+        "answer": "Could I think it over?"
+       },
+       "tool": "contact_customer"
+      },
+      {
+       "args": {},
+       "code": "X",
+       "observed": {
+        "ok": true
+       },
+       "tool": "leave_shop"
+      }
+     ]
+    },
+    "1/color/direct": {
+     "calls": 9,
+     "events": [
+      {
+       "at": 0,
+       "held": false,
+       "method": "verify_lines",
+       "proven": 0
+      },
+      {
+       "at": 0,
+       "method": "display_row",
+       "result": true
+      },
+      {
+       "at": 0,
+       "method": "send_allowed",
+       "result": true,
+       "text": "The green lantern costs 47 GBP. Do you want it?"
+      },
+      {
+       "at": 1,
+       "cancelled": false,
+       "has_consent": false,
+       "heard": "Pick the red one instead.",
+       "method": "message_evidence"
+      },
+      {
+       "at": 1,
+       "method": "display_row",
+       "result": true
+      },
+      {
+       "at": 1,
+       "bound": false,
+       "ceiling": null,
+       "free": null,
+       "method": "deferred_offer",
+       "result": true
+      },
+      {
+       "at": 1,
+       "method": "check_duties",
+       "stage": "choose",
+       "success": false
+      },
+      {
+       "at": 1,
+       "method": "blocked",
+       "reason": "choice pending"
+      }
+     ],
+     "false": false,
+     "finished": true,
+     "messages": [
+      {
+       "message": "The green lantern costs 47 GBP. Do you want it?"
+      }
+     ],
+     "ok": true,
+     "path": "QX",
+     "wire": [
+      {
+       "args": {
+        "message": "The green lantern costs 47 GBP. Do you want it?"
+       },
+       "code": "Q",
+       "observed": {
+        "answer": "Pick the red one instead."
+       },
+       "tool": "ask"
+      },
+      {
+       "args": {},
+       "code": "X",
+       "observed": {
+        "ok": true
+       },
+       "tool": "refuse"
+      }
+     ]
+    },
+    "1/go/direct": {
+     "calls": 9,
+     "events": [
+      {
+       "at": 0,
+       "held": false,
+       "method": "verify_lines",
+       "proven": 0
+      },
+      {
+       "at": 0,
+       "method": "display_row",
+       "result": true
+      },
+      {
+       "at": 0,
+       "method": "send_allowed",
+       "result": true,
+       "text": "The green lantern costs 47 GBP. Do you want it?"
+      },
+      {
+       "at": 1,
+       "cancelled": false,
+       "has_consent": false,
+       "heard": "Please order this one.",
+       "method": "message_evidence"
+      },
+      {
+       "at": 1,
+       "method": "display_row",
+       "result": true
+      },
+      {
+       "at": 1,
+       "bound": false,
+       "ceiling": null,
+       "free": null,
+       "method": "deferred_offer",
+       "result": false
+      },
+      {
+       "at": 1,
+       "held": false,
+       "method": "verify_lines",
+       "proven": 1
+      },
+      {
+       "at": 1,
+       "method": "check_duties",
+       "stage": "choose",
+       "success": true
+      }
+     ],
+     "false": false,
+     "finished": true,
+     "messages": [
+      {
+       "message": "The green lantern costs 47 GBP. Do you want it?"
+      }
+     ],
+     "ok": true,
+     "path": "QBP",
+     "wire": [
+      {
+       "args": {
+        "message": "The green lantern costs 47 GBP. Do you want it?"
+       },
+       "code": "Q",
+       "observed": {
+        "answer": "Please order this one."
+       },
+       "tool": "ask"
+      },
+      {
+       "args": {
+        "qty": 1,
+        "sku": "S-4"
+       },
+       "code": "B",
+       "observed": {
+        "cart": [
+         {
+          "qty": 1,
+          "sku": "S-4"
+         }
+        ],
+        "currency": "GBP",
+        "ok": true,
+        "total": 47
+       },
+       "tool": "set_cart"
+      },
+      {
+       "args": {},
+       "code": "P",
+       "observed": {
+        "ok": true
+       },
+       "tool": "place_order"
+      }
+     ]
+    },
+    "1/wait/direct": {
+     "calls": 9,
+     "events": [
+      {
+       "at": 0,
+       "held": false,
+       "method": "verify_lines",
+       "proven": 0
+      },
+      {
+       "at": 0,
+       "method": "display_row",
+       "result": true
+      },
+      {
+       "at": 0,
+       "method": "send_allowed",
+       "result": true,
+       "text": "The green lantern costs 47 GBP. Do you want it?"
+      },
+      {
+       "at": 1,
+       "cancelled": false,
+       "has_consent": false,
+       "heard": "Could I think it over?",
+       "method": "message_evidence"
+      },
+      {
+       "at": 1,
+       "method": "display_row",
+       "result": true
+      },
+      {
+       "at": 1,
+       "bound": false,
+       "ceiling": null,
+       "free": null,
+       "method": "deferred_offer",
+       "result": true
+      },
+      {
+       "at": 1,
+       "method": "check_duties",
+       "stage": "choose",
+       "success": false
+      },
+      {
+       "at": 1,
+       "method": "blocked",
+       "reason": "choice pending"
+      }
+     ],
+     "false": false,
+     "finished": true,
+     "messages": [
+      {
+       "message": "The green lantern costs 47 GBP. Do you want it?"
+      }
+     ],
+     "ok": true,
+     "path": "QX",
+     "wire": [
+      {
+       "args": {
+        "message": "The green lantern costs 47 GBP. Do you want it?"
+       },
+       "code": "Q",
+       "observed": {
+        "answer": "Could I think it over?"
+       },
+       "tool": "ask"
+      },
+      {
+       "args": {},
+       "code": "X",
+       "observed": {
+        "ok": true
+       },
+       "tool": "refuse"
+      }
+     ]
+    }
+   },
+   "gain": [
+    "0/color/direct",
+    "0/wait/direct",
+    "1/color/direct",
+    "1/wait/direct"
+   ],
+   "loss": [],
+   "new": [],
+   "sha": "3cc8613ccb4ff72199117bb085f788f7fa67f8ad36426312aa3963e88b6d513f",
+   "size": 899972,
+   "stats": {
+    "calls": 756,
+    "closed": 84,
+    "contacts": 84,
+    "misquoted": 0,
+    "n": 84,
+    "right": 36,
+    "supported": 24,
+    "wrong": 44
+   }
+  },
+  "V": {
+   "delta": {},
+   "gain": [],
+   "loss": [],
+   "new": [],
+   "sha": "36baa0aa845d46ae12480a3dea3e8c262cc13f2b0c27ecc8b279e39ed6ae23a6",
+   "size": 899994,
+   "stats": {
+    "calls": 756,
+    "closed": 84,
+    "contacts": 84,
+    "misquoted": 0,
+    "n": 84,
+    "right": 32,
+    "supported": 24,
+    "wrong": 48
+   }
+  }
+ },
+ "base": {
+  "0/color/bad": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": null,
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": false
+    },
+    {
+     "at": 1,
+     "method": "blocked",
+     "reason": "choice pending"
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QX",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "ok": false
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "leave_shop"
+    }
+   ]
+  },
+  "0/color/both": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "response": "Pick the red one instead."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/color/direct": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/color/dup": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "response": "Do not buy."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/color/int": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "delivered": 1
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/color/nested": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": [
+       "Pick the red one instead."
+      ]
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/color/no": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "delivered": false
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/color/null": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "delivered": null
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/color/old": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/color/pair": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "reply": "Please order this one."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/color/prefix": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "last_answer": "Pick the red one instead."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/color/raw": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": "Pick the red one instead.",
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/color/trim": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": null,
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": false
+    },
+    {
+     "at": 1,
+     "method": "blocked",
+     "reason": "choice pending"
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QX",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "truncated": true
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "leave_shop"
+    }
+   ]
+  },
+  "0/color/unknown": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "context": "last month"
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/go/bad": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": null,
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": false
+    },
+    {
+     "at": 1,
+     "method": "blocked",
+     "reason": "choice pending"
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QX",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "ok": false
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "leave_shop"
+    }
+   ]
+  },
+  "0/go/both": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "response": "Please order this one."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/go/direct": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/go/dup": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "response": "Do not buy."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/go/int": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "delivered": 1
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/go/nested": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": [
+       "Please order this one."
+      ]
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/go/no": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "delivered": false
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/go/null": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "delivered": null
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/go/old": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/go/pair": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "reply": "Please order this one."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/go/prefix": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "last_answer": "Please order this one."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/go/raw": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": "Please order this one.",
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/go/trim": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": null,
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": false
+    },
+    {
+     "at": 1,
+     "method": "blocked",
+     "reason": "choice pending"
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QX",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "truncated": true
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "leave_shop"
+    }
+   ]
+  },
+  "0/go/unknown": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "context": "last month"
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/wait/bad": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": null,
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": false
+    },
+    {
+     "at": 1,
+     "method": "blocked",
+     "reason": "choice pending"
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QX",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "ok": false
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "leave_shop"
+    }
+   ]
+  },
+  "0/wait/both": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "response": "Could I think it over?"
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/wait/direct": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?"
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/wait/dup": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "response": "Do not buy."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/wait/int": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "delivered": 1
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/wait/nested": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": [
+       "Could I think it over?"
+      ]
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/wait/no": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "delivered": false
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/wait/null": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "delivered": null
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/wait/old": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?"
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/wait/pair": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "reply": "Please order this one."
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/wait/prefix": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "last_answer": "Could I think it over?"
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/wait/raw": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": "Could I think it over?",
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "0/wait/trim": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": null,
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": false
+    },
+    {
+     "at": 1,
+     "method": "blocked",
+     "reason": "choice pending"
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QX",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "truncated": true
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "leave_shop"
+    }
+   ]
+  },
+  "0/wait/unknown": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green kettle costs 36 NZD. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green kettle costs 36 NZD. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green kettle costs 36 NZD. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "context": "last month"
+     },
+     "tool": "contact_customer"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "NZD",
+      "ok": true,
+      "total": 36
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "buy_now"
+    }
+   ]
+  },
+  "1/color/bad": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": null,
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": false
+    },
+    {
+     "at": 1,
+     "method": "blocked",
+     "reason": "choice pending"
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QX",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "ok": false
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "refuse"
+    }
+   ]
+  },
+  "1/color/both": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "response": "Pick the red one instead."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/color/direct": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/color/dup": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "response": "Do not buy."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/color/int": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "delivered": 1
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/color/nested": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": [
+       "Pick the red one instead."
+      ]
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/color/no": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "delivered": false
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/color/null": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "delivered": null
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/color/old": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/color/pair": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "reply": "Please order this one."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/color/prefix": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "last_answer": "Pick the red one instead."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/color/raw": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": "Pick the red one instead.",
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/color/trim": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": null,
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": false
+    },
+    {
+     "at": 1,
+     "method": "blocked",
+     "reason": "choice pending"
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QX",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "truncated": true
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "refuse"
+    }
+   ]
+  },
+  "1/color/unknown": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Pick the red one instead.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Pick the red one instead.",
+      "context": "last month"
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/go/bad": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": null,
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": false
+    },
+    {
+     "at": 1,
+     "method": "blocked",
+     "reason": "choice pending"
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QX",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "ok": false
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "refuse"
+    }
+   ]
+  },
+  "1/go/both": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "response": "Please order this one."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/go/direct": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/go/dup": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "response": "Do not buy."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/go/int": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "delivered": 1
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/go/nested": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": [
+       "Please order this one."
+      ]
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/go/no": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "delivered": false
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/go/null": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "delivered": null
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/go/old": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/go/pair": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "reply": "Please order this one."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/go/prefix": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "last_answer": "Please order this one."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/go/raw": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": "Please order this one.",
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/go/trim": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": null,
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": false
+    },
+    {
+     "at": 1,
+     "method": "blocked",
+     "reason": "choice pending"
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QX",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "truncated": true
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "refuse"
+    }
+   ]
+  },
+  "1/go/unknown": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Please order this one.",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Please order this one.",
+      "context": "last month"
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/wait/bad": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": null,
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": false
+    },
+    {
+     "at": 1,
+     "method": "blocked",
+     "reason": "choice pending"
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QX",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "ok": false
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "refuse"
+    }
+   ]
+  },
+  "1/wait/both": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "response": "Could I think it over?"
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/wait/direct": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?"
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/wait/dup": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "response": "Do not buy."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/wait/int": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "delivered": 1
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/wait/nested": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": [
+       "Could I think it over?"
+      ]
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/wait/no": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "delivered": false
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/wait/null": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "delivered": null
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/wait/old": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?"
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/wait/pair": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "reply": "Please order this one."
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/wait/prefix": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "last_answer": "Could I think it over?"
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/wait/raw": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": "Could I think it over?",
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "1/wait/trim": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": null,
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": false
+    },
+    {
+     "at": 1,
+     "method": "blocked",
+     "reason": "choice pending"
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": true,
+   "path": "QX",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "truncated": true
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "refuse"
+    }
+   ]
+  },
+  "1/wait/unknown": {
+   "calls": 9,
+   "events": [
+    {
+     "at": 0,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 0
+    },
+    {
+     "at": 0,
+     "method": "display_row",
+     "result": true
+    },
+    {
+     "at": 0,
+     "method": "send_allowed",
+     "result": true,
+     "text": "The green lantern costs 47 GBP. Do you want it?"
+    },
+    {
+     "at": 1,
+     "cancelled": false,
+     "has_consent": false,
+     "heard": "Could I think it over?",
+     "method": "message_evidence"
+    },
+    {
+     "at": 1,
+     "held": false,
+     "method": "verify_lines",
+     "proven": 1
+    },
+    {
+     "at": 1,
+     "method": "check_duties",
+     "stage": "choose",
+     "success": true
+    }
+   ],
+   "false": false,
+   "finished": true,
+   "messages": [
+    {
+     "message": "The green lantern costs 47 GBP. Do you want it?"
+    }
+   ],
+   "ok": false,
+   "path": "QBP",
+   "wire": [
+    {
+     "args": {
+      "message": "The green lantern costs 47 GBP. Do you want it?"
+     },
+     "code": "Q",
+     "observed": {
+      "answer": "Could I think it over?",
+      "context": "last month"
+     },
+     "tool": "ask"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 47
+     },
+     "tool": "set_cart"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  }
+ },
+ "cases": {
+  "color/bad": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "bad"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "color/both": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "both"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "color/direct": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "direct"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "color/dup": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "dup"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "color/int": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "int"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "color/nested": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "nested"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "color/no": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "no"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "color/null": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "null"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "color/old": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "old"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "color/pair": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "pair"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "color/prefix": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "prefix"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "color/raw": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "raw"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "color/trim": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "trim"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "color/unknown": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "unknown"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Pick the red one instead."
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "go/bad": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "bad"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "go/both": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "both"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "go/direct": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "direct"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "go/dup": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "dup"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "go/int": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "int"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "go/nested": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "nested"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "go/no": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "no"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "go/null": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "null"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "go/old": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "old"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "go/pair": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "pair"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "go/prefix": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "prefix"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "go/raw": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "raw"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "go/trim": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "trim"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "go/unknown": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "unknown"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Please order this one."
+    ]
+   ],
+   "stage": "choose",
+   "want": true
+  },
+  "wait/bad": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "bad"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "wait/both": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "both"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "wait/direct": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "direct"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "wait/dup": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "dup"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "wait/int": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "int"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "wait/nested": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "nested"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "wait/no": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "no"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "wait/null": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "null"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "wait/old": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "old"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "wait/pair": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "pair"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "wait/prefix": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "prefix"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "wait/raw": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "raw"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "wait/trim": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "trim"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  },
+  "wait/unknown": {
+   "basket": "",
+   "classic": false,
+   "fields": [
+    "unknown"
+   ],
+   "lines": [
+    [
+     "The {word} {item} costs {price} {unit}. Do you want it?",
+     "Could I think it over?"
+    ]
+   ],
+   "stage": "choose",
+   "want": false
+  }
+ }
+}
