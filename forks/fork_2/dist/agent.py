@@ -2090,7 +2090,7 @@ class Runtime:
         if preview and(name!=self.role('compare')or list(self.roles.values()).count(name)!=1):
             return
         self.checkout_blocked=self.edit_hold=self.held_call=''
-        if(self.mandate=='stop'or self.held_grant or getattr(self,'cart_cancelled',False))and name==self.role('cart')and not self.is_refuse(name,args):
+        if(self.mandate=='stop'or self.held_grant or getattr(self,'cart_pause',False)or getattr(self,'cart_cancelled',False))and name==self.role('cart')and not self.is_refuse(name,args):
             self.edit_hold='Shopping cancelled'
             return None
         if name==self.role('cart')and self.pending_write:
@@ -7900,7 +7900,7 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
          or _words(body.get('status')or '')in('failed','delivery failed','undelivered')))
         words=self.spoken(answer)
         asking=self.order_question(text)
-        if isinstance(body,dict)and(asking or self.mandate or self.held_grant or getattr(self,'pay_term',None)or self.order_approval_steps()):
+        if isinstance(body,dict)and(getattr(self,'cart_pause',0)or asking or self.mandate or self.held_grant or getattr(self,'pay_term',None)or self.order_approval_steps()):
             vendors=('merchant','seller','vendor','store','supplier','warehouse','carrier','courier','driver','dispatcher','shipper','logistics','delivery service','fulfillment','broker','reseller','shop manager')
             node=body
             for depth in range(5):
@@ -7987,6 +7987,8 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
             elif direct and topic and asking and limit=='hold'and not active and not events and getattr(self,'print_turn',None)and(self.print_turn[1]==self.step or self.print_turn[1]==self.cart_seen_at==self.step-1 and len(self.step_rows)>1 and self.step_rows[-2][3]==self.role('cart_view')and not self.checkout_quote_pending and not self.pending_write)and self.print_turn==(turn,self.print_turn[1],self.approval_context(),self.cart_at)and full(r'(?:please |you may )(?:pay|check out|place (?:the|my) order)(?: now)?',instruction):
                 self.cancelled_order=''
             if direct and limit=='stop'and self.cancelled_order and full(cancel_expr,instruction):self.mandate='stop'
+            if direct and topic and turn==1 and limit=='hold'and active and not(events or self.process)and full(cancel_expr,instruction.removeprefix('no, '))and not instruction.endswith('checkout')and self.request_scope()=='hold':self.cart_pause=True
+            elif getattr(self,'cart_pause',0)and not(literal or self.same_instruction(instruction)or full(delivery,instruction)or full(no_charge,instruction)or full(taste_rx,instruction)or full(cancel_expr,instruction)or full(r'wait|not yet|i (revoke|withdraw) my approval|you may pay( for the current item)? now\. leave (my|the) (cart|basket) alone|my [\w-]+ said "[^"]+"',instruction)):self.cart_pause=False
             order_turn=direct and getattr(self,'order_dialogue',True)and topic
             if direct and topic and events and(linked or limit in('stop','hold'))and full(r'you (may|have permission to) (edit|change) (my|the) (cart|basket)\. do not pay',instruction):self.mandate='hold'
             if linked and not self.cancelled_order and len(self.items)==1 and self.items[0].qty==1:
