@@ -2003,7 +2003,7 @@ class Runtime:
         return self.blocked('message unavailable')
       bound=(self.step+1,self.approval_scope(text)) if self.cart_lines and self.order_question(text) else None
       sent=(self.step+1,self.order_key()) if self.msg_used and self.cart_lines and not any(p['when']=='end' for p in self.process) else None
-    if name==buy and order and getattr(self,'paid_at',None)==self.step:
+    if name==buy and order and (paid:=getattr(self,'paid_at',None)) and paid<=self.step<=getattr(self,'paid_echo',paid):
       self.hold_exit=True
       return self.blocked('payment recorded')
     at,paused,count=self.clock(),self.env.paused,self.env.count
@@ -2013,6 +2013,11 @@ class Runtime:
     try:
       edit_step=self.step+1 if name==edit else None
       data=self.env.call(name,args)
+      if (name==edit and count==self.step-1==len(self.step_rows)in (getattr(self,'paid_at',-1),getattr(self,'paid_echo',-1)) and data
+      and (self.direct_result(data) or self.wire_reply(data)) and self.env.count==data['step']==self.step
+      and (o:=data['observation'])==self.cart_view==dict(ok=True,cart=[args],currency=self.money,total=self.payable)
+      and o['ok'] is True and args.get('qty')==1 and type(args['qty']) is type(o['cart'][0]['qty']) is int
+      and type(o['total']) is type(self.cart_view['total']) in(int,float)):self.paid_echo=self.step
       if (data and len(self.tools)==4 and self.wire_reply(data)
       and data['step']==self.step==len(self.step_rows)+1==self.env.count and count==len(self.step_rows)
       and 1<=self.step<=min(3,self.max_steps) and getattr(self,'delivered_at',0)==self.step-1
@@ -14184,6 +14189,25 @@ class HrBriefWords:
     except Exception as exc:
       self.trace.append(_soft_crash('hr_brief_words',exc))
     return super().context()
+def _effort_pick(self,number,picks,avoid,capped,each):
+  best=None
+  for ident in self.named_ids(number):
+    price=self.price_of(ident)
+    if ident not in self.full or ident in picks or ident in avoid or not self.buyable(ident) or price is None:
+      continue
+    if capped and each and price>self.budget+1e-09:
+      continue
+    rank=self.hv_effort_rank(ident,number)
+    if rank is not None and(best is None or(rank,price)<best[0]):
+      best=(rank,price),ident
+  return best
+def _purchase_seen(self,buy,reply):
+  self.buys+=1
+  seen=reply.get('observation')
+  if not reply.get('finished'):
+    self.refused_at=self.step
+    self.observe(buy,seen)
+  return seen
 class HvBestEffort:
   def hv_effort_rank(self,ident,number):
     if self.field_conflict(ident,(False,True)):return None
@@ -14215,16 +14239,7 @@ class HvBestEffort:
     avoid=self.prior_edits|set(self.dropped)|set(self.gone)|set(self.unavailable)
     picks,spend={},0.0
     for number,item in self.numbered:
-      best=None
-      for ident in self.named_ids(number):
-        price=self.price_of(ident)
-        if ident not in self.full or ident in picks or ident in avoid or not self.buyable(ident) or price is None:
-          continue
-        if capped and each and price>self.budget+1e-09:
-          continue
-        rank=self.hv_effort_rank(ident,number)
-        if rank is not None and(best is None or(rank,price)<best[0]):
-          best=(rank,price),ident
+      best=_effort_pick(self,number,picks,avoid,capped,each)
       if best is None:
         return False
       picks[best[1]]=item.qty
@@ -14290,11 +14305,7 @@ class HvBestEffort:
     reply=self.act(buy,args)
     if reply is None:
       return ''
-    self.buys+=1
-    seen=reply.get('observation')
-    if not reply.get('finished'):
-      self.refused_at=self.step
-      self.observe(buy,seen)
+    seen=_purchase_seen(self,buy,reply)
     return ('Ending without a purchase was not sent: an order earns something only when it is placed, and every line of the cart '
     'states the needs the shopper told and contradicts no requirement, so Aura checked the cart out instead.'
     + (' '+said if said else '')+'\nCheckout result: '+self.show(seen))
@@ -14533,11 +14544,7 @@ class HrVeto:
     reply=self.act(buy,args)
     if reply is None:
       return ''
-    self.buys+=1
-    seen=reply.get('observation')
-    if not reply.get('finished'):
-      self.refused_at=self.step
-      self.observe(buy,seen)
+    seen=_purchase_seen(self,buy,reply)
     head='Ending without a purchase was not sent: every line of the cart is buyable, inside the budget, and its record states each need the shopper told, so Aura checked the cart out instead.'
     return head+(' '+said if said else '')+'\nCheckout result: '+self.show(seen)
 def _hx_deciding(pairs,want,kinds,value=''):
@@ -15121,11 +15128,7 @@ class HrNotice:
     reply=self.act(buy,args)
     if reply is None:
       return done+' The checkout call failed (network or server): check out again.\nCart now: '+self.cart_text()
-    self.buys+=1
-    seen=reply.get('observation')
-    if not reply.get('finished'):
-      self.refused_at=self.step
-      self.observe(buy,seen)
+    seen=_purchase_seen(self,buy,reply)
     if reply.get('finished'):
       return done+' Aura checked out again'+(' ('+said+')' if said else '')+'. Result: '+self.show(seen)
     return (f'\n[Aura] {gone} sold out at the checkout, so Aura put {pick} in its place and checked out again, and the store refused '
@@ -15187,11 +15190,7 @@ class HrNotice:
     reply=self.act(buy,args)
     if reply is None:
       return ''
-    self.buys+=1
-    seen=reply.get('observation')
-    if not reply.get('finished'):
-      self.refused_at=self.step
-      self.observe(buy,seen)
+    seen=_purchase_seen(self,buy,reply)
     why=('the note only gives up '+'; '.join(dropped[:3])) if dropped else 'the note leaves every requirement in force and the cart inside the budget'
     return (f'\n[Aura] The cart still meets every requirement in force and {why}, so Aura checked the same cart out again (one step)'
     + (': '+said if said else '')+'. Result: '+self.show(seen))
@@ -15301,16 +15300,7 @@ class HxDeclineNote:
         skip.add(pick)
         pick=self.stated_fit(number,skip)
       if not pick:
-        best=None
-        for ident in self.named_ids(number):
-          price=self.price_of(ident)
-          if ident not in self.full or ident in picks or ident in avoid or not self.buyable(ident) or price is None:
-            continue
-          if capped and each and price>self.budget+1e-09:
-            continue
-          rank=self.hv_effort_rank(ident,number)
-          if rank is not None and(best is None or(rank,price)<best[0]):
-            best=(rank,price),ident
+        best=_effort_pick(self,number,picks,avoid,capped,each)
         pick=best[1] if best else None
       if not pick or not self.buyable(pick):
         return{}
