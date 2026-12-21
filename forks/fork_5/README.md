@@ -2,6 +2,10 @@
 
 **Frozen at [v52](agent_v52.py) on 2026-12-21.** [Record](agent_v52.json) · [Verification](analysis/v52/README.md) · No paid evaluation or submission for v52. The operator’s [v45 submission](../../notes/submissions/fork5-v45-ridge-hot1-2026-12-20/README.md) qualified as jasmine, version 3, with 2/2 required successes and a qualifier score of 0.8333. The previously submitted [v14](agent_v14.py) qualified as [jasmine](../../notes/submissions/fork5-v14-ridge-hot1-2026-12-18/README.md) with 52/60.
 
+**[V53 decision after freezing v52](update-plan-agent-v53-Codex-2026-12-21.md)** · [Experiment guide](analysis/v53-plan/README.md) · [Function map](analysis/v53-plan/related.csv) · [First comparison](analysis/v53-plan/questions.md) · [Wording and conflicts](analysis/v53-plan/language53.py) · [Verification](analysis/v53-plan/summary.json)
+
+The selected v53 trial prioritizes one explicitly requested product question under narrow conditions. It improves 100 to 116 successes in 240 synthetic visits and preserves the 774 transfer histories. Price changes, unrecognized contact bans and ambiguous checkout roles still need separate work. The trial has no paid or live result.
+
 **[V52 decision after freezing v51](update-plan-agent-v52-Codex-2026-12-21.md)** · [Experiment guide](analysis/v52-plan/README.md) · [Function map](analysis/v52-plan/related.csv) · [Correction trials](analysis/v52-plan/wording.csv) · [Missed product questions](analysis/v52-plan/questions.json) · [Cart safety](analysis/v52-plan/reader.csv) · [Retry study](analysis/v52-plan/retry.md) · [Verified counts](analysis/v52-plan/summary.json)
 
 V52 preserves the opposite limit when a shopper clearly repeats a withdrawal. The [release replay](analysis/v52/README.md) confirms 168 improved states in 216 amended visits. The same 100 of 240 visits succeed and the original 774 transfer outcomes are unchanged. All 35,730 rows on each physical program match v51. A further 216 delivery probes improve from 96 to 216 correct states. Broader cart admission and removal of the late-question guard remain deferred.
