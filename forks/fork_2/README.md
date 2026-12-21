@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** The [v93 failure review](analysis/v94-plan/review-agent-v93-Codex.md) and [paired experiments](analysis/v94-plan/README.md) establish the [v94 plan](update-plan-agent-v94-Codex-2026-12-21.md). The trial separates payment, editing and price conditions on follow-up replies. It gains 1,024 water supply visits and 1,136 new follow-up visits with no previously correct outcome lost. The broader comparison stays at 7,024 of 7,392. The product revision shortcut blocked 32 valid label orders and was excluded. Frozen v93 remains installed.
+
 **December 21, 2026.** [Frozen v93](freeze-agent-v93-Codex-2026-12-21.md) matches the [verified build](analysis/v93-build/validation-Codex.json) at 899,735 bytes. Evaluation only. No submission or paid run.
 
 **December 21, 2026.** [Implemented v93](build-log-agent-v93-Codex.md) with [independent checks](analysis/v93-build/README.md). The first qualifying buyer response now preserves cart restrictions and the applicable spending limit. The [water supply counter](analysis/v93-build/filters-results-Codex.md) retains 960 legitimate sales and prevents 992 prohibited charges across 3,168 visits.
