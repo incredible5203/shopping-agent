@@ -1273,3 +1273,9 @@ The next local build will hold the order when a historical reply accompanies a d
 [Build](analysis/v87-build/README.md) · [Verification](analysis/v87-build/replay.md) · [Physical checks](analysis/v87-build/properties.md) · [Independent merchant checks](analysis/v87-build/challenge.md) · [Source mapping](analysis/v87-build/out/line-map.csv) · [Manifest](analysis/v87-build/out/verified.json)
 
 Checkout now pauses when a historical reply accompanies a direct approval and an explicit current stop. The new 448-visit panel preserved 96 supported purchases and prevented 144 wrong orders. It still contains 128 wrong orders and 48 missed purchases. Eight additional cases without an exit finish without sending the unsupported order and leave the task open. Both local comparisons passed. No paid evaluation or submission took place.
+
+## December 21 · v88 decision after the v87 freeze
+
+[Decision and rollback](update-plan-agent-v88-2026-12-21.md) · [Independent review](analysis/v88-plan/README.md) · [Coverage](analysis/v88-plan/out/coverage.csv) · [Functions and variables](analysis/v88-plan/out/function-paths.csv) · [Paired cases](analysis/v88-plan/out/visits.csv) · [Reproduction](analysis/v88-plan/replay.md) · [Verification](analysis/v88-plan/verify.md) · [Manifest](analysis/v88-plan/out/verified.json)
+
+The next local build will distinguish additional reports of checkout instructions from a current order. In 396 visits the selected trial prevented 108 wrong orders, preserved 234 supported purchases and left 36 wrong orders. The separate end-action test exposes 24 new unfinished visits in stores without an exit. Payment identity, billing terms, conflicting senders, offer continuity and revised requirements remain separate investigations. The working version remains v87. Release stays on hold.
