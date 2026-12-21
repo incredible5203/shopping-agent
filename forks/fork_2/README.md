@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** The [v100 diagnosis](analysis/v101-plan/review-Codex.md) follows all 664 unresolved primary visits through the [ordered ledger](analysis/v101-plan/ledger-Codex.tsv). The [v101 decision](update-plan-agent-v101-Codex-2026-12-21.md) retains the price and payment wait on product corrections and protects the basket after neutral or failed answers. The [scratch tests](analysis/v101-plan/README.md) identify 224 primary and 960 separate timed gains. Writes between messages remain unresolved.
+
 **December 21, 2026.** [Frozen v100](freeze-agent-v100-Codex-2026-12-21.md) separates approval to edit from approval to pay. The [implementation record](build-log-agent-v100-Codex.md) and [checks](analysis/v100-build/README.md) show 144 additional correct primary visits and 432 additional correct timed visits on separate panels. Unauthorized actions remain. Evaluation only.
 
 **December 21, 2026.** The [v99 diagnosis](analysis/v100-plan/review-Codex.md) follows all 808 remaining primary failures in an [ordered ledger](analysis/v100-plan/ledger-Codex.tsv). The [v100 decision](update-plan-agent-v100-Codex-2026-12-21.md) separates editing from payment on three kinds of reply. The [disposable study](analysis/v100-plan/README.md) gains 144 primary and 432 chronological visits without losing a previously correct result on those panels. Outstanding authorization failures remain.
