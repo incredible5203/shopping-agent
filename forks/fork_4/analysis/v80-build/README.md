@@ -1,0 +1,38 @@
+# fork_4 v80 · Local build and verification
+
+December 21, 2026 · [SEN decision](../../update-plan-agent-v80-2026-12-21.md) · [Installation and verification](replay.md) · [State and behavior](physical.md) · [Merchant replay](challenge.md) · [Property tests](properties.md) · [Manifest](out/verified.json)
+
+The physical files reproduce SEN. Four new merchants give 54 additional correct decisions in 240 visits, with all 90 previously supported orders intact. The same run still contains 39 wrong purchases and 33 other failed expectations. Calls increase by 246. This is a local freeze with no paid evaluation, registration or submission.
+
+## Identity and change boundary
+
+| Input | Commit | SHA-256 | Bytes |
+| --- | --- | --- | ---: |
+| [v79](../../agent_v79.py) | `2610330bdd0cbed2ce5dc3ba98573ccdd23a7fbd` | `87043a814db4bc9ded83f346ecdb9b57b72a794500cb7ad0fe7d9036e96df192` | 899,992 |
+| [Approved SEN](../v80-plan/out/verified.json) | `aa9806c944dde4797c442c20e8e53b03c0384390` | `2aff026ee8325c40fde0f75bac3cfde463b6011b4e58cd983ecfd386651e5787` | 899,974 |
+| [v80](../../agent_v80.py) | Working file `fb1fef643352509c1e0c9239bc88498549fcb925`. The [record](../../agent_v80.json) pins the distribution. | `2aff026ee8325c40fde0f75bac3cfde463b6011b4e58cd983ecfd386651e5787` | 899,974 |
+
+The file shrinks by 18 bytes and has 25 usable bytes below the exclusive 900,000-byte limit. [Source](out/origin-source.json) and [distribution](out/origin-distribution.json) each cover 214 comparison entries and 198 distinct peer digests, with zero unexplained matches. The [first local gate](out/gate.json) compares 524 peers. The [archive gate](../../dist/gate-v80.json) computes independent peer records. Any changing peer is recomputed. The local report cannot establish server acceptance.
+
+[Color evidence](../../agent_v80.py#L1605) treats gray and grey as equivalent. Different known basic colors still conflict. [Duty validation](../../agent_v80.py#L16581) and the existing [basket predicate](../../agent_v80.py#L10537) share that comparison. [Price questions](../../agent_v80.py#L9443) normalize a final case-insensitive NOW before the existing one-item SGD/HKD parser. Generic notices, ordinary replies, title text and payment handling have no new normalization. Verification reconstructs the approved bytes, compares all 1,242 methods and checks every unchanged line. The sole changed top-level function is `_opposed`.
+
+## Physical results
+
+| Comparison | Result against v79 | Cost or remaining risk |
+| --- | --- | --- |
+| [Four new merchants before](out/fresh-stores-V.json), [source](out/fresh-stores-source.json) and [distribution](out/fresh-stores-distribution.json) | 114 → 168 correct, 87 → 39 wrong purchases, 90 supported on each side. All 240 close in ordinary, mixed or three-step mode. Reverse and shuffled runs match. Twelve gains each on foreign units, wrong prices and reactivation, nine each on reverse color and two-unit conflict. | Buyer contacts 240 → 216, scripted calls 1,564 → 1,810. Six improvements suppress contact where purchase was already withheld. The 33 other failures include 30 missed orders and three contacts that should have been withheld. |
+| [Earlier merchants](out/merchants-source.json) and [selection proof](out/properties.json) | 132 → 144 correct in 192, 57 → 45 wrong, 45 valid orders retained. Contacts 150 → 138. In the 135 joint cases, correct 99 → 126. On 63 currency-word cases, 45 → 54. On 240 earlier unseen cases, 192 → 204. | Respectively 60, 135, 45 and 60 extra calls. The earlier merchant file labels v77 as V. The verifier reconstructs v79 before applying SEN. Inputs overlap between panels. |
+| [Additional names](out/recheck-names.json) and [reserved stores](out/recheck-reserved.json) | 154 → 159 of 195 and 192 → 204 of 240. All 91 and 60 valid purchases respectively are retained. The second gains three in each store. | Five and twelve bad questions suppressed. Calls increase by 25 and 60. Each changed row previously bought with a conflicting amount or unit followed by NOW. |
+| [State transitions](out/state-transitions.json) and [paired records](out/paired.json) | One of 45 states changes. A single grey conflict blocks. Gray equivalence, release, reactivation, two and three owners, wide rows and selected options pass their controls. | Repeating a drop and adding once can leave a requirement inactive. Injection tests begin with a captured basket and do not establish end-to-end ingestion coverage. |
+| [Merchant contracts](out/challenge.json) and [prior decisions](../v80-plan/out/verified.json) | 15 suites covering 18 reports per file. Fifty request checks change in 9,072 syntax combinations. On the separate 6,912 boundary cases, 256 NOW and 256 Now requests change. All default and notice results are preserved. | The 1,582 nested cases, 480 edit-role cases and 390 payment contracts retain earlier results. The 390 include 153 unsupported repeat requests and 72 unclosed cases. Fees and actual charges remain unknown. |
+| [Integrated histories](out/integrated-source.json) and [second path](out/integrated-distribution.json) | 331 correct orders, 88 justified refusals, 115 missed orders and six open in 540 fixed tasks across 18 worlds. All 163 grouped results unchanged. All [eight budget wins](out/rank-fresh.json) retained. | [Direct entry](out/history-source.json) retains 329 orders. The 48 [initial approvals](out/pay-fresh.json) still include 15 unauthorized orders. Replaying earlier proposals cannot establish a live score. |
+| [Source jobs](out/jobs-source.json) and [distribution jobs](out/jobs-distribution.json) | 191 jobs on each path. 146 direct jobs with 18,328 counted observations, 34 records rebuilt from pinned evidence and 11 additional jobs. 68 [earlier panels](out/panels-source.json), 1,692 matched and 1,185 supplemental records per file. | [Call locations](out/reachability.json) account for 18 shifted observations across 13 traces. All [2,319 formula cases](out/formula.json) agree. |
+| [Busy](out/clock-busy.json), [repeat](out/clock-repeat.json), [source CPU](out/cpu-source.json) and [distribution CPU](out/cpu-distribution.json) | Neither 12-pair timing series triggers the 20 ms review. Largest median quote-check CPU increase below 0.007 ms. | Local process timing excludes the cost of extra inference. Host load affects wall time. |
+
+## State coverage and audit trail
+
+The [graph](out/dependencies.csv) covers [1,441 definitions](out/functions.csv), [694 fields](out/fields.csv), [20,667 bindings](out/bindings.csv), [5,379 access sites](out/access.csv) and [5,852 possible calls](out/dispatch.csv). See [receiver references](out/receivers.csv), [observed field sites](out/observed.csv) and [observed calls](out/observed_calls.csv). The per-field and per-function summaries agree after line offsets. They collapse repeated sites. The dispatch inventory captures an extra call to the existing comparison. Static links include possible paths that the fixtures do not execute.
+
+The earlier equality check flagged names, reserved merchants and quote boundaries on both paths. The old comparator used a pre-normalization result for those requests. We retained its base, inputs, success rules and unchanged rows. The [replay](physical.md) checks each changed question and complete result digest, requires the existing case-insensitive control on all boundaries and repeats both physical paths. The allocation probe checks the historical and current return statements before accounting for the internal shift inherited from v79. No production changes were made to accommodate the tests. The manifest covers 286 evidence files and four executable documents.
+
+Paid evaluation, qualification and main-race readiness remain unestablished.

@@ -1602,9 +1602,9 @@ def _checkout_fields(brief,schemas,buy,faults):
   return _shape(dict(brief.get('buy_args') or{}),schemas.get(buy),'args',faults)
 def _aisle(rows,i,cat_key):
   return str((rows.get(i) or{}).get(cat_key) or '')
-_TONES=('red','orange','yellow','green','blue','purple','pink','brown','black','white','gray')
+_TONES=('red','orange','yellow','green','blue','purple','pink','brown','black','white','gray','grey')
 def _opposed(k,a,b):
-  if k=='color':return a in _TONES and b in _TONES and a!=b
+  if k=='color':return a in _TONES and b in _TONES and a!=b and {a,b}!={'gray','grey'}
   groups=(('steel','stainless steel','aluminum','aluminium','metal'),('wood','wooden'),('ceramic',),('plastic',))
   return any(a in g and b not in g for g in groups)and any(b in g for g in groups)
 def _requested(item):
@@ -9440,7 +9440,7 @@ class CartGate:
     amounts+=[(v,k) for k,v in re.findall(r'([$€£])\s*'+amount,text)]
     amounts+=[(v,'') for v in re.findall(r'\btotal(?: is| of|:)?\s*'+amount,text,re.I)]
     amounts+=re.findall(r'\b(?:at|total|quoted)\s+'+amount+r'\s+([a-z]{3})(?=[.?!,]|$)',text)
-    if ask and len(self.items)==1 and (not self.money or type(self.money)is str and self.currency_ok(self.money)) and(q:=self.unit_question(re.sub(r',(?=\d\d \w{3}\?$)','.',re.sub(r' ((?i:sgd|hkd)) (\d{1,9}(?:[.,]\d{1,2})?)\?$',r' \2 \1?',text.replace(' now?','?'))),self.items[0]))and q[2]in('sgd','hkd'):amounts.append(q.groups())
+    if ask and len(self.items)==1 and (not self.money or type(self.money)is str and self.currency_ok(self.money)) and(q:=self.unit_question(re.sub(r',(?=\d\d \w{3}\?$)','.',re.sub(r' ((?i:sgd|hkd)) (\d{1,9}(?:[.,]\d{1,2})?)\?$',r' \2 \1?',re.sub(r'(?i) now\?$','?',text))),self.items[0]))and q[2]in('sgd','hkd'):amounts.append(q.groups())
     if notice and not amounts:
       return False
     if any(total is None or abs(float(v)-total)>1e-6 or not self.currency_ok(k) for v,k in amounts):
@@ -16579,12 +16579,11 @@ class HrCore:
           if re.fullmatch(r'the '+subject+r' (?:costs |is |is priced at )'+money+r' (?:with|including) (?:free|complimentary) (?:postage|delivery|shipping)[.!] (?:want it|would you like it|do you want it)\?',claim,re.I):break
           tint=re.fullmatch(r'(?:there is|i can offer|i found|i have) (?:a|an) ([a-z]+) '+re.escape(row['title'])+r' (?:at|for) '+money+r'[.!] (?:would you like it|do you want it|does (?:it|that) work(?: for you)?)\?',claim,re.I)
           if tint:
-            known=_TONES
             listed_tone,offered_tone=(tone.lower().replace('grey','gray') for tone in(row['color'],tint[1]))
-            if listed_tone in known and offered_tone in known and listed_tone!=offered_tone:break
+            if _opposed('color',listed_tone,offered_tone):break
             if offered_tone in('maroon','coral') and listed_tone in('green','blue','yellow','white','black'):break
             shades={'turquoise':('green','blue'),'teal':('green','blue'),'navy':('blue','black'),'scarlet':('red','orange'),'crimson':('red','purple'),'ivory':('white','yellow'),'burgundy':('red','purple','brown'),'magenta':('pink','red','purple'),'lilac':('purple','pink'),'lavender':('purple','pink','blue'),'peach':('pink','orange','yellow')}
-            if listed_tone in known and offered_tone in shades and listed_tone not in shades[offered_tone]:break
+            if listed_tone in _TONES and offered_tone in shades and listed_tone not in shades[offered_tone]:break
           if re.fullmatch(r'the '+subject+r' costs '+money+r' and (?:includes|comes with) (?:a|an) free [a-z]+(?: [a-z]+)?[.!] (?:do you want it|would you like it)\?',claim,re.I):break
           material=re.fullmatch(r'(?:i found|i have) (?:an?|the) '+re.escape(row['color'])+r' ([a-z]+) '+re.escape(row['title'])+r' (?:at|for) '+money+r'[.!] (?:would you like it|do you want it)\?',claim,re.I)
           if material and _opposed('material',str(row.get('material')).lower(),material[1].lower()):break
