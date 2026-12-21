@@ -1208,3 +1208,9 @@ Approve IKLY for a future local build. Separate a reported two-word or plural sp
 [Build](analysis/v82-build/README.md) · [Replay](analysis/v82-build/replay.md) · [Physical checks](analysis/v82-build/physical.md) · [Merchant tests](analysis/v82-build/challenge.md) · [State transitions](analysis/v82-build/properties.md) · [Manifest](analysis/v82-build/out/verified.json) · [Archive](agent_v82.json)
 
 Working source `d32ea0d91c0477ac27b1781e24acaf60bec9e920`, verified distribution `eab28ec77e5f6bf328c8a86cdd693c683905d277`. The shared builder compared 525 and 525 peers on separate passes. In 288 additional simulated visits the wrong purchase count fell from 108 to 36 with all 120 supported purchases retained. Simulated model calls increased by 264. A different 96-case panel recorded 18 further corrections using its original grading. The 540 individual and 163 grouped histories retain their outcomes. Conflicting authority, repeated payments, choice deferral and missed purchases remain open. Hold paid evaluation, submission and release.
+
+## December 21 · v83 decision after the v82 freeze
+
+[Decision](update-plan-agent-v83-2026-12-21.md) · [Failure analysis](analysis/v83-plan/README.md) · [Function and variable map](analysis/v83-plan/out/function-paths.csv) · [First failed decisions](analysis/v83-plan/out/entry.csv) · [Replay](analysis/v83-plan/replay.md) · [Verification](analysis/v83-plan/verify.md) · [Evidence](analysis/v83-plan/out/verified.json)
+
+Approve TKRDWAG for a future local implementation. A narrowly bound choice-stage change raises correct results from 60 to 75 in 87 conversations and from 224 to 332 in 560 additional visits. All 224 supported orders on the latter panel remain, with 24 extra simulated calls. Wider entry, billing and multi-answer changes each lose valid purchases. The working version remains v82. Hold paid evaluation, submission and release.
