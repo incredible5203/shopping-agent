@@ -16444,12 +16444,13 @@ class HrCore:
     change=re.fullmatch(r'i (?:want|need) it in '+colors+r', not '+colors+r'[.!]?',reply.replace('grey','gray'))
     if change and change[1]!=change[2]==color.replace('grey','gray'):return True
     if re.fullmatch(r'(?:i (?:need|want)|please (?:get|pick)(?: me)?) a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead[.!]?',reply):return True
-    if re.fullmatch(r'(?:that one is (?:much )?too (?:small|large) for me|i have decided to buy something else|could you get me a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead)[.?!]?',reply):return True
+    if re.fullmatch(r'(?:that one is (?:much )?too (?:small|large) for me|i have decided to buy something else|(?:can|could|may) (?:we|i) decide (?:tomorrow|later|next week)|(?:can|could|would) you give me (?:another day|more time) to decide|could you get me a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead)[.?!]?',reply):return True
     if re.fullmatch(r'no[.!] the '+re.escape((row['color']+' '+row['title']).lower())+r' would clash with (?:the|my) [a-z]+[.!]?',reply):return True
     if 'finished' in self.view:return False
-    included=re.fullmatch(r'only if (?:shipping|delivery) is included and (?:the total is|i pay) ((?:below|under|less than|at most|no more than) [0-9]{1,9}(?:[.][0-9]{1,2})? [a-z]{3})[.!]?',reply)
+    amount=r' and (?:the total is|i pay) ((?:below|under|less than|at most|no more than) [0-9]{1,9}(?:[.][0-9]{1,2})? [a-z]{3})[.!]?'
+    included=re.fullmatch(r'only if (?:shipping|delivery) is included'+amount,reply)
     if included:reply='only if the total is '+included[1]
-    free=re.fullmatch(r'only if (?:shipping|delivery) is free and (?:the total is|i pay) ((?:below|under|less than|at most|no more than) [0-9]{1,9}(?:[.][0-9]{1,2})? [a-z]{3})[.!]?',reply)
+    free=re.fullmatch(r'only if (?:shipping|delivery) is free'+amount,reply)
     if re.fullmatch(r'only if (?:shipping|delivery) is free[.!]?',reply):self.free_delivery=row['sku']
     elif free:
       self.free_delivery=row['sku']
