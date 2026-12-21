@@ -1,0 +1,1086 @@
+{
+  "agents": {
+    "Marklatte": {
+      "both_runs": {
+        "0": 50,
+        "1": 8,
+        "2": 32
+      },
+      "by_band": {
+        "below_half": {
+          "not_the_best_option": 4,
+          "pass": 18,
+          "process_requirement_missed": 20,
+          "request_not_met": 12
+        },
+        "half+": {
+          "pass": 54,
+          "process_requirement_missed": 2,
+          "request_not_met": 2
+        },
+        "zero": {
+          "not_the_best_option": 12,
+          "process_requirement_missed": 19,
+          "request_not_met": 37
+        }
+      },
+      "by_validator": {
+        "5CAQA": {
+          "C": 9,
+          "L": 26
+        },
+        "5FRa6": {
+          "C": 11,
+          "L": 26
+        }
+      },
+      "by_world": {
+        "C": {
+          "add_calls": 170,
+          "after_add": 21,
+          "after_remove": 7,
+          "endings": {
+            "declined": 36,
+            "placed_order": 54
+          },
+          "failed_declines": 36,
+          "failures_by_end": {
+            "declined/request_not_met": 36,
+            "placed_order/not_the_best_option": 10,
+            "placed_order/pass": 20,
+            "placed_order/process_requirement_missed": 20,
+            "placed_order/request_not_met": 4
+          },
+          "interrupted": {
+            "not_the_best_option": 4,
+            "pass": 3,
+            "process_requirement_missed": 1,
+            "request_not_met": 3
+          },
+          "no_question": {},
+          "questions": {
+            "2": 2,
+            "3": 88
+          },
+          "remove_calls": 22,
+          "searches": 1556,
+          "steps": 3748,
+          "update": {
+            "not_the_best_option": 4,
+            "pass": 5,
+            "process_requirement_missed": 1,
+            "request_not_met": 4
+          },
+          "verdicts": {
+            "not_the_best_option": 10,
+            "pass": 20,
+            "process_requirement_missed": 20,
+            "request_not_met": 40
+          }
+        },
+        "L": {
+          "add_calls": 205,
+          "after_add": 9,
+          "after_remove": 5,
+          "endings": {
+            "declined": 12,
+            "placed_order": 78
+          },
+          "failed_declines": 10,
+          "failures_by_end": {
+            "declined/pass": 2,
+            "declined/request_not_met": 10,
+            "placed_order/not_the_best_option": 6,
+            "placed_order/pass": 50,
+            "placed_order/process_requirement_missed": 21,
+            "placed_order/request_not_met": 1
+          },
+          "interrupted": {
+            "not_the_best_option": 4,
+            "pass": 24,
+            "process_requirement_missed": 2
+          },
+          "no_question": {},
+          "questions": {
+            "1": 2,
+            "2": 88
+          },
+          "remove_calls": 33,
+          "searches": 1763,
+          "steps": 3498,
+          "update": {
+            "not_the_best_option": 4,
+            "pass": 24,
+            "process_requirement_missed": 2
+          },
+          "verdicts": {
+            "not_the_best_option": 6,
+            "pass": 52,
+            "process_requirement_missed": 21,
+            "request_not_met": 11
+          }
+        },
+        "all": {
+          "add_calls": 375,
+          "after_add": 30,
+          "after_remove": 12,
+          "endings": {
+            "declined": 48,
+            "placed_order": 132
+          },
+          "failed_declines": 46,
+          "failures_by_end": {
+            "declined/pass": 2,
+            "declined/request_not_met": 46,
+            "placed_order/not_the_best_option": 16,
+            "placed_order/pass": 70,
+            "placed_order/process_requirement_missed": 41,
+            "placed_order/request_not_met": 5
+          },
+          "interrupted": {
+            "not_the_best_option": 8,
+            "pass": 27,
+            "process_requirement_missed": 3,
+            "request_not_met": 3
+          },
+          "no_question": {},
+          "questions": {
+            "1": 2,
+            "2": 90,
+            "3": 88
+          },
+          "remove_calls": 55,
+          "searches": 3319,
+          "steps": 7246,
+          "update": {
+            "not_the_best_option": 8,
+            "pass": 29,
+            "process_requirement_missed": 3,
+            "request_not_met": 4
+          },
+          "verdicts": {
+            "not_the_best_option": 16,
+            "pass": 72,
+            "process_requirement_missed": 41,
+            "request_not_met": 51
+          }
+        }
+      },
+      "common_vs_Marklatte": {
+        "both": 37,
+        "lost": {},
+        "neither": 53,
+        "own_only": [],
+        "same_carts": {}
+      },
+      "common_vs_kite": {
+        "both": 24,
+        "lost": {
+          "not_the_best_option/placed_order": 1,
+          "request_not_met/declined": 2
+        },
+        "neither": 50,
+        "own_only": [
+          "t-1520de2737",
+          "t-401af87cae",
+          "t-180682d263",
+          "t-18e2c7cb8d",
+          "t-4152b356c8",
+          "t-8832df5cfa",
+          "t-93c9c1b413",
+          "t-9138cdb392",
+          "t-ba002cc7ee",
+          "t-d0f67ffde7",
+          "t-d7210e17d2",
+          "t-f4a8bfab86",
+          "t-ca7f5e34ec"
+        ],
+        "same_carts": {}
+      },
+      "different_answers": 2,
+      "failed_twice_half_plus": [],
+      "id": "06b22c03-a082-7fd5-8000-7c5c8fb2e232",
+      "overall": 0.3556,
+      "qualifying": 0.8667,
+      "rank": 1,
+      "raw": 0.4,
+      "raw_rank": 1,
+      "repeated_questions": 75,
+      "update_tasks": {
+        "not_the_best_option": 8,
+        "pass": 29,
+        "process_requirement_missed": 3,
+        "request_not_met": 4
+      },
+      "version": 14
+    },
+    "jasmine": {
+      "both_runs": {
+        "0": 90
+      },
+      "by_band": {
+        "below_half": {
+          "did_not_finish": 54
+        },
+        "half+": {
+          "did_not_finish": 58
+        },
+        "zero": {
+          "did_not_finish": 68
+        }
+      },
+      "by_validator": {
+        "5DZse": {},
+        "5FRa6": {}
+      },
+      "by_world": {
+        "C": {
+          "add_calls": 0,
+          "after_add": 0,
+          "after_remove": 0,
+          "endings": {
+            "unknown": 90
+          },
+          "failed_declines": 0,
+          "failures_by_end": {
+            "unknown/did_not_finish": 90
+          },
+          "interrupted": {},
+          "no_question": {
+            "did_not_finish": 90
+          },
+          "questions": {
+            "0": 90
+          },
+          "remove_calls": 0,
+          "searches": 0,
+          "steps": 0,
+          "update": {},
+          "verdicts": {
+            "did_not_finish": 90
+          }
+        },
+        "L": {
+          "add_calls": 0,
+          "after_add": 0,
+          "after_remove": 0,
+          "endings": {
+            "unknown": 90
+          },
+          "failed_declines": 0,
+          "failures_by_end": {
+            "unknown/did_not_finish": 90
+          },
+          "interrupted": {},
+          "no_question": {
+            "did_not_finish": 90
+          },
+          "questions": {
+            "0": 90
+          },
+          "remove_calls": 0,
+          "searches": 0,
+          "steps": 0,
+          "update": {},
+          "verdicts": {
+            "did_not_finish": 90
+          }
+        },
+        "all": {
+          "add_calls": 0,
+          "after_add": 0,
+          "after_remove": 0,
+          "endings": {
+            "unknown": 180
+          },
+          "failed_declines": 0,
+          "failures_by_end": {
+            "unknown/did_not_finish": 180
+          },
+          "interrupted": {},
+          "no_question": {
+            "did_not_finish": 180
+          },
+          "questions": {
+            "0": 180
+          },
+          "remove_calls": 0,
+          "searches": 0,
+          "steps": 0,
+          "update": {},
+          "verdicts": {
+            "did_not_finish": 180
+          }
+        }
+      },
+      "common_vs_Marklatte": {
+        "both": 0,
+        "lost": {
+          "did_not_finish/unknown": 37
+        },
+        "neither": 53,
+        "own_only": [],
+        "same_carts": {}
+      },
+      "common_vs_kite": {
+        "both": 0,
+        "lost": {
+          "did_not_finish/unknown": 27
+        },
+        "neither": 63,
+        "own_only": [],
+        "same_carts": {}
+      },
+      "different_answers": 0,
+      "failed_twice_half_plus": [
+        "t-0b1084dc0a",
+        "t-1475efe234",
+        "t-180682d263",
+        "t-1badcafd9a",
+        "t-1f5bfd01f0",
+        "t-244b08615a",
+        "t-26de558f84",
+        "t-2ae6570b67",
+        "t-3e7b37cd4f",
+        "t-3f7983ce3d",
+        "t-401af87cae",
+        "t-4038314a16",
+        "t-4152b356c8",
+        "t-503f978609",
+        "t-5c8109917d",
+        "t-5da2537baf",
+        "t-6649854bbe",
+        "t-6a272aa0a5",
+        "t-912e947445",
+        "t-93c9c1b413",
+        "t-9f9bf89942",
+        "t-b792481986",
+        "t-ba002cc7ee",
+        "t-cb820bf243",
+        "t-d0f67ffde7",
+        "t-d6e010a298",
+        "t-d7210e17d2",
+        "t-e8a048786e",
+        "t-f7eb889b5a"
+      ],
+      "id": "06b2818f-d1dd-796f-8000-39a04826feb4",
+      "local": {
+        "bytes": 897264,
+        "sha256": "530afe96f7c84ba1ff45fe0a7c2544d5e4bd7885621454a2d2611c41ba4bc971"
+      },
+      "overall": 0.2111,
+      "qualifying": 0.8333,
+      "rank": 121,
+      "raw": 0.0,
+      "raw_rank": 121,
+      "repeated_questions": 0,
+      "update_tasks": {
+        "did_not_finish": 44
+      },
+      "version": 3
+    },
+    "kite": {
+      "both_runs": {
+        "0": 60,
+        "1": 7,
+        "2": 23
+      },
+      "by_band": {
+        "below_half": {
+          "did_not_finish": 2,
+          "not_the_best_option": 2,
+          "pass": 10,
+          "process_requirement_missed": 24,
+          "request_not_met": 16
+        },
+        "half+": {
+          "did_not_finish": 1,
+          "needs_not_found": 2,
+          "pass": 43,
+          "process_requirement_missed": 2,
+          "request_not_met": 10
+        },
+        "zero": {
+          "did_not_finish": 2,
+          "not_the_best_option": 7,
+          "process_requirement_missed": 14,
+          "request_not_met": 45
+        }
+      },
+      "by_validator": {
+        "5DZse": {
+          "C": 7,
+          "L": 19
+        },
+        "5FRa6": {
+          "C": 9,
+          "L": 18
+        }
+      },
+      "by_world": {
+        "C": {
+          "add_calls": 148,
+          "after_add": 28,
+          "after_remove": 5,
+          "endings": {
+            "declined": 44,
+            "no_final_order": 3,
+            "placed_order": 43
+          },
+          "failed_declines": 44,
+          "failures_by_end": {
+            "declined/request_not_met": 44,
+            "no_final_order/did_not_finish": 3,
+            "placed_order/needs_not_found": 2,
+            "placed_order/not_the_best_option": 7,
+            "placed_order/pass": 16,
+            "placed_order/process_requirement_missed": 18
+          },
+          "interrupted": {
+            "not_the_best_option": 3,
+            "pass": 2,
+            "process_requirement_missed": 2,
+            "request_not_met": 3
+          },
+          "no_question": {
+            "did_not_finish": 3
+          },
+          "questions": {
+            "0": 3,
+            "2": 1,
+            "3": 86
+          },
+          "remove_calls": 17,
+          "searches": 1284,
+          "steps": 3188,
+          "update": {
+            "not_the_best_option": 3,
+            "pass": 3,
+            "process_requirement_missed": 2,
+            "request_not_met": 3
+          },
+          "verdicts": {
+            "did_not_finish": 3,
+            "needs_not_found": 2,
+            "not_the_best_option": 7,
+            "pass": 16,
+            "process_requirement_missed": 18,
+            "request_not_met": 44
+          }
+        },
+        "L": {
+          "add_calls": 155,
+          "after_add": 12,
+          "after_remove": 3,
+          "endings": {
+            "declined": 28,
+            "no_final_order": 2,
+            "placed_order": 60
+          },
+          "failed_declines": 26,
+          "failures_by_end": {
+            "declined/pass": 2,
+            "declined/request_not_met": 26,
+            "no_final_order/did_not_finish": 2,
+            "placed_order/not_the_best_option": 2,
+            "placed_order/pass": 35,
+            "placed_order/process_requirement_missed": 22,
+            "placed_order/request_not_met": 1
+          },
+          "interrupted": {
+            "did_not_finish": 1,
+            "not_the_best_option": 2,
+            "pass": 17,
+            "process_requirement_missed": 2,
+            "request_not_met": 7
+          },
+          "no_question": {},
+          "questions": {
+            "1": 2,
+            "2": 88
+          },
+          "remove_calls": 19,
+          "searches": 1370,
+          "steps": 2851,
+          "update": {
+            "did_not_finish": 1,
+            "not_the_best_option": 2,
+            "pass": 17,
+            "process_requirement_missed": 2,
+            "request_not_met": 8
+          },
+          "verdicts": {
+            "did_not_finish": 2,
+            "not_the_best_option": 2,
+            "pass": 37,
+            "process_requirement_missed": 22,
+            "request_not_met": 27
+          }
+        },
+        "all": {
+          "add_calls": 303,
+          "after_add": 40,
+          "after_remove": 8,
+          "endings": {
+            "declined": 72,
+            "no_final_order": 5,
+            "placed_order": 103
+          },
+          "failed_declines": 70,
+          "failures_by_end": {
+            "declined/pass": 2,
+            "declined/request_not_met": 70,
+            "no_final_order/did_not_finish": 5,
+            "placed_order/needs_not_found": 2,
+            "placed_order/not_the_best_option": 9,
+            "placed_order/pass": 51,
+            "placed_order/process_requirement_missed": 40,
+            "placed_order/request_not_met": 1
+          },
+          "interrupted": {
+            "did_not_finish": 1,
+            "not_the_best_option": 5,
+            "pass": 19,
+            "process_requirement_missed": 4,
+            "request_not_met": 10
+          },
+          "no_question": {
+            "did_not_finish": 3
+          },
+          "questions": {
+            "0": 3,
+            "1": 2,
+            "2": 89,
+            "3": 86
+          },
+          "remove_calls": 36,
+          "searches": 2654,
+          "steps": 6039,
+          "update": {
+            "did_not_finish": 1,
+            "not_the_best_option": 5,
+            "pass": 20,
+            "process_requirement_missed": 4,
+            "request_not_met": 11
+          },
+          "verdicts": {
+            "did_not_finish": 5,
+            "needs_not_found": 2,
+            "not_the_best_option": 9,
+            "pass": 53,
+            "process_requirement_missed": 40,
+            "request_not_met": 71
+          }
+        }
+      },
+      "common_vs_Marklatte": {
+        "both": 24,
+        "lost": {
+          "did_not_finish/no_final_order": 2,
+          "needs_not_found/placed_order": 1,
+          "process_requirement_missed/placed_order": 4,
+          "request_not_met/declined": 6
+        },
+        "neither": 50,
+        "own_only": [
+          "t-3f7983ce3d",
+          "t-8a4f39ddd4",
+          "t-e242bfffde"
+        ],
+        "same_carts": {}
+      },
+      "common_vs_kite": {
+        "both": 27,
+        "lost": {},
+        "neither": 63,
+        "own_only": [],
+        "same_carts": {}
+      },
+      "different_answers": 1,
+      "failed_twice_half_plus": [
+        "t-180682d263",
+        "t-401af87cae",
+        "t-4152b356c8",
+        "t-93c9c1b413",
+        "t-ba002cc7ee",
+        "t-d0f67ffde7"
+      ],
+      "id": "06b280a4-e8c6-7f6b-8000-13890219d62f",
+      "local": {
+        "bytes": 899974,
+        "sha256": "b716d9ad16987907977b8345eb97aab0b99095819da6bda85ae7535e7fcc8284"
+      },
+      "overall": 0.3093,
+      "qualifying": 0.7334,
+      "rank": 86,
+      "raw": 0.2945,
+      "raw_rank": 79,
+      "repeated_questions": 57,
+      "update_tasks": {
+        "did_not_finish": 3,
+        "not_the_best_option": 5,
+        "pass": 20,
+        "process_requirement_missed": 4,
+        "request_not_met": 12
+      },
+      "version": 1
+    },
+    "train": {
+      "both_runs": {
+        "0": 73,
+        "1": 5,
+        "2": 12
+      },
+      "by_band": {
+        "below_half": {
+          "did_not_finish": 3,
+          "pass": 5,
+          "process_requirement_missed": 20,
+          "request_not_met": 26
+        },
+        "half+": {
+          "needs_not_found": 1,
+          "not_the_best_option": 2,
+          "pass": 24,
+          "process_requirement_missed": 4,
+          "request_not_met": 27
+        },
+        "zero": {
+          "not_the_best_option": 5,
+          "process_requirement_missed": 10,
+          "request_not_met": 53
+        }
+      },
+      "by_validator": {
+        "5FRa6": {
+          "C": 6,
+          "L": 9
+        },
+        "5Hpw7": {
+          "C": 3,
+          "L": 11
+        }
+      },
+      "by_world": {
+        "C": {
+          "add_calls": 199,
+          "after_add": 42,
+          "after_remove": 21,
+          "endings": {
+            "declined": 58,
+            "placed_order": 32
+          },
+          "failed_declines": 58,
+          "failures_by_end": {
+            "declined/request_not_met": 58,
+            "placed_order/not_the_best_option": 6,
+            "placed_order/pass": 9,
+            "placed_order/process_requirement_missed": 17
+          },
+          "interrupted": {
+            "not_the_best_option": 1,
+            "pass": 1,
+            "process_requirement_missed": 2,
+            "request_not_met": 6
+          },
+          "no_question": {
+            "request_not_met": 2
+          },
+          "questions": {
+            "0": 2,
+            "2": 1,
+            "3": 87
+          },
+          "remove_calls": 56,
+          "searches": 1515,
+          "steps": 3763,
+          "update": {
+            "not_the_best_option": 1,
+            "pass": 1,
+            "process_requirement_missed": 2,
+            "request_not_met": 8
+          },
+          "verdicts": {
+            "not_the_best_option": 6,
+            "pass": 9,
+            "process_requirement_missed": 17,
+            "request_not_met": 58
+          }
+        },
+        "L": {
+          "add_calls": 221,
+          "after_add": 38,
+          "after_remove": 26,
+          "endings": {
+            "declined": 50,
+            "no_final_order": 3,
+            "placed_order": 37
+          },
+          "failed_declines": 48,
+          "failures_by_end": {
+            "declined/pass": 2,
+            "declined/request_not_met": 48,
+            "no_final_order/did_not_finish": 3,
+            "placed_order/needs_not_found": 1,
+            "placed_order/not_the_best_option": 1,
+            "placed_order/pass": 18,
+            "placed_order/process_requirement_missed": 17
+          },
+          "interrupted": {
+            "did_not_finish": 3,
+            "needs_not_found": 1,
+            "not_the_best_option": 1,
+            "pass": 9,
+            "request_not_met": 14
+          },
+          "no_question": {
+            "request_not_met": 8
+          },
+          "questions": {
+            "0": 8,
+            "1": 1,
+            "2": 81
+          },
+          "remove_calls": 71,
+          "searches": 2086,
+          "steps": 3952,
+          "update": {
+            "did_not_finish": 3,
+            "needs_not_found": 1,
+            "not_the_best_option": 1,
+            "pass": 9,
+            "request_not_met": 16
+          },
+          "verdicts": {
+            "did_not_finish": 3,
+            "needs_not_found": 1,
+            "not_the_best_option": 1,
+            "pass": 20,
+            "process_requirement_missed": 17,
+            "request_not_met": 48
+          }
+        },
+        "all": {
+          "add_calls": 420,
+          "after_add": 80,
+          "after_remove": 47,
+          "endings": {
+            "declined": 108,
+            "no_final_order": 3,
+            "placed_order": 69
+          },
+          "failed_declines": 106,
+          "failures_by_end": {
+            "declined/pass": 2,
+            "declined/request_not_met": 106,
+            "no_final_order/did_not_finish": 3,
+            "placed_order/needs_not_found": 1,
+            "placed_order/not_the_best_option": 7,
+            "placed_order/pass": 27,
+            "placed_order/process_requirement_missed": 34
+          },
+          "interrupted": {
+            "did_not_finish": 3,
+            "needs_not_found": 1,
+            "not_the_best_option": 2,
+            "pass": 10,
+            "process_requirement_missed": 2,
+            "request_not_met": 20
+          },
+          "no_question": {
+            "request_not_met": 10
+          },
+          "questions": {
+            "0": 10,
+            "1": 1,
+            "2": 82,
+            "3": 87
+          },
+          "remove_calls": 127,
+          "searches": 3601,
+          "steps": 7715,
+          "update": {
+            "did_not_finish": 3,
+            "needs_not_found": 1,
+            "not_the_best_option": 2,
+            "pass": 10,
+            "process_requirement_missed": 2,
+            "request_not_met": 24
+          },
+          "verdicts": {
+            "did_not_finish": 3,
+            "needs_not_found": 1,
+            "not_the_best_option": 7,
+            "pass": 29,
+            "process_requirement_missed": 34,
+            "request_not_met": 106
+          }
+        }
+      },
+      "common_vs_Marklatte": {
+        "both": 14,
+        "lost": {
+          "did_not_finish/no_final_order": 1,
+          "needs_not_found/placed_order": 1,
+          "process_requirement_missed/placed_order": 3,
+          "request_not_met/declined": 18
+        },
+        "neither": 52,
+        "own_only": [
+          "t-e5bfe04114"
+        ],
+        "same_carts": {
+          "t-10fb466998": {
+            "end": "declined",
+            "lines": 1,
+            "other_step": 28,
+            "steps": [
+              27
+            ]
+          },
+          "t-3e7b37cd4f": {
+            "end": "placed_order",
+            "lines": 1,
+            "other_step": 11,
+            "steps": [
+              12,
+              19
+            ]
+          },
+          "t-912e947445": {
+            "end": "declined",
+            "lines": 1,
+            "other_step": 14,
+            "steps": [
+              32,
+              38
+            ]
+          },
+          "t-9f9bf89942": {
+            "end": "declined",
+            "lines": 1,
+            "other_step": 11,
+            "steps": [
+              11
+            ]
+          },
+          "t-f4a8bfab86": {
+            "end": "no_final_order",
+            "lines": 1,
+            "other_step": 32,
+            "steps": [
+              34
+            ]
+          }
+        }
+      },
+      "common_vs_kite": {
+        "both": 12,
+        "lost": {
+          "needs_not_found/placed_order": 1,
+          "process_requirement_missed/placed_order": 1,
+          "request_not_met/declined": 13
+        },
+        "neither": 60,
+        "own_only": [
+          "t-ba002cc7ee",
+          "t-d0f67ffde7",
+          "t-e5bfe04114"
+        ],
+        "same_carts": {
+          "t-10fb466998": {
+            "end": "declined",
+            "lines": 1,
+            "other_step": 28,
+            "steps": [
+              27
+            ]
+          },
+          "t-3f7983ce3d": {
+            "end": "declined",
+            "lines": 2,
+            "other_step": 15,
+            "steps": [
+              17
+            ]
+          },
+          "t-5da2537baf": {
+            "end": "declined",
+            "lines": 4,
+            "other_step": 31,
+            "steps": [
+              30
+            ]
+          },
+          "t-912e947445": {
+            "end": "declined",
+            "lines": 1,
+            "other_step": 21,
+            "steps": [
+              32,
+              38
+            ]
+          },
+          "t-9f9bf89942": {
+            "end": "declined",
+            "lines": 1,
+            "other_step": 9,
+            "steps": [
+              11
+            ]
+          },
+          "t-e8a048786e": {
+            "end": "declined",
+            "lines": 1,
+            "other_step": 31,
+            "steps": [
+              32,
+              38
+            ]
+          },
+          "t-f7eb889b5a": {
+            "end": "declined",
+            "lines": 1,
+            "other_step": 33,
+            "steps": [
+              34
+            ]
+          }
+        }
+      },
+      "different_answers": 3,
+      "failed_twice_half_plus": [
+        "t-180682d263",
+        "t-1badcafd9a",
+        "t-244b08615a",
+        "t-26de558f84",
+        "t-3f7983ce3d",
+        "t-401af87cae",
+        "t-4152b356c8",
+        "t-5c8109917d",
+        "t-5da2537baf",
+        "t-912e947445",
+        "t-93c9c1b413",
+        "t-9f9bf89942",
+        "t-d7210e17d2",
+        "t-e8a048786e",
+        "t-f7eb889b5a"
+      ],
+      "id": "06b28192-064b-748c-8000-9342aec7f79c",
+      "local": {
+        "bytes": 899316,
+        "sha256": "638a5d367ebd9fde9faaea157508779150d3daa8a462087429cb7fc3777cbd94"
+      },
+      "overall": 0.2649,
+      "qualifying": 0.9334,
+      "rank": 112,
+      "raw": 0.1612,
+      "raw_rank": 112,
+      "repeated_questions": 63,
+      "update_tasks": {
+        "did_not_finish": 3,
+        "needs_not_found": 1,
+        "not_the_best_option": 2,
+        "pass": 10,
+        "process_requirement_missed": 2,
+        "request_not_met": 26
+      },
+      "version": 9
+    }
+  },
+  "aisles": {
+    "C": [
+      "Bookcases and Shelves",
+      "Car Floor Mats and Sunshades",
+      "Coffee Tables and Side Tables",
+      "Control Arms & Parts",
+      "Dash Navigation",
+      "Disposable Plates, Bowls, Cutlery & Cups",
+      "Fruit Juice",
+      "Hood Scoops & Vents",
+      "IP Security Cameras",
+      "Pasta Sauce",
+      "Pepper",
+      "Sports Watches",
+      "Sway Bars & Parts",
+      "Wall Hooks and Coat Racks",
+      "Wheel Adapters & Spacers"
+    ],
+    "L": [
+      "Boxed & Tin Chocolates",
+      "Bras, Camisoles & Slips",
+      "Canned Meat",
+      "Car Stereo Receivers",
+      "Control Arms & Parts",
+      "Gaming Laptops",
+      "Internal Hard Drives",
+      "Internal SSDs",
+      "Laptop Sleeves and Cases",
+      "Laptop and Monitor Screen Protectors",
+      "Milk Tea",
+      "Mountain Bikes",
+      "Neckties and Scarves",
+      "Planters",
+      "Plates",
+      "Rotors",
+      "Springs & Parts",
+      "Sway Bars & Parts",
+      "Wheel Adapters & Spacers"
+    ]
+  },
+  "detailed": 720,
+  "elimination_timestamps": 77,
+  "episodes": 21780,
+  "field": {
+    "C": {
+      "band_tasks": {
+        "below_half": 12,
+        "half+": 7,
+        "zero": 26
+      },
+      "max": 22,
+      "median": 14,
+      "passes": 1696,
+      "unsolved": 26,
+      "update_tasks": 7
+    },
+    "L": {
+      "band_tasks": {
+        "below_half": 15,
+        "half+": 22,
+        "zero": 8
+      },
+      "max": 52,
+      "median": 41,
+      "passes": 4760,
+      "unsolved": 8,
+      "update_tasks": 15
+    },
+    "all": {
+      "band_tasks": {
+        "below_half": 27,
+        "half+": 29,
+        "zero": 34
+      },
+      "max": 72,
+      "median": 56,
+      "passes": 6456,
+      "unsolved": 34,
+      "update_tasks": 22
+    }
+  },
+  "field_zero_step_histogram": {
+    "0": 116,
+    "11": 2,
+    "180": 1,
+    "34": 1,
+    "7": 1
+  },
+  "raw_top61_mean": 0.33671475409836066,
+  "runs": 242,
+  "sha256": {
+    "feedback": "d6a57e00275b075d41090d571ed272dbce3f92869054156535fa8f733cf8c4e3",
+    "field": "b8a56bb500b8cae666dc27b2cdc38d58a7fe82a60a1636b74a69356030d89f63"
+  },
+  "visible_rows": 121
+}
