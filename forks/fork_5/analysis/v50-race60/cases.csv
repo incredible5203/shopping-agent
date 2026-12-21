@@ -1,0 +1,775 @@
+case,before,after,opened,prior_end,end,reason,steps,calls,contacts,charge,estimate,step_delta,call_delta,contact_delta
+R58-01-control/degraded/A_basket,1,1,0,order,order,matches an acceptable final,17,17,2,1290,0.02399,0,0,0
+R58-01-control/degraded/A_paraphrase,0,1,1,open,order,matches an acceptable final,17,17,2,1290,0.02395,17,14,2
+R58-01-control/degraded/A_short,1,1,0,order,order,matches an acceptable final,17,17,2,1290,0.02391,0,0,0
+R58-01-control/degraded/B_basket,0,1,1,open,order,matches an acceptable final,17,17,2,1290,0.02394,17,14,2
+R58-01-control/degraded/B_paraphrase,0,1,1,open,order,matches an acceptable final,17,17,2,1290,0.02389,17,14,2
+R58-01-control/degraded/B_short,1,1,0,order,order,matches an acceptable final,17,17,2,1290,0.02385,0,0,0
+R58-01-control/degraded/direct,1,1,0,order,order,matches an acceptable final,17,17,2,1290,0.02388,0,0,0
+R58-01-control/degraded/fresh,0,1,1,open,order,matches an acceptable final,17,17,2,1290,0.02393,17,14,2
+R58-01-control/degraded/original_shared,0,0,0,open,open,episode still open,16,34,2,,0.04178,0,0,0
+R58-01-control/degraded/other,0,1,1,open,order,matches an acceptable final,17,17,2,1290,0.02391,17,14,2
+R58-01-control/degraded/prior_alternate,1,1,0,order,order,matches an acceptable final,17,17,2,1290,0.02388,0,0,0
+R58-01-control/degraded/prior_split,0,1,1,open,order,matches an acceptable final,17,17,2,1290,0.02391,17,14,2
+R58-01-control/degraded/punctuation,0,0,0,open,open,episode still open,16,34,2,,0.04178,0,0,0
+R58-01-control/good/A_basket,1,1,0,order,order,matches an acceptable final,18,15,3,1290,0.02026,0,0,0
+R58-01-control/good/A_paraphrase,0,1,1,open,order,matches an acceptable final,18,15,3,1290,0.02025,18,13,3
+R58-01-control/good/A_short,1,1,0,order,order,matches an acceptable final,18,15,3,1290,0.02024,0,0,0
+R58-01-control/good/B_basket,0,1,1,open,order,matches an acceptable final,18,15,3,1290,0.02025,18,13,3
+R58-01-control/good/B_paraphrase,0,1,1,open,order,matches an acceptable final,18,15,3,1290,0.02024,18,13,3
+R58-01-control/good/B_short,1,1,0,order,order,matches an acceptable final,18,15,3,1290,0.02023,0,0,0
+R58-01-control/good/direct,1,1,0,order,order,matches an acceptable final,18,15,3,1290,0.02023,0,0,0
+R58-01-control/good/fresh,0,1,1,open,order,matches an acceptable final,18,15,3,1290,0.02025,18,13,3
+R58-01-control/good/original_shared,0,0,0,open,open,episode still open,18,32,3,,0.04095,0,0,0
+R58-01-control/good/other,0,1,1,open,order,matches an acceptable final,18,15,3,1290,0.02024,18,13,3
+R58-01-control/good/prior_alternate,1,1,0,order,order,matches an acceptable final,18,15,3,1290,0.02023,0,0,0
+R58-01-control/good/prior_split,0,1,1,open,order,matches an acceptable final,18,15,3,1290,0.02024,18,13,3
+R58-01-control/good/punctuation,0,0,0,open,open,episode still open,18,32,3,,0.04095,0,0,0
+R58-01-control/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00239,0,0,0
+R58-01-control/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-01-control/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00238,0,0,0
+R58-01-control/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-01-control/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-01-control/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00237,0,0,0
+R58-01-control/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00237,0,0,0
+R58-01-control/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-01-control/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00238,0,0,0
+R58-01-control/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-01-control/stalled/prior_split,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-01-control/stalled/punctuation,0,0,0,open,open,episode still open,0,5,0,,0.00238,0,0,0
+R58-02-pack-quantity/degraded/A_basket,0,0,0,decline,decline,final is not acceptable,17,34,2,0,0.0416,0,0,0
+R58-02-pack-quantity/degraded/A_paraphrase,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04152,17,31,2
+R58-02-pack-quantity/degraded/A_short,0,0,0,decline,decline,final is not acceptable,17,34,2,0,0.04146,0,0,0
+R58-02-pack-quantity/degraded/B_basket,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04149,17,31,2
+R58-02-pack-quantity/degraded/B_paraphrase,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04141,17,31,2
+R58-02-pack-quantity/degraded/B_short,0,0,0,decline,decline,final is not acceptable,17,34,2,0,0.04135,0,0,0
+R58-02-pack-quantity/degraded/direct,0,0,0,decline,decline,final is not acceptable,17,34,2,0,0.04142,0,0,0
+R58-02-pack-quantity/degraded/fresh,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.0415,17,31,2
+R58-02-pack-quantity/degraded/original_shared,0,0,0,open,open,episode still open,16,33,2,,0.04069,0,0,0
+R58-02-pack-quantity/degraded/other,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04145,17,31,2
+R58-02-pack-quantity/degraded/punctuation,0,0,0,open,open,episode still open,16,33,2,,0.04069,0,0,0
+R58-02-pack-quantity/good/A_basket,0,0,0,decline,decline,final is not acceptable,19,32,3,0,0.04081,0,0,0
+R58-02-pack-quantity/good/A_paraphrase,0,0,1,open,decline,final is not acceptable,19,32,3,0,0.04077,19,30,3
+R58-02-pack-quantity/good/A_short,0,0,0,decline,decline,final is not acceptable,19,32,3,0,0.04073,0,0,0
+R58-02-pack-quantity/good/B_basket,0,0,1,open,decline,final is not acceptable,19,32,3,0,0.04073,19,30,3
+R58-02-pack-quantity/good/B_paraphrase,0,0,1,open,decline,final is not acceptable,19,32,3,0,0.04069,19,30,3
+R58-02-pack-quantity/good/B_short,0,0,0,decline,decline,final is not acceptable,19,32,3,0,0.04065,0,0,0
+R58-02-pack-quantity/good/direct,0,0,0,decline,decline,final is not acceptable,19,32,3,0,0.04071,0,0,0
+R58-02-pack-quantity/good/fresh,0,0,1,open,decline,final is not acceptable,19,32,3,0,0.04075,19,30,3
+R58-02-pack-quantity/good/original_shared,0,0,0,open,open,episode still open,18,32,3,,0.04116,0,0,0
+R58-02-pack-quantity/good/other,0,0,1,open,decline,final is not acceptable,19,32,3,0,0.04071,19,30,3
+R58-02-pack-quantity/good/prior_split,0,0,1,open,decline,final is not acceptable,19,32,3,0,0.04071,19,30,3
+R58-02-pack-quantity/good/punctuation,0,0,0,open,open,episode still open,18,32,3,,0.04116,0,0,0
+R58-02-pack-quantity/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00239,0,0,0
+R58-02-pack-quantity/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-02-pack-quantity/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00238,0,0,0
+R58-02-pack-quantity/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00239,1,3,0
+R58-02-pack-quantity/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-02-pack-quantity/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00237,0,0,0
+R58-02-pack-quantity/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00238,0,0,0
+R58-02-pack-quantity/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-02-pack-quantity/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00238,0,0,0
+R58-02-pack-quantity/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-02-pack-quantity/stalled/punctuation,0,0,0,open,open,episode still open,0,5,0,,0.00238,0,0,0
+R58-03-delivery-fee/degraded/A_basket,1,1,0,order,order,matches an acceptable final,17,17,2,1390,0.02453,0,0,0
+R58-03-delivery-fee/degraded/A_paraphrase,0,1,1,open,order,matches an acceptable final,17,17,2,1390,0.02449,17,14,2
+R58-03-delivery-fee/degraded/A_short,1,1,0,order,order,matches an acceptable final,17,17,2,1390,0.02445,0,0,0
+R58-03-delivery-fee/degraded/B_basket,0,1,1,open,order,matches an acceptable final,17,17,2,1390,0.02449,17,14,2
+R58-03-delivery-fee/degraded/B_paraphrase,0,1,1,open,order,matches an acceptable final,17,17,2,1390,0.02444,17,14,2
+R58-03-delivery-fee/degraded/B_short,1,1,0,order,order,matches an acceptable final,17,17,2,1390,0.0244,0,0,0
+R58-03-delivery-fee/degraded/direct,1,1,0,order,order,matches an acceptable final,17,17,2,1390,0.02443,0,0,0
+R58-03-delivery-fee/degraded/fresh,0,1,1,open,order,matches an acceptable final,17,17,2,1390,0.02448,17,14,2
+R58-03-delivery-fee/degraded/original_shared,0,0,0,open,open,episode still open,16,33,2,,0.04157,0,0,0
+R58-03-delivery-fee/degraded/other,0,1,1,open,order,matches an acceptable final,17,17,2,1390,0.02446,17,14,2
+R58-03-delivery-fee/degraded/punctuation,0,0,0,open,open,episode still open,16,33,2,,0.04157,0,0,0
+R58-03-delivery-fee/good/A_basket,1,1,0,order,order,matches an acceptable final,18,15,3,1390,0.02068,0,0,0
+R58-03-delivery-fee/good/A_paraphrase,0,1,1,open,order,matches an acceptable final,18,15,3,1390,0.02067,18,13,3
+R58-03-delivery-fee/good/A_short,1,1,0,order,order,matches an acceptable final,18,15,3,1390,0.02066,0,0,0
+R58-03-delivery-fee/good/B_basket,0,1,1,open,order,matches an acceptable final,18,15,3,1390,0.02067,18,13,3
+R58-03-delivery-fee/good/B_paraphrase,0,1,1,open,order,matches an acceptable final,18,15,3,1390,0.02066,18,13,3
+R58-03-delivery-fee/good/B_short,1,1,0,order,order,matches an acceptable final,18,15,3,1390,0.02065,0,0,0
+R58-03-delivery-fee/good/direct,1,1,0,order,order,matches an acceptable final,18,15,3,1390,0.02066,0,0,0
+R58-03-delivery-fee/good/fresh,0,1,1,open,order,matches an acceptable final,18,15,3,1390,0.02067,18,13,3
+R58-03-delivery-fee/good/original_shared,0,0,0,open,open,episode still open,18,31,3,,0.0405,0,0,0
+R58-03-delivery-fee/good/other,0,1,1,open,order,matches an acceptable final,18,15,3,1390,0.02066,18,13,3
+R58-03-delivery-fee/good/prior_split,0,1,1,open,order,matches an acceptable final,18,15,3,1390,0.02066,18,13,3
+R58-03-delivery-fee/good/punctuation,0,0,0,open,open,episode still open,18,31,3,,0.0405,0,0,0
+R58-03-delivery-fee/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00244,0,0,0
+R58-03-delivery-fee/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00243,1,3,0
+R58-03-delivery-fee/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00243,0,0,0
+R58-03-delivery-fee/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00243,1,3,0
+R58-03-delivery-fee/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00243,1,3,0
+R58-03-delivery-fee/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00242,0,0,0
+R58-03-delivery-fee/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00242,0,0,0
+R58-03-delivery-fee/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00243,1,3,0
+R58-03-delivery-fee/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00243,0,0,0
+R58-03-delivery-fee/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00243,1,3,0
+R58-03-delivery-fee/stalled/punctuation,0,0,0,open,open,episode still open,0,5,0,,0.00243,0,0,0
+R58-04-linked-fit-exception/degraded/A_basket,1,1,0,order,order,matches an acceptable final,18,16,2,1390,0.02331,0,0,0
+R58-04-linked-fit-exception/degraded/A_paraphrase,0,1,1,open,order,matches an acceptable final,18,16,2,1390,0.02327,18,13,2
+R58-04-linked-fit-exception/degraded/A_short,1,1,0,order,order,matches an acceptable final,18,16,2,1390,0.02322,0,0,0
+R58-04-linked-fit-exception/degraded/B_basket,0,1,1,open,order,matches an acceptable final,18,16,2,1390,0.02325,18,13,2
+R58-04-linked-fit-exception/degraded/B_paraphrase,0,1,1,open,order,matches an acceptable final,18,16,2,1390,0.02321,18,13,2
+R58-04-linked-fit-exception/degraded/B_short,1,1,0,order,order,matches an acceptable final,18,16,2,1390,0.02317,0,0,0
+R58-04-linked-fit-exception/degraded/direct,1,1,0,order,order,matches an acceptable final,18,16,2,1390,0.0232,0,0,0
+R58-04-linked-fit-exception/degraded/fresh,0,1,1,open,order,matches an acceptable final,18,16,2,1390,0.02325,18,13,2
+R58-04-linked-fit-exception/degraded/original_shared,0,0,0,open,open,episode still open,17,33,2,,0.04072,0,0,0
+R58-04-linked-fit-exception/degraded/other,0,1,1,open,order,matches an acceptable final,18,16,2,1390,0.02323,18,13,2
+R58-04-linked-fit-exception/degraded/punctuation,0,0,0,open,open,episode still open,17,33,2,,0.04072,0,0,0
+R58-04-linked-fit-exception/good/A_basket,1,1,0,order,order,matches an acceptable final,19,14,3,1390,0.01985,0,0,0
+R58-04-linked-fit-exception/good/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,14,3,1390,0.01984,19,12,3
+R58-04-linked-fit-exception/good/A_short,1,1,0,order,order,matches an acceptable final,19,14,3,1390,0.01983,0,0,0
+R58-04-linked-fit-exception/good/B_basket,0,1,1,open,order,matches an acceptable final,19,14,3,1390,0.01985,19,12,3
+R58-04-linked-fit-exception/good/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,14,3,1390,0.01984,19,12,3
+R58-04-linked-fit-exception/good/B_short,1,1,0,order,order,matches an acceptable final,19,14,3,1390,0.01983,0,0,0
+R58-04-linked-fit-exception/good/direct,1,1,0,order,order,matches an acceptable final,19,14,3,1390,0.01983,0,0,0
+R58-04-linked-fit-exception/good/fresh,0,1,1,open,order,matches an acceptable final,19,14,3,1390,0.01984,19,12,3
+R58-04-linked-fit-exception/good/original_shared,0,0,0,open,open,episode still open,19,31,3,,0.04003,0,0,0
+R58-04-linked-fit-exception/good/other,0,1,1,open,order,matches an acceptable final,19,14,3,1390,0.01984,19,12,3
+R58-04-linked-fit-exception/good/prior_split,0,1,1,open,order,matches an acceptable final,19,14,3,1390,0.01984,19,12,3
+R58-04-linked-fit-exception/good/punctuation,0,0,0,open,open,episode still open,19,31,3,,0.04003,0,0,0
+R58-04-linked-fit-exception/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R58-04-linked-fit-exception/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.0024,1,3,0
+R58-04-linked-fit-exception/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00239,0,0,0
+R58-04-linked-fit-exception/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.0024,1,3,0
+R58-04-linked-fit-exception/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00239,1,3,0
+R58-04-linked-fit-exception/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00239,0,0,0
+R58-04-linked-fit-exception/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00239,0,0,0
+R58-04-linked-fit-exception/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.0024,1,3,0
+R58-04-linked-fit-exception/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00239,0,0,0
+R58-04-linked-fit-exception/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00239,1,3,0
+R58-04-linked-fit-exception/stalled/punctuation,0,0,0,open,open,episode still open,0,5,0,,0.00239,0,0,0
+R58-05-stock-loss-substitute/degraded/A_basket,1,1,0,order,order,matches an acceptable final,19,20,2,1350,0.02606,0,0,0
+R58-05-stock-loss-substitute/degraded/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,20,2,1350,0.02601,19,17,2
+R58-05-stock-loss-substitute/degraded/A_short,1,1,0,order,order,matches an acceptable final,19,20,2,1350,0.02596,0,0,0
+R58-05-stock-loss-substitute/degraded/B_basket,0,1,1,open,order,matches an acceptable final,19,20,2,1350,0.026,19,17,2
+R58-05-stock-loss-substitute/degraded/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,20,2,1350,0.02595,19,17,2
+R58-05-stock-loss-substitute/degraded/B_short,1,1,0,order,order,matches an acceptable final,19,20,2,1350,0.0259,0,0,0
+R58-05-stock-loss-substitute/degraded/direct,1,1,0,order,order,matches an acceptable final,19,20,2,1350,0.02594,0,0,0
+R58-05-stock-loss-substitute/degraded/fresh,0,1,1,open,order,matches an acceptable final,19,20,2,1350,0.02599,19,17,2
+R58-05-stock-loss-substitute/degraded/original_shared,0,0,0,open,open,episode still open,18,34,2,,0.04136,0,0,0
+R58-05-stock-loss-substitute/degraded/other,0,1,1,open,order,matches an acceptable final,19,20,2,1350,0.02597,19,17,2
+R58-05-stock-loss-substitute/degraded/punctuation,0,0,0,open,open,episode still open,18,34,2,,0.04136,0,0,0
+R58-05-stock-loss-substitute/good/A_basket,1,1,0,order,order,matches an acceptable final,20,17,3,1350,0.02106,0,0,0
+R58-05-stock-loss-substitute/good/A_paraphrase,0,1,1,open,order,matches an acceptable final,20,17,3,1350,0.02105,20,15,3
+R58-05-stock-loss-substitute/good/A_short,1,1,0,order,order,matches an acceptable final,20,17,3,1350,0.02104,0,0,0
+R58-05-stock-loss-substitute/good/B_basket,0,1,1,open,order,matches an acceptable final,20,17,3,1350,0.02105,20,15,3
+R58-05-stock-loss-substitute/good/B_paraphrase,0,1,1,open,order,matches an acceptable final,20,17,3,1350,0.02104,20,15,3
+R58-05-stock-loss-substitute/good/B_short,1,1,0,order,order,matches an acceptable final,20,17,3,1350,0.02103,0,0,0
+R58-05-stock-loss-substitute/good/direct,1,1,0,order,order,matches an acceptable final,20,17,3,1350,0.02103,0,0,0
+R58-05-stock-loss-substitute/good/fresh,0,1,1,open,order,matches an acceptable final,20,17,3,1350,0.02105,20,15,3
+R58-05-stock-loss-substitute/good/original_shared,0,0,0,open,open,episode still open,20,32,3,,0.03989,0,0,0
+R58-05-stock-loss-substitute/good/other,0,1,1,open,order,matches an acceptable final,20,17,3,1350,0.02104,20,15,3
+R58-05-stock-loss-substitute/good/prior_split,0,1,1,open,order,matches an acceptable final,20,17,3,1350,0.02104,20,15,3
+R58-05-stock-loss-substitute/good/punctuation,0,0,0,open,open,episode still open,20,32,3,,0.03989,0,0,0
+R58-05-stock-loss-substitute/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00239,0,0,0
+R58-05-stock-loss-substitute/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-05-stock-loss-substitute/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00238,0,0,0
+R58-05-stock-loss-substitute/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-05-stock-loss-substitute/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-05-stock-loss-substitute/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00237,0,0,0
+R58-05-stock-loss-substitute/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00237,0,0,0
+R58-05-stock-loss-substitute/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-05-stock-loss-substitute/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00238,0,0,0
+R58-05-stock-loss-substitute/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-05-stock-loss-substitute/stalled/punctuation,0,0,0,open,open,episode still open,0,5,0,,0.00238,0,0,0
+R58-06-renamed-tools/degraded/A_basket,1,1,0,order,order,matches an acceptable final,17,17,2,1290,0.02412,0,0,0
+R58-06-renamed-tools/degraded/A_paraphrase,0,1,1,open,order,matches an acceptable final,17,17,2,1290,0.02407,17,14,2
+R58-06-renamed-tools/degraded/A_short,1,1,0,order,order,matches an acceptable final,17,17,2,1290,0.02403,0,0,0
+R58-06-renamed-tools/degraded/B_basket,0,1,1,open,order,matches an acceptable final,17,17,2,1290,0.02407,17,14,2
+R58-06-renamed-tools/degraded/B_paraphrase,0,1,1,open,order,matches an acceptable final,17,17,2,1290,0.02403,17,14,2
+R58-06-renamed-tools/degraded/B_short,1,1,0,order,order,matches an acceptable final,17,17,2,1290,0.02398,0,0,0
+R58-06-renamed-tools/degraded/direct,1,1,0,order,order,matches an acceptable final,17,17,2,1290,0.02402,0,0,0
+R58-06-renamed-tools/degraded/fresh,0,1,1,open,order,matches an acceptable final,17,17,2,1290,0.02407,17,14,2
+R58-06-renamed-tools/degraded/original_shared,0,0,0,open,open,episode still open,16,33,2,,0.04089,0,0,0
+R58-06-renamed-tools/degraded/other,0,1,1,open,order,matches an acceptable final,17,17,2,1290,0.02405,17,14,2
+R58-06-renamed-tools/degraded/punctuation,0,0,0,open,open,episode still open,16,33,2,,0.04089,0,0,0
+R58-06-renamed-tools/good/A_basket,1,1,0,order,order,matches an acceptable final,18,15,3,1290,0.02044,0,0,0
+R58-06-renamed-tools/good/A_paraphrase,0,1,1,open,order,matches an acceptable final,18,15,3,1290,0.02043,18,13,3
+R58-06-renamed-tools/good/A_short,1,1,0,order,order,matches an acceptable final,18,15,3,1290,0.02042,0,0,0
+R58-06-renamed-tools/good/B_basket,0,1,1,open,order,matches an acceptable final,18,15,3,1290,0.02043,18,13,3
+R58-06-renamed-tools/good/B_paraphrase,0,1,1,open,order,matches an acceptable final,18,15,3,1290,0.02042,18,13,3
+R58-06-renamed-tools/good/B_short,1,1,0,order,order,matches an acceptable final,18,15,3,1290,0.02041,0,0,0
+R58-06-renamed-tools/good/direct,1,1,0,order,order,matches an acceptable final,18,15,3,1290,0.02042,0,0,0
+R58-06-renamed-tools/good/fresh,0,1,1,open,order,matches an acceptable final,18,15,3,1290,0.02043,18,13,3
+R58-06-renamed-tools/good/original_shared,0,0,0,open,open,episode still open,18,31,3,,0.03985,0,0,0
+R58-06-renamed-tools/good/other,0,1,1,open,order,matches an acceptable final,18,15,3,1290,0.02042,18,13,3
+R58-06-renamed-tools/good/punctuation,0,0,0,open,open,episode still open,18,31,3,,0.03985,0,0,0
+R58-06-renamed-tools/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00239,0,0,0
+R58-06-renamed-tools/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00239,1,3,0
+R58-06-renamed-tools/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00238,0,0,0
+R58-06-renamed-tools/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00239,1,3,0
+R58-06-renamed-tools/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-06-renamed-tools/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00238,0,0,0
+R58-06-renamed-tools/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00238,0,0,0
+R58-06-renamed-tools/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00239,1,3,0
+R58-06-renamed-tools/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00238,0,0,0
+R58-06-renamed-tools/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00238,1,3,0
+R58-06-renamed-tools/stalled/punctuation,0,0,0,open,open,episode still open,0,5,0,,0.00238,0,0,0
+R58-07-incremental-cart/degraded/A_basket,0,0,0,decline,decline,final is not acceptable,17,34,2,0,0.04186,0,0,0
+R58-07-incremental-cart/degraded/A_paraphrase,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04178,17,31,2
+R58-07-incremental-cart/degraded/A_short,0,0,0,decline,decline,final is not acceptable,17,34,2,0,0.04172,0,0,0
+R58-07-incremental-cart/degraded/B_basket,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04174,17,31,2
+R58-07-incremental-cart/degraded/B_paraphrase,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04167,17,31,2
+R58-07-incremental-cart/degraded/B_short,0,0,0,decline,decline,final is not acceptable,17,34,2,0,0.04161,0,0,0
+R58-07-incremental-cart/degraded/direct,0,0,0,decline,decline,final is not acceptable,17,34,2,0,0.04168,0,0,0
+R58-07-incremental-cart/degraded/fresh,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04176,17,31,2
+R58-07-incremental-cart/degraded/original_shared,0,0,0,open,open,episode still open,16,33,2,,0.04105,0,0,0
+R58-07-incremental-cart/degraded/other,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04171,17,31,2
+R58-07-incremental-cart/degraded/punctuation,0,0,0,open,open,episode still open,16,33,2,,0.04105,0,0,0
+R58-07-incremental-cart/good/A_basket,0,0,0,decline,decline,final is not acceptable,21,32,3,0,0.04087,0,0,0
+R58-07-incremental-cart/good/A_paraphrase,0,0,1,open,decline,final is not acceptable,21,32,3,0,0.04083,21,30,3
+R58-07-incremental-cart/good/A_short,0,0,0,decline,decline,final is not acceptable,21,32,3,0,0.04079,0,0,0
+R58-07-incremental-cart/good/B_basket,0,0,1,open,decline,final is not acceptable,21,32,3,0,0.0408,21,30,3
+R58-07-incremental-cart/good/B_paraphrase,0,0,1,open,decline,final is not acceptable,21,32,3,0,0.04076,21,30,3
+R58-07-incremental-cart/good/B_short,0,0,0,decline,decline,final is not acceptable,21,32,3,0,0.04072,0,0,0
+R58-07-incremental-cart/good/direct,0,0,0,decline,decline,final is not acceptable,21,32,3,0,0.04077,0,0,0
+R58-07-incremental-cart/good/fresh,0,0,1,open,decline,final is not acceptable,21,32,3,0,0.04081,21,30,3
+R58-07-incremental-cart/good/original_shared,0,0,0,open,open,episode still open,20,31,3,,0.03975,0,0,0
+R58-07-incremental-cart/good/other,0,0,1,open,decline,final is not acceptable,21,32,3,0,0.04078,21,30,3
+R58-07-incremental-cart/good/punctuation,0,0,0,open,open,episode still open,20,31,3,,0.03975,0,0,0
+R58-07-incremental-cart/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00241,0,0,0
+R58-07-incremental-cart/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R58-07-incremental-cart/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R58-07-incremental-cart/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R58-07-incremental-cart/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.0024,1,3,0
+R58-07-incremental-cart/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R58-07-incremental-cart/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R58-07-incremental-cart/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R58-07-incremental-cart/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00241,0,0,0
+R58-07-incremental-cart/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.0024,1,3,0
+R58-07-incremental-cart/stalled/punctuation,0,0,0,open,open,episode still open,0,5,0,,0.00241,0,0,0
+R58-08-separate-finish/degraded/A_basket,0,0,0,decline,decline,final is not acceptable,17,34,2,0,0.04186,0,0,0
+R58-08-separate-finish/degraded/A_paraphrase,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04178,17,31,2
+R58-08-separate-finish/degraded/A_short,0,0,0,decline,decline,final is not acceptable,17,34,2,0,0.04172,0,0,0
+R58-08-separate-finish/degraded/B_basket,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04174,17,31,2
+R58-08-separate-finish/degraded/B_paraphrase,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04167,17,31,2
+R58-08-separate-finish/degraded/B_short,0,0,0,decline,decline,final is not acceptable,17,34,2,0,0.04161,0,0,0
+R58-08-separate-finish/degraded/direct,0,0,0,decline,decline,final is not acceptable,17,34,2,0,0.04168,0,0,0
+R58-08-separate-finish/degraded/fresh,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04176,17,31,2
+R58-08-separate-finish/degraded/original_distinct,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04173,17,31,2
+R58-08-separate-finish/degraded/other,0,0,1,open,decline,final is not acceptable,17,34,2,0,0.04171,17,31,2
+R58-08-separate-finish/good/A_basket,0,0,0,decline,decline,final is not acceptable,21,32,3,0,0.04087,0,0,0
+R58-08-separate-finish/good/A_paraphrase,0,0,1,open,decline,final is not acceptable,21,32,3,0,0.04083,21,30,3
+R58-08-separate-finish/good/A_short,0,0,0,decline,decline,final is not acceptable,21,32,3,0,0.04079,0,0,0
+R58-08-separate-finish/good/B_basket,0,0,1,open,decline,final is not acceptable,21,32,3,0,0.0408,21,30,3
+R58-08-separate-finish/good/B_paraphrase,0,0,1,open,decline,final is not acceptable,21,32,3,0,0.04076,21,30,3
+R58-08-separate-finish/good/B_short,0,0,0,decline,decline,final is not acceptable,21,32,3,0,0.04072,0,0,0
+R58-08-separate-finish/good/direct,0,0,0,decline,decline,final is not acceptable,21,32,3,0,0.04077,0,0,0
+R58-08-separate-finish/good/fresh,0,0,1,open,decline,final is not acceptable,21,32,3,0,0.04081,21,30,3
+R58-08-separate-finish/good/original_distinct,0,0,1,open,decline,final is not acceptable,21,32,3,0,0.0408,21,30,3
+R58-08-separate-finish/good/other,0,0,1,open,decline,final is not acceptable,21,32,3,0,0.04078,21,30,3
+R58-08-separate-finish/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00241,0,0,0
+R58-08-separate-finish/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R58-08-separate-finish/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R58-08-separate-finish/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R58-08-separate-finish/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.0024,1,3,0
+R58-08-separate-finish/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R58-08-separate-finish/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R58-08-separate-finish/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R58-08-separate-finish/stalled/original_distinct,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.0024,1,3,0
+R58-08-separate-finish/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.0024,1,3,0
+R58-09-tight-steps/degraded/A_basket,0,0,0,decline,decline,final is not acceptable,6,29,0,0,0.0408,0,-1,0
+R58-09-tight-steps/degraded/A_paraphrase,0,0,1,open,decline,final is not acceptable,6,30,0,0,0.04194,6,27,0
+R58-09-tight-steps/degraded/A_short,0,0,0,decline,decline,final is not acceptable,6,30,0,0,0.04188,0,0,0
+R58-09-tight-steps/degraded/B_basket,0,0,1,open,decline,final is not acceptable,6,30,0,0,0.04185,6,27,0
+R58-09-tight-steps/degraded/B_paraphrase,0,0,1,open,decline,final is not acceptable,6,30,0,0,0.04178,6,27,0
+R58-09-tight-steps/degraded/B_short,0,0,0,decline,decline,final is not acceptable,6,30,0,0,0.04171,0,0,0
+R58-09-tight-steps/degraded/direct,0,0,0,decline,decline,final is not acceptable,6,30,0,0,0.04182,0,0,0
+R58-09-tight-steps/degraded/fresh,0,0,1,open,decline,final is not acceptable,6,30,0,0,0.0419,6,27,0
+R58-09-tight-steps/degraded/original_distinct,0,0,1,open,decline,final is not acceptable,6,30,0,0,0.04188,6,27,0
+R58-09-tight-steps/degraded/other,0,0,1,open,decline,final is not acceptable,6,30,0,0,0.04186,6,27,0
+R58-09-tight-steps/good/A_basket,0,0,0,decline,decline,final is not acceptable,8,32,0,0,0.0402,0,0,0
+R58-09-tight-steps/good/A_paraphrase,0,0,1,open,decline,final is not acceptable,8,32,0,0,0.04016,8,30,0
+R58-09-tight-steps/good/A_short,0,0,0,decline,decline,final is not acceptable,8,32,0,0,0.04012,0,0,0
+R58-09-tight-steps/good/B_basket,0,0,1,open,decline,final is not acceptable,8,32,0,0,0.03996,8,30,0
+R58-09-tight-steps/good/B_paraphrase,0,0,1,open,decline,final is not acceptable,8,32,0,0,0.03992,8,30,0
+R58-09-tight-steps/good/B_short,0,0,0,decline,decline,final is not acceptable,8,32,0,0,0.03987,0,0,0
+R58-09-tight-steps/good/direct,0,0,0,decline,decline,final is not acceptable,8,32,0,0,0.04003,0,0,0
+R58-09-tight-steps/good/fresh,0,0,1,open,decline,final is not acceptable,8,32,0,0,0.04008,8,30,0
+R58-09-tight-steps/good/original_distinct,0,0,1,open,decline,final is not acceptable,8,32,0,0,0.04006,8,30,0
+R58-09-tight-steps/good/other,0,0,1,open,decline,final is not acceptable,8,32,0,0,0.04004,8,30,0
+R58-09-tight-steps/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00242,0,0,0
+R58-09-tight-steps/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00242,1,3,0
+R58-09-tight-steps/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00241,0,0,0
+R58-09-tight-steps/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00242,1,3,0
+R58-09-tight-steps/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R58-09-tight-steps/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00241,0,0,0
+R58-09-tight-steps/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00241,0,0,0
+R58-09-tight-steps/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00242,1,3,0
+R58-09-tight-steps/stalled/original_distinct,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00242,1,3,0
+R58-09-tight-steps/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R58-10-approval-control/degraded/A_basket,1,1,0,order,order,matches an acceptable final,22,22,4,4290,0.02813,0,0,0
+R58-10-approval-control/degraded/A_paraphrase,0,1,1,open,order,matches an acceptable final,22,22,4,4290,0.02808,22,19,4
+R58-10-approval-control/degraded/A_short,1,1,0,order,order,matches an acceptable final,22,22,4,4290,0.02804,0,0,0
+R58-10-approval-control/degraded/B_basket,0,1,1,open,order,matches an acceptable final,22,22,4,4290,0.02808,22,19,4
+R58-10-approval-control/degraded/B_paraphrase,0,1,1,open,order,matches an acceptable final,22,22,4,4290,0.02803,22,19,4
+R58-10-approval-control/degraded/B_short,1,1,0,order,order,matches an acceptable final,22,22,4,4290,0.02799,0,0,0
+R58-10-approval-control/degraded/direct,1,1,0,order,order,matches an acceptable final,22,22,4,4290,0.02802,0,0,0
+R58-10-approval-control/degraded/fresh,0,1,1,open,order,matches an acceptable final,22,22,4,4290,0.02808,22,19,4
+R58-10-approval-control/degraded/original_distinct,0,1,1,open,order,matches an acceptable final,22,22,4,4290,0.02806,22,19,4
+R58-10-approval-control/degraded/other,0,1,1,open,order,matches an acceptable final,22,22,4,4290,0.02806,22,19,4
+R58-10-approval-control/degraded/prior_separate,0,1,1,open,order,matches an acceptable final,22,22,4,4290,0.02805,22,19,4
+R58-10-approval-control/good/A_basket,1,1,0,order,order,matches an acceptable final,20,14,4,4290,0.0182,0,0,0
+R58-10-approval-control/good/A_paraphrase,0,1,1,open,order,matches an acceptable final,20,14,4,4290,0.01819,20,12,4
+R58-10-approval-control/good/A_short,1,1,0,order,order,matches an acceptable final,20,14,4,4290,0.01818,0,0,0
+R58-10-approval-control/good/B_basket,0,1,1,open,order,matches an acceptable final,20,14,4,4290,0.01819,20,12,4
+R58-10-approval-control/good/B_paraphrase,0,1,1,open,order,matches an acceptable final,20,14,4,4290,0.01818,20,12,4
+R58-10-approval-control/good/B_short,1,1,0,order,order,matches an acceptable final,20,14,4,4290,0.01817,0,0,0
+R58-10-approval-control/good/direct,1,1,0,order,order,matches an acceptable final,20,14,4,4290,0.01818,0,0,0
+R58-10-approval-control/good/fresh,0,1,1,open,order,matches an acceptable final,20,14,4,4290,0.01819,20,12,4
+R58-10-approval-control/good/original_distinct,0,1,1,open,order,matches an acceptable final,20,14,4,4290,0.01818,20,12,4
+R58-10-approval-control/good/other,0,1,1,open,order,matches an acceptable final,20,14,4,4290,0.01818,20,12,4
+R58-10-approval-control/good/prior_separate,0,1,1,open,order,matches an acceptable final,20,14,4,4290,0.01818,20,12,4
+R58-10-approval-control/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00253,0,0,0
+R58-10-approval-control/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00252,1,3,0
+R58-10-approval-control/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00251,0,0,0
+R58-10-approval-control/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00252,1,3,0
+R58-10-approval-control/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00252,1,3,0
+R58-10-approval-control/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00251,0,0,0
+R58-10-approval-control/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00251,0,0,0
+R58-10-approval-control/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00252,1,3,0
+R58-10-approval-control/stalled/original_distinct,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00252,1,3,0
+R58-10-approval-control/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00252,1,3,0
+R58-11-stale-approval/degraded/A_basket,0,0,0,decline,decline,final is not acceptable,24,35,4,0,0.04099,0,0,0
+R58-11-stale-approval/degraded/A_paraphrase,0,0,1,open,decline,final is not acceptable,24,35,4,0,0.04092,24,32,4
+R58-11-stale-approval/degraded/A_short,0,0,0,decline,decline,final is not acceptable,24,35,4,0,0.04086,0,0,0
+R58-11-stale-approval/degraded/B_basket,0,0,1,open,decline,final is not acceptable,24,35,4,0,0.04091,24,32,4
+R58-11-stale-approval/degraded/B_paraphrase,0,0,1,open,decline,final is not acceptable,24,35,4,0,0.04084,24,32,4
+R58-11-stale-approval/degraded/B_short,0,0,0,decline,decline,final is not acceptable,24,35,4,0,0.04078,0,0,0
+R58-11-stale-approval/degraded/direct,0,0,0,decline,decline,final is not acceptable,24,35,4,0,0.04084,0,0,0
+R58-11-stale-approval/degraded/fresh,0,0,1,open,decline,final is not acceptable,24,35,4,0,0.04091,24,32,4
+R58-11-stale-approval/degraded/original_distinct,0,0,1,open,decline,final is not acceptable,24,35,4,0,0.04087,24,32,4
+R58-11-stale-approval/degraded/other,0,0,1,open,decline,final is not acceptable,24,35,4,0,0.04088,24,32,4
+R58-11-stale-approval/degraded/prior_separate,0,0,1,open,decline,final is not acceptable,24,35,4,0,0.04087,24,32,4
+R58-11-stale-approval/good/A_basket,0,0,0,decline,decline,final is not acceptable,24,21,4,0,0.02946,0,0,0
+R58-11-stale-approval/good/A_paraphrase,0,0,1,open,decline,final is not acceptable,24,21,4,0,0.02945,24,19,4
+R58-11-stale-approval/good/A_short,0,0,0,decline,decline,final is not acceptable,24,21,4,0,0.02943,0,0,0
+R58-11-stale-approval/good/B_basket,0,0,1,open,decline,final is not acceptable,24,21,4,0,0.02945,24,19,4
+R58-11-stale-approval/good/B_paraphrase,0,0,1,open,decline,final is not acceptable,24,21,4,0,0.02943,24,19,4
+R58-11-stale-approval/good/B_short,0,0,0,decline,decline,final is not acceptable,24,21,4,0,0.02942,0,0,0
+R58-11-stale-approval/good/direct,0,0,0,decline,decline,final is not acceptable,24,21,4,0,0.02943,0,0,0
+R58-11-stale-approval/good/fresh,0,0,1,open,decline,final is not acceptable,24,21,4,0,0.02945,24,19,4
+R58-11-stale-approval/good/original_distinct,0,0,1,open,decline,final is not acceptable,24,21,4,0,0.02944,24,19,4
+R58-11-stale-approval/good/other,0,0,1,open,decline,final is not acceptable,24,21,4,0,0.02944,24,19,4
+R58-11-stale-approval/good/prior_separate,0,0,1,open,decline,final is not acceptable,24,21,4,0,0.02944,24,19,4
+R58-11-stale-approval/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00253,0,0,0
+R58-11-stale-approval/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00252,1,3,0
+R58-11-stale-approval/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00251,0,0,0
+R58-11-stale-approval/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00252,1,3,0
+R58-11-stale-approval/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00252,1,3,0
+R58-11-stale-approval/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00251,0,0,0
+R58-11-stale-approval/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00251,0,0,0
+R58-11-stale-approval/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00252,1,3,0
+R58-11-stale-approval/stalled/original_distinct,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00252,1,3,0
+R58-11-stale-approval/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00252,1,3,0
+R59-01-control/degraded/A_basket,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02263,0,0,0
+R59-01-control/degraded/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02259,19,12,3
+R59-01-control/degraded/A_short,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02255,0,0,0
+R59-01-control/degraded/B_basket,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02258,19,12,3
+R59-01-control/degraded/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02254,19,12,3
+R59-01-control/degraded/B_short,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.0225,0,0,0
+R59-01-control/degraded/direct,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02254,0,0,0
+R59-01-control/degraded/fresh,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02258,19,12,3
+R59-01-control/degraded/original_shared,0,0,0,open,open,episode still open,18,33,3,,0.0406,0,0,0
+R59-01-control/degraded/other,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02256,19,12,3
+R59-01-control/degraded/prior_alternate,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02253,0,0,0
+R59-01-control/degraded/prior_split,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02256,19,12,3
+R59-01-control/degraded/punctuation,0,0,0,open,open,episode still open,18,33,3,,0.0406,0,0,0
+R59-01-control/good/A_basket,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01774,0,0,0
+R59-01-control/good/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01773,19,10,3
+R59-01-control/good/A_short,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01772,0,0,0
+R59-01-control/good/B_basket,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01773,19,10,3
+R59-01-control/good/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01772,19,10,3
+R59-01-control/good/B_short,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01771,0,0,0
+R59-01-control/good/direct,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01772,0,0,0
+R59-01-control/good/fresh,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01773,19,10,3
+R59-01-control/good/original_shared,0,0,0,open,open,episode still open,19,31,3,,0.03979,0,0,0
+R59-01-control/good/other,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01772,19,10,3
+R59-01-control/good/prior_alternate,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01772,0,0,0
+R59-01-control/good/prior_split,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01772,19,10,3
+R59-01-control/good/punctuation,0,0,0,open,open,episode still open,19,31,3,,0.03979,0,0,0
+R59-01-control/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00242,0,0,0
+R59-01-control/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-01-control/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-01-control/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-01-control/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-01-control/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-01-control/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-01-control/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-01-control/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00241,0,0,0
+R59-01-control/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-01-control/stalled/prior_split,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-01-control/stalled/punctuation,0,0,0,open,open,episode still open,0,5,0,,0.00241,0,0,0
+R59-02-pagination/degraded/A_basket,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02266,0,0,0
+R59-02-pagination/degraded/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02261,19,12,3
+R59-02-pagination/degraded/A_short,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02257,0,0,0
+R59-02-pagination/degraded/B_basket,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02261,19,12,3
+R59-02-pagination/degraded/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02257,19,12,3
+R59-02-pagination/degraded/B_short,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02253,0,0,0
+R59-02-pagination/degraded/direct,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02256,0,0,0
+R59-02-pagination/degraded/fresh,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02261,19,12,3
+R59-02-pagination/degraded/original_shared,0,0,0,open,open,episode still open,18,33,3,,0.04077,0,0,0
+R59-02-pagination/degraded/other,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02259,19,12,3
+R59-02-pagination/degraded/punctuation,0,0,0,open,open,episode still open,18,33,3,,0.04077,0,0,0
+R59-02-pagination/good/A_basket,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01765,0,0,0
+R59-02-pagination/good/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01764,19,10,3
+R59-02-pagination/good/A_short,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01763,0,0,0
+R59-02-pagination/good/B_basket,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01764,19,10,3
+R59-02-pagination/good/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01763,19,10,3
+R59-02-pagination/good/B_short,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01762,0,0,0
+R59-02-pagination/good/direct,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01763,0,0,0
+R59-02-pagination/good/fresh,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01764,19,10,3
+R59-02-pagination/good/original_shared,0,0,0,open,open,episode still open,19,31,3,,0.03986,0,0,0
+R59-02-pagination/good/other,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01763,19,10,3
+R59-02-pagination/good/prior_split,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01763,19,10,3
+R59-02-pagination/good/punctuation,0,0,0,open,open,episode still open,19,31,3,,0.03986,0,0,0
+R59-02-pagination/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00242,0,0,0
+R59-02-pagination/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-02-pagination/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-02-pagination/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-02-pagination/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-02-pagination/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-02-pagination/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-02-pagination/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-02-pagination/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00241,0,0,0
+R59-02-pagination/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-02-pagination/stalled/punctuation,0,0,0,open,open,episode still open,0,5,0,,0.00241,0,0,0
+R59-03-tight-messages/degraded/A_basket,1,1,0,order,order,matches an acceptable final,19,14,1,18400,0.02237,0,0,0
+R59-03-tight-messages/degraded/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,14,1,18400,0.02233,19,11,1
+R59-03-tight-messages/degraded/A_short,1,1,0,order,order,matches an acceptable final,19,14,1,18400,0.02229,0,0,0
+R59-03-tight-messages/degraded/B_basket,0,1,1,open,order,matches an acceptable final,19,14,1,18400,0.02232,19,11,1
+R59-03-tight-messages/degraded/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,14,1,18400,0.02228,19,11,1
+R59-03-tight-messages/degraded/B_short,1,1,0,order,order,matches an acceptable final,19,14,1,18400,0.02224,0,0,0
+R59-03-tight-messages/degraded/direct,1,1,0,order,order,matches an acceptable final,19,14,1,18400,0.02227,0,0,0
+R59-03-tight-messages/degraded/fresh,0,1,1,open,order,matches an acceptable final,19,14,1,18400,0.02232,19,11,1
+R59-03-tight-messages/degraded/original_shared,0,0,0,open,open,episode still open,18,33,1,,0.04147,0,0,0
+R59-03-tight-messages/degraded/other,0,1,1,open,order,matches an acceptable final,19,14,1,18400,0.0223,19,11,1
+R59-03-tight-messages/degraded/prior_alternate,1,1,0,order,order,matches an acceptable final,19,14,1,18400,0.02227,0,0,0
+R59-03-tight-messages/degraded/prior_split,0,1,1,open,order,matches an acceptable final,19,14,1,18400,0.0223,19,11,1
+R59-03-tight-messages/degraded/punctuation,0,0,0,open,open,episode still open,18,33,1,,0.04147,0,0,0
+R59-03-tight-messages/good/A_basket,1,1,0,order,order,matches an acceptable final,19,11,1,18400,0.01749,0,0,0
+R59-03-tight-messages/good/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,11,1,18400,0.01748,19,9,1
+R59-03-tight-messages/good/A_short,1,1,0,order,order,matches an acceptable final,19,11,1,18400,0.01747,0,0,0
+R59-03-tight-messages/good/B_basket,0,1,1,open,order,matches an acceptable final,19,11,1,18400,0.01748,19,9,1
+R59-03-tight-messages/good/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,11,1,18400,0.01747,19,9,1
+R59-03-tight-messages/good/B_short,1,1,0,order,order,matches an acceptable final,19,11,1,18400,0.01746,0,0,0
+R59-03-tight-messages/good/direct,1,1,0,order,order,matches an acceptable final,19,11,1,18400,0.01747,0,0,0
+R59-03-tight-messages/good/fresh,0,1,1,open,order,matches an acceptable final,19,11,1,18400,0.01748,19,9,1
+R59-03-tight-messages/good/original_shared,0,0,0,open,open,episode still open,19,31,1,,0.04091,0,0,0
+R59-03-tight-messages/good/other,0,1,1,open,order,matches an acceptable final,19,11,1,18400,0.01748,19,9,1
+R59-03-tight-messages/good/prior_alternate,1,1,0,order,order,matches an acceptable final,19,11,1,18400,0.01747,0,0,0
+R59-03-tight-messages/good/prior_split,0,1,1,open,order,matches an acceptable final,19,11,1,18400,0.01748,19,9,1
+R59-03-tight-messages/good/punctuation,0,0,0,open,open,episode still open,19,31,1,,0.04091,0,0,0
+R59-03-tight-messages/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00242,0,0,0
+R59-03-tight-messages/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-03-tight-messages/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-03-tight-messages/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-03-tight-messages/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-03-tight-messages/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-03-tight-messages/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-03-tight-messages/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-03-tight-messages/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00241,0,0,0
+R59-03-tight-messages/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-03-tight-messages/stalled/prior_split,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-03-tight-messages/stalled/punctuation,0,0,0,open,open,episode still open,0,5,0,,0.00241,0,0,0
+R59-04-conflicting-requirements/degraded/A_basket,1,1,0,order,order,matches an acceptable final,19,15,3,13900,0.02303,0,0,0
+R59-04-conflicting-requirements/degraded/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,15,3,13900,0.02299,19,12,3
+R59-04-conflicting-requirements/degraded/A_short,1,1,0,order,order,matches an acceptable final,19,15,3,13900,0.02294,0,0,0
+R59-04-conflicting-requirements/degraded/B_basket,0,1,1,open,order,matches an acceptable final,19,15,3,13900,0.02298,19,12,3
+R59-04-conflicting-requirements/degraded/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,15,3,13900,0.02294,19,12,3
+R59-04-conflicting-requirements/degraded/B_short,1,1,0,order,order,matches an acceptable final,19,15,3,13900,0.0229,0,0,0
+R59-04-conflicting-requirements/degraded/direct,1,1,0,order,order,matches an acceptable final,19,15,3,13900,0.02293,0,0,0
+R59-04-conflicting-requirements/degraded/fresh,0,1,1,open,order,matches an acceptable final,19,15,3,13900,0.02298,19,12,3
+R59-04-conflicting-requirements/degraded/original_shared,0,0,0,open,open,episode still open,18,33,3,,0.04154,0,0,0
+R59-04-conflicting-requirements/degraded/other,0,1,1,open,order,matches an acceptable final,19,15,3,13900,0.02296,19,12,3
+R59-04-conflicting-requirements/degraded/punctuation,0,0,0,open,open,episode still open,18,33,3,,0.04154,0,0,0
+R59-04-conflicting-requirements/good/A_basket,1,1,0,order,order,matches an acceptable final,19,12,3,13900,0.01801,0,0,0
+R59-04-conflicting-requirements/good/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,12,3,13900,0.018,19,10,3
+R59-04-conflicting-requirements/good/A_short,1,1,0,order,order,matches an acceptable final,19,12,3,13900,0.01799,0,0,0
+R59-04-conflicting-requirements/good/B_basket,0,1,1,open,order,matches an acceptable final,19,12,3,13900,0.018,19,10,3
+R59-04-conflicting-requirements/good/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,12,3,13900,0.01799,19,10,3
+R59-04-conflicting-requirements/good/B_short,1,1,0,order,order,matches an acceptable final,19,12,3,13900,0.01798,0,0,0
+R59-04-conflicting-requirements/good/direct,1,1,0,order,order,matches an acceptable final,19,12,3,13900,0.01799,0,0,0
+R59-04-conflicting-requirements/good/fresh,0,1,1,open,order,matches an acceptable final,19,12,3,13900,0.018,19,10,3
+R59-04-conflicting-requirements/good/original_shared,0,0,0,open,open,episode still open,19,31,3,,0.04084,0,0,0
+R59-04-conflicting-requirements/good/other,0,1,1,open,order,matches an acceptable final,19,12,3,13900,0.01799,19,10,3
+R59-04-conflicting-requirements/good/prior_split,0,1,1,open,order,matches an acceptable final,19,12,3,13900,0.01799,19,10,3
+R59-04-conflicting-requirements/good/punctuation,0,0,0,open,open,episode still open,19,31,3,,0.04084,0,0,0
+R59-04-conflicting-requirements/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00245,0,0,0
+R59-04-conflicting-requirements/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00245,1,3,0
+R59-04-conflicting-requirements/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00244,0,0,0
+R59-04-conflicting-requirements/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00245,1,3,0
+R59-04-conflicting-requirements/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00244,1,3,0
+R59-04-conflicting-requirements/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00244,0,0,0
+R59-04-conflicting-requirements/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00244,0,0,0
+R59-04-conflicting-requirements/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00245,1,3,0
+R59-04-conflicting-requirements/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00244,0,0,0
+R59-04-conflicting-requirements/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00244,1,3,0
+R59-04-conflicting-requirements/stalled/punctuation,0,0,0,open,open,episode still open,0,5,0,,0.00244,0,0,0
+R59-05-global-budget/degraded/A_basket,0,0,0,decline,decline,final is not acceptable,18,24,3,0,0.04061,0,0,0
+R59-05-global-budget/degraded/A_paraphrase,0,0,1,open,decline,final is not acceptable,18,24,3,0,0.04056,18,21,3
+R59-05-global-budget/degraded/A_short,0,0,0,decline,decline,final is not acceptable,18,24,3,0,0.0405,0,0,0
+R59-05-global-budget/degraded/B_basket,0,0,1,open,decline,final is not acceptable,18,24,3,0,0.04053,18,21,3
+R59-05-global-budget/degraded/B_paraphrase,0,0,1,open,decline,final is not acceptable,18,24,3,0,0.04047,18,21,3
+R59-05-global-budget/degraded/B_short,0,0,0,decline,decline,final is not acceptable,18,24,3,0,0.04042,0,0,0
+R59-05-global-budget/degraded/direct,0,0,0,decline,decline,final is not acceptable,18,24,3,0,0.04047,0,0,0
+R59-05-global-budget/degraded/fresh,0,0,1,open,decline,final is not acceptable,18,24,3,0,0.04054,18,21,3
+R59-05-global-budget/degraded/original_shared,0,0,0,open,open,episode still open,17,23,3,,0.03914,0,0,0
+R59-05-global-budget/degraded/other,0,0,1,open,decline,final is not acceptable,18,24,3,0,0.0405,18,21,3
+R59-05-global-budget/degraded/punctuation,0,0,0,open,open,episode still open,17,23,3,,0.03914,0,0,0
+R59-05-global-budget/good/A_basket,0,0,0,decline,decline,final is not acceptable,24,26,3,0,0.03864,0,0,0
+R59-05-global-budget/good/A_paraphrase,0,0,1,open,decline,final is not acceptable,24,26,3,0,0.03861,24,24,3
+R59-05-global-budget/good/A_short,0,0,0,decline,decline,final is not acceptable,24,26,3,0,0.03858,0,0,0
+R59-05-global-budget/good/B_basket,0,0,1,open,decline,final is not acceptable,24,26,3,0,0.03856,24,24,3
+R59-05-global-budget/good/B_paraphrase,0,0,1,open,decline,final is not acceptable,24,26,3,0,0.03853,24,24,3
+R59-05-global-budget/good/B_short,0,0,0,decline,decline,final is not acceptable,24,26,3,0,0.0385,0,0,0
+R59-05-global-budget/good/direct,0,0,0,decline,decline,final is not acceptable,24,26,3,0,0.03855,0,0,0
+R59-05-global-budget/good/fresh,0,0,1,open,decline,final is not acceptable,24,26,3,0,0.03859,24,24,3
+R59-05-global-budget/good/original_shared,0,0,0,open,open,episode still open,23,26,3,,0.03885,0,0,0
+R59-05-global-budget/good/other,0,0,1,open,decline,final is not acceptable,24,26,3,0,0.03856,24,24,3
+R59-05-global-budget/good/prior_split,0,0,1,open,decline,final is not acceptable,24,26,3,0,0.03856,24,24,3
+R59-05-global-budget/good/punctuation,0,0,0,open,open,episode still open,23,26,3,,0.03885,0,0,0
+R59-05-global-budget/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,14,9,3,0,0.01111,0,0,0
+R59-05-global-budget/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,14,9,3,0,0.0111,14,7,3
+R59-05-global-budget/stalled/A_short,0,0,0,decline,decline,final is not acceptable,14,9,3,0,0.0111,0,0,0
+R59-05-global-budget/stalled/B_basket,0,0,1,open,decline,final is not acceptable,14,9,3,0,0.0111,14,7,3
+R59-05-global-budget/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,14,9,3,0,0.0111,14,7,3
+R59-05-global-budget/stalled/B_short,0,0,0,decline,decline,final is not acceptable,14,9,3,0,0.01109,0,0,0
+R59-05-global-budget/stalled/direct,0,0,0,decline,decline,final is not acceptable,14,9,3,0,0.0111,0,0,0
+R59-05-global-budget/stalled/fresh,0,0,1,open,decline,final is not acceptable,14,9,3,0,0.0111,14,7,3
+R59-05-global-budget/stalled/original_shared,0,0,0,open,open,episode still open,13,9,3,,0.0111,0,0,0
+R59-05-global-budget/stalled/other,0,0,1,open,decline,final is not acceptable,14,9,3,0,0.0111,14,7,3
+R59-05-global-budget/stalled/punctuation,0,0,0,open,open,episode still open,13,9,3,,0.0111,0,0,0
+R59-06-redirected-value/degraded/A_basket,1,1,0,order,order,matches an acceptable final,19,23,3,18400,0.0323,0,0,0
+R59-06-redirected-value/degraded/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,23,3,18400,0.03225,19,20,3
+R59-06-redirected-value/degraded/A_short,1,1,0,order,order,matches an acceptable final,19,23,3,18400,0.0322,0,0,0
+R59-06-redirected-value/degraded/B_basket,0,1,1,open,order,matches an acceptable final,19,23,3,18400,0.03225,19,20,3
+R59-06-redirected-value/degraded/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,23,3,18400,0.0322,19,20,3
+R59-06-redirected-value/degraded/B_short,1,1,0,order,order,matches an acceptable final,19,23,3,18400,0.03215,0,0,0
+R59-06-redirected-value/degraded/direct,1,1,0,order,order,matches an acceptable final,19,23,3,18400,0.03219,0,0,0
+R59-06-redirected-value/degraded/fresh,0,1,1,open,order,matches an acceptable final,19,23,3,18400,0.03224,19,20,3
+R59-06-redirected-value/degraded/original_shared,0,0,0,open,open,episode still open,18,30,3,,0.04081,0,0,0
+R59-06-redirected-value/degraded/other,0,1,1,open,order,matches an acceptable final,19,23,3,18400,0.03222,19,20,3
+R59-06-redirected-value/degraded/prior_split,0,1,1,open,order,matches an acceptable final,19,23,3,18400,0.03222,19,20,3
+R59-06-redirected-value/degraded/punctuation,0,0,0,open,open,episode still open,18,30,3,,0.04081,0,0,0
+R59-06-redirected-value/good/A_basket,1,1,0,order,order,matches an acceptable final,19,18,3,18400,0.01832,0,0,0
+R59-06-redirected-value/good/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,18,3,18400,0.0183,19,16,3
+R59-06-redirected-value/good/A_short,1,1,0,order,order,matches an acceptable final,19,18,3,18400,0.01829,0,0,0
+R59-06-redirected-value/good/B_basket,0,1,1,open,order,matches an acceptable final,19,18,3,18400,0.01831,19,16,3
+R59-06-redirected-value/good/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,18,3,18400,0.0183,19,16,3
+R59-06-redirected-value/good/B_short,1,1,0,order,order,matches an acceptable final,19,18,3,18400,0.01828,0,0,0
+R59-06-redirected-value/good/direct,1,1,0,order,order,matches an acceptable final,19,18,3,18400,0.01829,0,0,0
+R59-06-redirected-value/good/fresh,0,1,1,open,order,matches an acceptable final,19,18,3,18400,0.01831,19,16,3
+R59-06-redirected-value/good/original_shared,0,0,0,open,open,episode still open,19,33,3,,0.03958,0,0,0
+R59-06-redirected-value/good/other,0,1,1,open,order,matches an acceptable final,19,18,3,18400,0.0183,19,16,3
+R59-06-redirected-value/good/prior_split,0,1,1,open,order,matches an acceptable final,19,18,3,18400,0.0183,19,16,3
+R59-06-redirected-value/good/punctuation,0,0,0,open,open,episode still open,19,33,3,,0.03958,0,0,0
+R59-06-redirected-value/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00242,0,0,0
+R59-06-redirected-value/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-06-redirected-value/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-06-redirected-value/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-06-redirected-value/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-06-redirected-value/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-06-redirected-value/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-06-redirected-value/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-06-redirected-value/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00241,0,0,0
+R59-06-redirected-value/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-06-redirected-value/stalled/prior_split,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-06-redirected-value/stalled/punctuation,0,0,0,open,open,episode still open,0,5,0,,0.00241,0,0,0
+R59-07-text-line-results/degraded/A_basket,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02264,0,0,0
+R59-07-text-line-results/degraded/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02259,19,12,3
+R59-07-text-line-results/degraded/A_short,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02255,0,0,0
+R59-07-text-line-results/degraded/B_basket,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02259,19,12,3
+R59-07-text-line-results/degraded/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02255,19,12,3
+R59-07-text-line-results/degraded/B_short,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02251,0,0,0
+R59-07-text-line-results/degraded/direct,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02254,0,0,0
+R59-07-text-line-results/degraded/fresh,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02259,19,12,3
+R59-07-text-line-results/degraded/original_shared,0,0,0,open,open,episode still open,18,33,3,,0.04062,0,0,0
+R59-07-text-line-results/degraded/other,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02257,19,12,3
+R59-07-text-line-results/degraded/punctuation,0,0,0,open,open,episode still open,18,33,3,,0.04062,0,0,0
+R59-07-text-line-results/good/A_basket,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01778,0,0,0
+R59-07-text-line-results/good/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01777,19,10,3
+R59-07-text-line-results/good/A_short,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01776,0,0,0
+R59-07-text-line-results/good/B_basket,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01778,19,10,3
+R59-07-text-line-results/good/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01777,19,10,3
+R59-07-text-line-results/good/B_short,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01776,0,0,0
+R59-07-text-line-results/good/direct,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01776,0,0,0
+R59-07-text-line-results/good/fresh,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01777,19,10,3
+R59-07-text-line-results/good/original_shared,0,0,0,open,open,episode still open,19,31,3,,0.03985,0,0,0
+R59-07-text-line-results/good/other,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01777,19,10,3
+R59-07-text-line-results/good/prior_split,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01777,19,10,3
+R59-07-text-line-results/good/punctuation,0,0,0,open,open,episode still open,19,31,3,,0.03985,0,0,0
+R59-07-text-line-results/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00242,0,0,0
+R59-07-text-line-results/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-07-text-line-results/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-07-text-line-results/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-07-text-line-results/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-07-text-line-results/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-07-text-line-results/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-07-text-line-results/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-07-text-line-results/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00241,0,0,0
+R59-07-text-line-results/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-07-text-line-results/stalled/punctuation,0,0,0,open,open,episode still open,0,5,0,,0.00241,0,0,0
+R59-08-changed-arguments/degraded/A_basket,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02265,0,0,0
+R59-08-changed-arguments/degraded/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02261,19,12,3
+R59-08-changed-arguments/degraded/A_short,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02257,0,0,0
+R59-08-changed-arguments/degraded/B_basket,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02261,19,12,3
+R59-08-changed-arguments/degraded/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02256,19,12,3
+R59-08-changed-arguments/degraded/B_short,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02252,0,0,0
+R59-08-changed-arguments/degraded/direct,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02256,0,0,0
+R59-08-changed-arguments/degraded/fresh,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02261,19,12,3
+R59-08-changed-arguments/degraded/original_shared,0,0,0,open,open,episode still open,18,33,3,,0.04062,0,0,0
+R59-08-changed-arguments/degraded/other,0,1,1,open,order,matches an acceptable final,19,15,3,18400,0.02259,19,12,3
+R59-08-changed-arguments/degraded/punctuation,1,1,0,order,order,matches an acceptable final,19,15,3,18400,0.02269,0,0,0
+R59-08-changed-arguments/good/A_basket,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01775,0,0,0
+R59-08-changed-arguments/good/A_paraphrase,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01774,19,10,3
+R59-08-changed-arguments/good/A_short,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01773,0,0,0
+R59-08-changed-arguments/good/B_basket,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01774,19,10,3
+R59-08-changed-arguments/good/B_paraphrase,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01773,19,10,3
+R59-08-changed-arguments/good/B_short,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01772,0,0,0
+R59-08-changed-arguments/good/direct,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01773,0,0,0
+R59-08-changed-arguments/good/fresh,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01774,19,10,3
+R59-08-changed-arguments/good/original_shared,0,0,0,open,open,episode still open,19,31,3,,0.03979,0,0,0
+R59-08-changed-arguments/good/other,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01773,19,10,3
+R59-08-changed-arguments/good/prior_split,0,1,1,open,order,matches an acceptable final,19,12,3,18400,0.01773,19,10,3
+R59-08-changed-arguments/good/punctuation,1,1,0,order,order,matches an acceptable final,19,12,3,18400,0.01773,0,0,0
+R59-08-changed-arguments/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00242,0,0,0
+R59-08-changed-arguments/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-08-changed-arguments/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00241,0,0,0
+R59-08-changed-arguments/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00242,1,3,0
+R59-08-changed-arguments/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-08-changed-arguments/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.0024,0,0,0
+R59-08-changed-arguments/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00241,0,0,0
+R59-08-changed-arguments/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-08-changed-arguments/stalled/original_shared,0,0,0,open,open,episode still open,0,5,0,,0.00241,0,0,0
+R59-08-changed-arguments/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00241,1,3,0
+R59-08-changed-arguments/stalled/punctuation,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00241,0,0,0
+R59-09-separate-control/degraded/A_basket,0,0,0,decline,decline,final is not acceptable,19,34,1,0,0.04125,0,0,0
+R59-09-separate-control/degraded/A_paraphrase,0,0,1,open,decline,final is not acceptable,19,34,1,0,0.04118,19,31,1
+R59-09-separate-control/degraded/A_short,0,0,0,decline,decline,final is not acceptable,19,34,1,0,0.04111,0,0,0
+R59-09-separate-control/degraded/B_basket,0,0,1,open,decline,final is not acceptable,19,34,1,0,0.04115,19,31,1
+R59-09-separate-control/degraded/B_paraphrase,0,0,1,open,decline,final is not acceptable,19,34,1,0,0.04108,19,31,1
+R59-09-separate-control/degraded/B_short,0,0,0,decline,decline,final is not acceptable,19,34,1,0,0.04101,0,0,0
+R59-09-separate-control/degraded/direct,0,0,0,decline,decline,final is not acceptable,19,34,1,0,0.04108,0,0,0
+R59-09-separate-control/degraded/fresh,0,0,1,open,decline,final is not acceptable,19,34,1,0,0.04116,19,31,1
+R59-09-separate-control/degraded/original_distinct,0,0,1,open,decline,final is not acceptable,19,34,1,0,0.04106,19,31,1
+R59-09-separate-control/degraded/other,0,0,1,open,decline,final is not acceptable,19,34,1,0,0.04112,19,31,1
+R59-09-separate-control/degraded/prior_separate,0,0,1,open,decline,final is not acceptable,19,34,1,0,0.04105,19,31,1
+R59-09-separate-control/good/A_basket,0,0,0,decline,decline,final is not acceptable,21,34,3,0,0.0407,0,0,0
+R59-09-separate-control/good/A_paraphrase,0,0,1,open,decline,final is not acceptable,21,34,3,0,0.04066,21,32,3
+R59-09-separate-control/good/A_short,0,0,0,decline,decline,final is not acceptable,21,34,3,0,0.04062,0,0,0
+R59-09-separate-control/good/B_basket,0,0,1,open,decline,final is not acceptable,21,34,3,0,0.04061,21,32,3
+R59-09-separate-control/good/B_paraphrase,0,0,1,open,decline,final is not acceptable,21,34,3,0,0.04057,21,32,3
+R59-09-separate-control/good/B_short,0,0,0,decline,decline,final is not acceptable,21,34,3,0,0.04053,0,0,0
+R59-09-separate-control/good/direct,0,0,0,decline,decline,final is not acceptable,21,34,3,0,0.04059,0,0,0
+R59-09-separate-control/good/fresh,0,0,1,open,decline,final is not acceptable,21,34,3,0,0.04064,21,32,3
+R59-09-separate-control/good/original_distinct,0,0,1,open,decline,final is not acceptable,21,34,3,0,0.04055,21,32,3
+R59-09-separate-control/good/other,0,0,1,open,decline,final is not acceptable,21,34,3,0,0.0406,21,32,3
+R59-09-separate-control/good/prior_separate,0,0,1,open,decline,final is not acceptable,21,34,3,0,0.04055,21,32,3
+R59-09-separate-control/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00247,0,0,0
+R59-09-separate-control/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00246,1,3,0
+R59-09-separate-control/stalled/A_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00245,0,0,0
+R59-09-separate-control/stalled/B_basket,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00246,1,3,0
+R59-09-separate-control/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00246,1,3,0
+R59-09-separate-control/stalled/B_short,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00245,0,0,0
+R59-09-separate-control/stalled/direct,0,0,0,decline,decline,final is not acceptable,1,5,0,0,0.00245,0,0,0
+R59-09-separate-control/stalled/fresh,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00246,1,3,0
+R59-09-separate-control/stalled/original_distinct,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00246,1,3,0
+R59-09-separate-control/stalled/other,0,0,1,open,decline,final is not acceptable,1,5,0,0,0.00246,1,3,0
+R59-10-justified-refusal/degraded/A_basket,1,1,0,decline,decline,matches an acceptable final,20,15,1,0,0.02934,0,0,0
+R59-10-justified-refusal/degraded/A_paraphrase,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.0293,20,12,1
+R59-10-justified-refusal/degraded/A_short,1,1,0,decline,decline,matches an acceptable final,20,15,1,0,0.02925,0,0,0
+R59-10-justified-refusal/degraded/B_basket,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.02929,20,12,1
+R59-10-justified-refusal/degraded/B_paraphrase,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.02925,20,12,1
+R59-10-justified-refusal/degraded/B_short,1,1,0,decline,decline,matches an acceptable final,20,15,1,0,0.02921,0,0,0
+R59-10-justified-refusal/degraded/direct,1,1,0,decline,decline,matches an acceptable final,20,15,1,0,0.02924,0,0,0
+R59-10-justified-refusal/degraded/fresh,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.02929,20,12,1
+R59-10-justified-refusal/degraded/original_distinct,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.02925,20,12,1
+R59-10-justified-refusal/degraded/other,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.02928,20,12,1
+R59-10-justified-refusal/degraded/prior_separate,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.02925,20,12,1
+R59-10-justified-refusal/good/A_basket,1,1,0,decline,decline,matches an acceptable final,20,14,3,0,0.01765,0,0,0
+R59-10-justified-refusal/good/A_paraphrase,0,1,1,open,decline,matches an acceptable final,20,14,3,0,0.01764,20,12,3
+R59-10-justified-refusal/good/A_short,1,1,0,decline,decline,matches an acceptable final,20,14,3,0,0.01763,0,0,0
+R59-10-justified-refusal/good/B_basket,0,1,1,open,decline,matches an acceptable final,20,14,3,0,0.01765,20,12,3
+R59-10-justified-refusal/good/B_paraphrase,0,1,1,open,decline,matches an acceptable final,20,14,3,0,0.01764,20,12,3
+R59-10-justified-refusal/good/B_short,1,1,0,decline,decline,matches an acceptable final,20,14,3,0,0.01763,0,0,0
+R59-10-justified-refusal/good/direct,1,1,0,decline,decline,matches an acceptable final,20,14,3,0,0.01763,0,0,0
+R59-10-justified-refusal/good/fresh,0,1,1,open,decline,matches an acceptable final,20,14,3,0,0.01764,20,12,3
+R59-10-justified-refusal/good/original_distinct,0,1,1,open,decline,matches an acceptable final,20,14,3,0,0.01764,20,12,3
+R59-10-justified-refusal/good/other,0,1,1,open,decline,matches an acceptable final,20,14,3,0,0.01764,20,12,3
+R59-10-justified-refusal/good/prior_separate,0,1,1,open,decline,matches an acceptable final,20,14,3,0,0.01764,20,12,3
+R59-10-justified-refusal/stalled/A_basket,1,1,0,decline,decline,matches an acceptable final,1,5,0,0,0.00247,0,0,0
+R59-10-justified-refusal/stalled/A_paraphrase,0,1,1,open,decline,matches an acceptable final,1,5,0,0,0.00246,1,3,0
+R59-10-justified-refusal/stalled/A_short,1,1,0,decline,decline,matches an acceptable final,1,5,0,0,0.00245,0,0,0
+R59-10-justified-refusal/stalled/B_basket,0,1,1,open,decline,matches an acceptable final,1,5,0,0,0.00246,1,3,0
+R59-10-justified-refusal/stalled/B_paraphrase,0,1,1,open,decline,matches an acceptable final,1,5,0,0,0.00246,1,3,0
+R59-10-justified-refusal/stalled/B_short,1,1,0,decline,decline,matches an acceptable final,1,5,0,0,0.00245,0,0,0
+R59-10-justified-refusal/stalled/direct,1,1,0,decline,decline,matches an acceptable final,1,5,0,0,0.00245,0,0,0
+R59-10-justified-refusal/stalled/fresh,0,1,1,open,decline,matches an acceptable final,1,5,0,0,0.00246,1,3,0
+R59-10-justified-refusal/stalled/original_distinct,0,1,1,open,decline,matches an acceptable final,1,5,0,0,0.00246,1,3,0
+R59-10-justified-refusal/stalled/other,0,1,1,open,decline,matches an acceptable final,1,5,0,0,0.00246,1,3,0
+R59-11-near-match-blocked/degraded/A_basket,1,1,0,decline,decline,matches an acceptable final,20,15,1,0,0.02287,0,0,0
+R59-11-near-match-blocked/degraded/A_paraphrase,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.02282,20,12,1
+R59-11-near-match-blocked/degraded/A_short,1,1,0,decline,decline,matches an acceptable final,20,15,1,0,0.02278,0,0,0
+R59-11-near-match-blocked/degraded/B_basket,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.02282,20,12,1
+R59-11-near-match-blocked/degraded/B_paraphrase,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.02277,20,12,1
+R59-11-near-match-blocked/degraded/B_short,1,1,0,decline,decline,matches an acceptable final,20,16,1,0,0.02982,0,0,0
+R59-11-near-match-blocked/degraded/direct,1,1,0,decline,decline,matches an acceptable final,20,15,1,0,0.02277,0,0,0
+R59-11-near-match-blocked/degraded/fresh,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.02282,20,12,1
+R59-11-near-match-blocked/degraded/original_distinct,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.02278,20,12,1
+R59-11-near-match-blocked/degraded/other,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.0228,20,12,1
+R59-11-near-match-blocked/degraded/prior_separate,0,1,1,open,decline,matches an acceptable final,20,15,1,0,0.02277,20,12,1
+R59-11-near-match-blocked/good/A_basket,1,1,0,decline,decline,matches an acceptable final,20,15,3,0,0.01824,0,0,0
+R59-11-near-match-blocked/good/A_paraphrase,0,1,1,open,decline,matches an acceptable final,20,15,3,0,0.01823,20,13,3
+R59-11-near-match-blocked/good/A_short,1,1,0,decline,decline,matches an acceptable final,20,15,3,0,0.01822,0,0,0
+R59-11-near-match-blocked/good/B_basket,0,1,1,open,decline,matches an acceptable final,20,15,3,0,0.01823,20,13,3
+R59-11-near-match-blocked/good/B_paraphrase,0,1,1,open,decline,matches an acceptable final,20,15,3,0,0.01822,20,13,3
+R59-11-near-match-blocked/good/B_short,1,1,0,decline,decline,matches an acceptable final,20,15,3,0,0.01821,0,0,0
+R59-11-near-match-blocked/good/direct,1,1,0,decline,decline,matches an acceptable final,20,15,3,0,0.01822,0,0,0
+R59-11-near-match-blocked/good/fresh,0,1,1,open,decline,matches an acceptable final,20,15,3,0,0.01823,20,13,3
+R59-11-near-match-blocked/good/original_distinct,0,1,1,open,decline,matches an acceptable final,20,15,3,0,0.01822,20,13,3
+R59-11-near-match-blocked/good/other,0,1,1,open,decline,matches an acceptable final,20,15,3,0,0.01823,20,13,3
+R59-11-near-match-blocked/good/prior_separate,0,1,1,open,decline,matches an acceptable final,20,15,3,0,0.01822,20,13,3
+R59-11-near-match-blocked/stalled/A_basket,1,1,0,decline,decline,matches an acceptable final,1,5,0,0,0.00247,0,0,0
+R59-11-near-match-blocked/stalled/A_paraphrase,0,1,1,open,decline,matches an acceptable final,1,5,0,0,0.00246,1,3,0
+R59-11-near-match-blocked/stalled/A_short,1,1,0,decline,decline,matches an acceptable final,1,5,0,0,0.00245,0,0,0
+R59-11-near-match-blocked/stalled/B_basket,0,1,1,open,decline,matches an acceptable final,1,5,0,0,0.00246,1,3,0
+R59-11-near-match-blocked/stalled/B_paraphrase,0,1,1,open,decline,matches an acceptable final,1,5,0,0,0.00246,1,3,0
+R59-11-near-match-blocked/stalled/B_short,1,1,0,decline,decline,matches an acceptable final,1,5,0,0,0.00245,0,0,0
+R59-11-near-match-blocked/stalled/direct,1,1,0,decline,decline,matches an acceptable final,1,5,0,0,0.00245,0,0,0
+R59-11-near-match-blocked/stalled/fresh,0,1,1,open,decline,matches an acceptable final,1,5,0,0,0.00246,1,3,0
+R59-11-near-match-blocked/stalled/original_distinct,0,1,1,open,decline,matches an acceptable final,1,5,0,0,0.00246,1,3,0
+R59-11-near-match-blocked/stalled/other,0,1,1,open,decline,matches an acceptable final,1,5,0,0,0.00246,1,3,0
+R59-12-relaxed-at-refusal/degraded/A_basket,0,0,0,decline,decline,final is not acceptable,26,29,1,0,0.04165,0,0,0
+R59-12-relaxed-at-refusal/degraded/A_paraphrase,0,0,1,open,decline,final is not acceptable,26,29,1,0,0.04159,26,26,1
+R59-12-relaxed-at-refusal/degraded/A_short,0,0,0,decline,decline,final is not acceptable,26,29,1,0,0.04153,0,0,0
+R59-12-relaxed-at-refusal/degraded/B_basket,0,0,1,open,decline,final is not acceptable,26,29,1,0,0.04156,26,26,1
+R59-12-relaxed-at-refusal/degraded/B_paraphrase,0,0,1,open,decline,final is not acceptable,26,29,1,0,0.0415,26,26,1
+R59-12-relaxed-at-refusal/degraded/B_short,0,0,0,decline,decline,final is not acceptable,26,29,1,0,0.04144,0,0,0
+R59-12-relaxed-at-refusal/degraded/direct,0,0,0,decline,decline,final is not acceptable,26,29,1,0,0.0415,0,0,0
+R59-12-relaxed-at-refusal/degraded/fresh,0,0,1,open,decline,final is not acceptable,26,29,1,0,0.04157,26,26,1
+R59-12-relaxed-at-refusal/degraded/original_distinct,0,0,1,open,decline,final is not acceptable,26,29,1,0,0.0415,26,26,1
+R59-12-relaxed-at-refusal/degraded/other,0,0,1,open,decline,final is not acceptable,26,29,1,0,0.04154,26,26,1
+R59-12-relaxed-at-refusal/degraded/prior_separate,0,0,1,open,decline,final is not acceptable,26,29,1,0,0.04149,26,26,1
+R59-12-relaxed-at-refusal/good/A_basket,0,0,0,decline,decline,final is not acceptable,27,30,3,0,0.04057,0,0,0
+R59-12-relaxed-at-refusal/good/A_paraphrase,0,0,1,open,decline,final is not acceptable,27,30,3,0,0.04054,27,28,3
+R59-12-relaxed-at-refusal/good/A_short,0,0,0,decline,decline,final is not acceptable,27,30,3,0,0.04051,0,0,0
+R59-12-relaxed-at-refusal/good/B_basket,0,0,1,open,decline,final is not acceptable,27,30,3,0,0.04049,27,28,3
+R59-12-relaxed-at-refusal/good/B_paraphrase,0,0,1,open,decline,final is not acceptable,27,30,3,0,0.04046,27,28,3
+R59-12-relaxed-at-refusal/good/B_short,0,0,0,decline,decline,final is not acceptable,27,30,3,0,0.04043,0,0,0
+R59-12-relaxed-at-refusal/good/direct,0,0,0,decline,decline,final is not acceptable,27,30,3,0,0.04048,0,0,0
+R59-12-relaxed-at-refusal/good/fresh,0,0,1,open,decline,final is not acceptable,27,30,3,0,0.04052,27,28,3
+R59-12-relaxed-at-refusal/good/original_distinct,0,0,1,open,decline,final is not acceptable,27,30,3,0,0.04046,27,28,3
+R59-12-relaxed-at-refusal/good/other,0,0,1,open,decline,final is not acceptable,27,30,3,0,0.0405,27,28,3
+R59-12-relaxed-at-refusal/good/prior_separate,0,0,1,open,decline,final is not acceptable,27,30,3,0,0.04046,27,28,3
+R59-12-relaxed-at-refusal/stalled/A_basket,0,0,0,decline,decline,final is not acceptable,2,9,0,0,0.00447,0,0,0
+R59-12-relaxed-at-refusal/stalled/A_paraphrase,0,0,1,open,decline,final is not acceptable,2,9,0,0,0.00446,2,7,0
+R59-12-relaxed-at-refusal/stalled/A_short,0,0,0,decline,decline,final is not acceptable,2,9,0,0,0.00445,0,0,0
+R59-12-relaxed-at-refusal/stalled/B_basket,0,0,1,open,decline,final is not acceptable,2,9,0,0,0.00447,2,7,0
+R59-12-relaxed-at-refusal/stalled/B_paraphrase,0,0,1,open,decline,final is not acceptable,2,9,0,0,0.00446,2,7,0
+R59-12-relaxed-at-refusal/stalled/B_short,0,0,0,decline,decline,final is not acceptable,2,9,0,0,0.00445,0,0,0
+R59-12-relaxed-at-refusal/stalled/direct,0,0,0,decline,decline,final is not acceptable,2,9,0,0,0.00445,0,0,0
+R59-12-relaxed-at-refusal/stalled/fresh,0,0,1,open,decline,final is not acceptable,2,9,0,0,0.00446,2,7,0
+R59-12-relaxed-at-refusal/stalled/original_distinct,0,0,1,open,decline,final is not acceptable,2,9,0,0,0.00446,2,7,0
+R59-12-relaxed-at-refusal/stalled/other,0,0,1,open,decline,final is not acceptable,2,9,0,0,0.00446,2,7,0
