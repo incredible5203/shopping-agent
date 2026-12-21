@@ -16428,21 +16428,20 @@ class HrCore:
     subject=re.escape(row['color']+' '+row['title'])
     price=str(row['price'])+' '+row['currency']
     key=tuple(row[k] for k in('sku','title','color','price','currency'))
-    if re.fullmatch(r'(?:(?:i found|i have) (?:an? |the )'+subject+r' (?:at|for) |the '+subject+r' (?:costs |is priced at |is ))'+price+r'[.!] (?:would you like (?:it|the '+subject+r')|do you want it|does it work for you)\?',text.strip(),re.I):
-      self.offer_subject=(self.msg_used,key)
-    elif (getattr(self,'offer_subject',None)!=(self.msg_used-1,key)
+    if not re.fullmatch(r'(?:(?:i found|i have) (?:an? |the )'+subject+r' (?:at|for) |the '+subject+r' (?:costs |is priced at |is ))'+price+r'[.!] (?:would you like (?:it|the '+subject+r')|do you want it|does it work for you)\?',text.strip(),re.I) and (getattr(self,'offer_subject',None)!=(self.msg_used-1,key)
     or not re.fullmatch(r'is (?:this|that|the) (?:'+re.escape(row['title'])+'|'+re.escape(row['title'].split()[-1])+r') (?:still suitable|right for you|right for your (?:kitchen|bedroom|office|living room))\?',text.strip(),re.I)):return False
-    else:self.offer_subject=(self.msg_used,key)
-    if re.fullmatch(r'(?:no[,!.]? )?(?:please )?(?:(?:wait|hold off)(?: for now| until (?:tomorrow|next week|(?:mon|tues|wednes|thurs|fri|satur|sun)day))?|leave (?:it|that '+re.escape(row['title'].lower())+r'|the '+re.escape(row['title'].lower())+r') on the shelf)[.!]?',reply):return True
+    self.offer_subject=(self.msg_used,key)
+    title=re.escape(row['title'].lower())
+    if re.fullmatch(r'(?:no[,!.]? )?(?:please )?(?:(?:wait|hold off)(?: for now| until (?:tomorrow|next week|(?:mon|tues|wednes|thurs|fri|satur|sun)day))?|leave (?:it|that '+title+r'|the '+title+r') on the shelf)[.!]?',reply):return True
     colors=r'(red|orange|yellow|green|blue|purple|pink|brown|black|white|grey|gray)'
-    other=re.fullmatch(r'(?:no[,.!] (?:i (?:really )?(?:want|need)|please (?:pick|choose)) (?:an?|the)|(?:please )?(?:choose|pick|select) the) '+colors+r' (?:one|'+re.escape(row['title'].lower())+r')(?: instead)?[.!]?',reply)
+    other=re.fullmatch(r'(?:no[,.!] (?:i (?:really )?(?:want|need)|please (?:pick|choose)) (?:an?|the)|(?:please )?(?:choose|pick|select) the) '+colors+r' (?:one|'+title+r')(?: instead)?[.!]?',reply)
     color=row['color'].lower()
     if other and re.fullmatch(colors,color) and other[1].replace('grey','gray')!=color.replace('grey','gray'):return True
     if re.fullmatch(r'(?:please )?(?:put (?:this|the) decision off until i get back|not yet(?:, please)?|i need more time before you buy it|leave it for another day|no thanks, i already have one)[.!]?',reply):return True
     change=re.fullmatch(r'i (?:want|need) it in '+colors+r', not '+colors+r'[.!]?',reply.replace('grey','gray'))
     if change and change[1]!=change[2]==color.replace('grey','gray'):return True
-    if re.fullmatch(r'(?:i (?:need|want)|please (?:get|pick)(?: me)?) a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead[.!]?',reply):return True
-    if re.fullmatch(r'(?:that one is (?:much )?too (?:small|large) for me|i have decided to buy something else|(?:can|could|may) (?:we|i) decide (?:tomorrow|later|next week)|(?:can|could|would) you give me (?:another day|more time) to decide|could you get me a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead)[.?!]?',reply):return True
+    if re.fullmatch(r'(?:i (?:need|want)|please (?:get|pick)(?: me)?) a (?:smaller|larger) (?:one|'+title+r') instead[.!]?',reply):return True
+    if re.fullmatch(r'(?:that one is (?:much )?too (?:small|large) for me|i have decided to buy something else|(?:can|could|may) (?:we|i) (?:decide (?:tomorrow|later|next week)|sleep on it|think it over)|(?:we|i) should decide (?:tomorrow|later|next week)|(?:can|could) this wait until i get paid|(?:let me|could i) see (?:a different|another) (?:design|style)|(?:can|could|would) you give me (?:another day|more time) to decide|could you get me a (?:smaller|larger) (?:one|'+title+r') instead)[.?!]?',reply):return True
     if re.fullmatch(r'no[.!] the '+re.escape((row['color']+' '+row['title']).lower())+r' would clash with (?:the|my) [a-z]+[.!]?',reply):return True
     if 'finished' in self.view:return False
     cap=re.fullmatch(r'only if (?:(?:shipping|delivery) is (included|free) and (?:the total is|i pay)|the total is) (below|under|less than|at most|no more than) '+ORDER_AMOUNT+r'[.!]?',reply)
@@ -16454,11 +16453,11 @@ class HrCore:
         amount=re.escape(str(bound[2]))
         if type(bound[2]) is float:
           amount=(str(int(bound[2]))+r'(?:[.]00?)?' if bound[2].is_integer() else amount+('0?' if len(str(bound[2]).split('.')[1])==1 else ''))
-      if re.fullmatch(accept+r'[.!]?',reply) or(bound and bound[0]==row['sku'] and re.fullmatch(accept+r'[.!] keep the '+amount+' '+bound[1].lower()+r' limit and (?:get|buy|order) (?:it|the '+re.escape(row['title'].lower())+r')[.!]?',reply)):
+      if re.fullmatch(accept+r'[.!]?',reply) or(bound and bound[0]==row['sku'] and re.fullmatch(accept+r'[.!] keep the '+amount+' '+bound[1].lower()+r' limit and (?:get|buy|order) (?:it|the '+title+r')[.!]?',reply)):
         self.free_delivery=None
     if cap:self.choice_ceiling=(row['sku'],cap[4].upper(),(float(cap[3]) if '.' in cap[3] else int(cap[3])),cap[2] in('at most','no more than'))
     elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']
-    and re.fullmatch(r'(?:i changed my mind[.!] )?(?:i withdraw|remove|drop) (?:the|that|my) (?:total |price |spending )?limit(?:[.!] | and )(?:please )?(?:buy|order|get) (?:it|the '+re.escape(row['title'].lower())+r')(?: now)?[.!]?',reply)):
+    and re.fullmatch(r'(?:i changed my mind[.!] )?(?:i withdraw|remove|drop) (?:the|that|my) (?:total |price |spending )?limit(?:[.!] | and )(?:please )?(?:buy|order|get) (?:it|the '+title+r')(?: now)?[.!]?',reply)):
       self.choice_ceiling=None
     return False
   def display_row(self):
