@@ -1124,3 +1124,9 @@ Frozen control `5d93f852e9d85c157a883da0fcf3e5a49dc4dc1e`. Select SIXY for local
 [Build evidence](analysis/v76-build/README.md) · [Replay](analysis/v76-build/replay.md) · [New checks](analysis/v76-build/challenge.md) · [Manifest](analysis/v76-build/out/verified.json) · [Archive](agent_v76.py) · [Record](agent_v76.json) · [Gate](dist/gate-v76.json)
 
 Working revision `6d0c43519d196b457087db8c05cacd02b56d98f4`, verified distribution and lab `5cc69d82c98a74685e6fe1d4b8421740610e8bec`. Independent builds compared 521 and 522 peers. The new confirmation check removes 27 rejected repeat attempts in 390 scripted visits, retaining 90 required acknowledgments and 30 legitimate retries. The 27 visits now remain open. No prior historical outcome changed. First authorization errors, payment ambiguity and the increased number of open visits keep release on hold.
+
+## December 21 · v76 assessment and v77 decision
+
+[Decision](update-plan-agent-v77-2026-12-21.md) · [Analysis and coverage](analysis/v77-plan/README.md) · [Experiments](analysis/v77-plan/replay.md) · [Verification](analysis/v77-plan/verify.md) · [Manifest](analysis/v77-plan/out/verified.json)
+
+Frozen control `57417933ec67a48361fb8c5667eedfe7a0bec6e7`. Select PRAJ for the next local implementation. Validate a stated price in an outgoing question for one named item. On 240 fresh scripted visits the candidate improves 114 to 180 correct decisions and keeps all 60 supported orders. The 66 prevented contacts cost 330 extra model calls. All 115 historical misses remain. A broader payment block loses required free acknowledgments and authorized retries. Keep release on hold.
