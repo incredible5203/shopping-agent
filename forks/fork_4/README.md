@@ -1169,3 +1169,9 @@ Frozen v78 at `22adbd4bd4aee1d8be3612b6e66c9581e745a539`. Select KDL for a futur
 [Build](analysis/v79-build/README.md) · [Replay](analysis/v79-build/replay.md) · [Physical checks](analysis/v79-build/physical.md) · [Merchant tests](analysis/v79-build/challenge.md) · [State transitions](analysis/v79-build/properties.md) · [Manifest](analysis/v79-build/out/verified.json) · [Archive](agent_v79.json)
 
 Working source `5b887cc2e829d7a67d5c0ac237b1b419e19ebe04`, verified distribution `dd60300a6701892d0f3b156811f40450106cf831`. Independent gate passes compared 524 and 524 peers. On 240 independent merchant visits, wrong purchases fall from 108 to 48 and all 84 supported purchases remain. The 60 additional blocks cost 300 more scripted inference calls. The 540 individual and 163 grouped histories retain their outcomes. Repeated changes, payment, authority, ambiguous product evidence and missed purchases remain open. Hold paid evaluation, submission and release.
+
+## December 21 · v80 decision after the v79 freeze
+
+[Decision](update-plan-agent-v80-2026-12-21.md) · [Failure analysis](analysis/v80-plan/README.md) · [Field connections](analysis/v80-plan/out/bridges.csv) · [Action ledger](analysis/v80-plan/out/visits.csv) · [Experiments](analysis/v80-plan/replay.md) · [Verification](analysis/v80-plan/verify.md) · [Manifest](analysis/v80-plan/out/verified.json)
+
+Select SEN for the next local build. Combine the shared basic color check, grey and gray compatibility, and a narrow terminal NOW check on price questions. In 135 joint development visits wrong purchases decrease from 36 to nine while all 45 supported orders remain. The extra 135 scripted calls and existing payment, approval, evidence and normal purchase risks keep release on hold. Both duplicate-restoration paths lose a later fresh withdrawal in the four-event controls. Broader currency recognition drops 18 valid orders. Keep those changes separate. The working version remains frozen v79.
