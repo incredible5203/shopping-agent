@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** The [v104 review](analysis/v105-plan/review-Codex.md) traces 16 primary and 2,640 chronological failures through buyer replies, store actions and seller evidence. The [v105 decision](update-plan-agent-v105-Codex-2026-12-22.md) selects a limited reply change with 144 additional correct chronological visits in a disposable trial. The [negative trials and coverage](analysis/v105-plan/README.md) explain why price-only confirmation, cancellation recovery and empty-cart delivery evidence need separate work. Keep v104 frozen for evaluation.
+
 **December 21, 2026.** [Frozen v104](freeze-agent-v104-Codex-2026-12-21.md) rechecks conditional delivery, handles stock refusals and records validated seller revisions. The [implementation record](build-log-agent-v104-Codex.md) and [checks](analysis/v104-build/README.md) show 96 additional correct primary visits and unchanged timed outcomes. Unauthorized actions remain. Evaluation only.
 
 **December 21, 2026.** The [v103 review](analysis/v104-plan/review-Codex.md) follows 112 primary failures and separates premature edits from payment and tracking errors. The [v104 decision](update-plan-agent-v104-Codex-2026-12-21.md) selects a disposable combination with 96 more correct primary visits and no lost passes. All 2,640 [chronological failures](analysis/v104-plan/timing-Codex.tsv) remain. Keep v103 frozen for evaluation.
