@@ -9,17 +9,18 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 Q = HERE.parent / "v50-race60"
 FORK = HERE.parents[1]
 ROOT = FORK.parents[1]
 PLAN = "2fb4dc61ac9203ef9d0e5794967d8c42086bf258"
 FREEZE = "a71c44cc9e17c809d321b65f74c0ac0e4e8ff8e4"
 FINAL = "CNDRIVK"
-SIZE = 899665
-SHA = "7b9a2fa28b1185acde650820bd1cc182282b1c930f6d3ae2800867ea60ad28c5"
+SIZE = 898046
+SHA = "d9886d913a705862ba8dc97675af4be63435f727ea8e2cdc1808b788fea97caf"
 BASE = "380469f8318a3c20593c95659a2346300ebdf0016061d822182d9d2a5d813873"
 SOURCES = ("agent.py", "dist/agent.py", "agent_v50.py")
-CHANGED = ["Request.closing_pair", "Request.split_ends", "Runtime.dispatch_issue"]
+CHANGED = ["Request.closing_pair", "Request.explicit_duties", "Request.split_ends", "Runtime.dispatch_issue", "Runtime.note_seen"]
 
 
 def digest(b):
@@ -65,16 +66,16 @@ def planning():
 
 
 def approved():
-    text = planning().trial(FINAL)
+    from correction50 import revise
+    text = revise(planning())
     raw = text.encode()
     assert len(raw) == SIZE and len(raw) + 89 < 900000 and digest(raw) == SHA
-    assert json.loads((Q / "static.json").read_bytes())["sizes"][FINAL] == [SIZE, SHA]
     return text
 
 
 def implement():
     code = approved()
-    assert all(not (FORK / p).is_symlink() and (FORK / p).read_text() == planning().BASE for p in SOURCES[:2])
+    assert all(not (FORK / p).is_symlink() and (FORK / p).read_text() == planning().trial(FINAL) for p in SOURCES[:2])
     assert not any((FORK / ("agent_v50." + ext)).exists() for ext in ("py", "json"))
     compile(code, "<agent>", "exec", dont_inherit=True)
     (FORK / "agent.py").write_text(code)

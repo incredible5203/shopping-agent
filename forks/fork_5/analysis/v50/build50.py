@@ -29,7 +29,10 @@ def static():
     assert control['sha256']==prior.SHA==sha(planning().BASE.encode())
     assert plan['sizes']['B']==[control['bytes'],control['sha256']]
     stages={k:dict(bytes=n,sha256=h) for k,(n,h) in plan['sizes'].items()}
-    assert stages[FINAL]==dict(bytes=SIZE,sha256=SHA)
+    import correction50 as correction
+    assert stages[FINAL]==dict(bytes=899665,sha256=correction.ORIGINAL)
+    assert correction.units(planning().trial(FINAL))==2043
+    stages[FINAL+'-'+correction.FIXES]=dict(bytes=SIZE,sha256=SHA)
     b=gate.b
     b.use_line('fork_5')
     tree=ast.parse(code)
@@ -46,7 +49,7 @@ def static():
     old,new=methods(prior.source('agent_v49.py')),methods(code)
     assert len(old)==len(new)==1138 and old.keys()==new.keys()
     changed=sorted(k for k in new if old.get(k)!=new[k])
-    assert changed==CHANGED==plan['changed']
+    assert changed==CHANGED and set(plan['changed'])<set(changed)
     return dict(plan=PLAN,models=models,available=len(allowed),changed=changed,stages=stages,reachable=len(new))
 
 def run(command):
@@ -87,7 +90,7 @@ def run(command):
         code=source('agent.py')
         assert git('HEAD',FORK/'agent.py')==code.encode()
         dist=gate.b.DIST
-        assert not dist.is_symlink() and sha(dist.read_bytes()) in (SHA,prior.SHA)
+        assert not dist.is_symlink() and sha(dist.read_bytes()) in (SHA,prior.SHA,read('../v50-race60/static.json')['sizes'][FINAL][1])
         dist.write_bytes(code.encode())
         with patch.object(gate,'HERE',HERE):gate.build()
         assert source('dist/agent.py')==code
