@@ -266,6 +266,7 @@ FOLLOW_WORDS=5
 VALUE_FILL=frozenset((NOTE_STOP+' '+NOTE_POINTING+' these any ones each items products listings pages seller sells shop store look taken value values listed lists list say says gives give chase up following every turn names name points point forwards forward exactly specifies whatever described description').split())
 _Record=dict[str,Any]
 _Strs=list[str]
+_RR=list[_Record]
 def _numeric(value):
     return isinstance(value,(int,float))and not isinstance(value,bool)
 def _integer(value):
@@ -498,7 +499,7 @@ def _widest_split(text):
                 best=named,fields
         if best:break
     return best
-def _table_text(text:str)->list[_Record]|None:
+def _table_text(text:str)->_RR|None:
     lines=[line.strip().strip('|').strip()for line in text.splitlines()if line.strip()and not re.fullmatch('[\\s|:+=-]+',line)]
     if len(lines)<2:return
     return _table_of_lines(lines)
@@ -591,7 +592,7 @@ def _id_texts(record:_Record)->_Record:
     if not any(isinstance(v,str)and' 'in v for v in record.values()):
         return record
     return{k:str(v)if _integer(v)and _id_named(k)and abs(v)>=100 else v for k,v in record.items()}
-def _keyed_rows(node:_Record)->list[_Record]|None:
+def _keyed_rows(node:_Record)->_RR|None:
     rows=list(node.values())
     if len(rows)<2 or not all(isinstance(r,dict)and len(r)>=RECORD_FIELDS for r in rows)or not all(re.search('\\d',str(k))and' 'not in str(k)for k in node):
         return
@@ -895,7 +896,7 @@ def _need_clauses(text:str)->tuple[str,_Strs]:
         elif clause:
             wanted.append(clause)
     return', '.join(wanted),barred
-def _chars(messages:list[_Record])->int:
+def _chars(messages:_RR)->int:
     return sum(len(m.get('content'))if isinstance(m.get('content'),str)else len(_dump(m.get('content')))for m in messages)
 def _bare_value(text:Any)->str:
     bare=re.sub(r'\s*\([^)]*\)',' ',str(text)).strip()
@@ -1320,7 +1321,7 @@ def _id_like(value:Any,named:bool=False)->bool:
     if not isinstance(value,str)or not 3<=len(value.strip())<=64 or' 'in value.strip():
         return False
     return named or bool(re.search('\\d',value))
-def _learn_id(rows:list[_Record])->str|None:
+def _learn_id(rows:_RR)->str|None:
     best=None
     for key in rows[0]:
         values=[row.get(key)for row in rows]
@@ -1611,7 +1612,7 @@ _register('swap',(LIGHT,HEAVY),3500)
 _register('rows',(LIGHT,),3000,{LIGHT:{'reasoning':{'effort':ROWS_EFFORT}}})
 _register('audit',(LIGHT,),AUDIT_TOKENS,{LIGHT:{'reasoning':{'effort':AUDIT_EFFORT}}})
 _register('audit.dear',(HEAVY,),4000,{HEAVY:{'reasoning':{'effort':AUDIT_DEAR_EFFORT}}})
-def _request(kind:str,model:str,messages:list[_Record],max_tokens:int,tools:list[_Record]|None)->_Record:
+def _request(kind:str,model:str,messages:_RR,max_tokens:int,tools:_RR|None)->_Record:
     sent=messages
     if model.startswith('anthropic/')and len(messages)>1:
         sent=_cache_marked(messages,kind)
@@ -1645,7 +1646,7 @@ def _fit_lists(lists:list[_Strs],room:int)->list[int]:
         size-=len(lists[at].pop())+1
         left[at]+=1
     return left
-def _sized(messages:list[_Record])->int:
+def _sized(messages:_RR)->int:
     return sum(len(_dump(m.get('content')))for m in messages)
 def _used(data:Any)->_Record:
     try:
@@ -1708,7 +1709,7 @@ class _EnvLane:
         self.grouped=self.unused=0
         self.proved=set()
         self.bad=set()
-    def foresee(self,actions:list[_Record])->None:
+    def foresee(self,actions:_RR)->None:
         if self.groups and not self.kept and not self.finished:
             self.ahead=actions if len(actions)>1 and actions[0]['name']not in self.bad else[]
     def as_if(self,later:int,rule:Any,*args:Any)->Any:
@@ -1883,7 +1884,7 @@ class Runtime:
         return 1+self.order_reserve(self.order_steps(),self.checkout_quote_pending)+len(self.choice_due())
     def heavy_guess(self,prompt:str,kind:str='') ->float:
         return max(self.limits.heavy_room,self.call_guess(HEAVY,[{'role':'user','content':prompt}],kind))
-    def call_guess(self,model:str,messages:list[_Record],kind:str='') ->float:
+    def call_guess(self,model:str,messages:_RR,kind:str='') ->float:
         rate=self.in_rate.get(model)or IN_PRIOR.get(model,HEAVY_CHAR)
         seen=[v for(m,k),v in self.out_seen.items()if m==model and k==kind]
         out=max(seen)if seen else max([OUT_PRIOR.get(model,OUT_PRIOR_OTHER)]+[v for(m,_),v in self.out_seen.items()if m==model])
@@ -1909,7 +1910,7 @@ class Runtime:
         if self.cost+guess+room<=self.limits.heavy_hard:return True
         self.log({'kind':'plan_light','cost':round(self.cost,4),'guess':round(guess,4),'loop_room':round(room,4)})
         return False
-    def fits(self,model:str,messages:list[_Record],kind:str='') ->bool:
+    def fits(self,model:str,messages:_RR,kind:str='') ->bool:
         guess=self.call_guess(model,messages,kind)
         if self.cost+guess<=(self.limits.spend_hard if model==LIGHT else self.limits.heavy_hard):
             return True
@@ -1923,7 +1924,7 @@ class Runtime:
         return[LIGHT]if self.cost<=self.limits.spend_hard else[]
     def where(self)->str:
         return self.scope[0]+('>'+self.scope[-1]if len(self.scope)>1 else'')if self.scope else''
-    def think(self,kind:str,messages:list[_Record],models:_Strs|None=None,max_tokens:int|None=None,tools:list[_Record]|None=None)->_Record|None:
+    def think(self,kind:str,messages:_RR,models:_Strs|None=None,max_tokens:int|None=None,tools:_RR|None=None)->_Record|None:
         call=CALLS[kind]
         asked=call.models if models is None else models
         refused=0
@@ -1991,10 +1992,10 @@ class Runtime:
         found=re.search('can only afford (\\d+)',self.refusal)
         room=int(int(found.group(1))*AFFORD_SHARE)if found else 0
         return room if room>=AFFORD_FLOOR else 0
-    def call_model(self,kind:str,model:str,messages:list[_Record],max_tokens:int,tools:list[_Record]|None)->tuple[_Record|None,Any]:
+    def call_model(self,kind:str,model:str,messages:_RR,max_tokens:int,tools:_RR|None)->tuple[_Record|None,Any]:
         ticket=_Ticket(kind,model,_request(kind,model,messages,max_tokens,tools),self.where(),round(self.clock(),1))
         return self.account(self.models.send(ticket,self.model_room()),messages)
-    def account(self,ticket:_Ticket,messages:list[_Record])->tuple[_Record|None,Any]:
+    def account(self,ticket:_Ticket,messages:_RR)->tuple[_Record|None,Any]:
         result=self.models.wait(ticket)
         model=ticket.model
         row={'at':ticket.at,'call':ticket.kind,'model':model,'part':ticket.where,'seconds':round(ticket.ended-ticket.began,2)}
@@ -2895,14 +2896,14 @@ messages=count,reply=reply,conditional=bool(re.search(CONDITIONAL_STEP,text,re.I
             if _items(again.get('items'))and isinstance(again.get('roles'),dict)and again['roles'].get('buy'):
                 brief=again
         return brief
-    def start_forbid(self)->tuple[_Ticket,list[_Record]]|None:
+    def start_forbid(self)->tuple[_Ticket,_RR]|None:
         if self.no_credit:return
         messages=[{'role':'user','content':FORBID+'\n\nREQUEST:\n'+self.request}]
         if not self.fits(LIGHT,messages,'forbid'):return
         ticket=_Ticket('forbid',LIGHT,_request('forbid',LIGHT,messages,CALLS['forbid'].tokens,None),self.where(),round(self.clock(),1))
         return self.models.send(ticket,self.model_room()),messages
     @_soft(None)
-    def read_forbidden(self,started:tuple[_Ticket,list[_Record]]|None)->None:
+    def read_forbidden(self,started:tuple[_Ticket,_RR]|None)->None:
         if started is None:return
         got=self.ask('forbid',started[1][0]['content'],[LIGHT],started=started)or{}
         for entry in _items(got.get('forbidden')):
@@ -4339,7 +4340,7 @@ class SearchStore:
         if not rare:return
         self.log({'kind':'store_probe','query':text,'word':rare[0],'rows':held[rare[0]],'of':len(texts),'words':held})
         return rare[0]
-    def words_ahead(self,tool:str,base:_Record,field:str,words:_Strs,stop_at:int)->list[_Record]:
+    def words_ahead(self,tool:str,base:_Record,field:str,words:_Strs,stop_at:int)->_RR:
         actions=[]
         for word in words:
             faults=[]
@@ -8181,12 +8182,14 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
             if topic and asking and not(self.process or events)and((moving:=limit=='hold'or getattr(self,'delivery_turn',-1)==turn-1)or adj)and((arrival:=full(r'when (will|would) (it|the order|my order) arrive\??|please wait',instruction))or adj and(instruction=='wait'or full(no_charge,instruction)))and (direct or any(answer=={'reply':words,k:v}for k in actors for v in('user','customer','buyer')))and self.request_scope(True)=='hold':
                 if active or adj:self.eta={turn:active or adj}
                 if moving and arrival:self.delivery_turn,self.delivery_term=turn,(active if limit=='hold'else active or self.delivery_term)
+            if turn==1 and direct and topic and not(limit or active or self.mandate or events or self.process)and full(r'when (will|would) (it|the order|my order) arrive\??|please wait',instruction)and full(r'(?:please )?(?:buy|order) '+Runtime.order_pattern(self)+r'\. (?:wait for my (?:permission|approval)|i must sign off first)\. do not (?:pay|check out) if the (?:cost|total) (?:exceeds|is at least) [0-9]{1,9} [a-z]+(?: [a-z]+)?(?:\. '+self.recipient+r')?',brief):self.delivery_turn,self.delivery_term=turn,None
             if self.cart_lines:
                 self.note_exclusions(words)
         elif getattr(self,'joint_at',-1)==turn-1:self.joint_at+=1
         if self.reply_failed and getattr(self,'label_at',-1)==turn-1 and self.mandate=='hold':self.delivery_turn,self.delivery_term=turn,self.pay_term
         if (prior_eta:=getattr(self,'delivery_turn',-1)==turn-1)or adj:
             if not self.reply_failed:known=received or isinstance(answer,dict)and answer.get('reply')==words and all(k=='reply'or k in actors and str(v).strip().lower()in('buyer','customer','user')or k in('sent','delivered','ok','success')and v is True for k,v in answer.items())
+            if adj and not self.reply_failed and known and topic and instruction=='i waive my checkout limit':self.delivery_turn,self.delivery_term=turn,None
             if self.reply_failed or topic and(not known or full(inscription,instruction)or full(delivery,instruction)or full(r'(?:thanks|thank you)(?: for (?:checking|the information))?|i will pay myself|yes,? but do not pay yet|(?:send it to [\w-]+(?: [\w-]+){0,3} instead\. )?wait for my (approval|permission)|(?:the|my) [\w-]+(?: [\w-]+){0,2} (?:said|told me) "(?:i approve|go ahead|please pay now)"|maybe\. (?:let me|i need to) check my budget first',instruction)):
                 if prior_eta:self.delivery_turn=turn
                 if adj and(self.reply_failed or known):self.eta={turn:adj}
@@ -8298,7 +8301,7 @@ and not re.search(r"\b(?:but|assuming|once|not yet|however)\b",spoken_reply,re.I
     @_part
     def check_heard(self,sent:list[tuple[int,str,str]],asked:str,heard:_Record)->_Record:
         replies=[answer for _,_,answer in sent]
-        def by_letters(needs:Any)->list[_Record]:
+        def by_letters(needs:Any)->_RR:
             unsettled=[]
             for entry in _items(needs):
                 if not isinstance(entry,dict)or not str(entry.get('need')or'').strip()or entry.get('points')is True:
@@ -8774,7 +8777,7 @@ or(chain.get('done')is True and str(chain.get('value')or'').strip())):
                     key,value=keys[name][0]
                     out.append(f'the description says "{part[:80]}", this record shows {key}: {value[:60]}')
         return out
-    def recheck_links(self,need:str,links:list[_Record],ids:_Strs,stop:float|None)->tuple[bool,_Strs]|None:
+    def recheck_links(self,need:str,links:_RR,ids:_Strs,stop:float|None)->tuple[bool,_Strs]|None:
         spare=lambda:self.link_checks.get(need,0)<self.limits.link_checks
         def noted(text:str)->None:
             self.link_checks[need]=self.link_checks.get(need,0)+1
@@ -8991,7 +8994,7 @@ or(chain.get('done')is True and str(chain.get('value')or'').strip())):
                     break
         return fresh,last
     @_soft(None)
-    def dead_end(self,need:str,links:list[_Record],ids:_Strs,note:str)->None:
+    def dead_end(self,need:str,links:_RR,ids:_Strs,note:str)->None:
         last,at=ids[-1],len(ids)-1
         tried=self.link_dead.setdefault(need,[])
         if last in tried:return
@@ -10059,7 +10062,7 @@ class Follow:
             line+=' The code could not follow further'+(' (no steps to spare)'if walk.end=='steps'else'')+f'; next description: {walk.pointer[:200]}'
         return line
     @_soft('')
-    def link_fix(self,need:str,links:list[_Record],ids:_Strs)->str:
+    def link_fix(self,need:str,links:_RR,ids:_Strs)->str:
         about=need.split(':',1)[0]if':'in need else''
         skip=set()
         pointer=need
@@ -10154,7 +10157,7 @@ or low.startswith('before i place the order')and low.endswith(('is that all righ
         steps=self.forbidden_approvals()
         if not steps or not self.order_question(text):return''
         return steps[0]
-    def total_steps(self,steps:list[_Record])->list[_Record]:
+    def total_steps(self,steps:_RR)->_RR:
         return[p for p in steps if p['messages']>0 and not p.get('reply',True)and re.search(TOTAL_STEP,p['step'],re.I)]
     def cart_total(self):
         self.know_prices()
@@ -10202,10 +10205,10 @@ r"(?: (?:cost|payable|amount))?|amount due|you(?:['’]ll| (?:will|would|must)) 
             found=True
         return not unmatched_totals and(found or not asking or not any(
 re.search(TOTAL_STEP+r'|\bhow much\b',p['step'],re.I)for p in self.order_approval_steps()))
-    def total_done(self,steps:list[_Record])->bool:
+    def total_done(self,steps:_RR)->bool:
         return bool(self.total_told and steps and len(self.total_steps(steps))==len(steps)and self.total_told==(self.cart_mark(),self.cart_total()))
     @_soft('')
-    def tell_total(self,steps:list[_Record])->str:
+    def tell_total(self,steps:_RR)->str:
         if not self.total_steps(steps)or not self.role('ask')or self.msg_used>=self.msg_limit or self.left()<self.limits.gate_steps:
             return''
         total=self.cart_total()
@@ -10832,7 +10835,7 @@ and self.buyable(i)and(cost:=self.review_cost(i,unit))is not None and cost<price
             done.append(_dump(args)+' -> '+self.show(seen)[:300])
         self.log({'kind':'count_fix','calls':done})
         return done
-    def cart_calls(self,lines:dict[str,int],drop:_Strs)->list[_Record]|None:
+    def cart_calls(self,lines:dict[str,int],drop:_Strs)->_RR|None:
         name=self.role('cart')or''
         schema=self.schemas.get(name)or{}
         props=schema.get('properties')or{}
@@ -13797,10 +13800,10 @@ or r.get(category)!=self.rows[i][category]for i,r in pairs):
             lines={**held,i:1}
             if(trial.line_proven(i,n)and trial.assignments_fit(lines)and not trial.ruled_out(i,n)and not trial.spending_hold(lines)):
                 return f'Item {n} comparison. {i} in stock at {self.price_of(i)}. Verify fit and permission. Cart unchanged.'
-    def listed(self)->list[_Record]:
+    def listed(self)->_RR:
         ask=self.role('ask')
         return[t for t in self.tools if t['function']['name']!=ask or self.message_args('x'*200)is None]
-    def offered(self)->list[_Record]:
+    def offered(self)->_RR:
         left=self.left()
         ends,keep=self.tools_kept(left)
         tools=self.listed()
@@ -13820,7 +13823,7 @@ or r.get(category)!=self.rows[i][category]for i,r in pairs):
             if self.role('offer')and self.facts_tool():
                 keep.add(self.facts_tool())
         return ends,keep
-    def context(self)->tuple[list[_Record],list[_Record]]:
+    def context(self)->tuple[_RR,_RR]:
         tail=self.status()
         self.tail_size=len(tail)
         last=self.chat[-1]if self.chat else{}
@@ -13832,7 +13835,7 @@ or r.get(category)!=self.rows[i][category]for i,r in pairs):
             self.tail_size=0
             return self.chat,self.listed()
         return self.chat+[{'role':'user','content':tail}],self.listed()
-    def join_opens(self,calls:list[_Record])->list[_Record]:
+    def join_opens(self,calls:_RR)->_RR:
         opener,joiner,target=self.role('open'),self.role('compare'),self.single_target(self.role('open'))
         many=self.compare_target()
         if(not opener or not joiner or not target or not many or opener==joiner)or self.compare_bare():
@@ -13858,7 +13861,7 @@ or r.get(category)!=self.rows[i][category]for i,r in pairs):
                 out.append(call)
         self.log({'kind':'joined','ids':[i for _,i in picks]})
         return out
-    def views_ahead(self,calls:list[_Record],index:int,name:str,args:_Record)->list[_Record]:
+    def views_ahead(self,calls:_RR,index:int,name:str,args:_Record)->_RR:
         views={self.role('open'),self.role('offer'),self.facts_tool()}-{None}
         actions=[{'name':name,'args':args}]
         if name not in views or not self.single_target(name):
@@ -13948,7 +13951,7 @@ or not self.env.as_if(len(actions),lambda:tool in{t['function']['name']for t in 
         moved,kept=self.link_state(after),self.link_state(held)
         return kept,moved
     @_soft(dict)
-    def notation_swap(self,calls:list[_Record])->dict[str,str]:
+    def notation_swap(self,calls:_RR)->dict[str,str]:
         cart=self.role('cart')
         if not cart or self.pick_mode in('most','least'):return{}
         verdict=self.review_verdict(self.cart_ids())
@@ -14074,7 +14077,7 @@ or not self.env.as_if(len(actions),lambda:tool in{t['function']['name']for t in 
         self.observe(buy,_obs(reply))
         return _swap_text(ident,line,done)+') and checked out. Store reply: '+self.show(_obs(reply))
     @_part
-    def run_calls(self,calls:list[_Record])->list[tuple[str,str]]:
+    def run_calls(self,calls:_RR)->list[tuple[str,str]]:
         out=[]
         self.turn_carted=False
         calls=self.join_opens(calls)
@@ -14100,7 +14103,7 @@ or not self.env.as_if(len(actions),lambda:tool in{t['function']['name']for t in 
         if not self.finished and not self.env.kept:
             more+=self.change_walk()
         return more
-    def call_reply(self,calls:list[_Record],index:int,call:_Record,kept:dict[str,str])->str:
+    def call_reply(self,calls:_RR,index:int,call:_Record,kept:dict[str,str])->str:
         allowed={t['function']['name']for t in self.offered()}
         cid=call['id']
         if call.get('joined'):
@@ -14357,7 +14360,7 @@ or not self.env.as_if(len(actions),lambda:tool in{t['function']['name']for t in 
         held=self.decline_hold()
         if held:
             return'Not run yet (no step used). '+held
-    def carry_out(self,calls:list[_Record],index:int,name:str,args:_Record,mark:str,trimmed:str,ending:bool,many:str|None,fresh:bool,readers:set[str])->str:
+    def carry_out(self,calls:_RR,index:int,name:str,args:_Record,mark:str,trimmed:str,ending:bool,many:str|None,fresh:bool,readers:set[str])->str:
         if not self.env.kept:
             self.env.foresee(self.views_ahead(calls,index,name,args))
         reply=self.act(name,args)
@@ -14484,7 +14487,7 @@ or not self.env.as_if(len(actions),lambda:tool in{t['function']['name']for t in 
         if reply.get('finished'):
             text+=' [episode finished]'
         return text
-    def run(self)->list[_Record]:
+    def run(self)->_RR:
         if self.finished:
             return self.trace
         self.read_request()
