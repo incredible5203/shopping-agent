@@ -1098,3 +1098,9 @@ The independent review reproduced the original panels. In 63 scripted payment co
 [Causes and alternatives](analysis/v75-plan/README.md) · [Decision and rollback](update-plan-agent-v75-2026-12-21.md) · [Reproduction](analysis/v75-plan/replay.md) · [Verified manifest](analysis/v75-plan/out/verified.json)
 
 Frozen control `00ac445894d4746786df6d192f2fa6f17cac9e06`. Select AH for the next local build. Sharing the existing amount suffix leaves room to recognize a request to postpone a decision on the current offer. In the 87-case dialogue panel AH retains 27 supported orders and prevents 30 unsupported ones. Extending product names affects the receipt check and loses six supported orders. The cached-payment diagnostic loses nine completions after hidden reversals. Neither enters AH. The 115 historical misses remain. The next recovery study should start at the first incorrect addition. Keep v74 frozen and hold release. No paid evaluation or submission.
+
+## December 21 · review check and revised v75 priorities
+
+[Review findings and new counterexamples](analysis/v75-recheck/README.md) · [Current decision](update-plan-agent-v75-2026-12-21.md) · [Reproduction](analysis/v75-recheck/replay.md) · [Evidence manifest](analysis/v75-recheck/out/verified.json)
+
+The independent results reproduced on frozen v74. Keep AH isolated for local work. Payment evidence, first authorization and monetary conditions block release. On 219 scripted visits AH improves 129 to 132 correct and leaves all 39 repeat attempts in 63 payment continuations. A wider price guard lost valid orders at decimal equality. At the first incorrect cart write, restoring the required operation produced 73 product-correct carts, of which 23 still required approval. No additional order was submitted. See the revised decision for the separate trials and acceptance gates.
