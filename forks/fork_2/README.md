@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** The [v96 timing audit](analysis/v96-review/review-Codex.md) checks whether each cart change had permission when it reached the store. [Independent trials](analysis/v96-review/README.md) support adding fixed-cart recognition and renewed cancellation to the [revised v97 plan](update-plan-agent-v97-Codex-2026-12-21.md). A broader rule increased unauthorized operations in 12 staged visits and was excluded. The frozen v96 remains installed.
+
 **December 21, 2026.** The [v96 dependency review](analysis/v97-plan/review-Codex.md), [paired trials and replay](analysis/v97-plan/README.md) and [v97 decision](update-plan-agent-v97-Codex-2026-12-21.md) trace when a buyer's price limit is lost and how to confirm quantities while withholding payment on an invalid quote. The selected changes remain experimental.
 
 **December 21, 2026.** [Frozen v96](freeze-agent-v96-Codex-2026-12-21.md) and [implementation record](build-log-agent-v96-Codex.md) with [independent verification](analysis/v96-build/README.md). Free delivery, disclosure and price restrictions keep separate evidence. The 22 primary panels recover 352 visits with all 10,528 correct sales retained. Evaluation only.
