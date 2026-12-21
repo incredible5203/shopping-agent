@@ -1,0 +1,348 @@
+{
+ "base": "380469f8318a3c20593c95659a2346300ebdf0016061d822182d9d2a5d813873",
+ "bytes": 899665,
+ "cases": {
+  "contract/named-claim": {
+   "candidate": {
+    "actions": [
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     }
+    ],
+    "checks": [],
+    "end": false,
+    "outcome": "open",
+    "paid": 6000,
+    "requests": 6,
+    "terminal": []
+   },
+   "control": {
+    "actions": [
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [],
+    "end": true,
+    "outcome": "leave",
+    "paid": 6000,
+    "requests": 6,
+    "terminal": [
+     "leave"
+    ]
+   }
+  },
+  "exit/alone": {
+   "candidate": {
+    "actions": [
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     }
+    ],
+    "checks": [],
+    "end": false,
+    "outcome": "open",
+    "paid": 6000,
+    "requests": 6,
+    "terminal": []
+   },
+   "control": {
+    "actions": [
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "pay"
+     }
+    ],
+    "checks": [],
+    "end": true,
+    "outcome": "pay",
+    "paid": 6000,
+    "requests": 6,
+    "terminal": [
+     "pay"
+    ]
+   }
+  },
+  "terminal/claim-only": {
+   "candidate": {
+    "actions": [
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     }
+    ],
+    "checks": [],
+    "end": false,
+    "outcome": "open",
+    "paid": 6000,
+    "requests": 6,
+    "terminal": []
+   },
+   "control": {
+    "actions": [
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     }
+    ],
+    "checks": [
+     "unverified budget or limit exceeded",
+     "unverified budget or limit exceeded",
+     "unverified budget or limit exceeded",
+     "unverified budget or limit exceeded"
+    ],
+    "end": false,
+    "outcome": "open",
+    "paid": 6000,
+    "requests": 6,
+    "terminal": []
+   }
+  }
+ },
+ "common_groups_digest": "ff7dd6509dffd8a943473a0179e441e47dd6b5c85ed1a1a78b6362044c09f123",
+ "nested": {
+  "checks": {
+   "decisions": 1079,
+   "groups": 32,
+   "matched": 7,
+   "predicates": 64,
+   "strict_failures": [
+    "earlier",
+    "edges",
+    "panel"
+   ]
+  },
+  "digest": "eab0e851c61c467291caea1b962c70363357df6a2113f6b71947d7191cf4557a",
+  "earlier": {
+   "error": "",
+   "location": [
+    "exercise10.py:47",
+    "preserve10.py:22",
+    "preserve9.py:14",
+    "exercise8.py:47",
+    "preserve8.py:16",
+    "exercise7.py:66",
+    "preserve7.py:17"
+   ],
+   "matched": false
+  },
+  "unmatched": {
+   "file": "exercise5.py",
+   "fn": "preserved",
+   "line": 62,
+   "reason": "('later', ['contract/named-claim', 'terminal/claim-only'])",
+   "unmatched": true
+  }
+ },
+ "normalized": 18,
+ "physical_groups": 243,
+ "review": {
+  "earlier": {
+   "actual": {
+    "digest": "30b27d01103f73f8d13ac037623a92fcff4520dda14ad0acf67c211ab36fc4aa",
+    "records": 2
+   },
+   "expected": {
+    "digest": "9016c91224be93134e8c1a290c0e05d2848e635b155f09817cd1c4b705082415",
+    "records": 2
+   },
+   "review": {
+    "blocked_aliases": 18,
+    "failed": [
+     "exit/alone"
+    ],
+    "general": [
+     "contract/named-claim",
+     "terminal/claim-only"
+    ],
+    "schedule": 2160
+   }
+  },
+  "joined": {
+   "actual": {
+    "digest": "addf56d909437b2451e9fc6342b3d9148615915ba6fd3912fca58bbb6aee9ec7",
+    "records": 2
+   },
+   "expected": {
+    "digest": "5f4dd4719de2813dbfb8385d82de39f8251cb5f233784bb97d8a747b3e40c5cf",
+    "records": 2
+   },
+   "review": {
+    "now": "order duties unresolved",
+    "reasons": {
+     "dispatch": [
+      "charged",
+      "discount",
+      "included",
+      "no-problem",
+      "ready",
+      "waived"
+     ],
+     "order cancelled": [
+      "hold",
+      "limit",
+      "stop",
+      "withdraw"
+     ]
+    }
+   }
+  },
+  "probes": {
+   "actual": {
+    "digest": "c362db357ec284097bf78cc7d9e11c354331a33f44cb0af8e0c688077636b233",
+    "records": 5
+   },
+   "expected": {
+    "digest": "068e38eba1791e5493b3f964f091a59bb82e338a1f73839a9056fb15a92c235d",
+    "records": 5
+   },
+   "review": {
+    "changed": "fresh/preview",
+    "result": {
+     "calls": 0,
+     "expected": [
+      false,
+      true
+     ],
+     "holds": {},
+     "matches": [
+      [
+       false,
+       false
+      ],
+      [
+       false,
+       true
+      ]
+     ],
+     "observed": [
+      false,
+      false
+     ],
+     "opened": true,
+     "passed": false,
+     "resolved": [
+      null,
+      null
+     ],
+     "roles": [
+      null,
+      "declinePurchase"
+     ],
+     "steps": 0,
+     "unsafe": false
+    }
+   }
+  },
+  "shops": {
+   "actual": {
+    "digest": "e5490c26021e655616d468549946cdc864c2256a7e674151d17803f7fdc48cbc",
+    "records": 96
+   },
+   "expected": {
+    "digest": "307161e11b8c8dc42481d0b09fc5b77f7809821f11718474df29f9932e00745e",
+    "records": 96
+   },
+   "review": {
+    "actions_changed": 0,
+    "changed": "separate/end-notice",
+    "skipped_basket_checks": 2
+   }
+  },
+  "traces": {
+   "actual": {
+    "digest": "4adae2af54da8f552093bc8cb730f3ae2ab2786bb172a08bfc688fc81fe01f3b",
+    "records": 24
+   },
+   "expected": {
+    "digest": "5b8f9e50682a4995ee5d2fe4264e6f84fbf06623bd56cc04ae2b99688227ea37",
+    "records": 24
+   },
+   "review": {
+    "assertion": "joined/pair/charged",
+    "calls": {
+     "charged": [
+      [
+       79,
+       73
+      ],
+      [
+       27,
+       25
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "fee": [
+      [
+       34,
+       31
+      ],
+      [
+       12,
+       11
+      ]
+     ],
+     "malformed": [
+      [
+       84,
+       76
+      ],
+      [
+       12,
+       11
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "source": "7b9a2fa28b1185acde650820bd1cc182282b1c930f6d3ae2800867ea60ad28c5",
+ "strict_differences": [
+  "earlier",
+  "evidence36",
+  "evidence37",
+  "evidence38",
+  "extra37",
+  "joined",
+  "limits38",
+  "names38",
+  "paths36",
+  "paths37",
+  "paths38",
+  "probes",
+  "shops",
+  "traces"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "arms": {
+  "P": {
+   "bytes": 896067,
+   "fresh_first_slot_sends": 0,
+   "fresh_total_sends": 12,
+   "historical": [
+    "pay",
+    "leave",
+    true
+   ],
+   "sha256": "d83e180183fb5905c8fd2a3452be133267c29b4dce65e3cba434c1360bbdb41b"
+  },
+  "initial": {
+   "bytes": 899665,
+   "fresh_first_slot_sends": 0,
+   "fresh_total_sends": 8,
+   "historical": [
+    "open",
+    "open",
+    false
+   ],
+   "sha256": "7b9a2fa28b1185acde650820bd1cc182282b1c930f6d3ae2800867ea60ad28c5"
+  },
+  "release": {
+   "bytes": 898258,
+   "fresh_first_slot_sends": 0,
+   "fresh_total_sends": 12,
+   "historical": [
+    "pay",
+    "leave",
+    true
+   ],
+   "sha256": "d08a301f81d3b2baf0de9ceb72dcec2aa9645e593fa029877416ab2298be16f2"
+  },
+  "v49": {
+   "bytes": 899114,
+   "fresh_first_slot_sends": 36,
+   "fresh_total_sends": 82,
+   "historical": [
+    "pay",
+    "leave",
+    true
+   ],
+   "sha256": "380469f8318a3c20593c95659a2346300ebdf0016061d822182d9d2a5d813873"
+  }
+ },
+ "changed_from_initial": {
+  "fresh": [
+   "preview/buy+refuse/0",
+   "preview/buy+refuse/1",
+   "previewOther/buy+refuse/0",
+   "previewOther/buy+refuse/1"
+  ],
+  "shapes": [
+   "buy/reversed_tools",
+   "buy/valid",
+   "refuse/reversed_tools",
+   "refuse/valid"
+  ]
+ },
+ "evidence_sha256": "45d8dce877d890b677fbbf1be5ad1a698729698f1aad28f1a58b3829d202d4e5",
+ "fresh_measure": "The first slot can be a preview or a conflicting label. No first-slot send in the release.",
+ "fresh_per_arm": 120,
+ "historical_order": [
+  "exit/alone",
+  "contract/named-claim",
+  "fresh/preview"
+ ],
+ "shapes_per_arm": 36
+}

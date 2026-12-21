@@ -59,7 +59,7 @@ def planning():
         spec = importlib.util.spec_from_file_location("trial60", generator)
         study = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(study)
-    study.HERE, study.FORK = Q, FORK
+    study.HERE, study.FORK, study.J = Q, FORK, Path(study.store.__file__).parent
     assert study.BASE.encode() == old and study.FINAL == FINAL
     assert Path(study.store.__file__) == ROOT / "winners/research/race60-Codex_jasmine/transfer_jasmine.py"
     return study
@@ -76,7 +76,10 @@ def approved():
 def implement():
     from correction50 import revise
     code = approved()
-    assert all(not (FORK / p).is_symlink() and (FORK / p).read_text() == revise(planning(), "PNAL") for p in SOURCES[:2])
+    inputs = [FORK / p for p in SOURCES[:2]]
+    assert all(not p.is_symlink() for p in inputs)
+    assert inputs[0].read_bytes() == inputs[1].read_bytes()
+    assert inputs[0].read_text() in (planning().BASE, planning().trial(FINAL), revise(planning(), "PNAL"))
     assert not any((FORK / ("agent_v50." + ext)).exists() for ext in ("py", "json"))
     compile(code, "<agent>", "exec", dont_inherit=True)
     (FORK / "agent.py").write_text(code)
