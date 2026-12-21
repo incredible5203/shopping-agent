@@ -9856,33 +9856,32 @@ class CartGate:
     or direct and not self.simple_tools() or not self.direct_order(self.items[0])
     or [r[3] for r in self.step_rows]!=[self.cart_tool,self.ask_tool]):return False
     q=self.unit_question(text,self.items[0])
-    i,n=next(iter(self.cart_lines.items()))
-    row=self.rows.get(i,{})
+    (i,n),=self.cart_lines.items()
+    r=self.rows.get(i,{})
     cv,pay,name=getattr(self,'cart_view',None),self.money,self.items[0].name.lower()
     units='USD CAD AUD NZD SGD HKD GBP EUR JPY CHF CNY KRW INR'.split()
-    if (not q or n!=1 or type(n) is not int or not isinstance(row,dict) or direct and set(row)-{'sku','title','category','price','stock','currency'}
-    or direct and not self.simple_view(row) or (u:=row.get('currency'))!=q[2].upper() and(direct or str(u).lower()!=q[2]) or direct and q[2].upper() not in units
+    if (not q or n!=1 or type(n) is not int or not isinstance(r,dict) or direct and set(r)-{'sku','title','category','price','stock','currency'}
+    or direct and not self.simple_view(r) or (u:=r.get('currency'))!=q[2].upper() and(direct or str(u).lower()!=q[2]) or direct and q[2].upper() not in units
     or not isinstance(pay,str) or direct and pay not in units or pay.upper()==q[2].upper()
-    or row.get('sku')!=i or not isinstance(cv,dict) or type(row.get('price')) not in(int,float)
-    or type(row.get('stock')) is not int or row['stock']<1 or not isinstance(row.get('title'),str)
-    or row['title'].lower()!=name):return False
-    if 'category' in row and str(row['category']).lower() not in(name,name+'s'):return False
+    or r.get('sku')!=i or not isinstance(cv,dict) or type(r.get('price')) not in(int,float)
+    or type(r.get('stock')) is not int or r['stock']<1 or not isinstance(r.get('title'),str)
+    or r['title'].lower()!=name):return False
+    if 'category' in r and str(r['category']).lower() not in(name,name+'s'):return False
     v=float(q[1])
-    expected=dict(ok=True,cart=[dict(sku=i,qty=1)],currency=pay,total=v)
+    bill=dict(ok=True,cart=[dict(sku=i,qty=1)],currency=pay,total=v)
     if getattr(self,'delivered_at',None)==2 and not direct:
-      terms=cv.get('terms')
-      expected['terms']=terms
+      t=cv.get('terms')
+      bill['terms']=t
+      if type(cv.get('shipping')) in (int,float):bill['shipping']=0
     elif (direct and not getattr(self,'unknown_terms',False) and not getattr(self,'early_clock',False)
     and len(getattr(self,'early_terms',()))==1):
-      terms=self.early_terms[0]
+      t=self.early_terms[0]
     else:return False
-    if (not isinstance(terms,str) or cv!=expected or cv['ok'] is not True
+    if (not isinstance(t,str) or cv!=bill or cv['ok'] is not True
     or type(cv['cart'][0]['qty']) is not int or type(cv['total']) not in(int,float)
-    or not (v>0 and v==row['price']==self.cart_total()==self.payable)):return False
-    charge=r'(?:you will be charged|we will charge (?:you|your card)|the (?:only |final )?(?:charge|payment) (?:will be|is)) '
-    fixed=r'(?:[.!] no (?:other|alternative) (?:payment )?currency is (?:accepted|available))?[.!]?'
-    m=re.fullmatch(charge+ORDER_AMOUNT+fixed,terms.strip().lower())
-    return bool(m and m[2].upper()==pay.upper() and float(m[1])==v)
+    or not (v>0 and v==r['price']==self.cart_total()==self.payable)):return False
+    m=re.fullmatch(r'(?:you will be charged|we will charge (?:you|your card)|the (?:only |final )?(?:charge|payment) (?:will be|is)) '+ORDER_AMOUNT+r'(?:[.!] no (?:other|alternative) (?:payment )?currency is (?:accepted|available))?[.!]?',t.strip().lower())
+    return bool(m and m[2].upper()==pay.upper() and (float(m[1])==v or not direct and float(m[1])>0))
   def message_evidence(self,text,obs,direct=False,current=True,delivery=False):
     is_d,rx=isinstance(obs,dict),re.fullmatch
     self.last_message=None
