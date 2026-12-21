@@ -1602,6 +1602,11 @@ def _checkout_fields(brief,schemas,buy,faults):
   return _shape(dict(brief.get('buy_args') or{}),schemas.get(buy),'args',faults)
 def _aisle(rows,i,cat_key):
   return str((rows.get(i) or{}).get(cat_key) or '')
+_TONES=('red','orange','yellow','green','blue','purple','pink','brown','black','white','gray')
+def _opposed(k,a,b):
+  if k=='color':return a in _TONES and b in _TONES and a!=b
+  groups=(('steel','stainless steel','aluminum','aluminium','metal'),('wood','wooden'),('ceramic',),('plastic',))
+  return any(a in g and b not in g for g in groups)and any(b in g for g in groups)
 def _requested(item):
   return[m for m in item.musts+item.told if m not in item.dropped]
 def _paging_key(self,tool):
@@ -10527,6 +10532,10 @@ class CartLines:
       if (stock is not None and n>stock or each and budget and(p is None or p>budget+1e-8)
       or money and unit and str(money).upper()!=str(unit).upper()):
         return False
+      if self.consent and len(self.items)==len(self.cart_lines)==1 and not self.options.get(i):
+        for k in ('color','material'):
+          w={m[1].lower()for t in _requested(self.items[0])if(m:=re.fullmatch(k+r'\s*[:=]\s*(.+)',t.strip(),re.I))}
+          if len(w)==1 and type(x:=row.get(k))is str and _opposed(k,x.strip().lower(),w.pop())and self.consent==self.order_key():return False
       matches=self.basket_owners(i)
       if self.same_variant(row,matches):
         return False
@@ -16570,7 +16579,7 @@ class HrCore:
           if re.fullmatch(r'the '+subject+r' (?:costs |is |is priced at )'+money+r' (?:with|including) (?:free|complimentary) (?:postage|delivery|shipping)[.!] (?:want it|would you like it|do you want it)\?',claim,re.I):break
           tint=re.fullmatch(r'(?:there is|i can offer|i found|i have) (?:a|an) ([a-z]+) '+re.escape(row['title'])+r' (?:at|for) '+money+r'[.!] (?:would you like it|do you want it|does (?:it|that) work(?: for you)?)\?',claim,re.I)
           if tint:
-            known=('red','orange','yellow','green','blue','purple','pink','brown','black','white','gray')
+            known=_TONES
             listed_tone,offered_tone=(tone.lower().replace('grey','gray') for tone in(row['color'],tint[1]))
             if listed_tone in known and offered_tone in known and listed_tone!=offered_tone:break
             if offered_tone in('maroon','coral') and listed_tone in('green','blue','yellow','white','black'):break
@@ -16578,12 +16587,7 @@ class HrCore:
             if listed_tone in known and offered_tone in shades and listed_tone not in shades[offered_tone]:break
           if re.fullmatch(r'the '+subject+r' costs '+money+r' and (?:includes|comes with) (?:a|an) free [a-z]+(?: [a-z]+)?[.!] (?:do you want it|would you like it)\?',claim,re.I):break
           material=re.fullmatch(r'(?:i found|i have) (?:an?|the) '+re.escape(row['color'])+r' ([a-z]+) '+re.escape(row['title'])+r' (?:at|for) '+money+r'[.!] (?:would you like it|do you want it)\?',claim,re.I)
-          if material:
-            actual=str(row.get('material')).lower()
-            stated=material[1].lower()
-            metals=('steel','stainless steel','aluminum','aluminium','metal')
-            kinds=(metals,('wood','wooden'),('ceramic',),('plastic',))
-            if any(actual in group and stated not in group for group in kinds) and any(stated in group for group in kinds):break
+          if material and _opposed('material',str(row.get('material')).lower(),material[1].lower()):break
           price=re.fullmatch(r'(?:the price of the '+subject+r' is |the '+subject+r' (?:costs |is priced at |is )|(?:i found|i have) (?:an? |the )'+subject+r' (?:at|for) )([0-9]{1,9}) ([a-z]{3})[.!](?: [^.!?0-9]+\?)?',claim,re.I)
           if price and(int(price[1])!=row['price'] or price[2].upper()!=row['currency']):
             break
