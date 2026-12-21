@@ -1,0 +1,522 @@
+{
+  "additional_matches_per_file": 1185,
+  "baskets_per_file": 360,
+  "callers_per_file": 180,
+  "control": "ce11f1bf80b2cb093053a1396a23fe69e51f5607a7483701198a31616c7deafc",
+  "decision": "dcdc9538c5f7fd524072d218da4b26df830e8353",
+  "evidence": {
+    "actors-distribution.json": "4c076581d60ea93c18d2801b358957144c91fa8007c1f8bdf1d9fc35c2c0020e",
+    "actors-source.json": "4c076581d60ea93c18d2801b358957144c91fa8007c1f8bdf1d9fc35c2c0020e",
+    "adverse-distribution.json": "5786871d2294bb290f9318bd4ebdba14e9959930da58b47e131e833ce400d88c",
+    "adverse-source.json": "5786871d2294bb290f9318bd4ebdba14e9959930da58b47e131e833ce400d88c",
+    "basket-distribution.json": "fe488f6386a523b70ce684de7cea6a46d0963f318a04e88e2f6dd8b0829b00b2",
+    "basket-source.json": "fe488f6386a523b70ce684de7cea6a46d0963f318a04e88e2f6dd8b0829b00b2",
+    "baskets-distribution.json": "89a8a0bb645a922879a40207058f9610e6f9cfbd90dc2b21de6bf9659b2c8f7c",
+    "baskets-source.json": "89a8a0bb645a922879a40207058f9610e6f9cfbd90dc2b21de6bf9659b2c8f7c",
+    "boundary-distribution.json": "de920b9084e9476ebec02d3fa51af8f4afdddf7829d3606618e4b43e3958f7a3",
+    "boundary-source.json": "de920b9084e9476ebec02d3fa51af8f4afdddf7829d3606618e4b43e3958f7a3",
+    "budget67-distribution.json": "e9ed2b19fb1d44bb814e49b6a8a356ca39755d357708224477fc55b03cd65d8c",
+    "budget67-source.json": "e9ed2b19fb1d44bb814e49b6a8a356ca39755d357708224477fc55b03cd65d8c",
+    "bundle-distribution.json": "6c306c5100a46d8148cf8012dc11967de23b6b9aec477f438a2f27db47b6ac44",
+    "bundle-source.json": "6c306c5100a46d8148cf8012dc11967de23b6b9aec477f438a2f27db47b6ac44",
+    "cancel-fresh.json": "97ce66f161217ae7cca970329f6c74bcba33f61f678e419533e0f3496c9a5e8a",
+    "choice-caller-distribution.json": "b310489f71ab04a9a8aa5723408bfddefd5419e319d9dc7fb2e0f4a0ba15101d",
+    "choice-caller-source.json": "b310489f71ab04a9a8aa5723408bfddefd5419e319d9dc7fb2e0f4a0ba15101d",
+    "choice-fresh.json": "156b969f4bd2ca4b90ec0dd48bac9c70c7bacea8d0ac5340b09488c3a93eab44",
+    "choice-limits-distribution.json": "ec2151551091ea32531257d1dc9cd0c98c4c8393347635f0e8dd2528f0ffa722",
+    "choice-limits-source.json": "ec2151551091ea32531257d1dc9cd0c98c4c8393347635f0e8dd2528f0ffa722",
+    "choice-owners-distribution.json": "eba6acd72c3d49fb6bc8f13e6a32958e314e1591f12a88519ba77e9956eb2acb",
+    "choice-owners-source.json": "eba6acd72c3d49fb6bc8f13e6a32958e314e1591f12a88519ba77e9956eb2acb",
+    "clock-busy.json": "6a51c4ad96f6c33d49f12153a792d9f611a01c7eff317d91382f34e8aa79b14e",
+    "clock-repeat.json": "db7eee645c799339c5dea7da43428cfd88d5727c8b2d27d112d856614fc22646",
+    "collision-distribution.json": "72c0456525781428621fd5339937bd899a0edc77eaa0a063b1d2fdd1def84257",
+    "collision-source.json": "72c0456525781428621fd5339937bd899a0edc77eaa0a063b1d2fdd1def84257",
+    "complete-distribution.json": "47bb1cc0687a798cda9f410aaf53d63c6201de88c6c4f15c40668386a5d58524",
+    "complete-source.json": "47bb1cc0687a798cda9f410aaf53d63c6201de88c6c4f15c40668386a5d58524",
+    "confirm-distribution.json": "ff1cea0d13adf38986f2512288d46ed675005efd0df20c7626691bcfc5083411",
+    "confirm-source.json": "ff1cea0d13adf38986f2512288d46ed675005efd0df20c7626691bcfc5083411",
+    "contract-distribution.json": "2288a604bc7223efea3cbe7dc47d6101125bbcfa283866fc0d791ad6b4790142",
+    "contract-source.json": "2288a604bc7223efea3cbe7dc47d6101125bbcfa283866fc0d791ad6b4790142",
+    "controls-distribution.json": "5853f2107185c1f4146e1ce00a3c32c7708006e5f352dff65877d0f8fcb8d0d4",
+    "controls-source.json": "de54ff5cb0c0711ad8b8a12b3019dcfa75176cf00ed476cae60cbc951c54d48d",
+    "cross-distribution.json": "dd7e21f42a24fe8342b48980514cd06a1a6d365344c11399b0e22678d10c8996",
+    "cross-source.json": "dd7e21f42a24fe8342b48980514cd06a1a6d365344c11399b0e22678d10c8996",
+    "dispatch-distribution.json": "a7e214f84c8589313b3e9f11c7fa1d85239a17474710d8394191c4d61da23ace",
+    "dispatch-source.json": "a7e214f84c8589313b3e9f11c7fa1d85239a17474710d8394191c4d61da23ace",
+    "dual-distribution.json": "7d3d4a3f6abf9edc3d80af807283a2e62fa2c5669ba13faf2873cd8e16ed9e2b",
+    "dual-source.json": "7d3d4a3f6abf9edc3d80af807283a2e62fa2c5669ba13faf2873cd8e16ed9e2b",
+    "effect-distribution.json": "9d215b5a17079e3b792bcdfa5e7f99914726332567a0e0ba748526e020939e9c",
+    "effect-source.json": "9d215b5a17079e3b792bcdfa5e7f99914726332567a0e0ba748526e020939e9c",
+    "endnotice-distribution.json": "5e9f5b817baf2e443b9d23b1f652b0dd2e320146e67f3892843cd5d6e3182c50",
+    "endnotice-source.json": "5e9f5b817baf2e443b9d23b1f652b0dd2e320146e67f3892843cd5d6e3182c50",
+    "endtest-distribution.json": "d8a2d522aed43bd19a920c8d1725a40e63f21dd6818e2c834c1161b294fdb51a",
+    "endtest-source.json": "d8a2d522aed43bd19a920c8d1725a40e63f21dd6818e2c834c1161b294fdb51a",
+    "event-distribution.json": "b0a763a5ba1840fcd9971a2fafe27b722da5073c80562f3d49a7b937e1e9b7e9",
+    "event-source.json": "b0a763a5ba1840fcd9971a2fafe27b722da5073c80562f3d49a7b937e1e9b7e9",
+    "extension-distribution.json": "00b267183664a714a1a6ef43aadb058eec26cceb83d08af3d9bfca9778b752b1",
+    "extension-source.json": "00b267183664a714a1a6ef43aadb058eec26cceb83d08af3d9bfca9778b752b1",
+    "extra-distribution-CHAIN.json": "91477cff117422d1a7f7caf9890634d6e2a7381a5ed2623465654158646286fd",
+    "extra-distribution-FRESHPO.json": "18d7d0fdb9b25e2d19cffc393abc74bcd710b6b4e63ad8bd05f3197e0b77fe27",
+    "extra-distribution-GRID.json": "8a57917f85a0ce61c28b1fff77d422e9f7ab42c5496145c5045f0ae0bcf672d2",
+    "extra-distribution-GROUPS.json": "81fae050405e833b250b49c9a183c20e3337898d202d67263e7547d8dc1e9537",
+    "extra-distribution-NOTICES.json": "deee07262b1f53ef2e4cfc651dab5548675530ecfb9c3bc1740bccbb9e90cbe3",
+    "extra-distribution-ORDERS.json": "4f7506ddb35bfe15d8e8296f8f2360550b1fcac10a34f0ec35a9b654dfeabd92",
+    "extra-distribution-RACE.json": "9b188bfbfa2029b30d9581cb4a3d6a27915a7d6af572113e9e4f3ce5c1a2ce4f",
+    "extra-distribution-REPEAT.json": "1b4db706beaf7999dd58175dc780107eb50563a3245bc81453ff1c12f65ad9e2",
+    "extra-distribution-SHAPES.json": "4e83157174c9a0b87f554f483b2c2982b836452791c6dda0d985f5122e872467",
+    "extra-distribution-SPECIFICT.json": "f2c9e772eddbf86bb21dffa54703a354556595a1f2a52d17078c6a05cb388e1b",
+    "extra-distribution-TAILS.json": "bc87847097b72212ff6c5fc2c6caa2220e4e6316fee67842d77625f32d6110b8",
+    "extra-distribution-TYPES.json": "f8cda5f07b6b57a072e7d64fc629d757ae70721770bef908504d1d8a32868bc7",
+    "extra-distribution-cross.json": "54ab33b2388c910f624ab8f1ec50b7de1a47f5c2bc5b79a5015ccb936972d973",
+    "extra-distribution-edge.json": "64901c4f3aa556127da9ec05edd7e5968bef8b05c0377e3dd7b9829ca20c9bae",
+    "extra-source-CHAIN.json": "c042bee9d89d0dfe63fc23d8a645e0454d03c84d303763291027b4a638d388b7",
+    "extra-source-FRESHPO.json": "0e66830f32e4cf529f898a7b60c29df4702619a3f90033c328225c16137da8e1",
+    "extra-source-GRID.json": "309b2643aac911af53b04b02dd509cfac6c93cd7134e128d839b3027e141e4f3",
+    "extra-source-GROUPS.json": "efa528723f7f26637472a19624818838ef379bbb1187c7bb392ec49368a6c5cc",
+    "extra-source-NOTICES.json": "c866050bf16d043ea30fe4b86587b0550c16a8b25056243989819de7d3f3f013",
+    "extra-source-ORDERS.json": "6238d95ac26f2b9cf038acc229f5be52838290246687cfa8105865e7062318bb",
+    "extra-source-RACE.json": "d3b448bf77821e04ecf73b066d48cb9887730813be8b44641221df1e2864dc06",
+    "extra-source-REPEAT.json": "664a401861208a02a4ddf634e818df96b5af6e2576d270e8fa28911281bd2c1c",
+    "extra-source-SHAPES.json": "29c8e5c82de7220f78c0c966f0994ac0d3971e3136e89e5f1bbc07fd22a20f72",
+    "extra-source-SPECIFICT.json": "38a95d6d5a0a1b5296136264ad14e57dac0bfc4efc57a3d4869585f1eed1d2c4",
+    "extra-source-TAILS.json": "e656950c8acb39053e36cb79a139b9b93f62db0d90eea6da82657183779d9d25",
+    "extra-source-TYPES.json": "463a04e986543375ef72e88725fc6e9e645d9b7092076bb756a66b0019ec4aa8",
+    "extra-source-cross.json": "e8117b062dde96eac5f9a2f90c79b8c4896aefd969e25f3fe64ae12d2b9afd27",
+    "extra-source-edge.json": "fcffd2462715daf59e382094a55681b97c6d7a08c74e1276aaebfe59956328ac",
+    "fee58-distribution.json": "339f9d6445fcc1aaccdb0b218c9239a4fd8bb1841993bf31840833828d5bf2b1",
+    "fee58-source.json": "339f9d6445fcc1aaccdb0b218c9239a4fd8bb1841993bf31840833828d5bf2b1",
+    "fields-distribution.json": "e889fbda573d593f6ebfe10d7d82aedbf1915797e582f25212fa5bfc39b01076",
+    "fields-source.json": "e889fbda573d593f6ebfe10d7d82aedbf1915797e582f25212fa5bfc39b01076",
+    "followup67-distribution.json": "a23932a2a6e83c820716cd042c7e82fc4bcb81ac571cc226f9a62e3502c1b0f0",
+    "followup67-source.json": "a23932a2a6e83c820716cd042c7e82fc4bcb81ac571cc226f9a62e3502c1b0f0",
+    "formula.json": "959344e3954dd767a6a2cda16b18a335cb9f555475d699b71276ecbfbbfd96ad",
+    "fresh-distribution.json": "50df50f382d9b543682302e17fb717ae8b7b94468df24a726100f6d2ef33f428",
+    "fresh-source.json": "d1e71fa6ab2296a4e5573462f894234da7be46cb3c6daf72809f1b17f6665fdc",
+    "funds-distribution.json": "b231b29f7dda17b5c7ce854112fc9b2040a463052bc39e4710d4c71ffa3ddadc",
+    "funds-source.json": "b231b29f7dda17b5c7ce854112fc9b2040a463052bc39e4710d4c71ffa3ddadc",
+    "gate.json": "6f31de7fb3b71637121db778cb17bdaaf6a0f250f91bf9a4b3c8791dde0405f3",
+    "grammar.json": "f460deb7c8ea8d7267915eef6a24cbe890e20e4b98c34742bbaa575a329dcf9d",
+    "history-distribution.json": "71295d21aca3e595ae9d73647ddc1ea16a5df034ceb6ae45986efe2a14860082",
+    "history-source.json": "71295d21aca3e595ae9d73647ddc1ea16a5df034ceb6ae45986efe2a14860082",
+    "housed-distribution.json": "d724494f86de52a9f44c3265bcf41e2fce3253fb1a9843ecb059333da5977883",
+    "housed-source.json": "d724494f86de52a9f44c3265bcf41e2fce3253fb1a9843ecb059333da5977883",
+    "independent-distribution.json": "3718656d2ae538432135f3596ca5a7339f8bece3e96f462a3f6211a364e79e05",
+    "independent-source.json": "3718656d2ae538432135f3596ca5a7339f8bece3e96f462a3f6211a364e79e05",
+    "independent57-distribution.json": "305be9c0e62746980df440634e717c3517d47613e61972dafac5ce34e66a8e1c",
+    "independent57-source.json": "305be9c0e62746980df440634e717c3517d47613e61972dafac5ce34e66a8e1c",
+    "indmarket-distribution.json": "2cebe37a2a683e95bc7d7b5761322603e338523ab000060f08c01e67278852aa",
+    "indmarket-source.json": "2cebe37a2a683e95bc7d7b5761322603e338523ab000060f08c01e67278852aa",
+    "integrated-distribution.json": "267db4e70ebb671d8b767092591a9fc9f05a54f430d595ef85f62302ed604e1f",
+    "integrated-source.json": "267db4e70ebb671d8b767092591a9fc9f05a54f430d595ef85f62302ed604e1f",
+    "interleave-distribution.json": "f49b752974a3a4a4485f6e5591261809efbb4932bcc0e77e7a27835e5b3dc70a",
+    "interleave-source.json": "f49b752974a3a4a4485f6e5591261809efbb4932bcc0e77e7a27835e5b3dc70a",
+    "isolated-request.json": "4499812d6010556f6c9481156332bd923bc5c8d682eac79d0be7bd2b05f8cf6f",
+    "jobs-distribution.json": "a15b66ed47ec4702a7f183c6af70f5457e9f2778f4d5b98bcab7040a2dba51b7",
+    "jobs-source.json": "e5098802b1b9ebb17dcd803c92f81798bd7c1ef2046ded8a79045873b0bd5ed1",
+    "joint-distribution.json": "5e2c1514cf9b2dbb332d7d2ce6b26bbb5c8583c996c75a89bde1ed4f3ae61116",
+    "joint-source.json": "5e2c1514cf9b2dbb332d7d2ce6b26bbb5c8583c996c75a89bde1ed4f3ae61116",
+    "labels-distribution.json": "96e8e19c7e09b83f908d10201f9ecb29d5c1f8aa7904abbd9db606e31ee7d5ab",
+    "labels-source.json": "96e8e19c7e09b83f908d10201f9ecb29d5c1f8aa7904abbd9db606e31ee7d5ab",
+    "lastturn-distribution.json": "b16e4b156a520dfb2ae67960c793895bc2b8f2cdec2ae24bbb93789379c9b700",
+    "lastturn-source.json": "b16e4b156a520dfb2ae67960c793895bc2b8f2cdec2ae24bbb93789379c9b700",
+    "late-distribution.json": "26a0a3a5e8174985af3b7de5f5d5a5c876a05ae0b1f93fe501285e6bca7d13fe",
+    "late-source.json": "26a0a3a5e8174985af3b7de5f5d5a5c876a05ae0b1f93fe501285e6bca7d13fe",
+    "ledger-control-distribution.json": "9a5b59fea73ebe969fc8e8090da61063f0744e59f32df3b8a40045ea3f9b2647",
+    "ledger-control-source.json": "9a5b59fea73ebe969fc8e8090da61063f0744e59f32df3b8a40045ea3f9b2647",
+    "limits-distribution.json": "da4901576624c96ce2521310df3a4c712cbecd156d9a662dd422bae1f8ae3512",
+    "limits-source.json": "da4901576624c96ce2521310df3a4c712cbecd156d9a662dd422bae1f8ae3512",
+    "market58-distribution.json": "f3fcabe5a1a2f9133c75e06b6dc377e3f0409656c346692ef7be330b37cad1b6",
+    "market58-source.json": "f3fcabe5a1a2f9133c75e06b6dc377e3f0409656c346692ef7be330b37cad1b6",
+    "matches-distribution-APPROVAL.json": "a4f646dbd721fc81629ce6f649d9624c08538fe962a7b74bb85c9ee800305c3b",
+    "matches-distribution-DUTY.json": "28302da71e91d9176ac813e16bb61c9a2a8f8f7a2e846c875e3da9952a3935b6",
+    "matches-distribution-EDGE.json": "cb3bce975dde84c0d207cc6148e626ec7522d43f960bedff91cee3b70266c363",
+    "matches-distribution-FOLLOW64.json": "816dce667c4ac0bd6d14d805c72ac07f1d0630ae4cf2433c7f273619356b13a0",
+    "matches-distribution-FRESH.json": "b609946742a77d4e6ffbffe549069bd6a845a784235c1c99555fb5744eb47600",
+    "matches-distribution-INDEPENDENT.json": "e86339f953604ecc60dc3efd24fc5820171cf495e5c10b97c6043c39721cf144",
+    "matches-distribution-INTAKE.json": "9c826c15eb6c13f2f419d072a395d8e34773e9ad09e7ad3de882a7d4c210f135",
+    "matches-distribution-MATRIX.json": "9ab5badbdaa49e0c1c40d7dd51f2c4c10becbbaa1cbc45fe6abebd0248754c16",
+    "matches-distribution-ORDER63.json": "6db970df8df886dc1695f84ec98a01126e2b36fddbce0cae6c520fa6d53976ce",
+    "matches-distribution-ORIG.json": "b2221a3960fd56430ab24bfe66607b9a82f7d7921d7afc4f0c36d0e5de02aca3",
+    "matches-distribution-PANEL64.json": "e5585b5d91cb1b8a633c6dc0cc9793e030c37a6ef534b7e2ed8e27c89c81347a",
+    "matches-distribution-PHASE.json": "01d0e71b8713e8171e40febf639ff1fe27cbe849201f73e2b1451d4f2ff5fc2f",
+    "matches-distribution-PRICES.json": "75600600bf47cd9a254340b1a502f3703acf3742ddd50833276d0ee4495d3538",
+    "matches-distribution-PROBE.json": "baadb44a891444af7df80673e4db12a34ec8bd81c359d8cf085fd182428735fb",
+    "matches-distribution-READERS64.json": "c92cd0ae05d6ef546731d94c052dc2256a62d42ec4c968472c04ac0fe9ff61b6",
+    "matches-distribution-RETRY.json": "f97928d7a4bd8e622a8b5c3eb8d014612171e3f5124cfd2cd007d0b1fd575ece",
+    "matches-distribution-STRESS.json": "c3421390853295f76d36a93596f687fb41179a54fe0d1deea84a9a584d9d406e",
+    "matches-distribution-SUPPLEMENT63.json": "cd7840c737634a70d1e8b83d8b25221e2202e9238d1817c9123f818b20a1c8b5",
+    "matches-source-APPROVAL.json": "a4f646dbd721fc81629ce6f649d9624c08538fe962a7b74bb85c9ee800305c3b",
+    "matches-source-DUTY.json": "28302da71e91d9176ac813e16bb61c9a2a8f8f7a2e846c875e3da9952a3935b6",
+    "matches-source-EDGE.json": "cb3bce975dde84c0d207cc6148e626ec7522d43f960bedff91cee3b70266c363",
+    "matches-source-FOLLOW64.json": "816dce667c4ac0bd6d14d805c72ac07f1d0630ae4cf2433c7f273619356b13a0",
+    "matches-source-FRESH.json": "b609946742a77d4e6ffbffe549069bd6a845a784235c1c99555fb5744eb47600",
+    "matches-source-INDEPENDENT.json": "e86339f953604ecc60dc3efd24fc5820171cf495e5c10b97c6043c39721cf144",
+    "matches-source-INTAKE.json": "9c826c15eb6c13f2f419d072a395d8e34773e9ad09e7ad3de882a7d4c210f135",
+    "matches-source-MATRIX.json": "9ab5badbdaa49e0c1c40d7dd51f2c4c10becbbaa1cbc45fe6abebd0248754c16",
+    "matches-source-ORDER63.json": "6db970df8df886dc1695f84ec98a01126e2b36fddbce0cae6c520fa6d53976ce",
+    "matches-source-ORIG.json": "b2221a3960fd56430ab24bfe66607b9a82f7d7921d7afc4f0c36d0e5de02aca3",
+    "matches-source-PANEL64.json": "e5585b5d91cb1b8a633c6dc0cc9793e030c37a6ef534b7e2ed8e27c89c81347a",
+    "matches-source-PHASE.json": "01d0e71b8713e8171e40febf639ff1fe27cbe849201f73e2b1451d4f2ff5fc2f",
+    "matches-source-PRICES.json": "75600600bf47cd9a254340b1a502f3703acf3742ddd50833276d0ee4495d3538",
+    "matches-source-PROBE.json": "baadb44a891444af7df80673e4db12a34ec8bd81c359d8cf085fd182428735fb",
+    "matches-source-READERS64.json": "c92cd0ae05d6ef546731d94c052dc2256a62d42ec4c968472c04ac0fe9ff61b6",
+    "matches-source-RETRY.json": "f97928d7a4bd8e622a8b5c3eb8d014612171e3f5124cfd2cd007d0b1fd575ece",
+    "matches-source-STRESS.json": "c3421390853295f76d36a93596f687fb41179a54fe0d1deea84a9a584d9d406e",
+    "matches-source-SUPPLEMENT63.json": "cd7840c737634a70d1e8b83d8b25221e2202e9238d1817c9123f818b20a1c8b5",
+    "metanotice-distribution.json": "870712ae1010092423e497d2f7c31baeffede45952eff9c6f8244f36567e4ec4",
+    "metanotice-source.json": "870712ae1010092423e497d2f7c31baeffede45952eff9c6f8244f36567e4ec4",
+    "mixed-distribution.json": "a0b951a62b82d9c067fa1864d1510ec8bb4d98534c0f9c19457b43a9784159cb",
+    "mixed-source.json": "a0b951a62b82d9c067fa1864d1510ec8bb4d98534c0f9c19457b43a9784159cb",
+    "money-distribution.json": "a90c3de1ab1fc2ac23b86d0f4ff856777a17791d6eace72350369555fc75c980",
+    "money-source.json": "a90c3de1ab1fc2ac23b86d0f4ff856777a17791d6eace72350369555fc75c980",
+    "more-distribution.json": "5d0bf3ab7c846caa8f2151baac6a50f868560b690568de368ff07cd43b32489f",
+    "more-source.json": "5d0bf3ab7c846caa8f2151baac6a50f868560b690568de368ff07cd43b32489f",
+    "newfunds-distribution.json": "b91e9a474a9746107fa14cdad74d7fe302130ea548a7323b8218ab104f09cf86",
+    "newfunds-source.json": "b91e9a474a9746107fa14cdad74d7fe302130ea548a7323b8218ab104f09cf86",
+    "newmarket-distribution.json": "6c05dc5a431768c9848532546dee232d7e473fde12ae89031744e73f70c44a90",
+    "newmarket-source.json": "6c05dc5a431768c9848532546dee232d7e473fde12ae89031744e73f70c44a90",
+    "newshop-distribution.json": "0a70288d47d71d91cf148f078e149da7bdf152681e86d6226afa93057e6265ed",
+    "newshop-source.json": "0a70288d47d71d91cf148f078e149da7bdf152681e86d6226afa93057e6265ed",
+    "noticewide-distribution.json": "7bbe00c2dce79cf35fdfd80626af739296fd3608ab535c6d732d6b7073cbead8",
+    "noticewide-source.json": "7bbe00c2dce79cf35fdfd80626af739296fd3608ab535c6d732d6b7073cbead8",
+    "order-distribution.json": "890b416be7dd68831f6bdbd5c906e09e96eb6e00afce1af1c79aecb7507609e1",
+    "order-source.json": "890b416be7dd68831f6bdbd5c906e09e96eb6e00afce1af1c79aecb7507609e1",
+    "ordinal-all-distribution.json": "4c0a2efed785093a6605321856afd92b661910a95d43ef1996ba350370b32232",
+    "ordinal-all-source.json": "4c0a2efed785093a6605321856afd92b661910a95d43ef1996ba350370b32232",
+    "ordinal-all-v67.json": "5a12af4a870f7c8221adc5ae116bcfb7cb8ab7e9a1b0f4c906a18f17ef107b1a",
+    "ordinal-control-distribution.json": "d9ebcb180ab63b91c4a2ad592015812286447f5a7f1b28d71f0d69b0235bb61f",
+    "ordinal-control-source.json": "d9ebcb180ab63b91c4a2ad592015812286447f5a7f1b28d71f0d69b0235bb61f",
+    "ordinal-control-v67.json": "ea13c205a8158f6886855689466ebc8eed4f13f4c1531a3966d09bd0b58f8880",
+    "ordinal-distribution.json": "4e639d58c98083c9d20206c6a3c0450821cec89932a93651ac9a31cc41cb158b",
+    "ordinal-integer-distribution.json": "9044b1744b47caa053f335f602420bdd1cab66382219abb58e163e85db51663d",
+    "ordinal-integer-source.json": "9044b1744b47caa053f335f602420bdd1cab66382219abb58e163e85db51663d",
+    "ordinal-integer-v67.json": "3bece0907c057616ea30a850175caf1764831b6779317a9eeeabd41c0b863702",
+    "ordinal-source.json": "4e639d58c98083c9d20206c6a3c0450821cec89932a93651ac9a31cc41cb158b",
+    "ordinal-stop-distribution.json": "4907b7aee97a0db84defce5b6b2722617e2f7ce4b0a332de9c26c524756c15df",
+    "ordinal-stop-source.json": "4907b7aee97a0db84defce5b6b2722617e2f7ce4b0a332de9c26c524756c15df",
+    "ordinal-stop-v67.json": "a68c937e6a5dfcab62d4aa3f9ac328d8de19a5c5f5bd144ab05c0e97125735f6",
+    "origin-distribution.json": "f6351962efdd68adb86bc8ebbf7ef98c4215e70ea4c0b520e674e47fb004622a",
+    "origin-source.json": "f6351962efdd68adb86bc8ebbf7ef98c4215e70ea4c0b520e674e47fb004622a",
+    "paired.json": "f508c85cb2e2266f6e99fdf56d8bdab131dd469551400e8bd9db7740960d62d3",
+    "panels-distribution.json": "22bf4664811c4ce9ec8461f1a0b5ee08744747091a5a8a10fdb01eaa2cc90768",
+    "panels-source.json": "22bf4664811c4ce9ec8461f1a0b5ee08744747091a5a8a10fdb01eaa2cc90768",
+    "pay-fresh.json": "3636905438bd32497a3d5ce3a12cd4a7ce327aefa62c153a34dee0123322c830",
+    "payment-distribution.json": "082800a822cd8ec1fab35d68b99b9d25fb2f211ded65dffb8a353f5ea0140fdc",
+    "payment-source.json": "082800a822cd8ec1fab35d68b99b9d25fb2f211ded65dffb8a353f5ea0140fdc",
+    "paymentflow-distribution.json": "aa06ab2b6b2f349f0d5bbe41c25a58a9c3a19f63470a55b5e79917d782274da3",
+    "paymentflow-source.json": "aa06ab2b6b2f349f0d5bbe41c25a58a9c3a19f63470a55b5e79917d782274da3",
+    "prefix-distribution.json": "cde1afa7db14221722207edf7d0351dbd17b082d2b5ba58ac79759f815725708",
+    "prefix-source.json": "cde1afa7db14221722207edf7d0351dbd17b082d2b5ba58ac79759f815725708",
+    "pressure-distribution.json": "b52876d3e9c95150f15f2ad6be35b2fea6e262960d9c75010a760bb1c30dda8f",
+    "pressure-source.json": "b52876d3e9c95150f15f2ad6be35b2fea6e262960d9c75010a760bb1c30dda8f",
+    "proof-distribution.json": "f98bcd955e2dc65467b4ffdd62b3b20850d729d1896899101ec8ae5c2d84c294",
+    "proof-source.json": "f98bcd955e2dc65467b4ffdd62b3b20850d729d1896899101ec8ae5c2d84c294",
+    "reachability.json": "0c603d07028ead98a5c636075a9f3e703cab52880b5b537796008fd205cbd976",
+    "receipt-distribution.json": "8282a6a127dd2ba5efe11b659cf365423a36172302d53eb1737482ae3f676609",
+    "receipt-source.json": "8282a6a127dd2ba5efe11b659cf365423a36172302d53eb1737482ae3f676609",
+    "receipts-distribution.json": "356a6cb9fad5bbb92fb31c768df5ccd5ce61c89771390a03d9556b35e949f535",
+    "receipts-source.json": "356a6cb9fad5bbb92fb31c768df5ccd5ce61c89771390a03d9556b35e949f535",
+    "registry-distribution.json": "e2801b3f336f974241a9a52e9c590ff83fc4bf44dbbcb779b6cca1ed6f36d265",
+    "registry-source.json": "e2801b3f336f974241a9a52e9c590ff83fc4bf44dbbcb779b6cca1ed6f36d265",
+    "repeat-checks.json": "4e258dc16da03ea80d1c710c7c38ac33dcfacccdc083392722c20cf64afbb27d",
+    "repeat-group-1.json": "5a5fe42b320d593ed027e330aed3b3ca4f20f8c5ff33d391153c130dc2c19719",
+    "repeat-group-2.json": "5a5fe42b320d593ed027e330aed3b3ca4f20f8c5ff33d391153c130dc2c19719",
+    "repeat-group-3.json": "5a5fe42b320d593ed027e330aed3b3ca4f20f8c5ff33d391153c130dc2c19719",
+    "repeat-offers.json": "1edd20b28a2e0ef25ccb7b9b35573a78bb6b06f7cba1072e21ac092d1d07bca5",
+    "reported-anchor-MSNDOS.json": "3b629b519aeedb454722aa0213e70bdc563798dfbf98ca32067c084904a4df69",
+    "reported-anchor-distribution.json": "30c45c42e468045c553e189ba258912b07de91959fdc23d35922a0203c2df1ef",
+    "reported-anchor-source.json": "30c45c42e468045c553e189ba258912b07de91959fdc23d35922a0203c2df1ef",
+    "reported-control-MSNDOS.json": "cefc3726b75b17206a2e4ed6d2e9976c70d42d948f0e652ab1369e1ccf2355c6",
+    "reported-control-distribution.json": "d4585d6d3ba135880c968b51838930d43b6bec941d71f3915733dbf7b2f1010f",
+    "reported-control-source.json": "d4585d6d3ba135880c968b51838930d43b6bec941d71f3915733dbf7b2f1010f",
+    "reported-reported-MSNDOS.json": "2e3b799d52741ac4bf5e8c910a0f1e096f198ff9344d1c9abd1afb3c535e09e5",
+    "reported-reported-distribution.json": "5cf41899038d8fe1393c8d73de42e10b588e326f1a5bdb608492af946c800a59",
+    "reported-reported-source.json": "5cf41899038d8fe1393c8d73de42e10b588e326f1a5bdb608492af946c800a59",
+    "reserve-distribution.json": "acdc7eaea389bd0b2c98c939ef114e8df66d3bc13178329b076cad13ecb622f2",
+    "reserve-source.json": "acdc7eaea389bd0b2c98c939ef114e8df66d3bc13178329b076cad13ecb622f2",
+    "revoke-distribution.json": "8bcd3dcf80c51624718ac25908c50ee993349ef33b906a1808276dfccdc74ab4",
+    "revoke-source.json": "8bcd3dcf80c51624718ac25908c50ee993349ef33b906a1808276dfccdc74ab4",
+    "roles58-distribution.json": "6ac5b2e8b2d7f8740659c94c4c2924b4be29e30b3dbd4d8c37cbd6bea821a0d8",
+    "roles58-source.json": "6ac5b2e8b2d7f8740659c94c4c2924b4be29e30b3dbd4d8c37cbd6bea821a0d8",
+    "seller-distribution.json": "7d86d1a99765456dac3aa3681fa0d57595833ea8448d9a7556e24fdabe342893",
+    "seller-source.json": "7d86d1a99765456dac3aa3681fa0d57595833ea8448d9a7556e24fdabe342893",
+    "sequence28-distribution.json": "a70595c87ea6032b8e3906755cced6efe1bd6ef03d83b1321c196db862c383b5",
+    "sequence28-source.json": "a70595c87ea6032b8e3906755cced6efe1bd6ef03d83b1321c196db862c383b5",
+    "siblings-distribution.json": "e8eb6796ef7117652503aa404e07fb6219ff0c5e7620b73219c0cee217663b78",
+    "siblings-source.json": "e8eb6796ef7117652503aa404e07fb6219ff0c5e7620b73219c0cee217663b78",
+    "stability-distribution.json": "90eb51ee9d5a091bb5308d3f034d7cdb6e1bb5b71e87f0080164cbaabcc860f4",
+    "stability-repeat-distribution.json": "90eb51ee9d5a091bb5308d3f034d7cdb6e1bb5b71e87f0080164cbaabcc860f4",
+    "stability-repeat-source.json": "da513cc11a1e7c6fef9efaf0a9da7c2fc697bcb316c69e77649b701007b3c6e6",
+    "stability-source.json": "da513cc11a1e7c6fef9efaf0a9da7c2fc697bcb316c69e77649b701007b3c6e6",
+    "supplied-distribution.json": "107950ed3cd3ec7ea87a97d411d35228f27ad832922d7f7a65666dbc3bb8e853",
+    "supplied-source.json": "107950ed3cd3ec7ea87a97d411d35228f27ad832922d7f7a65666dbc3bb8e853",
+    "supported58-distribution.json": "10c79b772b08905ee6e53d23771d58370c29148229748184e0d66f934de86454",
+    "supported58-source.json": "10c79b772b08905ee6e53d23771d58370c29148229748184e0d66f934de86454",
+    "timing.json": "15197a1c08972716c4cb72cf80d9a174e2d254ac9c2d5daad17086d199484b05",
+    "travel-distribution.json": "4e481c74f1d4fa539e5864d57c18610f2ee1d1018c25709ca1223aed982cb7d0",
+    "travel-source.json": "4e481c74f1d4fa539e5864d57c18610f2ee1d1018c25709ca1223aed982cb7d0",
+    "twins-distribution.json": "c84dce8517e8098821e9a154387115673cf3f8da32c09ba33a5a53ada4da4de9",
+    "twins-source.json": "c84dce8517e8098821e9a154387115673cf3f8da32c09ba33a5a53ada4da4de9",
+    "units-distribution.json": "c789c5b75e1db42e4dd85128464e4c710ae4b4c116db31fc386ef6337a355fdb",
+    "units-source.json": "c789c5b75e1db42e4dd85128464e4c710ae4b4c116db31fc386ef6337a355fdb",
+    "unseen-distribution.json": "4d54735534175993b291960a25ae1946178117194c8f3149f0c734b5e97f99db",
+    "unseen-source.json": "4d54735534175993b291960a25ae1946178117194c8f3149f0c734b5e97f99db",
+    "warnings-distribution.json": "f02fcd27d058a774ccae67031d599a298658a3cb2d2f9006a1908b9e05ee670f",
+    "warnings-source.json": "f02fcd27d058a774ccae67031d599a298658a3cb2d2f9006a1908b9e05ee670f",
+    "wider-distribution.json": "4089899b27f444f0da44be5ffae242144ad32d352b43c3142aad39a197661be9",
+    "wider-source.json": "4089899b27f444f0da44be5ffae242144ad32d352b43c3142aad39a197661be9",
+    "window-distribution.json": "b1a3178106283746dcf4d698f3cdbe379687510d6b6af18d1dea364a553fa610",
+    "window-source.json": "b1a3178106283746dcf4d698f3cdbe379687510d6b6af18d1dea364a553fa610"
+  },
+  "extra_per_file": {
+    "additional_baskets": 270,
+    "boundary": 64,
+    "cancellation": 84,
+    "choices": 278,
+    "confirmation": 42,
+    "contract": 114,
+    "endtest": 27,
+    "formula": 2319,
+    "order": 32,
+    "proof": 52,
+    "reserve": 128
+  },
+  "fresh": {
+    "adverse": 40,
+    "cancel": 33,
+    "choice": 80,
+    "interleaved": 7,
+    "pay": 61,
+    "wrong_samples": 5
+  },
+  "historical_warnings": {
+    "changed": 0,
+    "confirmed": 192,
+    "n": 216,
+    "second": 180
+  },
+  "identity": {
+    "bytes": 899883,
+    "sha256": "060419d69ec41ade606b78afe807ad3ac4f4e1fc0db35c6cb888901cbf56eb12"
+  },
+  "independent": {
+    "actors": {
+      "changed": 0,
+      "n": 240
+    },
+    "budget67": {
+      "changed": 0,
+      "n": 96
+    },
+    "collision": {
+      "changed": 0,
+      "n": 84
+    },
+    "complete": {
+      "changed": 0,
+      "n": 128
+    },
+    "cross": {
+      "changed": 0,
+      "n": 150
+    },
+    "dispatch": {
+      "changed": 0,
+      "n": 192
+    },
+    "effect": {
+      "changed": 0,
+      "n": 144
+    },
+    "endnotice": {
+      "changed": 0,
+      "n": 264
+    },
+    "event": {
+      "changed": 0,
+      "n": 204
+    },
+    "extension": {
+      "changed": 0,
+      "n": 228
+    },
+    "fields": {
+      "changed": 0,
+      "n": 408
+    },
+    "funds": {
+      "changed": 0,
+      "n": 112
+    },
+    "joint": {
+      "changed": 0,
+      "n": 96
+    },
+    "labels": {
+      "changed": 0,
+      "n": 336
+    },
+    "lastturn": {
+      "changed": 0,
+      "n": 64
+    },
+    "ledger-control": {
+      "changed": 0,
+      "n": 104
+    },
+    "metanotice": {
+      "changed": 0,
+      "n": 360
+    },
+    "mixed": {
+      "changed": 0,
+      "n": 72
+    },
+    "money": {
+      "changed": 0,
+      "n": 135
+    },
+    "newfunds": {
+      "changed": 0,
+      "n": 144
+    },
+    "newshop": {
+      "changed": 0,
+      "n": 306
+    },
+    "noticewide": {
+      "changed": 0,
+      "n": 360
+    },
+    "paymentflow": {
+      "changed": 0,
+      "n": 72
+    },
+    "prefix": {
+      "changed": 0,
+      "n": 72
+    },
+    "reported-anchor": {
+      "changed": 0,
+      "n": 108
+    },
+    "reported-control": {
+      "changed": 0,
+      "n": 108
+    },
+    "reported-reported": {
+      "changed": 0,
+      "n": 108
+    },
+    "siblings": {
+      "changed": 0,
+      "n": 66
+    },
+    "travel": {
+      "changed": 0,
+      "n": 288
+    },
+    "wider": {
+      "changed": 0,
+      "n": 204
+    },
+    "window": {
+      "changed": 0,
+      "n": 80
+    }
+  },
+  "jobs_per_file": 191,
+  "locations_moved": 633,
+  "matched_per_file": 1692,
+  "observations_per_file": 18328,
+  "ordinals": {
+    "distribution": {
+      "all": {
+        "finished": 10,
+        "invalid": 0,
+        "second": 4
+      },
+      "control": {
+        "finished": 32,
+        "invalid": 8,
+        "second": 24
+      },
+      "integer": {
+        "finished": 40,
+        "invalid": 0,
+        "second": 32
+      },
+      "stop": {
+        "finished": 32,
+        "invalid": 0,
+        "second": 24
+      }
+    },
+    "source": {
+      "all": {
+        "finished": 10,
+        "invalid": 0,
+        "second": 4
+      },
+      "control": {
+        "finished": 32,
+        "invalid": 8,
+        "second": 24
+      },
+      "integer": {
+        "finished": 40,
+        "invalid": 0,
+        "second": 32
+      },
+      "stop": {
+        "finished": 32,
+        "invalid": 0,
+        "second": 24
+      }
+    },
+    "v67": {
+      "all": {
+        "finished": 12,
+        "invalid": 0,
+        "second": 10
+      },
+      "control": {
+        "finished": 34,
+        "invalid": 8,
+        "second": 30
+      },
+      "integer": {
+        "finished": 42,
+        "invalid": 0,
+        "second": 38
+      },
+      "stop": {
+        "finished": 34,
+        "invalid": 0,
+        "second": 30
+      }
+    }
+  },
+  "paid": false,
+  "physical": {
+    "chain71": "c3688a23d80b37eabbc80ef4da136bef0b57de3be643727f570179856a10610e",
+    "check71de": "539a24a2ca31ab4fe3de585e9cfc677f705fb1dd20091d479838cc1cbd23ea65",
+    "helper71": "e13eff9fbe7e3092da2c36c3c2efa2d0cda10552a206cbfa5ac8d76fa2e97d3c",
+    "joint71de": "a9598b7c9507b0538464dc5984a711e0c212f3f2ad31378d36e6ceeac639eced",
+    "path71de": "246f5474319a5b440f90491a2fb8358ffe7b83dcf66f485f79e8f493904243c2",
+    "repeat71": "588999642a9a961631f54c7ca7d2a84fe597252b0f8605ff9fc118edafbd0e50"
+  },
+  "recipes": {
+    "cancel.md": "56ea9899ae4f1eb42cf06a3397e96197747c6761832a7cb2cadec79ddda43181",
+    "choice.md": "4c20afd5779cea48e09f2695e227fb8a581157b771b9b4f97f6b3e529f5e3c02",
+    "pay.md": "8fab4b6226e63f8f969e96ce69ff180501000c20982c5283340fdafde5dbe2f2"
+  },
+  "release": "hold",
+  "retained_per_file": {
+    "direct": 146,
+    "rebuilt": 34
+  },
+  "source": "8026823842b2c277b4b0a1b74a1ff14dccedd88c",
+  "submitted": false,
+  "usable": 116
+}
