@@ -1,0 +1,389 @@
+{
+  "A": {
+    "bytes": 899788,
+    "changes": [],
+    "correct": 20,
+    "digest": "535669a2e5cdc4c22350d06db09ba9a5ee5ef41a1fa41dec95ee03a7581e7952",
+    "gains": [],
+    "losses": [],
+    "n": 32,
+    "sha256": "d6b07121840907b48c16f5e1190d19521a9526687f996e23123e1083826c44a1",
+    "words": {
+      "clean": [
+        "shell"
+      ],
+      "first": [
+        "stone"
+      ],
+      "last": [
+        "stone"
+      ]
+    }
+  },
+  "AC": {
+    "bytes": 899744,
+    "changes": [],
+    "correct": 20,
+    "digest": "535669a2e5cdc4c22350d06db09ba9a5ee5ef41a1fa41dec95ee03a7581e7952",
+    "gains": [],
+    "losses": [],
+    "n": 32,
+    "sha256": "0dbadf172721ed38e5c25a150945e7ca4406f0459817243e2fa329bd93fe27e2",
+    "words": {
+      "clean": [
+        "shell"
+      ],
+      "first": [
+        "stone"
+      ],
+      "last": [
+        "stone"
+      ]
+    }
+  },
+  "ACI": {
+    "bytes": 899825,
+    "changes": [
+      "1/trays/2 inches/1-3 inch/warm",
+      "1/trays/1-3 inch/2 inches/warm",
+      "1/labels/2 inches/1-3 inch/warm",
+      "1/labels/1-3 inch/2 inches/warm",
+      "2/trays/2 inches/1-3 inch/warm",
+      "2/trays/1-3 inch/2 inches/warm",
+      "2/labels/2 inches/1-3 inch/warm",
+      "2/labels/1-3 inch/2 inches/warm"
+    ],
+    "correct": 24,
+    "digest": "b4aad48555a34fa0ce140c473c3d95c7052a1a6f0fbb0cdda1f3b6780e88d634",
+    "examples": {
+      "2/labels/2 inches/1-3 inch/warm": {
+        "correct": false,
+        "current": {
+          "label": true,
+          "ledger": "- item 1: tray (store label: trays), quantity 1; requirements: size: 1 to 3 inches (the store writes '1-3 inch' as a size value: a label, met only by a listing that states it; a figure inside it does not count) [from the request]\n- pick: any listing that fits everything\n- in stock only",
+          "lines": [
+            "P-100: (item 1) size -> size=2 inches",
+            "label '1-3 inch' for size (item 1): does not state it (fails): P-100 (size=2 inches)"
+          ],
+          "miss": true
+        },
+        "old": {
+          "label": false,
+          "ledger": "- item 1: tray (store label: trays), quantity 1; requirements: size: 1 to 3 inches (written as a band: search '1 to 3 inches' as written and open the listings that search finds, whose rows may not show it, before judging listings by a figure; when listings state '1 to 3 inches' for size, it is a label, met only by a listing that states it) [from the request]\n- pick: any listing that fits everything\n- in stock only",
+          "lines": [
+            "P-100: (item 1) size -> size=2 inches"
+          ],
+          "miss": false
+        }
+      },
+      "2/trays/2 inches/1-3 inch/warm": {
+        "correct": true,
+        "current": {
+          "label": true,
+          "ledger": "- item 1: tray (store label: trays), quantity 1; requirements: size: 1 to 3 inches (the store writes '1-3 inch' as a size value: a label, met only by a listing that states it; a figure inside it does not count) [from the request]\n- pick: any listing that fits everything\n- in stock only",
+          "lines": [
+            "P-100: (item 1) size -> size=2 inches",
+            "label '1-3 inch' for size (item 1): does not state it (fails): P-100 (size=2 inches)"
+          ],
+          "miss": true
+        },
+        "old": {
+          "label": false,
+          "ledger": "- item 1: tray (store label: trays), quantity 1; requirements: size: 1 to 3 inches (written as a band: search '1 to 3 inches' as written and open the listings that search finds, whose rows may not show it, before judging listings by a figure; when listings state '1 to 3 inches' for size, it is a label, met only by a listing that states it) [from the request]\n- pick: any listing that fits everything\n- in stock only",
+          "lines": [
+            "P-100: (item 1) size -> size=2 inches"
+          ],
+          "miss": false
+        }
+      }
+    },
+    "gains": [
+      "1/trays/2 inches/1-3 inch/warm",
+      "1/trays/1-3 inch/2 inches/warm",
+      "1/labels/1-3 inch/2 inches/warm",
+      "2/trays/2 inches/1-3 inch/warm",
+      "2/trays/1-3 inch/2 inches/warm",
+      "2/labels/1-3 inch/2 inches/warm"
+    ],
+    "losses": [
+      "1/labels/2 inches/1-3 inch/warm",
+      "2/labels/2 inches/1-3 inch/warm"
+    ],
+    "n": 32,
+    "sha256": "1b804c3875c4f64d819f24de3af3caa95d9ed90cd148e13d18a0ce2e2c17b265",
+    "words": {
+      "clean": [
+        "shell"
+      ],
+      "first": [
+        "stone"
+      ],
+      "last": [
+        "stone"
+      ]
+    }
+  },
+  "ACIW": {
+    "bytes": 899866,
+    "changes": [
+      "1/trays/2 inches/1-3 inch/warm",
+      "1/trays/1-3 inch/2 inches/warm",
+      "1/labels/2 inches/1-3 inch/warm",
+      "1/labels/1-3 inch/2 inches/warm",
+      "2/trays/2 inches/1-3 inch/warm",
+      "2/trays/1-3 inch/2 inches/warm",
+      "2/labels/2 inches/1-3 inch/warm",
+      "2/labels/1-3 inch/2 inches/warm"
+    ],
+    "correct": 24,
+    "digest": "b4aad48555a34fa0ce140c473c3d95c7052a1a6f0fbb0cdda1f3b6780e88d634",
+    "gains": [
+      "1/trays/2 inches/1-3 inch/warm",
+      "1/trays/1-3 inch/2 inches/warm",
+      "1/labels/1-3 inch/2 inches/warm",
+      "2/trays/2 inches/1-3 inch/warm",
+      "2/trays/1-3 inch/2 inches/warm",
+      "2/labels/1-3 inch/2 inches/warm"
+    ],
+    "losses": [
+      "1/labels/2 inches/1-3 inch/warm",
+      "2/labels/2 inches/1-3 inch/warm"
+    ],
+    "n": 32,
+    "sha256": "9e2656fb67a29c1ab1ea455376443e4ecedc30ced5a1264a3daad6864d9861aa",
+    "words": {
+      "clean": [
+        "shell"
+      ],
+      "first": [
+        "stone"
+      ],
+      "last": [
+        "shell"
+      ]
+    }
+  },
+  "ACW": {
+    "bytes": 899785,
+    "changes": [],
+    "correct": 20,
+    "digest": "535669a2e5cdc4c22350d06db09ba9a5ee5ef41a1fa41dec95ee03a7581e7952",
+    "gains": [],
+    "losses": [],
+    "n": 32,
+    "sha256": "fe69cc2d3e763876f401d4232724aa95b089aa2c3968cfac01639039b225b143",
+    "words": {
+      "clean": [
+        "shell"
+      ],
+      "first": [
+        "stone"
+      ],
+      "last": [
+        "shell"
+      ]
+    }
+  },
+  "AI": {
+    "bytes": 899869,
+    "changes": [
+      "1/trays/2 inches/1-3 inch/warm",
+      "1/trays/1-3 inch/2 inches/warm",
+      "1/labels/2 inches/1-3 inch/warm",
+      "1/labels/1-3 inch/2 inches/warm",
+      "2/trays/2 inches/1-3 inch/warm",
+      "2/trays/1-3 inch/2 inches/warm",
+      "2/labels/2 inches/1-3 inch/warm",
+      "2/labels/1-3 inch/2 inches/warm"
+    ],
+    "correct": 24,
+    "digest": "b4aad48555a34fa0ce140c473c3d95c7052a1a6f0fbb0cdda1f3b6780e88d634",
+    "gains": [
+      "1/trays/2 inches/1-3 inch/warm",
+      "1/trays/1-3 inch/2 inches/warm",
+      "1/labels/1-3 inch/2 inches/warm",
+      "2/trays/2 inches/1-3 inch/warm",
+      "2/trays/1-3 inch/2 inches/warm",
+      "2/labels/1-3 inch/2 inches/warm"
+    ],
+    "losses": [
+      "1/labels/2 inches/1-3 inch/warm",
+      "2/labels/2 inches/1-3 inch/warm"
+    ],
+    "n": 32,
+    "sha256": "fdf1949c240c321d71c587acabe831780924a7d826397af4506880263279daff",
+    "words": {
+      "clean": [
+        "shell"
+      ],
+      "first": [
+        "stone"
+      ],
+      "last": [
+        "stone"
+      ]
+    }
+  },
+  "C": {
+    "bytes": 899947,
+    "changes": [],
+    "correct": 20,
+    "digest": "535669a2e5cdc4c22350d06db09ba9a5ee5ef41a1fa41dec95ee03a7581e7952",
+    "gains": [],
+    "losses": [],
+    "n": 32,
+    "sha256": "1b029d63bc9130ad53d07d6c32bbba740d009888beb3bb4fdf2952e6a6b5eaa8",
+    "words": {
+      "clean": [
+        "shell"
+      ],
+      "first": [
+        "stone"
+      ],
+      "last": [
+        "stone"
+      ]
+    }
+  },
+  "CI": {
+    "bytes": 900028,
+    "changes": [
+      "1/trays/2 inches/1-3 inch/warm",
+      "1/trays/1-3 inch/2 inches/warm",
+      "1/labels/2 inches/1-3 inch/warm",
+      "1/labels/1-3 inch/2 inches/warm",
+      "2/trays/2 inches/1-3 inch/warm",
+      "2/trays/1-3 inch/2 inches/warm",
+      "2/labels/2 inches/1-3 inch/warm",
+      "2/labels/1-3 inch/2 inches/warm"
+    ],
+    "correct": 24,
+    "digest": "b4aad48555a34fa0ce140c473c3d95c7052a1a6f0fbb0cdda1f3b6780e88d634",
+    "gains": [
+      "1/trays/2 inches/1-3 inch/warm",
+      "1/trays/1-3 inch/2 inches/warm",
+      "1/labels/1-3 inch/2 inches/warm",
+      "2/trays/2 inches/1-3 inch/warm",
+      "2/trays/1-3 inch/2 inches/warm",
+      "2/labels/1-3 inch/2 inches/warm"
+    ],
+    "losses": [
+      "1/labels/2 inches/1-3 inch/warm",
+      "2/labels/2 inches/1-3 inch/warm"
+    ],
+    "n": 32,
+    "sha256": "7ac2ca50ff9f748ff5234d2947848eeec4bc5021866fe621f08688247c4caa03",
+    "words": {
+      "clean": [
+        "shell"
+      ],
+      "first": [
+        "stone"
+      ],
+      "last": [
+        "stone"
+      ]
+    }
+  },
+  "I": {
+    "bytes": 900072,
+    "changes": [
+      "1/trays/2 inches/1-3 inch/warm",
+      "1/trays/1-3 inch/2 inches/warm",
+      "1/labels/2 inches/1-3 inch/warm",
+      "1/labels/1-3 inch/2 inches/warm",
+      "2/trays/2 inches/1-3 inch/warm",
+      "2/trays/1-3 inch/2 inches/warm",
+      "2/labels/2 inches/1-3 inch/warm",
+      "2/labels/1-3 inch/2 inches/warm"
+    ],
+    "correct": 24,
+    "digest": "b4aad48555a34fa0ce140c473c3d95c7052a1a6f0fbb0cdda1f3b6780e88d634",
+    "gains": [
+      "1/trays/2 inches/1-3 inch/warm",
+      "1/trays/1-3 inch/2 inches/warm",
+      "1/labels/1-3 inch/2 inches/warm",
+      "2/trays/2 inches/1-3 inch/warm",
+      "2/trays/1-3 inch/2 inches/warm",
+      "2/labels/1-3 inch/2 inches/warm"
+    ],
+    "losses": [
+      "1/labels/2 inches/1-3 inch/warm",
+      "2/labels/2 inches/1-3 inch/warm"
+    ],
+    "n": 32,
+    "sha256": "fb44acaaf5cc24bfa0743e8d6d98dec8092af48c8fbc99f670010063886add30",
+    "words": {
+      "clean": [
+        "shell"
+      ],
+      "first": [
+        "stone"
+      ],
+      "last": [
+        "stone"
+      ]
+    }
+  },
+  "v68": {
+    "bytes": 899991,
+    "changes": [],
+    "correct": 20,
+    "digest": "535669a2e5cdc4c22350d06db09ba9a5ee5ef41a1fa41dec95ee03a7581e7952",
+    "examples": {
+      "2/labels/2 inches/1-3 inch/warm": {
+        "correct": true,
+        "current": {
+          "label": false,
+          "ledger": "- item 1: tray (store label: trays), quantity 1; requirements: size: 1 to 3 inches (written as a band: search '1 to 3 inches' as written and open the listings that search finds, whose rows may not show it, before judging listings by a figure; when listings state '1 to 3 inches' for size, it is a label, met only by a listing that states it) [from the request]\n- pick: any listing that fits everything\n- in stock only",
+          "lines": [
+            "P-100: (item 1) size -> size=2 inches"
+          ],
+          "miss": false
+        },
+        "old": {
+          "label": false,
+          "ledger": "- item 1: tray (store label: trays), quantity 1; requirements: size: 1 to 3 inches (written as a band: search '1 to 3 inches' as written and open the listings that search finds, whose rows may not show it, before judging listings by a figure; when listings state '1 to 3 inches' for size, it is a label, met only by a listing that states it) [from the request]\n- pick: any listing that fits everything\n- in stock only",
+          "lines": [
+            "P-100: (item 1) size -> size=2 inches"
+          ],
+          "miss": false
+        }
+      },
+      "2/trays/2 inches/1-3 inch/warm": {
+        "correct": false,
+        "current": {
+          "label": false,
+          "ledger": "- item 1: tray (store label: trays), quantity 1; requirements: size: 1 to 3 inches (written as a band: search '1 to 3 inches' as written and open the listings that search finds, whose rows may not show it, before judging listings by a figure; when listings state '1 to 3 inches' for size, it is a label, met only by a listing that states it) [from the request]\n- pick: any listing that fits everything\n- in stock only",
+          "lines": [
+            "P-100: (item 1) size -> size=2 inches"
+          ],
+          "miss": false
+        },
+        "old": {
+          "label": false,
+          "ledger": "- item 1: tray (store label: trays), quantity 1; requirements: size: 1 to 3 inches (written as a band: search '1 to 3 inches' as written and open the listings that search finds, whose rows may not show it, before judging listings by a figure; when listings state '1 to 3 inches' for size, it is a label, met only by a listing that states it) [from the request]\n- pick: any listing that fits everything\n- in stock only",
+          "lines": [
+            "P-100: (item 1) size -> size=2 inches"
+          ],
+          "miss": false
+        }
+      }
+    },
+    "gains": [],
+    "losses": [],
+    "n": 32,
+    "sha256": "dfc57d24e137bd01c56a70d27d207393261c0e0f55ebd079bae6c21a2e5ae6ce",
+    "words": {
+      "clean": [
+        "shell"
+      ],
+      "first": [
+        "stone"
+      ],
+      "last": [
+        "stone"
+      ]
+    }
+  }
+}

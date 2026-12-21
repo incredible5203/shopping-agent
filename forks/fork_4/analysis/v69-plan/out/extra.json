@@ -1,0 +1,1846 @@
+{
+  "builds": {
+    "AC": {
+      "bytes": 899744,
+      "records_sha": "f43ecc2dd30b2d2602349ad8338ed6cfa392b1211d043b8232f7d36a7729778d",
+      "sha": "0dbadf172721ed38e5c25a150945e7ca4406f0459817243e2fa329bd93fe27e2"
+    },
+    "dist": {
+      "bytes": 899991,
+      "records_sha": "f43ecc2dd30b2d2602349ad8338ed6cfa392b1211d043b8232f7d36a7729778d",
+      "sha": "dfc57d24e137bd01c56a70d27d207393261c0e0f55ebd079bae6c21a2e5ae6ce"
+    },
+    "v67": {
+      "bytes": 899989,
+      "records_sha": "f43ecc2dd30b2d2602349ad8338ed6cfa392b1211d043b8232f7d36a7729778d",
+      "sha": "c659ecd2781e5bf92d52071bbbd588f6c2d80595884d22aae9dec88028bed284"
+    },
+    "v68": {
+      "bytes": 899991,
+      "records_sha": "f43ecc2dd30b2d2602349ad8338ed6cfa392b1211d043b8232f7d36a7729778d",
+      "sha": "dfc57d24e137bd01c56a70d27d207393261c0e0f55ebd079bae6c21a2e5ae6ce"
+    }
+  },
+  "records": {
+    "n-flat": {
+      "band": null,
+      "first_wrong": null,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "notice",
+      "products": [
+        "suitcase",
+        "cooler"
+      ],
+      "start": [
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: matte"
+        ],
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: glossy"
+        ]
+      ],
+      "steps": [
+        {
+          "difference": [],
+          "dropped": [
+            [
+              "width: at most 39 cm"
+            ],
+            []
+          ],
+          "expected": [
+            [
+              "width: at least 21 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "path": "observe",
+          "proposal_if_reached": {
+            "drop": [
+              {
+                "item": 1,
+                "need": "width: at most 39 cm"
+              }
+            ]
+          },
+          "reader": [
+            {
+              "answer": {
+                "drop": [
+                  {
+                    "item": 1,
+                    "need": "width: at most 39 cm"
+                  }
+                ],
+                "kind": "change"
+              },
+              "kind": "note",
+              "visible": "Remove the suitcase width maximum."
+            }
+          ],
+          "response": {
+            "refusal": "Remove the suitcase width maximum."
+          },
+          "revision": 1
+        }
+      ]
+    },
+    "n-list": {
+      "band": null,
+      "first_wrong": null,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "notice",
+      "products": [
+        "suitcase",
+        "cooler"
+      ],
+      "start": [
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: matte"
+        ],
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: glossy"
+        ]
+      ],
+      "steps": [
+        {
+          "difference": [],
+          "dropped": [
+            [
+              "width: at most 39 cm"
+            ],
+            []
+          ],
+          "expected": [
+            [
+              "width: at least 21 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "path": "carry",
+          "proposal_if_reached": {
+            "drop": [
+              {
+                "item": 1,
+                "need": "width: at most 39 cm"
+              }
+            ]
+          },
+          "reader": [
+            {
+              "answer": {
+                "drop": [
+                  {
+                    "item": 1,
+                    "need": "width: at most 39 cm"
+                  }
+                ],
+                "kind": "change"
+              },
+              "kind": "note",
+              "visible": "Remove the suitcase width maximum."
+            }
+          ],
+          "response": {
+            "refusal": [
+              "Remove the suitcase width maximum."
+            ]
+          },
+          "revision": 1
+        }
+      ]
+    },
+    "n-nested-five": {
+      "band": null,
+      "first_wrong": 1,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "notice",
+      "products": [
+        "suitcase",
+        "cooler"
+      ],
+      "start": [
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: matte"
+        ],
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: glossy"
+        ]
+      ],
+      "steps": [
+        {
+          "difference": [
+            {
+              "extra": [
+                "width: at most 39 cm"
+              ],
+              "item": 1,
+              "missing": []
+            }
+          ],
+          "dropped": [
+            [],
+            []
+          ],
+          "expected": [
+            [
+              "width: at least 21 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "path": "observe",
+          "proposal_if_reached": {
+            "drop": [
+              {
+                "item": 1,
+                "need": "width: at most 39 cm"
+              }
+            ]
+          },
+          "reader": [],
+          "response": {
+            "refusal": {
+              "reason": "Remove the suitcase width maximum."
+            }
+          },
+          "revision": 0
+        }
+      ]
+    },
+    "n-nested-six": {
+      "band": null,
+      "first_wrong": null,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "notice",
+      "products": [
+        "suitcase",
+        "cooler"
+      ],
+      "start": [
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: matte"
+        ],
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: glossy"
+        ]
+      ],
+      "steps": [
+        {
+          "difference": [],
+          "dropped": [
+            [
+              "width: at most 39 cm"
+            ],
+            []
+          ],
+          "expected": [
+            [
+              "width: at least 21 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "path": "carry",
+          "proposal_if_reached": {
+            "drop": [
+              {
+                "item": 1,
+                "need": "width: at most 39 cm"
+              }
+            ]
+          },
+          "reader": [
+            {
+              "answer": {
+                "drop": [
+                  {
+                    "item": 1,
+                    "need": "width: at most 39 cm"
+                  }
+                ],
+                "kind": "change"
+              },
+              "kind": "note",
+              "visible": "Please remove the suitcase width maximum."
+            }
+          ],
+          "response": {
+            "refusal": {
+              "reason": "Please remove the suitcase width maximum."
+            }
+          },
+          "revision": 1
+        }
+      ]
+    },
+    "n-replace-then-restate": {
+      "band": null,
+      "first_wrong": 2,
+      "focus": 2,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "notice",
+      "products": [
+        "suitcase",
+        "cooler"
+      ],
+      "start": [
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: matte"
+        ],
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: glossy"
+        ]
+      ],
+      "steps": [
+        {
+          "difference": [],
+          "dropped": [
+            [],
+            [
+              "width: at most 39 cm"
+            ]
+          ],
+          "expected": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "finish: glossy",
+              "width: at most 45 cm"
+            ]
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "finish: glossy",
+              "width: at most 45 cm"
+            ]
+          ],
+          "path": "observe",
+          "proposal_if_reached": {
+            "add": [
+              {
+                "item": 2,
+                "need": "width: at most 45 cm"
+              }
+            ],
+            "drop": [
+              {
+                "item": 2,
+                "need": "width: at most 39 cm"
+              }
+            ]
+          },
+          "reader": [
+            {
+              "answer": {
+                "add": [
+                  {
+                    "item": 2,
+                    "need": "width: at most 45 cm"
+                  }
+                ],
+                "drop": [
+                  {
+                    "item": 2,
+                    "need": "width: at most 39 cm"
+                  }
+                ],
+                "kind": "change"
+              },
+              "kind": "note",
+              "visible": "The cooler can now be up to 45 cm wide instead of 39 cm."
+            }
+          ],
+          "response": {
+            "notice": [
+              "The cooler can now be up to 45 cm wide instead of 39 cm."
+            ]
+          },
+          "revision": 1
+        },
+        {
+          "difference": [
+            {
+              "extra": [],
+              "item": 2,
+              "missing": [
+                "width: at least 21 cm"
+              ]
+            }
+          ],
+          "dropped": [
+            [],
+            [
+              "width: at most 39 cm",
+              "width: at least 21 cm"
+            ]
+          ],
+          "expected": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "finish: glossy",
+              "width: at most 45 cm"
+            ]
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "finish: glossy",
+              "width: at most 45 cm"
+            ]
+          ],
+          "path": "carry",
+          "proposal_if_reached": {
+            "drop": [
+              {
+                "item": 2,
+                "need": "width: at most 39 cm"
+              }
+            ]
+          },
+          "reader": [
+            {
+              "answer": {
+                "drop": [
+                  {
+                    "item": 2,
+                    "need": "width: at most 39 cm"
+                  }
+                ],
+                "kind": "change"
+              },
+              "kind": "note",
+              "visible": "The old 39 cm ceiling no longer applies to the cooler."
+            }
+          ],
+          "response": {
+            "notice": "The old 39 cm ceiling no longer applies to the cooler."
+          },
+          "revision": 2
+        }
+      ]
+    },
+    "n-same-text": {
+      "band": null,
+      "first_wrong": null,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "notice",
+      "products": [
+        "suitcase",
+        "cooler"
+      ],
+      "start": [
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: matte"
+        ],
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: glossy"
+        ]
+      ],
+      "steps": [
+        {
+          "difference": [],
+          "dropped": [
+            [
+              "width: at most 39 cm"
+            ],
+            []
+          ],
+          "expected": [
+            [
+              "width: at least 21 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "path": "observe",
+          "proposal_if_reached": {
+            "drop": [
+              {
+                "item": 1,
+                "need": "width: at most 39 cm"
+              }
+            ]
+          },
+          "reader": [
+            {
+              "answer": {
+                "drop": [
+                  {
+                    "item": 1,
+                    "need": "width: at most 39 cm"
+                  }
+                ],
+                "kind": "change"
+              },
+              "kind": "note",
+              "visible": "Please remove the suitcase width maximum."
+            }
+          ],
+          "response": {
+            "note": "Please remove the suitcase width maximum."
+          },
+          "revision": 1
+        },
+        {
+          "difference": [],
+          "dropped": [
+            [
+              "width: at most 39 cm"
+            ],
+            []
+          ],
+          "expected": [
+            [
+              "width: at least 21 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "path": "carry",
+          "proposal_if_reached": {
+            "drop": [
+              {
+                "item": 1,
+                "need": "width: at most 39 cm"
+              }
+            ]
+          },
+          "reader": [],
+          "response": {
+            "messages": [
+              "Please remove the suitcase width maximum."
+            ]
+          },
+          "revision": 1
+        }
+      ]
+    },
+    "n-short": {
+      "band": null,
+      "first_wrong": 1,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "notice",
+      "products": [
+        "suitcase",
+        "cooler"
+      ],
+      "start": [
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: matte"
+        ],
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: glossy"
+        ]
+      ],
+      "steps": [
+        {
+          "difference": [
+            {
+              "extra": [
+                "width: at most 39 cm"
+              ],
+              "item": 1,
+              "missing": []
+            }
+          ],
+          "dropped": [
+            [],
+            []
+          ],
+          "expected": [
+            [
+              "width: at least 21 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "path": "carry",
+          "proposal_if_reached": {
+            "drop": [
+              {
+                "item": 1,
+                "need": "width: at most 39 cm"
+              }
+            ]
+          },
+          "reader": [],
+          "response": {
+            "refusal": [
+              "Remove suitcase width maximum."
+            ]
+          },
+          "revision": 0
+        }
+      ]
+    },
+    "n-text-sibling": {
+      "band": null,
+      "first_wrong": 2,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "notice",
+      "products": [
+        "mug",
+        "tray"
+      ],
+      "start": [
+        [
+          "surface: matte",
+          "surface: washable"
+        ],
+        [
+          "surface: matte",
+          "surface: washable"
+        ]
+      ],
+      "steps": [
+        {
+          "difference": [],
+          "dropped": [
+            [
+              "surface: washable"
+            ],
+            []
+          ],
+          "expected": [
+            [
+              "surface: matte"
+            ],
+            [
+              "surface: matte",
+              "surface: washable"
+            ]
+          ],
+          "live": [
+            [
+              "surface: matte"
+            ],
+            [
+              "surface: matte",
+              "surface: washable"
+            ]
+          ],
+          "path": "carry",
+          "proposal_if_reached": {
+            "drop": [
+              {
+                "item": 1,
+                "need": "surface: washable"
+              }
+            ]
+          },
+          "reader": [
+            {
+              "answer": {
+                "drop": [
+                  {
+                    "item": 1,
+                    "need": "surface: washable"
+                  }
+                ],
+                "kind": "change"
+              },
+              "kind": "note",
+              "visible": "The mug no longer needs a washable surface."
+            }
+          ],
+          "response": {
+            "note": "The mug no longer needs a washable surface."
+          },
+          "revision": 1
+        },
+        {
+          "difference": [
+            {
+              "extra": [],
+              "item": 1,
+              "missing": [
+                "surface: matte"
+              ]
+            }
+          ],
+          "dropped": [
+            [
+              "surface: washable",
+              "surface: matte"
+            ],
+            []
+          ],
+          "expected": [
+            [
+              "surface: matte"
+            ],
+            [
+              "surface: matte",
+              "surface: washable"
+            ]
+          ],
+          "live": [
+            [],
+            [
+              "surface: matte",
+              "surface: washable"
+            ]
+          ],
+          "path": "observe",
+          "proposal_if_reached": {
+            "drop": [
+              {
+                "item": 1,
+                "need": "surface: washable"
+              }
+            ]
+          },
+          "reader": [
+            {
+              "answer": {
+                "drop": [
+                  {
+                    "item": 1,
+                    "need": "surface: washable"
+                  }
+                ],
+                "kind": "change"
+              },
+              "kind": "note",
+              "visible": "Washability is not required on that mug anymore."
+            }
+          ],
+          "response": {
+            "notice": [
+              "Washability is not required on that mug anymore."
+            ]
+          },
+          "revision": 2
+        }
+      ]
+    },
+    "q-all": {
+      "band": null,
+      "first_wrong": null,
+      "focus": 2,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "finish_ask",
+      "products": [
+        "suitcase",
+        "cooler"
+      ],
+      "start": [
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: matte"
+        ],
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: glossy"
+        ]
+      ],
+      "steps": [
+        {
+          "corrected": [],
+          "difference": [],
+          "expected": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "finish: glossy"
+            ]
+          ],
+          "field_done": [
+            [
+              2,
+              [
+                "color",
+                "strap"
+              ]
+            ]
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "finish: glossy"
+            ]
+          ],
+          "question": "For the cooler, what do you require for width and strap color?",
+          "reader": [
+            {
+              "answer": {
+                "drop": [
+                  {
+                    "item": 2,
+                    "property": "width"
+                  }
+                ],
+                "free": [
+                  {
+                    "item": 2,
+                    "property": "strap color"
+                  }
+                ]
+              },
+              "kind": "hear",
+              "visible": "1. (about item 2; the message asked about 2 things at once) Q: For the cooler, what do you require for width and strap color?\nA: For the cooler: Drop all of the width requirements.\nAny strap color is fine."
+            }
+          ],
+          "response": "For the cooler: Drop all of the width requirements.\nAny strap color is fine.",
+          "written": [
+            "dropped width: at least 21 cm",
+            "dropped width: at most 39 cm"
+          ]
+        }
+      ]
+    },
+    "q-axis-collision": {
+      "band": null,
+      "first_wrong": 1,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "finish_ask",
+      "products": [
+        "cabinet",
+        "printer"
+      ],
+      "start": [
+        [],
+        [
+          "depth: at most 20 cm"
+        ]
+      ],
+      "steps": [
+        {
+          "corrected": [
+            {
+              "after": "depth: at least 20 cm",
+              "before": "depth: at most 20 cm"
+            }
+          ],
+          "difference": [
+            {
+              "extra": [
+                "depth: at least 20 cm"
+              ],
+              "item": 1,
+              "missing": [
+                "depth: at most 20 cm"
+              ]
+            }
+          ],
+          "expected": [
+            [
+              "depth: at most 20 cm",
+              "width: at least 20 cm"
+            ],
+            [
+              "depth: at most 20 cm"
+            ]
+          ],
+          "field_done": [
+            [
+              1,
+              [
+                "depth"
+              ]
+            ],
+            [
+              1,
+              [
+                "width"
+              ]
+            ]
+          ],
+          "live": [
+            [
+              "depth: at least 20 cm",
+              "width: at least 20 cm"
+            ],
+            [
+              "depth: at most 20 cm"
+            ]
+          ],
+          "question": "For the cabinet, what do you require for depth and width?",
+          "reader": [
+            {
+              "answer": {
+                "needs": [
+                  {
+                    "item": 1,
+                    "need": "depth: at most 20 cm"
+                  },
+                  {
+                    "item": 1,
+                    "need": "width: at least 20 cm"
+                  }
+                ]
+              },
+              "kind": "hear",
+              "visible": "1. (about item 1; the message asked about 2 things at once) Q: For the cabinet, what do you require for depth and width?\nA: For the cabinet, 20 cm is the maximum depth.\nI need at least 20 cm of width."
+            }
+          ],
+          "response": "For the cabinet, 20 cm is the maximum depth.\nI need at least 20 cm of width.",
+          "written": [
+            "item 1: depth: at least 20 cm",
+            "item 1: width: at least 20 cm"
+          ]
+        }
+      ]
+    },
+    "q-different-amount": {
+      "band": null,
+      "first_wrong": null,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": false,
+      "path": "finish_ask",
+      "products": [
+        "kettle",
+        "pitcher"
+      ],
+      "start": [
+        [
+          "finish: matte"
+        ],
+        [
+          "finish: steel"
+        ]
+      ],
+      "steps": [
+        {
+          "corrected": [],
+          "difference": [],
+          "expected": [
+            [
+              "finish: matte",
+              "capacity: at most 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 3 L"
+            ]
+          ],
+          "field_done": [
+            [
+              1,
+              [
+                "capacity"
+              ]
+            ]
+          ],
+          "live": [
+            [
+              "finish: matte",
+              "capacity: at most 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 3 L"
+            ]
+          ],
+          "question": "For the kettle, what do you require for capacity and color?",
+          "reader": [
+            {
+              "answer": {
+                "needs": [
+                  {
+                    "item": 1,
+                    "need": "capacity: at most 2 L"
+                  },
+                  {
+                    "item": 2,
+                    "need": "capacity: at least 3 L"
+                  }
+                ]
+              },
+              "kind": "hear",
+              "visible": "1. (about item 1; the message asked about 2 things at once) Q: For the kettle, what do you require for capacity and color?\nA: For the kettle, 2 L is the upper limit.\nThe pitcher must hold at least 3 L."
+            }
+          ],
+          "response": "For the kettle, 2 L is the upper limit.\nThe pitcher must hold at least 3 L.",
+          "written": [
+            "item 1: capacity: at most 2 L",
+            "item 2: capacity: at least 3 L"
+          ]
+        }
+      ]
+    },
+    "q-different-unit": {
+      "band": null,
+      "first_wrong": null,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": false,
+      "path": "finish_ask",
+      "products": [
+        "kettle",
+        "pitcher"
+      ],
+      "start": [
+        [
+          "finish: matte"
+        ],
+        [
+          "finish: steel"
+        ]
+      ],
+      "steps": [
+        {
+          "corrected": [],
+          "difference": [],
+          "expected": [
+            [
+              "finish: matte",
+              "capacity: at most 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 2 qt"
+            ]
+          ],
+          "field_done": [
+            [
+              1,
+              [
+                "capacity"
+              ]
+            ]
+          ],
+          "live": [
+            [
+              "finish: matte",
+              "capacity: at most 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 2 qt"
+            ]
+          ],
+          "question": "For the kettle, what do you require for capacity and color?",
+          "reader": [
+            {
+              "answer": {
+                "needs": [
+                  {
+                    "item": 1,
+                    "need": "capacity: at most 2 L"
+                  },
+                  {
+                    "item": 2,
+                    "need": "capacity: at least 2 qt"
+                  }
+                ]
+              },
+              "kind": "hear",
+              "visible": "1. (about item 1; the message asked about 2 things at once) Q: For the kettle, what do you require for capacity and color?\nA: For the kettle, 2 L is the upper limit.\nThe pitcher must hold at least 2 qt."
+            }
+          ],
+          "response": "For the kettle, 2 L is the upper limit.\nThe pitcher must hold at least 2 qt.",
+          "written": [
+            "item 1: capacity: at most 2 L",
+            "item 2: capacity: at least 2 qt"
+          ]
+        }
+      ]
+    },
+    "q-free": {
+      "band": null,
+      "first_wrong": null,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "finish_ask",
+      "products": [
+        "suitcase",
+        "cooler"
+      ],
+      "start": [
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: matte"
+        ],
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: glossy"
+        ]
+      ],
+      "steps": [
+        {
+          "corrected": [],
+          "difference": [],
+          "expected": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "field_done": [
+            [
+              1,
+              [
+                "color",
+                "strap"
+              ]
+            ]
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "question": "For the suitcase, what do you require for width and strap color?",
+          "reader": [
+            {
+              "answer": {
+                "free": [
+                  {
+                    "item": 1,
+                    "property": "strap color"
+                  }
+                ]
+              },
+              "kind": "hear",
+              "visible": "1. (about item 1; the message asked about 2 things at once) Q: For the suitcase, what do you require for width and strap color?\nA: For the suitcase: Keep both width limits as they are.\nAny strap color is fine."
+            }
+          ],
+          "response": "For the suitcase: Keep both width limits as they are.\nAny strap color is fine.",
+          "written": []
+        }
+      ]
+    },
+    "q-incomplete-owner": {
+      "band": null,
+      "first_wrong": 1,
+      "focus": 2,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "finish_ask",
+      "products": [
+        "fan",
+        "lamp"
+      ],
+      "start": [
+        [
+          "finish: matte"
+        ],
+        [
+          "finish: cream"
+        ]
+      ],
+      "steps": [
+        {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [],
+              "item": 2,
+              "missing": [
+                "power: at most 30 W"
+              ]
+            }
+          ],
+          "expected": [
+            [
+              "finish: matte"
+            ],
+            [
+              "finish: cream",
+              "power: at most 30 W"
+            ]
+          ],
+          "field_done": [],
+          "live": [
+            [
+              "finish: matte"
+            ],
+            [
+              "finish: cream"
+            ]
+          ],
+          "question": "For the lamp, what do you require for power and brand?",
+          "reader": [
+            {
+              "answer": {
+                "needs": [
+                  {
+                    "need": "power: at most 30 W"
+                  }
+                ]
+              },
+              "kind": "hear",
+              "visible": "1. (about item 2; the message asked about 2 things at once) Q: For the lamp, what do you require for power and brand?\nA: The lamp needs at most 30 W.\nKeep the fan unchanged."
+            }
+          ],
+          "response": "The lamp needs at most 30 W.\nKeep the fan unchanged.",
+          "written": []
+        }
+      ]
+    },
+    "q-listing-band": {
+      "band": {
+        "expected": "6 to 9 inch",
+        "listing": "6 to 9 inch",
+        "need": "length: 6-9 inches",
+        "recognized": "6 to 9 inch"
+      },
+      "first_wrong": null,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "finish_ask",
+      "products": [
+        "bracelet",
+        "cable"
+      ],
+      "start": [
+        [],
+        [
+          "length: at least 9 inches"
+        ]
+      ],
+      "steps": [
+        {
+          "corrected": [],
+          "difference": [],
+          "expected": [
+            [
+              "length: 6-9 inches"
+            ],
+            [
+              "length: at least 9 inches"
+            ]
+          ],
+          "field_done": [
+            [
+              1,
+              [
+                "length"
+              ]
+            ],
+            [
+              1,
+              [
+                "style"
+              ]
+            ]
+          ],
+          "live": [
+            [
+              "length: 6-9 inches"
+            ],
+            [
+              "length: at least 9 inches"
+            ]
+          ],
+          "question": "For the bracelet, what do you require for length and style?",
+          "reader": [
+            {
+              "answer": {
+                "free": [
+                  {
+                    "item": 1,
+                    "property": "style"
+                  }
+                ],
+                "needs": [
+                  {
+                    "item": 1,
+                    "need": "length: 6-9 inches"
+                  }
+                ]
+              },
+              "kind": "hear",
+              "visible": "1. (about item 1; the message asked about 2 things at once) Q: For the bracelet, what do you require for length and style?\nA: Pick the bracelet marked 6-9 inches.\nThe style is up to you."
+            }
+          ],
+          "response": "Pick the bracelet marked 6-9 inches.\nThe style is up to you.",
+          "written": [
+            "item 1: length: 6-9 inches"
+          ]
+        }
+      ]
+    },
+    "q-max": {
+      "band": null,
+      "first_wrong": 1,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "finish_ask",
+      "products": [
+        "suitcase",
+        "cooler"
+      ],
+      "start": [
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: matte"
+        ],
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: glossy"
+        ]
+      ],
+      "steps": [
+        {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [],
+              "item": 1,
+              "missing": [
+                "width: at least 21 cm"
+              ]
+            }
+          ],
+          "expected": [
+            [
+              "width: at least 21 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "field_done": [
+            [
+              1,
+              [
+                "color",
+                "strap"
+              ]
+            ]
+          ],
+          "live": [
+            [
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "question": "For the suitcase, what do you require for width and strap color?",
+          "reader": [
+            {
+              "answer": {
+                "drop": [
+                  {
+                    "item": 1,
+                    "property": "width"
+                  }
+                ],
+                "free": [
+                  {
+                    "item": 1,
+                    "property": "strap color"
+                  }
+                ]
+              },
+              "kind": "hear",
+              "visible": "1. (about item 1; the message asked about 2 things at once) Q: For the suitcase, what do you require for width and strap color?\nA: For the suitcase: Ignore only the maximum width.\nAny strap color is fine."
+            }
+          ],
+          "response": "For the suitcase: Ignore only the maximum width.\nAny strap color is fine.",
+          "written": [
+            "dropped width: at least 21 cm",
+            "dropped width: at most 39 cm"
+          ]
+        }
+      ]
+    },
+    "q-min": {
+      "band": null,
+      "first_wrong": 1,
+      "focus": 2,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "finish_ask",
+      "products": [
+        "suitcase",
+        "cooler"
+      ],
+      "start": [
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: matte"
+        ],
+        [
+          "width: at least 21 cm",
+          "width: at most 39 cm",
+          "finish: glossy"
+        ]
+      ],
+      "steps": [
+        {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [],
+              "item": 2,
+              "missing": [
+                "width: at most 39 cm"
+              ]
+            }
+          ],
+          "expected": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ],
+          "field_done": [
+            [
+              2,
+              [
+                "color",
+                "strap"
+              ]
+            ]
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "finish: glossy"
+            ]
+          ],
+          "question": "For the cooler, what do you require for width and strap color?",
+          "reader": [
+            {
+              "answer": {
+                "drop": [
+                  {
+                    "item": 2,
+                    "property": "width"
+                  }
+                ],
+                "free": [
+                  {
+                    "item": 2,
+                    "property": "strap color"
+                  }
+                ]
+              },
+              "kind": "hear",
+              "visible": "1. (about item 2; the message asked about 2 things at once) Q: For the cooler, what do you require for width and strap color?\nA: For the cooler: Remove the lower width limit only.\nAny strap color is fine."
+            }
+          ],
+          "response": "For the cooler: Remove the lower width limit only.\nAny strap color is fine.",
+          "written": [
+            "dropped width: at least 21 cm",
+            "dropped width: at most 39 cm"
+          ]
+        }
+      ]
+    },
+    "q-reader-corrected": {
+      "band": null,
+      "first_wrong": null,
+      "focus": 2,
+      "other_as_expected": true,
+      "other_unchanged": true,
+      "path": "finish_ask",
+      "products": [
+        "fan",
+        "lamp"
+      ],
+      "start": [
+        [
+          "power: at least 30 W"
+        ],
+        []
+      ],
+      "steps": [
+        {
+          "corrected": [
+            {
+              "after": "power: at most 30 W",
+              "before": "power: at least 30 W"
+            }
+          ],
+          "difference": [],
+          "expected": [
+            [
+              "power: at least 30 W"
+            ],
+            [
+              "power: at most 30 W"
+            ]
+          ],
+          "field_done": [
+            [
+              2,
+              [
+                "finish"
+              ]
+            ],
+            [
+              2,
+              [
+                "power"
+              ]
+            ]
+          ],
+          "live": [
+            [
+              "power: at least 30 W"
+            ],
+            [
+              "power: at most 30 W"
+            ]
+          ],
+          "question": "For the lamp, what do you require for power and finish?",
+          "reader": [
+            {
+              "answer": {
+                "free": [
+                  {
+                    "item": 2,
+                    "property": "finish"
+                  }
+                ],
+                "needs": [
+                  {
+                    "item": 2,
+                    "need": "power: at least 30 W"
+                  }
+                ]
+              },
+              "kind": "hear",
+              "visible": "1. (about item 2; the message asked about 2 things at once) Q: For the lamp, what do you require for power and finish?\nA: The lamp must use at most 30 W.\nAny finish is fine."
+            }
+          ],
+          "response": "The lamp must use at most 30 W.\nAny finish is fine.",
+          "written": [
+            "item 2: power: at most 30 W"
+          ]
+        }
+      ]
+    },
+    "q-same-amount": {
+      "band": null,
+      "first_wrong": 1,
+      "focus": 1,
+      "other_as_expected": true,
+      "other_unchanged": false,
+      "path": "finish_ask",
+      "products": [
+        "kettle",
+        "pitcher"
+      ],
+      "start": [
+        [
+          "finish: matte"
+        ],
+        [
+          "finish: steel"
+        ]
+      ],
+      "steps": [
+        {
+          "corrected": [
+            {
+              "after": "capacity: at least 2 L",
+              "before": "capacity: at most 2 L"
+            }
+          ],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "expected": [
+            [
+              "finish: matte",
+              "capacity: at most 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 2 L"
+            ]
+          ],
+          "field_done": [
+            [
+              1,
+              [
+                "capacity"
+              ]
+            ]
+          ],
+          "live": [
+            [
+              "finish: matte",
+              "capacity: at least 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 2 L"
+            ]
+          ],
+          "question": "For the kettle, what do you require for capacity and color?",
+          "reader": [
+            {
+              "answer": {
+                "needs": [
+                  {
+                    "item": 1,
+                    "need": "capacity: at most 2 L"
+                  },
+                  {
+                    "item": 2,
+                    "need": "capacity: at least 2 L"
+                  }
+                ]
+              },
+              "kind": "hear",
+              "visible": "1. (about item 1; the message asked about 2 things at once) Q: For the kettle, what do you require for capacity and color?\nA: For the kettle, 2 L is the upper limit.\nThe pitcher must hold at least 2 L."
+            }
+          ],
+          "response": "For the kettle, 2 L is the upper limit.\nThe pitcher must hold at least 2 L.",
+          "written": [
+            "item 1: capacity: at least 2 L",
+            "item 2: capacity: at least 2 L"
+          ]
+        }
+      ]
+    }
+  },
+  "summary": {
+    "finish_ask": {
+      "total": 11,
+      "wrong": {
+        "q-axis-collision": 1,
+        "q-incomplete-owner": 1,
+        "q-max": 1,
+        "q-min": 1,
+        "q-same-amount": 1
+      }
+    },
+    "notice": {
+      "total": 8,
+      "wrong": {
+        "n-nested-five": 1,
+        "n-replace-then-restate": 2,
+        "n-short": 1,
+        "n-text-sibling": 2
+      }
+    },
+    "other_as_expected": 19,
+    "other_unchanged": 16
+  }
+}

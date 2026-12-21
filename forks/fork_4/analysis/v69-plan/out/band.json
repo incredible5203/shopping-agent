@@ -1,0 +1,79 @@
+{
+  "A": {
+    "cases": 50,
+    "changed": 0,
+    "digest": "ace336a8e7f1b49a9313a8ce80786fc62c204118d531c690b500d6804c272243",
+    "labels_changed": 0,
+    "pin": "d6b07121840907b48c16f5e1190d19521a9526687f996e23123e1083826c44a1"
+  },
+  "AC": {
+    "cases": 50,
+    "changed": 0,
+    "digest": "ace336a8e7f1b49a9313a8ce80786fc62c204118d531c690b500d6804c272243",
+    "labels_changed": 0,
+    "pin": "0dbadf172721ed38e5c25a150945e7ca4406f0459817243e2fa329bd93fe27e2"
+  },
+  "C": {
+    "cases": 50,
+    "changed": 0,
+    "digest": "ace336a8e7f1b49a9313a8ce80786fc62c204118d531c690b500d6804c272243",
+    "labels_changed": 0,
+    "pin": "1b029d63bc9130ad53d07d6c32bbba740d009888beb3bb4fdf2952e6a6b5eaa8"
+  },
+  "distribution": {
+    "cases": 50,
+    "changed": 0,
+    "digest": "ace336a8e7f1b49a9313a8ce80786fc62c204118d531c690b500d6804c272243",
+    "labels_changed": 0,
+    "pin": "dfc57d24e137bd01c56a70d27d207393261c0e0f55ebd079bae6c21a2e5ae6ce"
+  },
+  "replacement/1-3 inch": {
+    "cold": {
+      "ledger": "- item: tray (store label: trays), quantity 1; requirements: size: 1 to 3 inches (the store writes '1-3 inch' as a size value: a label, met only by a listing that states it; a figure inside it does not count)",
+      "lines": [
+        "P-100: size -> size=1-3 inch",
+        "label '1-3 inch' for size: states it: P-100"
+      ]
+    },
+    "warm": {
+      "ledger": "- item: tray (store label: trays), quantity 1; requirements: size: 1 to 3 inches (written as a band: search '1 to 3 inches' as written and open the listings that search finds, whose rows may not show it, before judging listings by a figure; when listings state '1 to 3 inches' for size, it is a label, met only by a listing that states it)",
+      "lines": [
+        "P-100: size -> size=1-3 inch"
+      ]
+    }
+  },
+  "replacement/2 inches": {
+    "cold": {
+      "ledger": "- item: tray (store label: trays), quantity 1; requirements: size: 1 to 3 inches (written as a band: search '1 to 3 inches' as written and open the listings that search finds, whose rows may not show it, before judging listings by a figure; when listings state '1 to 3 inches' for size, it is a label, met only by a listing that states it)",
+      "lines": [
+        "P-100: size -> size=2 inches"
+      ]
+    },
+    "warm": {
+      "ledger": "- item: tray (store label: trays), quantity 1; requirements: size: 1 to 3 inches (the store writes '1-3 inch' as a size value: a label, met only by a listing that states it; a figure inside it does not count)",
+      "lines": [
+        "P-100: size -> size=2 inches",
+        "label '1-3 inch' for size: does not state it (fails): P-100 (size=2 inches)"
+      ]
+    }
+  },
+  "source": {
+    "cases": 50,
+    "changed": 0,
+    "digest": "ace336a8e7f1b49a9313a8ce80786fc62c204118d531c690b500d6804c272243",
+    "labels_changed": 0,
+    "pin": "dfc57d24e137bd01c56a70d27d207393261c0e0f55ebd079bae6c21a2e5ae6ce"
+  },
+  "wrong": {
+    "by_phase": {
+      "full": 12,
+      "rows": 12,
+      "scalar": 0
+    },
+    "cases": 50,
+    "changed": 26,
+    "digest": "f231ab43cf82459a8f181522e4fb7c2c4042a8109ffe8d06e1438a6251deb2ae",
+    "labels_changed": 24,
+    "pin": "916aeb299b402bf0ab17676fceb7267ed1a74291ed077439b1fb36d0306314af"
+  }
+}

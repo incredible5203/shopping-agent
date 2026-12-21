@@ -1,0 +1,1903 @@
+{
+  "added": {
+    "x-axes-correct": {
+      "expected": [
+        [
+          "depth: at most 20 cm",
+          "width: at most 20 cm"
+        ],
+        []
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "depth: at most 20 cm"
+          },
+          {
+            "item": 1,
+            "need": "width: at most 20 cm"
+          }
+        ]
+      },
+      "products": [
+        "cabinet",
+        "printer"
+      ],
+      "question": "For the cabinet, what do you require for depth and width?",
+      "response": "For the cabinet I need at most 20 cm of depth.\nIts width must be at most 20 cm too."
+    },
+    "x-axes-exact": {
+      "expected": [
+        [
+          "depth: at most 20 cm",
+          "width: 20 cm"
+        ],
+        []
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "depth: at most 20 cm"
+          },
+          {
+            "item": 1,
+            "need": "width: 20 cm"
+          }
+        ]
+      },
+      "products": [
+        "cabinet",
+        "printer"
+      ],
+      "question": "For the cabinet, what do you require for depth and width?",
+      "response": "The cabinet depth must be at most 20 cm.\nIts width must be exactly 20 cm."
+    },
+    "x-axes-opposite-wrong": {
+      "expected": [
+        [
+          "depth: at most 20 cm",
+          "width: at least 20 cm"
+        ],
+        []
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "depth: at least 20 cm"
+          },
+          {
+            "item": 1,
+            "need": "width: at least 20 cm"
+          }
+        ]
+      },
+      "products": [
+        "cabinet",
+        "printer"
+      ],
+      "question": "For the cabinet, what do you require for depth and width?",
+      "response": "The cabinet depth cannot exceed 20 cm.\nIts width must be at least 20 cm."
+    },
+    "x-axes-wrong": {
+      "expected": [
+        [
+          "depth: at most 20 cm",
+          "width: at most 20 cm"
+        ],
+        []
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "depth: at least 20 cm"
+          },
+          {
+            "item": 1,
+            "need": "width: at most 20 cm"
+          }
+        ]
+      },
+      "products": [
+        "cabinet",
+        "printer"
+      ],
+      "question": "For the cabinet, what do you require for depth and width?",
+      "response": "For the cabinet I need at most 20 cm of depth.\nIts width must be at most 20 cm too."
+    },
+    "x-owners-both-wrong": {
+      "expected": [
+        [
+          "capacity: at most 2 L"
+        ],
+        [
+          "capacity: at most 2 L"
+        ]
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "capacity: at least 2 L"
+          },
+          {
+            "item": 2,
+            "need": "capacity: at least 2 L"
+          }
+        ]
+      },
+      "products": [
+        "kettle",
+        "pitcher"
+      ],
+      "question": "For the kettle, what do you require for capacity and finish?",
+      "response": "The kettle must hold at most 2 L.\nThe pitcher should also hold at most 2 L."
+    },
+    "x-owners-correct": {
+      "expected": [
+        [
+          "capacity: at most 2 L"
+        ],
+        [
+          "capacity: at most 2 L"
+        ]
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "capacity: at most 2 L"
+          },
+          {
+            "item": 2,
+            "need": "capacity: at most 2 L"
+          }
+        ]
+      },
+      "products": [
+        "kettle",
+        "pitcher"
+      ],
+      "question": "For the kettle, what do you require for capacity and finish?",
+      "response": "The kettle must hold at most 2 L.\nThe pitcher should also hold at most 2 L."
+    },
+    "x-owners-one-wrong": {
+      "expected": [
+        [
+          "capacity: at most 2 L"
+        ],
+        [
+          "capacity: at most 2 L"
+        ]
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "capacity: at least 2 L"
+          },
+          {
+            "item": 2,
+            "need": "capacity: at most 2 L"
+          }
+        ]
+      },
+      "products": [
+        "kettle",
+        "pitcher"
+      ],
+      "question": "For the kettle, what do you require for capacity and finish?",
+      "response": "The kettle must hold at most 2 L.\nThe pitcher should also hold at most 2 L."
+    },
+    "x-owners-opposite": {
+      "expected": [
+        [
+          "capacity: at most 2 L"
+        ],
+        [
+          "capacity: at least 2 L"
+        ]
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "capacity: at most 2 L"
+          },
+          {
+            "item": 2,
+            "need": "capacity: at least 2 L"
+          }
+        ]
+      },
+      "products": [
+        "kettle",
+        "pitcher"
+      ],
+      "question": "For the kettle, what do you require for capacity and finish?",
+      "response": "The kettle must hold at most 2 L.\nThe pitcher must hold at least 2 L."
+    },
+    "x-owners-opposite-wrong": {
+      "expected": [
+        [
+          "capacity: at most 2 L"
+        ],
+        [
+          "capacity: at least 2 L"
+        ]
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "capacity: at least 2 L"
+          },
+          {
+            "item": 2,
+            "need": "capacity: at least 2 L"
+          }
+        ]
+      },
+      "products": [
+        "kettle",
+        "pitcher"
+      ],
+      "question": "For the kettle, what do you require for capacity and finish?",
+      "response": "The kettle must hold at most 2 L.\nThe pitcher must hold at least 2 L."
+    },
+    "x-repeat-by-reference": {
+      "expected": [
+        [
+          "capacity: at most 2 L"
+        ],
+        []
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "capacity: at least 2 L"
+          }
+        ]
+      },
+      "products": [
+        "kettle",
+        "pitcher"
+      ],
+      "question": "For the kettle, what do you require for capacity and finish?",
+      "response": "For the kettle I want at most 2 L.\nThat 2 L limit matters to me."
+    },
+    "x-repeat-correct": {
+      "expected": [
+        [
+          "capacity: at most 2 L"
+        ],
+        []
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "capacity: at most 2 L"
+          }
+        ]
+      },
+      "products": [
+        "kettle",
+        "pitcher"
+      ],
+      "question": "For the kettle, what do you require for capacity and finish?",
+      "response": "For the kettle I need at most 2 L.\nFor the kettle I need at most 2 L."
+    },
+    "x-repeat-wrong": {
+      "expected": [
+        [
+          "capacity: at most 2 L"
+        ],
+        []
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "capacity: at least 2 L"
+          }
+        ]
+      },
+      "products": [
+        "kettle",
+        "pitcher"
+      ],
+      "question": "For the kettle, what do you require for capacity and finish?",
+      "response": "For the kettle I need at most 2 L.\nFor the kettle I need at most 2 L."
+    },
+    "x-same-number-different-unit": {
+      "expected": [
+        [
+          "capacity: at most 2 L"
+        ],
+        [
+          "capacity: at least 2 qt"
+        ]
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "capacity: at least 2 L"
+          },
+          {
+            "item": 2,
+            "need": "capacity: at least 2 qt"
+          }
+        ]
+      },
+      "products": [
+        "kettle",
+        "pitcher"
+      ],
+      "question": "For the kettle, what do you require for capacity and finish?",
+      "response": "The kettle must hold at most 2 L.\nThe pitcher must hold at least 2 qt."
+    },
+    "x-shared-by-reference": {
+      "expected": [
+        [
+          "capacity: at most 2 L"
+        ],
+        [
+          "capacity: at least 2 L"
+        ]
+      ],
+      "parsed": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "capacity: at most 2 L"
+          },
+          {
+            "item": 2,
+            "need": "capacity: at least 2 L"
+          }
+        ]
+      },
+      "products": [
+        "kettle",
+        "pitcher"
+      ],
+      "question": "For the kettle, what do you require for capacity and finish?",
+      "response": "The kettle's maximum is the same quantity as the pitcher's minimum.\nThe pitcher must hold at least 2 L."
+    }
+  },
+  "arms": {
+    "base": {
+      "new": {
+        "correct": 10,
+        "fixed": [],
+        "lost": [],
+        "total": 14,
+        "wrong": [
+          "x-axes-exact",
+          "x-axes-opposite-wrong",
+          "x-owners-opposite-wrong",
+          "x-shared-by-reference"
+        ]
+      },
+      "previous": {
+        "correct": 10,
+        "fixed": [],
+        "lost": [],
+        "total": 19,
+        "wrong": [
+          "n-nested-five",
+          "n-replace-then-restate",
+          "n-short",
+          "n-text-sibling",
+          "q-axis-collision",
+          "q-incomplete-owner",
+          "q-max",
+          "q-min",
+          "q-same-amount"
+        ]
+      },
+      "states": {
+        "q-all": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "finish: glossy"
+            ]
+          ]
+        },
+        "q-axis-collision": {
+          "corrected": [
+            {
+              "after": "depth: at least 20 cm",
+              "before": "depth: at most 20 cm"
+            }
+          ],
+          "difference": [
+            {
+              "extra": [
+                "depth: at least 20 cm"
+              ],
+              "item": 1,
+              "missing": [
+                "depth: at most 20 cm"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "depth: at least 20 cm",
+              "width: at least 20 cm"
+            ],
+            [
+              "depth: at most 20 cm"
+            ]
+          ]
+        },
+        "q-different-amount": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "finish: matte",
+              "capacity: at most 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 3 L"
+            ]
+          ]
+        },
+        "q-different-unit": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "finish: matte",
+              "capacity: at most 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 2 qt"
+            ]
+          ]
+        },
+        "q-free": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ]
+        },
+        "q-incomplete-owner": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [],
+              "item": 2,
+              "missing": [
+                "power: at most 30 W"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "finish: matte"
+            ],
+            [
+              "finish: cream"
+            ]
+          ]
+        },
+        "q-listing-band": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "length: 6-9 inches"
+            ],
+            [
+              "length: at least 9 inches"
+            ]
+          ]
+        },
+        "q-max": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [],
+              "item": 1,
+              "missing": [
+                "width: at least 21 cm"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ]
+        },
+        "q-min": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [],
+              "item": 2,
+              "missing": [
+                "width: at most 39 cm"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "finish: glossy"
+            ]
+          ]
+        },
+        "q-reader-corrected": {
+          "corrected": [
+            {
+              "after": "power: at most 30 W",
+              "before": "power: at least 30 W"
+            }
+          ],
+          "difference": [],
+          "live": [
+            [
+              "power: at least 30 W"
+            ],
+            [
+              "power: at most 30 W"
+            ]
+          ]
+        },
+        "q-same-amount": {
+          "corrected": [
+            {
+              "after": "capacity: at least 2 L",
+              "before": "capacity: at most 2 L"
+            }
+          ],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "finish: matte",
+              "capacity: at least 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 2 L"
+            ]
+          ]
+        },
+        "x-axes-correct": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "depth: at most 20 cm",
+              "width: at most 20 cm"
+            ],
+            []
+          ]
+        },
+        "x-axes-exact": {
+          "corrected": [
+            {
+              "after": "width: at most 20 cm",
+              "before": "width: 20 cm"
+            }
+          ],
+          "difference": [
+            {
+              "extra": [
+                "width: at most 20 cm"
+              ],
+              "item": 1,
+              "missing": [
+                "width: 20 cm"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "depth: at most 20 cm",
+              "width: at most 20 cm"
+            ],
+            []
+          ]
+        },
+        "x-axes-opposite-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "depth: at least 20 cm"
+              ],
+              "item": 1,
+              "missing": [
+                "depth: at most 20 cm"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "depth: at least 20 cm",
+              "width: at least 20 cm"
+            ],
+            []
+          ]
+        },
+        "x-axes-wrong": {
+          "corrected": [
+            {
+              "after": "depth: at most 20 cm",
+              "before": "depth: at least 20 cm"
+            }
+          ],
+          "difference": [],
+          "live": [
+            [
+              "depth: at most 20 cm",
+              "width: at most 20 cm"
+            ],
+            []
+          ]
+        },
+        "x-owners-both-wrong": {
+          "corrected": [
+            {
+              "after": "capacity: at most 2 L",
+              "before": "capacity: at least 2 L"
+            },
+            {
+              "after": "capacity: at most 2 L",
+              "before": "capacity: at least 2 L"
+            }
+          ],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            [
+              "capacity: at most 2 L"
+            ]
+          ]
+        },
+        "x-owners-correct": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            [
+              "capacity: at most 2 L"
+            ]
+          ]
+        },
+        "x-owners-one-wrong": {
+          "corrected": [
+            {
+              "after": "capacity: at most 2 L",
+              "before": "capacity: at least 2 L"
+            }
+          ],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            [
+              "capacity: at most 2 L"
+            ]
+          ]
+        },
+        "x-owners-opposite": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            [
+              "capacity: at least 2 L"
+            ]
+          ]
+        },
+        "x-owners-opposite-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            [
+              "capacity: at least 2 L"
+            ]
+          ]
+        },
+        "x-repeat-by-reference": {
+          "corrected": [
+            {
+              "after": "capacity: at most 2 L",
+              "before": "capacity: at least 2 L"
+            }
+          ],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            []
+          ]
+        },
+        "x-repeat-correct": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            []
+          ]
+        },
+        "x-repeat-wrong": {
+          "corrected": [
+            {
+              "after": "capacity: at most 2 L",
+              "before": "capacity: at least 2 L"
+            }
+          ],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            []
+          ]
+        },
+        "x-same-number-different-unit": {
+          "corrected": [
+            {
+              "after": "capacity: at most 2 L",
+              "before": "capacity: at least 2 L"
+            }
+          ],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            [
+              "capacity: at least 2 qt"
+            ]
+          ]
+        },
+        "x-shared-by-reference": {
+          "corrected": [
+            {
+              "after": "capacity: at least 2 L",
+              "before": "capacity: at most 2 L"
+            }
+          ],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            [
+              "capacity: at least 2 L"
+            ]
+          ]
+        }
+      }
+    },
+    "hold": {
+      "new": {
+        "correct": 6,
+        "fixed": [
+          "x-axes-exact"
+        ],
+        "lost": [
+          "x-axes-wrong",
+          "x-owners-both-wrong",
+          "x-owners-one-wrong",
+          "x-repeat-by-reference",
+          "x-repeat-wrong"
+        ],
+        "total": 14,
+        "wrong": [
+          "x-axes-opposite-wrong",
+          "x-axes-wrong",
+          "x-owners-both-wrong",
+          "x-owners-one-wrong",
+          "x-owners-opposite-wrong",
+          "x-repeat-by-reference",
+          "x-repeat-wrong",
+          "x-shared-by-reference"
+        ]
+      },
+      "previous": {
+        "correct": 12,
+        "fixed": [
+          "q-axis-collision",
+          "q-same-amount"
+        ],
+        "lost": [],
+        "total": 19,
+        "wrong": [
+          "n-nested-five",
+          "n-replace-then-restate",
+          "n-short",
+          "n-text-sibling",
+          "q-incomplete-owner",
+          "q-max",
+          "q-min"
+        ]
+      },
+      "states": {
+        "q-all": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "finish: glossy"
+            ]
+          ]
+        },
+        "q-axis-collision": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "depth: at most 20 cm",
+              "width: at least 20 cm"
+            ],
+            [
+              "depth: at most 20 cm"
+            ]
+          ]
+        },
+        "q-different-amount": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "finish: matte",
+              "capacity: at most 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 3 L"
+            ]
+          ]
+        },
+        "q-different-unit": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "finish: matte",
+              "capacity: at most 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 2 qt"
+            ]
+          ]
+        },
+        "q-free": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ]
+        },
+        "q-incomplete-owner": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [],
+              "item": 2,
+              "missing": [
+                "power: at most 30 W"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "finish: matte"
+            ],
+            [
+              "finish: cream"
+            ]
+          ]
+        },
+        "q-listing-band": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "length: 6-9 inches"
+            ],
+            [
+              "length: at least 9 inches"
+            ]
+          ]
+        },
+        "q-max": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [],
+              "item": 1,
+              "missing": [
+                "width: at least 21 cm"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ]
+        },
+        "q-min": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [],
+              "item": 2,
+              "missing": [
+                "width: at most 39 cm"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "finish: glossy"
+            ]
+          ]
+        },
+        "q-reader-corrected": {
+          "corrected": [
+            {
+              "after": "power: at most 30 W",
+              "before": "power: at least 30 W"
+            }
+          ],
+          "difference": [],
+          "live": [
+            [
+              "power: at least 30 W"
+            ],
+            [
+              "power: at most 30 W"
+            ]
+          ]
+        },
+        "q-same-amount": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "finish: matte",
+              "capacity: at most 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 2 L"
+            ]
+          ]
+        },
+        "x-axes-correct": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "depth: at most 20 cm",
+              "width: at most 20 cm"
+            ],
+            []
+          ]
+        },
+        "x-axes-exact": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "depth: at most 20 cm",
+              "width: 20 cm"
+            ],
+            []
+          ]
+        },
+        "x-axes-opposite-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "depth: at least 20 cm"
+              ],
+              "item": 1,
+              "missing": [
+                "depth: at most 20 cm"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "depth: at least 20 cm",
+              "width: at least 20 cm"
+            ],
+            []
+          ]
+        },
+        "x-axes-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "depth: at least 20 cm"
+              ],
+              "item": 1,
+              "missing": [
+                "depth: at most 20 cm"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "depth: at least 20 cm",
+              "width: at most 20 cm"
+            ],
+            []
+          ]
+        },
+        "x-owners-both-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            },
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 2,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            [
+              "capacity: at least 2 L"
+            ]
+          ]
+        },
+        "x-owners-correct": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            [
+              "capacity: at most 2 L"
+            ]
+          ]
+        },
+        "x-owners-one-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            [
+              "capacity: at most 2 L"
+            ]
+          ]
+        },
+        "x-owners-opposite": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            [
+              "capacity: at least 2 L"
+            ]
+          ]
+        },
+        "x-owners-opposite-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            [
+              "capacity: at least 2 L"
+            ]
+          ]
+        },
+        "x-repeat-by-reference": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            []
+          ]
+        },
+        "x-repeat-correct": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            []
+          ]
+        },
+        "x-repeat-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            []
+          ]
+        },
+        "x-same-number-different-unit": {
+          "corrected": [
+            {
+              "after": "capacity: at most 2 L",
+              "before": "capacity: at least 2 L"
+            }
+          ],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            [
+              "capacity: at least 2 qt"
+            ]
+          ]
+        },
+        "x-shared-by-reference": {
+          "corrected": [
+            {
+              "after": "capacity: at least 2 L",
+              "before": "capacity: at most 2 L"
+            }
+          ],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            [
+              "capacity: at least 2 L"
+            ]
+          ]
+        }
+      }
+    },
+    "off": {
+      "new": {
+        "correct": 6,
+        "fixed": [
+          "x-axes-exact",
+          "x-shared-by-reference"
+        ],
+        "lost": [
+          "x-axes-wrong",
+          "x-owners-both-wrong",
+          "x-owners-one-wrong",
+          "x-repeat-by-reference",
+          "x-repeat-wrong",
+          "x-same-number-different-unit"
+        ],
+        "total": 14,
+        "wrong": [
+          "x-axes-opposite-wrong",
+          "x-axes-wrong",
+          "x-owners-both-wrong",
+          "x-owners-one-wrong",
+          "x-owners-opposite-wrong",
+          "x-repeat-by-reference",
+          "x-repeat-wrong",
+          "x-same-number-different-unit"
+        ]
+      },
+      "previous": {
+        "correct": 11,
+        "fixed": [
+          "q-axis-collision",
+          "q-same-amount"
+        ],
+        "lost": [
+          "q-reader-corrected"
+        ],
+        "total": 19,
+        "wrong": [
+          "n-nested-five",
+          "n-replace-then-restate",
+          "n-short",
+          "n-text-sibling",
+          "q-incomplete-owner",
+          "q-max",
+          "q-min",
+          "q-reader-corrected"
+        ]
+      },
+      "states": {
+        "q-all": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "finish: glossy"
+            ]
+          ]
+        },
+        "q-axis-collision": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "depth: at most 20 cm",
+              "width: at least 20 cm"
+            ],
+            [
+              "depth: at most 20 cm"
+            ]
+          ]
+        },
+        "q-different-amount": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "finish: matte",
+              "capacity: at most 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 3 L"
+            ]
+          ]
+        },
+        "q-different-unit": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "finish: matte",
+              "capacity: at most 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 2 qt"
+            ]
+          ]
+        },
+        "q-free": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ]
+        },
+        "q-incomplete-owner": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [],
+              "item": 2,
+              "missing": [
+                "power: at most 30 W"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "finish: matte"
+            ],
+            [
+              "finish: cream"
+            ]
+          ]
+        },
+        "q-listing-band": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "length: 6-9 inches"
+            ],
+            [
+              "length: at least 9 inches"
+            ]
+          ]
+        },
+        "q-max": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [],
+              "item": 1,
+              "missing": [
+                "width: at least 21 cm"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "finish: matte"
+            ],
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: glossy"
+            ]
+          ]
+        },
+        "q-min": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [],
+              "item": 2,
+              "missing": [
+                "width: at most 39 cm"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "width: at least 21 cm",
+              "width: at most 39 cm",
+              "finish: matte"
+            ],
+            [
+              "finish: glossy"
+            ]
+          ]
+        },
+        "q-reader-corrected": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "power: at least 30 W"
+              ],
+              "item": 2,
+              "missing": [
+                "power: at most 30 W"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "power: at least 30 W"
+            ],
+            [
+              "power: at least 30 W"
+            ]
+          ]
+        },
+        "q-same-amount": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "finish: matte",
+              "capacity: at most 2 L"
+            ],
+            [
+              "finish: steel",
+              "capacity: at least 2 L"
+            ]
+          ]
+        },
+        "x-axes-correct": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "depth: at most 20 cm",
+              "width: at most 20 cm"
+            ],
+            []
+          ]
+        },
+        "x-axes-exact": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "depth: at most 20 cm",
+              "width: 20 cm"
+            ],
+            []
+          ]
+        },
+        "x-axes-opposite-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "depth: at least 20 cm"
+              ],
+              "item": 1,
+              "missing": [
+                "depth: at most 20 cm"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "depth: at least 20 cm",
+              "width: at least 20 cm"
+            ],
+            []
+          ]
+        },
+        "x-axes-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "depth: at least 20 cm"
+              ],
+              "item": 1,
+              "missing": [
+                "depth: at most 20 cm"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "depth: at least 20 cm",
+              "width: at most 20 cm"
+            ],
+            []
+          ]
+        },
+        "x-owners-both-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            },
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 2,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            [
+              "capacity: at least 2 L"
+            ]
+          ]
+        },
+        "x-owners-correct": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            [
+              "capacity: at most 2 L"
+            ]
+          ]
+        },
+        "x-owners-one-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            [
+              "capacity: at most 2 L"
+            ]
+          ]
+        },
+        "x-owners-opposite": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            [
+              "capacity: at least 2 L"
+            ]
+          ]
+        },
+        "x-owners-opposite-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            [
+              "capacity: at least 2 L"
+            ]
+          ]
+        },
+        "x-repeat-by-reference": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            []
+          ]
+        },
+        "x-repeat-correct": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            []
+          ]
+        },
+        "x-repeat-wrong": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            []
+          ]
+        },
+        "x-same-number-different-unit": {
+          "corrected": [],
+          "difference": [
+            {
+              "extra": [
+                "capacity: at least 2 L"
+              ],
+              "item": 1,
+              "missing": [
+                "capacity: at most 2 L"
+              ]
+            }
+          ],
+          "live": [
+            [
+              "capacity: at least 2 L"
+            ],
+            [
+              "capacity: at least 2 qt"
+            ]
+          ]
+        },
+        "x-shared-by-reference": {
+          "corrected": [],
+          "difference": [],
+          "live": [
+            [
+              "capacity: at most 2 L"
+            ],
+            [
+              "capacity: at least 2 L"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "sources": {
+    "AC": {
+      "base": {
+        "delta": 0,
+        "records_digest": "fbe94e61c609293f689e16ff7379ed681b0d79be80d7b9b58cce8b6a30194460",
+        "sha": "0dbadf172721ed38e5c25a150945e7ca4406f0459817243e2fa329bd93fe27e2",
+        "size": 899744
+      },
+      "hold": {
+        "delta": 65,
+        "records_digest": "29b808d7758f65536ef7739816d0183d7c3c13d1a107dacf239727ef722cafc0",
+        "sha": "4c1a9e7d90bb410c45078185f7dd75a5fe679a1f37b3f709e61284dba744099e",
+        "size": 899809
+      },
+      "off": {
+        "delta": -46,
+        "records_digest": "a6ff72054c53f05f6809e167ed0595162601fe702cda44f183fc59f87c516b83",
+        "sha": "a96edbdbb5d25cfe05fe683044196e8ab81b73c48048725238ac80bb66df9287",
+        "size": 899698
+      }
+    },
+    "dist": {
+      "base": {
+        "delta": 0,
+        "records_digest": "fbe94e61c609293f689e16ff7379ed681b0d79be80d7b9b58cce8b6a30194460",
+        "sha": "dfc57d24e137bd01c56a70d27d207393261c0e0f55ebd079bae6c21a2e5ae6ce",
+        "size": 899991
+      },
+      "hold": {
+        "delta": 65,
+        "records_digest": "29b808d7758f65536ef7739816d0183d7c3c13d1a107dacf239727ef722cafc0",
+        "sha": "14487dc37344c108620278a8a4b541626ece508394500f8af8147d0d5991b292",
+        "size": 900056
+      },
+      "off": {
+        "delta": -46,
+        "records_digest": "a6ff72054c53f05f6809e167ed0595162601fe702cda44f183fc59f87c516b83",
+        "sha": "801a7b9bf455e96cd4b6b07467c52f5afe19b6793274a58d6ce7eaa9a949f3ca",
+        "size": 899945
+      }
+    },
+    "v67": {
+      "base": {
+        "delta": 0,
+        "records_digest": "fbe94e61c609293f689e16ff7379ed681b0d79be80d7b9b58cce8b6a30194460",
+        "sha": "c659ecd2781e5bf92d52071bbbd588f6c2d80595884d22aae9dec88028bed284",
+        "size": 899989
+      },
+      "hold": {
+        "delta": 65,
+        "records_digest": "29b808d7758f65536ef7739816d0183d7c3c13d1a107dacf239727ef722cafc0",
+        "sha": "edef268d7cbf2be6b5b90ec6beda6cec5464e3483e858227f24a9a5c076edf5e",
+        "size": 900054
+      },
+      "off": {
+        "delta": -46,
+        "records_digest": "a6ff72054c53f05f6809e167ed0595162601fe702cda44f183fc59f87c516b83",
+        "sha": "b8f699523cb877f1750af413cbbc2dd924520b1dd43517814d18d2e574690fe5",
+        "size": 899943
+      }
+    },
+    "v68": {
+      "base": {
+        "delta": 0,
+        "records_digest": "fbe94e61c609293f689e16ff7379ed681b0d79be80d7b9b58cce8b6a30194460",
+        "sha": "dfc57d24e137bd01c56a70d27d207393261c0e0f55ebd079bae6c21a2e5ae6ce",
+        "size": 899991
+      },
+      "hold": {
+        "delta": 65,
+        "records_digest": "29b808d7758f65536ef7739816d0183d7c3c13d1a107dacf239727ef722cafc0",
+        "sha": "14487dc37344c108620278a8a4b541626ece508394500f8af8147d0d5991b292",
+        "size": 900056
+      },
+      "off": {
+        "delta": -46,
+        "records_digest": "a6ff72054c53f05f6809e167ed0595162601fe702cda44f183fc59f87c516b83",
+        "sha": "801a7b9bf455e96cd4b6b07467c52f5afe19b6793274a58d6ce7eaa9a949f3ca",
+        "size": 899945
+      }
+    }
+  }
+}
