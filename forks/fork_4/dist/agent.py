@@ -9729,7 +9729,7 @@ class CartGate:
     grant=r'i (?:approve|confirm|authori[sz]e|consent to) (?:'+obj+')'
     start=r'(?:^|[,.!;]\s*)(?:(?:yes|please|kindly|absolutely|sure) )*'
     m=re.search(start+'(?:'+grant+'|'+prefix+'(?:'+action+'|'+proceed+r'))(?:,? (?:now|please|for me|right away|thank you)){0,2}$',r)
-    return bool(m and (past or not re.fullmatch(r'((you|they|(the|an?) [\w-]+( (?!(i|you|we|s?he|they|it) )[\w-]+)?|my \w+ message) (said|wrote|says|reads|replied)|my \w+ reply was)[,;]',r[:m.start()+1])))
+    return bool(m and (past or not re.fullmatch(r'((you|they|he|she|(the|an?) [\w-]+( (?!(i|you|we|s?he|they|it) )[\w-]+)?|my \w+ message) (said|wrote|says|reads|replied|told (?:me|us))|(?:my|our|your|his|her|their) (?:\w+ )?(?:reply|response|answer|message) was)[,;]',r[:m.start()+1])))
   def grouped_reply(self,data):
     return (self.env.grouped and not self.env.unused and not self.env.kept
     and set(data)==WIRE and data['finished'] is False
