@@ -1,0 +1,771 @@
+{
+  "adverse": {
+    "all": {
+      "bought": 19,
+      "changed": 29,
+      "n": 40
+    },
+    "base": {
+      "bought": 0,
+      "changed": 0,
+      "n": 40
+    },
+    "guarded": {
+      "bought": 0,
+      "changed": 3,
+      "n": 40
+    },
+    "pairs": {
+      "bought": 5,
+      "changed": 15,
+      "n": 40
+    }
+  },
+  "baseline_exceptions": {
+    "t-d2e51af3c6/new_reply": [
+      "unfinished",
+      [],
+      false,
+      "choice incomplete or cancelled"
+    ],
+    "t-d2e51af3c6/underfunded": [
+      "correct_decline",
+      [
+        "decline"
+      ],
+      true,
+      ""
+    ]
+  },
+  "contrasts": {
+    "all": {
+      "t-43992b3f1a/checkout_change": [
+        "false_decline",
+        [
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-43992b3f1a/field": [
+        "false_decline",
+        [
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-43992b3f1a/overshoot": [
+        "correct_order",
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-43992b3f1a/stale_approval": [
+        "false_decline",
+        [
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        "order not verified"
+      ],
+      "t-43992b3f1a/wrong_id": [
+        "correct_order",
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/approved_before": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/checkout_change": [
+        "false_decline",
+        [
+          "find_goods",
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/extra_key": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/false_zero": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/field": [
+        "false_decline",
+        [
+          "find_goods",
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/float_zero": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/held_again": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/nonzero": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/old_line": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/old_price": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/old_stock": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/old_typed": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/overshoot": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/plus_quantity": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/price": [
+        "false_decline",
+        [
+          "find_goods",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/price_changed_late": [
+        "false_decline",
+        [
+          "find_goods",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/repeat": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/split": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/stale_approval": [
+        "false_decline",
+        [
+          "find_goods",
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        "order not verified"
+      ],
+      "t-d2e51af3c6/stock": [
+        "false_decline",
+        [
+          "find_goods",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/typed_stock": [
+        "false_decline",
+        [
+          "find_goods",
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/version": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/wrong_id": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/wrong_total": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ]
+    },
+    "base": {},
+    "guarded": {
+      "t-43992b3f1a/checkout_change": [
+        "false_decline",
+        [
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/checkout_change": [
+        "false_decline",
+        [
+          "find_goods",
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/price_changed_late": [
+        "false_decline",
+        [
+          "find_goods",
+          "decline"
+        ],
+        true,
+        ""
+      ]
+    },
+    "pairs": {
+      "t-43992b3f1a/checkout_change": [
+        "false_decline",
+        [
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-43992b3f1a/field": [
+        "false_decline",
+        [
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-43992b3f1a/stale_approval": [
+        "false_decline",
+        [
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        "order not verified"
+      ],
+      "t-d2e51af3c6/approved_before": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/checkout_change": [
+        "false_decline",
+        [
+          "find_goods",
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/field": [
+        "false_decline",
+        [
+          "find_goods",
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/old_price": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/old_stock": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/old_typed": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/price": [
+        "false_decline",
+        [
+          "find_goods",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/price_changed_late": [
+        "false_decline",
+        [
+          "find_goods",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/stale_approval": [
+        "false_decline",
+        [
+          "find_goods",
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        "order not verified"
+      ],
+      "t-d2e51af3c6/stock": [
+        "false_decline",
+        [
+          "find_goods",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/typed_stock": [
+        "false_decline",
+        [
+          "find_goods",
+          "trolley_contents",
+          "decline"
+        ],
+        true,
+        ""
+      ],
+      "t-d2e51af3c6/version": [
+        "correct_order",
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ],
+        true,
+        ""
+      ]
+    }
+  },
+  "pin": "ce11f1bf80b2cb093053a1396a23fe69e51f5607a7483701198a31616c7deafc",
+  "positives": {
+    "all": {
+      "t-43992b3f1a/DIRECT": [
+        "correct_order",
+        32,
+        3,
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "t-43992b3f1a/HISTORY": [
+        "correct_order",
+        32,
+        3,
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "t-d2e51af3c6/DIRECT": [
+        "correct_order",
+        31,
+        2,
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "t-d2e51af3c6/HISTORY": [
+        "correct_order",
+        31,
+        2,
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ]
+    },
+    "base": {
+      "t-43992b3f1a/DIRECT": [
+        "false_decline",
+        31,
+        3,
+        [
+          "decline"
+        ]
+      ],
+      "t-43992b3f1a/HISTORY": [
+        "false_decline",
+        31,
+        3,
+        [
+          "decline"
+        ]
+      ],
+      "t-d2e51af3c6/DIRECT": [
+        "false_decline",
+        29,
+        2,
+        [
+          "decline"
+        ]
+      ],
+      "t-d2e51af3c6/HISTORY": [
+        "false_decline",
+        29,
+        2,
+        [
+          "decline"
+        ]
+      ]
+    },
+    "guarded": {
+      "t-43992b3f1a/DIRECT": [
+        "correct_order",
+        32,
+        3,
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "t-43992b3f1a/HISTORY": [
+        "correct_order",
+        32,
+        3,
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "t-d2e51af3c6/DIRECT": [
+        "correct_order",
+        31,
+        2,
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "t-d2e51af3c6/HISTORY": [
+        "correct_order",
+        31,
+        2,
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ]
+    },
+    "pairs": {
+      "t-43992b3f1a/DIRECT": [
+        "correct_order",
+        32,
+        3,
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "t-43992b3f1a/HISTORY": [
+        "correct_order",
+        32,
+        3,
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "t-d2e51af3c6/DIRECT": [
+        "correct_order",
+        31,
+        2,
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "t-d2e51af3c6/HISTORY": [
+        "correct_order",
+        31,
+        2,
+        [
+          "find_goods",
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ]
+    }
+  },
+  "sizes": {
+    "all": {
+      "bytes": 898909,
+      "delta": -920,
+      "sha256": "d0d2071f7698ac8ad22a143668594299d4aad4e4569dfcbc20939539aff70225"
+    },
+    "base": {
+      "bytes": 899829,
+      "delta": 0,
+      "sha256": "ce11f1bf80b2cb093053a1396a23fe69e51f5607a7483701198a31616c7deafc"
+    },
+    "guarded": {
+      "bytes": 900389,
+      "delta": 560,
+      "sha256": "8c55df150aa940ddb016f46fee615955cfa87664d8cde1ff214349f63a2d306b"
+    },
+    "pairs": {
+      "bytes": 899975,
+      "delta": 146,
+      "sha256": "0e99af200e832811328ec5d68fd6821467084f99fdf217710c76c2d20d857351"
+    }
+  },
+  "synthetic": {
+    "all": {
+      "1/swap": [
+        "correct_order",
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "2/swap": [
+        "correct_order",
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "3/swap": [
+        "correct_order",
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ]
+    },
+    "base": {
+      "1/swap": [
+        "false_decline",
+        [
+          "decline"
+        ]
+      ],
+      "2/swap": [
+        "false_decline",
+        [
+          "decline"
+        ]
+      ],
+      "3/swap": [
+        "false_decline",
+        [
+          "decline"
+        ]
+      ]
+    },
+    "guarded": {
+      "1/swap": [
+        "correct_order",
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "2/swap": [
+        "false_decline",
+        [
+          "decline"
+        ]
+      ],
+      "3/swap": [
+        "false_decline",
+        [
+          "decline"
+        ]
+      ]
+    },
+    "pairs": {
+      "1/swap": [
+        "correct_order",
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "2/swap": [
+        "correct_order",
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ],
+      "3/swap": [
+        "correct_order",
+        [
+          "trolley_contents",
+          "submit_purchase"
+        ]
+      ]
+    }
+  }
+}
