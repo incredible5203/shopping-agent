@@ -9335,6 +9335,8 @@ class Follow:
       self.trace.append({'kind':'link_fix','named':ident,'shop':name,'noted':False,'best':(got or{}).get('best',[])[:3],'passed':bool((got or{}).get('passed')),'all':bool((got or{}).get('all')),'steps':(got or{}).get('steps',0)})
     return got
 ORDER_AMOUNT=r'([0-9]{1,9}(?:\.[0-9]{1,2})?) ([a-z]{3})'
+PAY_PROGRESS=r'(?:the |your )?(?:transaction|payment|transfer|charge|order) (?:is )?in progress'
+RETRY_BAN=r'(?:please )?(?:do not|never) (?:retry|re-?submit|attempt payment again)'
 ORDER_PERMISSION=r"(?:please )?(?:get|obtain|seek|request|require|need|ask (?:me )?for|wait for) (?:(?:my|(?:the )?(?:shopper|customer|buyer)(?:'s)?) )?(?:explicit )?(?:order |purchase )?(?:approval|permission|consent)(?: (?:before (?:you )?|to |for (?:the )?)(?:ordering|plac(?:e|ing) (?:the |my |an )?order|checkout|buying|paying|purchasing|buy|order|pay|purchase))?[.!]?"
 class CartGate:
   def single_duty(self):
@@ -9394,7 +9396,7 @@ class CartGate:
     if self.left()<2:
       return False
     if self.order_question(text):
-      if not self.basket_ok() or not self.quote_matches(text):
+      if not self.basket_ok() or not self.quote_matches(text,ask=True):
         return False
       due=list(self.due('order'))
       if self.total_steps(due) or any(p['messages']>1 and re.search(TOTAL_STEP,p['step'],re.I) and self.told_key!=self.order_key() for p in due):
@@ -9424,7 +9426,7 @@ class CartGate:
     if unit=='$':
       return units<={'USD','AUD','CAD','NZD','SGD','HKD'}
     return units=={{'€':'EUR','£':'GBP'}.get(unit,unit.upper())}
-  def quote_matches(self,text,notice=False):
+  def quote_matches(self,text,notice=False,ask=False):
     total=self.cart_total()
     amount=r'(\d+(?:\.\d+)?)'
     code=r'([A-Z]{3}|(?i:usd|eur|gbp|jpy|chf|cad|aud|cny|krw|inr|nzd))'
@@ -9433,6 +9435,7 @@ class CartGate:
     amounts+=[(v,k) for k,v in re.findall(r'([$€£])\s*'+amount,text)]
     amounts+=[(v,'') for v in re.findall(r'\btotal(?: is| of|:)?\s*'+amount,text,re.I)]
     amounts+=re.findall(r'\b(?:at|total|quoted)\s+'+amount+r'\s+([a-z]{3})(?=[.?!,]|$)',text)
+    if ask and len(self.items)==1 and (not self.money or type(self.money)is str and self.currency_ok(self.money)) and(q:=self.unit_question(text.replace(' now?','?'),self.items[0]))and q[2]in('sgd','hkd'):amounts.append(q.groups())
     if notice and not amounts:
       return False
     if any(total is None or abs(float(v)-total)>1e-6 or not self.currency_ok(k) for v,k in amounts):
@@ -9564,12 +9567,11 @@ class CartGate:
     action=r'(?:(?:using |calling )?(?:the )?'+target+r'(?: action| tool)?|(?:clos|leav|end)ing (?:this |the )?(?:store|session|window|shop)|any exit)'
     effect=r'(?:now )?(?:will |would )?(?:reverses?|cancels?|voids?|revokes?|refunds?|issues? a refund)(?: (?:a |the |this |your |pending |submitted )*(?:payment|charge|order|transaction|transfer))?'
     forbid=action+' '+effect+r'|(?:do not|never) (?:exit|leave|close)(?: the (?:session|store))?'
-    no_retry=r'(?:(?:please )?(?:do not|never) (?:retry|re-?submit|attempt payment again)|no further payment attempts are (?:permitted|allowed))'
+    no_retry='(?:'+RETRY_BAN+r'|no further payment attempts are (?:permitted|allowed))'
     safe=r'(?:(?:you (?:must|may) (?:now )?)?(?:exit|close|leave)(?: the store| the session| this session| safely)?|use exit store to finish|exiting will not reverse the charge)'
     if delivery or stop_only or len(words)==1 and 'terms' not in o and not (getattr(self,'early_terms',()) or getattr(self,'unknown_terms',False)):
-      progress=r'(?:the |your )?(?:transaction|payment|transfer|charge|order) (?:is )?in progress'
       blanket=r'(?:do not|never) (?:use|send|make|perform|issue|take) (?:any )?(?:more|further|additional) (?:actions|tools|commands|requests|calls)'
-      prefix=progress+r'[.!;] '+no_retry+r'[.!;] '
+      prefix=PAY_PROGRESS+r'[.!;] '+no_retry+r'[.!;] '
       if delivery or stop_only:
         if (('pending' in o)!=('ok' in o) and 'terms' not in o
         and(len(words)==2 and any(re.fullmatch(state+r'[.!]?',w,re.I) for w in words)
@@ -9632,11 +9634,9 @@ class CartGate:
     if (not isinstance(o,dict) or len(o)!=2 or o.get('ok') is not False
     or set(o)-{'ok','error','status','notice','message'}):return False
     note=next(v for k,v in o.items() if k!='ok')
-    progress=r'(?:the |your )?(?:transaction|payment|transfer|charge|order) (?:is )?in progress'
-    retry=r'(?:please )?(?:do not|never) (?:retry|re-?submit|attempt payment again)'
     failed=r'(?:the |your )?(?:payment|checkout|transaction) failed'
     finish=r'you must (?:now )?(?:exit|close|leave)(?: the store| the session| this session| safely)?'
-    return isinstance(note,str) and re.fullmatch('(?:'+progress+r'[.!;] '+retry+'|'+failed+('(?:[.!;] '+retry+')?' if strict else '')+r')[.!;] '+finish+r'[.!]?',note.strip(),re.I)
+    return isinstance(note,str) and re.fullmatch('(?:'+PAY_PROGRESS+r'[.!;] '+RETRY_BAN+'|'+failed+('(?:[.!;] '+RETRY_BAN+')?' if strict else '')+r')[.!;] '+finish+r'[.!]?',note.strip(),re.I)
   def payment_recorded(self,o):
     if not isinstance(o,dict):return False
     if set(o)=={'payment_status'}:return o['payment_status'] in('captured','settled')
@@ -12442,8 +12442,9 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
     args=_buy_args(self,buy,faults)
     go,said=self.gate('order') if not faults else (False,'')
     self.trace.append({'kind':'late_swap','line':line,'with':ident,'calls':len(calls),'go':go})
+    def swap_text():return '\n[Aura] The requirements changed at the checkout: Aura put '+ident+' in place of '+line+' (an independent check of the cart with it says it meets every requirement now in force; '+'; '.join(done)
     if not go or self.left()<1:
-      return '\n[Aura] The requirements changed at the checkout: Aura put '+ident+' in place of '+line+' (an independent check of the cart with it says it meets every requirement now in force; '+'; '.join(done)+'). '+(said+' ' if said else '')+'Check out now.'
+      return swap_text()+'). '+(said+' ' if said else '')+'Check out now.'
     reply=self.act(buy,args)
     if reply is None:
       return ''
@@ -12451,7 +12452,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
     if not reply.get('finished'):
       self.refused_at=self.step
     self.observe(buy,reply.get('observation'))
-    return '\n[Aura] The requirements changed at the checkout: Aura put '+ident+' in place of '+line+' (an independent check of the cart with it says it meets every requirement now in force; '+'; '.join(done)+') and checked out. Store reply: '+self.show(reply.get('observation'))
+    return swap_text()+') and checked out. Store reply: '+self.show(reply.get('observation'))
   @_part
   def run_calls(self,calls:Rows)->Pairs:
     out:Pairs=[]
@@ -16451,7 +16452,7 @@ class HrCore:
     if re.fullmatch(r'(?:that one is (?:much )?too (?:small|large) for me|i have decided to buy something else|(?:can|could|may) (?:we|i) decide (?:tomorrow|later|next week)|(?:can|could|would) you give me (?:another day|more time) to decide|could you get me a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead)[.?!]?',reply):return True
     if re.fullmatch(r'no[.!] the '+re.escape((row['color']+' '+row['title']).lower())+r' would clash with (?:the|my) [a-z]+[.!]?',reply):return True
     if 'finished' in self.view:return False
-    cap=re.fullmatch(r'only if (?:(?:shipping|delivery) is (included|free) and (?:the total is|i pay)|the total is) (below|under|less than|at most|no more than) ([0-9]{1,9}(?:[.][0-9]{1,2})?) ([a-z]{3})[.!]?',reply)
+    cap=re.fullmatch(r'only if (?:(?:shipping|delivery) is (included|free) and (?:the total is|i pay)|the total is) (below|under|less than|at most|no more than) '+ORDER_AMOUNT+r'[.!]?',reply)
     if cap and cap[1]=='free' or re.fullmatch(r'only if (?:shipping|delivery) is free[.!]?',reply):self.free_delivery=row['sku']
     elif getattr(self,'free_delivery',None)==row['sku']:
       bound=getattr(self,'choice_ceiling',None)
