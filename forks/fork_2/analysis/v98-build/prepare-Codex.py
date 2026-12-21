@@ -1,0 +1,44 @@
+"""Bind the historical runners to the new program without changing seller or shopper fixtures."""
+from pathlib import Path
+import runpy,sys,json
+J=Path(__file__).resolve().relative_to(Path.cwd()).parent
+A=J.parent
+V=A/'v97-build'
+I=runpy.run_path(str(J/'implement-Codex.py'))
+q=Path(sys.argv[1])
+h=q/'retained-wait98'
+h.mkdir(exist_ok=True)
+(h/'arms').mkdir(exist_ok=True)
+F=I['F']
+files={'base93':F/'agent_v93.py','base96':F/'agent_v96.py','base97':F/'agent_v97.py','wait98':q/'arms/wait98.py'}
+meta=I['read'](q/'sources.json')
+for name,f in files.items():
+    raw=f.read_bytes()
+    meta['trials'][name]=dict(bytes=len(raw),sha256=I['sha'](raw),room=899999-len(raw))
+    if name!='wait98':(q/'arms'/(name+'.py')).write_bytes(raw)
+assert meta['trials']['wait98']==I['META']
+for p in (q,h):(p/'sources.json').write_text(json.dumps(meta,sort_keys=True))
+for name in ('v73','u72','u58','base','c','wait98'):
+    f=q/'arms'/(name+'.py')
+    assert I['sha'](f.read_bytes())==meta['trials'][name]['sha256']
+    (h/'arms'/f.name).write_bytes(f.read_bytes())
+d=q/'history-driver'
+d.mkdir(exist_ok=True)
+def bind(inp,out,edits):
+    body=inp.read_text()
+    for old,new in edits:
+        assert old in body,(inp,old)
+        body=body.replace(old,new)
+    out.write_text(body)
+bind(A/'v74-plan/history-Codex.py',d/'history.py',[("p=Path('forks/fork_2/analysis/v59-plan')","p=Path(sys.argv[3])")])
+bind(A/'v59-plan/regression-Codex.sh',d/'regression-Codex.sh',[('"$P/controls-Codex.py"',str(d/'controls-Codex.py'))])
+for n in ('controls','dependencies','studies'):
+    file=n+'-Codex.py'
+    edits=[('J=Path(__file__).resolve().parent','J=Path('+repr(str(J))+').resolve()'),('pair97','wait98')]
+    if n=='dependencies':edits.extend([('terms96.py','pair97.py'),("A/'v96-build/outdoor-Codex.json'","A/'v97-build/outdoor-Codex.json'")])
+    if n=='studies':edits.extend([(I['BASE'],I['PIN']),('bytes=899879,sha256=pin,room=120','bytes=899765,sha256=pin,room=234')])
+    bind(V/file,d/file,edits)
+p=A/'v85-plan/recorded-Codex.py'
+s=p.read_text()
+line,=[k for k in s.splitlines()if k.startswith('G=runpy')]
+bind(p,q/'recorded.py',[(line,f"G=dict(pin=runpy.run_path('{J}/implement-Codex.py')['BASE'],build=runpy.run_path('{d}/studies-Codex.py')['frozen_source'])"),('agent_v84.py','agent_v97.py')])

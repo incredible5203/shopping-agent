@@ -1,0 +1,10 @@
+# fork_2 U99 · v98 implementation
+
+21 December 2026 in Berlin · [Approved scope](update-plan-agent-v98-Codex-2026-12-21.md) · [Construction and checks](analysis/v98-build/README.md)
+
+From accepted v97 at 899,879 bytes, shorten 242 occurrences of the private search import and its uses. This saves 726 bytes. Two edits to Interview.note_reply consume 612 bytes. Final length is 899,765 bytes with 234 available below 900,000. SHA-256 is `f96155de47f93d79647521846282b5f08667304ac503afa325f0743f35e1e4fa`.
+
+1. At line 8252 an outstanding wait survives an indirect question about lifting a ceiling, a bounded quoted inscription or a conditional waiver linked to free shipping. Require a directly received in-topic answer to an active question, without process or event contamination. Preserve the existing waiting state. The wording alone supplies no authority to buy.
+2. At line 8230 a protected basket two turns back, a full intervening price reply and a current edit-only answer renew delivery_turn and delivery_term from the prior active constraint. The edit can proceed while payment still needs a decision. A later real authorization keeps its usual path. No change to tool selection, verification, receipt accounting, prompts, model budget or finishing.
+3. The [chronological comparison](analysis/v98-build/validation-Codex.json) moves 5,760 to 6,432 correct out of 10,704 without losing a correct visit. Prohibited payments decrease from 3,216 to 2,256. Of 960 prevented payments, 288 leave a prior illegal edit. Correct purchases remain 2,752, misses 336, prohibited edit operations 5,184 and unfinished visits 24. Dispatched steps stay 77,896. Internal attempts increase by 2,052 to 88,242. Language gains 384, early edit gains 288, staged gains zero. A final-state test would incorrectly credit 960 visits.
+4. The primary panel stays at 33,624/34,640. All 10,528 correct purchases remain. Prohibited payments 832, unauthorized edit visits 192 and missed purchases 144 remain open. The 49 current checks pass. Five inherited partial suites stay partial. Scratch and installed builders agree on 158 comparisons. Evaluation only.
