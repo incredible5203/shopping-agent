@@ -1,0 +1,22 @@
+function,local,target,line,column,operation,expression
+CartGate.charge_conflict,at,Heron.cart_seen_at,9855,12,bind,"(at := getattr(self, 'cart_seen_at', None))"
+CartGate.charge_conflict,at,Heron.cart_seen_at,9855,65,read,at != 1
+CartGate.charge_conflict,cv,Heron.cart_view,9861,4,bind,"(cv, pay, name)"
+CartGate.charge_conflict,pay,Heron.money,9861,7,bind,"(cv, pay, name)"
+CartGate.charge_conflict,name,Item.name,9861,11,bind,"(cv, pay, name)"
+CartGate.charge_conflict,u,Heron.rows,9864,48,bind,(u := row.get('currency'))
+CartGate.charge_conflict,u,Heron.rows,9864,104,read,str(u)
+CartGate.charge_conflict,pay,Heron.money,9865,22,read,"isinstance(pay, str)"
+CartGate.charge_conflict,pay,Heron.money,9865,45,read,pay not in units
+CartGate.charge_conflict,pay,Heron.money,9865,65,read,pay.upper
+CartGate.charge_conflict,cv,Heron.cart_view,9866,43,read,"isinstance(cv, dict)"
+CartGate.charge_conflict,name,Item.name,9868,29,read,row['title'].lower() != name
+CartGate.charge_conflict,name,Item.name,9869,65,read,"(name, name + 's')"
+CartGate.charge_conflict,name,Item.name,9869,70,read,name + 's'
+CartGate.charge_conflict,pay,Heron.money,9871,60,read,currency=pay
+CartGate.charge_conflict,cv,Heron.cart_view,9873,12,read,cv.get
+CartGate.charge_conflict,cv,Heron.cart_view,9879,37,read,cv != expected
+CartGate.charge_conflict,cv,Heron.cart_view,9879,53,read,cv['ok']
+CartGate.charge_conflict,cv,Heron.cart_view,9880,12,read,cv['cart']
+CartGate.charge_conflict,cv,Heron.cart_view,9880,53,read,cv['total']
+CartGate.charge_conflict,pay,Heron.money,9885,36,read,pay.upper
