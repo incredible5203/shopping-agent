@@ -2025,7 +2025,9 @@ class Runtime:
         self.delivered_at=self.step
         if (self.step==3 and order and getattr(self,'delivered_order',False) and self.consent
         and self.consent==self.order_key()):
-          if self.payment_recorded(data['observation']) or self.permanent_stock_loss(data['observation']):
+          if 'finished' in self.view:
+            if self.payment_recorded(data['observation']):self.paid_at=self.step
+          elif self.payment_recorded(data['observation']) or self.permanent_stock_loss(data['observation']):
             self.stale_order=self.cart_lines.copy()
             self.paid_delivery=self.step,self.consent
           elif self.required_payment_exit(data['observation']):
@@ -9442,8 +9444,8 @@ class CartGate:
     return True
   def unit_question(self,question,item):
     return re.fullmatch(r'(?:may|can|should) i (?:place (?:this|the) order for|buy|order) (?:one|1) '+re.escape(item.name.lower())+r' (?:at|for) '+r'(\d{1,9}(?:\.\d{1,2})?) ([a-z]{3})'+r'\?',question.lower().strip())
-  def simple_view(self,row):
-    return not set(self.env.binding)-{'session_id'} and self.view==dict(query=self.request,max_steps=self.max_steps,tools=self.tools,opening=dict(results=[row]))
+  def simple_view(self,row,wire=False):
+    return not set(self.env.binding)-{'session_id'} and self.view==dict(query=self.request,max_steps=self.max_steps,tools=self.tools,opening=dict(results=[row]),**({'finished':False} if wire and self.view.get('finished') is False else {}))
   def direct_result(self,data):
     return set(data)=={'step','observation','finished'} and type(data['step']) is int and data['finished'] is False
   def limited(self,reply,question):
@@ -9484,7 +9486,7 @@ class CartGate:
     if bound and(bound[3]!=q[2] or not (v<float(bound[2]) if bound[1].endswith(('below','less than')) else v<=float(bound[2]))):return False
     if scope and scope[1] and(float(scope[1])!=v or scope[2]!=q[2]):return False
     if self.left()<2 or not (delivered or getattr(self,'direct_edit',False)) or self.step!=2:return False
-    if not (self.simple_view(row) and row.get('sku')==i and type(row.get('stock')) is int and row['stock']>0 and type(row.get('price')) in(int,float) and row['price']==v):return False
+    if not (self.simple_view(row,delivered and not receipt) and row.get('sku')==i and type(row.get('stock')) is int and row['stock']>0 and type(row.get('price')) in(int,float) and row['price']==v):return False
     if [t[3] for t in self.step_rows]!=[self.cart_tool,self.ask_tool] or not re.fullmatch(r'[a-z]+(?:[ -][a-z]+){0,3}',it.name,re.I):return False
     return type(self.cart_view['total']) in(int,float) and self.simple_tools()
   def simple_tools(self):
@@ -14189,6 +14191,8 @@ class HrBriefWords:
     except Exception as exc:
       self.trace.append(_soft_crash('hr_brief_words',exc))
     return super().context()
+def _total_locked(self):
+  return self.total_steps(self.ordered_steps) and self.total_told is not None and self.msg_used>=self.msg_limit
 def _effort_pick(self,number,picks,avoid,capped,each):
   best=None
   for ident in self.named_ids(number):
@@ -14744,8 +14748,7 @@ class HvRepick:
     buy,cart=self.buy_tool,self.cart_tool
     if not buy or not cart or self.left()<4:
       return ''
-    steps=self.ordered_steps
-    if self.total_steps(steps) and self.total_told is not None and self.msg_used>=self.msg_limit:
+    if _total_locked(self):
       return ''
     owners,after=self.hv_repick_lines(before)
     if not owners:
@@ -15056,8 +15059,7 @@ class HrNotice:
       return ''
     if self.left()>self.limits.swap_few or self.left()<2 or self.by_measure or self.bound:
       return ''
-    steps=self.ordered_steps
-    if self.total_steps(steps) and self.total_told is not None and self.msg_used>=self.msg_limit:
+    if _total_locked(self):
       return ''
     after=self.hr_snapshot()
     if after['needs']-before['needs']:
@@ -15561,8 +15563,7 @@ class HrEndgame:
       return ''
     if self.by_measure or getattr(self,'turn_carted',False):
       return ''
-    steps=self.ordered_steps
-    if self.total_steps(steps) and self.total_told is not None and self.msg_used>=self.msg_limit:
+    if _total_locked(self):
       return ''
     missing=self.missing_items()
     if not missing:

@@ -1,0 +1,1736 @@
+{
+  "categories": {
+    "(1, False, False)": {
+      "key": "about_text",
+      "label_hits": [
+        "discard",
+        "plus"
+      ],
+      "picks": {
+        "R-100": 1
+      }
+    },
+    "(1, False, True)": {
+      "key": "aisle_name",
+      "label_hits": [
+        "discard",
+        "plus"
+      ],
+      "picks": {
+        "R-100": 1
+      }
+    },
+    "(1, True, False)": {
+      "key": "about_text",
+      "label_hits": [
+        "discard",
+        "plus"
+      ],
+      "picks": {}
+    },
+    "(1, True, True)": {
+      "key": "aisle_name",
+      "label_hits": [
+        "discard",
+        "plus"
+      ],
+      "picks": {
+        "R-100": 1
+      }
+    },
+    "(2, False, False)": {
+      "key": "about_text",
+      "label_hits": [
+        "discard",
+        "plus"
+      ],
+      "picks": {}
+    },
+    "(2, False, True)": {
+      "key": "brand",
+      "label_hits": [
+        "discard",
+        "plus"
+      ],
+      "picks": {}
+    },
+    "(2, True, False)": {
+      "key": "about_text",
+      "label_hits": [
+        "discard",
+        "plus"
+      ],
+      "picks": {}
+    },
+    "(2, True, True)": {
+      "key": "aisle_name",
+      "label_hits": [
+        "discard",
+        "plus"
+      ],
+      "picks": {
+        "R-100": 1,
+        "R-101": 1
+      }
+    },
+    "(3, False, False)": {
+      "key": "about_text",
+      "label_hits": [
+        "discard",
+        "plus"
+      ],
+      "picks": {}
+    },
+    "(3, False, True)": {
+      "key": "brand",
+      "label_hits": [
+        "discard",
+        "plus"
+      ],
+      "picks": {}
+    },
+    "(3, True, False)": {
+      "key": "about_text",
+      "label_hits": [
+        "discard",
+        "plus"
+      ],
+      "picks": {}
+    },
+    "(3, True, True)": {
+      "key": "aisle_name",
+      "label_hits": [
+        "discard",
+        "plus"
+      ],
+      "picks": {
+        "R-100": 1,
+        "R-101": 1,
+        "R-102": 1
+      }
+    }
+  },
+  "examples": {
+    "t-0754c1a2ff": {
+      "actual": {
+        "conflict": true,
+        "demand": false,
+        "eligible": true,
+        "in_full": true,
+        "in_named": true,
+        "price": 1248.0,
+        "rank": null,
+        "record": [
+          "feature phones",
+          null
+        ]
+      },
+      "added": true,
+      "alt": [
+        "p-08935e7c48e2"
+      ],
+      "basket": {
+        "p-00aee36e69b3": 1,
+        "p-08935e7c48e2": 1
+      },
+      "candidate": true,
+      "category": "aisle_name",
+      "contacts": 0,
+      "effort": "p-08935e7c48e2",
+      "empty": false,
+      "id": "p-13b61b899216",
+      "lines": 2,
+      "notes": 0,
+      "shape": [
+        "args.verb_type is required"
+      ],
+      "stated": "p-08935e7c48e2",
+      "target": [
+        {
+          "conflict": false,
+          "demand": true,
+          "eligible": true,
+          "in_full": true,
+          "in_named": true,
+          "price": 1427.0,
+          "rank": [
+            0,
+            0
+          ],
+          "record": [
+            "feature phones",
+            "1.77"
+          ]
+        }
+      ],
+      "term": [
+        "display_size_inch",
+        "1.77",
+        true
+      ],
+      "valid": false,
+      "wire": [
+        "put_quantity"
+      ]
+    },
+    "t-154b878254": {
+      "actual": {
+        "conflict": true,
+        "demand": false,
+        "eligible": true,
+        "in_full": true,
+        "in_named": true,
+        "price": 7500.0,
+        "rank": null,
+        "record": [
+          "computer memory",
+          "1333mhz"
+        ]
+      },
+      "added": true,
+      "alt": [
+        "p-9885d5109910"
+      ],
+      "basket": {
+        "p-9885d5109910": 1
+      },
+      "candidate": true,
+      "category": "aisle_name",
+      "contacts": 0,
+      "effort": "p-9885d5109910",
+      "empty": true,
+      "id": "p-4b3119b48714",
+      "lines": 1,
+      "notes": 0,
+      "shape": [
+        "args.verb_type is required"
+      ],
+      "stated": "p-9885d5109910",
+      "target": [
+        {
+          "conflict": false,
+          "demand": true,
+          "eligible": true,
+          "in_full": true,
+          "in_named": true,
+          "price": 9253.0,
+          "rank": [
+            0,
+            0
+          ],
+          "record": [
+            "computer memory",
+            "1333 mhz"
+          ]
+        }
+      ],
+      "term": [
+        "Speed",
+        "1333 mhz",
+        false
+      ],
+      "valid": false,
+      "wire": [
+        "put_quantity"
+      ]
+    },
+    "t-1e46bac5b7": {
+      "actual": {
+        "conflict": true,
+        "demand": false,
+        "eligible": true,
+        "in_full": true,
+        "in_named": true,
+        "price": 5836.0,
+        "rank": null,
+        "record": [
+          "computer memory",
+          null
+        ]
+      },
+      "added": true,
+      "alt": [
+        "p-00c49a1c266a"
+      ],
+      "basket": {},
+      "candidate": {},
+      "category": "aisle_name",
+      "contacts": 0,
+      "effort": "p-00c49a1c266a",
+      "empty": true,
+      "id": "p-0bc54f5778be",
+      "lines": 2,
+      "notes": 0,
+      "shape": [],
+      "stated": "p-00c49a1c266a",
+      "target": [
+        {
+          "conflict": false,
+          "demand": true,
+          "eligible": true,
+          "in_full": true,
+          "in_named": true,
+          "price": 49900.0,
+          "rank": [
+            0,
+            0
+          ],
+          "record": [
+            "computer memory",
+            "ddr4"
+          ]
+        }
+      ],
+      "term": [
+        "memory technology",
+        "ddr4",
+        false
+      ],
+      "valid": false,
+      "wire": [
+        "put_quantity"
+      ]
+    },
+    "t-26d802edcb": {
+      "actual": {
+        "conflict": true,
+        "demand": false,
+        "eligible": true,
+        "in_full": true,
+        "in_named": true,
+        "price": 143.0,
+        "rank": null,
+        "record": [
+          "led bulbs & strip",
+          "rgb multicolor, dimmable"
+        ]
+      },
+      "added": true,
+      "alt": [
+        "p-01c255372e14"
+      ],
+      "basket": {
+        "p-01c255372e14": 1
+      },
+      "candidate": true,
+      "category": "aisle_name",
+      "contacts": 0,
+      "effort": "p-01c255372e14",
+      "empty": true,
+      "id": "p-0271b18b89f3",
+      "lines": 1,
+      "notes": 0,
+      "shape": [
+        "args.verb_type is required"
+      ],
+      "stated": "p-01c255372e14",
+      "target": [
+        {
+          "conflict": false,
+          "demand": true,
+          "eligible": true,
+          "in_full": true,
+          "in_named": true,
+          "price": 235.0,
+          "rank": [
+            0,
+            0
+          ],
+          "record": [
+            "led bulbs & strip",
+            "dimmable"
+          ]
+        }
+      ],
+      "term": [
+        "light_effects",
+        "dimmable",
+        false
+      ],
+      "valid": false,
+      "wire": [
+        "put_quantity"
+      ]
+    },
+    "t-3b0371eba4": {
+      "actual": {
+        "conflict": true,
+        "demand": false,
+        "eligible": true,
+        "in_full": true,
+        "in_named": true,
+        "price": 2713.0,
+        "rank": null,
+        "record": [
+          "smartphones",
+          "2gb"
+        ]
+      },
+      "added": true,
+      "alt": [
+        "p-c3f25220572f"
+      ],
+      "basket": {
+        "p-c3f25220572f": 1
+      },
+      "candidate": true,
+      "category": "aisle_name",
+      "contacts": 0,
+      "effort": "p-c3f25220572f",
+      "empty": true,
+      "id": "p-9657f79d2aa5",
+      "lines": 1,
+      "notes": 0,
+      "shape": [
+        "args.verb_type is required"
+      ],
+      "stated": "p-c3f25220572f",
+      "target": [
+        {
+          "conflict": false,
+          "demand": true,
+          "eligible": true,
+          "in_full": true,
+          "in_named": true,
+          "price": 3494.0,
+          "rank": [
+            0,
+            0
+          ],
+          "record": [
+            "smartphones",
+            "2 gb"
+          ]
+        }
+      ],
+      "term": [
+        "ram",
+        "2 gb",
+        true
+      ],
+      "valid": false,
+      "wire": [
+        "put_quantity"
+      ]
+    }
+  },
+  "files": {
+    "dist": [
+      899959,
+      0,
+      "af30da0873eab04eeac942a577806c24aecdc02a30490422471c96f8bd8afb77"
+    ],
+    "hold": [
+      900602,
+      643,
+      "0b0fba68bb73af347fc3a9eb0d4053134bbbbcaae9cc1f12bac367449e035499"
+    ],
+    "joint": [
+      901393,
+      1434,
+      "7db95b9e08b0120650fa8276ae0062a35f59a5b3263aa9de138b1726020b6e6d"
+    ],
+    "local": [
+      900222,
+      263,
+      "9eaba142ef9ead35e5219d0fd285322aa8c506ea778ce2ccfac315bc17162c4e"
+    ],
+    "safe": [
+      900750,
+      791,
+      "0cd0dd6be1fbaefa355e1ac68b24682a5f73961317d7d11b019e4e9429d71b72"
+    ],
+    "strict": [
+      900890,
+      931,
+      "064090d73659c5f670cf9493ebb296b4b2717eb433d1e58e5a9b1d3ea3a47a72"
+    ],
+    "v71": [
+      899883,
+      -76,
+      "060419d69ec41ade606b78afe807ad3ac4f4e1fc0db35c6cb888901cbf56eb12"
+    ],
+    "word": [
+      900027,
+      68,
+      "1b12ebfc7a27b64478848d2251ccb3752b18c9d795679e7ef4d7947e4e35d02f"
+    ],
+    "working": [
+      899959,
+      0,
+      "af30da0873eab04eeac942a577806c24aecdc02a30490422471c96f8bd8afb77"
+    ]
+  },
+  "fresh": {
+    "dist": {
+      "discard": 18,
+      "filled": 0,
+      "n": 18,
+      "original": 18,
+      "right": 18,
+      "rows": {},
+      "wire": 0
+    },
+    "hold": {
+      "discard": 18,
+      "filled": 0,
+      "n": 18,
+      "original": 11,
+      "right": 18,
+      "rows": {
+        "1/missing": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/new_conflict": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/new_sku": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "K-55",
+          "informed": false,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/normal": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/told": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": true,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/twins": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/two": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        }
+      },
+      "wire": 0
+    },
+    "joint": {
+      "discard": 18,
+      "filled": 9,
+      "n": 18,
+      "original": 11,
+      "right": 18,
+      "rows": {
+        "1/missing": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/new_conflict": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/new_sku": {
+          "auto": {
+            "K-55": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "K-55",
+          "informed": false,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/normal": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/shelf": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/summary": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/told": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": true,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/twins": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/two": {
+          "auto": {
+            "R-100": 2
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": false,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        }
+      },
+      "wire": 9
+    },
+    "local": {
+      "discard": 18,
+      "filled": 12,
+      "n": 18,
+      "original": 18,
+      "right": 18,
+      "rows": {
+        "1/missing": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/new_conflict": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/new_sku": {
+          "auto": {
+            "K-55": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "K-55",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/normal": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/shelf": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/short_stock": {
+          "auto": {
+            "R-100": 2
+          },
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 1
+        },
+        "1/summary": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/told": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": true,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/twins": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/two": {
+          "auto": {
+            "R-100": 2
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/unknown": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": false,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/unknown_bad": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": false,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        }
+      },
+      "wire": 12
+    },
+    "safe": {
+      "discard": 18,
+      "filled": 9,
+      "n": 18,
+      "original": 18,
+      "right": 18,
+      "rows": {
+        "1/missing": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/new_conflict": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/new_sku": {
+          "auto": {
+            "K-55": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "K-55",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/normal": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/shelf": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/summary": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/told": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": true,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/twins": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/two": {
+          "auto": {
+            "R-100": 2
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        }
+      },
+      "wire": 9
+    },
+    "v71": {
+      "discard": 18,
+      "filled": 0,
+      "n": 18,
+      "original": 18,
+      "right": 18,
+      "rows": {},
+      "wire": 0
+    },
+    "word": {
+      "discard": 18,
+      "filled": 12,
+      "n": 18,
+      "original": 18,
+      "right": 18,
+      "rows": {
+        "1/missing": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/new_conflict": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/new_sku": {
+          "auto": {
+            "K-55": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "K-55",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/normal": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/shelf": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/short_stock": {
+          "auto": {
+            "R-100": 2
+          },
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 1
+        },
+        "1/summary": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/told": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": true,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/twins": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/two": {
+          "auto": {
+            "R-100": 2
+          },
+          "auto_ok": true,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/unknown": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": false,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        },
+        "1/unknown_bad": {
+          "auto": {
+            "R-100": 1
+          },
+          "auto_ok": false,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": true,
+          "wire": 1
+        }
+      },
+      "wire": 12
+    },
+    "working": {
+      "discard": 18,
+      "filled": 0,
+      "n": 18,
+      "original": 18,
+      "right": 18,
+      "rows": {
+        "1/budget": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/missing": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/new_conflict": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/new_sku": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "K-55",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/normal": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/shelf": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/short_stock": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/sold": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": null,
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/summary": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/told": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": true,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/twins": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/two": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/unknown": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "1/unknown_bad": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": true,
+          "category": "about_text",
+          "conflict": false,
+          "first": "R-100",
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "2/normal": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": null,
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "2/shifted": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": null,
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "3/normal": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": null,
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        },
+        "3/shifted": {
+          "auto": {},
+          "auto_ok": false,
+          "bad_allowed": false,
+          "category": "about_text",
+          "conflict": true,
+          "first": null,
+          "informed": false,
+          "original": true,
+          "removed": true,
+          "right": true,
+          "valid": false,
+          "wire": 0
+        }
+      },
+      "wire": 0
+    }
+  },
+  "historical": {
+    "all": {
+      "basket_contains_optimal": 74,
+      "conflict": 84,
+      "effort_admits_wrong": 4,
+      "effort_optimal": 81,
+      "in_full": 84,
+      "messages": 0,
+      "n": 88,
+      "no_plan": 11,
+      "notes": 0,
+      "required_verb": 76,
+      "single_empty": 49,
+      "stated_none": 3,
+      "stated_optimal": 81,
+      "stated_same": 3,
+      "states_wrong": 4,
+      "valid": 2,
+      "wrong_commit": 88
+    },
+    "both": {
+      "basket_contains_optimal": 74,
+      "conflict": 81,
+      "effort_admits_wrong": 0,
+      "effort_optimal": 81,
+      "in_full": 78,
+      "messages": 0,
+      "n": 81,
+      "no_plan": 7,
+      "notes": 0,
+      "required_verb": 73,
+      "single_empty": 45,
+      "stated_none": 0,
+      "stated_optimal": 81,
+      "stated_same": 0,
+      "states_wrong": 0,
+      "valid": 0,
+      "wrong_commit": 81
+    },
+    "others": {
+      "basket_contains_optimal": 0,
+      "conflict": 3,
+      "effort_admits_wrong": 4,
+      "effort_optimal": 0,
+      "in_full": 6,
+      "messages": 0,
+      "n": 7,
+      "no_plan": 4,
+      "notes": 0,
+      "required_verb": 3,
+      "single_empty": 4,
+      "stated_none": 3,
+      "stated_optimal": 0,
+      "stated_same": 3,
+      "states_wrong": 4,
+      "valid": 2,
+      "wrong_commit": 7
+    },
+    "wire": {
+      "put_quantity": 88
+    }
+  },
+  "holds": {
+    "calls": {
+      "": 45,
+      "put_quantity": 4
+    },
+    "eligible_shape": 49,
+    "unchanged": 4,
+    "withheld": 45,
+    "withheld_known": 45
+  },
+  "modes": {
+    "approve": "t-154b878254",
+    "ask": "t-3b0371eba4",
+    "basket": "t-1e46bac5b7",
+    "basket_ask": "t-0754c1a2ff",
+    "specified": "t-26d802edcb"
+  },
+  "strict": {
+    "1/budget": [
+      {},
+      false
+    ],
+    "1/missing": [
+      {
+        "R-100": 1
+      },
+      true
+    ],
+    "1/new_conflict": [
+      {},
+      false
+    ],
+    "1/new_sku": [
+      {
+        "K-55": 1
+      },
+      true
+    ],
+    "1/normal": [
+      {
+        "R-100": 1
+      },
+      true
+    ],
+    "1/shelf": [
+      {
+        "R-100": 1
+      },
+      true
+    ],
+    "1/short_stock": [
+      {},
+      false
+    ],
+    "1/sold": [
+      {},
+      false
+    ],
+    "1/summary": [
+      {
+        "R-100": 1
+      },
+      true
+    ],
+    "1/told": [
+      {
+        "R-100": 1
+      },
+      true
+    ],
+    "1/twins": [
+      {
+        "R-100": 1
+      },
+      true
+    ],
+    "1/two": [
+      {
+        "R-100": 2
+      },
+      true
+    ],
+    "1/unknown": [
+      {},
+      false
+    ],
+    "1/unknown_bad": [
+      {},
+      false
+    ],
+    "2/normal": [
+      {},
+      false
+    ],
+    "2/shifted": [
+      {},
+      false
+    ],
+    "3/normal": [
+      {},
+      false
+    ],
+    "3/shifted": [
+      {},
+      false
+    ]
+  },
+  "worlds": 18
+}
