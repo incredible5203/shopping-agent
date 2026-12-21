@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** The [v86 failure review](analysis/v87-plan/review-agent-v86-Codex.md) and [paired experiments](analysis/v87-plan/README.md) support a [v87 plan](update-plan-agent-v87-Codex-2026-12-21.md) for preserving payment limits and protecting a cancelled basket. A failed or seller message before card text exposed eight lost preparations in the first trial. The revised proposal restores them and leaves frozen v86 installed.
+
 **December 21, 2026.** [Frozen v86](freeze-agent-v86-Codex-2026-12-21.md) matches the [verified build](analysis/v86-build/validation-Codex.json) at 899,957 bytes. Evaluation only. No submission or paid run.
 
 **December 21, 2026.** [Implemented v86](build-log-agent-v86-Codex.md) to stop edits after a direct order cancellation under a price hold. The [orchard comparison](analysis/v86-build/orchard-results-Codex.md) gains 192 complete successes across 920 local contracts. Unauthorized edits and charges remain.
