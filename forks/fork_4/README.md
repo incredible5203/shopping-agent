@@ -1088,3 +1088,9 @@ V73 remains frozen at `5fd4420f1de4c82d520db76c185463fad4d1870d`. Select AB for 
 [Build evidence](analysis/v74-build/README.md) · [Reproduction](analysis/v74-build/replay.md) · [Manifest](analysis/v74-build/out/verified.json) · [Source](agent_v74.py) · [Record](agent_v74.json) · [Gate](dist/gate-v74.json)
 
 Working revision `f2d1885c474b238e38412e8662b6c9cb1ffbef7f`, verified distribution `a79a76ba4d6e7bfaa8a2f3f2184bc43a9e728a76`. Independent builder passes compared 518 and 519 peers. The public display check now follows later buyer choices on a verified one-row opening. On 60 scripted public episodes it preserves 18 supported orders, removes 27 unsupported ones and prevents all nine false descriptions. The [dialogue](analysis/v74-build/voice.md), [payment](analysis/v74-build/pay.md) and [basket](analysis/v74-build/rank.md) challenges still expose unsupported actions. Hold release. No paid evaluation or submission.
+
+## December 21 · v74 assessment and v75 decision
+
+[Causes and alternatives](analysis/v75-plan/README.md) · [Decision and rollback](update-plan-agent-v75-2026-12-21.md) · [Reproduction](analysis/v75-plan/replay.md) · [Verified manifest](analysis/v75-plan/out/verified.json)
+
+Frozen control `00ac445894d4746786df6d192f2fa6f17cac9e06`. Select AH for the next local build. Sharing the existing amount suffix leaves room to recognize a request to postpone a decision on the current offer. In the 87-case dialogue panel AH retains 27 supported orders and prevents 30 unsupported ones. Extending product names affects the receipt check and loses six supported orders. The cached-payment diagnostic loses nine completions after hidden reversals. Neither enters AH. The 115 historical misses remain. The next recovery study should start at the first incorrect addition. Keep v74 frozen and hold release. No paid evaluation or submission.
