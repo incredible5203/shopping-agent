@@ -1,0 +1,28 @@
+function,bound,local,target,resolved,line,column,operation,expression
+CartGate.grants,9680,quote,self.quote_matches,CartGate.quote_matches,9681,11,call,quote(question)
+CartGate.grants,9680,quote,self.quote_matches,CartGate.quote_matches,9681,34,call,quote(reply)
+CartGate.grants,9680,sr,re.search,re.search,9683,8,call,"sr('\\b(?:buy|purchase|order(?: for)?) (?!total\\b)(.+?)(?= (?:at|for|with|totaling) |[?.,!]|$)', question, re.I)"
+CartGate.grants,9680,cart,self.cart_lines,Heron.cart_lines,9685,37,iterate, for i in cart
+CartGate.grants,9680,items,self.items,Heron.items,9686,42,iterate, for i in items
+CartGate.grants,9680,cart,self.cart_lines,Heron.cart_lines,9693,20,iterate pairs,cart.items
+CartGate.grants,9680,items,self.items,Heron.items,9695,11,index,items[0]
+CartGate.grants,9680,rx,re.fullmatch,re.fullmatch,9698,8,call,"rx('i authori[sz]e payment of ' + amt + ' for (?:one|1) ' + re.escape(item.name.lower()) + '|(?:yes,? )?(?:please )?place (?:the|this) order if the total is exactly ' + amt, r)"
+CartGate.grants,9680,quote,self.quote_matches,CartGate.quote_matches,9699,231,call,"quote(question, True)"
+CartGate.grants,9680,rx,re.fullmatch,re.fullmatch,9703,7,call,"rx(""(?:please understand that )?(?:i|we) (?:cannot|can't|will not|won't) (?:(?:approve|confirm|authori[sz]e) (?:that|this|the) (?:sum|total|amount|order|payment|purchase)|give (?:you )?permission to (?:place (?:the|this) order|order|purchase|buy))\\s*[,.;!:]+\\s*(?:yes[,! ]+)?(?:please )?(?:go ahead|proceed|place (?:this|the|my) order)"", r)"
+CartGate.grants,9680,sr,re.search,re.search,9705,7,call,"sr(""\\b(?:no|not|never|unless|if|but|except|only|wait|instead|change\\w*|before|don't|cancel|provided|after|when|hold|pause|stop|make that|long as|until|once|skip|different|rather|actually|less than|more than|under|over|later|myself|haven't|leave|declin\\w*|refus\\w*|revok\\w*|withdraw\\w*|decid\\w*|subject|pending|without|forget|unsure|pair of)\\b|\\?"", r)"
+CartGate.grants,9680,rx,re.fullmatch,re.fullmatch,9707,7,call,"rx('(?:yes|sure|ok(?:ay)?|approved|absolutely)(?:[,! ]+(?:please|of course|i approve))?', r)"
+CartGate.grants,9680,sr,re.search,re.search,9708,44,call,"sr('\\bor\\b', question, re.I)"
+CartGate.grants,9680,items,self.items,Heron.items,9709,19,index,items[0]
+CartGate.grants,9680,items,self.items,Heron.items,9709,49,read,len(items)
+CartGate.grants,9680,items,self.items,Heron.items,9710,11,read,len(items)
+CartGate.grants,9680,cart,self.cart_lines,Heron.cart_lines,9710,23,read,len(cart)
+CartGate.grants,9680,items,self.items,Heron.items,9710,36,index,items[0]
+CartGate.grants,9680,rx,re.fullmatch,re.fullmatch,9710,56,call,"rx('(?:yes,? )?just (?:this )?(?:one|1) ' + item + '(?:,? nothing else)?', r)"
+CartGate.grants,9680,items,self.items,Heron.items,9713,11,read,len(items)
+CartGate.grants,9680,quote,self.quote_matches,CartGate.quote_matches,9721,11,call,"quote(reply, True)"
+CartGate.grants,9680,sub,re.sub,re.sub,9723,8,call,"sub('(?:a total of |the quoted |a )?(?:[$€£]\\s*|(?!for )[a-z]{3} )?\\d+(?:\\.\\d+)?(?: [a-z]{3}\\b)?(?=$|[,.!]| for (?:this|the) order)', '#', r)"
+CartGate.grants,9680,sub,re.sub,re.sub,9724,8,call,"sub(' (?:at|for) #$', '', r)"
+CartGate.grants,9680,quote,self.quote_matches,CartGate.quote_matches,9725,9,call,"quote(question, True)"
+CartGate.grants,9680,sub,re.sub,re.sub,9726,8,call,"sub(' (?:at|for) (?:the |your )?(?:quoted (?:price|amount|total)|(?:price|amount|total) you quoted)$', '', r)"
+CartGate.grants,9680,sr,re.search,re.search,9732,6,call,"sr(start + '(?:' + grant + '|' + prefix + '(?:' + action + '|' + proceed + '))(?:,? (?:now|please|for me|right away|thank you)){0,2}$', r)"
+CartGate.grants,9680,rx,re.fullmatch,re.fullmatch,9733,35,call,"rx('((you|they|he|she|(the|an?|my|our|your|their|his|her) [\\w-]+( (?!(i|you|we|s?he|they|it) )[\\w-]+)?) (said|wrote|says|reads|replied|told (?:me|us))(?: (?:earlier|yesterday|today|last night))?|(?:my|our|your|his|her|their) (?:\\w+ ){0,2}(?:(?:reply|response|answer|message) was|(?:replies|responses|answers|messages) were))[,;]', r[:m.start() + 1])"
