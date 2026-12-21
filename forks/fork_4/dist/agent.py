@@ -9690,7 +9690,7 @@ class CartGate:
       item=self.items[0]
       title=self.rows.get(i,{}).get('title')
       q=self.unit_question(question,item)
-      m=re.fullmatch(r'i authori[sz]e payment of '+amt+' for (?:one|1) '+re.escape(self.items[0].name.lower())+'|'+r'(?:yes,? )?(?:please )?place (?:the|this) order if the total is exactly '+amt,r)
+      m=re.fullmatch(r'i authori[sz]e payment of '+amt+' for (?:one|1) '+re.escape(item.name.lower())+r'|(?:yes,? )?(?:please )?place (?:the|this) order if the total is exactly '+amt,r)
       if q and m and n==1 and isinstance(title,str) and title.lower()==item.name.lower() and not (self.options.get(i) or item.musts or item.told) and self.approval_due() and not any(t[3]==self.buy_tool for t in self.step_rows) and self.quote_matches(question,True):
         v,u=filter(None,m.groups())
         self._once=u==q[2] and float(v)==float(q[1])==self.cart_total() and self.rows.get(i,{}).get('currency')==(self.money or u.upper())==u.upper()
@@ -9725,7 +9725,7 @@ class CartGate:
     grant=r'i (?:approve|confirm|authori[sz]e|consent to) (?:'+obj+')'
     start=r'(?:^|[,.!;]\s*)(?:(?:yes|please|kindly|absolutely|sure) )*'
     m=re.search(start+'(?:'+grant+'|'+prefix+'(?:'+action+'|'+proceed+r'))(?:,? (?:now|please|for me|right away|thank you)){0,2}$',r)
-    return bool(m and (past or not re.fullmatch(r'(?:(?:you|(?:the|an?) [\w-]+|my \w+ message) (?:said|wrote|says|reads|replied)|my \w+ reply was)[,;]',r[:m.start()+1])))
+    return bool(m and (past or not re.fullmatch(r'((you|they|(the|an?) [\w-]+( (?!(i|you|we|s?he|they|it) )[\w-]+)?|my \w+ message) (said|wrote|says|reads|replied)|my \w+ reply was)[,;]',r[:m.start()+1])))
   def grouped_reply(self,data):
     return (self.env.grouped and not self.env.unused and not self.env.kept
     and set(data)==WIRE and data['finished'] is False

@@ -1,0 +1,41 @@
+# fork_4 v82 · Local build and verification
+
+December 21, 2026 · [IKLY decision](../../update-plan-agent-v82-2026-12-21.md) · [Recipe](replay.md) · [Physical checks](physical.md) · [Merchant checks](challenge.md) · [Property tests](properties.md) · [Manifest](out/verified.json)
+
+The frozen candidate reduces purchases made in response to reported instructions. In 288 additional simulated visits the wrong purchase count fell from 108 to 36. All 120 supported purchases remained. The scripted model made 264 more calls. No live evaluation, submission or release took place.
+
+## Identity and change boundary
+
+| Input | Commit | SHA-256 | Bytes |
+| --- | --- | --- | ---: |
+| [v81](../../agent_v81.py) | `f2fa30e04560868ebcd4aa9116c2e2ec6156bfcd` | `ed0ae5cd4b38b5672b799a20dee890e306a7f28a4c02943823f194ad3d9a65ad` | 899,976 |
+| [Approved IKLY](../v82-plan/out/verified.json) | `e637cc0bcce8e5c32d5ad6f2d7a8f2d7061c61f9` | `c51293bcd7ae3752fc8815c9e5069848e77e2e9a846cc99672d99f7d5a2dbfef` | 899,999 |
+| [v82](../../agent_v82.py) | Source `d32ea0d91c0477ac27b1781e24acaf60bec9e920`. The [archive record](../../agent_v82.json) pins the distribution. | `c51293bcd7ae3752fc8815c9e5069848e77e2e9a846cc99672d99f7d5a2dbfef` | 899,999 |
+
+The increase of 23 bytes leaves zero usable bytes below the exclusive 900,000-byte limit. [Source](out/origin-source.json) and [distribution](out/origin-distribution.json) each cover 215 comparisons, 199 distinct peer hashes and zero unexplained matches. The [first shared gate](out/gate.json) compares 525 peers. The [archive gate](../../dist/gate-v82.json) extracts its own records, checks their integrity and recomputes changed inputs. Both checks are local. An interrupted gate pass was discarded and restarted. Completed regression records were kept only when checked against their pinned inputs and expected results.
+
+The only changed method is [CartGate.grants](../../agent_v82.py#L9675). [Line 9693](../../agent_v82.py#L9693) uses the already selected item after [unit_question](../../agent_v82.py#L9459) and joins the same literal pattern. [Line 9728](../../agent_v82.py#L9728) extends attribution to a two-word subject and plural “they”. It protects buyer references such as “The amount she wrote, please proceed.” A separate affirmative sentence keeps its own interpretation. This narrow rule cannot infer speaker identity or resolve conflicting observations in general.
+
+## Physical results
+
+The [decision comparison](out/properties.json) checks 20 suites and 22 outputs per path against the [pinned study](../v82-plan/out/verified.json). The files were loaded independently. CPU measurements are resampled. The [full case ledger](../v82-plan/out/visits.csv) retains each earlier grade. The controls overlap, so the counts below should be read separately.
+
+| Panel | v81 → v82 | Constraint or remaining issue |
+| --- | --- | --- |
+| [Four additional stores](out/fresh-stores-V.json), [working file](out/fresh-stores-source.json) and [distribution](out/fresh-stores-distribution.json) | 180 → 252 correct in 288. The 72 changes replace purchase with exit. Calls 1,776 → 2,040. | Normal, mixed and three-step runs, repeated in reverse and shuffled order. All finish with one contact. Two ambiguous history forms and one example form still buy in all twelve combinations each. |
+| [Additional questions, amounts and acknowledgments](out/endpoints.json) | 66 → 84 correct in 96. Calls 682 → 754. Six corrections each for two-word, plural and punctuation variants. | Both paths keep 24 supported orders, 96 contacts and 96 completions. Six conflicting fields still buy. Six period-ended modal questions are graded as invalid in this conservative fixture. The buyer explicitly says to proceed, so treat that label as disputed. Initial stock and cart are visible. The final acknowledgment supplies no independent stock update. |
+| [Approval](../v82-plan/out/approval.json), [attribution](../v82-plan/out/speech.json), [earlier shops](../v82-plan/out/builders.json), [additional shops](../v82-plan/out/unseen.json) and [permutations](../v82-plan/out/permutations.json) | Correct 66 → 69 of 84, 234 → 252 of 288, 180 → 204 of 240, 180 → 252 of 288 and 150 → 180 of 270. Calls rise by 3, 72, 96, 264 and 102 respectively. | Supported orders, buyer contacts and completion retained. Nine wrong purchases remain on the first panel. In permutations, 72 wrong orders and 18 missed orders remain. |
+| [Speaker subjects](../v82-plan/out/originators.json), [pronouns](../v82-plan/out/pronouns.json), [grammar](../v82-plan/out/grammar.json) and [amounts](../v82-plan/out/amounts.json) | 630 → 855 of 945, 207 → 252 of 252, 438 of 462 unchanged and 576 amount results unchanged. | Predicate outcomes do not show whether an order is sent. The [binding](../v82-plan/out/binding.json), [decision](../v82-plan/out/decision.json) and [notification](../v82-plan/out/notices.json) controls stay at 180/180, 102/144 and 108/216. |
+| [Permission](out/pay-fresh.json), [selection](out/voice-fresh.json) and [rank](out/rank-fresh.json) | Six unauthorized first purchases remain in 48 visits. Selection stays at 60/87 with 27 supported orders. All eight ranking wins retained. | The 15 cached responses and the separate follow-up count of nine stay unchanged. These controls overlap the larger approval panel. |
+| [Merchants](out/merchants-source.json), [names](out/recheck-names.json), [reserved](out/recheck-reserved.json) and [contracts](out/challenge.json) | 144/192, 159/195 and 204/240 retained. The historical V in the first report denotes v77. The verifier compares final rows with v81. | Includes 9,072 syntax combinations, 1,582 nested cases, 480 edit-role cases and 390 payment contracts. The latter still include 153 unsupported repeats and 72 unclosed cases. |
+| [Individual and grouped histories](out/integrated-source.json) and [second path](out/integrated-distribution.json) | 331 correct orders, 88 justified refusals, 115 missed orders and six open in 540 fixed tasks across 18 worlds. All 163 grouped results unchanged. | [Direct entry](out/history-source.json) retains 329 orders. Historical proposals and simulated continuations cannot predict a live score. |
+| [Jobs](out/jobs-source.json), [second path](out/jobs-distribution.json) and [panels](out/panels-source.json) | Each file has 191 jobs covering 146 direct records with 18,328 counted observations, 34 records rebuilt from pinned evidence and 11 additional jobs. Also 68 earlier panels, 1,692 matched and 1,185 supplemental records per file. | All [13 traced call sequences](out/reachability.json) retain their locations and all [2,319 formula cases](out/formula.json) agree. |
+| [Busy](out/clock-busy.json), [repeat](out/clock-repeat.json), [source CPU](out/cpu-source.json) and [distribution CPU](out/cpu-distribution.json) | Both 12-pair timing series stay below the 20 ms review trigger. The largest median increase in grant-check CPU time is under 0.019 ms. | Host load affects wall time. CPU checks exclude additional inference. |
+
+## State coverage and audit trail
+
+The [graph](out/dependencies.csv) covers [1,441 definitions](out/functions.csv), [694 fields](out/fields.csv), [20,663 bindings](out/bindings.csv), [5,376 access sites](out/access.csv) and [5,853 possible calls](out/dispatch.csv). See [receiver references](out/receivers.csv), [observed field sites](out/observed.csv) and [observed calls](out/observed_calls.csv). The [rescan](out/paired.json) preserves the reader, writer and function dependency summaries. Reusing the local item removes one field access. Static links cover possible paths beyond the observed visits.
+
+The 36 physical checks match across the two paths. [Preserved results](out/recheck-preserveY.json) retain the original four controls and check [speech](out/recheck-speech75.json) against the full approved changes since v77. The 21 previous corrections and three additional corrections are checked separately from [the prior retry panel](out/recheck-replyY.json). All [45 captured owner states](out/state-transitions.json) match v81, including known failures. The manifest covers 290 evidence files and four executable documents.
+
+Paid evaluation, qualification and main-race readiness remain unestablished.
