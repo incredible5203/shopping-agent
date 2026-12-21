@@ -1,0 +1,107 @@
+[
+ [
+  2109,
+  [],
+  [
+   "        self.condition_stop=None\n"
+  ]
+ ],
+ [
+  2140,
+  [],
+  [
+   "                self.turn_block=self.loop_calls,self.step,hold\n"
+  ]
+ ],
+ [
+  8218,
+  [],
+  [
+   "            if eligible and full(r'please tell me the total first|(?:could|can) you (?:give|tell) me the (?:full amount|total) before (?:paying|checkout)\\??',instruction):self.total_due=True\n",
+   "            elif getattr(self,'total_due',0)and direct and not events:\n",
+   "                if topic and instruction=='i no longer need the total. please pay now':self.total_due=None\n",
+   "                elif self.cart_seen_at>=self.cart_at and not(self.pending_write or self.checkout_pending or self.checkout_quote_pending)and(label:=self.total_label(self.cart_total()))and text=='The order total is '+label+'. May I place your order?':self.total_due=self.approval_context()\n",
+   "            if eligible and full(r'yes,? (?:if|provided) (?:delivery|shipping) (?:is free|costs nothing)',instruction):self.free_due=True\n",
+   "            elif eligible and getattr(self,'free_due',0)and instruction=='i withdraw the free delivery condition. please pay now':self.free_due=False\n",
+   "            if active and(getattr(self,'total_due',0)or getattr(self,'free_due',0)):\n",
+   "                self.duty_limit=min(active,getattr(self,'duty_limit',active),key=lambda z:(z[0],not z[1]))\n",
+   "            if eligible and instruction=='i waive my checkout limit. please pay now'and getattr(self,'duty_limit',0):del self.duty_limit\n"
+  ]
+ ],
+ [
+  12920,
+  [],
+  [
+   "    def free_shipping(self,d):\n",
+   "        return len(d)==1 and _full(r'(shipping|delivery) (fee|cost|charge)s?',_words(d[0][0]))and type(d[0][1])is int and d[0][1]==0\n",
+   "    def condition_hold(self):\n",
+   "        self.condition_stop=self.step,self.msg_used,self.cart_at,self.approval_context()\n",
+   "        return'Payment withheld'\n"
+  ]
+ ],
+ [
+  12978,
+  [],
+  [
+   "        if(bound:=getattr(self,'duty_limit',None)):\n",
+   "            value=self.convert_money(*self.payable_amount(lines),'US CENTS')\n",
+   "            if value is None or value>bound[0]+1e-09 or bound[1]and value>=bound[0]-1e-09:return self.condition_hold()\n",
+   "        if(due:=getattr(self,'total_due',None))and(due is True or due!=self.approval_context()):return self.condition_hold()\n",
+   "        if getattr(self,'free_due',0):\n",
+   "            view=self.cart_payment_view(lines)[0]\n",
+   "            delivery=[(k,v)for k,v in(view or{}).items()if _full(r'(shipping|delivery) (fee|cost|charge|surcharge|price|amount)s?',_words(k))]\n",
+   "            if not view or view is not self.cart_view or self.cart_seen_at<self.cart_at or not(view is self.payment_receipt and view is getattr(self,'free_seen',None)or self.free_shipping(delivery)and self.quote_lines(self.role('cart_view'),view,lines,False)):return self.condition_hold()\n"
+  ]
+ ],
+ [
+  12995,
+  [
+   "and(self.held_call=='Payment refused'or self.held_call=='Conditional payment not verified'and getattr(self,'scheduled_cap',0)or(getattr(self,'checkout_blocked','')=='Payment withheld'or getattr(self,'edit_hold','')=='Shopping cancelled')\n"
+  ],
+  [
+   "and(self.held_call=='Payment refused'or (self.held_call or self.block_reason())=='Conditional payment not verified'and getattr(self,'scheduled_cap',0)or(getattr(self,'checkout_blocked','')=='Payment withheld'or getattr(self,'edit_hold','')=='Shopping cancelled')\n"
+  ]
+ ],
+ [
+  13084,
+  [],
+  [
+   "    def block_reason(self):\n",
+   "        if(b:=getattr(self,'turn_block',None))and b==(self.loop_calls,self.step,self.checkout_blocked):return b[2]\n"
+  ]
+ ],
+ [
+  13100,
+  [],
+  [
+   "        if(getattr(self,'condition_stop',None)and self.checkout_blocked=='Payment withheld'and self.msg_used==self.msg_limit\n",
+   "and not(self.process or self.pending_write or self.env.kept or self.checkout_pending or self.checkout_quote_pending or self.choice_due()or self.order_events)\n",
+   "and self.condition_stop==(self.step,self.msg_used,self.cart_at,self.approval_context())and self.is_refuse(refuse,self.brief.get('refuse_args')or{})):return self.decline_now(refuse)\n"
+  ]
+ ],
+ [
+  13539,
+  [],
+  [
+   "            if not write:\n",
+   "                delivery=[(k,v)for k,v in body.items()if _full(r'(shipping|delivery) (fee|cost|charge|surcharge|price|amount)s?',_words(k))]\n",
+   "                self.free_seen=receipt if self.free_shipping(delivery)else None\n"
+  ]
+ ],
+ [
+  14662,
+  [],
+  [
+   "            self.turn_block=None\n"
+  ]
+ ],
+ [
+  14664,
+  [
+   "            if len(calls)==1 and self.cap_stop(self.held_call):\n"
+  ],
+  [
+   "            if len(calls)==1 and self.cap_stop(self.held_call or self.block_reason()):\n"
+  ]
+ ]
+]
