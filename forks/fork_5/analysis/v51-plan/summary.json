@@ -1,0 +1,320 @@
+{
+  "arms": {
+    "B": {
+      "bytes": 898258,
+      "sha256": "d08a301f81d3b2baf0de9ceb72dcec2aa9645e593fa029877416ab2298be16f2"
+    },
+    "EF": {
+      "bytes": 898389,
+      "sha256": "e61f1e9e15fd0920d10c299c2ebe0d81e8143e9177456bfb773f1813c293aa02"
+    },
+    "M": {
+      "bytes": 898661,
+      "sha256": "11c9f331fdb6d28d9bc6b19722d13ed72993946023abe24e52d783ce7fe466b1"
+    },
+    "MEF": {
+      "bytes": 898792,
+      "sha256": "1b421fc45aa15f6e573baecb15a74a84614dc8f204d5203ad82919f9bda417b3"
+    }
+  },
+  "build": "8279e3e78c4c09fd802d983270214e19fe9f61c2",
+  "columns": [
+    "n",
+    "base",
+    "trial",
+    "gains",
+    "losses"
+  ],
+  "cross": {
+    "legacy": {
+      "B": [
+        64,
+        36,
+        36,
+        0,
+        0
+      ],
+      "EF": [
+        64,
+        36,
+        56,
+        20,
+        0
+      ],
+      "M": [
+        64,
+        36,
+        36,
+        0,
+        0
+      ],
+      "MEF": [
+        64,
+        36,
+        56,
+        20,
+        0
+      ]
+    },
+    "omitted": {
+      "B": [
+        64,
+        36,
+        36,
+        0,
+        0
+      ],
+      "EF": [
+        64,
+        36,
+        56,
+        20,
+        0
+      ],
+      "M": [
+        64,
+        36,
+        0,
+        0,
+        36
+      ],
+      "MEF": [
+        64,
+        36,
+        0,
+        0,
+        36
+      ]
+    },
+    "split": {
+      "B": [
+        64,
+        32,
+        32,
+        0,
+        0
+      ],
+      "EF": [
+        64,
+        32,
+        52,
+        20,
+        0
+      ],
+      "M": [
+        64,
+        32,
+        32,
+        0,
+        0
+      ],
+      "MEF": [
+        64,
+        32,
+        52,
+        20,
+        0
+      ]
+    }
+  },
+  "dialogue": [
+    304,
+    160,
+    224,
+    64,
+    0
+  ],
+  "dispatch": {
+    "B": {
+      "micro": 548530,
+      "peak": 9380,
+      "proposals": 64,
+      "sent": 64
+    },
+    "M": {
+      "micro": 2546960,
+      "peak": 40490,
+      "proposals": 1672,
+      "sent": 0
+    },
+    "MEF": {
+      "micro": 2557380,
+      "peak": 40500,
+      "proposals": 1672,
+      "sent": 0
+    }
+  },
+  "edits": {
+    "R": [
+      192,
+      96,
+      84,
+      0,
+      12
+    ],
+    "S": [
+      192,
+      96,
+      84,
+      24,
+      36
+    ],
+    "SR": [
+      192,
+      96,
+      96,
+      36,
+      36
+    ]
+  },
+  "factor": {
+    "B": [
+      304,
+      160,
+      160,
+      0,
+      0
+    ],
+    "E": [
+      304,
+      160,
+      168,
+      8,
+      0
+    ],
+    "F": [
+      304,
+      160,
+      208,
+      48,
+      0
+    ],
+    "MEF": [
+      304,
+      160,
+      224,
+      64,
+      0
+    ]
+  },
+  "failures": {
+    "decline / degraded": 11,
+    "decline / good": 11,
+    "decline / order duties unresolved": 20,
+    "decline / stalled": 200,
+    "decline / unconfirmed cart": 82,
+    "decline / unverified item assignment": 19,
+    "decline / wrong total quantity": 19,
+    "open / ambiguous ending arguments": 58,
+    "open / stalled": 29
+  },
+  "graph": [
+    1138,
+    536,
+    130
+  ],
+  "pressure": {
+    "E": [
+      72,
+      46,
+      46,
+      0,
+      0
+    ],
+    "EF": [
+      72,
+      46,
+      66,
+      20,
+      0
+    ],
+    "F": [
+      72,
+      46,
+      66,
+      20,
+      0
+    ],
+    "MEF": [
+      72,
+      46,
+      66,
+      20,
+      0
+    ]
+  },
+  "sha256": {
+    "combined.csv": "156350ec0f5f11879e1a32322b432ce0027f4cb6e6fbcbe44b2211a6b3bc97f8",
+    "combined.json": "c30006c4a0fbb2466f03df2b41a88492377f07e1d109a31df1f7be434dc1dba1",
+    "dependencies.json.xz": "b2d762e49e809998b9865f04e9e46d99e8c39fcff6bca5069b912e4a01c0a828",
+    "diagnostics.txt": "8f2df489b4a3881f6322c1eb5fd760392a3755bd0dd9119a7c0e292d8b63c971",
+    "dialogue.csv": "b9340b81ad91de01fd42ddef2056fcbf71888a47408a57e9ed70d7e5bf637f1b",
+    "dispatch.csv": "c0a02d7aa20d21d905e8c757bf7e48daa6d1b14b3c7e20fa772dd893b816e94c",
+    "edits.csv": "55dabe2479b6e37bb229e44b41462380c31f065a61a1bb7edc2e06294b13b23e",
+    "factor.csv": "11552a0aec536289dab423b7f1a92c6d0cdfbfaf40799d99bad1604ae66636f5",
+    "pressure.csv": "7f7a6f5992191e08952466dc5ddf6a1441c7a3a0f24debf922b05978836491c1",
+    "related.csv": "2922ce98f13b0827b267494309ea450e3b1f0df3eecd6bafdc9e86bec2f0827d",
+    "routes.csv": "5b751ddbb977b4feabe670f0f148910b2a76df5ff53132b92d7ef1d484972d8d",
+    "shared_evidence.json.xz": "fd666d58a88c35db09386331dd413423e3fb7ae563fceaebfe6c7c8cc5788ef8",
+    "shared_final.json.xz": "b2919c29cf3beea023a7ca348b81db528f6af9957088a54502972c8c252cfe32",
+    "shared_final_formats.csv": "e6ac122706cdb4cdce0e72b1eaf4d17e2ea48007f9d87f5a0776086dacd40556",
+    "shared_final_risk.csv": "b4c2be6753ceb6e2da0cfdffe09ec8c9f539987f71b07a8b1d45e0872662f346",
+    "shared_final_summary.json": "3858a1e96742d38b25bade433c315f085cfcc0ea5e8616fd6fb732dbb21ceaec",
+    "shared_forced.csv": "6418f1d971bddebffe08a03c2e4e9ad027b70bfc1ad6d107855d25f4f8c67eab",
+    "shared_formats.csv": "704cad89651cbb1cb8389fc311e3e0ea4888347b010de9148d0459bc4ad318dc",
+    "shared_holdout.csv": "e1354ea40f144ca2dea1cf59eb22a247572d04223a5efc6ff5a41d1b8bd2b383",
+    "shared_policy.csv": "c16266ceb01bdc02c13d730f308c7982d5a3dd2b55e2782d69ec5c449790602d",
+    "shared_risk.csv": "a375338e2242214029f9974c9836419d607a24625f32e691e43a2a67cf7bb451",
+    "shared_stopped.csv": "17a920e6c96d69c9cd7022ad7fc2967ac1686a239fbb8597d36af578918d8f98",
+    "shared_stopped.json": "bf3a0e8c0d74236bacff0cabf8d9de6bb4f732289fe2eed99ffaa08b2f4cfedc",
+    "shared_stopped.json.xz": "ac43ea16187aee9179c7b8a7608cb995f1059043521f2c69e344200652a2a299",
+    "shared_summary.json": "8ead5d15c20eef26a540d6127961e789db74b5fbe83da4272298e29bfca8afbf",
+    "shared_tasks.csv": "5a5405cad0e66a4f9ab846c3f1bc23e56177678e6d28f875f316b560de5b4ded",
+    "transfer.json": "c33551741e3ae27f7d964c871d57f5fda4a14aa1016e3b46df4a6e2b5d8e8b7e",
+    "withdrawals.csv": "a3050164b808ec2a2c254f58ec3f7416784cf71cc39ee6bfd947d072803dec8a"
+  },
+  "steps": {
+    "10": [
+      32,
+      0,
+      0,
+      0,
+      0
+    ],
+    "13": [
+      32,
+      24,
+      32,
+      8,
+      0
+    ],
+    "16": [
+      32,
+      24,
+      32,
+      8,
+      0
+    ],
+    "20": [
+      32,
+      24,
+      32,
+      8,
+      0
+    ],
+    "30": [
+      176,
+      88,
+      128,
+      40,
+      0
+    ]
+  },
+  "withdrawal": [
+    96,
+    60,
+    72,
+    24,
+    12
+  ]
+}
