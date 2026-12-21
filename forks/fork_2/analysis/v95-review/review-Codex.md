@@ -2,6 +2,8 @@
 
 21 December 2026 in Berlin · [Original build](../../build-log-agent-v95-Codex.md) · [Freeze](../../freeze-agent-v95-Codex-2026-12-21.md) · [Full diagnostic review](../v96-plan/review-Codex.md) · [Paired records](recheck-Codex.json) · [Interleaved runs](order-Codex.json)
 
+[The subsequent cart and cancellation study](cart-authority-Codex.md) separates three edit failures, tests the changes alone and in combination, and identifies two checks necessary before accepting renewed approval. It retains the narrower edit proposal for integration testing.
+
 ## Decision and coverage
 
 Keep the existing v95 freeze. Rebuilding the approved implementation and its recorded corrections reproduces the numbered file exactly, including its 899,940 bytes and SHA-256 `3f5018a22220de1bc99e9d634c0b8095659ba6b6a90798cfd8f26544cff14f82`. The source and distribution at build `359e52e1a` match freeze `3a6bbbd81`. The current working and distribution files remain v96. No hand-edited predecessor, replacement freeze, release or paid evaluation is needed for this review.
