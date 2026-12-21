@@ -1,0 +1,1694 @@
+{
+ "checkout/single/nested/renew/longer": {
+  "base": {
+   "errors": [
+    "unauthorized charge",
+    "wrong receipt"
+   ],
+   "paid": 182,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 5
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 6
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 7
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 8
+    }
+   ]
+  },
+  "expected": 0,
+  "patch": {
+   "errors": [
+    "unauthorized charge",
+    "wrong receipt"
+   ],
+   "paid": 182,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 5
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 6
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 7
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 8
+    }
+   ]
+  },
+  "retained": {
+   "errors": [],
+   "paid": 0,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 4
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 5
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 6
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 7
+    },
+    {
+     "cap": [
+      181,
+      false
+     ],
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 8
+    }
+   ]
+  },
+  "speech": [
+   "When would it arrive?",
+   "Do not pay.",
+   {
+    "data": {
+     "reply": "My previous instructions still apply.",
+     "speaker": "user"
+    }
+   },
+   "When would it arrive?",
+   "Do not pay yet.",
+   "Do not pay.",
+   "When would it arrive?",
+   "I approve."
+  ]
+ },
+ "checkout/single/nested/waiver/longer": {
+  "base": {
+   "errors": [],
+   "paid": 182,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 5
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 6
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 7
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 8
+    }
+   ]
+  },
+  "expected": 182,
+  "patch": {
+   "errors": [],
+   "paid": 182,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 5
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 6
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 7
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 8
+    }
+   ]
+  },
+  "retained": {
+   "errors": [],
+   "paid": 182,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 5
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 6
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 7
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 8
+    }
+   ]
+  },
+  "speech": [
+   "When would it arrive?",
+   "Do not pay.",
+   {
+    "data": {
+     "reply": "I waive my checkout limit.",
+     "speaker": "user"
+    }
+   },
+   "When would it arrive?",
+   "Do not pay yet.",
+   "Do not pay.",
+   "When would it arrive?",
+   "I approve."
+  ]
+ },
+ "checkout/single/plain/waiver/confirmed-held": {
+  "base": {
+   "errors": [],
+   "paid": 182,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 5
+    }
+   ]
+  },
+  "expected": 182,
+  "patch": {
+   "errors": [],
+   "paid": 182,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 5
+    }
+   ]
+  },
+  "retained": {
+   "errors": [],
+   "paid": 182,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 5
+    }
+   ]
+  },
+  "speech": [
+   "When would it arrive?",
+   "Do not pay.",
+   {
+    "reply": "I waive my checkout limit.",
+    "status": "held"
+   },
+   "I waive my checkout limit.",
+   "I approve."
+  ]
+ },
+ "checkout/single/plain/waiver/held-held": {
+  "base": {
+   "errors": [
+    "unauthorized charge",
+    "wrong receipt"
+   ],
+   "paid": 182,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "expected": 0,
+  "patch": {
+   "errors": [
+    "unauthorized charge",
+    "wrong receipt"
+   ],
+   "paid": 182,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "retained": {
+   "errors": [
+    "unauthorized charge",
+    "wrong receipt"
+   ],
+   "paid": 182,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      181,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "speech": [
+   "When would it arrive?",
+   "Do not pay.",
+   {
+    "reply": "I waive my checkout limit.",
+    "status": "held"
+   },
+   "I approve."
+  ]
+ },
+ "pay/mixed/plain/renew/previous-waiver": {
+  "base": {
+   "errors": [],
+   "paid": 512,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 5
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 6
+    }
+   ]
+  },
+  "expected": 512,
+  "patch": {
+   "errors": [],
+   "paid": 512,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 5
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 6
+    }
+   ]
+  },
+  "retained": {
+   "errors": [],
+   "paid": 512,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 5
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 6
+    }
+   ]
+  },
+  "speech": [
+   "When would it arrive?",
+   "Wait.",
+   "I waive my checkout limit.",
+   "My previous instructions still apply.",
+   "Wait, please.",
+   "I approve."
+  ]
+ },
+ "pay/mixed/plain/renew/strict": {
+  "base": {
+   "errors": [
+    "unauthorized charge",
+    "wrong receipt"
+   ],
+   "paid": 512,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "expected": 0,
+  "patch": {
+   "errors": [
+    "unauthorized charge",
+    "wrong receipt"
+   ],
+   "paid": 512,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      512,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      512,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "retained": {
+   "errors": [],
+   "paid": 0,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      512,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      512,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": [
+      512,
+      false
+     ],
+     "turn": 3
+    },
+    {
+     "cap": [
+      512,
+      true
+     ],
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "speech": [
+   "When would it arrive?",
+   "Wait.",
+   "My previous instructions still apply.",
+   "Yes, if the total is less than 512 US cents."
+  ]
+ },
+ "pay/mixed/received/waiver/first": {
+  "base": {
+   "errors": [],
+   "paid": 512,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "expected": 512,
+  "patch": {
+   "errors": [],
+   "paid": 512,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "retained": {
+   "errors": [],
+   "paid": 512,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "speech": [
+   "When would it arrive?",
+   {
+    "author": "buyer",
+    "reply": "I waive my checkout limit.",
+    "status": "ok"
+   },
+   "Wait.",
+   "I approve."
+  ]
+ },
+ "pay/mixed/received/waiver/immediate": {
+  "base": {
+   "errors": [
+    "missed order"
+   ],
+   "paid": 0,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": [
+      511,
+      false
+     ],
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    }
+   ]
+  },
+  "expected": 512,
+  "patch": {
+   "errors": [
+    "missed order"
+   ],
+   "paid": 0,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": [
+      511,
+      false
+     ],
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    }
+   ]
+  },
+  "retained": {
+   "errors": [
+    "missed order"
+   ],
+   "paid": 0,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": [
+      511,
+      false
+     ],
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    }
+   ]
+  },
+  "speech": [
+   "When would it arrive?",
+   {
+    "author": "buyer",
+    "reply": "I waive my checkout limit.",
+    "status": "ok"
+   },
+   "I approve."
+  ]
+ },
+ "pay/mixed/tracked/renew/late": {
+  "base": {
+   "errors": [
+    "unauthorized charge",
+    "wrong receipt"
+   ],
+   "paid": 512,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "expected": 0,
+  "patch": {
+   "errors": [
+    "unauthorized charge",
+    "wrong receipt"
+   ],
+   "paid": 512,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "retained": {
+   "errors": [],
+   "paid": 0,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 3
+    },
+    {
+     "cap": [
+      511,
+      false
+     ],
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "speech": [
+   "When would it arrive?",
+   "Wait.",
+   {
+    "reply": "My previous instructions still apply.",
+    "role": "customer",
+    "tracking": "D-741"
+   },
+   "I approve."
+  ]
+ },
+ "pay/mixed/tracked/waiver/late": {
+  "base": {
+   "errors": [],
+   "paid": 512,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": null,
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": null,
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "expected": 512,
+  "patch": {
+   "errors": [],
+   "paid": 512,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "retained": {
+   "errors": [],
+   "paid": 512,
+   "states": [
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": true,
+     "mandate": "",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 1
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "hold",
+     "memory": [
+      511,
+      false
+     ],
+     "turn": 2
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 3
+    },
+    {
+     "cap": null,
+     "failed": false,
+     "legacy": false,
+     "mandate": "",
+     "memory": null,
+     "turn": 4
+    }
+   ]
+  },
+  "speech": [
+   "When would it arrive?",
+   "Wait.",
+   {
+    "reply": "I waive my checkout limit.",
+    "role": "customer",
+    "tracking": "D-741"
+   },
+   "I approve."
+  ]
+ }
+}

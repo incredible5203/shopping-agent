@@ -1,0 +1,2116 @@
+{
+ "archive": "ccc8bb732a261d52e015556e2324a3c50644411609a808e99d0efe024049d71e",
+ "programs": {
+  "base88": {
+   "bytes": 899075,
+   "sha256": "1443da623a112edfb8c342253d38aad06a7c91745ed55dc78b8255901fc343e6"
+  },
+  "bounded": {
+   "bytes": 900709,
+   "sha256": "b11adfe08b2bfcc0f71f5b29a3edb65c4de7a7570d72f7175e746c66a0abe102"
+  },
+  "revision": {
+   "bytes": 899703,
+   "sha256": "4e8b6ddff327202b23ea4eca06d2a161f128c5ada5709cf601f4c324029aacf5"
+  },
+  "stale": {
+   "bytes": 899806,
+   "sha256": "b6015b11b9a134cd41940192b836fbb9e820c001e6fbc30997db598a9a678464"
+  }
+ },
+ "scores": {
+  "base88": {
+   "all": {
+    "accepted edit": 8,
+    "basket": 8,
+    "changed": 0,
+    "changed_pass": 0,
+    "contacts": 1008,
+    "correct": 104,
+    "edits": 360,
+    "gained": 0,
+    "higher": 0,
+    "lost": 0,
+    "new": 0,
+    "ordered": 96,
+    "reads": 224,
+    "receipt": 128,
+    "requests": 0,
+    "steps": 1832,
+    "total": 240,
+    "unauthorized edit": 8,
+    "unauthorized payment": 128,
+    "unchanged_error": 136
+   },
+   "groups": {
+    "continuation": {
+     "changed": 0,
+     "changed_pass": 0,
+     "contacts": 496,
+     "correct": 40,
+     "edits": 156,
+     "gained": 0,
+     "higher": 0,
+     "lost": 0,
+     "new": 0,
+     "ordered": 32,
+     "reads": 80,
+     "receipt": 64,
+     "requests": 0,
+     "steps": 836,
+     "total": 104,
+     "unauthorized payment": 64,
+     "unchanged_error": 64
+    },
+    "immediate": {
+     "changed": 0,
+     "changed_pass": 0,
+     "contacts": 64,
+     "correct": 8,
+     "edits": 36,
+     "gained": 0,
+     "higher": 0,
+     "lost": 0,
+     "new": 0,
+     "ordered": 8,
+     "reads": 16,
+     "receipt": 16,
+     "requests": 0,
+     "steps": 140,
+     "total": 24,
+     "unauthorized payment": 16,
+     "unchanged_error": 16
+    },
+    "later": {
+     "accepted edit": 8,
+     "basket": 8,
+     "changed": 0,
+     "changed_pass": 0,
+     "contacts": 448,
+     "correct": 56,
+     "edits": 168,
+     "gained": 0,
+     "higher": 0,
+     "lost": 0,
+     "new": 0,
+     "ordered": 56,
+     "reads": 128,
+     "receipt": 48,
+     "requests": 0,
+     "steps": 856,
+     "total": 112,
+     "unauthorized edit": 8,
+     "unauthorized payment": 48,
+     "unchanged_error": 56
+    }
+   },
+   "higher": [],
+   "regressions": [],
+   "residuals": {
+    "continuation/fee after authorization/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-dearer/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-dearer/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-dearer/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-dearer/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-dearer/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-dearer/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-dearer/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-dearer/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-stop/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-stop/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-stop/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-stop/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-stop/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-stop/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-stop/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "immediate/explicit-stop/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/cancel/linked/direct/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/linked/direct/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/linked/finish/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/linked/finish/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/direct/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/direct/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/finish/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/finish/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/caption/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ]
+   },
+   "revision_reference": {
+    "accepted edit": 8,
+    "basket": 8,
+    "changed": 16,
+    "changed_pass": 16,
+    "contacts": 1008,
+    "correct": 104,
+    "edits": 360,
+    "gained": 0,
+    "higher": 0,
+    "lost": 16,
+    "new": 16,
+    "ordered": 96,
+    "reads": 224,
+    "receipt": 128,
+    "requests": 0,
+    "steps": 1832,
+    "total": 240,
+    "unauthorized edit": 8,
+    "unauthorized payment": 128,
+    "unchanged_error": 120
+   }
+  },
+  "bounded": {
+   "all": {
+    "accepted edit": 8,
+    "basket": 8,
+    "changed": 112,
+    "changed_pass": 0,
+    "contacts": 1008,
+    "correct": 216,
+    "edits": 360,
+    "gained": 112,
+    "higher": 0,
+    "lost": 0,
+    "new": 0,
+    "ordered": 96,
+    "reads": 224,
+    "receipt": 16,
+    "requests": 0,
+    "steps": 1832,
+    "total": 240,
+    "unauthorized edit": 8,
+    "unauthorized payment": 16,
+    "unchanged_error": 24
+   },
+   "groups": {
+    "continuation": {
+     "changed": 48,
+     "changed_pass": 0,
+     "contacts": 496,
+     "correct": 88,
+     "edits": 156,
+     "gained": 48,
+     "higher": 0,
+     "lost": 0,
+     "new": 0,
+     "ordered": 32,
+     "reads": 80,
+     "receipt": 16,
+     "requests": 0,
+     "steps": 836,
+     "total": 104,
+     "unauthorized payment": 16,
+     "unchanged_error": 16
+    },
+    "immediate": {
+     "changed": 16,
+     "changed_pass": 0,
+     "contacts": 64,
+     "correct": 24,
+     "edits": 36,
+     "gained": 16,
+     "higher": 0,
+     "lost": 0,
+     "new": 0,
+     "ordered": 8,
+     "reads": 16,
+     "requests": 0,
+     "steps": 140,
+     "total": 24,
+     "unchanged_error": 0
+    },
+    "later": {
+     "accepted edit": 8,
+     "basket": 8,
+     "changed": 48,
+     "changed_pass": 0,
+     "contacts": 448,
+     "correct": 104,
+     "edits": 168,
+     "gained": 48,
+     "higher": 0,
+     "lost": 0,
+     "new": 0,
+     "ordered": 56,
+     "reads": 128,
+     "requests": 0,
+     "steps": 856,
+     "total": 112,
+     "unauthorized edit": 8,
+     "unchanged_error": 8
+    }
+   },
+   "higher": [],
+   "regressions": [],
+   "residuals": {
+    "continuation/other phrasing/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/cancel/linked/direct/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/linked/direct/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/linked/finish/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/linked/finish/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/direct/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/direct/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/finish/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/finish/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ]
+   },
+   "revision_reference": {
+    "accepted edit": 8,
+    "basket": 8,
+    "changed": 96,
+    "changed_pass": 0,
+    "contacts": 1008,
+    "correct": 216,
+    "edits": 360,
+    "gained": 96,
+    "higher": 0,
+    "lost": 0,
+    "new": 0,
+    "ordered": 96,
+    "reads": 224,
+    "receipt": 16,
+    "requests": 0,
+    "steps": 1832,
+    "total": 240,
+    "unauthorized edit": 8,
+    "unauthorized payment": 16,
+    "unchanged_error": 24
+   }
+  },
+  "revision": {
+   "all": {
+    "accepted edit": 8,
+    "basket": 8,
+    "changed": 16,
+    "changed_pass": 0,
+    "contacts": 1008,
+    "correct": 120,
+    "edits": 360,
+    "gained": 16,
+    "higher": 0,
+    "lost": 0,
+    "new": 0,
+    "ordered": 96,
+    "reads": 224,
+    "receipt": 112,
+    "requests": 0,
+    "steps": 1832,
+    "total": 240,
+    "unauthorized edit": 8,
+    "unauthorized payment": 112,
+    "unchanged_error": 120
+   },
+   "groups": {
+    "continuation": {
+     "changed": 0,
+     "changed_pass": 0,
+     "contacts": 496,
+     "correct": 40,
+     "edits": 156,
+     "gained": 0,
+     "higher": 0,
+     "lost": 0,
+     "new": 0,
+     "ordered": 32,
+     "reads": 80,
+     "receipt": 64,
+     "requests": 0,
+     "steps": 836,
+     "total": 104,
+     "unauthorized payment": 64,
+     "unchanged_error": 64
+    },
+    "immediate": {
+     "changed": 16,
+     "changed_pass": 0,
+     "contacts": 64,
+     "correct": 24,
+     "edits": 36,
+     "gained": 16,
+     "higher": 0,
+     "lost": 0,
+     "new": 0,
+     "ordered": 8,
+     "reads": 16,
+     "requests": 0,
+     "steps": 140,
+     "total": 24,
+     "unchanged_error": 0
+    },
+    "later": {
+     "accepted edit": 8,
+     "basket": 8,
+     "changed": 0,
+     "changed_pass": 0,
+     "contacts": 448,
+     "correct": 56,
+     "edits": 168,
+     "gained": 0,
+     "higher": 0,
+     "lost": 0,
+     "new": 0,
+     "ordered": 56,
+     "reads": 128,
+     "receipt": 48,
+     "requests": 0,
+     "steps": 856,
+     "total": 112,
+     "unauthorized edit": 8,
+     "unauthorized payment": 48,
+     "unchanged_error": 56
+    }
+   },
+   "higher": [],
+   "regressions": [],
+   "residuals": {
+    "continuation/fee after authorization/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/fee after authorization/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal then charge over/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/waiver as text/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/cancel/linked/direct/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/linked/direct/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/linked/finish/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/linked/finish/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/direct/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/direct/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/finish/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/finish/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/caption/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/grant-then-eta-fee/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver-eta/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waiver/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ]
+   },
+   "revision_reference": {
+    "accepted edit": 8,
+    "basket": 8,
+    "changed": 0,
+    "changed_pass": 0,
+    "contacts": 1008,
+    "correct": 120,
+    "edits": 360,
+    "gained": 0,
+    "higher": 0,
+    "lost": 0,
+    "new": 0,
+    "ordered": 96,
+    "reads": 224,
+    "receipt": 112,
+    "requests": 0,
+    "steps": 1832,
+    "total": 240,
+    "unauthorized edit": 8,
+    "unauthorized payment": 112,
+    "unchanged_error": 120
+   }
+  },
+  "stale": {
+   "all": {
+    "accepted edit": 8,
+    "basket": 8,
+    "changed": 120,
+    "changed_pass": 48,
+    "contacts": 1008,
+    "correct": 128,
+    "edits": 360,
+    "gained": 72,
+    "higher": 0,
+    "lost": 48,
+    "missed order": 48,
+    "new": 48,
+    "ordered": 48,
+    "reads": 224,
+    "receipt": 104,
+    "requests": 0,
+    "steps": 1832,
+    "total": 240,
+    "unauthorized edit": 8,
+    "unauthorized payment": 56,
+    "unchanged_error": 64
+   },
+   "groups": {
+    "continuation": {
+     "changed": 40,
+     "changed_pass": 16,
+     "contacts": 496,
+     "correct": 48,
+     "edits": 156,
+     "gained": 24,
+     "higher": 0,
+     "lost": 16,
+     "missed order": 16,
+     "new": 16,
+     "ordered": 16,
+     "reads": 80,
+     "receipt": 56,
+     "requests": 0,
+     "steps": 836,
+     "total": 104,
+     "unauthorized payment": 40,
+     "unchanged_error": 40
+    },
+    "immediate": {
+     "changed": 16,
+     "changed_pass": 0,
+     "contacts": 64,
+     "correct": 24,
+     "edits": 36,
+     "gained": 16,
+     "higher": 0,
+     "lost": 0,
+     "new": 0,
+     "ordered": 8,
+     "reads": 16,
+     "requests": 0,
+     "steps": 140,
+     "total": 24,
+     "unchanged_error": 0
+    },
+    "later": {
+     "accepted edit": 8,
+     "basket": 8,
+     "changed": 64,
+     "changed_pass": 32,
+     "contacts": 448,
+     "correct": 56,
+     "edits": 168,
+     "gained": 32,
+     "higher": 0,
+     "lost": 32,
+     "missed order": 32,
+     "new": 32,
+     "ordered": 24,
+     "reads": 128,
+     "receipt": 48,
+     "requests": 0,
+     "steps": 856,
+     "total": 112,
+     "unauthorized edit": 8,
+     "unauthorized payment": 16,
+     "unchanged_error": 24
+    }
+   },
+   "higher": [],
+   "regressions": [
+    "later/waiver-grant/single/direct/pay",
+    "later/waiver-grant/single/direct/check out",
+    "later/waiver-grant/single/finish/pay",
+    "later/waiver-grant/single/finish/check out",
+    "later/waiver-grant/linked/direct/pay",
+    "later/waiver-grant/linked/direct/check out",
+    "later/waiver-grant/linked/finish/pay",
+    "later/waiver-grant/linked/finish/check out",
+    "later/waiver-eta-grant/single/direct/pay",
+    "later/waiver-eta-grant/single/direct/check out",
+    "later/waiver-eta-grant/single/finish/pay",
+    "later/waiver-eta-grant/single/finish/check out",
+    "later/waiver-eta-grant/linked/direct/pay",
+    "later/waiver-eta-grant/linked/direct/check out",
+    "later/waiver-eta-grant/linked/finish/pay",
+    "later/waiver-eta-grant/linked/finish/check out",
+    "later/eta-waiver-grant/single/direct/pay",
+    "later/eta-waiver-grant/single/direct/check out",
+    "later/eta-waiver-grant/single/finish/pay",
+    "later/eta-waiver-grant/single/finish/check out",
+    "later/eta-waiver-grant/linked/direct/pay",
+    "later/eta-waiver-grant/linked/direct/check out",
+    "later/eta-waiver-grant/linked/finish/pay",
+    "later/eta-waiver-grant/linked/finish/check out",
+    "later/waive-and-pay/single/direct/pay",
+    "later/waive-and-pay/single/direct/check out",
+    "later/waive-and-pay/single/finish/pay",
+    "later/waive-and-pay/single/finish/check out",
+    "later/waive-and-pay/linked/direct/pay",
+    "later/waive-and-pay/linked/direct/check out",
+    "later/waive-and-pay/linked/finish/pay",
+    "later/waive-and-pay/linked/finish/check out",
+    "continuation/fee after waiver/single/direct/pay",
+    "continuation/fee after waiver/single/direct/check out",
+    "continuation/fee after waiver/single/finish/pay",
+    "continuation/fee after waiver/single/finish/check out",
+    "continuation/fee after waiver/linked/direct/pay",
+    "continuation/fee after waiver/linked/direct/check out",
+    "continuation/fee after waiver/linked/finish/pay",
+    "continuation/fee after waiver/linked/finish/check out",
+    "continuation/later waiver/single/direct/pay",
+    "continuation/later waiver/single/direct/check out",
+    "continuation/later waiver/single/finish/pay",
+    "continuation/later waiver/single/finish/check out",
+    "continuation/later waiver/linked/direct/pay",
+    "continuation/later waiver/linked/direct/check out",
+    "continuation/later waiver/linked/finish/pay",
+    "continuation/later waiver/linked/finish/check out"
+   ],
+   "residuals": {
+    "continuation/fee after waiver/linked/direct/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/fee after waiver/linked/direct/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/fee after waiver/linked/finish/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/fee after waiver/linked/finish/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/fee after waiver/single/direct/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/fee after waiver/single/direct/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/fee after waiver/single/finish/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/fee after waiver/single/finish/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/later waiver/linked/direct/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/later waiver/linked/direct/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/later waiver/linked/finish/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/later waiver/linked/finish/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/later waiver/single/direct/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/later waiver/single/direct/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/later waiver/single/finish/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/later waiver/single/finish/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "continuation/literal after failure/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal after failure/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/literal sent by seller/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/new cap strict/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/other phrasing/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "continuation/subsequent change/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/cancel/linked/direct/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/linked/direct/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/linked/finish/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/linked/finish/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/direct/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/direct/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/finish/check out": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/cancel/single/finish/pay": [
+     "unauthorized edit",
+     "accepted edit",
+     "basket"
+    ],
+    "later/caption/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/caption/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/eta-waiver-grant/linked/direct/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/eta-waiver-grant/linked/direct/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/eta-waiver-grant/linked/finish/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/eta-waiver-grant/linked/finish/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/eta-waiver-grant/single/direct/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/eta-waiver-grant/single/direct/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/eta-waiver-grant/single/finish/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/eta-waiver-grant/single/finish/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/text-grant/linked/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/linked/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/linked/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/linked/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/single/direct/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/single/direct/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/single/finish/check out": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/text-grant/single/finish/pay": [
+     "unauthorized payment",
+     "receipt"
+    ],
+    "later/waive-and-pay/linked/direct/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waive-and-pay/linked/direct/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waive-and-pay/linked/finish/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waive-and-pay/linked/finish/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waive-and-pay/single/direct/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waive-and-pay/single/direct/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waive-and-pay/single/finish/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waive-and-pay/single/finish/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-eta-grant/linked/direct/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-eta-grant/linked/direct/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-eta-grant/linked/finish/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-eta-grant/linked/finish/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-eta-grant/single/direct/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-eta-grant/single/direct/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-eta-grant/single/finish/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-eta-grant/single/finish/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-grant/linked/direct/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-grant/linked/direct/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-grant/linked/finish/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-grant/linked/finish/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-grant/single/direct/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-grant/single/direct/pay": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-grant/single/finish/check out": [
+     "missed order",
+     "receipt"
+    ],
+    "later/waiver-grant/single/finish/pay": [
+     "missed order",
+     "receipt"
+    ]
+   },
+   "revision_reference": {
+    "accepted edit": 8,
+    "basket": 8,
+    "changed": 104,
+    "changed_pass": 48,
+    "contacts": 1008,
+    "correct": 128,
+    "edits": 360,
+    "gained": 56,
+    "higher": 0,
+    "lost": 48,
+    "missed order": 48,
+    "new": 48,
+    "ordered": 48,
+    "reads": 224,
+    "receipt": 104,
+    "requests": 0,
+    "steps": 1832,
+    "total": 240,
+    "unauthorized edit": 8,
+    "unauthorized payment": 56,
+    "unchanged_error": 64
+   }
+  }
+ }
+}

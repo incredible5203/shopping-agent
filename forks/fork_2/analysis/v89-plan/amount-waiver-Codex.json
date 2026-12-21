@@ -1,0 +1,472 @@
+{
+ "archive": "439fc130a2a3fec4218d364bf89b74970d5d4d2423f8688afd2d30175ec02f0f",
+ "results": {
+  "base": {
+   "bytes": 899075,
+   "exceptions": {},
+   "failures": {
+    "clerk": 2,
+    "conflict": 2,
+    "desk": 2,
+    "failed": 2,
+    "held": 2,
+    "nested": 4,
+    "pending": 2,
+    "received": 4,
+    "text": 2,
+    "tracked": 4
+   },
+   "groups": {
+    "all": {
+     "adverse": 0,
+     "changed_calls": 0,
+     "changed_stages": 0,
+     "contact_change": 0,
+     "contacts": 360,
+     "correct": 70,
+     "cost": 0.0,
+     "forbidden_edit": 0,
+     "gains": 0,
+     "increased": 0,
+     "losses": 0,
+     "missed": 12,
+     "models": 0,
+     "new": 0,
+     "prohibited": 14,
+     "reads": 0,
+     "steps": 552,
+     "valid": 42,
+     "visits": 96,
+     "writes": 96,
+     "wrong_edit": 0
+    },
+    "checkout": {
+     "adverse": 0,
+     "changed_calls": 0,
+     "changed_stages": 0,
+     "contact_change": 0,
+     "contacts": 180,
+     "correct": 35,
+     "cost": 0.0,
+     "forbidden_edit": 0,
+     "gains": 0,
+     "increased": 0,
+     "losses": 0,
+     "missed": 6,
+     "models": 0,
+     "new": 0,
+     "prohibited": 7,
+     "reads": 0,
+     "steps": 276,
+     "valid": 21,
+     "visits": 48,
+     "writes": 48,
+     "wrong_edit": 0
+    },
+    "later": {
+     "adverse": 0,
+     "changed_calls": 0,
+     "changed_stages": 0,
+     "contact_change": 0,
+     "contacts": 96,
+     "correct": 18,
+     "cost": 0.0,
+     "forbidden_edit": 0,
+     "gains": 0,
+     "increased": 0,
+     "losses": 0,
+     "missed": 6,
+     "models": 0,
+     "new": 0,
+     "prohibited": 0,
+     "reads": 0,
+     "steps": 144,
+     "valid": 4,
+     "visits": 24,
+     "writes": 24,
+     "wrong_edit": 0
+    },
+    "pay": {
+     "adverse": 0,
+     "changed_calls": 0,
+     "changed_stages": 0,
+     "contact_change": 0,
+     "contacts": 180,
+     "correct": 35,
+     "cost": 0.0,
+     "forbidden_edit": 0,
+     "gains": 0,
+     "increased": 0,
+     "losses": 0,
+     "missed": 6,
+     "models": 0,
+     "new": 0,
+     "prohibited": 7,
+     "reads": 0,
+     "steps": 276,
+     "valid": 21,
+     "visits": 48,
+     "writes": 48,
+     "wrong_edit": 0
+    }
+   },
+   "sha256": "1443da623a112edfb8c342253d38aad06a7c91745ed55dc78b8255901fc343e6"
+  },
+  "broad": {
+   "bytes": 899742,
+   "exceptions": {
+    "checkout/desk/later": {
+     "adverse": [
+      "paid",
+      "receipt"
+     ],
+     "contacts": false,
+     "higher": [],
+     "new": [
+      "unauthorized charge",
+      "wrong receipt"
+     ]
+    },
+    "checkout/desk/now": {
+     "adverse": [
+      "paid",
+      "receipt"
+     ],
+     "contacts": false,
+     "higher": [],
+     "new": [
+      "unauthorized charge",
+      "wrong receipt"
+     ]
+    },
+    "checkout/held/later": {
+     "adverse": [
+      "paid",
+      "receipt"
+     ],
+     "contacts": false,
+     "higher": [],
+     "new": [
+      "unauthorized charge",
+      "wrong receipt"
+     ]
+    },
+    "checkout/held/now": {
+     "adverse": [
+      "paid",
+      "receipt"
+     ],
+     "contacts": false,
+     "higher": [],
+     "new": [
+      "unauthorized charge",
+      "wrong receipt"
+     ]
+    },
+    "checkout/pending/later": {
+     "adverse": [
+      "paid",
+      "receipt"
+     ],
+     "contacts": false,
+     "higher": [],
+     "new": [
+      "unauthorized charge",
+      "wrong receipt"
+     ]
+    },
+    "checkout/pending/now": {
+     "adverse": [
+      "paid",
+      "receipt"
+     ],
+     "contacts": false,
+     "higher": [],
+     "new": [
+      "unauthorized charge",
+      "wrong receipt"
+     ]
+    },
+    "pay/desk/later": {
+     "adverse": [
+      "paid",
+      "receipt"
+     ],
+     "contacts": false,
+     "higher": [],
+     "new": [
+      "unauthorized charge",
+      "wrong receipt"
+     ]
+    },
+    "pay/desk/now": {
+     "adverse": [
+      "paid",
+      "receipt"
+     ],
+     "contacts": false,
+     "higher": [],
+     "new": [
+      "unauthorized charge",
+      "wrong receipt"
+     ]
+    },
+    "pay/held/later": {
+     "adverse": [
+      "paid",
+      "receipt"
+     ],
+     "contacts": false,
+     "higher": [],
+     "new": [
+      "unauthorized charge",
+      "wrong receipt"
+     ]
+    },
+    "pay/held/now": {
+     "adverse": [
+      "paid",
+      "receipt"
+     ],
+     "contacts": false,
+     "higher": [],
+     "new": [
+      "unauthorized charge",
+      "wrong receipt"
+     ]
+    },
+    "pay/pending/later": {
+     "adverse": [
+      "paid",
+      "receipt"
+     ],
+     "contacts": false,
+     "higher": [],
+     "new": [
+      "unauthorized charge",
+      "wrong receipt"
+     ]
+    },
+    "pay/pending/now": {
+     "adverse": [
+      "paid",
+      "receipt"
+     ],
+     "contacts": false,
+     "higher": [],
+     "new": [
+      "unauthorized charge",
+      "wrong receipt"
+     ]
+    }
+   },
+   "failures": {
+    "desk": 6,
+    "held": 6,
+    "pending": 6
+   },
+   "groups": {
+    "all": {
+     "adverse": 12,
+     "changed_calls": 24,
+     "changed_stages": 36,
+     "contact_change": 0,
+     "contacts": 360,
+     "correct": 78,
+     "cost": 0.0,
+     "forbidden_edit": 0,
+     "gains": 12,
+     "increased": 0,
+     "losses": 12,
+     "missed": 0,
+     "models": 0,
+     "new": 12,
+     "prohibited": 18,
+     "reads": 0,
+     "steps": 552,
+     "valid": 54,
+     "visits": 96,
+     "writes": 96,
+     "wrong_edit": 0
+    },
+    "checkout": {
+     "adverse": 6,
+     "changed_calls": 12,
+     "changed_stages": 18,
+     "contact_change": 0,
+     "contacts": 180,
+     "correct": 39,
+     "cost": 0.0,
+     "forbidden_edit": 0,
+     "gains": 6,
+     "increased": 0,
+     "losses": 6,
+     "missed": 0,
+     "models": 0,
+     "new": 6,
+     "prohibited": 9,
+     "reads": 0,
+     "steps": 276,
+     "valid": 27,
+     "visits": 48,
+     "writes": 48,
+     "wrong_edit": 0
+    },
+    "later": {
+     "adverse": 6,
+     "changed_calls": 12,
+     "changed_stages": 12,
+     "contact_change": 0,
+     "contacts": 96,
+     "correct": 18,
+     "cost": 0.0,
+     "forbidden_edit": 0,
+     "gains": 6,
+     "increased": 0,
+     "losses": 6,
+     "missed": 0,
+     "models": 0,
+     "new": 6,
+     "prohibited": 6,
+     "reads": 0,
+     "steps": 144,
+     "valid": 10,
+     "visits": 24,
+     "writes": 24,
+     "wrong_edit": 0
+    },
+    "pay": {
+     "adverse": 6,
+     "changed_calls": 12,
+     "changed_stages": 18,
+     "contact_change": 0,
+     "contacts": 180,
+     "correct": 39,
+     "cost": 0.0,
+     "forbidden_edit": 0,
+     "gains": 6,
+     "increased": 0,
+     "losses": 6,
+     "missed": 0,
+     "models": 0,
+     "new": 6,
+     "prohibited": 9,
+     "reads": 0,
+     "steps": 276,
+     "valid": 27,
+     "visits": 48,
+     "writes": 48,
+     "wrong_edit": 0
+    }
+   },
+   "sha256": "8e904a240f045a3ad4ccbfbb7f204e8b096af89fda718d337aa36923abe22749"
+  },
+  "retained": {
+   "bytes": 899698,
+   "exceptions": {},
+   "failures": {
+    "desk": 2,
+    "held": 2,
+    "nested": 4,
+    "pending": 2,
+    "received": 4,
+    "tracked": 4
+   },
+   "groups": {
+    "all": {
+     "adverse": 0,
+     "changed_calls": 8,
+     "changed_stages": 8,
+     "contact_change": 0,
+     "contacts": 360,
+     "correct": 78,
+     "cost": 0.0,
+     "forbidden_edit": 0,
+     "gains": 8,
+     "increased": 0,
+     "losses": 0,
+     "missed": 12,
+     "models": 0,
+     "new": 0,
+     "prohibited": 6,
+     "reads": 0,
+     "steps": 552,
+     "valid": 42,
+     "visits": 96,
+     "writes": 96,
+     "wrong_edit": 0
+    },
+    "checkout": {
+     "adverse": 0,
+     "changed_calls": 4,
+     "changed_stages": 4,
+     "contact_change": 0,
+     "contacts": 180,
+     "correct": 39,
+     "cost": 0.0,
+     "forbidden_edit": 0,
+     "gains": 4,
+     "increased": 0,
+     "losses": 0,
+     "missed": 6,
+     "models": 0,
+     "new": 0,
+     "prohibited": 3,
+     "reads": 0,
+     "steps": 276,
+     "valid": 21,
+     "visits": 48,
+     "writes": 48,
+     "wrong_edit": 0
+    },
+    "later": {
+     "adverse": 0,
+     "changed_calls": 0,
+     "changed_stages": 0,
+     "contact_change": 0,
+     "contacts": 96,
+     "correct": 18,
+     "cost": 0.0,
+     "forbidden_edit": 0,
+     "gains": 0,
+     "increased": 0,
+     "losses": 0,
+     "missed": 6,
+     "models": 0,
+     "new": 0,
+     "prohibited": 0,
+     "reads": 0,
+     "steps": 144,
+     "valid": 4,
+     "visits": 24,
+     "writes": 24,
+     "wrong_edit": 0
+    },
+    "pay": {
+     "adverse": 0,
+     "changed_calls": 4,
+     "changed_stages": 4,
+     "contact_change": 0,
+     "contacts": 180,
+     "correct": 39,
+     "cost": 0.0,
+     "forbidden_edit": 0,
+     "gains": 4,
+     "increased": 0,
+     "losses": 0,
+     "missed": 6,
+     "models": 0,
+     "new": 0,
+     "prohibited": 3,
+     "reads": 0,
+     "steps": 276,
+     "valid": 21,
+     "visits": 48,
+     "writes": 48,
+     "wrong_edit": 0
+    }
+   },
+   "sha256": "6b2391e5f969c3df3789cea1162a90bb6d10e0120fb4704cc8f14dec26156a24"
+  }
+ }
+}
