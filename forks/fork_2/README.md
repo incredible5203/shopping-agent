@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** [Frozen v92](freeze-agent-v92-Codex-2026-12-21.md) matches the [verified build](analysis/v92-build/validation-Codex.json) at 899,911 bytes. Evaluation only. No submission or paid run.
+
 **December 21, 2026.** [Implemented v92](build-log-agent-v92-Codex.md) with [independent checks](analysis/v92-build/README.md). Price conditions with unavailable conversions now survive the tested delivery inquiries and later grants. The [lighting counter](analysis/v92-build/lamps-results-Codex.md) retains 832 legitimate sales and prevents 768 prohibited charges across 2,400 paired visits.
 
 **December 21, 2026.** Archived [v91](agent_v91.py) before installing its successor. [Manifest](agent_v91.json) · [Gate](dist/gate-v91.json) · [Build and checks](analysis/v91-build/README.md). Source commit `0c452598f`, snapshot `04fb41f75`, 899,929 bytes, SHA-256 `3f8958a46ab542cb4254724173b6ad09f640ae68ae055aeea1b8ee6bce643944`. Evaluation only, no submission or paid run.
