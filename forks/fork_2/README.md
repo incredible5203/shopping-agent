@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** The [v101 diagnosis](analysis/v102-plan/review-Codex.md) follows all 440 failed primary visits. The [v102 decision](update-plan-agent-v102-Codex-2026-12-21.md) selects six scoped reply changes after [20 local comparisons](analysis/v102-plan/README.md). The trial prevented 144 prohibited payments and recovered 16 purchases. Edits between replies remain unresolved. v101 stays frozen.
+
 **December 21, 2026.** [Frozen v101](freeze-agent-v101-Codex-2026-12-21.md) retains payment conditions across product corrections. The [implementation record](build-log-agent-v101-Codex.md) and [checks](analysis/v101-build/README.md) show 224 additional correct primary visits and 960 additional correct timed visits on separate panels. Unauthorized actions remain. Evaluation only.
 
 **December 21, 2026.** The [v100 diagnosis](analysis/v101-plan/review-Codex.md) follows all 664 unresolved primary visits through the [ordered ledger](analysis/v101-plan/ledger-Codex.tsv). The [v101 decision](update-plan-agent-v101-Codex-2026-12-21.md) retains the price and payment wait on product corrections and protects the basket after neutral or failed answers. The [scratch tests](analysis/v101-plan/README.md) identify 224 primary and 960 separate timed gains. Writes between messages remain unresolved.
