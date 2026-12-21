@@ -9435,7 +9435,7 @@ class CartGate:
     amounts+=[(v,k) for k,v in re.findall(r'([$€£])\s*'+amount,text)]
     amounts+=[(v,'') for v in re.findall(r'\btotal(?: is| of|:)?\s*'+amount,text,re.I)]
     amounts+=re.findall(r'\b(?:at|total|quoted)\s+'+amount+r'\s+([a-z]{3})(?=[.?!,]|$)',text)
-    if ask and len(self.items)==1 and (not self.money or type(self.money)is str and self.currency_ok(self.money)) and(q:=self.unit_question(text.replace(' now?','?'),self.items[0]))and q[2]in('sgd','hkd'):amounts.append(q.groups())
+    if ask and len(self.items)==1 and (not self.money or type(self.money)is str and self.currency_ok(self.money)) and(q:=self.unit_question(re.sub(r',(?=\d\d \w{3}\?$)','.',re.sub(r' ((?i:sgd|hkd)) (\d{1,9}(?:[.,]\d{1,2})?)\?$',r' \2 \1?',text.replace(' now?','?'))),self.items[0]))and q[2]in('sgd','hkd'):amounts.append(q.groups())
     if notice and not amounts:
       return False
     if any(total is None or abs(float(v)-total)>1e-6 or not self.currency_ok(k) for v,k in amounts):
@@ -12250,9 +12250,8 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
       marks.add(mark)
       actions.append({'name':tool,'args':more})
     return actions
-  def cart_moves(self,cart:str,args:Row)->Flags:
-    spec=_fields(self.schemas,cart)
-    off=self.edit_kind(cart,args)=='remove'
+  def cart_moves(self,cart:str,args:Row,note=False)->Flags:
+    off=not note and self.edit_kind(cart,args)=='remove'
     out:Flags=[]
     def walk(node:Any,off:bool)->None:
       if isinstance(node,dict):
@@ -12262,10 +12261,10 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
           if isinstance(value,str) and value.strip() in self.rows:
             out.append((value.strip(),here))
           elif isinstance(value,(dict,list)):
-            walk(value,here)
+            walk(value,here and not note)
       elif isinstance(node,list):
         for value in node:
-          if isinstance(value,str) and value.strip() in self.rows:
+          if not note and isinstance(value,str) and value.strip() in self.rows:
             out.append((value.strip(),off))
           else:
             walk(value,off)
@@ -15814,20 +15813,7 @@ class HrAddCheck:
       note=''
     return text+note
   def hr_add_note(self,args):
-    added=[]
-    def walk(node):
-      if isinstance(node,dict):
-        counts=[_count(v) for v in node.values() if not isinstance(v,(str,dict,list))]
-        off=any(c is not None and c<=0 for c in counts)
-        for value in node.values():
-          if isinstance(value,str) and value.strip() in self.rows and not off:
-            added.append(value.strip())
-          elif isinstance(value,(dict,list)):
-            walk(value)
-      elif isinstance(node,list):
-        for value in node:
-          walk(value)
-    walk(args)
+    added=[i for i,off in self.cart_moves(self.cart_tool,args,True)if not off]
     seen=self.__dict__.setdefault('hr_add_seen',set())
     notes=[]
     for ident in dict.fromkeys(added):
