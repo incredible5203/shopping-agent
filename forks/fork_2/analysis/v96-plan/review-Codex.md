@@ -6,6 +6,8 @@
 
 The [v95 physical record](../v95-build/validation-Codex.json) contains 1,916 incorrect visits in 34,640. The 1,636 prohibited payments, 464 prohibited cart changes and 144 missed purchases are overlapping flags. A bad edit can precede a charge in the same visit. A correct refusal can still waste a step or claim no product fits. Every comparison below uses the same shopper and the same store for both programs. The [22-panel input definitions](../v95-plan/contracts-Codex.py), [v94 control and trial records](../v95-plan/decision-Codex.json) and [v95 corrections](../v95-build/deltas-Codex.json) identify each row. Group names refer to local tests. No race score can be inferred.
 
+[Follow-up on overlapping failures](overlap-Codex.md) identifies 368 visits with a forbidden edit followed by payment and 96 with the edit alone. Another eight paid the wrong replacement after a permitted write failed. The first actionable discrepancy is at the edit decision in all three groups. The authority histories, forced vetoes and loss of 26 legitimate purchases under a permanent pause set separate acceptance tests for each repair.
+
 | Failed v95 panel | Correct / total | Prohibited payment | Prohibited edit | Missed sale | First discriminating evidence to investigate |
 |---|---:|---:|---:|---:|---|
 | between | 2,576 / 2,688 | 112 | 0 | 0 | Delivery predicate after a verified edit |

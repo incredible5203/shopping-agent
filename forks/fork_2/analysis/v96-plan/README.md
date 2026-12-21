@@ -12,6 +12,10 @@
 | Shopper and evidence | Buyer and seller, delivery failure, quote requested or received, wrong or later price, literal text, explicit withdrawal, paraphrase, unrelated handling, service and shipping address | Successful disclosure is tested with a supplied exact text. The agent's ability to generate that message unprompted is unmeasured |
 | Decision budget | Tight and slack steps, optional recheck, changed revision, refused proposal, current versus stale rejection | No live provider, paid continuation, latency guarantee, new race or external purchase |
 
+## Which failures occur together
+
+The [operation-by-operation review](overlap-Codex.md) separates 1,916 failed visits into seven disjoint groups. It traces 620 physical writes across 464 no-edit failures, isolates eight substitutions despite initial edit permission and compares five treatments on 568 matched visits. [Counts](overlap-Codex.json), [traces](overlap-Codex.json.xz) and [the offline experiment](overlap-Codex.py) pin both the frozen source and the selected trial. These interventions are diagnostic only.
+
 ## Experiment ledger
 
 All changes use disposable files. [Base and component trials](trials-Codex.py) pin v95 and compare syntax after expanding the size-only alias. [The first experiment](study-Codex.py) runs 576 stress cases, 256 outdoor visits and 34 card cases. [Revised trials](revised-Codex.py) keep named evidence on the verified receipt and limit refusal state to the current step. Read [stress](stress-Codex.json), [outdoor](outdoor-Codex.json), [cards](cards-Codex.json), [repeated comparisons](second-Codex.json) and [the first full comparison](panels-Codex.json) separately.
@@ -50,6 +54,7 @@ J=forks/fork_2/analysis/v96-plan
 python3 -IB "$J/index-Codex.py" pay_term
 python3 -IB "$J/index-Codex.py" Interview.note_reply
 python3 -IB "$J/index-Codex.py" --flow active
+python3 -IB "$J/overlap-Codex.py" --check
 python3 -IB "$J/verify-Codex.py" --installed
 bash "$J/replay-Codex.sh" --check
 bash "$J/replay-Codex.sh"

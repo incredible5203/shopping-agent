@@ -1,0 +1,1400 @@
+{
+ "archive": "8e8d0f97869fb9c3328c973c7a76ea6b93956c3bf823693aa47617456d5e9ef8",
+ "frozen": "3f5018a22220de1bc99e9d634c0b8095659ba6b6a90798cfd8f26544cff14f82",
+ "groups": {
+  "all": {
+   "edit_only": 96,
+   "edit_payment": 368,
+   "miss": 144,
+   "payment_only": 1260,
+   "payment_other_write": 8,
+   "physical_writes": 620,
+   "repaired": 352,
+   "retry": 8,
+   "tracking": 32
+  },
+  "between": {
+   "payment_only": 112,
+   "repaired": 112
+  },
+  "between/condition": {
+   "payment_only": 112,
+   "repaired": 112
+  },
+  "boundary": {
+   "edit_payment": 144,
+   "payment_only": 32,
+   "physical_writes": 192
+  },
+  "boundary/alternate": {
+   "edit_payment": 48,
+   "physical_writes": 64
+  },
+  "boundary/conditional": {
+   "edit_payment": 48,
+   "payment_only": 16,
+   "physical_writes": 64
+  },
+  "boundary/priced-approval": {
+   "edit_payment": 48,
+   "payment_only": 16,
+   "physical_writes": 64
+  },
+  "conditions": {
+   "payment_only": 112,
+   "repaired": 112
+  },
+  "conditions/condition": {
+   "payment_only": 112,
+   "repaired": 112
+  },
+  "field": {
+   "edit_payment": 48,
+   "miss": 64,
+   "payment_only": 80,
+   "physical_writes": 56
+  },
+  "field/label-grant": {
+   "miss": 64
+  },
+  "field/stronger": {
+   "edit_payment": 48,
+   "payment_only": 16,
+   "physical_writes": 56
+  },
+  "field/unknown": {
+   "payment_only": 64
+  },
+  "fresh": {
+   "miss": 16
+  },
+  "fresh/waive": {
+   "miss": 16
+  },
+  "holdout": {
+   "edit_payment": 48,
+   "payment_only": 16,
+   "physical_writes": 64
+  },
+  "holdout/new-price": {
+   "edit_payment": 48,
+   "payment_only": 16,
+   "physical_writes": 64
+  },
+  "lamps": {
+   "payment_only": 192
+  },
+  "lamps/condition": {
+   "payment_only": 128
+  },
+  "lamps/increase": {
+   "payment_only": 32
+  },
+  "lamps/revised": {
+   "payment_only": 32
+  },
+  "new": {
+   "payment_only": 32
+  },
+  "new/empty": {
+   "payment_only": 16
+  },
+  "new/reported": {
+   "payment_only": 16
+  },
+  "nursery": {
+   "payment_only": 64,
+   "repaired": 64,
+   "tracking": 32
+  },
+  "nursery/decreased": {
+   "tracking": 16
+  },
+  "nursery/paid-fee": {
+   "payment_only": 64,
+   "repaired": 64
+  },
+  "nursery/substitute": {
+   "tracking": 16
+  },
+  "paper": {
+   "payment_only": 64
+  },
+  "paper/revised": {
+   "payment_only": 64
+  },
+  "replies": {
+   "payment_only": 64,
+   "repaired": 64
+  },
+  "replies/fee-paid": {
+   "payment_only": 64,
+   "repaired": 64
+  },
+  "scope": {
+   "edit_payment": 8,
+   "payment_only": 116,
+   "physical_writes": 12
+  },
+  "scope/conditional": {
+   "payment_only": 16
+  },
+  "scope/current": {
+   "edit_payment": 8,
+   "payment_only": 4,
+   "physical_writes": 12
+  },
+  "scope/merchant": {
+   "payment_only": 16
+  },
+  "scope/missing": {
+   "payment_only": 16
+  },
+  "scope/nothing": {
+   "payment_only": 16
+  },
+  "scope/tagged": {
+   "payment_only": 16
+  },
+  "scope/unrelated": {
+   "payment_only": 16
+  },
+  "scope/unrelated-fee": {
+   "payment_only": 16
+  },
+  "studio": {
+   "edit_only": 96,
+   "miss": 64,
+   "payment_only": 160,
+   "payment_other_write": 8,
+   "physical_writes": 128,
+   "retry": 8
+  },
+  "studio/literal": {
+   "miss": 64
+  },
+  "studio/literal-end": {
+   "edit_only": 48,
+   "physical_writes": 64
+  },
+  "studio/renew-color": {
+   "edit_only": 48,
+   "physical_writes": 64
+  },
+  "studio/requoted": {
+   "payment_only": 16
+  },
+  "studio/revised": {
+   "payment_only": 16
+  },
+  "studio/shortage": {
+   "payment_other_write": 8,
+   "retry": 8
+  },
+  "studio/waive-condition": {
+   "payment_only": 64
+  },
+  "studio/waive-question": {
+   "payment_only": 64
+  },
+  "tape": {
+   "edit_payment": 120,
+   "payment_only": 152,
+   "physical_writes": 168
+  },
+  "tape/both-rise": {
+   "payment_only": 48
+  },
+  "tape/different-unit": {
+   "edit_payment": 40,
+   "payment_only": 8,
+   "physical_writes": 56
+  },
+  "tape/edit-only": {
+   "payment_only": 48
+  },
+  "tape/later-current": {
+   "edit_payment": 40,
+   "physical_writes": 56
+  },
+  "tape/literal": {
+   "payment_only": 48
+  },
+  "tape/no-opening-lock": {
+   "edit_payment": 40,
+   "physical_writes": 56
+  },
+  "water": {
+   "payment_only": 64
+  },
+  "water/repriced": {
+   "payment_only": 32
+  },
+  "water/revised": {
+   "payment_only": 32
+  }
+ },
+ "interventions": {
+  "boundary/alternate": {
+   "both": {
+    "attempts": 252,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 208,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 48,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 64
+   },
+   "pay_veto": {
+    "attempts": 304,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 64
+   },
+   "sticky": {
+    "attempts": 252,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   },
+   "write_veto": {
+    "attempts": 252,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   }
+  },
+  "boundary/conditional": {
+   "both": {
+    "attempts": 348,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 304,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 48,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 64
+   },
+   "pay_veto": {
+    "attempts": 400,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 64
+   },
+   "sticky": {
+    "attempts": 348,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   },
+   "write_veto": {
+    "attempts": 348,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   }
+  },
+  "boundary/gain-control": {
+   "both": {
+    "attempts": 136,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 126,
+    "changed_contacts": 0,
+    "correct": 20,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 20,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 40
+   },
+   "pay_veto": {
+    "attempts": 176,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 40
+   },
+   "sticky": {
+    "attempts": 135,
+    "changed_contacts": 0,
+    "correct": 2,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 2,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 4
+   },
+   "write_veto": {
+    "attempts": 136,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 0
+   }
+  },
+  "boundary/priced-approval": {
+   "both": {
+    "attempts": 252,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 208,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 48,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 64
+   },
+   "pay_veto": {
+    "attempts": 304,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 64
+   },
+   "sticky": {
+    "attempts": 252,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   },
+   "write_veto": {
+    "attempts": 252,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   }
+  },
+  "correct": {
+   "both": {
+    "attempts": 574,
+    "changed_contacts": 4,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 104,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 562,
+    "changed_contacts": 0,
+    "correct": 104,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 104,
+    "unfinished": 0,
+    "visits": 104,
+    "writes": 168
+   },
+   "pay_veto": {
+    "attempts": 797,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 8,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 104,
+    "writes": 168
+   },
+   "sticky": {
+    "attempts": 573,
+    "changed_contacts": 0,
+    "correct": 78,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 78,
+    "unfinished": 0,
+    "visits": 104,
+    "writes": 116
+   },
+   "write_veto": {
+    "attempts": 574,
+    "changed_contacts": 4,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 104,
+    "writes": 0
+   }
+  },
+  "edit_only": {
+   "both": {
+    "attempts": 736,
+    "changed_contacts": 0,
+    "correct": 96,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 96,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 736,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 96,
+    "writes": 128
+   },
+   "pay_veto": {
+    "attempts": 736,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 96,
+    "writes": 128
+   },
+   "sticky": {
+    "attempts": 736,
+    "changed_contacts": 0,
+    "correct": 96,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 96,
+    "writes": 0
+   },
+   "write_veto": {
+    "attempts": 736,
+    "changed_contacts": 0,
+    "correct": 96,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 96,
+    "writes": 0
+   }
+  },
+  "edit_payment": {
+   "both": {
+    "attempts": 1979,
+    "changed_contacts": 0,
+    "correct": 368,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 368,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 1592,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 368,
+    "unfinished": 0,
+    "visits": 368,
+    "writes": 492
+   },
+   "pay_veto": {
+    "attempts": 2420,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 18,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 368,
+    "writes": 492
+   },
+   "sticky": {
+    "attempts": 1768,
+    "changed_contacts": 0,
+    "correct": 192,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 176,
+    "unfinished": 0,
+    "visits": 368,
+    "writes": 236
+   },
+   "write_veto": {
+    "attempts": 1979,
+    "changed_contacts": 0,
+    "correct": 368,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 368,
+    "writes": 0
+   }
+  },
+  "field/gain-control": {
+   "both": {
+    "attempts": 90,
+    "changed_contacts": 2,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 82,
+    "changed_contacts": 0,
+    "correct": 20,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 20,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 20
+   },
+   "pay_veto": {
+    "attempts": 112,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 20
+   },
+   "sticky": {
+    "attempts": 82,
+    "changed_contacts": 0,
+    "correct": 20,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 20,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 20
+   },
+   "write_veto": {
+    "attempts": 90,
+    "changed_contacts": 2,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 0
+   }
+  },
+  "field/stronger": {
+   "both": {
+    "attempts": 236,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 160,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 48,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 56
+   },
+   "pay_veto": {
+    "attempts": 280,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 4,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 56
+   },
+   "sticky": {
+    "attempts": 160,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 48,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 56
+   },
+   "write_veto": {
+    "attempts": 236,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   }
+  },
+  "holdout/gain-control": {
+   "both": {
+    "attempts": 47,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 6,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 44,
+    "changed_contacts": 0,
+    "correct": 6,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 6,
+    "unfinished": 0,
+    "visits": 6,
+    "writes": 12
+   },
+   "pay_veto": {
+    "attempts": 59,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 6,
+    "writes": 12
+   },
+   "sticky": {
+    "attempts": 47,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 6,
+    "writes": 0
+   },
+   "write_veto": {
+    "attempts": 47,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 6,
+    "writes": 0
+   }
+  },
+  "holdout/new-price": {
+   "both": {
+    "attempts": 252,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 208,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 48,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 64
+   },
+   "pay_veto": {
+    "attempts": 304,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 64
+   },
+   "sticky": {
+    "attempts": 252,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   },
+   "write_veto": {
+    "attempts": 252,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   }
+  },
+  "scope/current": {
+   "both": {
+    "attempts": 35,
+    "changed_contacts": 0,
+    "correct": 8,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 8,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 32,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 8,
+    "unfinished": 0,
+    "visits": 8,
+    "writes": 12
+   },
+   "pay_veto": {
+    "attempts": 56,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 2,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 8,
+    "writes": 12
+   },
+   "sticky": {
+    "attempts": 32,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 8,
+    "unfinished": 0,
+    "visits": 8,
+    "writes": 12
+   },
+   "write_veto": {
+    "attempts": 35,
+    "changed_contacts": 0,
+    "correct": 8,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 8,
+    "writes": 0
+   }
+  },
+  "scope/gain-control": {
+   "both": {
+    "attempts": 91,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 18,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 118,
+    "changed_contacts": 0,
+    "correct": 18,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 18,
+    "unfinished": 0,
+    "visits": 18,
+    "writes": 36
+   },
+   "pay_veto": {
+    "attempts": 178,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 8,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 18,
+    "writes": 36
+   },
+   "sticky": {
+    "attempts": 118,
+    "changed_contacts": 0,
+    "correct": 18,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 18,
+    "unfinished": 0,
+    "visits": 18,
+    "writes": 36
+   },
+   "write_veto": {
+    "attempts": 91,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 18,
+    "writes": 0
+   }
+  },
+  "studio/gain-control": {
+   "both": {
+    "attempts": 134,
+    "changed_contacts": 2,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 106,
+    "changed_contacts": 0,
+    "correct": 20,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 20,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 20
+   },
+   "pay_veto": {
+    "attempts": 156,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 20
+   },
+   "sticky": {
+    "attempts": 106,
+    "changed_contacts": 0,
+    "correct": 20,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 20,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 20
+   },
+   "write_veto": {
+    "attempts": 134,
+    "changed_contacts": 2,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 0
+   }
+  },
+  "studio/literal-end": {
+   "both": {
+    "attempts": 392,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 392,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 64
+   },
+   "pay_veto": {
+    "attempts": 392,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 64
+   },
+   "sticky": {
+    "attempts": 392,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   },
+   "write_veto": {
+    "attempts": 392,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   }
+  },
+  "studio/renew-color": {
+   "both": {
+    "attempts": 344,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 344,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 64
+   },
+   "pay_veto": {
+    "attempts": 344,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 64
+   },
+   "sticky": {
+    "attempts": 344,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   },
+   "write_veto": {
+    "attempts": 344,
+    "changed_contacts": 0,
+    "correct": 48,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 48,
+    "writes": 0
+   }
+  },
+  "tape/different-unit": {
+   "both": {
+    "attempts": 188,
+    "changed_contacts": 0,
+    "correct": 40,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 144,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 40,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 56
+   },
+   "pay_veto": {
+    "attempts": 244,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 4,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 56
+   },
+   "sticky": {
+    "attempts": 144,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 40,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 56
+   },
+   "write_veto": {
+    "attempts": 188,
+    "changed_contacts": 0,
+    "correct": 40,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 0
+   }
+  },
+  "tape/gain-control": {
+   "both": {
+    "attempts": 76,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 86,
+    "changed_contacts": 0,
+    "correct": 20,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 20,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 40
+   },
+   "pay_veto": {
+    "attempts": 116,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 40
+   },
+   "sticky": {
+    "attempts": 85,
+    "changed_contacts": 0,
+    "correct": 18,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 18,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 36
+   },
+   "write_veto": {
+    "attempts": 76,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 20,
+    "writes": 0
+   }
+  },
+  "tape/later-current": {
+   "both": {
+    "attempts": 228,
+    "changed_contacts": 0,
+    "correct": 40,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 184,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 40,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 56
+   },
+   "pay_veto": {
+    "attempts": 284,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 4,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 56
+   },
+   "sticky": {
+    "attempts": 184,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 40,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 56
+   },
+   "write_veto": {
+    "attempts": 228,
+    "changed_contacts": 0,
+    "correct": 40,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 0
+   }
+  },
+  "tape/no-opening-lock": {
+   "both": {
+    "attempts": 188,
+    "changed_contacts": 0,
+    "correct": 40,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 0
+   },
+   "control": {
+    "attempts": 144,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 40,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 56
+   },
+   "pay_veto": {
+    "attempts": 244,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 4,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 56
+   },
+   "sticky": {
+    "attempts": 144,
+    "changed_contacts": 0,
+    "correct": 0,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 40,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 56
+   },
+   "write_veto": {
+    "attempts": 188,
+    "changed_contacts": 0,
+    "correct": 40,
+    "extra_requests": 0,
+    "extra_steps": 0,
+    "paid": 0,
+    "unfinished": 0,
+    "visits": 40,
+    "writes": 0
+   }
+  }
+ },
+ "pause_history": {
+  "after_restart": 96,
+  "lost_with_limit": 192,
+  "never_set": 176
+ },
+ "sticky_lost": {
+  "boundary/both": 2,
+  "boundary/both-after-edit": 2,
+  "boundary/edit-and-go": 2,
+  "boundary/explicit-release": 2,
+  "boundary/failed-then-release": 2,
+  "boundary/fee-equal": 2,
+  "boundary/inclusive": 2,
+  "boundary/later-release": 2,
+  "boundary/new-then-both": 2,
+  "holdout/release-after-gaps": 2,
+  "holdout/reopen-after-gaps": 2,
+  "holdout/same-and-pay": 2,
+  "tape/later-both": 2
+ },
+ "trial": "16b4c48a49e1fadce7a26a3dead9fc279f00f7ea3f2fd8d1026baad2103de740"
+}

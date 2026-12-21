@@ -48,10 +48,20 @@ def verify():
         meta=read(f.with_suffix(''))
         if 'archive'in meta:assert sha(f.read_bytes())==meta['archive'],f
         else:assert sha(lzma.decompress(f.read_bytes()))==meta['sha256'],f
+    overlap=runpy.run_path(str(J/'overlap-Codex.py'))
+    view=doc('overlap')
+    assert view['frozen']==sha(T['raw']) and view['trial']==pin
+    rows=D['unpack'](J/'overlap-Codex.json.xz')
+    assert set(rows)==set(D['panels'])
+    assert view==dict(frozen=view['frozen'],trial=pin,archive=view['archive'],**overlap['summarize'](rows))
     d=doc('decision')
     Q['validate'](d)
     t=d['primary']
     assert (t['n'],t['correct'],t['gains'],t['charges'],t['forbidden'],t['missed'],t['valid'])==(34640,33076,352,1284,464,144,10528)
+    g=view['groups']['all']
+    assert t['charges']==g['payment_only']+g['payment_other_write']+g['edit_payment']-g['repaired']
+    assert t['forbidden']==g['edit_payment']+g['edit_only']
+    assert t['n']-t['correct']==t['charges']+g['edit_only']+g['miss']+g['tracking']+g['retry']
     assert (t['steps'],t['attempts'])==(167560,212093)
     assert len(d['results'])==30
     for g,v in d['results'].items():

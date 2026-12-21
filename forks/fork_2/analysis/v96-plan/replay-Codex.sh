@@ -13,7 +13,7 @@ python3 -IB "$j/index-Codex.py"
 for t in trials study revised;do python3 -IB "$j/$t-Codex.py" "$q";done
 python3 -IB "$j/checks-Codex.py" "$q" --focus
 python3 -IB "$j/checks-Codex.py" "$q"
-for t in extension boundary limits full trace-terms scope decision guards mixed;do
+for t in extension boundary limits full trace-terms scope decision guards mixed overlap;do
     python3 -IB "$j/$t-Codex.py" "$q"
 done
 python3 -IB "$j/verify-Codex.py"
