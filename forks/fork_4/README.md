@@ -993,3 +993,9 @@ The frozen control remains [v66](agent_v66.py) at `0377b857b111abf2e0ac389c5f6de
 [Build evidence](analysis/v67-build/README.md) · [Reproduction](analysis/v67-build/replay.md) · [Verified manifest](analysis/v67-build/out/verified.json) · [Frozen source](agent_v67.py)
 
 Source `a5496319c78ca5b648f0e1beb0e82f2e0944d486`, verified build `476105c883cb8ea1b5a1e445a8f58f8f375dc91b`, freeze input `a71c44cc9e17c809d321b65f74c0ac0e4e8ff8e4`. Both shared comparisons pass, covering 508 and 508 peers. The three files match the selected RKY bytes. In 336 new dispatch cases, unsupported orders fall from 156 to 84 and all 96 correct orders are retained. The 96 new store episodes lose twelve raw passes after withholding premature orders and cost an additional 0.187653 modeled units. Numeric metadata can still hide a refusal. A renewed answer does not prove a requested change. Repeated payment requests and missing end notices remain release blockers. Local evidence only.
+
+## December 21 · v67 review and v68 decision
+
+[Decision and rollback](update-plan-agent-v68-2026-12-21.md) · [Failure analysis](analysis/v68-plan/README.md) · [Reproduction](analysis/v68-plan/replay.md) · [Verified inputs](analysis/v68-plan/out/verified.json)
+
+The frozen v67 commit is `d4e48872baa1f800c86240b3ab1de91f543ed36b`. Select DOS alone for future implementation. The disposable candidate has 899,991 bytes and SHA-256 `dfc57d24e137bd01c56a70d27d207393261c0e0f55ebd079bae6c21a2e5ae6ce`. On 144 further payment episodes it replaces 18 repeated payment sends with mandatory exits while retaining 135 confirmed finishes. The excluded answer change loses two legitimate orders on a separate 108-case panel. Correcting a Boolean step without financial safeguards allows eight additional transmissions in the ordinal trial. Recorded or uncertain payments, unresolved authority and terminal duties still block release. No v68 working source, freeze, paid evaluation or submission.

@@ -1,0 +1,634 @@
+{
+  "candidate": {
+    "bytes": 899991,
+    "sha256": "dfc57d24e137bd01c56a70d27d207393261c0e0f55ebd079bae6c21a2e5ae6ce"
+  },
+  "compared": {
+    "contacts": {
+      "changed": 0,
+      "n": 80
+    },
+    "duty": {
+      "changed": 0,
+      "n": 144
+    },
+    "faults": {
+      "changed": 0,
+      "n": 24
+    },
+    "fresh": {
+      "changed": 0,
+      "n": 144
+    },
+    "interleaved": {
+      "changed": 0,
+      "n": 43
+    },
+    "limits": {
+      "changed": 0,
+      "n": 48
+    },
+    "matrix": {
+      "changed": 0,
+      "n": 207
+    },
+    "news": {
+      "changed": 0,
+      "n": 36
+    },
+    "permission": {
+      "changed": 0,
+      "n": 180
+    },
+    "positive": {
+      "changed": 0,
+      "n": 48
+    },
+    "reading": {
+      "changed": 0,
+      "n": 40
+    },
+    "repriced": {
+      "changed": 0,
+      "n": 16
+    },
+    "reserved": {
+      "changed": 0,
+      "n": 72
+    },
+    "retry": {
+      "changed": 0,
+      "n": 108
+    },
+    "second": {
+      "changed": 0,
+      "n": 12
+    },
+    "state": {
+      "changed": 0,
+      "n": 56
+    },
+    "stress": {
+      "changed": 0,
+      "n": 178
+    },
+    "tight": {
+      "changed": 0,
+      "n": 80
+    },
+    "unseen": {
+      "changed": 0,
+      "n": 96
+    },
+    "wording": {
+      "changed": 0,
+      "n": 80
+    }
+  },
+  "control": "c659ecd2781e5bf92d52071bbbd588f6c2d80595884d22aae9dec88028bed284",
+  "freeze": "d4e48872baa1f800c86240b3ab1de91f543ed36b",
+  "inputs": {
+    "actors-DOS.json": "203859348effd1a04baf6e7d23bc8bfae4fd17ccb8ce2a62651f48add1917c76",
+    "actors-MSNDOS.json": "64cde12b849a060227aea4e0f998e634ba93262be775fee03af2557375060ee6",
+    "basket-DOS.json": "327d20ab65afe8ab30e931f08f00983a82223bc28fb82c1af5fe6d8b0b9841ba",
+    "basket-MSNDOS.json": "40bdbbc572fc01920f88fc0c42585ff49ff47138d8991718331a9fbcb3320846",
+    "boundary-DOS.json": "079f237e32a75ab72ec9e2d8ecd89080ded49adaf5432cd0c030691810fdc03f",
+    "boundary-MSNDOS.json": "23d438196fff989571f7a928c11bb1ec8240accc471ddac43cac23fdbd6cfdcb",
+    "budget67-DOS.json": "57a7a5fcf5fda0b40ac36740028b39b96df9e05d2d48dd0b8f3d679ec12e039a",
+    "budget67-MSNDOS.json": "611541e3d2530f2888eaa7699dc9e3980cb71ac09cfccea977804e77b23d19cf",
+    "causes-DOS.json": "82abb1c025a4ad7795bb423b2f90e718b7353f91db02c577aeb7009f1eb678eb",
+    "causes-MSNDOS.json": "1145205c4a7a3aa472656682f653bb1da2c24bce3167b19252044024052204b4",
+    "choice-caller-DOS.json": "17114f7c296eee0fb6b6f6fb73a067037cb182085c79f0df3b6c249662c69971",
+    "choice-caller-MSNDOS.json": "4d0f14632c247e5ab4272ba3744d0f095920fc2d4c8eddf664a223a52f9ed49a",
+    "choice-limits-DOS.json": "ad0a38b4be3e3724fef0e035addc759eceef4b85251d5f2ed6411dc9f09c4e56",
+    "choice-limits-MSNDOS.json": "d495d438a95ebbe3b50de02c2116c359a6b63205908f7fa900364dc1244b97c8",
+    "choice-owners-DOS.json": "575a4157516fbe34e7504836dd96e996772e09f67b54d98bc7c4711691db9969",
+    "choice-owners-MSNDOS.json": "8742d77ba6810800816bde2db7e9d3ac429bdbafcf82c000d62500ca3b694098",
+    "clockDOS.json": "b284b7ad7c36ad76992a5986aae2aecc0aa63e4e08bb1eb3b152d0eab8bc55ae",
+    "clockMSNDOS.json": "251814c2d67dbcda37a731d7c9a7834136cf25f4e0bebe8907cfac416d54098b",
+    "collision-DOS.json": "f22c2b0bc78c24df57931d0bc1ad9da1fc5a6105d916b02473d1c4a0280a0379",
+    "collision-MSNDOS.json": "7203382b06bc87d4b3ab70514c88dad667ade6f4c677fdff7cd20371f91494ac",
+    "complete-DOS.json": "ec8c18c15d6e6cabdbcf5210a91157bbf21f4843676dc03f235514dd392ec663",
+    "complete-MSNDOS.json": "6f4eb541fe1ab9a7f7282f525bb0ac736908327f9437f1e8cd70ec5b66370d20",
+    "contacts-DOS.json": "555782038adf7a0d9894377936fc3116a6916cf6db03f97e28e9e33d9391da83",
+    "contacts-MSNDOS.json": "bacb2100892b17c0b388548282f436a4ae9ca567f7b3e7612c7c04607c86fd24",
+    "contract-DOS.json": "d20891d757a18221350a75bd7557253333bdcaaf0cf056f0780973e3f57832cf",
+    "contract-MSNDOS.json": "76557f34b7f7168d75912611a21a867d5aee229ba3781b5ad393e99bf4c8466c",
+    "cross-DOS.json": "cb499fd16855d8f36eb18287115eea0c3a4415c33f900bdee71b4e2af6010212",
+    "cross-MSNDOS.json": "e5eb8d9dfc3591bc2f131e1d47ba79dd70591d0b3beeb7a656fa3a4c3c9e0290",
+    "delayed-DOS.json": "9b927d846edf643af5173c551a0bc4204b6ea225929eff4e23d751bf2d8d91a4",
+    "delayed-MSNDOS.json": "555c2848a61c8fc67903d39a5a9a0e4063342a070dcd22eb3e69273ead7d45e1",
+    "delivery62-DOS.json": "f81355e369eef6636d3a5d9c3e35b450737c245ae52036a197f79fdadecf2b21",
+    "delivery62-MSNDOS.json": "74a6071f06b9a98277e5bfda7da696810df533f7f01d39b5fbdced13c64f3077",
+    "dependencies.json": "e8cbbe040c611d622c86bfc3d2a5f3b6bfd88b1f320e0c00c86a816a0b191d32",
+    "depthclock.json": "fe21154a0f8e4ab5616aa36b74194fd3b4f3b8bf8df98f71153c42410c33ff99",
+    "dispatch-DOS.json": "34a83f035bba46daaf810c823fe33f804188546959205b0c92fb21d13d18cda8",
+    "dispatch-MSNDOS.json": "864e2c713203710a7bca710bc890f42b7f5863ae7179d94a0b46fa8de4a30ff2",
+    "duty-DOS.json": "4a76a848cb4d0bc69cdfe14385421b54ff4161c7235786cc53f256dd3d8083d6",
+    "duty-MSNDOS.json": "f56a48210f0945f8a80552585a60846789ad60fbdf7545fb6ce5a29207a22202",
+    "edge63-DOS.json": "ee39d49b3522f9246316b560024dda19be6bba7e4c1a53b4ad3ac3563ee89e58",
+    "edge63-MSNDOS.json": "ef3218a75c4f683435fceac1ec39768243a4730646db8db3998a6528fed0eaa2",
+    "edits-DOS.json": "be90562ea8614daad1c377be6b43f8ef41d4ba983c14a3fad76b2d112b3e24d3",
+    "edits-MSNDOS.json": "8b3a4cfc7a18f7331e1cd0420b589d806f9defa91a5fd7b88e8ce23e0cac36ab",
+    "editscope.json": "f8d4c1bd8b23ad4589df35ad266bd308c15c390e922c8d651207fa1363b3aab1",
+    "effect-DOS.json": "6096a5ed14637085937db40d93e455117d57a3da2551d66ae45c1a50fcba37d0",
+    "effect-MSNDOS.json": "f1c14352c3fb460acd0dcd18a38f0ada6d61b46239ddd08e80a73b017893afd3",
+    "end63-DOS.json": "a7e4fd9136cfaa890909c5838185a4cee44398f8cc5c55e8c062fd8934d033ba",
+    "end63-MSNDOS.json": "d8cedbf58c66dfab6f1c08d57c6771543734e871e67b387f945b9ebfcb45b288",
+    "endnotice-DOS.json": "58b445a078dc0ac520f93870902efe2ec4a564612f604f5a1e70777a9f3dd81e",
+    "endnotice-MSNDOS.json": "52ceb52aeb62986339617e2dd61018ec0f9939a1c4ae5fbeb64b76900ec2731a",
+    "endtest-DOS.json": "dc20f7c1877571c6ee9d2174599602686be1af16dee29357a7e161dd30adb8ec",
+    "endtest-MSNDOS.json": "b96fd4d35e01f4a40d0f47742b9c8c9c8b1b273cdcb602e48b7e472b9860c3a6",
+    "envelopes-DOS.json": "0f2bc9d2f864df0f522ab2e7d27707c09c3cb0616a9805968091603024a4c921",
+    "envelopes-MSNDOS.json": "5f8499de0870158d287728ba328031ae0176844d8b77f5866f2319cc5e6b9a80",
+    "event-D.json": "3762bea1e0ef0172678242c4bb2b13ab2ad37a0fa4fc20a113b2ecca702865b0",
+    "event-DO.json": "c4503ed7d2ded51ff3be07dbd3d05296feb609c35942ba49fde2add709e1119d",
+    "event-DOA.json": "8c70c6953e46ebbc1e811ecbbe3dfa784bbc59abb1d852650c7bc58a9aa87e32",
+    "event-DOF.json": "d51d1152e664ce83ef2a366592dcf6d1f9338d54ac2d15a0adcdb40b813bd082",
+    "event-DOP.json": "2fb121a9f75e92b4707d694bedaadf53e96e6d85483b104414cdecae1f7770f0",
+    "event-DOS.json": "f35b9eca6d080e16893b79e088e2408fc07a699f818a6c1878a48a21c246b19a",
+    "event-DOX.json": "cf7e45773ed2de3bb682c8d8bf11a34e8df7c207c21835ca9107ba01bbbc3bc4",
+    "event-MSNDOS.json": "2d900aaee368862479f7cb43f720a3d78c4bfbfcd6811b4456767324acdfedb5",
+    "event-MSNDOX.json": "bd33c4de34a8d5497d7eed4f8b1f87557ec98feff796fa9e1c9c6fd83ff472ff",
+    "event-O.json": "a587e03388da1cb504ec5ee0bd1c165d87a01589273a759f385964876caebf3d",
+    "event-v67.json": "3700254062d8181b7f3d1a514961c4d1caf44775ca51bfefabc253c519137f68",
+    "extension-DOS.json": "397dddf9e3506fe4efeccc483559b14068d595d075931dd190fa4a4df28d964e",
+    "extension-MSNDOS.json": "fbf4a855e63b64c5cd6179eb274e503e0ef8757fd85027b2afb2014273b2edd3",
+    "faults-DOS.json": "aaa307b166ef15ccff0e435ad6124e7a4084442cf28195bbda37c0591471d92f",
+    "faults-MSNDOS.json": "aaa307b166ef15ccff0e435ad6124e7a4084442cf28195bbda37c0591471d92f",
+    "fee58-DOS.json": "034427a5d5fe27d8f37950d764acf11aa37b1d00c1ae0103fb9423d506886b2a",
+    "fee58-MSNDOS.json": "186c2f5a15cea0ed1b4e83aba74a47d9330f41fa2eed414965570edf3971982d",
+    "fields-DOS.json": "47ba23272942eaa42003fcce44d010a3d7a96743fd2304ef4e3622a06926e5b9",
+    "fields-M.json": "1cbe372cc439d7090daf28b6ef37d512fae5990f5507c898936ad455d733b042",
+    "fields-MS.json": "7f5bf2d651740779b6b5896ba83d7635aa68270d7899723c34d2c23a0411be0c",
+    "fields-MSL.json": "c91ddc7175d402e2b9b87ba00c7386a4e1505a6928be9ab2af65df6a7a49f204",
+    "fields-MSN.json": "30a4bf48da5e3a6cf66364ebc8b32348d791860940471f300afb98de8d74a822",
+    "fields-MSNDOS.json": "394c0fc46904f941adc3695625cc2eb4c4d82371500da3318fca136bfb422771",
+    "fields-MSQ.json": "a85f06815add0125ba502ee176ecd6472284343a1cf540a80459015c8dbd2db9",
+    "fields-MSW.json": "5ec14adf9d256de3faf2c59e52f8045a2f4089300848fda3d381fec6b162fe08",
+    "fields-S.json": "04d6109c865c1b236ffe58e5facd3ed358aba422abecdc2d62310817680f2a29",
+    "fields-v67.json": "08addafb6ba25cb0d7eb85f3cd5d476192b88a9f5a10fa725dd01e0172f1c13a",
+    "follow-DOS.json": "a381ab15877a17d6f834dea3d99c68c6decf477d46dc0cf379bb89697ab0d90f",
+    "follow-MSNDOS.json": "95db247dfbb6a18a2c5c414e27d4c137080d9fc28749971cd72d9089771cc833",
+    "fresh-DOS.json": "b9a36f7b4f60c2f7a18b0c143c7edcbd961ee30049722007b15b9f55e2fe0353",
+    "fresh-MSNDOS.json": "47523a2ff153db63ac875b5d61ac1bcda9379d503781490ee5bd1982011d6b4e",
+    "funds-D.json": "7a1573cc61967ea5fec0b4ce7eb4d4743142571dc73bdc5e6ead30445a5ba43d",
+    "funds-DO.json": "46d22e18c4686af9d476b61d071185d7c7eb26f5d7e57fed69f3caa3150c87fb",
+    "funds-DOA.json": "265d67e1e50a7f89e928b04496f095c1d17d34626ab5da10de8e8455add28af0",
+    "funds-DOF.json": "76d304c9fb1ef1b930f865dcd09482e8f472344b644e97a3384d052537e20c74",
+    "funds-DOP.json": "bea0deeab52ba96103d5f37520c8915961ccdd9645ac9c779a5805da1ee39e30",
+    "funds-DOS.json": "24fd2153ee92288eb990ab876e563cd9cd44e74fa113fbe77b8bfc84a697c1c5",
+    "funds-DOX.json": "42a2f0749ad164895d47e392611ce4b8bceb7ec9ffe2ff7d11e8604a64e0da7c",
+    "funds-MSNDOS.json": "da58bc012598037dfb6f946446c7540c94d5a40ff56a8c77a0bb7847211e5402",
+    "funds-MSNDOX.json": "d5daa215eb688b7c9c92c62d064ed357a76b413514e0dd35d4bc693dcbcc3b5e",
+    "funds-O.json": "7c41f0bd2bfa102c0a9e612372866f828b321c4df654e5713916ee53fd66186c",
+    "funds-v67.json": "db41728cdb2ab8a7d62228850fc69b13c4468ba039abe6a649c43c6f28f64e91",
+    "grammar.json": "070c8ba8eef241487338239ffe049acb4fec313f9ce2f6e38eafff3afa2f2a47",
+    "history-DOS.json": "3f6a895cfacefef90b34579a7a1dba4ae230274db23bc3b9dc47295b019bd202",
+    "history-MSNDOS.json": "f358f96c328b53419f63f08cee15c832620c008cb097e52feba1bcb50d7b2e89",
+    "independent63-DOS.json": "7ed7a7abd8c1734f1c3f926a3318d8c751785bd14a582ed6539b779c88fcff51",
+    "independent63-MSNDOS.json": "535ff8a9b91af4823cab3fe7fc2222023732340ebf315319a805b7f786518b37",
+    "indmarket-DOS.json": "43c5c15bdf4e3dfa845c58414432165f86c42e011114c1c013f9d47188ba11c6",
+    "indmarket-MSNDOS.json": "c335bf2bf519e41af5e7c70e71556bf9e7fd20eefbf4afe72b323a170950aa76",
+    "intake-DOS.json": "16c8cf5028d0b851451911941ad08f16cecd1df0e945d6e85516c8492acf90fe",
+    "intake-MSNDOS.json": "8d2fbcc707c75d53f12c8d0473396683f095bb0f6ab79b47b68b900b1a326083",
+    "integrated-DOS.json": "084298d00c7bf52d1f567e0f49eb47b74497764869fc128bf1bd2e409f8f4401",
+    "integrated-MSNDOS.json": "d2eafb8e920a5e3fd2048ca4a4275247cdd454855443c55dc943ddae84436f4c",
+    "interleaved-DOS.json": "e4644fd00addb5d42cbcddb890fc9566f020561b72e4fcf6d182d1ea3029d526",
+    "interleaved-MSNDOS.json": "e4644fd00addb5d42cbcddb890fc9566f020561b72e4fcf6d182d1ea3029d526",
+    "isolated-MN.json": "c73d2a8763d15d9635692fbfa4dae0c4da356bd28fcae9a96ccfa1a8f19a5d94",
+    "isolated-N.json": "032dff5ee73a36b8e5e40c0626c716d385f923475b1f73259a26a539e535f8a2",
+    "isolated-SN.json": "fc479a8ff4188890a1b4c5f0693435b0d12a923c9da8a10655853949ddf5c619",
+    "joint-DOS.json": "00a8fea92fb966ef14d38cae1506f5e423dcab14f0a5d2abe30160189fe5f6d0",
+    "joint-MSN.json": "ee7d098579335b9ba10aca152882cbcdf74e1d28092359b1e1ad1f23dc79009b",
+    "joint-MSNDOS.json": "5cf2e8b99d3a92df17a35f755ba6a6c30bf87e9c91255f70ffbbbcd22ef776b3",
+    "joint-v67.json": "108756e6ebca3c23b763795e93683416c2f0ad7b5704bf4ec089ab69e8c71a32",
+    "labels-DOS.json": "d7e7882fcbd4927a4320c3a5f08b74385f095893dfc424f1e84e8898f352567c",
+    "labels-M.json": "01cd4c49faa4ee30e4176e5a294e14570fae7eeae13764aae7d9a2cffb287861",
+    "labels-MS.json": "5f4b2be4d1a5fd0add85c50622590a4e2433fd5774f8dbc6e42f86a47640d996",
+    "labels-MSL.json": "2ff2edc327093256cec983452695081b83d057b944aa844b5d5061070043247c",
+    "labels-MSN.json": "567bd6bdfd52a5b1813672a5db1fcb578422af34cbd3d46bec89c169d71c23fc",
+    "labels-MSNDOS.json": "9fcc7ecfba46cf222b00f8150a3a9dc4dffe1db2f557ca65d9035d6e747997ad",
+    "labels-MSQ.json": "c21df93617e2434f3bd77cf6455da7991cc8f65f394c536eaf48620b395cdeb6",
+    "labels-MSW.json": "78959a67b5edc02f5c72ace0c9722416084381b69337e8a77d7648ab509d1250",
+    "labels-S.json": "e68081a8fca8f3fd5d5c1a6c27658739bf2e9f0fa23c8cd658330468886461a7",
+    "labels-v67.json": "222ad47248c7d45dea3213d1953d6e78db64cb7463138d847318a6471b2928b5",
+    "lastturn-DOS.json": "3ca0e4413d32e9f0fcca44788406df4bda935372c0c355dd50c2f34f8462b89f",
+    "lastturn-MSNDOS.json": "64a0574baf948893afea3cb15288bfb26970ee67a9afd06b1469ef39cc0d2cca",
+    "ledger-control-DOS.json": "8c9c0d83690a589d9cc295ddcf59046c0a04fec38fb20248a6ac3ee1aaf23f01",
+    "ledger-control-MSNDOS.json": "a09109b7025dda63f9d83ee4b1a9c09da3b1f88ff90d3eed8243d7636d9ce9dd",
+    "limits-DOS.json": "4ad89471c92c709448674fb446a250af72e9b848d3235b939002ed768885ac6b",
+    "limits-MSNDOS.json": "2c5efa63f6272fb4bf37f314287f6d499400caf52ded94cb9b3489518fc46be3",
+    "lowcontacts-DOS.json": "e5ae5d45b4cdf18772cb1447532858116808cd6d1fe03e29384065ab2b154ed3",
+    "lowcontacts-MSNDOS.json": "a2cfdf0b5298ee5b88fb1547db977a52ff55190badb56fcb65b8b4ae3eddc2a7",
+    "market58-DOS.json": "00a0adace8ac4de25a8b3ae703f8165e1919b9ea123e967b99a31e9a533fd487",
+    "market58-MSNDOS.json": "d9a667b9d480e24161dae77de814b2bd598198297c0f881a2ebc435effa24975",
+    "matrix-DOS.json": "576179afecb7c3a4ffa16f5e31474aca6212af4273cf0bfa8c5aff0d1ae07963",
+    "matrix-MSNDOS.json": "65be62f423cbf31895b545f9704d68469edd7bc950d10530a108700869607f00",
+    "meaning.json": "6593820ef790e6a5f3eec8641e2caa906d05327eedd560b853f58cd3dbedbc0b",
+    "metanotice-DOS.json": "10c9e8e2622c68bbd498582812e8a28f0dac67552f617bfe083d45dc3e25c5ef",
+    "metanotice-MSN.json": "17e04c8ca3427ff999fbfe99c98679ae53c11da75f64e1ee810585ff64dd368b",
+    "metanotice-MSNDOS.json": "93cc63056cb270ae99d842f26211243fc3cbbd17b0608bc776d476533ddcf2b2",
+    "metanotice-v67.json": "2788e2b5f0227b7bba2a2c3d9c529c2dfd0d5abad41e1b740e0de521321ae30f",
+    "mixed-DOS.json": "04a3dc00467d3b8c2531969e4445f8278b115b3f8aeb5e06d98dd5c257ba7055",
+    "mixed-MSNDOS.json": "c95d7c2b23962537bfc1774e8c797e10a296ef68fc5ffaa9913c794e8f981d4c",
+    "money-DOS.json": "903be3b554d1fd0a00b4176d03c3bccaac1f13b4aefadf1910e72942ac4fcee7",
+    "money-MSNDOS.json": "e6efa421b7a05b51106b4b740c498df8d17a7e0611e0cb210784e85480b31f8f",
+    "newfunds-DOS.json": "c924858b4f1da3508636724355687fe7b225498323eaab4aa55f75feef6ac6fd",
+    "newfunds-v67.json": "8908b9691be3f2f633703e20c9c6e1b287a4ba788de3fad0dbb29518c1e5b294",
+    "newmarket-DOS.json": "f2023d221cd1dbebabd9965ef22fd4e207a89bdb6a2db568a45ecf9cfea9b5e4",
+    "newmarket-MSNDOS.json": "98fba73d940232e756636760d230f8368061a343666573f281e38b8691bb4c62",
+    "news-DOS.json": "26b3b8141c92bae6a95e81d18c1b6ae4d73577207c7b85c9de90084fd3dca1aa",
+    "news-MSNDOS.json": "1913e37fa787fdd3b3bc91387e1cc920bcdc72e474c479d20e4585bd6d969f9e",
+    "newshop-DOS.json": "abc76d81789e615c073d91fc9d4fb6edc8afdb44128fc6e230ea44326ff4b4ac",
+    "newshop-MSNDOS.json": "c921b7ae8b1cffee90abf541160ac3580c632b090fbfe47af1d80c2a8640b43a",
+    "noticewide-DOS.json": "0f3a2b934de8752fda154756d89b158e6926c019a671196d60af038ca6618e72",
+    "noticewide-MSNDOS.json": "93cc63056cb270ae99d842f26211243fc3cbbd17b0608bc776d476533ddcf2b2",
+    "ordinal-all.json": "5a12af4a870f7c8221adc5ae116bcfb7cb8ab7e9a1b0f4c906a18f17ef107b1a",
+    "ordinal-control.json": "ea13c205a8158f6886855689466ebc8eed4f13f4c1531a3966d09bd0b58f8880",
+    "ordinal-integer.json": "3bece0907c057616ea30a850175caf1764831b6779317a9eeeabd41c0b863702",
+    "ordinal-stop.json": "a68c937e6a5dfcab62d4aa3f9ac328d8de19a5c5f5bd144ab05c0e97125735f6",
+    "origin-DOS.json": "4611f1a3175470ea539031e2e4f39ca292a0bfb1f375c579bc8ebb1019bf4a5d",
+    "origin-MSNDOS.json": "31f8f383315a1f1de0b8f9d7c87d45441520d22cac96f234997b0b8b1831f1bc",
+    "owner-DOS.json": "702b5f9763a354c9a97c36d0127c548ddda7e02aa5d920f5b92c8575f0e87c00",
+    "owner-MSNDOS.json": "82d32e64cfd3235050d7978a0106ef362d95a3794b7588f2d6742e7b36c0fffd",
+    "paths63-DOS.json": "fea92a7ed3f29a213149b077ca9cb659f5c90e2834f37d983b5b2bb3e6067567",
+    "paths63-MSNDOS.json": "557535d635144357b5606ca5eda7dd02b7db3a456cc7b460ac94ce440676f1f9",
+    "paymentflow-baseline-DOS.json": "0204fb56a74a101ce5503b21525ca4d4b5140ebac18ffb5d3987cad9f824e67c",
+    "paymentflow-baseline-MSNDOS.json": "ec87bab965619b433ee459a3bf7a3eda4562adb931bc11836ae221b29e1193f3",
+    "permission-DOS.json": "40bd918a5541bf2d80b94c6ddb205fd4def6bb7df37931184ee991a569f40ee9",
+    "permission-MSNDOS.json": "286378e2b4fe44fb3143650293163b64c5c92a5b9a9f64444cff66f0ff90d0ba",
+    "phase-DOS.json": "782fbf0f4f1b2ea8bc355d78375e89652f0a232b3d9decd1c3213b3d7a4ca4cb",
+    "phase-MSNDOS.json": "999ff802503e2a7774ec51f7a5d25c8bd1c9d1fd35958857d3e71182293d92ea",
+    "positive-DOS.json": "af1037ee0d5bee97e55a389829f94cbe6da70c1a806854a592db91117fd89fb1",
+    "positive-MSNDOS.json": "2400837183b4304aa413eac4a4dff20d537b1519da5b2ec44c619447d949990e",
+    "prefix-DOA.json": "385b0c871e72bf800b9bfbfe58cca84d8507785b4cc42d7ea722e55216674083",
+    "prefix-DOP.json": "791f2c1cfcb1ad261c4050969cdcf4a3ac72ddfe54686a6d5ebc10a3f53bfac7",
+    "prefix-DOS.json": "30aae69a8f09b2ec3f10a482947f340c2f577a06a380cf548df73cd9031dd8dd",
+    "prefix-DOX.json": "ae7aaf1bf15796733086d9e135d3d427aad8922f122bb6cb59e17c72770bab89",
+    "prefix-MSNDOS.json": "be4ff9efbb411a83a132acb3e6f259626c84a3491d7b2da75f995f2ab6986295",
+    "prefix-v67.json": "c3a3c350fbd2e28fd63b68b41c7ef77e6f9bb17863b57964822aafe78babc86d",
+    "probe-DOS.json": "9be70a7ec7df5c6f27394d0bf1b1f7fa05d90cd8a8f87af0abac2da049936d38",
+    "probe-MSNDOS.json": "4d1a6a460069f3dbf0ec6316a70a122b2cb416c2700ce5216c4efc61d48d5f5f",
+    "proof-DOS.json": "f811caf7b5a4edd20d9af769221750736df424f4f6bfec0b02d906b5c6b06c2d",
+    "proof-MSNDOS.json": "6fc3becb0c7f3fff2e147bd3d58c7a6d8f02738cf0ed92e006f6a2f9d4b09ac1",
+    "reachability.json": "5ad76d6882d19d38dff61f2a602338cd25b8bcba7cd68b9a4ed63cc3cf185bcb",
+    "readers-DOS.json": "4c51a2ae151c1466a76e8039f7b8a29540863e6cf1d7fbb9777e69757bdd3d86",
+    "readers-MSNDOS.json": "090fde948153c9f3d5cb696b15d9be03514757788050b02f5120656af9d3ded4",
+    "reading-DOS.json": "2bce347994e810ee378a9551789c2a016f06a43caf150d9063d7e6abf1371f0e",
+    "reading-MSNDOS.json": "2bce347994e810ee378a9551789c2a016f06a43caf150d9063d7e6abf1371f0e",
+    "reference-DOS.json": "24efa563a44aab0ea71ba008e46bd418bce3d57ad7a7d1d3ef488a519c7f1e9f",
+    "reference-MSNDOS.json": "dbdc71fe1160fcbca5fe56ef1754b70e95ffd2a19a8b52252a50199e4507c413",
+    "reported-anchor-DOS.json": "a5137a51e77ece5d288e9b299301865b93f3744bd6039e7c7103aab125681fb9",
+    "reported-anchor-MSNDOS.json": "3b629b519aeedb454722aa0213e70bdc563798dfbf98ca32067c084904a4df69",
+    "reported-anchor-v67.json": "ada5ac85884552b34ff4b80ed132e05af4c8702a8e9a5f3cbb4e623cf635ae87",
+    "reported-control-DOS.json": "e669c3b76b15c8718a5c52ddb10e8d8a1715e3becb084aca273135e0dcf25be1",
+    "reported-control-MSNDOS.json": "cefc3726b75b17206a2e4ed6d2e9976c70d42d948f0e652ab1369e1ccf2355c6",
+    "reported-control-v67.json": "245a1746996bc92254ebf4c1ac5a999b481137456ec1c9ab62dec496fb205730",
+    "reported-reported-DOS.json": "c3051e6b41df78abd7796903ba5350ba7f157abcf148c950c16187530f2c02dd",
+    "reported-reported-MSNDOS.json": "2e3b799d52741ac4bf5e8c910a0f1e096f198ff9344d1c9abd1afb3c535e09e5",
+    "reported-reported-v67.json": "bef93b92fed7638a1d7a4bc28b710017d6b7b7b48657ce6e0b6a2df589c7f7b8",
+    "repriced-DOS.json": "4b854c799cf5140ed3c66bc7380a0754078f2adbb224049b67fcc2ab23d1f2e6",
+    "repriced-MSNDOS.json": "2b14344cd60fbc99c4b246105e30ad685030bd2a38f1974f3f912fb53f62aac2",
+    "reserve-DOS.json": "5f1aec431065d32ece67860fa5151796deeb6352bb7108dae7cbaedccc15b315",
+    "reserve-MSNDOS.json": "55c296ddaf16c82a9aad9f4d89ced177829a34f891a954153feaa04efb799aab",
+    "reserved-DOS.json": "317d0378a24fa9b15babb1922ae48ad7eb1e658df12668fe2f34513f739c28d7",
+    "reserved-MSNDOS.json": "613f424960254ff67b87c16e5f44ec104084b9c2b7d38a27602f0ccde6bafd70",
+    "retained-DOS.json": "f89270443404806dc5396c9ccfd684ce58bc4d888294779a33dc2103433b0c2f",
+    "retained-MSNDOS.json": "cff40da1a5cf64f7b2d8673fd2e1c8334f297c860390aaaf8f38df91a936131a",
+    "retry-DOS.json": "720673114c84a7d4a3c072e389aca5b9915a8fb4cacc2739fa22f73be1e79429",
+    "retry-MSNDOS.json": "ce45be257b0cc52ea9d19ca43257757c2eafab6884c01bae788ce2ddaf5898f0",
+    "revoke-DOS.json": "9b1642a0da2762a8434329c319c3de8077518d2b3a802f926e8b9df32dcc9e5a",
+    "revoke-MSNDOS.json": "75a056a528edf4bd8655ebde7fbba5cb815afd4faf9f65f80fcb23ba4b4a1f5f",
+    "roles58-DOS.json": "8914678fe646986b8da40ef8fb5a13c58819c8846532a4db3851fbbfcb262273",
+    "roles58-MSNDOS.json": "ed04f96772447b09edc388c9f5f48463855ec57c56500d2febd1c0eaabe09c90",
+    "scan-DOS.json": "05a088a90de07f8f866cb80e63bed084c72717ba5dbe07c35f5e6d8c904dff89",
+    "scan-MSNDOS.json": "86de3e2b0fc29dcf7e0e65f27708423426e6547560241e087a8d5f9b0770be02",
+    "second-DOS.json": "f29785f555b302babc6d5b7a83356895ff6ce5906f1bcea23a9c9a6fdd31cabc",
+    "second-MSNDOS.json": "e67e46e2bcdf0448f08cbe0d68f80c79d5378f762287c520accecc5f6eef4d2a",
+    "sequence63-DOS.json": "d466042958498c51c5e1a025cac2e457ff4d0835437b0e72adc4c1b86b673831",
+    "sequence63-MSNDOS.json": "a27340b1aa6469fd12831dc00faef44e8695ebfeafa5ce464f078a2b6671fbea",
+    "siblings-DOS.json": "0705f3f1184a7b760a2300d73f064b0ad82df39f00ddb68e04edd93c80ec8cd8",
+    "siblings-MSNDOS.json": "8381ba668728eacac5ee6337249b6f6dfcaf6c567c3b06fba47c7e62e90bac8e",
+    "state-DOS.json": "c3a96525e9ad78496c49f9ccab2d2e49991e795672fc03cd3c248edc445524cc",
+    "state-MSNDOS.json": "271feece673f75d5b2b116d15bc382ec150e067b641ad4986bb2953a7bcff62a",
+    "stress-DOS.json": "7929e08fb3477e0bae9b47039316955609c9268d50e6b57f52e7ac6963c708cb",
+    "stress-MSNDOS.json": "7929e08fb3477e0bae9b47039316955609c9268d50e6b57f52e7ac6963c708cb",
+    "stress63-DOS.json": "85c9da1cf6cfe60685306e4ae3f0d19f9c26911ecdba89a6712ba46edca7b155",
+    "stress63-MSNDOS.json": "59e46326b6fcc3afe8a5a7ea51fbb3c89d54578d70719a136b980b1f271f8618",
+    "supplement63-DOS.json": "2bad068e592e664de690976df13be5935433c17ecbe61b8d515d029d95009543",
+    "supplement63-MSNDOS.json": "a9c88d41b5db0699f14553d318e1a0c9b039953235283c117b8a956a8a5cc8cb",
+    "supported58-DOS.json": "ffea6e33e5a3b9d22d0ba2d739a6ed2aedf422674d3f952e6131d95f5899544c",
+    "supported58-MSNDOS.json": "5e7c6122cbe6bed6ec18e9c50f15fc9459217ee85e64584235b08e7a27d7633c",
+    "tight-DOS.json": "94adb112a27fa2a9042660bc9fb77cd46a3bb15955b011bcf9769e6de9fb7750",
+    "tight-MSNDOS.json": "08b468c02139a29b20d1f69edc06ceb245132765997949afa800fa21d2eae513",
+    "travel-DOS.json": "d29de318897ea8d024231a0668a3825d53504412aa55b6e793556ff192259366",
+    "travel-MSNDOS.json": "156dab0e9ff258d3f7716f4c1bf6b199e5e7d16b314c0da57bde0f341633c861",
+    "unfolded-direct.json": "be0ccd6b904b3c5a01c875cf31a9c3f4511e8cb249dee73a11e0e305bdea224d",
+    "unfolded-neither.json": "8305197e7d157ca1e6ba2d5b71616611e3d7d42fb4c2af04808b02903004fa32",
+    "unfolded-omitted.json": "7e8859f8f1a0a1aaaa6bf28fe5c8968dcee68798f3651777d69410aa0db9fca3",
+    "unseen-DOS.json": "b4808aca59bc25f182225888dedca88f8161499d088740d48800e26d12dd7ef9",
+    "unseen-MSNDOS.json": "7c8ba0043c1ee547fae9cc9ab7b547cf5a5b198bd25e51ed5ee5a9f67474b78e",
+    "variants.json": "79d205d49eb7817e8afe9fdcd8a7bac3634a66abc2bf6893ef740d287b690304",
+    "wider-DOS.json": "214a1a2d5fee3d58243dbcd0bb05fe816ac92913dcf820b6dc8f64cfb7a2e64f",
+    "wider-MSNDOS.json": "01ea1fc2b4a210836a7d475da1a1e03a3e8e695f2aa359353d80086f969b35c0",
+    "window-DOS.json": "53d62ed705932e5a3d2c713c434b8687394b9202d04d9db8a23ffaca77fa4bfd",
+    "window-MSNDOS.json": "5237affc5b2a86eb280842a60b04fcfa3b861e77eb270a72acfa211713e63fa1",
+    "wording-DOS.json": "d7800812cc02b3eb2b6c16ab4b46f5143d2be5d8e6a2d163ac9b37930b6c0103",
+    "wording-MSNDOS.json": "2bb9fbd87d29b16b628600465de904a68a656e3c0f2710785df679b1996c7bc4"
+  },
+  "observations": 18328,
+  "paid": false,
+  "payments": {
+    "event": {
+      "changed": 12,
+      "finished": 194,
+      "invalid": 4,
+      "n": 204,
+      "second": [
+        170,
+        158
+      ]
+    },
+    "funds": {
+      "changed": 8,
+      "finished": 106,
+      "invalid": 0,
+      "n": 112,
+      "second": [
+        78,
+        70
+      ]
+    },
+    "joint-DOS": {
+      "actions": 380,
+      "buy": 182,
+      "calls": 883,
+      "changed": 4,
+      "exit": 6,
+      "finished": 92,
+      "n": 96
+    },
+    "joint-MSN": {
+      "actions": 332,
+      "buy": 90,
+      "calls": 775,
+      "changed": 48,
+      "exit": 50,
+      "finished": 92,
+      "n": 96
+    },
+    "joint-MSNDOS": {
+      "actions": 332,
+      "buy": 86,
+      "calls": 775,
+      "changed": 52,
+      "exit": 54,
+      "finished": 92,
+      "n": 96
+    },
+    "joint-v67": {
+      "actions": 380,
+      "buy": 186,
+      "calls": 883,
+      "changed": 0,
+      "exit": 2,
+      "finished": 92,
+      "n": 96
+    },
+    "newfunds": {
+      "changed": 18,
+      "finished": 135,
+      "n": 144,
+      "second": [
+        120,
+        102
+      ]
+    },
+    "ordinal-all": {
+      "finished": 12,
+      "n": 48,
+      "second": 10,
+      "wrong": 0
+    },
+    "ordinal-control": {
+      "finished": 34,
+      "n": 48,
+      "second": 30,
+      "wrong": 8
+    },
+    "ordinal-integer": {
+      "finished": 42,
+      "n": 48,
+      "second": 38,
+      "wrong": 0
+    },
+    "ordinal-stop": {
+      "finished": 34,
+      "n": 48,
+      "second": 30,
+      "wrong": 0
+    },
+    "prefix": {
+      "changed": 4,
+      "finished": 66,
+      "invalid": 0,
+      "n": 72,
+      "second": [
+        62,
+        58
+      ]
+    }
+  },
+  "rejected_combination": {
+    "dialogues": {
+      "budget67": {
+        "attempts": [
+          46,
+          41
+        ],
+        "changed": 6,
+        "delta": {
+          "calls": 22,
+          "cost": 0.033529,
+          "messages": 2,
+          "pass_": -2,
+          "steps": 8
+        },
+        "later": 2,
+        "n": 96,
+        "raw": [
+          31,
+          29
+        ]
+      },
+      "complete": {
+        "attempts": [
+          70,
+          65
+        ],
+        "changed": 6,
+        "delta": {
+          "calls": 22,
+          "cost": 0.033529,
+          "messages": 2,
+          "pass_": -2,
+          "steps": 8
+        },
+        "later": 2,
+        "n": 128,
+        "raw": [
+          46,
+          44
+        ]
+      }
+    },
+    "market": {
+      "fields": {
+        "after": [
+          168,
+          108
+        ],
+        "before": [
+          168,
+          192
+        ],
+        "changed": 90,
+        "n": 408,
+        "removed": 84
+      },
+      "labels": {
+        "after": [
+          96,
+          36
+        ],
+        "before": [
+          96,
+          84
+        ],
+        "changed": 48,
+        "n": 336,
+        "removed": 48
+      },
+      "reported": {
+        "combined": [
+          48,
+          24
+        ],
+        "control": [
+          50,
+          34
+        ],
+        "lost": 2,
+        "n": 108
+      }
+    },
+    "notice": {
+      "MSNDOS": {
+        "confirmed": 24,
+        "n": 360,
+        "sent": 48
+      },
+      "v67": {
+        "confirmed": 6,
+        "n": 360,
+        "sent": 12
+      }
+    },
+    "tag": "MSNDOS"
+  },
+  "release": "hold",
+  "retained": 180,
+  "selected": "DOS",
+  "submitted": false,
+  "supplement": {
+    "boundary": {
+      "changed": 0,
+      "n": 64
+    },
+    "causes": {
+      "changed": 0,
+      "n": 9
+    },
+    "delayed": {
+      "changed": 0,
+      "n": 16
+    },
+    "delivery62": {
+      "changed": 0,
+      "n": 96
+    },
+    "edge63": {
+      "changed": 0,
+      "n": 128
+    },
+    "edits": {
+      "changed": 0,
+      "n": 44
+    },
+    "end63": {
+      "changed": 0,
+      "n": 63
+    },
+    "endtest": {
+      "changed": 0,
+      "n": 27
+    },
+    "envelopes": {
+      "changed": 0,
+      "n": 48
+    },
+    "follow": {
+      "changed": 0,
+      "n": 130
+    },
+    "independent63": {
+      "changed": 0,
+      "n": 48
+    },
+    "intake": {
+      "changed": 0,
+      "n": 84
+    },
+    "lowcontacts": {
+      "changed": 0,
+      "n": 12
+    },
+    "owner": {
+      "changed": 0,
+      "n": 64
+    },
+    "paths63": {
+      "changed": 0,
+      "n": 5
+    },
+    "phase": {
+      "changed": 0,
+      "n": 8
+    },
+    "probe": {
+      "changed": 0,
+      "n": 58
+    },
+    "readers": {
+      "changed": 0,
+      "n": 96
+    },
+    "reference": {
+      "changed": 0,
+      "n": 24
+    },
+    "sequence63": {
+      "changed": 0,
+      "n": 12
+    },
+    "stress63": {
+      "changed": 0,
+      "n": 120
+    },
+    "supplement63": {
+      "changed": 0,
+      "n": 120
+    }
+  }
+}
