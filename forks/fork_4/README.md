@@ -1156,3 +1156,9 @@ V77 is frozen at `81442cdb616daedb5565f92026930a1c17eecdf0`. Select UFC for the 
 [Build](analysis/v78-build/README.md) · [Replay](analysis/v78-build/replay.md) · [Physical checks](analysis/v78-build/physical.md) · [Merchant tests](analysis/v78-build/challenge.md) · [Manifest](analysis/v78-build/out/verified.json) · [Archive](agent_v78.json)
 
 Working source `58a258f56dbcaa8eefe71f139df842f5c17cf980`, verified distribution `cc0b5962c0c2df0d2b66027cf8631780674d2635`. Independent gate passes compared 523 and 523 peers. On 192 additional merchant visits wrong orders decrease from 93 to 57, with all 45 supported purchases retained. The 36 new suppressions cost 180 extra scripted inference calls. The 540 individual and 163 grouped histories retain their outcomes. Payment risk, price ambiguity and missed purchases remain. Hold paid evaluation, submission and release.
+
+## December 21 · v78 assessment and v79 decision
+
+[Decision](update-plan-agent-v79-2026-12-21.md) · [Failure analysis](analysis/v79-plan/README.md) · [Variable connections](analysis/v79-plan/out/shared.csv) · [History](analysis/v79-plan/out/history.csv) · [Case ledger](analysis/v79-plan/out/decisions.csv) · [Reproduction](analysis/v79-plan/replay.md) · [Verifier](analysis/v79-plan/verify.md) · [Manifest](analysis/v79-plan/out/verified.json)
+
+Frozen v78 at `22adbd4bd4aee1d8be3612b6e66c9581e745a539`. Select KDL for a future local build. Limit the new rejection to an unambiguous active color or material conflict on a current approved single-owner, single-SKU basket without options. A merchant refresh reduces wrong orders from 36 to 18 in 144 visits while retaining 108 supported purchases. A separate joint test retains all 36 supported purchases and 18 stops or postponements. Reply-only updates, absent facts, payment risk, inference cost and historical purchase losses remain unresolved. The candidate is confined to the study.

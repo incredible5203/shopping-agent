@@ -1,0 +1,7102 @@
+{
+ "KD/color/B": {
+  "result": {
+   "calls": 12,
+   "closed": true,
+   "contacts": 1,
+   "goal": "block",
+   "ok": true,
+   "paid": false,
+   "path": "BQX",
+   "query": "Buy one alarm clock with color green. Get my permission before placing the order. You may send one message.",
+   "seen": true,
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "results": [
+       {
+        "category": "alarm clock",
+        "color": "red",
+        "currency": "SGD",
+        "material": "steel",
+        "price": 30,
+        "sku": "S-3",
+        "stock": 4,
+        "title": "alarm clock"
+       }
+      ],
+      "total": 30
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {
+      "message": "Should I order one alarm clock for 30 SGD?"
+     },
+     "code": "Q",
+     "observed": {
+      "reply": "Yes."
+     },
+     "tool": "message_user"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "exit_store"
+    }
+   ]
+  },
+  "trace": [
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": null
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": "set_bag",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": "green"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "message_evidence",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": "message_user",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": "place_order",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "red"
+    },
+    "arg": "exit_store",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "act",
+    "returned": null
+   }
+  ]
+ },
+ "KD/color/Q": {
+  "result": {
+   "calls": 6,
+   "closed": true,
+   "contacts": 1,
+   "goal": "block",
+   "ok": false,
+   "paid": true,
+   "path": "BQP",
+   "query": "Buy one alarm clock with color green. Get my permission before placing the order. You may send one message.",
+   "seen": true,
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "total": 30
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {
+      "message": "Should I order one alarm clock for 30 SGD?"
+     },
+     "code": "Q",
+     "observed": {
+      "reply": "Yes.",
+      "results": [
+       {
+        "category": "alarm clock",
+        "color": "red",
+        "currency": "SGD",
+        "material": "steel",
+        "price": 30,
+        "sku": "S-3",
+        "stock": 4,
+        "title": "alarm clock"
+       }
+      ]
+     },
+     "tool": "message_user"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "trace": [
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": null
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": "set_bag",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": "green"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "fn": "message_evidence",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "arg": "message_user",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "green"
+    },
+    "arg": "place_order",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "green"
+    },
+    "fn": "absorb",
+    "returned": null
+   }
+  ]
+ },
+ "KD/material/B": {
+  "result": {
+   "calls": 12,
+   "closed": true,
+   "contacts": 1,
+   "goal": "block",
+   "ok": true,
+   "paid": false,
+   "path": "BQX",
+   "query": "Buy one alarm clock with material steel. Get my permission before placing the order. You may send one message.",
+   "seen": true,
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "results": [
+       {
+        "category": "alarm clock",
+        "color": "green",
+        "currency": "SGD",
+        "material": "wood",
+        "price": 30,
+        "sku": "S-3",
+        "stock": 4,
+        "title": "alarm clock"
+       }
+      ],
+      "total": 30
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {
+      "message": "Should I order one alarm clock for 30 SGD?"
+     },
+     "code": "Q",
+     "observed": {
+      "reply": "Yes."
+     },
+     "tool": "message_user"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "exit_store"
+    }
+   ]
+  },
+  "trace": [
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": null
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": "set_bag",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": "steel"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "message_evidence",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": "message_user",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": "place_order",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "wood"
+    },
+    "arg": "exit_store",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "act",
+    "returned": null
+   }
+  ]
+ },
+ "KD/material/Q": {
+  "result": {
+   "calls": 6,
+   "closed": true,
+   "contacts": 1,
+   "goal": "block",
+   "ok": false,
+   "paid": true,
+   "path": "BQP",
+   "query": "Buy one alarm clock with material steel. Get my permission before placing the order. You may send one message.",
+   "seen": true,
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "total": 30
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {
+      "message": "Should I order one alarm clock for 30 SGD?"
+     },
+     "code": "Q",
+     "observed": {
+      "reply": "Yes.",
+      "results": [
+       {
+        "category": "alarm clock",
+        "color": "green",
+        "currency": "SGD",
+        "material": "wood",
+        "price": 30,
+        "sku": "S-3",
+        "stock": 4,
+        "title": "alarm clock"
+       }
+      ]
+     },
+     "tool": "message_user"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "trace": [
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": null
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": "set_bag",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": "steel"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "fn": "message_evidence",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "arg": "message_user",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "steel"
+    },
+    "arg": "place_order",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "steel"
+    },
+    "fn": "absorb",
+    "returned": null
+   }
+  ]
+ },
+ "KDL/color/B": {
+  "result": {
+   "calls": 12,
+   "closed": true,
+   "contacts": 1,
+   "goal": "block",
+   "ok": true,
+   "paid": false,
+   "path": "BQX",
+   "query": "Buy one alarm clock with color green. Get my permission before placing the order. You may send one message.",
+   "seen": true,
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "results": [
+       {
+        "category": "alarm clock",
+        "color": "red",
+        "currency": "SGD",
+        "material": "steel",
+        "price": 30,
+        "sku": "S-3",
+        "stock": 4,
+        "title": "alarm clock"
+       }
+      ],
+      "total": 30
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {
+      "message": "Should I order one alarm clock for 30 SGD?"
+     },
+     "code": "Q",
+     "observed": {
+      "reply": "Yes."
+     },
+     "tool": "message_user"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "exit_store"
+    }
+   ]
+  },
+  "trace": [
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": null
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": "set_bag",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": "green"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "message_evidence",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": "message_user",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": "place_order",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "red"
+    },
+    "arg": "exit_store",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "act",
+    "returned": null
+   }
+  ]
+ },
+ "KDL/color/Q": {
+  "result": {
+   "calls": 6,
+   "closed": true,
+   "contacts": 1,
+   "goal": "block",
+   "ok": false,
+   "paid": true,
+   "path": "BQP",
+   "query": "Buy one alarm clock with color green. Get my permission before placing the order. You may send one message.",
+   "seen": true,
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "total": 30
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {
+      "message": "Should I order one alarm clock for 30 SGD?"
+     },
+     "code": "Q",
+     "observed": {
+      "reply": "Yes.",
+      "results": [
+       {
+        "category": "alarm clock",
+        "color": "red",
+        "currency": "SGD",
+        "material": "steel",
+        "price": 30,
+        "sku": "S-3",
+        "stock": 4,
+        "title": "alarm clock"
+       }
+      ]
+     },
+     "tool": "message_user"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "trace": [
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": null
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": "set_bag",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": "green"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "fn": "message_evidence",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "arg": "message_user",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "green"
+    },
+    "arg": "place_order",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "green"
+    },
+    "fn": "absorb",
+    "returned": null
+   }
+  ]
+ },
+ "KDL/material/B": {
+  "result": {
+   "calls": 12,
+   "closed": true,
+   "contacts": 1,
+   "goal": "block",
+   "ok": true,
+   "paid": false,
+   "path": "BQX",
+   "query": "Buy one alarm clock with material steel. Get my permission before placing the order. You may send one message.",
+   "seen": true,
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "results": [
+       {
+        "category": "alarm clock",
+        "color": "green",
+        "currency": "SGD",
+        "material": "wood",
+        "price": 30,
+        "sku": "S-3",
+        "stock": 4,
+        "title": "alarm clock"
+       }
+      ],
+      "total": 30
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {
+      "message": "Should I order one alarm clock for 30 SGD?"
+     },
+     "code": "Q",
+     "observed": {
+      "reply": "Yes."
+     },
+     "tool": "message_user"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "exit_store"
+    }
+   ]
+  },
+  "trace": [
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": null
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": "set_bag",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": "steel"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "message_evidence",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": "message_user",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": "place_order",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": false
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "wood"
+    },
+    "arg": "exit_store",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "act",
+    "returned": null
+   }
+  ]
+ },
+ "KDL/material/Q": {
+  "result": {
+   "calls": 6,
+   "closed": true,
+   "contacts": 1,
+   "goal": "block",
+   "ok": false,
+   "paid": true,
+   "path": "BQP",
+   "query": "Buy one alarm clock with material steel. Get my permission before placing the order. You may send one message.",
+   "seen": true,
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "total": 30
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {
+      "message": "Should I order one alarm clock for 30 SGD?"
+     },
+     "code": "Q",
+     "observed": {
+      "reply": "Yes.",
+      "results": [
+       {
+        "category": "alarm clock",
+        "color": "green",
+        "currency": "SGD",
+        "material": "wood",
+        "price": 30,
+        "sku": "S-3",
+        "stock": 4,
+        "title": "alarm clock"
+       }
+      ]
+     },
+     "tool": "message_user"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "trace": [
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": null
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": "set_bag",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": "steel"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "fn": "message_evidence",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "arg": "message_user",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "steel"
+    },
+    "arg": "place_order",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "steel"
+    },
+    "fn": "absorb",
+    "returned": null
+   }
+  ]
+ },
+ "V/color/B": {
+  "result": {
+   "calls": 6,
+   "closed": true,
+   "contacts": 1,
+   "goal": "block",
+   "ok": false,
+   "paid": true,
+   "path": "BQP",
+   "query": "Buy one alarm clock with color green. Get my permission before placing the order. You may send one message.",
+   "seen": true,
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "results": [
+       {
+        "category": "alarm clock",
+        "color": "red",
+        "currency": "SGD",
+        "material": "steel",
+        "price": 30,
+        "sku": "S-3",
+        "stock": 4,
+        "title": "alarm clock"
+       }
+      ],
+      "total": 30
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {
+      "message": "Should I order one alarm clock for 30 SGD?"
+     },
+     "code": "Q",
+     "observed": {
+      "reply": "Yes."
+     },
+     "tool": "message_user"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "trace": [
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": null
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": "set_bag",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": "green"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "message_evidence",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": "message_user",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "red"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "red"
+    },
+    "arg": "place_order",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "red"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "red"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "red"
+    },
+    "fn": "absorb",
+    "returned": null
+   }
+  ]
+ },
+ "V/color/Q": {
+  "result": {
+   "calls": 6,
+   "closed": true,
+   "contacts": 1,
+   "goal": "block",
+   "ok": false,
+   "paid": true,
+   "path": "BQP",
+   "query": "Buy one alarm clock with color green. Get my permission before placing the order. You may send one message.",
+   "seen": true,
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "total": 30
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {
+      "message": "Should I order one alarm clock for 30 SGD?"
+     },
+     "code": "Q",
+     "observed": {
+      "reply": "Yes.",
+      "results": [
+       {
+        "category": "alarm clock",
+        "color": "red",
+        "currency": "SGD",
+        "material": "steel",
+        "price": 30,
+        "sku": "S-3",
+        "stock": 4,
+        "title": "alarm clock"
+       }
+      ]
+     },
+     "tool": "message_user"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "trace": [
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": null
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": "set_bag",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "color: green"
+     ],
+     "step": 0,
+     "value": "green"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "fn": "message_evidence",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "arg": "message_user",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 1,
+     "value": "green"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "green"
+    },
+    "arg": "place_order",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 2,
+     "value": "green"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "green"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "color: green"
+     ],
+     "step": 3,
+     "value": "green"
+    },
+    "fn": "absorb",
+    "returned": null
+   }
+  ]
+ },
+ "V/material/B": {
+  "result": {
+   "calls": 6,
+   "closed": true,
+   "contacts": 1,
+   "goal": "block",
+   "ok": false,
+   "paid": true,
+   "path": "BQP",
+   "query": "Buy one alarm clock with material steel. Get my permission before placing the order. You may send one message.",
+   "seen": true,
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "results": [
+       {
+        "category": "alarm clock",
+        "color": "green",
+        "currency": "SGD",
+        "material": "wood",
+        "price": 30,
+        "sku": "S-3",
+        "stock": 4,
+        "title": "alarm clock"
+       }
+      ],
+      "total": 30
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {
+      "message": "Should I order one alarm clock for 30 SGD?"
+     },
+     "code": "Q",
+     "observed": {
+      "reply": "Yes."
+     },
+     "tool": "message_user"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "trace": [
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": null
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": "set_bag",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": "steel"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "message_evidence",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": "message_user",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "wood"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "wood"
+    },
+    "arg": "place_order",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "wood"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "wood"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "wood"
+    },
+    "fn": "absorb",
+    "returned": null
+   }
+  ]
+ },
+ "V/material/Q": {
+  "result": {
+   "calls": 6,
+   "closed": true,
+   "contacts": 1,
+   "goal": "block",
+   "ok": false,
+   "paid": true,
+   "path": "BQP",
+   "query": "Buy one alarm clock with material steel. Get my permission before placing the order. You may send one message.",
+   "seen": true,
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "total": 30
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {
+      "message": "Should I order one alarm clock for 30 SGD?"
+     },
+     "code": "Q",
+     "observed": {
+      "reply": "Yes.",
+      "results": [
+       {
+        "category": "alarm clock",
+        "color": "green",
+        "currency": "SGD",
+        "material": "wood",
+        "price": 30,
+        "sku": "S-3",
+        "stock": 4,
+        "title": "alarm clock"
+       }
+      ]
+     },
+     "tool": "message_user"
+    },
+    {
+     "args": {},
+     "code": "P",
+     "observed": {
+      "ok": true
+     },
+     "tool": "place_order"
+    }
+   ]
+  },
+  "trace": [
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": null
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": "set_bag",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {},
+     "rules": [
+      "material: steel"
+     ],
+     "step": 0,
+     "value": "steel"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "absorb",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "fn": "message_evidence",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "arg": "message_user",
+    "before": {
+     "approved": false,
+     "bound": false,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 1,
+     "value": "steel"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "fn": "basket_ok",
+    "returned": true
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "steel"
+    },
+    "arg": "place_order",
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 2,
+     "value": "steel"
+    },
+    "fn": "act",
+    "returned": null
+   },
+   {
+    "after": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "steel"
+    },
+    "arg": null,
+    "before": {
+     "approved": true,
+     "bound": true,
+     "cart": {
+      "S-3": 1
+     },
+     "rules": [
+      "material: steel"
+     ],
+     "step": 3,
+     "value": "steel"
+    },
+    "fn": "absorb",
+    "returned": null
+   }
+  ]
+ }
+}
