@@ -1,0 +1,9 @@
+# Design before scoring the v99 residuals
+
+Keep the numbered control immutable. First bind the pending build to its approved v99 digest. Freeze it before accepting a decision. Test only scratch code. Do not mix the primary panel, previously timed examples and newly generated cases when reporting rates.
+
+1. The remembered restriction can be true while act sees an open cart. Compare a pause on every price reply with a narrower protection at the last contact opportunity. Vary contact headroom independently of the actual number of replies. A spare contact never grants an edit. Check the first edit, later express release, lost opportunities and steps separately.
+2. A restatement can retain the cart restriction but lose the payment wait. Compare a neutral instruction with express payment for present contents. Test a new authorization, a real cancellation and a repeated instruction. Keep the outside approval in an inscription unchanged.
+3. An edit-only first answer can precede cart_rule. Test direct opening edit answers on orders requiring approval, including multiple terms. Keep mixed payment and edit authority, quoted material, speaker, message failure and requests about editing separate.
+4. Conditional delivery requires current evidence. Compare a literal zero, positive surcharge, stale receipt and missing proof. Never move a condition from payment to an edit unless it also governs that action. Include positive controls where authorization takes effect after a valid reading.
+5. Check every individual intervention, an empty change and combinations. Preserve tool arguments, necessary reads, correct paid orders, contacts and step limits. A new error in a visit that already failed disqualifies the variant. Retain unfavorable evidence and any unfinished cases. Partial repairs must remain labeled partial.
