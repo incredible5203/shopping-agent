@@ -1260,3 +1260,9 @@ The next local build will narrow the final approval check when a shopper reports
 [Build and limitations](analysis/v86-build/README.md) · [Replay](analysis/v86-build/replay.md) · [Independent checks](analysis/v86-build/challenge.md) · [List audit](analysis/v86-build/out/step-alias.csv) · [Manifest](analysis/v86-build/out/verified.json)
 
 The final checkout check now distinguishes several more forms of reported instructions from a current order. In 384 fresh scripted visits it prevented 112 wrong orders and retained all 128 supported purchases. The remaining 96 wrong orders involve attribution or conflicting voices. Both local gates passed. No live evaluation or submission took place.
+
+## December 21 · v87 decision after the v86 freeze
+
+[Decision and rollback](update-plan-agent-v87-2026-12-21.md) · [Independent review](analysis/v87-plan/README.md) · [Coverage](analysis/v87-plan/out/coverage.csv) · [State and function map](analysis/v87-plan/out/function-paths.csv) · [Case comparisons](analysis/v87-plan/out/visits.csv) · [Reproduction](analysis/v87-plan/replay.md) · [Verification](analysis/v87-plan/verify.md) · [Manifest](analysis/v87-plan/out/verified.json)
+
+The next local build will hold the order when a historical reply accompanies a direct positive and an explicit current stop. The trial prevented 117 wrong orders in 360 visits while preserving 108 supported purchases. It left 99 wrong orders. In a separate continuation test it prevented 54 wrong orders and retained all 54 valid purchases. Attribution, sender identity, repeat payment, missed purchases and the cost of closing still need work. The frozen version remains v86.
