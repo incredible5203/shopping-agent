@@ -4401,6 +4401,16 @@ class CatalogNotes:
             changed.append(f'budget now {budget}')
             kinds.add('budget')
         wanted={key:[e for e in _items(got.get(key)) if isinstance(e,dict) and str(e.get('need') or '').strip()] for key in ('drop','add')}
+        if len(wanted['drop'])==1:
+            z=wanted['drop'][0]
+            n=self.entry_item(z)
+            i=self.items[n-1]
+            k=str(z['need']).strip().replace(': maximum ',': at most ').replace(': minimum ',': at least ')
+            if (type(z.get('item')) is int and n==z['item'] and (p:=re.fullmatch(r'([a-z]+(?: [a-z]+)?): (at most|at least) [0-9]+(?:[.][0-9]+)?(?: [a-z]+)?',k)) and all(x.startswith(p[1]+(': at least ' if p[2]=='at most' else ': at most ')) for x in i.musts+i.told if x not in i.dropped and _words(x.split(':')[0])==p[1]) and k in i.dropped and len(lines)==1 and re.fullmatch(
+             r'(?:i no longer need a '+('maximum ' if p[2]=='at most' else 'minimum ')+re.escape(p[1])+r'|(?:please |you can )?(?:forget|drop|remove|i (?:no longer|do not) need) (?:my |the )?'+
+             ('(?:upper|maximum)' if p[2]=='at most' else '(?:lower|minimum)')+' '+re.escape(p[1])+
+             r' (?:limit|bound))(?: for item '+str(n)+(')' if len(self.items)>1 else ')?')+r'(?: now)?[.!]?',lines[0],re.I)):
+                wanted['drop']=[]
         changed+=[self.drop_need(entry,lines) for entry in wanted['drop']]
         changed+=[self.add_need(entry) for entry in wanted['add']]
         kinds.update(key for key,entries in wanted.items() if entries)
