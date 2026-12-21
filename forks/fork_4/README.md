@@ -1089,6 +1089,10 @@ V73 remains frozen at `5fd4420f1de4c82d520db76c185463fad4d1870d`. Select AB for 
 
 Working revision `f2d1885c474b238e38412e8662b6c9cb1ffbef7f`, verified distribution `a79a76ba4d6e7bfaa8a2f3f2184bc43a9e728a76`. Independent builder passes compared 518 and 519 peers. The public display check now follows later buyer choices on a verified one-row opening. On 60 scripted public episodes it preserves 18 supported orders, removes 27 unsupported ones and prevents all nine false descriptions. The [dialogue](analysis/v74-build/voice.md), [payment](analysis/v74-build/pay.md) and [basket](analysis/v74-build/rank.md) challenges still expose unsupported actions. Hold release. No paid evaluation or submission.
 
+[Independent v74 review](analysis/v74-independent-review/README.md) · [Paired cases](analysis/v74-independent-review/paths.csv) · [Historical cart traces](analysis/v74-independent-review/history.json)
+
+The independent review reproduced the original panels. In 63 scripted payment continuations, v74 sent 39 second payment requests. The mock shop refused them all. The review also traces customer holds, conditional approvals, inaccurate descriptions and missing cart operations.
+
 ## December 21 · v74 assessment and v75 decision
 
 [Causes and alternatives](analysis/v75-plan/README.md) · [Decision and rollback](update-plan-agent-v75-2026-12-21.md) · [Reproduction](analysis/v75-plan/replay.md) · [Verified manifest](analysis/v75-plan/out/verified.json)

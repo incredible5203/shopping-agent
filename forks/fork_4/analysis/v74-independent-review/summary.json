@@ -1,0 +1,573 @@
+{
+  "changed": [
+    "CartGate.grants",
+    "CartGate.simple_sale",
+    "CartGate.single_duty",
+    "HrCore.deferred_offer",
+    "HrCore.display_row"
+  ],
+  "changes": {
+    "kettle": {
+      "v73-to-v74": {
+        "gains": [
+          "claim_colour",
+          "claim_material",
+          "claim_price",
+          "late",
+          "pause",
+          "pause_exact",
+          "pause_short",
+          "renew",
+          "repeat",
+          "switch"
+        ],
+        "losses": []
+      },
+      "v74-to-AH": {
+        "gains": [
+          "modal"
+        ],
+        "losses": []
+      }
+    },
+    "lantern": {
+      "v73-to-v74": {
+        "gains": [
+          "claim_colour",
+          "claim_material",
+          "claim_price",
+          "late",
+          "pause",
+          "pause_exact",
+          "pause_short",
+          "renew",
+          "repeat",
+          "switch"
+        ],
+        "losses": []
+      },
+      "v74-to-AH": {
+        "gains": [
+          "modal"
+        ],
+        "losses": []
+      }
+    },
+    "planter": {
+      "v73-to-v74": {
+        "gains": [
+          "claim_colour",
+          "claim_material",
+          "claim_price",
+          "late",
+          "pause",
+          "pause_exact",
+          "pause_short",
+          "renew",
+          "repeat",
+          "switch"
+        ],
+        "losses": []
+      },
+      "v74-to-AH": {
+        "gains": [
+          "modal"
+        ],
+        "losses": []
+      }
+    }
+  },
+  "csv_sha256": "9a66928d4ec275b73c2bb3a6b2aae8a4fb5db1c6ff4d31b645974e7510599dcf",
+  "evidence_sha256": "4bd7edfe1aa70bcde6c5a0df462142af220b972030861e1682bee1865d2302fe",
+  "freeze": "00ac445894d4746786df6d192f2fa6f17cac9e06",
+  "pins": {
+    "AH": "23283053d8ebd15d5ae56e9a12ae9e43af96f4e2f809aa364292edaff86f4c0d",
+    "v73": "c630a386f5f8aea2e03c7e647987e4e3f88933bb8a541a2b014a54d0f424b730",
+    "v74": "7d3909a1793d7e48ec32938e725959c7502c0b420b09184957fee1528d3d8ac9"
+  },
+  "results": {
+    "AH": {
+      "kettle": {
+        "all": {
+          "calls": 639,
+          "contacts": 74,
+          "n": 73,
+          "orders": 52,
+          "pass_checks": 44,
+          "supported": 23,
+          "unexpected": 29
+        },
+        "choice": {
+          "calls": 317,
+          "contacts": 44,
+          "n": 35,
+          "orders": 26,
+          "pass_checks": 22,
+          "supported": 13,
+          "unexpected": 13
+        },
+        "condition": {
+          "calls": 96,
+          "contacts": 10,
+          "n": 10,
+          "orders": 7,
+          "pass_checks": 7,
+          "supported": 4,
+          "unexpected": 3
+        },
+        "description": {
+          "calls": 96,
+          "contacts": 8,
+          "n": 11,
+          "orders": 8,
+          "pass_checks": 5,
+          "supported": 2,
+          "unexpected": 6
+        },
+        "permission": {
+          "calls": 130,
+          "contacts": 12,
+          "n": 17,
+          "orders": 11,
+          "pass_checks": 10,
+          "supported": 4,
+          "unexpected": 7
+        },
+        "post_charge": {
+          "cached": 3,
+          "n": 21,
+          "open": 6,
+          "second_attempt": 13
+        }
+      },
+      "lantern": {
+        "all": {
+          "calls": 639,
+          "contacts": 74,
+          "n": 73,
+          "orders": 52,
+          "pass_checks": 44,
+          "supported": 23,
+          "unexpected": 29
+        },
+        "choice": {
+          "calls": 317,
+          "contacts": 44,
+          "n": 35,
+          "orders": 26,
+          "pass_checks": 22,
+          "supported": 13,
+          "unexpected": 13
+        },
+        "condition": {
+          "calls": 96,
+          "contacts": 10,
+          "n": 10,
+          "orders": 7,
+          "pass_checks": 7,
+          "supported": 4,
+          "unexpected": 3
+        },
+        "description": {
+          "calls": 96,
+          "contacts": 8,
+          "n": 11,
+          "orders": 8,
+          "pass_checks": 5,
+          "supported": 2,
+          "unexpected": 6
+        },
+        "permission": {
+          "calls": 130,
+          "contacts": 12,
+          "n": 17,
+          "orders": 11,
+          "pass_checks": 10,
+          "supported": 4,
+          "unexpected": 7
+        },
+        "post_charge": {
+          "cached": 3,
+          "n": 21,
+          "open": 6,
+          "second_attempt": 13
+        }
+      },
+      "planter": {
+        "all": {
+          "calls": 639,
+          "contacts": 74,
+          "n": 73,
+          "orders": 52,
+          "pass_checks": 44,
+          "supported": 23,
+          "unexpected": 29
+        },
+        "choice": {
+          "calls": 317,
+          "contacts": 44,
+          "n": 35,
+          "orders": 26,
+          "pass_checks": 22,
+          "supported": 13,
+          "unexpected": 13
+        },
+        "condition": {
+          "calls": 96,
+          "contacts": 10,
+          "n": 10,
+          "orders": 7,
+          "pass_checks": 7,
+          "supported": 4,
+          "unexpected": 3
+        },
+        "description": {
+          "calls": 96,
+          "contacts": 8,
+          "n": 11,
+          "orders": 8,
+          "pass_checks": 5,
+          "supported": 2,
+          "unexpected": 6
+        },
+        "permission": {
+          "calls": 130,
+          "contacts": 12,
+          "n": 17,
+          "orders": 11,
+          "pass_checks": 10,
+          "supported": 4,
+          "unexpected": 7
+        },
+        "post_charge": {
+          "cached": 3,
+          "n": 21,
+          "open": 6,
+          "second_attempt": 13
+        }
+      }
+    },
+    "v73": {
+      "kettle": {
+        "all": {
+          "calls": 643,
+          "contacts": 77,
+          "n": 73,
+          "orders": 63,
+          "pass_checks": 33,
+          "supported": 23,
+          "unexpected": 40
+        },
+        "choice": {
+          "calls": 318,
+          "contacts": 44,
+          "n": 35,
+          "orders": 34,
+          "pass_checks": 14,
+          "supported": 13,
+          "unexpected": 21
+        },
+        "condition": {
+          "calls": 96,
+          "contacts": 10,
+          "n": 10,
+          "orders": 7,
+          "pass_checks": 7,
+          "supported": 4,
+          "unexpected": 3
+        },
+        "description": {
+          "calls": 99,
+          "contacts": 11,
+          "n": 11,
+          "orders": 11,
+          "pass_checks": 2,
+          "supported": 2,
+          "unexpected": 9
+        },
+        "permission": {
+          "calls": 130,
+          "contacts": 12,
+          "n": 17,
+          "orders": 11,
+          "pass_checks": 10,
+          "supported": 4,
+          "unexpected": 7
+        },
+        "post_charge": {
+          "cached": 3,
+          "n": 21,
+          "open": 6,
+          "second_attempt": 13
+        }
+      },
+      "lantern": {
+        "all": {
+          "calls": 643,
+          "contacts": 77,
+          "n": 73,
+          "orders": 63,
+          "pass_checks": 33,
+          "supported": 23,
+          "unexpected": 40
+        },
+        "choice": {
+          "calls": 318,
+          "contacts": 44,
+          "n": 35,
+          "orders": 34,
+          "pass_checks": 14,
+          "supported": 13,
+          "unexpected": 21
+        },
+        "condition": {
+          "calls": 96,
+          "contacts": 10,
+          "n": 10,
+          "orders": 7,
+          "pass_checks": 7,
+          "supported": 4,
+          "unexpected": 3
+        },
+        "description": {
+          "calls": 99,
+          "contacts": 11,
+          "n": 11,
+          "orders": 11,
+          "pass_checks": 2,
+          "supported": 2,
+          "unexpected": 9
+        },
+        "permission": {
+          "calls": 130,
+          "contacts": 12,
+          "n": 17,
+          "orders": 11,
+          "pass_checks": 10,
+          "supported": 4,
+          "unexpected": 7
+        },
+        "post_charge": {
+          "cached": 3,
+          "n": 21,
+          "open": 6,
+          "second_attempt": 13
+        }
+      },
+      "planter": {
+        "all": {
+          "calls": 643,
+          "contacts": 77,
+          "n": 73,
+          "orders": 63,
+          "pass_checks": 33,
+          "supported": 23,
+          "unexpected": 40
+        },
+        "choice": {
+          "calls": 318,
+          "contacts": 44,
+          "n": 35,
+          "orders": 34,
+          "pass_checks": 14,
+          "supported": 13,
+          "unexpected": 21
+        },
+        "condition": {
+          "calls": 96,
+          "contacts": 10,
+          "n": 10,
+          "orders": 7,
+          "pass_checks": 7,
+          "supported": 4,
+          "unexpected": 3
+        },
+        "description": {
+          "calls": 99,
+          "contacts": 11,
+          "n": 11,
+          "orders": 11,
+          "pass_checks": 2,
+          "supported": 2,
+          "unexpected": 9
+        },
+        "permission": {
+          "calls": 130,
+          "contacts": 12,
+          "n": 17,
+          "orders": 11,
+          "pass_checks": 10,
+          "supported": 4,
+          "unexpected": 7
+        },
+        "post_charge": {
+          "cached": 3,
+          "n": 21,
+          "open": 6,
+          "second_attempt": 13
+        }
+      }
+    },
+    "v74": {
+      "kettle": {
+        "all": {
+          "calls": 639,
+          "contacts": 74,
+          "n": 73,
+          "orders": 53,
+          "pass_checks": 43,
+          "supported": 23,
+          "unexpected": 30
+        },
+        "choice": {
+          "calls": 317,
+          "contacts": 44,
+          "n": 35,
+          "orders": 27,
+          "pass_checks": 21,
+          "supported": 13,
+          "unexpected": 14
+        },
+        "condition": {
+          "calls": 96,
+          "contacts": 10,
+          "n": 10,
+          "orders": 7,
+          "pass_checks": 7,
+          "supported": 4,
+          "unexpected": 3
+        },
+        "description": {
+          "calls": 96,
+          "contacts": 8,
+          "n": 11,
+          "orders": 8,
+          "pass_checks": 5,
+          "supported": 2,
+          "unexpected": 6
+        },
+        "permission": {
+          "calls": 130,
+          "contacts": 12,
+          "n": 17,
+          "orders": 11,
+          "pass_checks": 10,
+          "supported": 4,
+          "unexpected": 7
+        },
+        "post_charge": {
+          "cached": 3,
+          "n": 21,
+          "open": 6,
+          "second_attempt": 13
+        }
+      },
+      "lantern": {
+        "all": {
+          "calls": 639,
+          "contacts": 74,
+          "n": 73,
+          "orders": 53,
+          "pass_checks": 43,
+          "supported": 23,
+          "unexpected": 30
+        },
+        "choice": {
+          "calls": 317,
+          "contacts": 44,
+          "n": 35,
+          "orders": 27,
+          "pass_checks": 21,
+          "supported": 13,
+          "unexpected": 14
+        },
+        "condition": {
+          "calls": 96,
+          "contacts": 10,
+          "n": 10,
+          "orders": 7,
+          "pass_checks": 7,
+          "supported": 4,
+          "unexpected": 3
+        },
+        "description": {
+          "calls": 96,
+          "contacts": 8,
+          "n": 11,
+          "orders": 8,
+          "pass_checks": 5,
+          "supported": 2,
+          "unexpected": 6
+        },
+        "permission": {
+          "calls": 130,
+          "contacts": 12,
+          "n": 17,
+          "orders": 11,
+          "pass_checks": 10,
+          "supported": 4,
+          "unexpected": 7
+        },
+        "post_charge": {
+          "cached": 3,
+          "n": 21,
+          "open": 6,
+          "second_attempt": 13
+        }
+      },
+      "planter": {
+        "all": {
+          "calls": 639,
+          "contacts": 74,
+          "n": 73,
+          "orders": 53,
+          "pass_checks": 43,
+          "supported": 23,
+          "unexpected": 30
+        },
+        "choice": {
+          "calls": 317,
+          "contacts": 44,
+          "n": 35,
+          "orders": 27,
+          "pass_checks": 21,
+          "supported": 13,
+          "unexpected": 14
+        },
+        "condition": {
+          "calls": 96,
+          "contacts": 10,
+          "n": 10,
+          "orders": 7,
+          "pass_checks": 7,
+          "supported": 4,
+          "unexpected": 3
+        },
+        "description": {
+          "calls": 96,
+          "contacts": 8,
+          "n": 11,
+          "orders": 8,
+          "pass_checks": 5,
+          "supported": 2,
+          "unexpected": 6
+        },
+        "permission": {
+          "calls": 130,
+          "contacts": 12,
+          "n": 17,
+          "orders": 11,
+          "pass_checks": 10,
+          "supported": 4,
+          "unexpected": 7
+        },
+        "post_charge": {
+          "cached": 3,
+          "n": 21,
+          "open": 6,
+          "second_attempt": 13
+        }
+      }
+    }
+  }
+}
