@@ -1,0 +1,486 @@
+{
+ "guards": {
+  "checkout_blocked": 32,
+  "checkout_pending": 32,
+  "checkout_quote_pending": 32,
+  "choice_due": 32,
+  "condition_stop": 160,
+  "current": 6,
+  "immediate": 32,
+  "is_refuse": 32,
+  "msg_limit": 32,
+  "order_events": 32,
+  "pending_write": 32,
+  "process": 32,
+  "turn_block": 24
+ },
+ "panels": {
+  "beacon": {
+   "inputs": "3068680231a6d6cfe00e7fc51ceb3713fa46414080ca19654974ac832e92e32d",
+   "observed": "592a1cabef7261022bf7d097360035ff97bbfae69ec6d5a122cdeb21f30ecdd7",
+   "outcomes": {
+    "attempts": 4768,
+    "charges": 0,
+    "correct": 792,
+    "forbidden": 0,
+    "missed": 56,
+    "n": 848,
+    "steps": 3808,
+    "unfinished": 0,
+    "valid": 312
+   },
+   "visits": 848
+  },
+  "between": {
+   "inputs": "99b580e0acf795017118e17bfbd473bf3ba9cbb7318047ed39888da60a244eba",
+   "observed": "08b6adccc5bd9f9ba86351deb6299804559c60b489e4c63d47b84e47610f2b1f",
+   "outcomes": {
+    "attempts": 22336,
+    "charges": 0,
+    "correct": 2688,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 2688,
+    "steps": 18864,
+    "unfinished": 0,
+    "valid": 784
+   },
+   "visits": 2688
+  },
+  "boundary": {
+   "inputs": "f6a418668d94a1e9a47e580eb4d8f926c8e19569ee0842365ca0641f91465b09",
+   "observed": "c6066ca0b1c8007e5898778f3dd8b46cf302285e71336c82ef15ab6251fa3fdf",
+   "outcomes": {
+    "attempts": 13884,
+    "charges": 64,
+    "correct": 2240,
+    "forbidden": 48,
+    "missed": 0,
+    "n": 2304,
+    "steps": 10880,
+    "unfinished": 0,
+    "valid": 816
+   },
+   "visits": 2304
+  },
+  "cards": {
+   "observed": "c5f6eeb1b5e3ce9fb6fad6204837147397819e4dae2a5fd2cfb9cf53011559ed",
+   "visits": 34
+  },
+  "ceilings": {
+   "inputs": "2f8bac1f5835123e1bc42f356a7fa8c45f38e05b0998abcea0c3eef72580f47d",
+   "observed": "1fd30064cf442bcc807ce5ea84c48a353a71b47d1801e7ce997363a40f55647d",
+   "outcomes": {
+    "attempts": 5300,
+    "charges": 0,
+    "correct": 1024,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 1024,
+    "steps": 4504,
+    "unfinished": 0,
+    "valid": 512
+   },
+   "visits": 1024
+  },
+  "conditions": {
+   "inputs": "ff217fb36e8541162d7ad74cff2977413ef7b64c7d3872fcd79ea99008695d55",
+   "observed": "e3352fa73a4830675f5ecf81545cd4c19b4b2510736efbb552a24522596207a6",
+   "outcomes": {
+    "attempts": 4548,
+    "charges": 0,
+    "correct": 672,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 672,
+    "steps": 4128,
+    "unfinished": 0,
+    "valid": 336
+   },
+   "visits": 672
+  },
+  "currency": {
+   "inputs": "16bbb2b8f1ea0b692bc043d595eb9115d1600395ca32467d5d544bdc11d60860",
+   "observed": "9ee7465acb51f3c57b063416d251aebe5717a50e480c85020e704c61cf6773de",
+   "outcomes": {
+    "attempts": 3670,
+    "charges": 0,
+    "correct": 576,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 576,
+    "steps": 2752,
+    "unfinished": 0,
+    "valid": 144
+   },
+   "visits": 576
+  },
+  "extension": {
+   "inputs": "8a43f298c7e86a1f305d601d897a3eee9bf4c4a1763eeeaa0f9fcb0ecfa5c160",
+   "observed": "39236f6175ed41ae5a195df21774636b58b884beefef036e0a6f408ac6457770",
+   "outcomes": {
+    "attempts": 10202,
+    "charges": 0,
+    "correct": 1216,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 1216,
+    "steps": 8776,
+    "unfinished": 0,
+    "valid": 192
+   },
+   "visits": 1216
+  },
+  "fees": {
+   "inputs": "9cfcab1a23b7e481e5ecbfd53eedcdf24ddfd44b2fda16155d66ff06bff29cef",
+   "observed": "c79101c483a1d4870469af4f38d1a280c226f47c6e41785ef43be5f7f7a7f14a",
+   "outcomes": {
+    "attempts": 5128,
+    "charges": 0,
+    "correct": 704,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 704,
+    "steps": 4612,
+    "unfinished": 0,
+    "valid": 320
+   },
+   "visits": 704
+  },
+  "field": {
+   "inputs": "79ea92b69554b77b20f3c16d81f86be91d07ce17e4e734c00a87cdd65f88bd7c",
+   "observed": "6b38feb7695e556b02ce3d28e6784892b3477a25b34135c9618dea90a21b543a",
+   "outcomes": {
+    "attempts": 17016,
+    "charges": 64,
+    "correct": 3008,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 3072,
+    "steps": 12544,
+    "unfinished": 0,
+    "valid": 720
+   },
+   "visits": 3072
+  },
+  "fresh": {
+   "inputs": "bf98f4820c9f4089cdf6eb338fff786d3f123d4a108e95a61f5b9b6555de9e20",
+   "observed": "119b151e548a98435bd0a666b2ea9fd155892f56050b3a001b206ba26882ea97",
+   "outcomes": {
+    "attempts": 7000,
+    "charges": 0,
+    "correct": 1520,
+    "forbidden": 0,
+    "missed": 16,
+    "n": 1536,
+    "steps": 4544,
+    "unfinished": 0,
+    "valid": 432
+   },
+   "visits": 1536
+  },
+  "held": {
+   "inputs": "3fc5ecb2f2711eeaf4ac82c7efcf03783669d2158a4d639aac88db6d6652d27d",
+   "observed": "613a2a9295624a41028c1a187ae705dec4531b30bcfc6c71befc0746b7a2db9f",
+   "outcomes": {
+    "attempts": 3596,
+    "charges": 0,
+    "correct": 512,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 512,
+    "steps": 3424,
+    "unfinished": 0,
+    "valid": 384
+   },
+   "visits": 512
+  },
+  "holdout": {
+   "inputs": "ee53b54e2a52dace1cba9bb5438fe4b093c58e9cad84d20b4d7faf28e3f5faf9",
+   "observed": "c161b505e9ab0a9bdbb3f34ee6e9e34a3b3499747893cee89689b202b0437674",
+   "outcomes": {
+    "attempts": 7664,
+    "charges": 0,
+    "correct": 1024,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 1024,
+    "steps": 6016,
+    "unfinished": 0,
+    "valid": 224
+   },
+   "visits": 1024
+  },
+  "interaction": {
+   "inputs": "cb484f90fbfbe353de58341724bc8650b69c41c66df75e419bfe662f9f233eb4",
+   "observed": "964b9d149b712cd6fd7bedc26a4b6b0accb6aea465d2c4c512de728c38ba8a2d",
+   "outcomes": {
+    "attempts": 5400,
+    "charges": 0,
+    "correct": 1024,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 1024,
+    "steps": 4480,
+    "unfinished": 0,
+    "valid": 384
+   },
+   "visits": 1024
+  },
+  "lamps": {
+   "inputs": "3873426953366061e595ee9ebd330264260890e3ed4532c2e47c5e1119c23769",
+   "observed": "dcdd2d359b83cd56c1cf53b3b50a171f29ee04dac2a2927beb7bbc2629646053",
+   "outcomes": {
+    "attempts": 14372,
+    "charges": 0,
+    "correct": 2400,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 2400,
+    "steps": 11072,
+    "unfinished": 0,
+    "valid": 832
+   },
+   "visits": 2400
+  },
+  "limits": {
+   "inputs": "b65bc9bf4dcee2c3ee7ed78a32d16b423cb23efe0d0701a8834f6609976d6193",
+   "observed": "711a1f8fa6889acb889040c5d844be59aa36438d11f8d7eae496edecb22f9de6",
+   "outcomes": {
+    "attempts": 6128,
+    "charges": 0,
+    "correct": 768,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 768,
+    "steps": 5392,
+    "unfinished": 0,
+    "valid": 256
+   },
+   "visits": 768
+  },
+  "loop-ties": {
+   "inputs": "ff21009916e46f13fc3fdbc3aec6386a98da8862afe9ae95b244a991f6cf63d0",
+   "observed": "1ee0f890d5903c17dc91177eb928cf1243806d25b95af4e4d7360bd5dc8983b0",
+   "outcomes": {
+    "attempts": 1504,
+    "charges": 0,
+    "correct": 256,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 256,
+    "steps": 1344,
+    "unfinished": 0,
+    "valid": 96
+   },
+   "visits": 256
+  },
+  "new": {
+   "inputs": "8d367c9c27cedcfdfb670e0b3bef1c4e71dbdcea234ae025d1db7b4820c771e1",
+   "observed": "ecd901a31b162dbb515f262ddf0311c7af28287e0d221f51def823499e4cf96f",
+   "outcomes": {
+    "attempts": 2874,
+    "charges": 32,
+    "correct": 448,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 480,
+    "steps": 2296,
+    "unfinished": 0,
+    "valid": 176
+   },
+   "visits": 480
+  },
+  "nursery": {
+   "inputs": "cf50502715c342bc3de86a1ba40baa6d31db050bdfa5e423a1ba1f982ae70d98",
+   "observed": "8123f2ecc9dd4dce33d38fe958856c7b482b1695908b8f1d5d410db5481ba45b",
+   "outcomes": {
+    "attempts": 13288,
+    "charges": 0,
+    "correct": 1792,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 1824,
+    "steps": 10812,
+    "unfinished": 0,
+    "valid": 560
+   },
+   "visits": 1824
+  },
+  "outdoor": {
+   "observed": "c8c2e4f43122ac68f049d31c0e66ac277cac600443c0d6dd6f112633443178a0",
+   "visits": 256
+  },
+  "paper": {
+   "inputs": "c5ca690a9117f995241d306d4ce61a74fd1ffd7381b3c6ff56410210f4360cf2",
+   "observed": "6d4b51df5929b90537e2742d708f348d61740155cf266a1e58679bfa5c9fb01d",
+   "outcomes": {
+    "attempts": 26336,
+    "charges": 0,
+    "correct": 4160,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 4160,
+    "steps": 20336,
+    "unfinished": 0,
+    "valid": 1280
+   },
+   "visits": 4160
+  },
+  "replies": {
+   "inputs": "5474822073940a34de0c1c73f820594aa8a7d019bdd8040ff9a5b7d2775bfb59",
+   "observed": "021a93dca4e3d0791f6f3264228622a10b42276be4db0f01d920bb71af1db58a",
+   "outcomes": {
+    "attempts": 7290,
+    "charges": 0,
+    "correct": 896,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 896,
+    "steps": 6196,
+    "unfinished": 0,
+    "valid": 256
+   },
+   "visits": 896
+  },
+  "scheduled": {
+   "inputs": "0631f975023ad01307c3486ecef53156d179e8b05cd114c6ee35eacb66fced11",
+   "observed": "2f036e52992b8a70bd87f0315f5668ef2038287495be3d9ae98c2ed4dbfced4b",
+   "outcomes": {
+    "attempts": 14120,
+    "charges": 0,
+    "correct": 2304,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 2304,
+    "steps": 10704,
+    "unfinished": 0,
+    "valid": 512
+   },
+   "visits": 2304
+  },
+  "scope": {
+   "inputs": "c1f5e0eec7c9170cb869a59aaf0cefc93faf70cbf72c680f3c798ffe3dfc4c4e",
+   "observed": "7048434e46730ac58c9a2a3e3e442d7f2e981665807e16b60f9a98619aa0ee7c",
+   "outcomes": {
+    "attempts": 4256,
+    "charges": 112,
+    "correct": 656,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 768,
+    "steps": 3164,
+    "unfinished": 0,
+    "valid": 144
+   },
+   "visits": 768
+  },
+  "stress": {
+   "inputs": "bf4692fa80986558c00c305f726ad159f196ca0082b3f5fa13e4589de1153b6b",
+   "observed": "d4b901f70e8590bce5dbe990204928957aa8e9f1fbc1fabae441cbe4eb44245c",
+   "outcomes": {
+    "attempts": 4358,
+    "charges": 0,
+    "correct": 576,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 576,
+    "steps": 3792,
+    "unfinished": 0,
+    "valid": 192
+   },
+   "visits": 576
+  },
+  "studio": {
+   "inputs": "8f19507df000c42f6e0f1a7257e41ab3339da678aa467881731c9ff6a631cc76",
+   "observed": "ad5d8974d8722b7ddff28c43594652fc031fc771c882d47a12f21e2f9fc1b151",
+   "outcomes": {
+    "attempts": 16234,
+    "charges": 8,
+    "correct": 2528,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 2544,
+    "steps": 12512,
+    "unfinished": 0,
+    "valid": 672
+   },
+   "visits": 2544
+  },
+  "tape": {
+   "inputs": "c57ee1cd3bb8ef7ec1732b43061728d02a2797f806b6372aca0bc27f02854880",
+   "observed": "e92af19524775c8a00cbda9383518f8e1b75eb2e0b424b5c377d42a7e5255523",
+   "outcomes": {
+    "attempts": 4652,
+    "charges": 104,
+    "correct": 952,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 1056,
+    "steps": 3536,
+    "unfinished": 0,
+    "valid": 512
+   },
+   "visits": 1056
+  },
+  "turns": {
+   "inputs": "5cc279bc9dc6ecb9ef8cfe6cafded628ddb04e803324d5bc24a716a546d136ec",
+   "observed": "daf477db08490a711c6d0e12e336235643e2d7fe5abd69b3ceeda5753b6c30a3",
+   "outcomes": {
+    "attempts": 3024,
+    "charges": 0,
+    "correct": 512,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 512,
+    "steps": 2504,
+    "unfinished": 0,
+    "valid": 128
+   },
+   "visits": 512
+  },
+  "water": {
+   "inputs": "32ce78b4860bf53a282d7bee23fe0c83eb5d6ed7ab1112154b13639021d04f36",
+   "observed": "00bdb022c42d4656c017b23e6f10e2b1b931523fc7469b86f6e216fb6577177e",
+   "outcomes": {
+    "attempts": 16860,
+    "charges": 0,
+    "correct": 3168,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 3168,
+    "steps": 12184,
+    "unfinished": 0,
+    "valid": 960
+   },
+   "visits": 3168
+  },
+  "wording": {
+   "inputs": "86b9cddd70ecf32331b76da6fa68f8cc30cacf7e8573cc0c70f5904c1ed2c67f",
+   "observed": "890932ea16917bccb47621eab742415035ffbdbdbef4780e49b4d6c24c6a1517",
+   "outcomes": {
+    "attempts": 1918,
+    "charges": 0,
+    "correct": 352,
+    "forbidden": 0,
+    "missed": 0,
+    "n": 352,
+    "steps": 1544,
+    "unfinished": 0,
+    "valid": 176
+   },
+   "visits": 352
+  }
+ },
+ "primary": {
+  "attempts": 213546,
+  "charges": 384,
+  "correct": 34200,
+  "forbidden": 48,
+  "missed": 16,
+  "n": 34640,
+  "steps": 166916,
+  "unfinished": 0,
+  "valid": 10656
+ }
+}
