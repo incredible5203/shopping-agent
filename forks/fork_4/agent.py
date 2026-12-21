@@ -2125,7 +2125,7 @@ class Runtime:
       and self.prior_reply() and buy!=end and end in('decline','refuse','skip_sale','leave_shop','leave_store','exit_store','exit_shop')
       and not self.brief.get('refuse_args'))
       and self.consent and self.consent==self.order_key() and self.msg_used==self.msg_limit==1
-      and(data['replayed'] and self.permanent_stock_loss(data['observation']) or self.required_payment_exit(data['observation']))):
+      and(data['replayed'] and self.permanent_stock_loss(data['observation']) or self.required_payment_exit(data['observation'],not data['replayed'] and getattr(self,'plain_prefix',0)==2))):
         self.stale_order=self.pending_lines=self.cart_lines.copy()
         self.pending_key=self.consent
       if len(self.tools)==4 and name in(edit,ask) and len(self.step_rows)<2:
@@ -2157,16 +2157,16 @@ class Runtime:
         self.payment_warning(data['observation'])
         if (len(self.step_rows)+1==self.step==data['step'] and not getattr(self,'unknown_terms',False)
         and not getattr(self,'early_terms',())):
-          if self.payment_recorded(data['observation']):self.stale_order=self.pending_lines=self.cart_lines.copy()
-          elif self.required_payment_exit(data['observation']):self.stale_order=self.pending_lines=self.cart_lines.copy()
+          if (self.payment_recorded(data['observation'])
+          or self.required_payment_exit(data['observation'],True)):self.stale_order=self.pending_lines=self.cart_lines.copy()
       elif (sale and len(self.step_rows)+1==due
       and data.get('finished') is False and set(data)-{'step'}=={'observation','finished'}):
         omitted='step' not in data and self.step==self.retry_at
         self.payment_warning(data['observation'],financial=False,omitted=omitted)
         if (omitted and not getattr(self,'unknown_terms',False)
         and not getattr(self,'early_terms',())):
-          if self.payment_recorded(data['observation']):self.stale_order=self.pending_lines=self.cart_lines.copy()
-          elif self.required_payment_exit(data['observation']):self.stale_order=self.pending_lines=self.cart_lines.copy()
+          if (self.payment_recorded(data['observation'])
+          or self.required_payment_exit(data['observation'])):self.stale_order=self.pending_lines=self.cart_lines.copy()
       elif (sale and getattr(self,'early_clock',False)
       and self.consent and self.consent==self.order_key() and self.msg_used==self.msg_limit==1
       and [r[3] for r in self.step_rows]==[edit,ask] and self.simple_tools()
@@ -9613,7 +9613,7 @@ class CartGate:
       self.reversal_notice=o.copy()
       self.reversal_at=len(self.step_rows)+1
       self.reversal_key=self.order_key()
-  def required_payment_exit(self,o):
+  def required_payment_exit(self,o,strict=False):
     if (not isinstance(o,dict) or len(o)!=2 or o.get('ok') is not False
     or set(o)-{'ok','error','status','notice','message'}):return False
     note=next(v for k,v in o.items() if k!='ok')
@@ -9621,7 +9621,7 @@ class CartGate:
     retry=r'(?:please )?(?:do not|never) (?:retry|re-?submit|attempt payment again)'
     failed=r'(?:the |your )?(?:payment|checkout|transaction) failed'
     finish=r'you must (?:now )?(?:exit|close|leave)(?: the store| the session| this session| safely)?'
-    return isinstance(note,str) and re.fullmatch('(?:'+progress+r'[.!;] '+retry+'|'+failed+r')[.!;] '+finish+r'[.!]?',note.strip(),re.I)
+    return isinstance(note,str) and re.fullmatch('(?:'+progress+r'[.!;] '+retry+'|'+failed+('(?:[.!;] '+retry+')?' if strict else '')+r')[.!;] '+finish+r'[.!]?',note.strip(),re.I)
   def payment_recorded(self,o):
     if not isinstance(o,dict):return False
     if set(o)=={'payment_status'}:return o['payment_status'] in('captured','settled')
