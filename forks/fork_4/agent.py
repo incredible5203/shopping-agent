@@ -9852,37 +9852,37 @@ class CartGate:
     return bool(self.cart_lines) and self.amend(reply,delivery)
   def charge_conflict(self,text,direct):
     if (self.step!=2 or self.msg_used!=self.msg_limit or len(self.items)!=1 or len(self.cart_lines)!=1
-    or type(getattr(self,'cart_seen_at',None)) is not int or self.cart_seen_at!=1
-    or not self.simple_tools() or not self.direct_order(self.items[0])
+    or type(at:=getattr(self,'cart_seen_at',None)) is not int or at!=1
+    or direct and not self.simple_tools() or not self.direct_order(self.items[0])
     or [r[3] for r in self.step_rows]!=[self.cart_tool,self.ask_tool]):return False
     q=self.unit_question(text,self.items[0])
     i,n=next(iter(self.cart_lines.items()))
     row=self.rows.get(i,{})
-    units={'USD','CAD','AUD','NZD','SGD','HKD','GBP','EUR','JPY','CHF','CNY','KRW','INR'}
-    if (not q or n!=1 or type(n) is not int or not isinstance(row,dict) or set(row)-{'sku','title','category','price','stock','currency'}
-    or not self.simple_view(row) or row.get('currency')!=q[2].upper() or q[2].upper() not in units
-    or not isinstance(self.money,str) or self.money not in units or self.money==row['currency']
-    or row.get('sku')!=i or not isinstance(self.cart_view,dict) or type(row.get('price')) not in(int,float)
+    cv,pay,name=getattr(self,'cart_view',None),self.money,self.items[0].name.lower()
+    units='USD CAD AUD NZD SGD HKD GBP EUR JPY CHF CNY KRW INR'.split()
+    if (not q or n!=1 or type(n) is not int or not isinstance(row,dict) or direct and set(row)-{'sku','title','category','price','stock','currency'}
+    or direct and not self.simple_view(row) or (u:=row.get('currency'))!=q[2].upper() and(direct or str(u).lower()!=q[2]) or direct and q[2].upper() not in units
+    or not isinstance(pay,str) or direct and pay not in units or pay.upper()==q[2].upper()
+    or row.get('sku')!=i or not isinstance(cv,dict) or type(row.get('price')) not in(int,float)
     or type(row.get('stock')) is not int or row['stock']<1 or not isinstance(row.get('title'),str)
-    or row['title'].lower()!=self.items[0].name.lower()):return False
-    name=self.items[0].name.lower()
+    or row['title'].lower()!=name):return False
     if 'category' in row and str(row['category']).lower() not in(name,name+'s'):return False
     v=float(q[1])
-    expected=dict(ok=True,cart=[dict(sku=i,qty=1)],currency=self.money,total=v)
+    expected=dict(ok=True,cart=[dict(sku=i,qty=1)],currency=pay,total=v)
     if getattr(self,'delivered_at',None)==2 and not direct:
-      terms=self.cart_view.get('terms')
+      terms=cv.get('terms')
       expected['terms']=terms
     elif (direct and not getattr(self,'unknown_terms',False) and not getattr(self,'early_clock',False)
     and len(getattr(self,'early_terms',()))==1):
       terms=self.early_terms[0]
     else:return False
-    if (not isinstance(terms,str) or self.cart_view!=expected or self.cart_view['ok'] is not True
-    or type(self.cart_view['cart'][0]['qty']) is not int or type(self.cart_view['total']) not in(int,float)
+    if (not isinstance(terms,str) or cv!=expected or cv['ok'] is not True
+    or type(cv['cart'][0]['qty']) is not int or type(cv['total']) not in(int,float)
     or not (v>0 and v==row['price']==self.cart_total()==self.payable)):return False
     charge=r'(?:you will be charged|we will charge (?:you|your card)|the (?:only |final )?(?:charge|payment) (?:will be|is)) '
     fixed=r'(?:[.!] no (?:other|alternative) (?:payment )?currency is (?:accepted|available))?[.!]?'
     m=re.fullmatch(charge+ORDER_AMOUNT+fixed,terms.strip().lower())
-    return bool(m and m[2].upper()==self.money and float(m[1])==v)
+    return bool(m and m[2].upper()==pay.upper() and float(m[1])==v)
   def message_evidence(self,text,obs,direct=False,current=True,delivery=False):
     is_d,rx=isinstance(obs,dict),re.fullmatch
     self.last_message=None
@@ -9945,7 +9945,7 @@ class CartGate:
         and self.wire_reply(delivery) and delivery['step']==self.step
         and is_d and len(obs)==1 and set(obs)<=channels and next(iter(obs.values()))==words
         else text,plain,is_d and age and live and words not in live) or direct and plain and self.limited(words,text))):
-          if plain and self.direct_reply(reply) and self.charge_conflict(text,direct):
+          if (plain or alt) and self.direct_reply(reply) and self.charge_conflict(text,direct):
             self.consent,self.denied_key='',key
             return
           self.consent,self.denied_key=key,''
