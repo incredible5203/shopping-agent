@@ -1,0 +1,56 @@
+# fork_4 · v85 decision after the v84 freeze
+
+December 21, 2026 · [Independent review](analysis/v85-plan/README.md) · [Coverage](analysis/v85-plan/out/coverage.csv) · [Case comparisons](analysis/v85-plan/out/visits.csv) · [Trial design](analysis/v85-plan/replay.md) · [Verification](analysis/v85-plan/verify.md) · [Manifest](analysis/v85-plan/out/verified.json)
+
+**Select ACDPF for the next local build.** Preserve an established pause through a narrowly identified neutral follow-up on the same offer. Continue to honor a clear new buying instruction through the existing gates. Acknowledgment, a request for dimensions, a request for a lower price and a question about delivery all depend on the same evidence. None alone changes financial authority. Payment, approval attribution, listing expansion, new requirement semantics and ranking require separate trials.
+
+## Starting point and coverage
+
+| Pin | Reference |
+| --- | --- |
+| [Working source](agent.py) and [distribution](dist/agent.py) at freeze | `24b3d0a65a8a0464d1afafa20fb1b682266843dd` and `1fa410b52e04eba52be46504feb0e068ec7fa555` |
+| [Frozen control](agent_v84.py), [identity](agent_v84.json), [gate](dist/gate-v84.json) | `cc5ba69ae0a4a67f42917a3f7bae66c8be04433b` · 899,972 bytes · `3cc8613ccb4ff72199117bb085f788f7fa67f8ad36426312aa3963e88b6d513f` |
+| [Selected experiment](analysis/v85-plan/out/search.json) | 899,829 bytes · 170 usable under the exclusive 900,000 ceiling · `687783b340c48bbcbabab5ea5a5e4cc0a164dd2da4c236f4b34d7e27538d6ae6` |
+
+Start from the [coverage matrix](analysis/v85-plan/README.md#coverage-before-diagnosis). Preserve single and mixed worlds, changing store and task order, varied stock, linked and multi-line requests, units, packs, variants, fees, hidden criteria, short budgets and mandatory ending steps. The new rule applies only on the existing supported choice path. Unknown products, interfaces and tasks retain the existing checks. Never branch on a fixture, race, shop or product identifier.
+
+The [trace](analysis/v85-plan/out/paths.json) locates the first wrong transition before approval or payment. An exact choice question reaches [deferred_offer](agent_v84.py#L16430) twice. A neutral second reply causes [Runtime.act](agent_v84.py#L2363) to clear the pause. The prior send can then satisfy the choice duty. The model may suggest a follow-up, a referent or an alternative with supporting words. Code must establish message freshness, subject identity, active conditions, financial limits, consent, basket state and completion. Ambiguity alone supplies no purchase permission.
+
+## Exact implementation and rollback
+
+Reproduce the [generator](analysis/v85-plan/replay.md#common) on the frozen bytes. Change only the two method bodies below. Keep all existing signatures and external state names. The letters identify lab variants.
+
+1. In [Runtime.act](agent_v84.py#L1954) bind `steps` to `self.step_rows` at entry. Replace its 56 references inside that method only. Keep the list live through nested dispatch, the append, post-call checks and receipts. Check the single assignment and initialization call. Reverse the alias byte for byte with and without the reply rules. A alone is 899,493 bytes. A cached length changes four action traces. The four reply groups alone are 900,308 bytes. If the alias fails, hold the build and restore v84.
+2. In [HrCore.deferred_offer](agent_v84.py#L16430) initialize a local `hold` to false. Only after the existing adjacent suitability check and `plain = plain and same` read the earlier `offer_deferred`. Retain the previous-message number, SKU, title, color, price, currency and channel restrictions. Update the plain or restricted subject before testing the response. A fresh full offer starts a new decision. An explicit new pause on it must still work.
+3. When the prior hold is true, use a full match on the existing stripped lowercase reply. Allow one optional terminal period, question mark or exclamation mark. Return true only for the four groups below or the existing pause conditions. Preserve all remaining logic, including explicit release, financial terms and withdrawal. Never credit an answer as consent because it is neutral.
+
+| Group | Whole response admitted while held | Minimum rollback and size |
+| --- | --- | --- |
+| C · Courtesy | “thanks” or “thank you”, optionally followed by “for asking”, “for checking” or “for letting me know” | Remove C if a combined instruction is swallowed. ADPF is 899,763 bytes. |
+| D · Dimensions | “how big/wide/long/heavy/tall is it” or “what is its length/width/height/weight”, with one alternative per slash | Remove D if a different item inherits the hold. ACPF is 899,747 bytes. |
+| P · Price inquiry | “can you get it for less” or “can we get it for less” | Remove P on any changed limit or waiver. ACDF is 899,798 bytes. |
+| F · Delivery inquiry | “is delivery/shipping included/free”, with one choice per pair | Remove F on any shipping proof or fee change. ACDP is 899,786 bytes. |
+
+The [32 subset comparisons](analysis/v85-plan/out/ablation.json) separate size from behavior and expose three gains per group. Removing the shared continuity rule means removing all four groups. Rebuild and recheck every fallback independently before selecting it. Never ship experimental substring, unconditional carry, count snapshot or global listing variants.
+
+## Acceptance on both physical files
+
+* Check [bindings and callers](analysis/v85-plan/out/local-sites.csv), list identity through nested calls, byte identity, syntax, unchanged public methods and only the two planned implementation differences. Reproduce the [v84 physical controls](analysis/v84-build/physical.md), earlier panels and all 43 planning jobs with a frozen control and a separate trial loader. Pin the actual source and distribution. Refresh both static and originality checks with the current peer inventory. Any unexplained match or size at least 900,000 bytes stops the build.
+* Require the selected [per-case outcomes](analysis/v85-plan/out/verified.json) on the matched inputs. In 416 visits retain 128 valid purchases, correct 72 and lose zero. In 360 independent visits retain 120 valid purchases, correct 96 and lose zero. Retain all 72 purchases and 72 pauses on 144 reset cases. Preserve customer wording, contacts, prior actions and completion on every pair. A changed order route may replace only the final edit and order with a valid exit. No newly unauthorized action or lost successful outcome is acceptable in any slice.
+* Require zero lost pauses, subject changes, financial changes or stale carry into a fresh offer or broken follow-up in the [8,448 sequences](analysis/v85-plan/out/ledger.json). Recheck strict and inclusive limits, taxes, fee evidence, revised price and currency, channel switches, cancellation, refunds, valid release and renewed pauses. Compare permission, active requirements and payment observations independently of final order counts.
+* Preserve search coverage, ranking, best permissible product, quantities, basket, hidden needs, justified declines, acknowledgment and retry on all unchanged controls. Stop using recorded model responses at the first changed request. Compare legal exits, outstanding obligations and timing separately. Preserve the [historical baselines](analysis/v85-plan/out/integrated.json) on unchanged prefixes.
+* Require unchanged call counts on identical wires. Investigate any extra request with the [request log](analysis/v85-plan/out/meter.json). The measured allowance is at most one extra simulated call on a corrected exit, no extra shopper message, and no budget overrun. Repeat CPU samples and investigate a median increase of 20 ms or more. Block unexplained resource losses.
+* Before freezing reserve new independent cases on the actual hash. Mix unfamiliar product forms, price notation, seller changes, material changes, repeated paraphrases, reported speech followed by a live instruction, multi-line requests, grouped tools, changing order and the last permitted contact. Compare fresh processes with interleaved visits. Preserve adverse results and roll back the smallest failing group. Hold the build on a shared failure.
+
+## Separate work in priority order
+
+| Priority and mechanism | Next experiment and stopping condition |
+| --- | --- |
+| P0 · Repeat payment and termination | Bind the observed transaction to the request, receipt, cart revision, amount and currency. Separate confirmed payment, explicit failure permitting retry, free acknowledgment and unknown result. Provide a legal exit without another charge. Re-run [390 flows](analysis/v85-plan/out/active-payment.json), clock perturbations and [96 counterfactuals](analysis/v85-plan/out/payment.json). Require zero new repeats, loss of acknowledgments, authorized retries or completions. A generic charge flag fails. |
+| P0 · Approval and reported speech | Resolve speaker, time, clause boundaries, negation, fee conditions and final operative instruction before matching the current order key and approval scope. Test in isolation and with receipts, cancellation and quote changes. Preserve fresh approvals and cached valid evidence. Reject a broad history-word veto or any new false grant. The [narrow prefix trial](analysis/v85-plan/out/speakers.json) covers only part of the attribution problem. |
+| P0 · Missing or inconsistent reply evidence | Separate unknown delivery from a verified pause or release. Check replay, conflicting fields and current turn independently. Ask one distinct clarification only if permitted and decision-changing, with time left to finish. Preserve valid reopenings. [Blind carry](analysis/v85-plan/out/uncertain.json) loses 33 intended reopenings. |
+| P1 · Listings and additional phrasing | Test the [incoming-only reader](analysis/v85-plan/out/listing.json) against competing sellers, identical aliases, option changes, exhausted stock and later edits. Keep outbound claim checks, evidence of fees and price unchanged. Independently validate paraphrases and multilingual references with matched release examples. Reject any cross-item hold, new permission or lost purchase. |
+| P1 · Requirement restoration | Give the two writers the same event identity, turn, owner, property, polarity and supporting words. Ignore an echo, accept a fresh reinstatement once and invalidate affected basket proof and approval. Require both [note](analysis/v85-plan/out/four.json) and [reply](analysis/v85-plan/out/reply-four.json) histories to preserve genuine withdrawals before enabling duplicate removal. |
+| P1 · Search and ranking | Record the first point where the best feasible item was unseen, rejected, unaffordable or lacked proof. Verify an alternative against unit, pack, owner, stock, price and remaining steps. Preserve prior orders and justified refusals per world and by basket size. Reject extra exploration that exhausts required contacts or leaves a task open. |
+
+The main-race objective includes quality of choice, process compliance and successful completion. Qualification at 0.55 or above requires separate evidence for the actual candidate. This decision covers local planning only. No physical v85 artifact, paid evaluation, qualification, submission, pin or release is included.

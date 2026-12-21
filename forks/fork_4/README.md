@@ -1234,3 +1234,9 @@ The operator's kite v2 qualified 2/2 at 0.7834. The screenshot identifies the v8
 [Build and limitations](analysis/v84-build/README.md) · [Replay](analysis/v84-build/replay.md) · [Independent checks](analysis/v84-build/challenge.md) · [Dependencies](analysis/v84-build/out/dependencies.csv) · [Manifest](analysis/v84-build/out/verified.json)
 
 A verified shopper can now postpone a choice through a single answer, response or confirmed delivery. A restricted message cannot change price or delivery terms. In 320 new scripted visits the agent stopped 56 wrong purchases and retained all 128 valid purchases. The 120 remaining wrong purchases include lost holds after factual questions, unsupported listings and unrecognized phrasing. Both gates passed locally. No live evaluation or submission took place.
+
+## December 21 · v85 decision after the v84 freeze
+
+[Decision and rollback](update-plan-agent-v85-2026-12-21.md) · [Independent review](analysis/v85-plan/README.md) · [Function and variable map](analysis/v85-plan/out/function-paths.csv) · [Coverage](analysis/v85-plan/out/coverage.csv) · [Reproduction](analysis/v85-plan/replay.md) · [Read-only verification](analysis/v85-plan/verify.md) · [Manifest](analysis/v85-plan/out/verified.json)
+
+The next local build will preserve an existing pause on the same offer through a courtesy reply or a question about dimensions, price or delivery. In 416 scripted visits the trial stopped 72 wrong orders and retained all 128 intended orders. In 360 separate visits it stopped 96 and retained all 120. Repeated payment requests, reported approvals, uncertain delivery, listing identity, restoration of requirements and missed purchases remain separate work. The current frozen version is v84.
