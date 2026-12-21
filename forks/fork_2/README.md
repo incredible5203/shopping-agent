@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** The [v89 failure review](analysis/v90-plan/review-agent-v89-Codex.md) and [paired experiments](analysis/v90-plan/README.md) support a [v90 plan](update-plan-agent-v90-Codex-2026-12-21.md) for retaining sign-off through a factual inquiry and a separate price waiver. The combined trial prevents 256 unauthorized payments in 3,072 field supply visits and 48 in 2,160 coastal visits with no lost success in either set. Frozen v89 remains installed.
+
 **December 21, 2026.** [Frozen v89](freeze-agent-v89-Codex-2026-12-21.md) matches the [verified build](analysis/v89-build/validation-Codex.json) at 899,692 bytes. Evaluation only. No submission or paid run.
 
 **December 21, 2026.** [Implemented v89](build-log-agent-v89-Codex.md) to retain prices through a payment veto and recognize a cancellation after an arrival inquiry. The [independent coastal shop](analysis/v89-build/tidelog-results-Codex.md) recovered 688 of 2,160 contracts and retained 392 authorized purchases. Unauthorized edits and charges remain.

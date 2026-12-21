@@ -1,0 +1,808 @@
+{
+ "combined": {
+  "bytes_after": 899986,
+  "bytes_before": 900368,
+  "changed_sites": 40,
+  "code": {
+   "changed_annotation_constant_owners": [
+    "<module>",
+    "_EnvLane",
+    "Runtime",
+    "Request",
+    "SearchStore",
+    "Interview.check_heard",
+    "Chains",
+    "Follow",
+    "CartGate",
+    "CartLines",
+    "Loom"
+   ],
+   "module_inserted": [
+    [
+     "LOAD_NAME",
+     "list"
+    ],
+    [
+     "LOAD_NAME",
+     "_Record"
+    ],
+    [
+     "BINARY_SUBSCR",
+     null
+    ],
+    [
+     "STORE_NAME",
+     "_RR"
+    ]
+   ],
+   "module_raw_bytes": [
+    5784,
+    5796
+   ],
+   "nonmodule_code_sha256": "7841e5399ed5eaf619cd1590345289db40224c42ca4df8b31f76a811e72e57eb",
+   "nonmodule_identical_code": 2123,
+   "normalized_module_ops": 1928
+  },
+  "compacted": "84061cf2646bffbd1e3794ffc69301a354b45fd569bd42a02dcd6bac188f1315",
+  "expanded_ast_identical": true,
+  "interface": {
+   "declaration_slots": 39,
+   "declarations": 33,
+   "exported": [
+    "agent_main"
+   ],
+   "module_names_added": [
+    "_RR"
+   ],
+   "resolved_slots": [
+    [
+     501,
+     "_table_text",
+     "return",
+     "list[_Record] | None",
+     "_RR | None",
+     "list[dict[str, typing.Any]] | None"
+    ],
+    [
+     594,
+     "_keyed_rows",
+     "return",
+     "list[_Record] | None",
+     "_RR | None",
+     "list[dict[str, typing.Any]] | None"
+    ],
+    [
+     898,
+     "_chars",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1323,
+     "_learn_id",
+     "rows",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1614,
+     "_request",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1614,
+     "_request",
+     "tools",
+     "list[_Record] | None",
+     "_RR | None",
+     "list[dict[str, typing.Any]] | None"
+    ],
+    [
+     1648,
+     "_sized",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1711,
+     "foresee",
+     "actions",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1886,
+     "call_guess",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1912,
+     "fits",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1926,
+     "think",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1926,
+     "think",
+     "tools",
+     "list[_Record] | None",
+     "_RR | None",
+     "list[dict[str, typing.Any]] | None"
+    ],
+    [
+     1994,
+     "call_model",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1994,
+     "call_model",
+     "tools",
+     "list[_Record] | None",
+     "_RR | None",
+     "list[dict[str, typing.Any]] | None"
+    ],
+    [
+     1997,
+     "account",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     2898,
+     "start_forbid",
+     "return",
+     "tuple[_Ticket, list[_Record]] | None",
+     "tuple[_Ticket, _RR] | None",
+     "tuple[trial_agent._Ticket, list[dict[str, typing.Any]]] | None"
+    ],
+    [
+     2905,
+     "read_forbidden",
+     "started",
+     "tuple[_Ticket, list[_Record]] | None",
+     "tuple[_Ticket, _RR] | None",
+     "tuple[trial_agent._Ticket, list[dict[str, typing.Any]]] | None"
+    ],
+    [
+     4342,
+     "words_ahead",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     8779,
+     "recheck_links",
+     "links",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     8996,
+     "dead_end",
+     "links",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     10064,
+     "link_fix",
+     "links",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     10159,
+     "total_steps",
+     "steps",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     10159,
+     "total_steps",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     10207,
+     "total_done",
+     "steps",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     10210,
+     "tell_total",
+     "steps",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     10837,
+     "cart_calls",
+     "return",
+     "list[_Record] | None",
+     "_RR | None",
+     "list[dict[str, typing.Any]] | None"
+    ],
+    [
+     13802,
+     "listed",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     13805,
+     "offered",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     13825,
+     "context",
+     "return",
+     "tuple[list[_Record], list[_Record]]",
+     "tuple[_RR, _RR]",
+     "tuple[list[dict[str, typing.Any]], list[dict[str, typing.Any]]]"
+    ],
+    [
+     13837,
+     "join_opens",
+     "calls",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     13837,
+     "join_opens",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     13863,
+     "views_ahead",
+     "calls",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     13863,
+     "views_ahead",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     13953,
+     "notation_swap",
+     "calls",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     14079,
+     "run_calls",
+     "calls",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     14105,
+     "call_reply",
+     "calls",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     14362,
+     "carry_out",
+     "calls",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     14489,
+     "run",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     8303,
+     "by_letters",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ]
+   ],
+   "runtime_callables_checked": [
+    "CartGate.total_done",
+    "CartGate.total_steps",
+    "CartLines.cart_calls",
+    "Chains.recheck_links",
+    "Loom.call_reply",
+    "Loom.carry_out",
+    "Loom.context",
+    "Loom.join_opens",
+    "Loom.listed",
+    "Loom.offered",
+    "Loom.run",
+    "Loom.views_ahead",
+    "Request.start_forbid",
+    "Runtime.account",
+    "Runtime.call_guess",
+    "Runtime.call_model",
+    "Runtime.fits",
+    "Runtime.think",
+    "SearchStore.words_ahead",
+    "_EnvLane.foresee",
+    "_chars",
+    "_keyed_rows",
+    "_learn_id",
+    "_request",
+    "_sized",
+    "_table_text"
+   ],
+   "signature": "(problem_data: 'dict[str, Any]') -> 'list[dict[str, Any]]'"
+  },
+  "original": "a59306e9d2bd84a128bec502d32042c1668aa0f5704b88867c7c32ddeaff62f4",
+  "remaining": 13,
+  "source_rollback": true
+ },
+ "v89": {
+  "bytes_after": 899310,
+  "bytes_before": 899692,
+  "changed_sites": 40,
+  "code": {
+   "changed_annotation_constant_owners": [
+    "<module>",
+    "_EnvLane",
+    "Runtime",
+    "Request",
+    "SearchStore",
+    "Interview.check_heard",
+    "Chains",
+    "Follow",
+    "CartGate",
+    "CartLines",
+    "Loom"
+   ],
+   "module_inserted": [
+    [
+     "LOAD_NAME",
+     "list"
+    ],
+    [
+     "LOAD_NAME",
+     "_Record"
+    ],
+    [
+     "BINARY_SUBSCR",
+     null
+    ],
+    [
+     "STORE_NAME",
+     "_RR"
+    ]
+   ],
+   "module_raw_bytes": [
+    5784,
+    5796
+   ],
+   "nonmodule_code_sha256": "84bf459d32c50d7185d236e124208e5fca4b291bc1b5a2555b16fc55d341386e",
+   "nonmodule_identical_code": 2123,
+   "normalized_module_ops": 1928
+  },
+  "compacted": "0ca0d8316f79cd7508526318720fc353233cfbf667be27b90d417560f8601d2d",
+  "expanded_ast_identical": true,
+  "interface": {
+   "declaration_slots": 39,
+   "declarations": 33,
+   "exported": [
+    "agent_main"
+   ],
+   "module_names_added": [
+    "_RR"
+   ],
+   "resolved_slots": [
+    [
+     501,
+     "_table_text",
+     "return",
+     "list[_Record] | None",
+     "_RR | None",
+     "list[dict[str, typing.Any]] | None"
+    ],
+    [
+     594,
+     "_keyed_rows",
+     "return",
+     "list[_Record] | None",
+     "_RR | None",
+     "list[dict[str, typing.Any]] | None"
+    ],
+    [
+     898,
+     "_chars",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1323,
+     "_learn_id",
+     "rows",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1614,
+     "_request",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1614,
+     "_request",
+     "tools",
+     "list[_Record] | None",
+     "_RR | None",
+     "list[dict[str, typing.Any]] | None"
+    ],
+    [
+     1648,
+     "_sized",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1711,
+     "foresee",
+     "actions",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1886,
+     "call_guess",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1912,
+     "fits",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1926,
+     "think",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1926,
+     "think",
+     "tools",
+     "list[_Record] | None",
+     "_RR | None",
+     "list[dict[str, typing.Any]] | None"
+    ],
+    [
+     1994,
+     "call_model",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     1994,
+     "call_model",
+     "tools",
+     "list[_Record] | None",
+     "_RR | None",
+     "list[dict[str, typing.Any]] | None"
+    ],
+    [
+     1997,
+     "account",
+     "messages",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     2898,
+     "start_forbid",
+     "return",
+     "tuple[_Ticket, list[_Record]] | None",
+     "tuple[_Ticket, _RR] | None",
+     "tuple[trial_agent._Ticket, list[dict[str, typing.Any]]] | None"
+    ],
+    [
+     2905,
+     "read_forbidden",
+     "started",
+     "tuple[_Ticket, list[_Record]] | None",
+     "tuple[_Ticket, _RR] | None",
+     "tuple[trial_agent._Ticket, list[dict[str, typing.Any]]] | None"
+    ],
+    [
+     4342,
+     "words_ahead",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     8777,
+     "recheck_links",
+     "links",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     8994,
+     "dead_end",
+     "links",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     10062,
+     "link_fix",
+     "links",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     10157,
+     "total_steps",
+     "steps",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     10157,
+     "total_steps",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     10205,
+     "total_done",
+     "steps",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     10208,
+     "tell_total",
+     "steps",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     10835,
+     "cart_calls",
+     "return",
+     "list[_Record] | None",
+     "_RR | None",
+     "list[dict[str, typing.Any]] | None"
+    ],
+    [
+     13800,
+     "listed",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     13803,
+     "offered",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     13823,
+     "context",
+     "return",
+     "tuple[list[_Record], list[_Record]]",
+     "tuple[_RR, _RR]",
+     "tuple[list[dict[str, typing.Any]], list[dict[str, typing.Any]]]"
+    ],
+    [
+     13835,
+     "join_opens",
+     "calls",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     13835,
+     "join_opens",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     13861,
+     "views_ahead",
+     "calls",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     13861,
+     "views_ahead",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     13951,
+     "notation_swap",
+     "calls",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     14077,
+     "run_calls",
+     "calls",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     14103,
+     "call_reply",
+     "calls",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     14360,
+     "carry_out",
+     "calls",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     14487,
+     "run",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ],
+    [
+     8301,
+     "by_letters",
+     "return",
+     "list[_Record]",
+     "_RR",
+     "list[dict[str, typing.Any]]"
+    ]
+   ],
+   "runtime_callables_checked": [
+    "CartGate.total_done",
+    "CartGate.total_steps",
+    "CartLines.cart_calls",
+    "Chains.recheck_links",
+    "Loom.call_reply",
+    "Loom.carry_out",
+    "Loom.context",
+    "Loom.join_opens",
+    "Loom.listed",
+    "Loom.offered",
+    "Loom.run",
+    "Loom.views_ahead",
+    "Request.start_forbid",
+    "Runtime.account",
+    "Runtime.call_guess",
+    "Runtime.call_model",
+    "Runtime.fits",
+    "Runtime.think",
+    "SearchStore.words_ahead",
+    "_EnvLane.foresee",
+    "_chars",
+    "_keyed_rows",
+    "_learn_id",
+    "_request",
+    "_sized",
+    "_table_text"
+   ],
+   "signature": "(problem_data: 'dict[str, Any]') -> 'list[dict[str, Any]]'"
+  },
+  "original": "a212ec31f7c8f8ef7a78204d3ab370bc1ed945d71a22e8cb5e73103e3004502e",
+  "remaining": 689,
+  "source_rollback": true
+ }
+}
