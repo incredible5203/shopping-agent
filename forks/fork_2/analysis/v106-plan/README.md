@@ -2,6 +2,8 @@
 
 22 December 2026 in Berlin · [Frozen control](../../agent_v105.json) · [Investigation](review-Codex.md) · [Decision](../../update-plan-agent-v106-Codex-2026-12-22.md)
 
+**Current v106 plan.** Use the [revised decision](recheck/verified-Codex.json) and [additional checks](recheck/replay-Codex.sh). This directory retains the first-round measurements so the failed alternative can be reproduced.
+
 Use isolated Python 3.12 with assertions enabled in private/oro at this decision commit. The first command checks the archived evidence. The second regenerates the analysis and replaces its evidence files. Use a disposable checkout for regeneration with the same comparison corpus and local recorded-response fixtures. The isolated agent variants are written to a fresh temporary directory. No live inference, signing or submission is part of the driver.
 
 ```bash
@@ -26,6 +28,6 @@ xz -dc forks/fork_2/analysis/v106-plan/variables-Codex.tsv.xz | grep 'Interview.
 
 [The design](design-Codex.md) separates authorization, cost, identity, timing and exhaustion. [Focused interventions](contrast-Codex.json) test 11 variants. [Continuity](continuity-Codex.json) varies the timing and repetition of price replies. [The first buyer comparison](buyer-Codex.json) checks direct grants, separate clauses and non-grants. [The additional text experiment](literal-Codex.json) compares four ways to describe display text and their later releases. [The reconstruction experiment](intent-Codex.json) is observational. It never dispatches a delayed operation.
 
-The selected variant is **inscribed**. **stable** is the earlier, narrower wording trial. Both preserve the first protected basket. **both** refreshes it on later price replies. **strict** ignores a later edit grant. **pause** and **joined** test early blocking. Comparison against these rejected variants helps expose false improvements in aggregate pass counts. A zero in the chronological charge column does not mean that every other test family is clear.
+The initial variant **inscribed** is superseded by **scoped** after the [follow-up comparison](recheck/README.md). **stable** is the earlier, narrower wording trial. Both preserve the first protected basket. **both** refreshes it on later price replies. **strict** ignores a later edit grant. **pause** and **joined** test early blocking. Comparison against these rejected variants helps expose false improvements in aggregate pass counts. A zero in the chronological charge column does not mean that every other test family is clear.
 
 [Verification](verify-Codex.py) reconstructs trial hashes and checks retained visits, deltas and controls. [Gate checks](gates-Codex.json) bind independent static, transport, compatibility and comparison results to the selected bytes. [The decision record](verified-Codex.json) is a plan artifact. Only v105 has been frozen.

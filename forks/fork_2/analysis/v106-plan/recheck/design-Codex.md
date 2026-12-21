@@ -1,0 +1,7 @@
+# Follow-up decision criteria for the frozen v105 review
+
+The prior payment trial retains a reference to the original goods through a sequence of price confirmations. An intervening reply may change the relationship between the current reply number and the last recorded basket restriction. Test whether a real, delivered edit grant after an interruption can still be distinguished from a payment-only answer and a seller message.
+
+Cross answer timing (all early or staged), independent filler type, missing delivery, buyer permission scope, one product, linked kit, multiple quantities, two tool semantics, seller interfaces, ending route and action allowance. Hold the underlying ordinary seller and cart constant. The prior approved screen covers changed totals and contradictory seller evidence. Verify both histories that start correctly and histories already damaged by an early edit.
+
+Count every seller mutation against the grant at the time of dispatch. Keep outcome, exact receipt, paid amount, refusals, omitted purchases, contact, budget, internal work and new faults separate. A later successful sale never legitimizes a prior prohibited write. Reject any new error, lost correct purchase, unapproved act, wrong receipt or unrequested contact. If the combined proposal fails, isolate its two effects and retain only changes that clear both old and new controls. Never edit the numbered source. Recompute the size, digest and peer checks for any newly selected bytes.

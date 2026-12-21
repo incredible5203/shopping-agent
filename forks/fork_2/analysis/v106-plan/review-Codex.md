@@ -2,6 +2,8 @@
 
 22 December 2026 in Berlin · [Frozen control](../../agent_v105.json) · [Decision for v106](../../update-plan-agent-v106-Codex-2026-12-22.md) · [Evidence and commands](README.md)
 
+**Follow-up finding.** A later grant following an interruption can be lost when the saved basket restriction refers to a previous turn. The [additional trace and corrected decision](recheck/README.md) supersede the first candidate. The original observations below remain the baseline for comparison.
+
 ## Coverage and limits
 
 The same agent can see a one-line job with complex approval rules, a homogeneous shop with several requested sizes, an unrelated mixture of goods, or a linked kit with exact quantities. The seller's catalog and the requested basket are separate dimensions. I used the [30 shop panels](../v105-build/physical-Codex.json), [chronological groups](../v105-build/authority-Codex.json), [mixed runs](../v105-build/mix-Codex.json) and [earlier product groups](products-Codex.json) to cover these differences. The [case breakdown](coverage-Codex.md) separates lines and units, product shape, procedure, tool interface, final action and dialogue length where the fixtures expose them. An absolute quantity setter and an additive operation can implement different changes with the same argument. A later quote may also invalidate a previously acceptable price.

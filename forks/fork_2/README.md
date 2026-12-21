@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** [The v105 follow-up](analysis/v106-plan/recheck/README.md) identified 384 previously successful visits lost by the initial v106 proposal after an intervening reply. The [revised decision](update-plan-agent-v106-Codex-2026-12-22.md) selects the scoped transition and withdraws the earlier candidate. [The new checks](analysis/v106-plan/recheck/verified-Codex.json) cover 4,032 additional histories. Earlier unauthorized edits remain open. No v106 build has been installed.
+
 **December 22, 2026.** The [v105 review](analysis/v106-plan/review-Codex.md) follows 16 primary and 2,496 chronological failures to their first incorrect action. The [v106 decision](update-plan-agent-v106-Codex-2026-12-22.md) selects a basket check at payment and protection for quoted product text. The [local experiments](analysis/v106-plan/README.md) prevent 864 prohibited payments in the chronology panel while 2,816 earlier unauthorized edits remain. Preparation recovery is still under study. The frozen version remains v105.
 
 **December 22, 2026.** [Frozen v105](freeze-agent-v105-Codex-2026-12-22.md) preserves an existing basket restriction across questions, price opinions and seller quotations. The [implementation record](build-log-agent-v105-Codex.md) and [checks](analysis/v105-build/README.md) show 144 additional correct chronological visits and identical physical outcomes. Unauthorized actions remain. Evaluation only.
