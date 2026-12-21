@@ -2314,7 +2314,7 @@ class Runtime:
         if name==self.roles.get('ask') and isinstance(seen,(dict,str)) and re.search(r"\b(?:ask|asking|contact|contacting|questions|message|messages|messaging|before|without|after|cancel|call off|forget|question)\b",str(seen),re.I) and not any(k in ('stale','partial','reservation status') and v for k,v in self.result_fields(seen)) and (said:=self.delivered_answer(seen,'order')):
             phrase=' '.join(said.split())
             phrase=re.sub(r"^i (?:am unsure|don't know|do not know) about (?:my |the )?[a-z]+(?: [a-z]+){0,3}[.] (?=(?:never|do not) (?:pay|buy|order) without )","",phrase,flags=re.I)
-            if re.fullmatch(r"(?:please )?(?:check with me before charging (?:the|my) card|(?:get|obtain) my (?:permission|approval) before taking payment|ask me before you charge me)[.!]?",phrase,re.I):
+            if re.fullmatch(r"(?:please )?(?:check with me before charging (?:the|my) card|(?:get|obtain) my (?:permission|approval) before taking payment|ask me before you charge me|(?:never|do not|don[’\x27]t) charge (?:me|my card) without my (?:approval|permission)|i must approve (?:this|the) (?:purchase|order) before you pay)[.!]?",phrase,re.I):
                 phrase='Ask me before paying.'
 
             condition=re.search(r"\b(?:before|without|after)\b",phrase,re.I) and self.explicit_duties(phrase)
@@ -2323,7 +2323,7 @@ class Runtime:
                     self.process.append(dict(when='order',step='Obtain my explicit approval before paying.',messages=1,reply=True))
                 self.keep_messages()
                 self.approval_turn=self.step
-            if re.fullmatch(r"(?:please )?(?:(?:i want to )?(?:cancel|call off) (?:this|the|my) (?:order|purchase)|forget (?:this|the|my) (?:order|purchase))(?:,? please)?[.!]?",phrase,re.I):
+            if re.fullmatch(r"(?:please )?(?:(?:i (?:want|would like) to )?(?:cancel|call off) (?:this|the|my) (?:order|purchase)(?: now)?|forget (?:this|the|my) (?:order|purchase))(?:,? please)?[.!]?",phrase,re.I):
                 self.order_cancelled=True
                 self.closed_questions=True
             if re.fullmatch(r"(?:that is the last question i want to hear|the [a-z]+(?: [a-z]+){0,3} is important[.] no more questions)[.!]?",phrase,re.I):
@@ -8385,6 +8385,10 @@ class Interview:
           values={v for row in self.full.values() for k,v in (_fact_block(row) or {}).items() if k==field and isinstance(v,str)}
           part=r"([a-z]{3,24}(?:[ -][a-z]{3,24})?|[a-z]{2,8}[0-9]{1,5}|[0-9]{2,5}[a-z]{1,3})"
           hit=re.fullmatch(r"(?:i (?:need|require|must have) "+part+r" for (?:the|my) "+key+r"|(?:my|the) "+key+r" (?:has to|must|needs to) be "+part+r"|for (?:the|my) "+key+r",? i (?:need|require|must have) "+part+r"|(?:i need|i require|i'll be needing) (?:the |my )?"+key+r" (?:to be|to come out as|set to) "+part+r"|(?:please )?(?:set|keep) (?:the |my )?"+key+r" (?:to|at) "+part+r"|(?:i am|i'm) (?:firm|strict|particular|adamant|stubborn) about (?:the |my )?"+key+r",? and (?:it is|it's) "+part+r" or (?:nothing|no deal|i'm not interested))(?:,? please|, (?:no (?:substitutes|alternatives|exceptions|compromises|two ways about it)|nothing else))?[.!]?",words,re.I)
+          if (not hit and not paired and (rev:=re.fullmatch(part+r"\? (?:actually,? |no, )(?:make that|use) "+part+r"[.!]?",words,re.I))
+           and rev[1] in values and rev[1].lower()!=rev[2].lower() and not item.told and separate
+           and not getattr(self,'closed_questions',False) and not getattr(self,'held_topic',False)):
+              hit=re.fullmatch(part,rev[2])
           if hit:
               v=next(x for x in hit.groups() if x)
               if (not item.free and not item.dropped and not any(re.search(r'\b'+key+r'\b',str(x),re.I) for x in item.musts)
