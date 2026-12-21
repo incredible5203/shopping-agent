@@ -1,0 +1,48 @@
+# fork_2 v93 implementation decision
+
+Finalized 21 December 2026 in Berlin · [Frozen control](freeze-agent-v92-Codex-2026-12-21.md) · [Failure analysis and call paths](analysis/v93-plan/review-agent-v92-Codex.md) · [Paired results](analysis/v93-plan/README.md)
+
+## Decision
+
+Implement the [guard93 trial](analysis/v93-plan/trials-Codex.py) in the next build. Combine a first-answer restriction on cart changes with retention of the buyer's applicable payment limits. Keep the two effects independently testable. Leave the working, distribution and numbered v92 files unchanged during this decision. Evaluation and submission require separate actions.
+
+| Reference | Bytes | Usable room under 900,000 | SHA-256 |
+|---|---:|---:|---|
+| [v92 at 6931c33a0](agent_v92.py) | 899,911 | 88 | `70071c96a756b067338fc9e318a4d62bc0edf5850b05f415f0e3b5b5fd528514` |
+| [Selected disposable source](analysis/v93-plan/sources-Codex.json) | 899,735 | 264 | `e8c0894680d649aa424eebbe171a8e832c500e3499890788caaf020ae27bf314` |
+
+### A. Make room and prove the neutral change first
+
+Share one standard-library binding for `re.search` at its 236 direct call sites. This saves 913 bytes. It changes no pattern, flags, capture positions, function parameters, model, route, prompt, or agent entry point. The [proof](analysis/v93-plan/trials-Codex.py) expands the calls back to the original syntax tree, checks the module binding, restores the exact source and commutes the behavior change with the import. The compact-only control must reproduce every row. The proposed behavior adds 737 bytes. Without this saving it reaches 900,648, exceeding the permitted maximum by 649. Treat the size change as maintenance. It earns no originality credit. Repeat the team and common checks on the final installed bytes. Direct binding assumes the standard library function remains stable after import. A runner that replaces it at runtime requires a separate compatibility check.
+
+### B. Recognize one supported conversation
+
+Insert the shared decision in [Interview.note_reply](agent_v92.py#L8195) after existing buyer and delivery handling and before the cart exclusions. Keep it inside successful receipt processing. Require the first answer, a direct reply, the applicable final-instructions or order question, no scheduled process and no order events. Normalize case, spaces and terminal punctuation using the existing path.
+
+1. Match the entire answer. It must permit paying for the current contents and independently say to leave the cart or basket alone. Support the tested requests starting with “Please” or “You may”, optional “now”, and either possessive.
+2. Match the entire opening to [the ordered product and count pattern](agent_v92.py#L2080), an explicit wait for permission, approval or sign-off, one or two supported US-cent restrictions, and a leave-alone instruction. The supported recipient position can precede or follow that instruction. Do not infer this scope from a final sentence alone. Unmatched text continues through the frozen path. That fallback retains known failures.
+3. **Edit effect.** Set `cart_pause`. [The existing pre-dispatch veto](agent_v92.py#L2103) protects both absolute and incremental edits before physical mutation. Preserve the refusal path, existing mandatory contacts and the independent purchase decision. A partial kit stays partial.
+4. **Price effect.** Parse the matched restrictions as integer cents, including zero. Choose the smallest amount and prefer the strict comparison on a tie. A ban at or above the amount rejects equality. A ban above it allows equality. Retain the term for [purchase_hold](agent_v92.py#L12896) and its existing fee-inclusive, converted payable check. A missing verified amount cannot satisfy the term.
+5. Issue no new positive grant. Keep pending writes, customer choices, fulfillment requirements, compatibility, price refresh, previously refused orders and terminal duties in their existing order. Never edit first and undo later.
+
+Do not change global cancellation, generic request parsing, seller acceptance, quantity planning, page search, shared-tool routing, model selection or the allowed budget. The narrow scope matters. The [sentence-ending shortcut](analysis/v93-plan/matrix-lamps-Codex.json) loses 96 legitimate lighting purchases and the [recorder control](analysis/v93-plan/matrix-tape-Codex.json) loses 80.
+
+### C. Recheck before installation and freeze
+
+* Reconstruct the frozen control and all [six variants](analysis/v93-plan/sources-Codex.json). Check source identity before running the [archived verification](analysis/v93-plan/verify-Codex.sh). Require the actual new build to match the selected trial. Re-run the [full replay](analysis/v93-plan/replay-Codex.sh) with separate scratch folders for broad and customer-contract tests. Reconcile any peer changes explicitly.
+* Require the selected correct totals in [all ten panels](analysis/v93-plan/README.md). In particular, retain 832 authorized lighting sales while moving from 1,904 to 2,208 complete successes. The 240 edit gains and 64 price gains must survive combination. Reproduce 1,360/1,536 boundary cases, 736/1,056 recorder cases and 2,064/2,160 coastal cases. Verify direct and fallback outcomes separately, including held and empty baskets, one item, repeated quantities, linked kits, mixed products, sparse and detailed records, failed delivery, labels and later reauthorization.
+* Require zero individual lost successes, new adverse fields, extra checkout dispatches, unauthorized edits, additional contacts, inference requests, extra cost or reduced remaining steps relative to each paired record. Existing defects remain in the baseline. Verify every changed purchase or edit with the physical action ledger. Reject any unexplained difference in the 71 broad reports, recorded responses, historical observations or interleaved results. Re-run the full historical comparisons and a fresh shop at implementation time.
+* Verify 49 current local checks, independent platform checks, 23 simulator scenarios, the known older incomplete groups, and the 74 matched recordings. Inspect live-step reserve separately from local CPU. Preserve a legal ending at the shortest supported budget. Investigate repeated increases under controlled order and garbage collection. Keep the trial local until new evidence supports a release.
+* On failure, isolate size-only, edit-only, price-only and combined behavior against the same visit. Restore v92 from its verified bytes in the working and distribution files if the installed candidate fails. Never rewrite a numbered snapshot. A net gain does not excuse one new unauthorized action.
+
+## Ordered work after this decision
+
+| Priority and scope | Required change | Evidence and promotion condition |
+|---|---|---|
+| 1. Follow-up authority | Carry the accepted line and quantity revision, edit state, grant and price separately. Preserve payment-only repetitions. Release editing only on a real grant. Retain limits through joint permissions, clear only the waived limit, protect a fresh cancellation. | [Follow-up trial](analysis/v93-plan/next-Codex.json) recovers 64 boundary cases. It recognizes one adjacent repeat or payment phrase. Require reordered equivalents, three or more turns, receipts, failed contacts, intervening changes, genuine waivers and new totals before combining. |
+| 2. Revised products | Renew the required wait after a verified change. Carry the live monetary condition independently. Re-evaluate the exact revision and fee when the buyer approves. | The separate revision trial gains 64 lighting, 64 stationery and 32 print cases. Its joint trial with the follow-up change matches both on six subsets. It uses another import change and lacks broad validation. Test changed quantities, identity returning to the first product, seller suggestions, alternatives and buyer exceptions first. |
+| 3. Speaker, quotation, condition and disclosure | Split literal spans from customer directives. Bind the real question and delivered speaker. Preserve unknown conditions, distinguish conditional waivers and questions, and require a current fee-inclusive disclosure when called for. | Reject unconditional price restoration and waiver keyword matching. Recover legitimate tag purchases and compound restarts without permitting a reported grant. Preserve existing currency and wording controls. |
+| 4. Stock and fulfillment | First validate positive compatibility evidence on a substitute combination. Independently suppress only a confirmed repeated failed target. Require a read after an uncertain change and a new reason before retrying. | Compare actual held lines and receipts after partial writes, stock changes, mixed orders, identical products, unrelated accessories and replacement offers. Require the eight wrong kits and repeated refusal families to improve without blocking valid recovery. |
+| 5. Workload and discovery | Track redundant internal proposals and investigation cost. Keep search, pagination, missing attributes and time reserve in an independent evaluation. | Reuse a veto only when all material observations match. Require evidence across unfamiliar catalogs, changed tool names, empty pages, new quotes, single and combined endings before changing search or model calls. |
+
+Use model proposals for product and intent interpretation. Use delivered store and buyer evidence for every consequential decision. If the two disagree, obtain the specific missing observation or clarification when the user allows it and an ending step remains. Preserve the basket and withhold the unsupported action otherwise. The scope of v93 is A through C. Later work remains separately gated.
