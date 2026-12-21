@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** The [v103 review](analysis/v104-plan/review-Codex.md) follows 112 primary failures and separates premature edits from payment and tracking errors. The [v104 decision](update-plan-agent-v104-Codex-2026-12-21.md) selects a disposable combination with 96 more correct primary visits and no lost passes. All 2,640 [chronological failures](analysis/v104-plan/timing-Codex.tsv) remain. Keep v103 frozen for evaluation.
+
 **December 21, 2026.** [Frozen v103](freeze-agent-v103-Codex-2026-12-21.md) distinguishes quoted or blank answers, price conditions and changes of permission. The [implementation record](build-log-agent-v103-Codex.md) and [checks](analysis/v103-build/README.md) show 168 additional correct primary visits and unchanged timed outcomes. Unauthorized actions remain. Evaluation only.
 
 **December 21, 2026.** The [v102 review](analysis/v103-plan/review-Codex.md) traces all 280 failed primary visits through [ordered calls](analysis/v103-plan/ledger-Codex.tsv) and [shared state](analysis/v103-plan/state-Codex.tsv). The [v103 decision](update-plan-agent-v103-Codex-2026-12-21.md) selects the reply, amount and adjacent permission changes. [Disposable trials](analysis/v103-plan/README.md) prevent 168 primary charges with no lost successes. Timed edits, fee evidence and recovery remain open. v102 stays frozen for evaluation.
