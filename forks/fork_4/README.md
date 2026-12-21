@@ -1143,3 +1143,9 @@ The review links 694 attributes with 1,440 function definitions and checks the d
 [Build evidence](analysis/v77-build/README.md) · [Replay](analysis/v77-build/replay.md) · [Physical checks](analysis/v77-build/physical.md) · [Additional stores](analysis/v77-build/challenge.md) · [Manifest](analysis/v77-build/out/verified.json) · [Archive](agent_v77.py) · [Record](agent_v77.json) · [Gate](dist/gate-v77.json)
 
 Working revision `2e9e879effafd53deec92ab01122289c5680ffa8`, verified build `7edbaae761b1013fda38b8e77a878c7e9b4104fc`. Independent builder passes compared 522 and 522 peers. The additional question check eliminates 24 misleading contacts across 180 new visits and keeps 36 supported purchases. It adds 120 scripted inferences. The 540 historical outcomes stand, including 115 misses. Unresolved quote, authority and payment risks keep release on hold.
+
+## December 21 · v77 assessment and v78 decision
+
+[Decision](update-plan-agent-v78-2026-12-21.md) · [Failure analysis](analysis/v78-plan/README.md) · [Coverage](analysis/v78-plan/out/coverage.csv) · [Worlds and complexity](analysis/v78-plan/out/history.csv) · [Experiments](analysis/v78-plan/replay.md) · [Verification](analysis/v78-plan/verify.md) · [Manifest](analysis/v78-plan/out/verified.json)
+
+V77 is frozen at `81442cdb616daedb5565f92026930a1c17eecdf0`. Select UFC for the next local build. Its two price checks work together, and sharing cart traversal preserves distinct pre-edit and post-edit behavior. In 168 additional visits wrong orders drop from 87 to 27 and all 45 supported orders remain. Each new block adds five scripted calls. The trial leaves payment risk and historical misses unresolved. Hold release.
