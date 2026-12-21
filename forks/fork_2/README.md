@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** [Frozen v89](freeze-agent-v89-Codex-2026-12-21.md) matches the [verified build](analysis/v89-build/validation-Codex.json) at 899,692 bytes. Evaluation only. No submission or paid run.
+
 **December 21, 2026.** [Implemented v89](build-log-agent-v89-Codex.md) to retain prices through a payment veto and recognize a cancellation after an arrival inquiry. The [independent coastal shop](analysis/v89-build/tidelog-results-Codex.md) recovered 688 of 2,160 contracts and retained 392 authorized purchases. Unauthorized edits and charges remain.
 
 **December 21, 2026.** The [v88 failure review](analysis/v89-plan/review-agent-v88-Codex.md) and [paired experiments](analysis/v89-plan/README.md) support a [v89 plan](update-plan-agent-v89-Codex-2026-12-21.md) for preserving price limits through a veto and recognizing a second cancellation after a factual question. The joint trial gains 232 of 4,576 wording contracts and 112 of 3,072 field contracts with no lost success. Frozen v88 remains installed.
