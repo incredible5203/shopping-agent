@@ -2008,7 +2008,7 @@ class Runtime:
         return self.blocked('message unavailable')
       bound=(self.step+1,self.approval_scope(text)) if self.cart_lines and self.order_question(text) else None
       sent=(self.step+1,self.order_key()) if self.msg_used and self.cart_lines and not any(p['when']=='end' for p in self.process) else None
-    if name==buy and order and (paid:=getattr(self,'paid_at',None)) and paid<=self.step<=getattr(self,'paid_echo',paid):
+    if name==buy and order and (self.step==getattr(self,'paid_now',-1) or (paid:=getattr(self,'paid_at',None)) and paid<=self.step<=getattr(self,'paid_echo',paid)):
       self.hold_exit=True
       return self.blocked('payment recorded')
     at,paused,count=self.clock(),self.env.paused,self.env.count
@@ -2028,10 +2028,12 @@ class Runtime:
       and 1<=self.step<=min(3,self.max_steps) and getattr(self,'delivered_at',0)==self.step-1
       and name==(edit,ask,buy)[self.step-1]):
         self.delivered_at=self.step
-        if (self.step==3 and order and getattr(self,'delivered_order',False) and self.consent
+        if (self.step==3 and order and ((prior:=getattr(self,'delivered_order',False)) or getattr(self,'sale_ok',False)) and self.consent
         and self.consent==self.order_key()):
           if 'finished' in self.view:
-            if self.payment_recorded(_no_retry(data['observation'])):self.paid_at=self.step
+            if self.payment_recorded(_no_retry(data['observation'])):
+              if prior:self.paid_at=self.step
+              elif 'order_id'in data['observation']:self.paid_now=self.step
           elif self.payment_recorded(data['observation']) or self.permanent_stock_loss(data['observation']):
             self.stale_order=self.cart_lines.copy()
             self.paid_delivery=self.step,self.consent
@@ -9945,6 +9947,8 @@ class CartGate:
               self.delivered_order=self.simple_sale(text,delivered=True) or self.simple_sale(text,receipt=True,delivered=True)
             elif self.simple_sale(text):self.retry_at=self.step+1
             elif self.simple_sale(text,receipt=True):self.receipt_at=self.step+1
+          elif not direct and plain and self.step==2 and 'finished'in self.view and not getattr(self,'_once',False) and re.fullmatch(r'i confirm (my|this|the) order[.!]?',reply):
+            self.sale_ok=self.simple_sale(text,delivered=True)
         else:
           self.consent=''
           if re.match(r'^(?:no\b|stop\b|declin|reject|wait\b|hold\b)',reply):
@@ -16447,14 +16451,8 @@ class HrCore:
     if re.fullmatch(r'(?:that one is (?:much )?too (?:small|large) for me|i have decided to buy something else|(?:can|could|may) (?:we|i) decide (?:tomorrow|later|next week)|(?:can|could|would) you give me (?:another day|more time) to decide|could you get me a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead)[.?!]?',reply):return True
     if re.fullmatch(r'no[.!] the '+re.escape((row['color']+' '+row['title']).lower())+r' would clash with (?:the|my) [a-z]+[.!]?',reply):return True
     if 'finished' in self.view:return False
-    amount=r' and (?:the total is|i pay) ((?:below|under|less than|at most|no more than) [0-9]{1,9}(?:[.][0-9]{1,2})? [a-z]{3})[.!]?'
-    included=re.fullmatch(r'only if (?:shipping|delivery) is included'+amount,reply)
-    if included:reply='only if the total is '+included[1]
-    free=re.fullmatch(r'only if (?:shipping|delivery) is free'+amount,reply)
-    if re.fullmatch(r'only if (?:shipping|delivery) is free[.!]?',reply):self.free_delivery=row['sku']
-    elif free:
-      self.free_delivery=row['sku']
-      reply='only if the total is '+free[1]
+    cap=re.fullmatch(r'only if (?:(?:shipping|delivery) is (included|free) and (?:the total is|i pay)|the total is) (below|under|less than|at most|no more than) ([0-9]{1,9}(?:[.][0-9]{1,2})?) ([a-z]{3})[.!]?',reply)
+    if cap and cap[1]=='free' or re.fullmatch(r'only if (?:shipping|delivery) is free[.!]?',reply):self.free_delivery=row['sku']
     elif getattr(self,'free_delivery',None)==row['sku']:
       bound=getattr(self,'choice_ceiling',None)
       accept=r'i (?:will|can) pay (?:for )?(?:shipping|delivery)'
@@ -16464,8 +16462,7 @@ class HrCore:
           amount=(str(int(bound[2]))+r'(?:[.]00?)?' if bound[2].is_integer() else amount+('0?' if len(str(bound[2]).split('.')[1])==1 else ''))
       if re.fullmatch(accept+r'[.!]?',reply) or(bound and bound[0]==row['sku'] and re.fullmatch(accept+r'[.!] keep the '+amount+' '+bound[1].lower()+r' limit and (?:get|buy|order) (?:it|the '+re.escape(row['title'].lower())+r')[.!]?',reply)):
         self.free_delivery=None
-    cap=re.fullmatch(r'only if the total is (below|under|less than|at most|no more than) ([0-9]{1,9}(?:[.][0-9]{1,2})?) ([a-z]{3})[.!]?',reply)
-    if cap:self.choice_ceiling=(row['sku'],cap[3].upper(),(float(cap[2]) if '.' in cap[2] else int(cap[2])),cap[1] in('at most','no more than'))
+    if cap:self.choice_ceiling=(row['sku'],cap[4].upper(),(float(cap[3]) if '.' in cap[3] else int(cap[3])),cap[2] in('at most','no more than'))
     elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']
     and re.fullmatch(r'(?:i changed my mind[.!] )?(?:i withdraw|remove|drop) (?:the|that|my) (?:total |price |spending )?limit(?:[.!] | and )(?:please )?(?:buy|order|get) (?:it|the '+re.escape(row['title'].lower())+r')(?: now)?[.!]?',reply)):
       self.choice_ceiling=None
