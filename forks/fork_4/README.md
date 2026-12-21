@@ -1111,3 +1111,9 @@ The independent results reproduced on frozen v74. Keep AH isolated for local wor
 [Build evidence](analysis/v75-build/README.md) · [Reproduction](analysis/v75-build/replay.md) · [New challenges](analysis/v75-build/challenge.md) · [Manifest](analysis/v75-build/out/verified.json) · [Archive](agent_v75.py) · [Record](agent_v75.json) · [Gate](dist/gate-v75.json)
 
 Working revision `04fb41f756f1d018e78774f778d8f0fe1c7e5d4f`, verified distribution and lab `131788965eeb331268cbea5f030a786642490039`. The archive records the checkout at freeze time. An intervening change on a different line left the working source, distribution and verification files identical. Independent builder passes compared 519 and 520 peers. The current offer can now pause for a request for more decision time. Correct outcomes rise from 45 to 66 on 96 new scripted visits, retaining 39 supported purchases. No historical changes. The 39 repeat payment attempts in 63 continuations and the first-order and fee risks keep release on hold.
+
+## December 21 · v75 assessment and v76 decision
+
+[Decision](update-plan-agent-v76-2026-12-21.md) · [Analysis and coverage](analysis/v76-plan/README.md) · [Experiments](analysis/v76-plan/replay.md) · [Verification](analysis/v76-plan/verify.md) · [Manifest](analysis/v76-plan/out/verified.json)
+
+Frozen control `5d93f852e9d85c157a883da0fcf3e5a49dc4dc1e`. Select SIXY for local implementation only. The proposed charge check after a standalone order confirmation removes three rejected second requests in 63 continuations while leaving three more open. On the 432 contract cases it preserves all 117 supported fulfillments and removes 15 unsupported requests. All 115 historical misses remain open work. Keep release on hold.
