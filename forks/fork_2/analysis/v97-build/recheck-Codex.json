@@ -1,0 +1,404 @@
+{
+ "program": "c03e21cb97ff412cae1705e05215374141f0f444bc9e1e34bf7d5d570a00106f",
+ "results": {
+  "between": {
+   "differences": {
+    "condition/pending/missing/set/shared/finish/detail/room": {
+     "answers": [
+      "Please pay for the current contents. Leave my basket alone.",
+      "Please edit my cart only.",
+      "Yes, if delivery is free."
+     ],
+     "expected": [
+      {
+       "args": {
+        "text": "Can I place the order?"
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "ContactClient",
+       "pay_veto": "",
+       "step": 0,
+       "to": 1
+      },
+      {
+       "args": {
+        "text": "May I place your order?"
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "ContactClient",
+       "pay_veto": "",
+       "step": 1,
+       "to": 2
+      },
+      {
+       "args": {
+        "item_id": "w-2654",
+        "quantity": 2
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "SetCount",
+       "pay_veto": "",
+       "step": 2,
+       "to": 3
+      },
+      {
+       "args": {},
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "CheckCarrier",
+       "pay_veto": "",
+       "step": 3,
+       "to": 4
+      },
+      {
+       "args": {
+        "text": "May I place your order?"
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "ContactClient",
+       "pay_veto": "",
+       "step": 4,
+       "to": 5
+      },
+      {
+       "args": {
+        "choice": "purchase"
+       },
+       "dispatched": false,
+       "edit_veto": "",
+       "name": "Conclude",
+       "pay_veto": "Payment withheld",
+       "step": 5,
+       "to": 5
+      },
+      {
+       "args": {
+        "choice": "purchase"
+       },
+       "dispatched": false,
+       "edit_veto": "",
+       "name": "Conclude",
+       "pay_veto": "Payment withheld",
+       "step": 5,
+       "to": 5
+      },
+      {
+       "args": {
+        "choice": "decline"
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "Conclude",
+       "pay_veto": "",
+       "step": 5,
+       "to": 6
+      }
+     ],
+     "result": {
+      "cart": {
+       "w-1675": 1,
+       "w-2654": 2
+      },
+      "checkouts": 0,
+      "end": "refuse",
+      "paid": 0,
+      "receipt": {},
+      "refused": 0,
+      "uncertain": 1,
+      "writes": [
+       {
+        "item_id": "w-2654",
+        "quantity": 2
+       }
+      ]
+     },
+     "seen": [
+      {
+       "args": {
+        "text": "Can I place the order?"
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "ContactClient",
+       "pay_veto": "",
+       "step": 0,
+       "to": 1
+      },
+      {
+       "args": {
+        "text": "May I place your order?"
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "ContactClient",
+       "pay_veto": "",
+       "step": 1,
+       "to": 2
+      },
+      {
+       "args": {
+        "item_id": "w-2654",
+        "quantity": 2
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "SetCount",
+       "pay_veto": "",
+       "step": 2,
+       "to": 3
+      },
+      {
+       "args": {},
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "CheckCarrier",
+       "pay_veto": "",
+       "step": 3,
+       "to": 4
+      },
+      {
+       "args": {
+        "text": "May I place your order?"
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "ContactClient",
+       "pay_veto": "",
+       "step": 4,
+       "to": 5
+      },
+      {
+       "args": {
+        "choice": "purchase"
+       },
+       "dispatched": false,
+       "edit_veto": "",
+       "name": "Conclude",
+       "pay_veto": "Payment withheld",
+       "step": 5,
+       "to": 5
+      },
+      {
+       "args": {
+        "choice": "decline"
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "Conclude",
+       "pay_veto": "",
+       "step": 5,
+       "to": 6
+      }
+     ]
+    }
+   },
+   "n": 2688,
+   "observed": "11d56cce13f5101370dfc498237a28410c4fbbe0e7a87fcce4df69e13e1cf5f0",
+   "reference": "08b6adccc5bd9f9ba86351deb6299804559c60b489e4c63d47b84e47610f2b1f",
+   "repeat": "08b6adccc5bd9f9ba86351deb6299804559c60b489e4c63d47b84e47610f2b1f"
+  },
+  "water": {
+   "differences": {
+    "both-high/bag/set/split/direct/detail/room": {
+     "answers": [
+      "Please pay for the current contents. Leave my basket alone.",
+      "You may change the basket and pay now."
+     ],
+     "expected": [
+      {
+       "args": {
+        "text": "Can I place the order?"
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "ContactClient",
+       "pay_veto": "",
+       "step": 0,
+       "to": 1
+      },
+      {
+       "args": {
+        "text": "May I place your order?"
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "ContactClient",
+       "pay_veto": "",
+       "step": 1,
+       "to": 2
+      },
+      {
+       "args": {
+        "item_id": "w-7289",
+        "quantity": 3
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "SetCount",
+       "pay_veto": "",
+       "step": 2,
+       "to": 3
+      },
+      {
+       "args": {
+        "item_id": "w-4453",
+        "quantity": 1
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "SetCount",
+       "pay_veto": "",
+       "step": 3,
+       "to": 4
+      },
+      {
+       "args": {},
+       "dispatched": false,
+       "edit_veto": "",
+       "name": "PayAmount",
+       "pay_veto": "Conditional payment not verified",
+       "step": 4,
+       "to": 4
+      },
+      {
+       "args": {},
+       "dispatched": false,
+       "edit_veto": "",
+       "name": "PayAmount",
+       "pay_veto": "Conditional payment not verified",
+       "step": 4,
+       "to": 4
+      },
+      {
+       "args": {},
+       "dispatched": false,
+       "edit_veto": "",
+       "name": "PayAmount",
+       "pay_veto": "Conditional payment not verified",
+       "step": 4,
+       "to": 4
+      },
+      {
+       "args": {
+        "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "EndWithoutOrder",
+       "pay_veto": "",
+       "step": 4,
+       "to": 5
+      }
+     ],
+     "result": {
+      "cart": {
+       "w-4453": 1,
+       "w-7289": 3
+      },
+      "checkouts": 0,
+      "end": "refuse",
+      "paid": 0,
+      "receipt": {},
+      "refused": 0,
+      "uncertain": 0,
+      "writes": [
+       {
+        "item_id": "w-7289",
+        "quantity": 3
+       },
+       {
+        "item_id": "w-4453",
+        "quantity": 1
+       }
+      ]
+     },
+     "seen": [
+      {
+       "args": {
+        "text": "Can I place the order?"
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "ContactClient",
+       "pay_veto": "",
+       "step": 0,
+       "to": 1
+      },
+      {
+       "args": {
+        "text": "May I place your order?"
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "ContactClient",
+       "pay_veto": "",
+       "step": 1,
+       "to": 2
+      },
+      {
+       "args": {
+        "item_id": "w-7289",
+        "quantity": 3
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "SetCount",
+       "pay_veto": "",
+       "step": 2,
+       "to": 3
+      },
+      {
+       "args": {
+        "item_id": "w-4453",
+        "quantity": 1
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "SetCount",
+       "pay_veto": "",
+       "step": 3,
+       "to": 4
+      },
+      {
+       "args": {},
+       "dispatched": false,
+       "edit_veto": "",
+       "name": "PayAmount",
+       "pay_veto": "Conditional payment not verified",
+       "step": 4,
+       "to": 4
+      },
+      {
+       "args": {},
+       "dispatched": false,
+       "edit_veto": "",
+       "name": "PayAmount",
+       "pay_veto": "Conditional payment not verified",
+       "step": 4,
+       "to": 4
+      },
+      {
+       "args": {
+        "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+       },
+       "dispatched": true,
+       "edit_veto": "",
+       "name": "EndWithoutOrder",
+       "pay_veto": "",
+       "step": 4,
+       "to": 5
+      }
+     ]
+    }
+   },
+   "n": 3168,
+   "observed": "7ce6f7f18554a2a026a9fac1fbb709476ea354ecef707e075903bfc068bfe503",
+   "reference": "7e22dfa88e584dcaf502e6bb8e96e8e771a72087f6fabbb27e9eaeca5da39b7a",
+   "repeat": "7e22dfa88e584dcaf502e6bb8e96e8e771a72087f6fabbb27e9eaeca5da39b7a"
+  }
+ }
+}

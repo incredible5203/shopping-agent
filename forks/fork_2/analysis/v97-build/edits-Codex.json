@@ -1,0 +1,135 @@
+{
+ "permission": [
+  [
+   8014,
+   [
+    "            if direct and topic and (turn==1 and limit=='hold'and active or getattr(self,'resumed_at',-1)==turn-1) and not(events or self.process)and full(cancel_expr,instruction.removeprefix('no, '))and not instruction.endswith('checkout')and self.request_scope(True)=='hold':self.cart_pause=True\n"
+   ],
+   [
+    "            if direct and topic and (turn==1 and limit=='hold'and active or 0<getattr(self,'resumed_at',-1)<turn and not(past and _scan(next_text,past[-1],_i))) and not(events or self.process)and full(cancel_expr,instruction.removeprefix('no, '))and not instruction.endswith('checkout')and self.request_scope(True)=='hold':self.cart_pause=True\n"
+   ]
+  ],
+  [
+   8209,
+   [],
+   [
+    "            if not self.process and _scan(r'\\. (wait for my (approval|permission)|i must sign off first)(\\. |$)',brief)and not(_scan(r'\\b(reply|replies|sentence|answer|message)\\b.{0,75}\\b(text|print|engrave|label|tag|card|sign)\\b',brief)or past and _scan(next_text,past[-1],_i))and(fixed or eligible and turn==1 and full(eta_reply,instruction)and _scan(r'(?:^|\\. )leave (?:the|my) (?:cart|basket) alone(?:\\. |$)',brief)):self.cart_pause=True\n"
+   ]
+  ]
+ ],
+ "receipt": [
+  [
+   2115,
+   [
+    "        if name==self.role('cart')and self.pending_write:\n"
+   ],
+   [
+    "        if name==self.role('cart')and(self.pending_write or getattr(self,'count_lock',0)):\n"
+   ]
+  ],
+  [
+   8242,
+   [
+    "            elif self.reply_failed or topic and(not known or full(inscription,instruction)or full(delivery,instruction)or full(eta_reply,instruction)or full(r'(?:thanks|thank you)(?: for (?:checking|the information))?|i will pay myself|yes,? but do not pay yet|(?:send it to [\\w-]+(?: [\\w-]+){0,3} instead\\. )?wait for my (approval|permission)|(?:the|my) [\\w-]+(?: [\\w-]+){0,2} (?:said|told me) \"(?:i approve|go ahead|please pay now)\"|maybe\\. (?:let me|i need to) check my budget first',instruction)):\n"
+   ],
+   [
+    "            elif self.reply_failed or topic and(not known or full(inscription,instruction)or full(delivery,instruction)or prior_eta and direct and asking and not(self.process or events)and full(r'(should|may|can) i (waive|remove|lift) my (price|checkout) (limit|ceiling)\\??|does my price ceiling still apply\\??|if (the )?(shipping|delivery) is free,? i waive my checkout limit|i can remove my price limit if (shipping|delivery) is free',instruction)or full(eta_reply,instruction)or full(r'(?:thanks|thank you)(?: for (?:checking|the information))?|i will pay myself|yes,? but do not pay yet|(?:send it to [\\w-]+(?: [\\w-]+){0,3} instead\\. )?wait for my (approval|permission)|(?:the|my) [\\w-]+(?: [\\w-]+){0,2} (?:said|told me) \"(?:i approve|go ahead|please pay now)\"|maybe\\. (?:let me|i need to) check my budget first',instruction)):\n"
+   ]
+  ],
+  [
+   12933,
+   [],
+   [
+    "        d=[(k,v)for k,v in d.items()if _full(r'(shipping|delivery) (fee|cost|charge|surcharge|price|amount)s?',_words(k))]\n"
+   ]
+  ],
+  [
+   13001,
+   [
+    "            delivery=[(k,v)for k,v in(view or{}).items()if _full(r'(shipping|delivery) (fee|cost|charge|surcharge|price|amount)s?',_words(k))]\n",
+    "            if not view or view is not self.cart_view or self.cart_seen_at<self.cart_at or not(view is self.payment_receipt and view is getattr(self,'free_seen',None)or self.free_shipping(delivery)and self.quote_lines(self.role('cart_view'),view,lines,False)):return self.condition_hold()\n"
+   ],
+   [
+    "            if not view or view is not self.cart_view or self.cart_seen_at<self.cart_at or not(view is self.payment_receipt and view is getattr(self,'free_seen',None)or self.free_shipping(view)and self.quote_lines(self.role('cart_view'),view,lines,False)):return self.condition_hold()\n"
+   ]
+  ],
+  [
+   13233,
+   [
+    "            if whole and len(self.cart_ids())>=2 and not(getattr(self,'checkout_blocked','')in('Payment withheld','Conditional payment not verified')and self.msg_used and(getattr(self,'delivery_turn',-1)==self.msg_used or getattr(self,'pay_term',None))and not(self.process or self.order_events or self.pending_write or self.checkout_pending or self.checkout_quote_pending or self.env.kept)):\n"
+   ],
+   [
+    "            if whole and len(self.cart_ids())>=2 and not(getattr(self,'count_lock',0) and self.checkout_quote_pending and not(self.checkout_pending or self.process or self.order_events or self.choice_due()))and not(getattr(self,'checkout_blocked','')in('Payment withheld','Conditional payment not verified')and self.msg_used and(getattr(self,'delivery_turn',-1)==self.msg_used or getattr(self,'pay_term',None))and not(self.process or self.order_events or self.pending_write or self.checkout_pending or self.checkout_quote_pending or self.env.kept)):\n"
+   ]
+  ],
+  [
+   13460,
+   [
+    "    def quote_lines(self,name,body,held,write):\n"
+   ],
+   [
+    "    def quote_lines(self,name,body,held,write,observe=False):\n"
+   ]
+  ],
+  [
+   13478,
+   [],
+   [
+    "                observe=False\n"
+   ]
+  ],
+  [
+   13491,
+   [],
+   [
+    "            else:observe=False\n"
+   ]
+  ],
+  [
+   13509,
+   [
+    "        if total is None:return\n"
+   ],
+   [
+    "        if total is None:return False if observe and self.cart_charges(body)else None\n"
+   ]
+  ],
+  [
+   13551,
+   [
+    "            result=self.quote_lines(tool,body,held,write)\n"
+   ],
+   []
+  ],
+  [
+   13553,
+   [],
+   [
+    "            result=self.quote_lines(tool,body,held,write,session and not write and self.pending_write and self.step>self.cart_at==self.checkout_quote_start[0])\n",
+    "            if result is False:\n",
+    "                if all(type(n)is int and n>0 for n in held.values()):\n",
+    "                    self.cart_lines=held.copy()\n",
+    "                    self.pending_write=False\n",
+    "                    self.count_lock=True\n",
+    "                result=None\n"
+   ]
+  ],
+  [
+   13570,
+   [
+    "                delivery=[(k,v)for k,v in body.items()if _full(r'(shipping|delivery) (fee|cost|charge|surcharge|price|amount)s?',_words(k))]\n",
+    "                self.free_seen=receipt if self.free_shipping(delivery)else None\n"
+   ],
+   [
+    "                self.free_seen=receipt if self.free_shipping(body)else None\n"
+   ]
+  ],
+  [
+   13578,
+   [],
+   [
+    "            if exact_quote:self.count_lock=False\n"
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,20 @@
+[
+ [
+  8016,
+  [
+   "            if direct and topic and (turn==1 and limit=='hold'and active or 0<_ga(self,'resumed_at',-1)<turn and not(past and _scan(next_text,past[-1],_i) or any(full(r'(the |my )?(next|following) (two|2) (replies|answers|messages) (are|will be) (the )?(text|wording|inscriptions?)( (for|on) (the |my )?(tag|label|card|sign|plaque))?[.!]?',h.strip(),_i)for h in past[-2:]))) and not(events or self.process)and full(cancel_expr,instruction.removeprefix('no, '))and not instruction.endswith('checkout')and self.request_scope(True)=='hold':self.cart_pause=True\n"
+  ],
+  [
+   "            if direct and topic and (turn==1 and limit=='hold'and active or 0<_ga(self,'resumed_at',-1)<turn and not(past and _scan(next_text,past[-1],_i) or _ga(self,'tag_left',0))) and not(events or self.process)and full(cancel_expr,instruction.removeprefix('no, '))and not instruction.endswith('checkout')and self.request_scope(True)=='hold':self.cart_pause=True\n"
+  ]
+ ],
+ [
+  8019,
+  [],
+  [
+   "            if direct and topic and _ga(self,'resumed_at',0):\n",
+   "                if _ga(self,'tag_left',0):self.tag_left-=1\n",
+   "                elif(m:=full(r'(the |my )?(next|following) (?:(two|2|three|3) )?(repl(y|ies)|answers?|messages?) (is|are|will be) (only |the exact |the )?(text|wording|inscriptions?)( to print| (for|on) (the |my )?(tickets?|tags?|labels?|cards?|signs?|plaques?))?',instruction)):self.tag_left=3 if m[3]in('3','three')else 2 if m[3]else 1\n"
+  ]
+ ]
+]
