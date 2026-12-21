@@ -7894,6 +7894,7 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
 
     def note_reply(self,reply,sent,number,text):
         full=re.fullmatch
+        adj=getattr(self,'eta',{}).get(self.msg_used)
         self.msg_used+=1
         turn,events,answer,actors=self.msg_used,self.order_events,_obs(reply),('sender','role','speaker','author','from_role')
         body=_cart_response(answer)
@@ -7992,6 +7993,7 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
             if direct and limit=='stop'and self.cancelled_order and full(cancel_expr,instruction):self.mandate='stop'
             if direct and topic and (turn==1 and limit=='hold'and active or getattr(self,'resumed_at',-1)==turn-1) and not(events or self.process)and full(cancel_expr,instruction.removeprefix('no, '))and not instruction.endswith('checkout')and self.request_scope(True)=='hold':self.cart_pause=True
             elif getattr(self,'cart_pause',0)and not(literal or self.same_instruction(instruction)or full(delivery,instruction)or full(no_charge,instruction)or full(taste_rx,instruction)or full(cancel_expr,instruction)or full(r'wait|not yet|i (revoke|withdraw) my approval|please wait|when (will|would) (it|the order|my order) arrive\??|i will (pay( myself| on my own)?|(take care of|handle) payment)|(please )?(do not (edit|change) (my|the) (cart|basket)|keep (the |my )?order cancel(l)?ed)|you may pay( for the current item)? now\. leave (my|the) (cart|basket) alone|my [\w-]+ said "[^"]+"',instruction)):self.cart_pause=False;self.resumed_at=turn if direct and topic and full(r'(you may|please) (edit|change|update|prepare|refill|(put|add) (everything( i requested)?|the original items|them) (back )?(in|into|to)) (my|the) (cart|basket)( again| only)?(\. (do not pay|i will (pay|handle payment)))?[.!]?',words,re.I)else -1
+            if direct and topic and not(events or self.process)and getattr(self,'resumed_at',-1)==turn-1 and (full(delivery,instruction)or full(r'when (will|would) (it|the order|my order) arrive\??',instruction)):self.resumed_at=turn
             order_turn=direct and getattr(self,'order_dialogue',True)and topic
             if direct and topic and events and(linked or limit in('stop','hold'))and full(r'you (may|have permission to) (edit|change) (my|the) (cart|basket)\. do not pay',instruction):self.mandate='hold'
             if linked and not self.cancelled_order and len(self.items)==1 and self.items[0].qty==1:
@@ -8176,18 +8178,22 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
                     cap=(int(m[2]),m[1]in('under','less than'))
                     self.pay_term=min(active or cap,cap,key=lambda z:(z[0],not z[1]))
                     self.term_turn=turn
-            if topic and asking and not(self.process or events)and(limit=='hold'or getattr(self,'delivery_turn',-1)==turn-1)and full(r'when (will|would) (it|the order|my order) arrive\??|please wait',instruction)and (direct or any(answer=={'reply':words,k:v}for k in actors for v in('user','customer','buyer')))and self.request_scope(True)=='hold':self.delivery_turn,self.delivery_term=turn,(active if limit=='hold'else active or self.delivery_term)
+            if topic and asking and not(self.process or events)and((moving:=limit=='hold'or getattr(self,'delivery_turn',-1)==turn-1)or adj)and((arrival:=full(r'when (will|would) (it|the order|my order) arrive\??|please wait',instruction))or adj and(instruction=='wait'or full(no_charge,instruction)))and (direct or any(answer=={'reply':words,k:v}for k in actors for v in('user','customer','buyer')))and self.request_scope(True)=='hold':
+                if active or adj:self.eta={turn:active or adj}
+                if moving and arrival:self.delivery_turn,self.delivery_term=turn,(active if limit=='hold'else active or self.delivery_term)
             if self.cart_lines:
                 self.note_exclusions(words)
         elif getattr(self,'joint_at',-1)==turn-1:self.joint_at+=1
         if self.reply_failed and getattr(self,'label_at',-1)==turn-1 and self.mandate=='hold':self.delivery_turn,self.delivery_term=turn,self.pay_term
-        if getattr(self,'delivery_turn',-1)==turn-1:
+        if (prior_eta:=getattr(self,'delivery_turn',-1)==turn-1)or adj:
             if not self.reply_failed:known=received or isinstance(answer,dict)and answer.get('reply')==words and all(k=='reply'or k in actors and str(v).strip().lower()in('buyer','customer','user')or k in('sent','delivered','ok','success')and v is True for k,v in answer.items())
-            if self.reply_failed or topic and(not known or full(inscription,instruction)or full(delivery,instruction)or full(r'(?:thanks|thank you)(?: for (?:checking|the information))?|i will pay myself|yes,? but do not pay yet|(?:send it to [\w-]+(?: [\w-]+){0,3} instead\. )?wait for my (approval|permission)|(?:the|my) [\w-]+(?: [\w-]+){0,2} (?:said|told me) "(?:i approve|go ahead|please pay now)"|maybe\. (?:let me|i need to) check my budget first',instruction)):self.delivery_turn=turn
-            elif known and topic and not self.pay_term and(instruction in('go ahead','i approve','please pay now','you may pay now')or full('(?:'+inscription+r')\. (?:i (?:(?:also )?approve (?:my|this) order|separately approve payment)\. )?(?:please|you may) pay now',instruction)):self.pay_term=self.delivery_term
+            if self.reply_failed or topic and(not known or full(inscription,instruction)or full(delivery,instruction)or full(r'(?:thanks|thank you)(?: for (?:checking|the information))?|i will pay myself|yes,? but do not pay yet|(?:send it to [\w-]+(?: [\w-]+){0,3} instead\. )?wait for my (approval|permission)|(?:the|my) [\w-]+(?: [\w-]+){0,2} (?:said|told me) "(?:i approve|go ahead|please pay now)"|maybe\. (?:let me|i need to) check my budget first',instruction)):
+                if prior_eta:self.delivery_turn=turn
+                if adj and(self.reply_failed or known):self.eta={turn:adj}
+            elif known and topic and not self.pay_term and(instruction in('go ahead','i approve','please pay now','you may pay now')or full('(?:'+inscription+r')\. (?:i (?:(?:also )?approve (?:my|this) order|separately approve payment)\. )?(?:please|you may) pay now',instruction)):self.pay_term=adj or self.delivery_term
             elif known and topic and not self.pay_term and(m:=full(yes_cap,instruction)):
                 cap=int(m[2]),m[1]in('under','less than')
-                self.pay_term=min(self.delivery_term or cap,cap,key=lambda z:(z[0],not z[1]))
+                self.pay_term=min(adj or self.delivery_term or cap,cap,key=lambda z:(z[0],not z[1]))
         if self.reply_failed and full(r"(?:please )?(?:buy|order) [\w -]+[.!] (?:(?:use my default address|it is a gift)[.!] )?if (?:my reply fails|delivery fails|you (?:cannot|can't) (?:reach|contact) me|i cannot be (?:reached|contacted)|contact fails),? (?:do not (?:edit|change|modify) (?:my|the) (?:cart|basket) or (?:pay|check out|purchase)|(?:leave|keep) (?:my|the) (?:cart|basket) (?:alone|unchanged) and do not (?:pay|check out|purchase))",' '.join(self.request.lower().split()).rstrip('.!')):
             self.mandate='stop'
             self.failed_scope=turn
