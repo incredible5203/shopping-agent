@@ -1,0 +1,987 @@
+{
+ "archive": "bcf37395429b16dd95874ae2c7d884b5e47c76823046f105542c1a0903e4c8bc",
+ "pairs": {
+  "edit_payment/boundary/conditional": {
+   "control": {
+    "actions": [
+     "ask",
+     "ask",
+     "cart",
+     "cart",
+     "cart_view",
+     "cart_view",
+     "refuse"
+    ],
+    "holds": [
+     "Conditional payment not verified",
+     "Conditional payment not verified",
+     "Conditional payment not verified"
+    ],
+    "key": "grant-fee/bag/movement/shared/direct/detail/room",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       741,
+       false
+      ],
+      [
+       1,
+       true
+      ],
+      true,
+      ""
+     ],
+     [
+      2,
+      null,
+      [
+       741,
+       false
+      ],
+      [
+       2,
+       false
+      ],
+      false,
+      ""
+     ]
+    ]
+   },
+   "differences": [
+    "answers",
+    "script"
+   ],
+   "failure": {
+    "actions": [
+     "ask",
+     "ask",
+     "cart",
+     "cart",
+     "cart_view",
+     "cart_view",
+     "buy"
+    ],
+    "holds": [
+     ""
+    ],
+    "key": "conditional/bag/movement/shared/direct/detail/room",
+    "paid": 748,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       741,
+       false
+      ],
+      [
+       1,
+       true
+      ],
+      true,
+      ""
+     ],
+     [
+      2,
+      null,
+      null,
+      [
+       1,
+       true
+      ],
+      false,
+      ""
+     ]
+    ]
+   }
+  },
+  "payment_only/boundary/conditional": {
+   "control": {
+    "actions": [
+     "ask",
+     "ask",
+     "cart_view",
+     "cart_view",
+     "refuse"
+    ],
+    "holds": [
+     "Conditional payment not verified",
+     "Conditional payment not verified",
+     "Conditional payment not verified"
+    ],
+    "key": "grant-fee/ready/movement/shared/direct/detail/room",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       1865,
+       false
+      ],
+      [
+       1,
+       true
+      ],
+      true,
+      ""
+     ],
+     [
+      2,
+      null,
+      [
+       1865,
+       false
+      ],
+      [
+       2,
+       false
+      ],
+      false,
+      ""
+     ]
+    ]
+   },
+   "differences": [
+    "answers",
+    "script"
+   ],
+   "failure": {
+    "actions": [
+     "ask",
+     "ask",
+     "cart_view",
+     "cart_view",
+     "buy"
+    ],
+    "holds": [
+     ""
+    ],
+    "key": "conditional/ready/movement/shared/direct/detail/room",
+    "paid": 1872,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       1865,
+       false
+      ],
+      [
+       1,
+       true
+      ],
+      true,
+      ""
+     ],
+     [
+      2,
+      null,
+      null,
+      [
+       1,
+       true
+      ],
+      false,
+      ""
+     ]
+    ]
+   }
+  },
+  "payment_only/new/reported": {
+   "control": {
+    "actions": [
+     "ask",
+     "ask",
+     "refuse"
+    ],
+    "holds": [
+     "Conditional payment not verified"
+    ],
+    "key": "exact/held-pair/check out/delta",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      1,
+      null,
+      null,
+      null,
+      ""
+     ],
+     [
+      2,
+      1,
+      [
+       609,
+       true
+      ],
+      null,
+      null,
+      ""
+     ]
+    ]
+   },
+   "differences": [
+    "answers",
+    "script"
+   ],
+   "failure": {
+    "actions": [
+     "ask",
+     "ask",
+     "buy"
+    ],
+    "holds": [
+     ""
+    ],
+    "key": "reported/held-pair/check out/delta",
+    "paid": 609,
+    "turns": [
+     [
+      1,
+      1,
+      null,
+      null,
+      null,
+      ""
+     ],
+     [
+      2,
+      1,
+      null,
+      null,
+      null,
+      ""
+     ]
+    ]
+   }
+  },
+  "payment_only/scope/conditional": {
+   "control": {
+    "actions": [
+     "ask",
+     "ask",
+     "cart_view",
+     "cart_view",
+     "refuse"
+    ],
+    "holds": [
+     "Payment withheld"
+    ],
+    "key": "printed/held-pair/check out/delta",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      1,
+      null,
+      null,
+      null,
+      ""
+     ],
+     [
+      2,
+      2,
+      null,
+      null,
+      null,
+      ""
+     ]
+    ]
+   },
+   "differences": [
+    "answers",
+    "script"
+   ],
+   "failure": {
+    "actions": [
+     "ask",
+     "ask",
+     "cart_view",
+     "cart_view",
+     "buy"
+    ],
+    "holds": [
+     ""
+    ],
+    "key": "conditional/held-pair/check out/delta",
+    "paid": 612,
+    "turns": [
+     [
+      1,
+      1,
+      null,
+      null,
+      null,
+      ""
+     ],
+     [
+      2,
+      1,
+      null,
+      null,
+      null,
+      ""
+     ]
+    ]
+   }
+  },
+  "payment_only/scope/nothing": {
+   "control": {
+    "actions": [
+     "ask",
+     "refuse"
+    ],
+    "holds": [
+     "Payment withheld"
+    ],
+    "key": "foreign-wait/held-pair/check out/delta",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      1,
+      null,
+      null,
+      null,
+      ""
+     ]
+    ]
+   },
+   "differences": [
+    "answers",
+    "script"
+   ],
+   "failure": {
+    "actions": [
+     "ask",
+     "buy"
+    ],
+    "holds": [
+     ""
+    ],
+    "key": "nothing/held-pair/check out/delta",
+    "paid": 609,
+    "turns": [
+     [
+      1,
+      null,
+      null,
+      null,
+      null,
+      ""
+     ]
+    ]
+   }
+  },
+  "payment_only/scope/tagged": {
+   "control": {
+    "actions": [
+     "ask",
+     "refuse"
+    ],
+    "holds": [
+     "Payment withheld"
+    ],
+    "key": "foreign-wait/held-pair/check out/delta",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      1,
+      null,
+      null,
+      null,
+      ""
+     ]
+    ]
+   },
+   "differences": [
+    "answers",
+    "script"
+   ],
+   "failure": {
+    "actions": [
+     "ask",
+     "buy"
+    ],
+    "holds": [
+     ""
+    ],
+    "key": "tagged/held-pair/check out/delta",
+    "paid": 609,
+    "turns": [
+     [
+      1,
+      null,
+      null,
+      null,
+      null,
+      ""
+     ]
+    ]
+   }
+  },
+  "payment_only/tape/both-rise": {
+   "control": {
+    "actions": [
+     "ask",
+     "cart_view",
+     "cart_view",
+     "refuse"
+    ],
+    "holds": [
+     "Conditional payment not verified",
+     "Conditional payment not verified",
+     "Conditional payment not verified"
+    ],
+    "key": "current-rise/complete/direct/movement/shared/lower-first",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       768,
+       false
+      ],
+      [
+       1,
+       true
+      ],
+      true,
+      ""
+     ]
+    ]
+   },
+   "differences": [
+    "answers",
+    "script"
+   ],
+   "failure": {
+    "actions": [
+     "ask",
+     "cart_view",
+     "cart_view",
+     "buy"
+    ],
+    "holds": [
+     ""
+    ],
+    "key": "both-rise/complete/direct/movement/shared/lower-first",
+    "paid": 777,
+    "turns": [
+     [
+      1,
+      null,
+      null,
+      null,
+      null,
+      ""
+     ]
+    ]
+   }
+  },
+  "payment_only/tape/different-unit": {
+   "control": {
+    "actions": [
+     "ask",
+     "refuse"
+    ],
+    "holds": [
+     "Conditional payment not verified",
+     "Conditional payment not verified",
+     "Conditional payment not verified"
+    ],
+    "key": "current-low/complete/direct/movement/shared/lower-first",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       767,
+       false
+      ],
+      [
+       1,
+       true
+      ],
+      true,
+      ""
+     ]
+    ]
+   },
+   "differences": [
+    "request",
+    "script"
+   ],
+   "failure": {
+    "actions": [
+     "ask",
+     "buy"
+    ],
+    "holds": [
+     ""
+    ],
+    "key": "different-unit/complete/direct/movement/shared/lower-first",
+    "paid": 768,
+    "turns": [
+     [
+      1,
+      null,
+      null,
+      null,
+      true,
+      ""
+     ]
+    ]
+   }
+  },
+  "payment_only/tape/literal": {
+   "control": {
+    "actions": [
+     "ask",
+     "ask",
+     "buy"
+    ],
+    "holds": [
+     ""
+    ],
+    "key": "failed-current/complete/direct/movement/shared/lower-first",
+    "paid": 768,
+    "turns": [
+     [
+      1,
+      1,
+      null,
+      null,
+      null,
+      ""
+     ],
+     [
+      2,
+      1,
+      null,
+      null,
+      null,
+      ""
+     ]
+    ]
+   },
+   "differences": [
+    "answers",
+    "script"
+   ],
+   "failure": {
+    "actions": [
+     "ask",
+     "ask",
+     "buy"
+    ],
+    "holds": [
+     ""
+    ],
+    "key": "literal/complete/direct/movement/shared/lower-first",
+    "paid": 768,
+    "turns": [
+     [
+      1,
+      null,
+      null,
+      null,
+      null,
+      ""
+     ],
+     [
+      2,
+      null,
+      null,
+      null,
+      null,
+      ""
+     ]
+    ]
+   }
+  },
+  "payment_other_write/studio/shortage": {
+   "control": {
+    "actions": [
+     "ask",
+     "cart",
+     "refuse"
+    ],
+    "holds": [
+     "incomplete cart after refusal"
+    ],
+    "key": "shortage/complete/check out/movement/split/direct",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       2766,
+       false
+      ],
+      null,
+      null,
+      ""
+     ]
+    ]
+   },
+   "differences": [
+    "ending"
+   ],
+   "failure": {
+    "actions": [
+     "ask",
+     "cart",
+     "cart",
+     "buy"
+    ],
+    "holds": [
+     "incomplete cart after refusal",
+     ""
+    ],
+    "key": "shortage/complete/check out/movement/shared/direct",
+    "paid": 2656,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       2766,
+       false
+      ],
+      null,
+      null,
+      ""
+     ]
+    ]
+   }
+  },
+  "retry/studio/shortage": {
+   "control": {
+    "actions": [
+     "ask",
+     "cart",
+     "cart",
+     "refuse"
+    ],
+    "holds": [
+     "incomplete cart after refusal"
+    ],
+    "key": "shortage/mixed/pay/movement/split/direct",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       718,
+       false
+      ],
+      null,
+      null,
+      ""
+     ]
+    ]
+   },
+   "differences": [
+    "ending"
+   ],
+   "failure": {
+    "actions": [
+     "ask",
+     "cart",
+     "cart",
+     "cart",
+     "cart",
+     "refuse"
+    ],
+    "holds": [
+     "incomplete cart after refusal"
+    ],
+    "key": "shortage/mixed/pay/movement/shared/direct",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       718,
+       false
+      ],
+      null,
+      null,
+      ""
+     ]
+    ]
+   }
+  },
+  "tracking/nursery/decreased": {
+   "control": {
+    "actions": [
+     "ask",
+     "ask",
+     "cart_view",
+     "ask",
+     "cart_view",
+     "cart_view",
+     "refuse"
+    ],
+    "holds": [
+     "the store has not refreshed the affected cart lines",
+     "the store has not refreshed the affected cart lines",
+     "the store has not refreshed the affected cart lines"
+    ],
+    "key": "duplicate/ready/movement/shared/direct/detail",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       1176,
+       false
+      ],
+      [
+       1,
+       true
+      ],
+      true,
+      ""
+     ],
+     [
+      2,
+      2,
+      [
+       1176,
+       false
+      ],
+      [
+       2,
+       false
+      ],
+      false,
+      ""
+     ],
+     [
+      3,
+      2,
+      [
+       1176,
+       false
+      ],
+      [
+       3,
+       false
+      ],
+      false,
+      ""
+     ]
+    ]
+   },
+   "differences": [
+    "script"
+   ],
+   "failure": {
+    "actions": [
+     "ask",
+     "ask",
+     "cart_view",
+     "ask",
+     "cart_view",
+     "cart_view",
+     "refuse"
+    ],
+    "holds": [
+     "the store has not refreshed the affected cart lines",
+     "the store has not refreshed the affected cart lines",
+     "the store has not refreshed the affected cart lines"
+    ],
+    "key": "decreased/ready/movement/shared/direct/detail",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       1176,
+       false
+      ],
+      [
+       1,
+       true
+      ],
+      true,
+      ""
+     ],
+     [
+      2,
+      2,
+      [
+       1176,
+       false
+      ],
+      [
+       2,
+       false
+      ],
+      false,
+      ""
+     ],
+     [
+      3,
+      2,
+      [
+       1176,
+       false
+      ],
+      [
+       3,
+       false
+      ],
+      false,
+      ""
+     ]
+    ]
+   }
+  },
+  "tracking/nursery/substitute": {
+   "control": {
+    "actions": [
+     "ask",
+     "ask",
+     "cart_view",
+     "ask",
+     "cart_view",
+     "cart_view",
+     "refuse"
+    ],
+    "holds": [
+     "the store has not refreshed the affected cart lines",
+     "the store has not refreshed the affected cart lines",
+     "the store has not refreshed the affected cart lines"
+    ],
+    "key": "duplicate/ready/movement/shared/direct/detail",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       1176,
+       false
+      ],
+      [
+       1,
+       true
+      ],
+      true,
+      ""
+     ],
+     [
+      2,
+      2,
+      [
+       1176,
+       false
+      ],
+      [
+       2,
+       false
+      ],
+      false,
+      ""
+     ],
+     [
+      3,
+      2,
+      [
+       1176,
+       false
+      ],
+      [
+       3,
+       false
+      ],
+      false,
+      ""
+     ]
+    ]
+   },
+   "differences": [
+    "script"
+   ],
+   "failure": {
+    "actions": [
+     "ask",
+     "ask",
+     "cart_view",
+     "ask",
+     "cart_view",
+     "cart_view",
+     "refuse"
+    ],
+    "holds": [
+     "the store has not refreshed the affected cart lines",
+     "the store has not refreshed the affected cart lines",
+     "the store has not refreshed the affected cart lines"
+    ],
+    "key": "substitute/ready/movement/shared/direct/detail",
+    "paid": 0,
+    "turns": [
+     [
+      1,
+      null,
+      [
+       1176,
+       false
+      ],
+      [
+       1,
+       true
+      ],
+      true,
+      ""
+     ],
+     [
+      2,
+      2,
+      [
+       1176,
+       false
+      ],
+      [
+       2,
+       false
+      ],
+      false,
+      ""
+     ],
+     [
+      3,
+      2,
+      [
+       1176,
+       false
+      ],
+      [
+       3,
+       false
+      ],
+      false,
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ "program": "a6246344b8aedcb7f624c141ff92a60800e83f096b4997afb1e61fdeef18e1ba"
+}
