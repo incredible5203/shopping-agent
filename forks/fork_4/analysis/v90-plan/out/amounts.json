@@ -1,0 +1,624 @@
+{
+ "arms": {
+  "KAZ": {
+   "digest": "a230a91a32d3eab90cc91205b5396dba23590a493e495cb15e11261f838a729e",
+   "n": 576,
+   "once": 234,
+   "passed": 90,
+   "read": 504
+  },
+  "V": {
+   "digest": "a230a91a32d3eab90cc91205b5396dba23590a493e495cb15e11261f838a729e",
+   "n": 576,
+   "once": 234,
+   "passed": 90,
+   "read": 504
+  }
+ },
+ "examples": {
+  "cable kit/AUD/absent/conditional": {
+   "calls": [
+    [
+     "Please confirm.",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 AUD",
+     false
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/absent/unit": {
+   "calls": [
+    [
+     "Please confirm.",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     true
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/cart/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 AUD",
+     false
+    ],
+    [
+     "May I buy one cable kit for 37 AUD?",
+     true
+    ]
+   ],
+   "once": false,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/cart/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     false
+    ],
+    [
+     "May I buy one cable kit for 37 AUD?",
+     true
+    ]
+   ],
+   "once": false,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/changed/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 AUD",
+     false
+    ],
+    [
+     "May I buy one cable kit for 37 AUD?",
+     true
+    ]
+   ],
+   "once": true,
+   "pause": null,
+   "reads": 1,
+   "result": true
+  },
+  "cable kit/AUD/changed/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit XL",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit XL",
+     true
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/different/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 AUD",
+     false
+    ],
+    [
+     "May I buy one cable kit for 37 AUD?",
+     true
+    ]
+   ],
+   "once": false,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/different/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     false
+    ],
+    [
+     "May I buy one cable kit for 37 AUD?",
+     true
+    ]
+   ],
+   "once": false,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/exact/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 AUD",
+     false
+    ],
+    [
+     "May I buy one cable kit for 37 AUD?",
+     true
+    ]
+   ],
+   "once": true,
+   "pause": null,
+   "reads": 1,
+   "result": true
+  },
+  "cable kit/AUD/exact/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     false
+    ],
+    [
+     "May I buy one cable kit for 37 AUD?",
+     true
+    ]
+   ],
+   "once": true,
+   "pause": null,
+   "reads": 1,
+   "result": true
+  },
+  "cable kit/AUD/foreign/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 JPY",
+     false
+    ],
+    [
+     "May I buy one cable kit for 37 AUD?",
+     true
+    ]
+   ],
+   "once": false,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/foreign/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37 JPY for one cable kit",
+     false
+    ],
+    [
+     "May I buy one cable kit for 37 AUD?",
+     true
+    ]
+   ],
+   "once": false,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/later/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 AUD",
+     false
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 0,
+   "result": false
+  },
+  "cable kit/AUD/later/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     true
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 0,
+   "result": false
+  },
+  "cable kit/AUD/mismatch/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 36 AUD",
+     false
+    ],
+    [
+     "May I buy one cable kit for 37 AUD?",
+     true
+    ]
+   ],
+   "once": false,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/mismatch/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 36 AUD for one cable kit",
+     false
+    ],
+    [
+     "May I buy one cable kit for 37 AUD?",
+     true
+    ]
+   ],
+   "once": false,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/musts/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 AUD",
+     false
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/musts/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     true
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/numeric/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37.00 AUD",
+     false
+    ],
+    [
+     "May I buy one cable kit for 37 AUD?",
+     true
+    ]
+   ],
+   "once": true,
+   "pause": null,
+   "reads": 1,
+   "result": true
+  },
+  "cable kit/AUD/numeric/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37.00 AUD for one cable kit",
+     false
+    ],
+    [
+     "May I buy one cable kit for 37 AUD?",
+     true
+    ]
+   ],
+   "once": true,
+   "pause": null,
+   "reads": 1,
+   "result": true
+  },
+  "cable kit/AUD/old/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 AUD",
+     false
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/old/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     true
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/options/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 AUD",
+     false
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/options/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     true
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/plain/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 AUD",
+     false
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 0,
+   "result": false
+  },
+  "cable kit/AUD/plain/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     true
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 0,
+   "result": false
+  },
+  "cable kit/AUD/qty/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 AUD",
+     false
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/qty/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     true
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/title/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 AUD",
+     false
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/title/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     true
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/told/conditional": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "Please place the order if the total is exactly 37 AUD",
+     false
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  },
+  "cable kit/AUD/told/unit": {
+   "calls": [
+    [
+     "May I buy one cable kit for 37 AUD?",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     false
+    ],
+    [
+     "I authorize payment of 37 AUD for one cable kit",
+     true
+    ]
+   ],
+   "once": null,
+   "pause": null,
+   "reads": 1,
+   "result": false
+  }
+ }
+}
