@@ -3816,7 +3816,6 @@ class CatalogNotes:
       self.sold_lines.update(lines)
     return gone
   def change_needs(self,got,lines,changed):
-    added:Names=set()
     drops=[e for e in _items(got.get('drop')) if isinstance(e,dict) and str(e.get('need') or '').strip()]
     adds=[e for e in _items(got.get('add')) if isinstance(e,dict) and str(e.get('need') or '').strip()]
     for entry in drops:
@@ -3840,7 +3839,6 @@ class CatalogNotes:
         item.dropped.remove(need)
       if need not in item.musts+item.told:
         item.told.append(need)
-      added.add(need)
       changed.append(f'added {need}')
     return drops
   @_soft('')
@@ -13381,12 +13379,8 @@ def _he_band_canon(text):
   text=_he_band_norm(text).replace('&',' and ')
   text=re.sub(r'(?<![\d.,])(\d[\d.,]*\s*[a-z%"\']{0,7}\.?)\s+to\s+(?=\d)',r'\1-',text)
   text=re.sub(r'(\d)\s+(?=[a-z%"\'])',r'\1',text)
-  text=re.sub(r'[a-z]+',lambda m:_he_band_one(m.group(0)),text)
+  text=re.sub(r'[a-z]+',lambda m:_he_sing(m.group(0)),text)
   return re.sub(r'\s+','',text)
-def _he_band_one(word):
-  if len(word)>4 and re.search(r'(?:ch|sh|x|ss)es$',word):
-    return word[:-2]
-  return word[:-1] if len(word)>2 and word.endswith('s') and not word.endswith('ss') else word
 def _he_band_parts(value):
   parts={}
   for piece in [str(value or '')]+re.split(r'[,;|/]',str(value or '')):
