@@ -16,8 +16,8 @@ ROOT = FORK.parents[1]
 PLAN = "2fb4dc61ac9203ef9d0e5794967d8c42086bf258"
 FREEZE = "a71c44cc9e17c809d321b65f74c0ac0e4e8ff8e4"
 FINAL = "CNDRIVK"
-SIZE = 898046
-SHA = "d9886d913a705862ba8dc97675af4be63435f727ea8e2cdc1808b788fea97caf"
+SIZE = 898258
+SHA = "d08a301f81d3b2baf0de9ceb72dcec2aa9645e593fa029877416ab2298be16f2"
 BASE = "380469f8318a3c20593c95659a2346300ebdf0016061d822182d9d2a5d813873"
 SOURCES = ("agent.py", "dist/agent.py", "agent_v50.py")
 CHANGED = ["Request.closing_pair", "Request.explicit_duties", "Request.split_ends", "Runtime.dispatch_issue", "Runtime.note_seen"]
@@ -74,8 +74,9 @@ def approved():
 
 
 def implement():
+    from correction50 import revise
     code = approved()
-    assert all(not (FORK / p).is_symlink() and (FORK / p).read_text() == planning().trial(FINAL) for p in SOURCES[:2])
+    assert all(not (FORK / p).is_symlink() and (FORK / p).read_text() == revise(planning(), "PNAL") for p in SOURCES[:2])
     assert not any((FORK / ("agent_v50." + ext)).exists() for ext in ("py", "json"))
     compile(code, "<agent>", "exec", dont_inherit=True)
     (FORK / "agent.py").write_text(code)

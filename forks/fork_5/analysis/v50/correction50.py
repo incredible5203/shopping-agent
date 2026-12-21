@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ORIGINAL = "7b9a2fa28b1185acde650820bd1cc182282b1c930f6d3ae2800867ea60ad28c5"
-FIXES = "PNAL"
+FIXES = "PNALW"
 SOLO = """              valid=lambda n:(self.schemas[n]==dict(type='object',properties={},required=[],additionalProperties=False)
                and self.schemas[n]['additionalProperties'] is False and sum(t['function']['name']==n for t in self.tools)==1)
               if not all(ends) and name in ends and valid(name) and not (brief.get('buy_args') or brief.get('refuse_args')):
@@ -71,4 +71,9 @@ def revise(t, fixes=FIXES):
     if "L" in fixes:
         tag = "      seen=data.get('observation')\n      if name==self.roles.get('ask') and isinstance(seen,(dict,str))"
         src = t.sub(src, tag, tag.replace("      if name", REPLY + "      if name"))
+    if "W" in fixes:
+        src = t.sub(src, r"(?:check|confirm|discuss) [^.!?]{1,48} with me",
+                    r"(?:check|confirm|discuss) [^.!?]{0,28}\b(?:price|cost|amount|total|cart|basket|order|fee|payment|charge|shipping|seller)\b[^.!?]{0,20} with me")
+        src = t.sub(src, "self.approval_step(dict(step=self.request.replace('-',' ')))",
+            r"""self.approval_step(dict(step=re.sub(r"(?:^|(?<=[.!?])\s+)(?:please )?(?:no approval needed|do not ask me to approve)(?=[.!?]|$)"," ",self.request.replace('-',' '),flags=re.I)))""")
     return src

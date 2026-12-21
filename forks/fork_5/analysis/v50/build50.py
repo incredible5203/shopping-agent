@@ -32,6 +32,9 @@ def static():
     import correction50 as correction
     assert stages[FINAL]==dict(bytes=899665,sha256=correction.ORIGINAL)
     assert correction.units(planning().trial(FINAL))==2043
+    interim=correction.revise(planning(),'PNAL').encode()
+    assert len(interim)==898046 and sha(interim)=='d9886d913a705862ba8dc97675af4be63435f727ea8e2cdc1808b788fea97caf'
+    stages[FINAL+'-PNAL']=dict(bytes=len(interim),sha256=sha(interim))
     stages[FINAL+'-'+correction.FIXES]=dict(bytes=SIZE,sha256=SHA)
     b=gate.b
     b.use_line('fork_5')

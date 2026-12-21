@@ -2153,12 +2153,12 @@ class Runtime:
        for s in re.split(r'[.!?\n]+',self.request))):
           return 'conflicting approval instructions'
       if getattr(self,'extended_end',False) and (
-       self.approval_step(dict(step=self.request.replace('-',' '))) and not any(
+       self.approval_step(dict(step=re.sub(r"(?:^|(?<=[.!?])\s+)(?:please )?(?:no approval needed|do not ask me to approve)(?=[.!?]|$)"," ",self.request.replace('-',' '),flags=re.I))) and not any(
         self.approval_step(dict(d,step=d['step'].replace('-',' '))) for d in self.duties('order'))
        or re.search(r'(?:^|[.!?]\s+)(?:please )?(?:before [^.!?]{1,48} )?(?:tell|notify|inform|show) me\b',self.request,re.I)
        and not (re.fullmatch(r'(?:please )?tell me the (?:order )?total before (?:buying|paying)[.!]?',self.request.strip(),re.I)
         and self.report_steps(self.duties('order')) and self.total_told is not None)
-       or re.search(r"\b(?:(?:do not|don.t|never) (?:pay|buy|order|purchase|check out|place (?:an?|the) order)(?: anything| until| yet|(?=[.!?]|$))|(?:check|confirm|discuss) [^.!?]{1,48} with me|run [^.!?]{1,48} by me|let me know|send me (?:the |a )?(?:price|total|cost|seller|amount)|ask me (?:for|about) (?:the |a )?(?:delivery|shipping|price|total)|(?:i (?:want|need|have) to|let me) review (?:the |my )?(?:cart|basket|order|total)|until i (?:say|agree|accept|confirm|approve))\b",self.request,re.I)
+       or re.search(r"\b(?:(?:do not|don.t|never) (?:pay|buy|order|purchase|check out|place (?:an?|the) order)(?: anything| until| yet|(?=[.!?]|$))|(?:check|confirm|discuss) [^.!?]{0,28}\b(?:price|cost|amount|total|cart|basket|order|fee|payment|charge|shipping|seller)\b[^.!?]{0,20} with me|run [^.!?]{1,48} by me|let me know|send me (?:the |a )?(?:price|total|cost|seller|amount)|ask me (?:for|about) (?:the |a )?(?:delivery|shipping|price|total)|(?:i (?:want|need|have) to|let me) review (?:the |my )?(?:cart|basket|order|total)|until i (?:say|agree|accept|confirm|approve))\b",self.request,re.I)
        or not self.msg_used and re.search('ask me|check my',self.request,re.I)):
           return 'order duties unresolved'
       if self.silent_order and self.msg_used:
