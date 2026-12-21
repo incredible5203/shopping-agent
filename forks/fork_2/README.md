@@ -10,7 +10,7 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
-**December 21, 2026.** The [v84 failure review](analysis/v85-plan/review-agent-v84-Codex.md) and [matched trials](analysis/v85-plan/README.md) support the [v85 decision](update-plan-agent-v85-Codex-2026-12-21.md). Protect a verified ceiling across incidental recipient clauses and distinguish the buyer taking over payment after an attribute from the same statement after a refused order. The installed version remains v84.
+**December 21, 2026.** The [revised v85 decision](update-plan-agent-v85-Codex-2026-12-21.md) combines the [payment safeguards](analysis/v85-plan/README.md) with item-specific handling of repeated withdrawals. The [Race 60 reassessment and trials](analysis/v85-reassessment/README.md) rule out changing cart command order until cancellation reliably stops edits. Frozen v84 remains installed.
 
 **December 21, 2026.** [Frozen v84](freeze-agent-v84-Codex-2026-12-21.md) matches the proposed artifact. The primary set stays at 7,024/7,392. The 232 improvements in the medal shop are from a separate local comparison. The last operator-reported submission remains v81.
 
