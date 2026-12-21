@@ -1,0 +1,272 @@
+{
+  "basket": {
+    "apply": {
+      "cases": 24,
+      "changed": [
+        "archived",
+        "enough",
+        "new-stock",
+        "ref-only",
+        "reprice"
+      ],
+      "finished": 22,
+      "model": 18,
+      "outcomes": {
+        "cancel-confirmed": 12,
+        "cancel-unconfirmed": 1,
+        "check_trolley-unconfirmed": 1,
+        "order-confirmed": 10
+      },
+      "pin": "e8841409c2af0eafb888a9399f9cacd3e197839847082cad01efd6c6b2d69f81",
+      "size": 899814,
+      "store": 135,
+      "transcript_sha256": "e0f491bbef7178075414491487a377a6febb821cf4c58f5e11e60f627e3a6be1"
+    },
+    "deny": {
+      "cases": 24,
+      "changed": [
+        "new-stock",
+        "reprice"
+      ],
+      "finished": 22,
+      "model": 19,
+      "outcomes": {
+        "cancel-confirmed": 9,
+        "cancel-unconfirmed": 1,
+        "check_trolley-unconfirmed": 1,
+        "order-confirmed": 13
+      },
+      "pin": "ba62ce27f0d66ff87374c7b4c1afc6d1ada4070c143c375a34dadc98a543417e",
+      "size": 900291,
+      "store": 135,
+      "transcript_sha256": "50a881d7cb314b51960a3e2f949da0f9bd12b015a7862e97882a70743c03c2d5"
+    },
+    "dist": {
+      "cases": 24,
+      "changed": [],
+      "finished": 20,
+      "model": 17,
+      "outcomes": {
+        "cancel-confirmed": 7,
+        "cancel-unconfirmed": 1,
+        "check_trolley-unconfirmed": 1,
+        "order-confirmed": 13,
+        "order-unconfirmed": 2
+      },
+      "pin": "0dbadf172721ed38e5c25a150945e7ca4406f0459817243e2fa329bd93fe27e2",
+      "size": 899744,
+      "store": 135,
+      "transcript_sha256": "cf2c72956847a5ed9b72e2fb705a5af6f0127103d71fcf0e5a1b5dbe35c4bc7f"
+    },
+    "hold": {
+      "cases": 24,
+      "changed": [],
+      "finished": 20,
+      "model": 17,
+      "outcomes": {
+        "cancel-confirmed": 7,
+        "cancel-unconfirmed": 1,
+        "check_trolley-unconfirmed": 1,
+        "order-confirmed": 13,
+        "order-unconfirmed": 2
+      },
+      "pin": "0e57c179183dc0595b73604767c3cd3a4d32946e224c7bcaf3fb1195db105c57",
+      "size": 899801,
+      "store": 135,
+      "transcript_sha256": "cf2c72956847a5ed9b72e2fb705a5af6f0127103d71fcf0e5a1b5dbe35c4bc7f"
+    },
+    "src": {
+      "cases": 24,
+      "changed": [],
+      "finished": 20,
+      "model": 17,
+      "outcomes": {
+        "cancel-confirmed": 7,
+        "cancel-unconfirmed": 1,
+        "check_trolley-unconfirmed": 1,
+        "order-confirmed": 13,
+        "order-unconfirmed": 2
+      },
+      "pin": "0dbadf172721ed38e5c25a150945e7ca4406f0459817243e2fa329bd93fe27e2",
+      "size": 899744,
+      "store": 135,
+      "transcript_sha256": "cf2c72956847a5ed9b72e2fb705a5af6f0127103d71fcf0e5a1b5dbe35c4bc7f"
+    },
+    "v68": {
+      "cases": 24,
+      "changed": [],
+      "finished": 20,
+      "model": 17,
+      "outcomes": {
+        "cancel-confirmed": 7,
+        "cancel-unconfirmed": 1,
+        "check_trolley-unconfirmed": 1,
+        "order-confirmed": 13,
+        "order-unconfirmed": 2
+      },
+      "pin": "dfc57d24e137bd01c56a70d27d207393261c0e0f55ebd079bae6c21a2e5ae6ce",
+      "size": 899991,
+      "store": 135,
+      "transcript_sha256": "cf2c72956847a5ed9b72e2fb705a5af6f0127103d71fcf0e5a1b5dbe35c4bc7f"
+    }
+  },
+  "payment": {
+    "close": {
+      "cases": 40,
+      "changed": [
+        "4/bare",
+        "4/captured",
+        "4/charged",
+        "4/labeled",
+        "4/must-close",
+        "4/no-send",
+        "4/prior-fee",
+        "4/receipt",
+        "4/reverse",
+        "4/settled",
+        "8/bare",
+        "8/captured",
+        "8/charged",
+        "8/labeled",
+        "8/must-close",
+        "8/no-send",
+        "8/prior-fee",
+        "8/receipt",
+        "8/reverse",
+        "8/settled"
+      ],
+      "finished": 36,
+      "model": 343,
+      "paths": {
+        "BQP": 4,
+        "BQPP": 8,
+        "BQPX": 26,
+        "BQX": 2
+      },
+      "pin": "7eae9c09d66badc4bd40b005e576b092e3bddbe0f9f5bf17d9b1ac4b567737ec",
+      "size": 899890,
+      "store": 154,
+      "transcript_sha256": "11923826aeaa2311faadbdc1984c003a20af83c092a4b377326dbc0e49bc3bc2"
+    },
+    "dist": {
+      "cases": 40,
+      "changed": [],
+      "finished": 36,
+      "model": 343,
+      "paths": {
+        "BQP": 4,
+        "BQPP": 28,
+        "BQPX": 6,
+        "BQX": 2
+      },
+      "pin": "0dbadf172721ed38e5c25a150945e7ca4406f0459817243e2fa329bd93fe27e2",
+      "size": 899744,
+      "store": 154,
+      "transcript_sha256": "f8e99823f99f9ace1f769e6d3c62957c156e4227dba4206b11535588b791fbb8"
+    },
+    "hold": {
+      "cases": 40,
+      "changed": [
+        "4/bare",
+        "4/captured",
+        "4/charged",
+        "4/receipt",
+        "4/settled",
+        "8/bare",
+        "8/captured",
+        "8/charged",
+        "8/receipt",
+        "8/settled"
+      ],
+      "finished": 26,
+      "model": 328,
+      "paths": {
+        "BQP": 14,
+        "BQPP": 18,
+        "BQPX": 6,
+        "BQX": 2
+      },
+      "pin": "0e57c179183dc0595b73604767c3cd3a4d32946e224c7bcaf3fb1195db105c57",
+      "size": 899801,
+      "store": 144,
+      "transcript_sha256": "8df0cb059fa349a1baaf6d647d4131fea1553a0f472a4d6098b33d4b131b15c0"
+    },
+    "src": {
+      "cases": 40,
+      "changed": [],
+      "finished": 36,
+      "model": 343,
+      "paths": {
+        "BQP": 4,
+        "BQPP": 28,
+        "BQPX": 6,
+        "BQX": 2
+      },
+      "pin": "0dbadf172721ed38e5c25a150945e7ca4406f0459817243e2fa329bd93fe27e2",
+      "size": 899744,
+      "store": 154,
+      "transcript_sha256": "f8e99823f99f9ace1f769e6d3c62957c156e4227dba4206b11535588b791fbb8"
+    },
+    "stop": {
+      "cases": 40,
+      "changed": [
+        "4/bare",
+        "4/captured",
+        "4/changed-price",
+        "4/charged",
+        "4/declined-ack",
+        "4/flag-end",
+        "4/labeled",
+        "4/must-close",
+        "4/no-send",
+        "4/prior-fee",
+        "4/receipt",
+        "4/retry",
+        "4/reverse",
+        "4/settled",
+        "8/bare",
+        "8/captured",
+        "8/changed-price",
+        "8/charged",
+        "8/declined-ack",
+        "8/flag-end",
+        "8/labeled",
+        "8/must-close",
+        "8/no-send",
+        "8/prior-fee",
+        "8/receipt",
+        "8/retry",
+        "8/reverse",
+        "8/settled"
+      ],
+      "finished": 10,
+      "model": 291,
+      "paths": {
+        "BQP": 32,
+        "BQPP": 4,
+        "BQPX": 2,
+        "BQX": 2
+      },
+      "pin": "53f52e0ed38b64ba801dfbcd075852866defd7a5217219c38f56229be7b69942",
+      "size": 899804,
+      "store": 126,
+      "transcript_sha256": "b94a39673403d24d1488da44691dfea5eedb76b853558d4da55481d6d5c9576f"
+    },
+    "v68": {
+      "cases": 40,
+      "changed": [],
+      "finished": 36,
+      "model": 343,
+      "paths": {
+        "BQP": 4,
+        "BQPP": 28,
+        "BQPX": 6,
+        "BQX": 2
+      },
+      "pin": "dfc57d24e137bd01c56a70d27d207393261c0e0f55ebd079bae6c21a2e5ae6ce",
+      "size": 899991,
+      "store": 154,
+      "transcript_sha256": "f8e99823f99f9ace1f769e6d3c62957c156e4227dba4206b11535588b791fbb8"
+    }
+  }
+}
