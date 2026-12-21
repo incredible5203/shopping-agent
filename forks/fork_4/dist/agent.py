@@ -1614,6 +1614,11 @@ def _ids(self,seen):
   return[i for i,_ in self.records_in(seen)]
 def _buy_args(self,buy,faults):
   return _checkout_fields(self.brief,self.schemas,buy,faults)
+WIRE=frozenset({'step','observation','finished','replayed'})
+def _no_retry(o):
+  if type(o)is dict and o.get('retry_allowed')is False and type(f:=o.get('retry_fee',1))is int and f>0:
+    return {k:o[k]for k in o if k not in('retry_allowed','retry_fee')}
+  return o
 class Runtime:
   @property
   def cart_tool(self):
@@ -1938,7 +1943,7 @@ class Runtime:
     self.trace.append(dict(kind='blocked',reason=why,step=self.step))
   def wire_reply(self,d):
     return (d.get('replayed') is False and d.get('finished') is False
-    and set(d)=={'step','observation','finished','replayed'} and type(d['step']) is int)
+    and set(d)==WIRE and type(d['step']) is int)
   def read_reply(self,d):
     return isinstance(d,dict) and self.wire_reply(d)
   def act(self,name:str,args:Row)->Row|None:
@@ -2015,7 +2020,7 @@ class Runtime:
       data=self.env.call(name,args)
       if (name==edit and count==self.step-1==len(self.step_rows)in (getattr(self,'paid_at',-1),getattr(self,'paid_echo',-1)) and data
       and (self.direct_result(data) or self.wire_reply(data)) and self.env.count==data['step']==self.step
-      and (o:=data['observation'])==self.cart_view==dict(ok=True,cart=[args],currency=self.money,total=self.payable)
+      and (o:=_no_retry(data['observation']))==_no_retry(self.cart_view)==dict(ok=True,cart=[args],currency=self.money,total=self.payable)
       and o['ok'] is True and args.get('qty')==1 and type(args['qty']) is type(o['cart'][0]['qty']) is int
       and type(o['total']) is type(self.cart_view['total']) in(int,float)):self.paid_echo=self.step
       if (data and len(self.tools)==4 and self.wire_reply(data)
@@ -2026,7 +2031,7 @@ class Runtime:
         if (self.step==3 and order and getattr(self,'delivered_order',False) and self.consent
         and self.consent==self.order_key()):
           if 'finished' in self.view:
-            if self.payment_recorded(data['observation']):self.paid_at=self.step
+            if self.payment_recorded(_no_retry(data['observation'])):self.paid_at=self.step
           elif self.payment_recorded(data['observation']) or self.permanent_stock_loss(data['observation']):
             self.stale_order=self.cart_lines.copy()
             self.paid_delivery=self.step,self.consent
@@ -2048,7 +2053,7 @@ class Runtime:
           self.decline_at=self.step
       if getattr(self,'pending_lines',None) is not None:
         if (name==edit and data and self.cart_lines==self.pending_lines
-        and(self.direct_result(data) or(set(data)=={'step','observation','finished','replayed'} and type(data['replayed']) is bool
+        and(self.direct_result(data) or(set(data)==WIRE and type(data['replayed']) is bool
         and data['finished'] is False and type(data['step']) is int
         and data['step']==edit_step==self.step==self.env.count==len(self.step_rows)+1==count+1
         and(getattr(self,'checkout_step',None)==3 or getattr(self,'pending_key',None)==self.consent)
@@ -2096,7 +2101,7 @@ class Runtime:
       or(self.step==getattr(self,'checkout_step',None)==3
       or self.step==self.env.count==len(self.step_rows)+1==count+1==3
       and [r[3] for r in self.step_rows]==[edit,ask] and all(r[0]==j and r[6]==1 for j,r in enumerate(self.step_rows,1))
-      and set(data)=={'step','observation','finished','replayed'} and data['finished'] is False
+      and set(data)==WIRE and data['finished'] is False
       and(type(data['step']) is int and data['step']==self.step and data['replayed'] is False
       or type(data['step']) is int and data['step']==self.step and getattr(self,'checkout_step',0)==2
       and(data['replayed'] is True or type(data['replayed']) is int and data['replayed']==0)
@@ -2124,7 +2129,7 @@ class Runtime:
       and isinstance((result:=data['observation']),dict) and set(result)==({'ok','cart','currency','total'} if self.step==1 else {'reply'})
       and(self.step==2 or result.get('ok') is True and result['cart']==[args])):
         self.plain_prefix=self.step
-      if (sale and set(data)=={'step','observation','finished','replayed'}
+      if (sale and set(data)==WIRE
       and type(data['replayed']) is bool and data['finished'] is False and type(data['step']) is int
       and self.step==data['step']==self.env.count==len(self.step_rows)+1==count+1==3 and(
       getattr(self,'checkout_step',0)==(2 if data['replayed'] else 3)
@@ -2396,7 +2401,7 @@ class Runtime:
     and 1<=data['step']==self.step==len(self.step_rows)<=self.max_steps
     and(self.step==self.env.count or not self.env.unused and getattr(self.env,'supply_extra',None)
     and self.step==self.env.count+self.env.supply_extra-len(self.env.kept))
-    and not set(data)-{'step','observation','finished','replayed'} and data.get('replayed',False) is False)
+    and not set(data)-WIRE and data.get('replayed',False) is False)
   def same_listing(self,data,args):
     if not self.current_supply_reply(data):return False
     row=data.get('observation')
@@ -9716,7 +9721,7 @@ class CartGate:
     return bool(re.search(start+'(?:'+grant+'|'+prefix+'(?:'+action+'|'+proceed+r'))(?:,? (?:now|please|for me|right away|thank you)){0,2}$',r))
   def grouped_reply(self,data):
     return (self.env.grouped and not self.env.unused and not self.env.kept
-    and set(data)=={'step','observation','finished','replayed'} and data['finished'] is False
+    and set(data)==WIRE and data['finished'] is False
     and type(data['step']) is int and data['step']==self.step==len(self.step_rows)<=self.max_steps
     and self.step>self.env.count and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0))
   def same_variant(self,row,owners):
@@ -11567,7 +11572,7 @@ class Cart(CartGate,CartLines,CartFit,CartCheck,CartFill):
     CartFill._state(self)
 class Ending:
   def recorded(self,d,n=0):
-    return (isinstance(d,dict) and set(d)=={'step','observation','finished','replayed'} and d['finished'] is False
+    return (isinstance(d,dict) and set(d)==WIRE and d['finished'] is False
     and d['replayed'] is False and type(d['step'])==int and d['step']==self.step==len(self.step_rows) and(not n or n==self.step and not self.env.kept and not self.env.unused))
   def recall_products(self,data,name,args):
     if not self.rescue_log and not re.search(r'\bcheapest in-stock combination\b',self.request,re.I):
