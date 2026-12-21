@@ -1,0 +1,42 @@
+# fork_4 v78 · Local build and verification
+
+December 21, 2026 · [Approved scope](../../update-plan-agent-v78-2026-12-21.md) · [Build and read-only verification](replay.md) · [Physical checks](physical.md) · [Merchant tests](challenge.md) · [Manifest](out/verified.json)
+
+The two physical files reproduce UFC. In 192 additional visits the agent withheld 36 misleading questions before contact, made 36 fewer wrong orders and kept all 45 supported purchases. Each new block incurred five more scripted inference calls. There are still 57 wrong orders on this panel. Payment, approval and cost risks keep release on hold.
+
+## Identity and change boundary
+
+| Input | Commit | SHA-256 | Bytes |
+| --- | --- | --- | ---: |
+| [v77](../../agent_v77.py) | `81442cdb616daedb5565f92026930a1c17eecdf0` | `cafb05246e5b9b30448a80a2163e2ba2ec635977584ef1ecb781a05a06c41bda` | 899,930 |
+| [UFC decision](../v78-plan/out/verified.json) | `70411b715aa1a5d1a7171adad4569ce7c6731e2f` | `9966430086529a7fd4ed426a0f907d987c15a1efc85a9a124f39e0f8d1abf01b` | 899,593 |
+| [Archived implementation](../../agent_v78.py) | Working file `58a258f56dbcaa8eefe71f139df842f5c17cf980`. The [record](../../agent_v78.json) pins the matching distribution. | `9966430086529a7fd4ed426a0f907d987c15a1efc85a9a124f39e0f8d1abf01b` | 899,593 |
+
+The new file saves 337 bytes and leaves 406 usable bytes under the strict limit. [Source](out/origin-source.json) and [distribution](out/origin-distribution.json) each compared 213 entries with no unexplained matches. The [first build](out/gate.json) compared 523 peers. The [archive pass](../../dist/gate-v78.json) calculates peer features independently. These local checks cannot predict server acceptance.
+
+1. [quote_matches](../../agent_v78.py#L9429) uses the existing ask flag, item count and stored currency guard. Only the local parse of a single named item changes. Leading SGD or HKD can move behind an amount. A terminal comma followed by two decimal digits and a three-character unit can become a decimal point. The extracted unit must still be SGD or HKD and the existing comparisons still apply. The actual question, notice path, default callers and buyer reply are untouched. Roll back each normalization separately on a supported loss and check the combined prefix and comma again.
+2. [cart_moves](../../agent_v78.py#L12253) drops an unused schema lookup. The default path still interprets the edit operation, propagates enclosing removals and reads bare IDs in lists. The note path only uses local counts at the current object and skips bare list IDs. [hr_add_note](../../agent_v78.py#L15815) consumes those pairs, retains the existing seen and warning behavior and removes its private walker. Roll back both call sites together if nested, negative, zero, metadata or duplicate-ID behavior differs. Recheck total size before reverting the savings.
+3. [Runtime.act](../../agent_v78.py#L1949), [send_allowed](../../agent_v78.py#L9387), [basket_effect](../../agent_v78.py#L10260) and [basket_ok](../../agent_v78.py#L10492) retain their previous logic. The changed method set is exactly quote_matches, cart_moves and hr_add_note. No new mutable field, payment permission, retry path, search heuristic or message is added.
+
+## Paired observations
+
+Each figure describes one run per case. The paired files and the panels overlap. A stop on a bad quote requires no delivered question and no order. A valid purchase needs both actions. A stopped bad quote alone cannot establish that the agent found the best available outcome.
+
+| Capability | Observed behavior | Boundary |
+| --- | --- | --- |
+| [Independent products](out/merchants-source.json) · [distribution](out/merchants-distribution.json) | 96 → 132 correct, 93 → 57 wrong orders, 45 → 45 supported orders, 186 → 150 contacts and 1,214 → 1,394 calls. Both run orders match. | SGD, HKD, EUR, BHD, prices in names, embedded numbers, plain, mixed and three-step classic variants. Twelve misses each on pair price, grouping, unknown unit and upper-case NOW plus nine on precision. Three valid comma offers still fail. |
+| [Development and transfer panels](out/challenge.json) | Correct decisions rise from 144 to 168 of 180, 78 to 138 of 168 and 54 to 87 of 99. All 36, 45 and 27 supported orders remain. | Five extra model requests per additional suppression. The recorded model is scripted. No claim about paid latency or cost follows. |
+| [Wording](out/recheck-quotes.json), [names](out/recheck-names.json) and [additional goods](out/recheck-reserved.json) | Correct decisions 78 → 81 of 123, 154 → 154 of 195 and 180 → 192 of 240. | All supported purchases survive. 9,072 direct syntax checks include 400 added rejections. Notice, literal text and default behavior remain guarded. |
+| [Cart](../v78-plan/out/final-trees.json) and [edit behavior](../v78-plan/out/final-edits.json) | 1,582 nested cases and the earlier edit controls agree. [Physical proofs](out/paired.json) also cover 225 currency, 192 interleaved merchant, 144 amount, 80 reply and 27 restored-state checks. | A shared walk preserves the old distinction between a safety check before an edit and a note after the edit. The distinction can still produce different advice. |
+| [Payment](../v78-plan/out/final-payment.json) and [initial authority](out/pay-fresh.json) | Preserve 90 acknowledgments, 30 legal retries, 30 exits and 318 closures in 390. The 16 financial groups retain 2,232 records and [6,912 grammar decisions](out/grammar.json). | 15 unauthorized orders in 48 initial probes. 153 unsupported requests and 72 open episodes in the continuation panel. Requests do not establish settlement. |
+| [Historical source](out/integrated-source.json) and [distribution](out/integrated-distribution.json) | 331 correct orders, 88 justified refusals, 115 missed purchases and six unfinished in 540 fixed tasks across 18 worlds. All 163 grouped results unchanged. All [eight budget wins](out/rank-fresh.json) preserved. | [Direct history](out/history-source.json) has a different entry path and retains 329 orders. Historical proposals are fixed. |
+| [Source jobs](out/jobs-source.json) and [distribution jobs](out/jobs-distribution.json) | 191 jobs on each path. 146 direct jobs with 18,328 counted observations, 34 records rebuilt from pinned evidence and 11 additional jobs. 68 [earlier panels](out/panels-source.json), 1,692 matched and 1,185 supplemental records per file. | [Call locations](out/reachability.json) account for 126 moved observations across 13 traces. The verifier checks the moved statements and all method edits. All [2,319 formula cases](out/formula.json) agree. |
+| [Resource checks](out/timing.json) | Twelve rotating pairs each in the [busy](out/clock-busy.json) and [repeat](out/clock-repeat.json) series. Median wall differences range from −2.46 to +0.89 ms per episode. | The 31 action chains preserve their decisions. The 42 mixed visits keep 351 calls, 48 contacts and 36 completions. Host load affects wall time. |
+
+## State coverage and audit trail
+
+The [graph](out/dependencies.csv) covers [1,440 function definitions](out/functions.csv), [694 fields](out/fields.csv), [20,657 bindings](out/bindings.csv), [5,373 access sites](out/access.csv) and [5,847 possible calls](out/dispatch.csv). See [other receivers](out/receivers.csv), [observed field sites](out/observed.csv) and [observed calls](out/observed_calls.csv) separately. Heron.rows loses one reader and Heron.schemas loses one reader. The old local walk disappears. The new note calls use the existing cart tool and shared walk. Static reachability includes branches that the test suite did not execute.
+
+Some workers stopped during concurrent runs. Missing controls ran again against the same physical files. Initial harness checks encountered unfinished origin files, old method lists and derivative hashes. The final checks bind the two property counterfactuals to the approved UFC experiment. Three merchant panels use the planning study's v77 reference and UTF-8 serialization to permit full comparison, including the original rows. Grading and expected behavior stay fixed. In five inherited policy reports, the comparison restores only the archived candidate digest and byte count after checking the actual file and the original grade assertions.
+
+These controls support a local freeze only. Live qualification, race performance, paid evaluation, submission and release remain unestablished.
