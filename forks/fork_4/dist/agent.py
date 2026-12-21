@@ -2003,6 +2003,9 @@ class Runtime:
         return self.blocked('message unavailable')
       bound=(self.step+1,self.approval_scope(text)) if self.cart_lines and self.order_question(text) else None
       sent=(self.step+1,self.order_key()) if self.msg_used and self.cart_lines and not any(p['when']=='end' for p in self.process) else None
+    if name==buy and order and getattr(self,'paid_at',None)==self.step:
+      self.hold_exit=True
+      return self.blocked('payment recorded')
     at,paused,count=self.clock(),self.env.paused,self.env.count
     self.env.safe_read=name in reads
     self.stale_order=None
@@ -2017,10 +2020,7 @@ class Runtime:
         self.delivered_at=self.step
         if (self.step==3 and order and getattr(self,'delivered_order',False) and self.consent
         and self.consent==self.order_key()):
-          if self.payment_recorded(data['observation']):
-            self.stale_order=self.cart_lines.copy()
-            self.paid_delivery=self.step,self.consent
-          elif self.permanent_stock_loss(data['observation']):
+          if self.payment_recorded(data['observation']) or self.permanent_stock_loss(data['observation']):
             self.stale_order=self.cart_lines.copy()
             self.paid_delivery=self.step,self.consent
           elif self.required_payment_exit(data['observation']):
@@ -2150,8 +2150,9 @@ class Runtime:
       if (sale and self.wire_reply(data)
       and self.step==data['step']==due==self.env.count==len(self.step_rows)+1==count+1
       and getattr(self,'plain_prefix',0)==2 and self.current_warning()
-      and isinstance((o:=data['observation']),dict) and o.get('pending') is True):
-        self.payment_warning(o,financial=False,stop_only=True)
+      and isinstance((o:=data['observation']),dict)):
+        if self.payment_recorded(o):self.paid_at=self.step
+        elif o.get('pending') is True:self.payment_warning(o,financial=False,stop_only=True)
       if (sale and self.step==due
       and self.direct_result(data)):
         self.payment_warning(data['observation'])
