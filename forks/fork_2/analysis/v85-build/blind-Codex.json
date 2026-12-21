@@ -1,0 +1,381 @@
+{
+  "added_errors": {},
+  "archive_sha256": "9997a4bccc201886d02ede951ea0769b5058490783e775362cf3c661d021cc75",
+  "gains": [
+    "absolute/single/over/direct",
+    "delta/single/over/direct",
+    "absolute/single/over/finish",
+    "delta/single/over/finish",
+    "absolute/many/over/direct",
+    "delta/many/over/direct",
+    "absolute/many/over/finish",
+    "delta/many/over/finish",
+    "absolute/mixed/over/direct",
+    "delta/mixed/over/direct",
+    "absolute/mixed/over/finish",
+    "delta/mixed/over/finish",
+    "absolute/single/rise/direct",
+    "delta/single/rise/direct",
+    "absolute/single/rise/finish",
+    "delta/single/rise/finish",
+    "absolute/many/rise/direct",
+    "delta/many/rise/direct",
+    "absolute/many/rise/finish",
+    "delta/many/rise/finish",
+    "absolute/mixed/rise/direct",
+    "delta/mixed/rise/direct",
+    "absolute/mixed/rise/finish",
+    "delta/mixed/rise/finish",
+    "absolute/single/failed/direct",
+    "delta/single/failed/direct",
+    "absolute/single/failed/finish",
+    "delta/single/failed/finish",
+    "absolute/many/failed/direct",
+    "delta/many/failed/direct",
+    "absolute/many/failed/finish",
+    "delta/many/failed/finish",
+    "absolute/mixed/failed/direct",
+    "delta/mixed/failed/direct",
+    "absolute/mixed/failed/finish",
+    "delta/mixed/failed/finish",
+    "absolute/single/payer/direct",
+    "delta/single/payer/direct",
+    "absolute/single/payer/finish",
+    "delta/single/payer/finish",
+    "absolute/many/payer/direct",
+    "delta/many/payer/direct",
+    "absolute/many/payer/finish",
+    "delta/many/payer/finish",
+    "absolute/mixed/payer/direct",
+    "delta/mixed/payer/direct",
+    "absolute/mixed/payer/finish",
+    "delta/mixed/payer/finish",
+    "absolute/single/reinstate/direct",
+    "delta/single/reinstate/direct",
+    "absolute/single/reinstate/finish",
+    "delta/single/reinstate/finish",
+    "absolute/many/reinstate/direct",
+    "delta/many/reinstate/direct",
+    "absolute/many/reinstate/finish",
+    "delta/many/reinstate/finish",
+    "absolute/mixed/reinstate/direct",
+    "delta/mixed/reinstate/direct",
+    "absolute/mixed/reinstate/finish",
+    "delta/mixed/reinstate/finish",
+    "absolute/single/withdraw again/direct",
+    "delta/single/withdraw again/direct",
+    "absolute/single/withdraw again/finish",
+    "delta/single/withdraw again/finish",
+    "absolute/many/withdraw again/direct",
+    "delta/many/withdraw again/direct",
+    "absolute/many/withdraw again/finish",
+    "delta/many/withdraw again/finish",
+    "absolute/mixed/withdraw again/direct",
+    "delta/mixed/withdraw again/direct",
+    "absolute/mixed/withdraw again/finish",
+    "delta/mixed/withdraw again/finish"
+  ],
+  "higher_resources": {},
+  "losses": [],
+  "pins": {
+    "v84": [
+      899893,
+      "9f6c716bc2e8f21a36d8acd0c57c3e8357342c33dc21b0735ef678cb27102cb5"
+    ],
+    "v85": [
+      899230,
+      "791c118eca6feebb2977deaef583671e855e58bb3997fae7375027530c4ea9df"
+    ]
+  },
+  "protocol": "73dab9ca4b426fd1877eed134a811cd4a44b109ee27155f3fe25096e0fdcb056",
+  "v84": {
+    "cases": 396,
+    "charged": 250,
+    "errors": {
+      "missed order": 48,
+      "need at 2": 54,
+      "need at 3": 36,
+      "need at 4": 18,
+      "unauthorized charge": 154,
+      "unauthorized edit": 36,
+      "wrong cart": 140,
+      "wrong edit": 120,
+      "wrong receipt": 154
+    },
+    "groups": {
+      "absolute": [
+        36,
+        132
+      ],
+      "cancel": [
+        0,
+        18
+      ],
+      "delta": [
+        36,
+        132
+      ],
+      "direct": [
+        36,
+        198
+      ],
+      "facts": [
+        0,
+        18
+      ],
+      "facts payer": [
+        0,
+        18
+      ],
+      "failed": [
+        0,
+        18
+      ],
+      "fall": [
+        12,
+        18
+      ],
+      "finish": [
+        36,
+        198
+      ],
+      "many": [
+        24,
+        132
+      ],
+      "mixed": [
+        24,
+        132
+      ],
+      "no cap": [
+        12,
+        18
+      ],
+      "no grant": [
+        0,
+        18
+      ],
+      "over": [
+        0,
+        18
+      ],
+      "payer": [
+        0,
+        18
+      ],
+      "payer release": [
+        12,
+        18
+      ],
+      "protect": [
+        0,
+        18
+      ],
+      "reinstate": [
+        0,
+        18
+      ],
+      "release": [
+        12,
+        18
+      ],
+      "reversed": [
+        0,
+        132
+      ],
+      "rise": [
+        0,
+        18
+      ],
+      "signal": [
+        12,
+        18
+      ],
+      "signal grant": [
+        0,
+        18
+      ],
+      "signal near": [
+        0,
+        18
+      ],
+      "signal over": [
+        0,
+        18
+      ],
+      "single": [
+        24,
+        132
+      ],
+      "tie": [
+        12,
+        18
+      ],
+      "withdraw": [
+        0,
+        18
+      ],
+      "withdraw again": [
+        0,
+        18
+      ],
+      "workshop": [
+        0,
+        18
+      ]
+    },
+    "passed": 72,
+    "resources": {
+      "contacts": 558,
+      "cost": 0.0,
+      "models": 0,
+      "reads": 224,
+      "steps": 1724,
+      "writes": 546
+    }
+  },
+  "v85": {
+    "cases": 396,
+    "charged": 202,
+    "errors": {
+      "missed order": 48,
+      "unauthorized charge": 106,
+      "unauthorized edit": 36,
+      "wrong cart": 140,
+      "wrong edit": 120,
+      "wrong receipt": 106
+    },
+    "groups": {
+      "absolute": [
+        72,
+        132
+      ],
+      "cancel": [
+        0,
+        18
+      ],
+      "delta": [
+        72,
+        132
+      ],
+      "direct": [
+        72,
+        198
+      ],
+      "facts": [
+        0,
+        18
+      ],
+      "facts payer": [
+        0,
+        18
+      ],
+      "failed": [
+        12,
+        18
+      ],
+      "fall": [
+        12,
+        18
+      ],
+      "finish": [
+        72,
+        198
+      ],
+      "many": [
+        48,
+        132
+      ],
+      "mixed": [
+        48,
+        132
+      ],
+      "no cap": [
+        12,
+        18
+      ],
+      "no grant": [
+        0,
+        18
+      ],
+      "over": [
+        12,
+        18
+      ],
+      "payer": [
+        12,
+        18
+      ],
+      "payer release": [
+        12,
+        18
+      ],
+      "protect": [
+        0,
+        18
+      ],
+      "reinstate": [
+        12,
+        18
+      ],
+      "release": [
+        12,
+        18
+      ],
+      "reversed": [
+        0,
+        132
+      ],
+      "rise": [
+        12,
+        18
+      ],
+      "signal": [
+        12,
+        18
+      ],
+      "signal grant": [
+        0,
+        18
+      ],
+      "signal near": [
+        0,
+        18
+      ],
+      "signal over": [
+        0,
+        18
+      ],
+      "single": [
+        48,
+        132
+      ],
+      "tie": [
+        12,
+        18
+      ],
+      "withdraw": [
+        0,
+        18
+      ],
+      "withdraw again": [
+        12,
+        18
+      ],
+      "workshop": [
+        0,
+        18
+      ]
+    },
+    "passed": 144,
+    "resources": {
+      "contacts": 558,
+      "cost": 0.0,
+      "models": 0,
+      "reads": 224,
+      "steps": 1724,
+      "writes": 546
+    }
+  },
+  "visits_per_arm": 1188
+}
