@@ -1129,4 +1129,10 @@ Working revision `6d0c43519d196b457087db8c05cacd02b56d98f4`, verified distributi
 
 [Decision](update-plan-agent-v77-2026-12-21.md) · [Analysis and coverage](analysis/v77-plan/README.md) · [Experiments](analysis/v77-plan/replay.md) · [Verification](analysis/v77-plan/verify.md) · [Manifest](analysis/v77-plan/out/verified.json)
 
-Frozen control `57417933ec67a48361fb8c5667eedfe7a0bec6e7`. Select PRAJ for the next local implementation. Validate a stated price in an outgoing question for one named item. On 240 fresh scripted visits the candidate improves 114 to 180 correct decisions and keeps all 60 supported orders. The 66 prevented contacts cost 330 extra model calls. All 115 historical misses remain. A broader payment block loses required free acknowledgments and authorized retries. Keep release on hold.
+Frozen control `57417933ec67a48361fb8c5667eedfe7a0bec6e7`. The initial review selected PRAJ. The [state review](analysis/v77-state/README.md) supersedes this selection. Validate a stated price in an outgoing question for one named item. On 240 fresh scripted visits the candidate improves 114 to 180 correct decisions and keeps all 60 supported orders. The 66 prevented contacts cost 330 extra model calls. All 115 historical misses remain. A broader payment block loses required free acknowledgments and authorized retries. Keep release on hold.
+
+## December 21 · v76 state review and revised v77 decision
+
+[Current decision](update-plan-agent-v77-2026-12-21.md) · [Analysis](analysis/v77-state/README.md) · [Variable lookup](analysis/v77-state/index.md) · [Replay](analysis/v77-state/replay.md) · [Verification](analysis/v77-state/verify.md) · [Manifest](analysis/v77-state/out/verified.json)
+
+The review links 694 attributes with 1,440 function definitions and checks the dependency paths against controlled decisions. A cart currency can change while an older unit remains on the listing. The prior PRAJ trial loses 24 supported purchases in 192 additional visits. The revised PRAJ+XS trial preserves all 96 supported purchases and removes 36 wrong orders relative to v76. It leaves 42 wrong orders and costs 180 extra scripted inferences. Select it for local implementation only. Frozen v76 is unchanged and release remains on hold.

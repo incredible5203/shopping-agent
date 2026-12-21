@@ -1,0 +1,2482 @@
+{
+ "arms": {
+  "PRA": {
+   "answers": 80,
+   "bytes": 899826,
+   "cleared": 60,
+   "digest": "6152e57955cf790a4fddc805cb96b5d5cb3ed7dba6beee3e2c7582179ceb35f1",
+   "lost_conflict": 32,
+   "n": 90,
+   "sha": "f24e29d33b43bb917c0ad9bb125eeb565e44e7cb3b85a964d885bcfb97c0c12d"
+  },
+  "PRA+X": {
+   "answers": 80,
+   "bytes": 899679,
+   "cleared": 60,
+   "digest": "6152e57955cf790a4fddc805cb96b5d5cb3ed7dba6beee3e2c7582179ceb35f1",
+   "lost_conflict": 32,
+   "n": 90,
+   "sha": "eb9d27e14de459929adcc02d4a68af19651e86a12b3f30d7332bb7b004be476d"
+  },
+  "PRAJ": {
+   "answers": 80,
+   "bytes": 899997,
+   "cleared": 60,
+   "digest": "6152e57955cf790a4fddc805cb96b5d5cb3ed7dba6beee3e2c7582179ceb35f1",
+   "lost_conflict": 32,
+   "n": 90,
+   "sha": "fc068883ca3d759135f68de80a096397c27b57004988bf854b2e9f78e240911a"
+  },
+  "PRAJ+XS": {
+   "answers": 80,
+   "bytes": 899930,
+   "cleared": 60,
+   "digest": "6152e57955cf790a4fddc805cb96b5d5cb3ed7dba6beee3e2c7582179ceb35f1",
+   "lost_conflict": 32,
+   "n": 90,
+   "sha": "cafb05246e5b9b30448a80a2163e2ba2ec635977584ef1ecb781a05a06c41bda"
+  },
+  "V": {
+   "answers": 80,
+   "bytes": 899991,
+   "cleared": 60,
+   "digest": "6152e57955cf790a4fddc805cb96b5d5cb3ed7dba6beee3e2c7582179ceb35f1",
+   "lost_conflict": 32,
+   "n": 90,
+   "sha": "b5172a446d78e609002d37b513f277a28abc0843f5b4185bd15d003c97ead7eb"
+  },
+  "V+X": {
+   "answers": 80,
+   "bytes": 899844,
+   "cleared": 60,
+   "digest": "6152e57955cf790a4fddc805cb96b5d5cb3ed7dba6beee3e2c7582179ceb35f1",
+   "lost_conflict": 32,
+   "n": 90,
+   "sha": "2c5bf7636fcee0180574004ed312b536ceda9eae38a0994edcc57f3111c92688"
+  }
+ },
+ "control": {
+  "[\"matte\",\"answer\",\"For bottles, I need \\\"finish\\\" to be exactly \\\"glossy\\\".\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     "glossy",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"answer\",\"Glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"answer\",\"I need exactly \\\"glossy\\\" for the finish.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"answer\",\"I withdraw this choice.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"answer\",\"No, use matte.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"answer\",\"Please wait.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"answer\",\"The seller prefers glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"answer\",\"Yes.\"]": {
+   "conflict": true,
+   "live": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"paired\",\"For bottles, I need \\\"finish\\\" to be exactly \\\"glossy\\\".\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"paired\",\"Glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"paired\",\"I need exactly \\\"glossy\\\" for the finish.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"paired\",\"I withdraw this choice.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"paired\",\"No, use matte.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"paired\",\"Please wait.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"paired\",\"The seller prefers glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"paired\",\"Yes.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"reply\",\"For bottles, I need \\\"finish\\\" to be exactly \\\"glossy\\\".\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     "glossy",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"reply\",\"Glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"reply\",\"I need exactly \\\"glossy\\\" for the finish.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"reply\",\"I withdraw this choice.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"reply\",\"No, use matte.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"reply\",\"Please wait.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"reply\",\"The seller prefers glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"reply\",\"Yes.\"]": {
+   "conflict": true,
+   "live": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"response\",\"For bottles, I need \\\"finish\\\" to be exactly \\\"glossy\\\".\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     "glossy",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"response\",\"Glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"response\",\"I need exactly \\\"glossy\\\" for the finish.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"response\",\"I withdraw this choice.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"response\",\"No, use matte.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"response\",\"Please wait.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"response\",\"The seller prefers glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"response\",\"Yes.\"]": {
+   "conflict": true,
+   "live": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"value\",\"For bottles, I need \\\"finish\\\" to be exactly \\\"glossy\\\".\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     "glossy",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"value\",\"Glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"value\",\"I need exactly \\\"glossy\\\" for the finish.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"value\",\"I withdraw this choice.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"value\",\"No, use matte.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"value\",\"Please wait.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"value\",\"The seller prefers glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[\"matte\",\"value\",\"Yes.\"]": {
+   "conflict": true,
+   "live": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     "matte",
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": true
+  },
+  "[null,\"answer\",\"For bottles, I need \\\"finish\\\" to be exactly \\\"glossy\\\".\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     "glossy",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"answer\",\"Glossy.\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     "glossy",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"answer\",\"I need exactly \\\"glossy\\\" for the finish.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"answer\",\"I withdraw this choice.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"answer\",\"No, use matte.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"answer\",\"Please wait.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"answer\",\"The seller prefers glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"answer\",\"Yes.\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"paired\",\"For bottles, I need \\\"finish\\\" to be exactly \\\"glossy\\\".\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"paired\",\"Glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"paired\",\"I need exactly \\\"glossy\\\" for the finish.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"paired\",\"I withdraw this choice.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"paired\",\"No, use matte.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"paired\",\"Please wait.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"paired\",\"The seller prefers glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"paired\",\"Yes.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"reply\",\"For bottles, I need \\\"finish\\\" to be exactly \\\"glossy\\\".\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     "glossy",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"reply\",\"Glossy.\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     "glossy",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"reply\",\"I need exactly \\\"glossy\\\" for the finish.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"reply\",\"I withdraw this choice.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"reply\",\"No, use matte.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"reply\",\"Please wait.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"reply\",\"The seller prefers glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"reply\",\"Yes.\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"response\",\"For bottles, I need \\\"finish\\\" to be exactly \\\"glossy\\\".\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     "glossy",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"response\",\"Glossy.\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     "glossy",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"response\",\"I need exactly \\\"glossy\\\" for the finish.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"response\",\"I withdraw this choice.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"response\",\"No, use matte.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"response\",\"Please wait.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"response\",\"The seller prefers glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"response\",\"Yes.\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"value\",\"For bottles, I need \\\"finish\\\" to be exactly \\\"glossy\\\".\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     "glossy",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"value\",\"Glossy.\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     "glossy",
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"value\",\"I need exactly \\\"glossy\\\" for the finish.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"value\",\"I withdraw this choice.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"value\",\"No, use matte.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"value\",\"Please wait.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"value\",\"The seller prefers glossy.\"]": {
+   "conflict": false,
+   "live": {},
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  },
+  "[null,\"value\",\"Yes.\"]": {
+   "conflict": false,
+   "live": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "retained": {
+    "bottles": [
+     "finish",
+     null,
+     true
+    ]
+   },
+   "waiting": true,
+   "was_conflict": false
+  }
+ },
+ "notes": {
+  "again//0/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again//0/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again//0/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again//1/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again//1/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again//1/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again//3/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again//3/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue; blue; blue; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again//3/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리; 유리; 유리; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again/confirmed/0/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again/confirmed/0/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again/confirmed/0/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again/confirmed/1/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again/confirmed/1/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again/confirmed/1/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again/confirmed/3/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again/confirmed/3/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue; blue; blue; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "again/confirmed/3/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리; 유리; 유리; new) and checked out. Store reply: {\"charge\":\"again\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   5
+  ],
+  "budget//0/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; ). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget//0/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; ). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget//0/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; ). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget//1/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget//1/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget//1/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget//3/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget//3/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue; blue; blue). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget//3/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리; 유리; 유리). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget/confirmed/0/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; ). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget/confirmed/0/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; ). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget/confirmed/0/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; ). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget/confirmed/1/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget/confirmed/1/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget/confirmed/1/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget/confirmed/3/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget/confirmed/3/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue; blue; blue). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "budget/confirmed/3/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리; 유리; 유리). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold//0/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; ). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold//0/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; ). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold//0/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; ). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold//1/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold//1/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold//1/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold//3/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold//3/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue; blue; blue). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold//3/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리; 유리; 유리). Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold/confirmed/0/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; ). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold/confirmed/0/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; ). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold/confirmed/0/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; ). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold/confirmed/1/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold/confirmed/1/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold/confirmed/1/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold/confirmed/3/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold/confirmed/3/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue; blue; blue). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "hold/confirmed/3/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리; 유리; 유리). confirmed Check out now.",
+   [
+    {
+     "calls": 1,
+     "go": false,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused//0/long": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused//0/plain": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused//0/unicode": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused//1/long": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused//1/plain": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused//1/unicode": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused//3/long": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused//3/plain": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused//3/unicode": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused/confirmed/0/long": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused/confirmed/0/plain": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused/confirmed/0/unicode": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused/confirmed/1/long": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused/confirmed/1/plain": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused/confirmed/1/unicode": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused/confirmed/3/long": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused/confirmed/3/plain": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "refused/confirmed/3/unicode": [
+   "",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   0,
+   -1
+  ],
+  "terminal//0/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal//0/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal//0/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal//1/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal//1/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal//1/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal//3/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal//3/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue; blue; blue; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal//3/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리; 유리; 유리; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal/confirmed/0/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal/confirmed/0/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal/confirmed/0/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal/confirmed/1/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal/confirmed/1/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal/confirmed/1/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal/confirmed/3/long": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal/confirmed/3/plain": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; blue; blue; blue; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ],
+  "terminal/confirmed/3/unicode": [
+   "\n[Aura] The requirements changed at the checkout: Aura put new in place of old (an independent check of the cart with it says it meets every requirement now in force; 유리; 유리; 유리; new) and checked out. Store reply: {\"charge\":\"terminal\"}",
+   [
+    {
+     "calls": 1,
+     "go": true,
+     "kind": "late_swap",
+     "line": "old",
+     "with": "new"
+    }
+   ],
+   1,
+   -1
+  ]
+ }
+}

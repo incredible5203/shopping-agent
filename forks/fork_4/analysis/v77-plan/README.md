@@ -1,5 +1,7 @@
 # fork_4 v76 assessment · Prevent a misleading quote before it reaches the buyer
 
+**This initial selection was superseded by the [variable and function review](../v77-state/README.md).** Use [the revised plan](../../update-plan-agent-v77-2026-12-21.md) for implementation. The results below preserve the original trials.
+
 December 21, 2026 · [Frozen control](../../agent_v76.json) · [Build and controls](../v76-build/README.md) · [v77 decision](../../update-plan-agent-v77-2026-12-21.md) · [Replay](replay.md) · [Read-only check](verify.md) · [Manifest](out/verified.json)
 
 **The most important unresolved risk is a second chargeable request.** The most defensible next change is earlier in the order. Catch a specific class of incorrect price questions before they can elicit a valid-looking approval. Three proposed extensions to payment detection each lose valid actions under a competing merchant contract. Leave them out. The history also shows where to look for lost purchases. Start at the first incorrect cart operation and carry the unfulfilled request through later turns.
