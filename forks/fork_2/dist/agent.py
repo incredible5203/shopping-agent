@@ -6,11 +6,11 @@ import json
 import random
 import re
 from re import match as _mt
-from re import sub as _sub
-from re import escape as _esc
-from re import split as _rspl
+from re import sub as _u
+from re import escape as _e
+from re import split as _r
 from re import I as _i
-from re import findall as _rxall
+from re import findall as _a
 from re import fullmatch as _fm
 from re import search as _s
 import threading
@@ -294,14 +294,14 @@ def _scalar(value):
 def _is_list(value):
     return _ia(value,list)
 def _codes(text:Any)->_Strs:
-    found=_rxall('\\b'+FIT_CODE+'\\b',str(text or''))
-    return[_sub('[\\s-]+',' ',c).strip().lower()for c in found if not _fm(r'[A-Z][a-z]+ (?:19|20)\d\d',c)]
+    found=_a('\\b'+FIT_CODE+'\\b',str(text or''))
+    return[_u('[\\s-]+',' ',c).strip().lower()for c in found if not _fm(r'[A-Z][a-z]+ (?:19|20)\d\d',c)]
 def _code_hit(pattern:str,code:str)->bool:
-    wide,plain=_sub('[\\s-]+','',pattern),_sub('[\\s-]+','',code)
+    wide,plain=_u('[\\s-]+','',pattern),_u('[\\s-]+','',code)
     stem=wide.rstrip('x')
     return plain.startswith(stem)and _n(plain)==_n(wide)if(stem!=wide and stem[-1:].isdigit())else wide==plain
 def _lead_pattern(lead:str)->str:
-    return'\\s+'.join(_esc(word)for word in lead.split())
+    return'\\s+'.join(_e(word)for word in lead.split())
 def _fit_marks(text:Any,leads:tuple[_Text,_Text]=((),()))->_Record:
     text=str(text or'')
     own=_s(r'[\[(]\s*(?:part\s+)?('+PART_CODE+r')\s*[\])]',text,_i)
@@ -314,7 +314,7 @@ def _fit_marks(text:Any,leads:tuple[_Text,_Text]=((),()))->_Record:
     bars=[]
     for hit in re.finditer(r'\b(?<!not )(?<!never )(?:works with|compatible with|fits)\s*:?\s+([^.;]+)',text,_i):
         if not _s(r'\bpart\s+'+PART_CODE+r'\s+also\s+$',text[max(0,hit.start()-40):hit.start()],_i):
-            cut=_rspl(r'(?i)\b(?:except|excluding|but not)\b',hit.group(1),maxsplit=1)
+            cut=_r(r'(?i)\b(?:except|excluding|but not)\b',hit.group(1),maxsplit=1)
             works+=_codes(cut[0])
             bars+=_codes(cut[1])if _n(cut)>1 else[]
     for lead in leads[0]:
@@ -330,10 +330,10 @@ def _marks_record(text,own,codes,works,bars):
     fam,named=_series_marks(text)
     return{'own':own.group(1).upper()if own else'','codes':codes,'works':works,'bars':bars,'also':also,'more':more.group(1).upper()if more else'','fam':fam,'named':named}
 def _series_marks(text:str)->tuple[_Strs,_Strs]:
-    fam={hit.upper()for hit in _rxall(r'\b([A-Za-z]{1,5}\d{1,3})-\d{2,7}\b',text)}
-    rest=_sub(r'\b[A-Za-z]{1,5}\d{1,3}-\d{2,7}\b',' ',text)
-    rest=_sub(r'(?i)\b(?:except|excluding|but not|not for|not compatible with|does not (?:fit|take))\b[^.;]*',' ',rest)
-    return sorted(fam),sorted({hit.upper()for hit in _rxall(r'\b[A-Za-z]{1,5}\d{1,3}\b',rest)})
+    fam={hit.upper()for hit in _a(r'\b([A-Za-z]{1,5}\d{1,3})-\d{2,7}\b',text)}
+    rest=_u(r'\b[A-Za-z]{1,5}\d{1,3}-\d{2,7}\b',' ',text)
+    rest=_u(r'(?i)\b(?:except|excluding|but not|not for|not compatible with|does not (?:fit|take))\b[^.;]*',' ',rest)
+    return sorted(fam),sorted({hit.upper()for hit in _a(r'\b[A-Za-z]{1,5}\d{1,3}\b',rest)})
 PAIR_MARKS=': ',' = ','=',' -> ',' - '
 FIELD_MARKS=' | ','\n',' || ',' ; ','; ','\t',' // ',' · ',' • ','|',';',', '
 FIELD_NAME="[A-Za-z][A-Za-z0-9_ ./&'()-]{0,38}"
@@ -425,7 +425,7 @@ def _pair(text:str,mark:str)->_Pair|None:
     head,found,rest=text.partition(mark)
     if not found and text.endswith(mark.strip()):
         head,found,rest=text[:-_n(mark.strip())],mark,''
-    name=_sub(LIST_BULLET,'',head).strip()
+    name=_u(LIST_BULLET,'',head).strip()
     if not found or not _fm(FIELD_NAME,name)or _n(name.split())>5:
         return
     return name,rest.strip()
@@ -467,12 +467,12 @@ def _attr_block(text:str)->_Record|None:
             parsed=json.loads(bare)
             return parsed if _ia(parsed,dict)else None
         except(ValueError,RecursionError):
-            found=dict(_rxall('[\'"]?([A-Za-z][\\w ./-]{0,38})[\'"]?\\s*[:=]\\s*[\'"]?([^,\'"}\\]]*)',bare))
+            found=dict(_a('[\'"]?([A-Za-z][\\w ./-]{0,38})[\'"]?\\s*[:=]\\s*[\'"]?([^,\'"}\\]]*)',bare))
             return{k.strip():_plain(v)for k,v in found.items()}if _n(found)>=2 else None
     if'='in bare:
         out={}
         last=''
-        parts=[p for p in _rspl(r';\s+|;$|\s\|\s|\n',bare)if p.strip()]
+        parts=[p for p in _r(r';\s+|;$|\s\|\s|\n',bare)if p.strip()]
         for part in parts:
             name,found,value=part.partition('=')
             if found and 0<_n(name.strip())<=BLOCK_NAME and name.strip()not in out:
@@ -537,7 +537,7 @@ def _records_text(text:str)->Any:
             return _restore(json.loads(bare))
         except(ValueError,RecursionError):
             pass
-    for parts in(_rspl(r'\n\s*\n',bare),bare.splitlines()):
+    for parts in(_r(r'\n\s*\n',bare),bare.splitlines()):
         if _n(parts)>=2:
             rows=[_record_text(p)for p in parts]
             good=[r for r in rows if r]
@@ -547,13 +547,13 @@ def _records_text(text:str)->Any:
 def _single_record(bare):
     found=_table_text(bare)if'\n'in bare and _record_text(bare)is None else _record_text(bare)
     if found is None and _n(bare)<=TAG_TEXT and _s('<[a-zA-Z/][^<>]{0,40}>',bare):
-        plain=_sub('</?(?:b|i|em|strong|span|a|u|small)\\b[^<>]{0,40}>','',bare,flags=_i)
-        plain=_sub('</t[dh]>\\s*<t[dh][^<>]{0,40}>',': ',plain,flags=_i)
-        plain=_sub(r'\s*(?:<[^<>]{1,40}>\s*)+','\n',plain).strip()
+        plain=_u('</?(?:b|i|em|strong|span|a|u|small)\\b[^<>]{0,40}>','',bare,flags=_i)
+        plain=_u('</t[dh]>\\s*<t[dh][^<>]{0,40}>',': ',plain,flags=_i)
+        plain=_u(r'\s*(?:<[^<>]{1,40}>\s*)+','\n',plain).strip()
         if plain!=bare and _n(plain)>=12:
             return _records_text(plain)
     if found is None and'\n'in bare:
-        lines=[_sub('(?:[ ]{2,}|\t)',': ',line.strip(),count=1)for line in bare.splitlines()if line.strip()]
+        lines=[_u('(?:[ ]{2,}|\t)',': ',line.strip(),count=1)for line in bare.splitlines()if line.strip()]
         spaced='\n'.join(lines)
         if spaced!=bare:
             return _record_text(spaced)
@@ -561,7 +561,7 @@ def _single_record(bare):
 def _block_text(text:str)->Any:
     if _n(text)<5 or'='not in text or not _s(r'; | \| |\n',text):
         return text
-    parts=[p for p in _rspl(r';\s+|;$|\s\|\s|\n',text.strip())if p.strip()]
+    parts=[p for p in _r(r';\s+|;$|\s\|\s|\n',text.strip())if p.strip()]
     return text if(_n(parts)<2 or not all(_fm('[^=:]{1,40}=[^=]{0,200}',p.strip())for p in parts))else _attr_block(text)or text
 def _pairs_block(rows:list[Any],in_record:bool)->_Record|None:
     if _n(rows)<2:return
@@ -668,9 +668,9 @@ def _flat_blocks(depth,node,out):
 _FIRST_SPELLING:dict[str,str]={}
 def _join_twins(held:str,value:str)->str:
     between=r'(?<!\d),|,(?!\d)'
-    have={part.strip().lower()for part in _rspl(between,held)}
+    have={part.strip().lower()for part in _r(between,held)}
     extra=[]
-    for part in _rspl(between,value):
+    for part in _r(between,value):
         if part.strip()and part.strip().lower()not in have:
             have.add(part.strip().lower())
             extra.append(part.strip())
@@ -680,7 +680,7 @@ def _join_twins(held:str,value:str)->str:
     _FIRST_SPELLING[joined]=_FIRST_SPELLING.get(held,held)
     return joined
 def _glued(text:str)->str:
-    return _sub(r'(\d)\s+([a-z]{1,3})(?![a-z0-9])',r'\1\2',text.lower())
+    return _u(r'(\d)\s+([a-z]{1,3})(?![a-z0-9])',r'\1\2',text.lower())
 def _id_rising(ids:_Strs)->bool:
     tails=[_s('([0-9a-f]{6,})$',str(i or''))for i in ids]
     if _n(ids)<3 or None in tails:return False
@@ -688,10 +688,10 @@ def _id_rising(ids:_Strs)->bool:
     return all(a<b for a,b in zip(spots,spots[1:]))
 def _text_words(text:str)->_SS:
     low=text.lower()
-    return set(_rxall('[a-z0-9]+',low))|set(_rxall('[a-z0-9]+',_glued(low)))
+    return set(_a('[a-z0-9]+',low))|set(_a('[a-z0-9]+',_glued(low)))
 def _value_tokens(value:str)->_Strs:
     low=_glued(value)
-    return _rxall('[a-z0-9]{3,}',low)or _rxall('[0-9]+[a-z]|[0-9]*[a-z][a-z0-9]+',low)or _rxall('[0-9]+',low)
+    return _a('[a-z0-9]{3,}',low)or _a('[0-9]+[a-z]|[0-9]*[a-z][a-z0-9]+',low)or _a('[0-9]+',low)
 def _distinct_values(pairs:list[tuple[str,bool]])->list[tuple[str,bool]]:
     words=[set(value.lower().split())for value,_ in pairs]
     out=[]
@@ -821,8 +821,8 @@ def _words(key:str)->str:
     known=_WORDS.get(text)
     if known is not None:
         return known
-    split=_sub('([a-z0-9])([A-Z])',r'\1 \2',text)
-    words=_sub(r'[\s_.\-]+',' ',split).strip().lower()
+    split=_u('([a-z0-9])([A-Z])',r'\1 \2',text)
+    words=_u(r'[\s_.\-]+',' ',split).strip().lower()
     if _n(text)<=_WORDS_KEY:
         if _n(_WORDS)>=_WORDS_CAP:
             _WORDS.clear()
@@ -866,7 +866,7 @@ HELD_NOT=frozenset({'not','no','non','without','never'})
 NEED_BARS=r'^(?:and\s+|or\s+)?(?:not|no|non|without|never|nothing|excluding)\s+'
 def _near_words(text:str,camel:bool=True)->_Strs:
     text=(_words(str(text))if camel else str(text).lower()).replace('&',' and ')
-    return[_singular(w)for w in _sub('[^a-z0-9.]+',' ',text).split()if w.strip('.')and w not in NEAR_SMALL]
+    return[_singular(w)for w in _u('[^a-z0-9.]+',' ',text).split()if w.strip('.')and w not in NEAR_SMALL]
 def _near_holds(want:str,have:str,ignore:_FS=frozenset(),strict:bool=False)->bool:
     forms=_near_words(have),_near_words(have,False)
     h=set(forms[0])|set(forms[1])
@@ -896,28 +896,28 @@ def _word_alike(a:str,b:str)->bool:
     return n>=5 and _n(a)-n<=2 and _n(b)-n<=3
 def _need_parts(value:Any)->tuple[str,_Strs]:
     text=str(value)
-    wanted,barred=_need_clauses(_sub(r'\s*\([^)]*\)',' ',text))
-    for inner in _rxall(r'\(([^)]*)\)',text):
+    wanted,barred=_need_clauses(_u(r'\s*\([^)]*\)',' ',text))
+    for inner in _a(r'\(([^)]*)\)',text):
         barred+=_need_clauses(inner)[1]
     return wanted,barred
 def _need_clauses(text:str)->tuple[str,_Strs]:
     wanted=[]
     barred=[]
-    for clause in _rspl(r'\s*[,;]\s*|\s+but\s+',text):
+    for clause in _r(r'\s*[,;]\s*|\s+but\s+',text):
         clause=clause.strip()
         head=_mt(NEED_BARS,clause,_i)
         if head:
             clause=clause[head.end():]
         if head or barred:
-            clause=_sub('^(?:a|an|any|the)\\s+','',clause.strip(),flags=_i)
-            barred+=[o.strip()for o in _rspl(r'\s+or\s+|\s+nor\s+',clause)if o.strip()]
+            clause=_u('^(?:a|an|any|the)\\s+','',clause.strip(),flags=_i)
+            barred+=[o.strip()for o in _r(r'\s+or\s+|\s+nor\s+',clause)if o.strip()]
         elif clause:
             wanted.append(clause)
     return', '.join(wanted),barred
 def _chars(messages:_RR)->int:
     return sum(_n(m.get('content'))if _ia(m.get('content'),str)else _n(_dump(m.get('content')))for m in messages)
 def _bare_value(text:Any)->str:
-    bare=_sub(r'\s*\([^)]*\)',' ',str(text)).strip()
+    bare=_u(r'\s*\([^)]*\)',' ',str(text)).strip()
     return bare if _s('[a-z0-9]',bare,_i)else str(text)
 def _ignored(prop:str,key:str='') ->_FS:
     return frozenset(_near_words(prop))|frozenset(_near_words(key))
@@ -965,11 +965,11 @@ GROUND_FREE=frozenset('not no nor a an the of or and to at least most more less 
 GROUND_NUMBERS={'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'eight':8,'nine':9,'ten':10,'eleven':11,'twelve':12,'thirteen':13,'fourteen':14,'fifteen':15,'sixteen':16,'seventeen':17,'eighteen':18,'nineteen':19,'dozen':12,'twenty':20,'thirty':30,'forty':40,'fifty':50,'sixty':60,'seventy':70,'eighty':80,'ninety':90,'hundred':100}
 GROUND_TENS=r'(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-]+(one|two|three|four|five|six|seven|eight|nine)\b'
 def _ground_parts(text:Any)->tuple[set[float],_FS,_FS]:
-    low=_sub(r'(?<=\d),(?=\d)','',str(text or'').lower())
-    low=_sub(GROUND_TENS,lambda hit:str(GROUND_NUMBERS[hit.group(1)]+GROUND_NUMBERS[hit.group(2)]),low)
-    numbers={float(x)for x in _rxall(r'\d+(?:\.\d+)?',low)}|{float(GROUND_NUMBERS[w])for w in _rxall('[a-z]+',low)if w in GROUND_NUMBERS}
-    units=_plain_words(' '.join(_rxall(r'\d\s*-?\s*([a-z]{1,8})(?![a-z])',low)))
-    words=_plain_words(_sub(r'\d+(?:\.\d+)?\s*-?\s*(?:[a-z]{1,8}(?![a-z]))?',' ',low))-GROUND_FREE-frozenset(GROUND_NUMBERS)
+    low=_u(r'(?<=\d),(?=\d)','',str(text or'').lower())
+    low=_u(GROUND_TENS,lambda hit:str(GROUND_NUMBERS[hit.group(1)]+GROUND_NUMBERS[hit.group(2)]),low)
+    numbers={float(x)for x in _a(r'\d+(?:\.\d+)?',low)}|{float(GROUND_NUMBERS[w])for w in _a('[a-z]+',low)if w in GROUND_NUMBERS}
+    units=_plain_words(' '.join(_a(r'\d\s*-?\s*([a-z]{1,8})(?![a-z])',low)))
+    words=_plain_words(_u(r'\d+(?:\.\d+)?\s*-?\s*(?:[a-z]{1,8}(?![a-z]))?',' ',low))-GROUND_FREE-frozenset(GROUND_NUMBERS)
     return numbers,words,units
 def _ground_forms(word:str)->_SS:
     out={word}
@@ -992,18 +992,18 @@ def _need_grounded(names:_FS,value:str,question:str,answer:str)->bool:
         return _ground_held(names,said)
     return _ground_held(names,said)or any(_ground_alike(w,x)for w in names|words|units for x in asked)
 def _plain_words(text:Any)->_FS:
-    return _spelled(' '.join(_rxall('[A-Za-z0-9]+',str(text or''))))
+    return _spelled(' '.join(_a('[A-Za-z0-9]+',str(text or''))))
 def _spelled(text:str)->_FS:
-    return frozenset(_sub('our$','or',w[:-1]if _n(w)>3 and w.endswith('s')and not w.endswith('ss')else w)for w in _words(text).split())
+    return frozenset(_u('our$','or',w[:-1]if _n(w)>3 and w.endswith('s')and not w.endswith('ss')else w)for w in _words(text).split())
 def _title_states(title:str,value:str)->bool:
     text=value.strip().lower()
     if not _s('[a-z]',text):return False
-    pattern='[\\s_-]*'.join(_esc(part)for part in _rspl('[\\s_-]+',text)if part)
+    pattern='[\\s_-]*'.join(_e(part)for part in _r('[\\s_-]+',text)if part)
     return bool(_s('(?<![a-z0-9])'+pattern+'s?(?![a-z0-9])',title.lower()))
 def _and_compound(held:str,value:str)->bool:
     text=_words(held)
     if _s('[,/;|]',text):return False
-    parts=[p.strip()for p in _rspl(r'\s+(?:and|&)\s+',text)if p.strip()]
+    parts=[p.strip()for p in _r(r'\s+(?:and|&)\s+',text)if p.strip()]
     want=_words(value)
     if _n(parts)!=2 or any(_n(p.split())>2 for p in parts):
         return False
@@ -1012,7 +1012,7 @@ def _and_compound(held:str,value:str)->bool:
 def _rule_key(subject:_FS,key:_FS)->bool:
     return bool(key)and(key<=subject or _names(subject,key))
 def _spelt_alike(a:str,b:str)->bool:
-    x,y=(_sub('[^a-z0-9]+',' ',_sub('([a-z0-9])([A-Z])',r'\1 \2',str(s)).lower()).split()for s in(a,b))
+    x,y=(_u('[^a-z0-9]+',' ',_u('([a-z0-9])([A-Z])',r'\1 \2',str(s)).lower()).split()for s in(a,b))
     if not x or not y:return False
     p,q=''.join(x),''.join(y)
     if p==q:return True
@@ -1073,7 +1073,7 @@ def _glued_forms(value:str,texts:_Strs)->_Strs:
     tally={}
     for text in texts:
         low=text.lower()
-        counts=set(_rxall('(?<![a-z0-9.])(\\d+)[ -]?'+_esc(stem)+'s?(?![a-z])',low))
+        counts=set(_a('(?<![a-z0-9.])(\\d+)[ -]?'+_e(stem)+'s?(?![a-z])',low))
         if not counts:continue
         forms=_page_notations(low,counts,unit,number)
         for form in forms:
@@ -1089,7 +1089,7 @@ def _page_notations(low,counts,unit,number):
 def _note_words(text:Any)->_SS:
     out=set()
     stop=NOTE_STOP.split()
-    for word in _rxall('[a-z0-9]+',str(text or'').lower()):
+    for word in _a('[a-z0-9]+',str(text or'').lower()):
         if word in stop:continue
         word=_add_stem(word,out)
     return out
@@ -1101,7 +1101,7 @@ def _add_stem(word,out):
     out.add(word[:-1]if _n(word)>4 and word.endswith('e')else word)
     return word
 def _amounts(text:Any)->list[tuple[float,str]]:
-    low=_sub(r'(?<=\d),(?=\d{3}(?!\d))','',str(text or'').lower())
+    low=_u(r'(?<=\d),(?=\d{3}(?!\d))','',str(text or'').lower())
     out=[]
     for hit in re.finditer(r'(?<![a-z0-9.])(\d+(?:\.\d+)?)(?:/(\d+))?(?:[ -]?([a-z]{1,8})(?![a-z]))?',low):
         value=float(hit.group(1))
@@ -1147,9 +1147,9 @@ def _limits_said(replies,amount):
     said=[(theirs,phrase,bool(_s(DENIED,reply[:at],_i)))for reply in replies for theirs,phrase,other,at,_ in _limits(reply,False,FIRM)if other==amount]
     return said
 def _sentences(text:Any)->_Strs:
-    return[s.strip()for s in _rspl(r'(?<=[.!?])\s+(?=[A-Z])|;\s+',str(text or''))if s.strip()]
+    return[s.strip()for s in _r(r'(?<=[.!?])\s+(?=[A-Z])|;\s+',str(text or''))if s.strip()]
 def _mentions(text:Any,name:str)->bool:
-    return bool(name)and bool(_s('(?<![a-z0-9])'+_esc(name.lower())+'(?![a-z0-9])',str(text or'').lower()))
+    return bool(name)and bool(_s('(?<![a-z0-9])'+_e(name.lower())+'(?![a-z0-9])',str(text or'').lower()))
 def _item_number(value:Any)->int|None:
     number=_count(value)
     if number is None and _ia(value,str):
@@ -1160,9 +1160,9 @@ SOURCES='from the request','from the shopper','read from another listing'
 def _bare_need(value:Any)->str:
     text=str(value or'')
     for source in SOURCES:
-        text=_sub(_esc(f'[{source}]'),' ',text,flags=_i)
-    text=_sub(r'\(the page it points at gives:[^)]*\)',' ',text,flags=_i)
-    return' '.join(_rxall('[a-z0-9]+',text.lower()))
+        text=_u(_e(f'[{source}]'),' ',text,flags=_i)
+    text=_u(r'\(the page it points at gives:[^)]*\)',' ',text,flags=_i)
+    return' '.join(_a('[a-z0-9]+',text.lower()))
 def _resolved(schema:Any,root:Any=None,depth:int=0)->Any:
     if not _ia(schema,dict)or depth>12:
         return schema
@@ -1442,13 +1442,13 @@ def _says(node:Any,text:str)->bool:
 def _second_person(step:str)->str:
     text=' '.join(str(step or'').split()).rstrip('.')
     for old,new in((r'\bthe shopper\b','you'),(r'\bthe customer\b','you'),(r'\btheir\b','your'),(r'\bthey\b','you'),(r'\bthem\b','you')):
-        text=_sub(old,new,text,flags=_i)
+        text=_u(old,new,text,flags=_i)
     return text
 def _step_core(step:str)->str:
     text=_second_person(step)
-    text=_sub(r'^(?:before|after|when|once)\b[^,]*,\s*','',text,flags=_i)
-    text=_sub(r'^(?:please\s+)?(?:ask|tell|inform|remind|check with|message|let)\s+(?:you|him|her)\s*(?:know\s*)?(?:(whether|if)\s+|to\s+|about\s+|that\s+)?',lambda found:'whether 'if found.group(1)else'',text,flags=_i)
-    text=_sub(r'\s*\b(?:before|after|once|when)\s+(?:you\s+|i\s+)?(?:check(?:ing)?\s+out|order(?:ing)?|buy(?:ing)?|choos(?:e|ing)|end(?:ing)?|plac(?:e|ing))\b.*$','',text,flags=_i)
+    text=_u(r'^(?:before|after|when|once)\b[^,]*,\s*','',text,flags=_i)
+    text=_u(r'^(?:please\s+)?(?:ask|tell|inform|remind|check with|message|let)\s+(?:you|him|her)\s*(?:know\s*)?(?:(whether|if)\s+|to\s+|about\s+|that\s+)?',lambda found:'whether 'if found.group(1)else'',text,flags=_i)
+    text=_u(r'\s*\b(?:before|after|once|when)\s+(?:you\s+|i\s+)?(?:check(?:ing)?\s+out|order(?:ing)?|buy(?:ing)?|choos(?:e|ing)|end(?:ing)?|plac(?:e|ing))\b.*$','',text,flags=_i)
     return text.strip(' ,.;')
 class Item:
     def __init__(self,name:str,shelf:str,qty:int,musts:_Strs):
@@ -2090,11 +2090,11 @@ class Runtime:
                 return
     def order_pattern(self):
         counts={1:'one|an?',2:'two',3:'three',4:'four',5:'five'}
-        return ' and '.join('(?:'+str(i.qty)+'|'+counts.get(i.qty,'(?!)')+') '+_esc(i.name.lower())+('s?'if i.qty>1 else '')for i in self.items)
+        return ' and '.join('(?:'+str(i.qty)+'|'+counts.get(i.qty,'(?!)')+') '+_e(i.name.lower())+('s?'if i.qty>1 else '')for i in self.items)
     def opening_block(self,edit):
         if self.msg_used or self.shopper_words:return False
         if not self.items or self.order_events or self.held_grant:return False
-        head,*tail=_rspl(r'[.!]+\s+',' '.join(self.request.lower().split()).rstrip('.!'))
+        head,*tail=_r(r'[.!]+\s+',' '.join(self.request.lower().split()).rstrip('.!'))
         if not tail or any(not _fm(r'[\w -]+',i.name)for i in self.items):return False
         goods=Runtime.order_pattern(self)
         if not _fm('(?:please )?(?:buy|order) '+goods,head):return False
@@ -2206,7 +2206,7 @@ if self.choice_sent&self.choice_due().keys()else 'Required choice not presented.
             for index in older:
                 content=self.chat[index].get('content')or''
                 if _n(content)>600:
-                    ids=_rxall('"([A-Za-z0-9][A-Za-z0-9_\\-:.]{5,40})"',content)
+                    ids=_a('"([A-Za-z0-9][A-Za-z0-9_\\-:.]{5,40})"',content)
                     ids=[i for i in dict.fromkeys(ids)if i in self.rows][:20]
                     self.chat[index]['content']=content[:400]+f"...(older result shortened; listings in it: {', '.join(ids)})"
             if self.prompt_guess()<=self.limits.prompt_cap:break
@@ -2288,7 +2288,7 @@ class Request:
         self.pay_term=None
         raw=' '.join(self.request.lower().split()).rstrip('.!')
         if'do not check out if'in raw or'do not pay if'in raw:
-            order,*entries=_rspl(r'[.!]+ +',raw)
+            order,*entries=_r(r'[.!]+ +',raw)
             goods=Runtime.order_pattern(self)
             if goods and all(type(i.qty)is int and i.qty>0 and _fm(r'[\w -]+',i.name)for i in self.items)and _fm(r'(?:please )?(?:buy|order) '+goods,order):
                 if entries and _fm(r'my total budget is [0-9]{1,9} us cents',entries[0]):
@@ -2368,10 +2368,10 @@ class Request:
         owners=[number for weight,number in matches if weight==best]
         return owners[0]if _n(owners)==1 else None
     def spending_clauses(self,text):
-        sections=_rspl(r'\bfor (?:the|my|our)\s+([^:\n.!?;]{1,60})\s*:',str(text),flags=_i)
+        sections=_r(r'\bfor (?:the|my|our)\s+([^:\n.!?;]{1,60})\s*:',str(text),flags=_i)
         for index in range(0,_n(sections),2):
             title=sections[index-1].strip()if index else''
-            for clause in _rspl(r'[!?;\n]+|\.(?!\d)|,\s*(?=(?:and\s+)?(?:my|our|the|please)\b)',sections[index],flags=_i):
+            for clause in _r(r'[!?;\n]+|\.(?!\d)|,\s*(?=(?:and\s+)?(?:my|our|the|please)\b)',sections[index],flags=_i):
                 if clause.strip():
                     yield title,clause.strip()
     def spending_scope(self,title,clause,cap,channel):
@@ -2394,7 +2394,7 @@ if _ia(wanted.budget,(int,float))and not _ia(wanted.budget,bool)]
         return _fm(r'(?:no (?:further )?changes(?:,? please)?|(?:my |the )?instructions (?:are |remain )?unchanged|(?:please )?keep (?:my |the )?instructions (?:unchanged|as they are)|nothing has changed)',w)
     def record_spending(self,text,channel):
         if _ga(self,'pay_term',None)and channel!='brief'and(channel=='shopper reply'or _s(
-r'(?:^|[.!]\s+)(?:i (?:waive|withdraw|remove|lift) (?:my |the )?(?:payment|checkout|price) (?:condition|ceiling|limit)|(?:this|that|it) (?:replaces|supersedes) (?:the|my) (?:prior|earlier|original|previous) (?:price |payment |checkout )?(?:limit|condition|ceiling))\b',_sub(r'''(?:["“‘]|(?<!\w)'(?=\w)).*''',' ',_sub(r'''“[^”]*”|"[^"]*"|‘[^’]*’|(?<!\w)'[^']*'(?!\w)''',' ',_sub(r'\b(?:(?:inscription|label|engraving) reads as follows|(?:vendor|seller) sent (?:this|an) example)\s*[.:!](?=[ \t]*\w).*',' ',text,flags=_i))),_i)):
+r'(?:^|[.!]\s+)(?:i (?:waive|withdraw|remove|lift) (?:my |the )?(?:payment|checkout|price) (?:condition|ceiling|limit)|(?:this|that|it) (?:replaces|supersedes) (?:the|my) (?:prior|earlier|original|previous) (?:price |payment |checkout )?(?:limit|condition|ceiling))\b',_u(r'''(?:["“‘]|(?<!\w)'(?=\w)).*''',' ',_u(r'''“[^”]*”|"[^"]*"|‘[^’]*’|(?<!\w)'[^']*'(?!\w)''',' ',_u(r'\b(?:(?:inscription|label|engraving) reads as follows|(?:vendor|seller) sent (?:this|an) example)\s*[.:!](?=[ \t]*\w).*',' ',text,flags=_i))),_i)):
             message=' '.join(text.lower().split()).rstrip('.!')
             if not(channel=='shopper reply'and self.same_instruction(text.strip().lower().rstrip('.!')))and not _fm(r'(?:my (?:new )?total budget is [0-9]{1,9} us cents(?:\. keep my checkout condition)?|keep my checkout condition|i prefer [a-z]+|(?:the )?(?:colou?r|size|material) is fine|the price (?:changed|rose|fell))',message):
                 self.pay_term=None
@@ -2643,7 +2643,7 @@ r' (?:fees?|costs?|charges?|surcharges?)|tax(?:es)?|fees?|surcharges?)',label):
                 if not _s(r'\b(?:mandatory|required|compulsory)\b',label):
                     continue
                 return[None]
-            label=_sub(r'(fee|charge|cost)s$',r'\1',label)
+            label=_u(r'(fee|charge|cost)s$',r'\1',label)
             if label in charges and value!=charges[label]:
                 return[None]
             charges[label]=value
@@ -2747,13 +2747,13 @@ and(_count(p.get('messages'))or 0)>0 and _s(APPROVAL_ASK,str(p.get('step')),_i)f
         if _n(self.items)>1 and traits and not _s(group,step,_i):
             named=owners(step)
             subject=_plain_words(step)-_plain_words('tell show me the shopper customer about what options shelf offers in all available forms it comes whatever')
-            parts=_rspl(r'(?:[.!?]\s+also,\s+|\n+)',raw)
+            parts=_r(r'(?:[.!?]\s+also,\s+|\n+)',raw)
             targets=[]
             for name in named:
                 subject-=_plain_words(name)
             for part in parts:
                 previous=''
-                for line in _rspl(r'(?<=[.!?])\s+',part):
+                for line in _r(r'(?<=[.!?])\s+',part):
                     if(_s(r'\b(?:show|tell|list|give)\b',line)and traits&_plain_words(line)
 and subject<=_plain_words(line)
 and not _s(group,line)):
@@ -2894,7 +2894,7 @@ messages=count,reply=reply,conditional=bool(_s(CONDITIONAL_STEP,text,_i)))
     def money_sentences(self,brief:_Record)->_Strs:
         total,limits=_brief_limits(brief)
         held=[h for h in[total]+[b for _,b in limits]if h is not None]
-        return[s for s in _rspl('(?<=[.!?])\\s+',self.request)if any(_same_money(x,h)for x in self.money_said([s])for h in held)]
+        return[s for s in _r('(?<=[.!?])\\s+',self.request)if any(_same_money(x,h)for x in self.money_said([s])for h in held)]
     def brief_conflicts(self,brief:_Record)->_Strs:
         out=[]
         total,limits=_brief_limits(brief)
@@ -2962,7 +2962,7 @@ messages=count,reply=reply,conditional=bool(_s(CONDITIONAL_STEP,text,_i)))
     def request_scope(self,priced=False,opening=False):
         scope=''
         revised=no_edit=False
-        for part in _rspl(r'[.!]+\s+',' '.join(self.request.lower().split()).rstrip('.!')):
+        for part in _r(r'[.!]+\s+',' '.join(self.request.lower().split()).rstrip('.!')):
             s=part.removeprefix('please ').replace('’',"'")
             if (opening or priced and _ga(self,'price_hold',0))and s.startswith('do not pay if '):s=s.replace('pay','check out',1)
             if opening and _fm(r'do not check out if the (cost|total) is at least [0-9]{1,9} us cents',s):continue
@@ -3007,7 +3007,7 @@ messages=count,reply=reply,conditional=bool(_s(CONDITIONAL_STEP,text,_i)))
     @_soft(0)
     def written_quantity(self,name:str)->int:
         name=name.strip()
-        found=set(_rxall(r'(?<![\w.])(\d{1,2})\s*[x×]\s+'+_esc(name)+'(?!\\w)',self.request,_i))if name else set()
+        found=set(_a(r'(?<![\w.])(\d{1,2})\s*[x×]\s+'+_e(name)+'(?!\\w)',self.request,_i))if name else set()
         return int(next(iter(found)))if _n(found)==1 and int(next(iter(found)))>0 else 0
     def promote_wishes(self,brief:_Record)->None:
         if _n(self.items)!=1:return
@@ -3024,7 +3024,7 @@ messages=count,reply=reply,conditional=bool(_s(CONDITIONAL_STEP,text,_i)))
         value=(need.partition(':')[2]or need).lower()
         if not _s(CONDITION,value)or _s(POINTING,value):
             return False
-        words=lambda text:{_singular(w)for w in _rxall('[a-z0-9]+',text.lower())}
+        words=lambda text:{_singular(w)for w in _a('[a-z0-9]+',text.lower())}
         said=words(value)
         return any(words(item.name)and words(item.name)<=said for other,item in self.numbered()if other!=number)
     def source_of(self,number:int,need:str)->str:
@@ -3069,7 +3069,7 @@ messages=count,reply=reply,conditional=bool(_s(CONDITIONAL_STEP,text,_i)))
     def described(self,number:int,need:str)->bool:
         if need in[m for _,m in self.refs]:return False
         prop,_,value=need.partition(':')
-        if((not prop.strip()or _n(_rxall('[a-z0-9]+',value.lower()))<4 or self.price_limit(need)is not None)
+        if((not prop.strip()or _n(_a('[a-z0-9]+',value.lower()))<4 or self.price_limit(need)is not None)
 or _s(r'\b(?:listing|page|shown|other than|unlike|same as)\b',value,_i)):
             return False
         return self.told_in_words(number,value,prop)
@@ -3111,7 +3111,7 @@ or _s(r'\b(?:listing|page|shown|other than|unlike|same as)\b',value,_i)):
         prop,colon,value=need.partition(':')
         if need not in item.musts or need in item.told or need in item.dropped or self.source_of(number,need)!=SOURCES[0]:
             return
-        words=set(_rxall('[a-z0-9]+',value.lower()))
+        words=set(_a('[a-z0-9]+',value.lower()))
         if not colon or not prop.strip()or not words or _words(prop)=='price'or _codes(value)or _s(OPEN_NOT+'|'+CONDITION+'|'+POINTING,value,_i):
             return
         return self.unseen_proof(number,prop,item,words)
@@ -3333,7 +3333,7 @@ class CatalogRows:
         def known(value:Any,key:str)->Any:
             if not _ia(value,str)or value.strip()in self.rows or not 3<=_n(value.strip())<=30 or not _s('\\d',value)or'enum'in(props.get(key)or{}):
                 return value
-            pattern='(?<![a-z0-9])'+_esc(value.strip().lower())+'(?![a-z0-9])'
+            pattern='(?<![a-z0-9])'+_e(value.strip().lower())+'(?![a-z0-9])'
             hits=[i for i,row in self.rows.items()if _s(pattern,str(row.get(title)or'').lower())]
             if _n(hits)==1:
                 self.log({'kind':'row_id','sent':value,'id':hits[0]})
@@ -3480,7 +3480,7 @@ class CatalogRows:
                 mean=sum(_n(v)for v in values)/_n(values)
                 if mean>40 or sum(1 for v in values if' / 'in v)*2>=_n(values):
                     continue
-                recur=sum(_n(set(_rxall('[a-z]{3,}',v))&set(_rxall('[a-z]{3,}',' '.join(o for o in values if o is not v))))>0 for v in values)
+                recur=sum(_n(set(_a('[a-z]{3,}',v))&set(_a('[a-z]{3,}',' '.join(o for o in values if o is not v))))>0 for v in values)
                 if _n(values)>=4 and _n(set(values))==_n(values)and mean>12 and recur*2<_n(values):
                     continue
                 twin=next((spec for other,spec in kept if self.twins(other,spec,name,slot)),None)
@@ -3509,8 +3509,8 @@ class CatalogRows:
             prop,_,value=must.partition(':')
             if _s(r'\b(?:not|no|other than|unlike|at most|at least|under|over|below|above|less|more|between|within|up to|or)\b',value,_i):
                 continue
-            words=set(_rxall('[a-z0-9]{3,}',value.lower()))
-            shown=set(_rxall('[a-z0-9]{3,}',' '.join(values).lower()))
+            words=set(_a('[a-z0-9]{3,}',value.lower()))
+            shown=set(_a('[a-z0-9]{3,}',' '.join(values).lower()))
             if prop.strip()and _words(prop)!=name and _stem(prop)&_stem(name)and words and not words<=shown:
                 return f' [not the stated {prop.strip()}: another property]'
         return''
@@ -3519,7 +3519,7 @@ class CatalogRows:
         a,b=set(name.split()),set(other.split())
         if not a or not b or not a&b:return False
         def agree(x:str,y:str)->bool:
-            wx,wy=_rxall('[a-z0-9]+',x.lower()),_rxall('[a-z0-9]+',y.lower())
+            wx,wy=_a('[a-z0-9]+',x.lower()),_a('[a-z0-9]+',y.lower())
             short,long=(wx,wy)if _n(wx)<=_n(wy)else(wy,wx)
             return x==y or(bool(short)and set(short)<=set(long)and _n(long)<=2*_n(short)+2)
         both=[i for i in spec['plain']if i in slot['plain']and spec['plain'][i].strip()and slot['plain'][i].strip()]
@@ -4060,7 +4060,7 @@ class CatalogOpens:
     def compare_said(self)->int|None:
         name=self.role('compare')or''
         text=next((str(t['function'].get('description')or'')for t in self.tools if t['function']['name']==name),'')
-        found=[int(n)for n in _rxall(COMPARE_SAID,text,_i)if n]
+        found=[int(n)for n in _a(COMPARE_SAID,text,_i)if n]
         return min(found)if found else None
     def compare_room(self)->int:
         spec=((self.schemas.get(self.role('compare')or'')or{}).get('properties')or{}).get(self.compare_target()or'')or{}
@@ -4219,7 +4219,7 @@ class CatalogNotes:
         own=self.item_number(ident)
         if not block or not prop.strip()or(own and own!=number)or need in{n for _,n in self.refs}or need in self.ref_values:
             return False
-        if _s(OPEN_NOT,value,_i)or _s('(?<![a-z])\\d',value.lower())or not 0<_n(_rxall('[a-z0-9]+',value.lower()))<=3:
+        if _s(OPEN_NOT,value,_i)or _s('(?<![a-z])\\d',value.lower())or not 0<_n(_a('[a-z0-9]+',value.lower()))<=3:
             return False
         if any(_names(_stem(prop),_stem(k))or _names(_spelled(prop),_spelled(k))for k in block):
             return False
@@ -4286,7 +4286,7 @@ class SearchStore:
         return ids==sorted(ids)and max(spots)<3*_n(ids)/count
     def single_words(self,number:int,extra:_Strs|_Text=())->_Strs:
         item=self.item(number)
-        own={w.lower()for w in _rxall('[A-Za-z0-9]+',(item.shelf or'')+' '+item.name)}
+        own={w.lower()for w in _a('[A-Za-z0-9]+',(item.shelf or'')+' '+item.name)}
         words=[w for value in list(extra)+[value for value,_ in self.value_words(number)]for w in _value_tokens(value)]
         return self.findable_words(words,own)
     def findable_words(self,words,own):
@@ -5785,7 +5785,7 @@ class SearchRank:
                 if _s(r'\b\d',value)and not any(_s(r'\b\d',v)for v in held):
                     return need
                 continue
-            ways=[w for w in _rspl(r'\s+or\s+',value.strip(),flags=_i)if w.strip()]
+            ways=[w for w in _r(r'\s+or\s+',value.strip(),flags=_i)if w.strip()]
             if not ways or any(_s(OPEN_NOT,w,_i)for w in ways):
                 continue
             if all(self.states_value(ident,prop,w)is False for w in ways):
@@ -5812,12 +5812,12 @@ class SearchRank:
                 continue
             if not named:continue
             limit=bool(_s('\\d',value))and bool(_s(LIMIT_WORDS,value,_i)or _s(NEAR_TAIL,value,_i)or(_mt(NEAR_HEAD,value,_i)and value.lower().startswith('nothing')))
-            plain=_sub(NEAR_TAIL,'',_sub(NEAR_HEAD,'',value,flags=_i),flags=_i).strip()
+            plain=_u(NEAR_TAIL,'',_u(NEAR_HEAD,'',value,flags=_i),flags=_i).strip()
             if limit:
                 if not any(_s(r'\b\d',v)for v in named.values()):
                     return need,'; '.join(f'{k}={v}'for k,v in list(named.items())[:2])
                 continue
-            ways=[w for w in _rspl(r'\s+or\s+',plain,flags=_i)if w.strip()]
+            ways=[w for w in _r(r'\s+or\s+',plain,flags=_i)if w.strip()]
             if not ways or any(_s(OPEN_NOT,w,_i)and not _fm(r'[\w\s.&/-]+',w)for w in ways):
                 continue
             if not any(_near_holds(w,str(v),_ignored(prop,k))for w in ways for k,v in(named.items()if own else block.items()))and(not shelf_words or any(self.shelf_says(number,prop,w)for w in ways))and(not loose or not _overlaps(ways,list(named.values()),prop)):
@@ -5835,8 +5835,8 @@ class SearchRank:
     def value_stated(self,value,named,block):
         if bool(_s('\\d',value))and bool(_s(LIMIT_WORDS,value,_i)or _s(NEAR_TAIL,value,_i)or value.lower().startswith('nothing')):
             return any(_s(r'\b\d',v)and _near_within(value,v)is not False for v in named.values())
-        plain=_sub(NEAR_TAIL,'',_sub(NEAR_HEAD,'',value,flags=_i),flags=_i).strip()
-        ways=[w for w in _rspl(r'\s+or\s+',plain,flags=_i)if w.strip()]
+        plain=_u(NEAR_TAIL,'',_u(NEAR_HEAD,'',value,flags=_i),flags=_i).strip()
+        ways=[w for w in _r(r'\s+or\s+',plain,flags=_i)if w.strip()]
         return any(_near_holds(w,str(v))for w in ways for v in block.values())
     def near_stating(self,number:int,need:str,cart:_Strs,room:float|None)->_Strs:
         names=[]
@@ -6024,15 +6024,15 @@ class SearchHunt:
                 names.append(' '.join(str(v)for v in _facts(record).values()if _ia(v,str)and _n(v)<=HUNT_VALUE_CHARS))
         return names
     def noun_of_item(self,number,labels,item):
-        others={w for n,other in self.numbered()if n!=number for w in _rxall('[a-z]{4,}',((other.shelf or'')+' '+other.name).lower())}
+        others={w for n,other in self.numbered()if n!=number for w in _a('[a-z]{4,}',((other.shelf or'')+' '+other.name).lower())}
         label=max(labels,key=labels.count).lower()if labels else(item.shelf or item.name).lower()
-        nouns=[w for w in _rxall('[a-z]{4,}',label)if w not in others]
+        nouns=[w for w in _a('[a-z]{4,}',label)if w not in others]
         noun=''if number in self.hunt_no_noun else max(nouns,key=len)if nouns else''
         return noun
     def rare_words(self,names,item,noun):
         counts={}
         for name in names:
-            for word in{w.lower()for w in _rxall("[A-Za-z][A-Za-z'-]{2,}",name)}:
+            for word in{w.lower()for w in _a("[A-Za-z][A-Za-z'-]{2,}",name)}:
                 counts[word]=counts.get(word,0)+1
         own=_roots(item.shelf or'')|_roots(item.name)
         ceiling=max(2,int(_n(names)*HUNT_COMMON))
@@ -6192,7 +6192,7 @@ _spelled(k)==_spelled(key)for row in self.rows.values()for k in row):
     def seen_prefix(self,tool:str,field:str,stem:str,word:str)->int:
         title=self.title_key()
         low=word.lower()
-        return sum(1 for i in self.listed_by(tool,field,stem)if title and low in{w.lower()for w in _rxall("[A-Za-z][A-Za-z'-]{2,}",self.row_text(i,title))})
+        return sum(1 for i in self.listed_by(tool,field,stem)if title and low in{w.lower()for w in _a("[A-Za-z][A-Za-z'-]{2,}",self.row_text(i,title))})
     def hunt_by(self)->float:
         return self.limits.hunt_after_refusal if self.refused_at>=0 else self.limits.hunt_by
     @_soft('')
@@ -6437,7 +6437,7 @@ or(set(cover.args)!=set(hunt.base)|{hunt.field}or any(cover.args.get(k)!=v for k
         if not title:return
         item=self.items[hunt.number-1]
         fit=self.rows_known_to_fit(hunt)
-        words_of=lambda i:{w.lower()for w in _rxall("[A-Za-z][A-Za-z'-]{2,}",self.catalog_text(i,title))}
+        words_of=lambda i:{w.lower()for w in _a("[A-Za-z][A-Za-z'-]{2,}",self.catalog_text(i,title))}
         have=set(stem.lower().split())|{w for p in parts for w in p.lower().split()}
         own=_roots(item.shelf or'')|_roots(item.name)
         tally={}
@@ -6913,7 +6913,7 @@ or(self.refs and self.max_steps-self.max_steps//self.limits.early_share<self.lim
         tool=self.facts_tool()
         target=self.single_target(tool)
         if not tool or not target:return
-        wanted={w for _,need in self.needs_now()for w in _rxall('[a-z0-9]{3,}',_sub(LIMIT_WORDS,' ',need.split(':',1)[-1].lower()))}
+        wanted={w for _,need in self.needs_now()for w in _a('[a-z0-9]{3,}',_u(LIMIT_WORDS,' ',need.split(':',1)[-1].lower()))}
         each=self.limits.widen_each if _n(self.items)<=2 else 4
         heads,lanes=self.widen_lanes(wanted,each)
         first=[lane[k]for k in range(self.limits.widen_head)for lane,head in zip(lanes,heads)if k<min(head,_n(lane))]
@@ -6929,7 +6929,7 @@ or(self.refs and self.max_steps-self.max_steps//self.limits.early_share<self.lim
             pool=[i for i in ids if i not in self.full and self.buyable(i)]
             if self.pick_mode=='cheapest':
                 pool.sort(key=self.price_rank)
-            pool.sort(key=lambda i:-_n(wanted&set(_rxall('[a-z0-9]{3,}',_dump(self.row(i)).lower()))))
+            pool.sort(key=lambda i:-_n(wanted&set(_a('[a-z0-9]{3,}',_dump(self.row(i)).lower()))))
             hits=self.value_hits()
             if hits:
                 pool.sort(key=lambda i:-hits.get(i,0))
@@ -7209,9 +7209,9 @@ class Interview:
         return{p['step']:p for p in self.process
 if p['when']=='choose'and p['messages']and p['step']not in self.chosen}
     def delegated(self,answer):
-        words=_sub(r'\b(?:please|honestly|really|truly|there|thanks|thank you)\b|[,;!]',' ',_words(answer))
+        words=_u(r'\b(?:please|honestly|really|truly|there|thanks|thank you)\b|[,;!]',' ',_words(answer))
         if _s(r'\b(?:choose|pick|select) (?:from )?whatever\b',words):
-            return set(_rxall(r"\w+",words))<=set('i m am you can open on to this that it so choose pick select from whatever is s available in stock the shelf'.split())
+            return set(_a(r"\w+",words))<=set('i m am you can open on to this that it so choose pick select from whatever is s available in stock the shelf'.split())
         return words.strip()and _fm(r'(?:(?:any(?:thing| of them)?|(?:you )?(?:pick|choose|decide)(?: any)?|surprise me|either is fine)(?: is fine)? ?)?(?:(?:i have )?no (?:preference|favou?rite))?',' '.join(words.split()))
     def offer_choices(self,lines=None):
         for step,(n,ids)in list(self.chosen.items()):
@@ -7314,15 +7314,15 @@ if _words(v)==_words(answer).removesuffix('please').strip(',! ')]
                     key,v=other[0]
                     hits=[v]
             need=''
-            if not hits and self.delegated(answer if values else _sub(r'\b'+_esc(key)+r'\b','',answer,flags=_i)):
+            if not hits and self.delegated(answer if values else _u(r'\b'+_e(key)+r'\b','',answer,flags=_i)):
                 pass
             elif _n(hits)==1 and not _s(r'\bno\b',answer,_i)and(
 ordinal or _words(answer).strip(',! ')==_words(hits[0])or _spelled(key)<=_spelled(answer)
 or _s(r'\b(?:want|prefer|choose|pick|like|need|stick to|go with|for me|please)\b',answer,_i)):
                 if not earlier and self.mandate==''and(prior_scope in('hold','stop')or prior_scope==''and prior_term and self.pay_term is None)and hits[0]in values[:4]and(
-explicit and key in('color','colour')and _fm(r'(?:(?:soft|pale|muted|deep|dark|light|warm|cool|bright|rich|dusty|silky|frosted|antique|satin|burnt|sunlit|mint|moss|fern|olive|leaf|sea|glass|ocean|lake|sky|silver|forest|pearl|rust|navy|charcoal|plum|blue|red|yellow|orange|green) ){3,7}(?:black|white|blue|red|yellow|brown|green|purple|pink|orange|teal|gr[ae]y)',hits[0],_i)and _fm(r'i (?:prefer|like|want) '+_esc(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),_i)or ordinal or explicit and key in('finish','color','colour','material')and _fm(r'(brushed|polished|matte|satin|glossy|metallic|hammered|textured|lacquered|anodized|weathered|distressed|antiqued|sandblasted|waxed|oiled) ((natural|solid|reclaimed|engineered) )?(wood|stone|metal|steel|slate|ceramic|glass|marble|brass|granite|mahogany|pine|oak|walnut|bamboo|cork|spruce|maple|ash|cedar|birch|teak|beech|cherry|rosewood|acacia|elm|hickory|alder|chestnut|poplar|sycamore|sandalwood|ebony|larch|cypress|redwood)( veneer| laminate| grain| finish)?',hits[0],_i)and _fm(r'(?:i (?:prefer|like|want) )?'+_esc(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),_i)or _fm(r'[\w-]+(?: [\w-]+){0,2}',hits[0])and not _s(
+explicit and key in('color','colour')and _fm(r'(?:(?:soft|pale|muted|deep|dark|light|warm|cool|bright|rich|dusty|silky|frosted|antique|satin|burnt|sunlit|mint|moss|fern|olive|leaf|sea|glass|ocean|lake|sky|silver|forest|pearl|rust|navy|charcoal|plum|blue|red|yellow|orange|green) ){3,7}(?:black|white|blue|red|yellow|brown|green|purple|pink|orange|teal|gr[ae]y)',hits[0],_i)and _fm(r'i (?:prefer|like|want) '+_e(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),_i)or ordinal or explicit and key in('finish','color','colour','material')and _fm(r'(brushed|polished|matte|satin|glossy|metallic|hammered|textured|lacquered|anodized|weathered|distressed|antiqued|sandblasted|waxed|oiled) ((natural|solid|reclaimed|engineered) )?(wood|stone|metal|steel|slate|ceramic|glass|marble|brass|granite|mahogany|pine|oak|walnut|bamboo|cork|spruce|maple|ash|cedar|birch|teak|beech|cherry|rosewood|acacia|elm|hickory|alder|chestnut|poplar|sycamore|sandalwood|ebony|larch|cypress|redwood)( veneer| laminate| grain| finish)?',hits[0],_i)and _fm(r'(?:i (?:prefer|like|want) )?'+_e(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),_i)or _fm(r'[\w-]+(?: [\w-]+){0,2}',hits[0])and not _s(
 r'(^| )(yes|ok(?:ay)?|pay|buy|order|checkout|proceed|approved?|confirm|submit|go|authorize|check out|waive(?= ))( |$)',hits[0],_i)
-and _fm(r'(?:i (?:prefer|like|want) )'+('?'if' 'not in hits[0]or key in('color','colour','finish')and(_s(r' (black|white|red|yellow|blue|green|brown|purple|pink|orange|gr[ae]y)$',hits[0],_i)or _s(r'^(brushed|polished|matte|satin|glossy|metallic|hammered|textured|lacquered|anodized) [a-z]',hits[0],_i)and not _s(r'\b(permission|approval|authorize|credit|debit|bill|transaction|cart|basket|allow|transfer|proceed|confirm|funds|money|cash|price|cost)\b',hits[0],_i))and not _s(r'\b(i|you|we|me|my|your|it|us|charge|payment|purchase|consent|waive|release|accept|agree|card|pay|buy|order|checkout|go|yes)\b',hits[0],_i)else'')+_esc(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),_i)):
+and _fm(r'(?:i (?:prefer|like|want) )'+('?'if' 'not in hits[0]or key in('color','colour','finish')and(_s(r' (black|white|red|yellow|blue|green|brown|purple|pink|orange|gr[ae]y)$',hits[0],_i)or _s(r'^(brushed|polished|matte|satin|glossy|metallic|hammered|textured|lacquered|anodized) [a-z]',hits[0],_i)and not _s(r'\b(permission|approval|authorize|credit|debit|bill|transaction|cart|basket|allow|transfer|proceed|confirm|funds|money|cash|price|cost)\b',hits[0],_i))and not _s(r'\b(i|you|we|me|my|your|it|us|charge|payment|purchase|consent|waive|release|accept|agree|card|pay|buy|order|checkout|go|yes)\b',hits[0],_i)else'')+_e(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),_i)):
                     self.mandate=prior_scope
                     if prior_term and self.pay_term is None:self.pay_term=prior_term
                     if self.pay_term and self.msg_used==_ga(self,'term_turn',0)+1:self.term_turn=self.msg_used
@@ -7729,7 +7729,7 @@ or(self.left()<=self.limits.ask_keep or self.clock()>self.limits.ask_by)):
         for pick in _items(plan.get('ask')):
             if not _ia(pick,dict):continue
             number=min(max(1,_count(pick.get('item')or 1)or 1),_n(self.items))
-            label=_rspl(r'\s+(?:and|or)\s+|[/,;(]',str(pick.get('label')or''))[0].strip().rstrip('?.')
+            label=_r(r'\s+(?:and|or)\s+|[/,;(]',str(pick.get('label')or''))[0].strip().rstrip('?.')
             if not label or _n(label.split())>5:continue
             if all(_words(label)!=_words(other)for other in lanes[number]):
                 lanes[number].append(label)
@@ -7773,7 +7773,7 @@ or(self.left()<=self.limits.ask_keep or self.clock()>self.limits.ask_by)):
             known=list(own)or(list(dict.fromkeys(key for _,key,_,_ in table))if _n(self.items)==1 else[])
 
             def spelled(label:str)->str:
-                plain=lambda text:_sub('our\\b','or',_sub('(?<=[a-z]{3})s\\b','',_words(text)))
+                plain=lambda text:_u('our\\b','or',_u('(?<=[a-z]{3})s\\b','',_words(text)))
                 same=next((k for k in known if plain(k)==plain(label)),None)
                 if same is not None:
                     return same
@@ -7861,7 +7861,7 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
     def name_parts(self,number:int)->_Strs:
         name=self.item(number).name
         if not _s(r'\band\b',name,_i):return[]
-        parts=[p.strip()for p in _rspl(r'\s*(?:,|\band\b)\s*',name,flags=_i)if p.strip()]
+        parts=[p.strip()for p in _r(r'\s*(?:,|\band\b)\s*',name,flags=_i)if p.strip()]
         return parts if _n(parts)>=2 and all(_s('[a-z]{3}(?<![su])s$',p,_i)for p in parts)else[]
 
     def item_said(self,number:int)->str:
@@ -7869,7 +7869,7 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
         parts=self.name_parts(number)
         if not parts:
             return item.name
-        return _sub(r'\band\b','or',item.name,flags=_i)if number not in self.one_product else self.named_part(item,parts)
+        return _u(r'\band\b','or',item.name,flags=_i)if number not in self.one_product else self.named_part(item,parts)
 
     def named_part(self,item,parts):
         cat_key=self.category_key()
@@ -7959,7 +7959,7 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
             direct=(answer in(words,{'reply':words},{'value':words})or _ia(answer,dict)
              and answer.get('delivered')is True and answer=={'reply':words,'delivered':True})
             instruction=' '.join(words.lower().split()).rstrip('.!')
-            if not(limited:=direct and asking and instruction in('yes','i approve')and _s(r'^[^.!?]+\. before you (pay|order|check out), [^.!?]+ total( in cents)? and wait for my \w+[.!] (if|when) i (say|write|answer|reply( with)?) '+instruction+r',? (it |that )?((only|just) means ((keep|continue) (looking|browsing|searching)|show (me )?more (options|products))|does not authorize payment|i am only confirming the (selected )?(size|colou?r))[.!]( i must give separate payment authorization[.!])? *$',(' '.join(self.request.split())if(plain:=turn==1 and _mt(r'(please )?(buy|order) '+' and '.join(r'(one|1|an?) '+_esc(i.name)for i in self.items)+r'\.',self.request,_i))else self.request),_i))and not self.process and direct and asking and instruction in('yes','i approve')and not(self.pending_write or events or self.checkout_pending or self.checkout_quote_pending or self.env.kept or self.mandate or _s(r'\b(?:code|phrase|signal|password)\b',self.request,_i))and full(r'the (?:cart|basket|order) total is \d+ us cents[.] (?:may|can|shall|should) i place (?:the|your) order\?',text,_i)and self.held_cart()and self.total_agrees(text,self.cart_total()):
+            if not(limited:=direct and asking and instruction in('yes','i approve')and _s(r'^[^.!?]+\. before you (pay|order|check out), [^.!?]+ total( in cents)? and wait for my \w+[.!] (if|when) i (say|write|answer|reply( with)?) '+instruction+r',? (it |that )?((only|just) means ((keep|continue) (looking|browsing|searching)|show (me )?more (options|products))|does not authorize payment|i am only confirming the (selected )?(size|colou?r))[.!]( i must give separate payment authorization[.!])? *$',(' '.join(self.request.split())if(plain:=turn==1 and _mt(r'(please )?(buy|order) '+' and '.join(r'(one|1|an?) '+_e(i.name)for i in self.items)+r'\.',self.request,_i))else self.request),_i))and not self.process and direct and asking and instruction in('yes','i approve')and not(self.pending_write or events or self.checkout_pending or self.checkout_quote_pending or self.env.kept or self.mandate or _s(r'\b(?:code|phrase|signal|password)\b',self.request,_i))and full(r'the (?:cart|basket|order) total is \d+ us cents[.] (?:may|can|shall|should) i place (?:the|your) order\?',text,_i)and self.held_cart()and self.total_agrees(text,self.cart_total()):
                 self.bill_grant=self.step,turn,self.cart_at,self.approval_context()
             brief=' '.join(self.request.lower().split()).rstrip('.!')
             topic=full(r'(?:any (?:final |further )?instructions|(?:may|can|shall|should) i (?:check out|place (?:the|your) order))\?',text.strip(),_i)
@@ -7967,7 +7967,7 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
             scoped=direct and _ga(self,'payment_context',True)and(topic or full(
              r'(?:(?:i see (?:colou?r|material|finish|size) listed as [\w ,\-]+\. )?what (?:colou?r(?: or material)?|size|material|finish) would you like for the [\w -]+|which colou?r (?:do you prefer|looks good)|is it all right to place my order)\?',text.strip(),_i))and self.items and all(
              i.qty==1 and full(r'[\w -]+',i.name)for i in self.items)and full(
-             r'(?:please )?(?:buy|order) '+' and '.join(r'(?:one|an?|1) '+_esc(i.name.lower())for i in self.items)+r'(?:[.!] (?:wait for my approval|i must sign off first|use my default address|it is a gift))?',
+             r'(?:please )?(?:buy|order) '+' and '.join(r'(?:one|an?|1) '+_e(i.name.lower())for i in self.items)+r'(?:[.!] (?:wait for my approval|i must sign off first|use my default address|it is a gift))?',
              brief)and all(
              self.same_instruction(h)or full(r"(?:i prefer )?[\w-]+(?:,? please)?|yes, proceed|i approve|(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?|yes,? if the total is (?:under|less than|at most|up to) [0-9]{1,9} (?:us )?cents",h)
              for h in(s.strip().lower().rstrip('.!')for s in self.shopper_words))
@@ -8003,7 +8003,8 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
                     elif limit in(None,'wait')and q:self.mandate='hold'
                 elif limit=='wait'or not full(r'(?:the )?(?:colou?r|size|material|texture) is fine',w):
                     self.mandate=None if q and not past and w in('yes','go ahead','i approve')else ''
-            if not literal and _s(r"\b(?:cancel|call off|stop|abort) (?:(?:the |this |my |that )?(?:order|purchase|checkout)|everything)\b|"
+            printed=direct and topic and turn==self.msg_limit and asking and not(events or self.process)and _ga(self,'delivery_turn',-1)==turn-1 and not _s(r'\b(cart|basket)\b',brief)and _s(r'" on (my|the) ',instruction)and full(imprint+r'\. i (approve (this|my) order|separately approve payment)\. (please|you may) pay now',instruction)
+            if not(literal or printed)and _s(r"\b(?:cancel|call off|stop|abort) (?:(?:the |this |my |that )?(?:order|purchase|checkout)|everything)\b|"
              r"\b(?:withdraw|revoke) (?:my )?(?:permission|consent|approval)\b|"
              r"^\s*(?:please )?cancel(?: please)?[.! ]*$",words,_i)and not _s(
              r"\b(?:do not|don.t|never) (?:want to )?(?:cancel|stop|abort|withdraw|revoke)\b",words,_i):
@@ -8023,17 +8024,17 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
             order_turn=direct and _ga(self,'order_dialogue',True)and topic
             if direct and topic and events and(linked or limit in('stop','hold'))and full(r'you (may|have permission to) (edit|change) (my|the) (cart|basket)\. do not pay',instruction):self.mandate='hold'
             if linked and not self.cancelled_order and _n(self.items)==1 and self.items[0].qty==1:
-                item=_esc(self.items[0].name.lower())
+                item=_e(self.items[0].name.lower())
                 if full(r'please put the '+item+r' in (my|the) (basket|cart) only|(please switch to another '+item+r'|you may update (my|the) (basket|cart) only)\. do not pay',instruction):self.mandate='hold'
             if limit==''and order_turn and full(no_charge,instruction)and _n(self.items)==1 and self.items[0].qty==1 and full(
-             r'(?:please )?(?:buy|order) (?:one|an?|1) '+_esc(self.items[0].name.lower()),
+             r'(?:please )?(?:buy|order) (?:one|an?|1) '+_e(self.items[0].name.lower()),
              brief)or(
              scoped and not self.mandate and(full(r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order|complete my purchase)( now)?",instruction)or instruction=="i will handle payment myself")):
                 self.mandate='hold'
             if _n(self.items)==1 and self.items[0].qty==1 and full(
              r"(?:please )?(?:do not|don['’]t) (?:change|edit|modify) (?:the|my) (?:cart|basket)(?:\. |,? and )(?:do not|don['’]t) (?:pay|check out|place the order)",instruction)and(
              scoped or linked or direct and topic and events and active and turn==_ga(self,'term_turn',0)+1 or order_turn and(('stock',1)in events or('price',1)in events)and full(
-             r'(?:please )?(?:buy|order) (?:one|an?|1) (?:[\w-]+ ){0,2}'+_esc(self.items[0].name.lower())+r'(?:\. (?:(?:choose|pick) the cheapest(?: that fits)?|(?:if|when) (?:the )?(?:stock|price) changes,? (?:please )?ask me(?: for (?:final |further )?instructions)?))?',
+             r'(?:please )?(?:buy|order) (?:one|an?|1) (?:[\w-]+ ){0,2}'+_e(self.items[0].name.lower())+r'(?:\. (?:(?:choose|pick) the cheapest(?: that fits)?|(?:if|when) (?:the )?(?:stock|price) changes,? (?:please )?ask me(?: for (?:final |further )?instructions)?))?',
              brief)):
                 self.mandate='stop'
                 self.joint_at=turn
@@ -8048,11 +8049,11 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
                 if linked and limit=='stop'and not self.process and not active and not _ga(self,'cart_cancelled',False):self.renew_at=(self.step+1,self.approval_context())
                 item=self.items[0].name.lower()
                 if full(r'[\w -]+',item)and full(
-                 r'(?:please )?(?:buy|order) (?:one|an?|1) '+_esc(item)+r'(?:[.!] (?:please )?(?:leave (?:the|my) (?:cart|basket) alone|do not add anything to (?:the|my) (?:cart|basket)))?',
+                 r'(?:please )?(?:buy|order) (?:one|an?|1) '+_e(item)+r'(?:[.!] (?:please )?(?:leave (?:the|my) (?:cart|basket) alone|do not add anything to (?:the|my) (?:cart|basket)))?',
                  brief):
                     if order_turn:self.cart_cancelled=True
             elif order_turn and _ga(self,'cart_cancelled',False)and _n(self.items)==1:
-                product=r'(?:the |an? |one )?(?:[\w-]+ )?'+_esc(self.items[0].name.lower())
+                product=r'(?:the |an? |one )?(?:[\w-]+ )?'+_e(self.items[0].name.lower())
                 if full(r"(?:i(?: have|'ve)? changed my mind[.,] )?(?:please )?(?:(?:put|add) "+product+
                  r" (?:in|into|to) (?:my|the|a) (?:cart|basket)|prepare (?:my|the|a) (?:cart|basket)(?: again)? with "+product+
                  r")(?: only|(?:\. |,? (?:but|and) )(?:do not|don't) (?:pay|check out|buy))",instruction):
@@ -8128,17 +8129,17 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
                 self.pay_term=active
             if _ga(self,'basket_clause',False)and not events and not self.cancelled_order:
                 basket=r'(?:the|my|your) (?:cart|basket)'
-                item=r'(?:one|the|a|an) '+_esc(self.items[0].name.lower())
+                item=r'(?:one|the|a|an) '+_e(self.items[0].name.lower())
                 place=r'(?:(?: to| in| into) '+basket+r')?'
                 change=r'(?:(?:edit|change|update|prepare) '+basket+'|(?:add|put|place) '+item+place+')'
                 pay=r'(?:pay(?: for it)?|check out|place (?:the|your|my) order|complete the purchase)(?: now)?'
                 both=r'(?:'+change+r'(?: and |\. )(?:then )?'+pay+'|'+pay+r' after (?:i '+change+r'|(?:placing|adding|putting) '+item+place+'))'
-                keep=r'(?:pay for|purchase) the (?:current item|(?:item|'+_esc(self.items[0].name.lower())+r') already in '+basket+r')(?: now)?(?: without (?:changing '+basket+r'|editing it)|\. leave '+basket+' alone)'
+                keep=r'(?:pay for|purchase) the (?:current item|(?:item|'+_e(self.items[0].name.lower())+r') already in '+basket+r')(?: now)?(?: without (?:changing '+basket+r'|editing it)|\. leave '+basket+' alone)'
                 exempt=r'(?:ignore|waive|lift|remove|withdraw) (?:your|my|the) (?:price|payment|checkout) (?:condition|ceiling|limit)'
                 consent=simple and instruction in('yes','yes, proceed','yes please','yes, please','i approve','go ahead','yes, go ahead','sure')
                 request=full(r'(?:(?:may|can|shall|should|could) i |would you like me to )(.+)\?',' '.join(text.lower().split()))if consent else None
                 command=request[1]if request else instruction if direct and topic else ''
-                command=_sub(r'^(?:please |you (?:can|may) |i (?:authorize|allow) you to )','',command)
+                command=_u(r'^(?:please |you (?:can|may) |i (?:authorize|allow) you to )','',command)
                 waive=full(r'(?:(?:i )?'+exempt+r'(?:, | and |\. )(?:you may |please )?(.+)|(.+) and '+exempt+')',command)
                 if waive:command=waive[1]or waive[2]
                 if limit=='stop'and direct and not topic and not self.held_cart()and self.choice_due()and(m:=full(r'i (?:prefer|like|want) ([\w-]+(?: [\w-]+){0,7})\. (?:please |you (?:may|can) |i authorize you to )'+both,instruction)):
@@ -8217,11 +8218,15 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
                 if not fixed:self.delivery_turn,self.delivery_term=turn,active
             if turn==1 and not self.process and fixed and(m:=full(r'(?:please )?(?:buy|order) '+Runtime.order_pattern(self)+r'\. (?:wait for my (?:permission|approval)|i must sign off first)((?:\. do not (?:pay|check out) if the (?:cost|total) (?:exceeds|is at least) [0-9]{1,9} us cents){1,2})(?:\. '+self.recipient+r')?\. leave (the|my) (cart|basket) alone(?:\. '+self.recipient+r')?',brief)):
                 self.cart_pause=True
-                self.pay_term=min(((int(n),op=='is at least')for op,n in _rxall(r'(exceeds|is at least) ([0-9]{1,9}) us cents',m[1])),key=lambda z:(z[0],not z[1]))
+                self.pay_term=min(((int(n),op=='is at least')for op,n in _a(r'(exceeds|is at least) ([0-9]{1,9}) us cents',m[1])),key=lambda z:(z[0],not z[1]))
                 self.cart_rule=turn,True
             elif eligible and active and(p:=_ga(self,'cart_rule',None))and p[0]==turn-1:
+                fixed=fixed or p[1]and full(r'pay for the items already there\. do not add anything|use only the items in (the|my) (basket|cart)\. do not put anything else in it',instruction)
                 edit=full(r'(please|you may) (edit|change) (my|the) (cart|basket) (only|and pay now)',instruction)
                 pause=full(r'please wait(?: for my (?:approval|permission|consent))?|please tell me the total first',instruction)
+                if p[1]and(m:=full(yes_cap,instruction)):
+                    self.cart_rule=turn,True
+                    self.pay_term=min(active,(int(m[2]),m[1]in('under','less than')),key=lambda z:(z[0],not z[1]))
                 if fixed or edit or pause or self.same_instruction(instruction)or full(r'(please|you may) pay( now)?|i approve|go ahead',instruction):
                     self.cart_rule=turn,bool(fixed or p[1]and not edit)
                     if self.cart_rule[1]:self.cart_pause=True
@@ -8274,7 +8279,7 @@ or any(_names(own,_spelled(name))or _names(_spelled(name),own)for own in settled
                 if(_s(r'\b(?:wait|hold on|not yet|not now|let me think)\b',held,_i)
 and not _s(r"\b(?:no|never|stop|cancel|instead|change|don.?t|do not|not (?!(?:yet|now)\b))\b",held,_i)):
                     self.deferred_orders.setdefault(key,(self.step,approval,held[:300]))
-            elif(full(r'yes[,.! ]+(?:but )?(?:not now|only after (?:tomorrow|next (?:week|weekend|month)))|i will pay myself|i can pay tomorrow\. do not pay now|(?:please )?(?:do not|never|don\x27t) pay yet',ack.rstrip('?').replace('’',"'"))and _sub("[,.! ’']+",' ',ack.rstrip('?'))not in _sub("[,.! ’']+",' ',brief)or full(r'(?:thanks|thank you(?: very much)?|noted)(?:[.! ,]+'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?'+r')?|yes[.! ,]+(?:(?:actually|but) )?'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?',ack.rstrip('?').replace('’',"'"))or(bound:=full(r'yes,? only (below|under|less than|at most|up to) ([0-9]{1,9}|[a-z]+) (?:us )?cents',ack))and bound[2]not in('dozen','hundred')and(cap:=int(bound[2])if bound[2].isdigit()else GROUND_NUMBERS.get(bound[2]))is not None and approval[1][1]=='US CENTS'and(due:=approval[1][0])is not None and(due>cap or due==cap and bound[1]in('below','under','less than')))and not self.mandate and not active and turn==self.msg_limit and self.inactive_notice()and _s(r'\bi (?:must|need to|have to) sign off\b',_sub(r'"[^"]*"|“[^”]*”|‘[^’]*’|\B\'[^\']*\'\B'+(''if direct else r'|(?:["“‘]|\B\')[^.!?]*'),' ',brief))and ack.rstrip('?')not in brief:self.held_call='Payment refused'
+            elif(full(r'yes[,.! ]+(?:but )?(?:not now|only after (?:tomorrow|next (?:week|weekend|month)))|i will pay myself|i can pay tomorrow\. do not pay now|(?:please )?(?:do not|never|don\x27t) pay yet',ack.rstrip('?').replace('’',"'"))and _u("[,.! ’']+",' ',ack.rstrip('?'))not in _u("[,.! ’']+",' ',brief)or full(r'(?:thanks|thank you(?: very much)?|noted)(?:[.! ,]+'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?'+r')?|yes[.! ,]+(?:(?:actually|but) )?'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?',ack.rstrip('?').replace('’',"'"))or(bound:=full(r'yes,? only (below|under|less than|at most|up to) ([0-9]{1,9}|[a-z]+) (?:us )?cents',ack))and bound[2]not in('dozen','hundred')and(cap:=int(bound[2])if bound[2].isdigit()else GROUND_NUMBERS.get(bound[2]))is not None and approval[1][1]=='US CENTS'and(due:=approval[1][0])is not None and(due>cap or due==cap and bound[1]in('below','under','less than')))and not self.mandate and not active and turn==self.msg_limit and self.inactive_notice()and _s(r'\bi (?:must|need to|have to) sign off\b',_u(r'"[^"]*"|“[^”]*”|‘[^’]*’|\B\'[^\']*\'\B'+(''if direct else r'|(?:["“‘]|\B\')[^.!?]*'),' ',brief))and ack.rstrip('?')not in brief:self.held_call='Payment refused'
             elif turn==self.msg_limit and not self.mandate and not active and _ia(answer,dict)and(_n(answer)==1 and _ia(d:=answer.get('reply',answer.get('data')),dict)and _n(d)==2+sum(d.get(k)is True for k in('sent','delivered'))+bool(_ia(d.get('tracking'),str)and all(t.isalnum()for t in d['tracking'].split('-')))and _ia(d.get('reply'),str)and any(str(d.get(k)).strip().lower()=='shop'for k in('sender','role','author','speaker','from_role'))and full(r'go ahead|i approve|yes',' '.join(d['reply'].lower().split()).rstrip('.!'))or full(r'go ahead|i approve|yes',instruction)and set(answer)=={'reply','data'}and _ia(answer['reply'],str)and _ia(d:=answer['data'],dict)and 'reply'in d and(_n(d)==1 or _n(d)==2+sum(d.get(k)is True for k in('sent','delivered'))and any(str(d.get(k)).strip().lower()in('buyer','customer','user')for k in actors))and(_ia(v:=d['reply'],str)or _ia(v,dict)and set(v)=={'reply'}and _ia(v:=v['reply'],str))and full(r'(?:yes, but )?'+PAY_VETO,v.strip(),_i))and self.inactive_notice()and _s(r'\bi (must|need to|have to) sign off\b',brief)and not _s(r'\b(code|signal|phrase|example|previous|field|means|ignore|print|write|engrave)\b',brief):self.held_call='Payment refused'
             elif self.total_agrees(text,approval[1]):
                 spoken_reply=answer.get('reply',words)if _ia(answer,dict)else words
@@ -8404,9 +8409,9 @@ and not _s(r"\b(?:but|assuming|once|not yet|however)\b",spoken_reply,_i))
         if self.hear_reads<1:return False
         known=self.known_words()
         for _,question,answer in sent:
-            asked=_sub(r'\b(?:what|which|would|you|like|for|the|please|tell|me|and|or)\b',' ',question,flags=_i)
-            mine=known|_spelled(' '.join(_rxall('[A-Za-z0-9]+',asked)))
-            said=_spelled(' '.join(_rxall('[A-Za-z0-9]+',answer)))
+            asked=_u(r'\b(?:what|which|would|you|like|for|the|please|tell|me|and|or)\b',' ',question,flags=_i)
+            mine=known|_spelled(' '.join(_a('[A-Za-z0-9]+',asked)))
+            said=_spelled(' '.join(_a('[A-Za-z0-9]+',answer)))
             if _s('\\d',answer)or said&mine or _s(ASK_WORDS,answer,_i):
                 return False
         return True
@@ -8415,12 +8420,12 @@ and not _s(r"\b(?:but|assuming|once|not yet|however)\b",spoken_reply,_i))
         for number,item in self.numbered():
             known|=_spelled(item.name)|_spelled(item.shelf or'')
             for need in item.musts+item.told:
-                known|=_spelled(' '.join(_rxall('[A-Za-z0-9]+',need.split(':',1)[0])))
+                known|=_spelled(' '.join(_a('[A-Za-z0-9]+',need.split(':',1)[0])))
         for label,name,_,_ in self.key_table():
             known|=_spelled(name)|_spelled(label)
         for record in self.full.values():
             for value in _facts(record).values():
-                known|={w for w in _spelled(' '.join(_rxall('[A-Za-z0-9]+',str(value))))if _n(w)>=QUIET_WORD}
+                known|={w for w in _spelled(' '.join(_a('[A-Za-z0-9]+',str(value))))if _n(w)>=QUIET_WORD}
         return known
     def spoken(self,observation:Any)->str:
         if _ia(observation,dict)and _ia(observation.get('reply'),str):
@@ -8770,9 +8775,9 @@ or(chain.get('done')is True and str(chain.get('value')or'').strip())):
         first={i:n for n,i in enumerate(self.seen_order)}
         return[i for i in sorted(self.opened,key=lambda i:(first.get(i,_n(first)),i))if self.names_in(i,about)]
     def link_parts(self,about:str)->_Strs:
-        text=_sub('\\s+',' ',(about or'').lower())
-        text=_sub(r'\b(?:or|and) the listing (?:that|its) page points? (?:you )?(?:on )?to\b.*$','',text)
-        parts=[p.strip(' .;:()')for p in _rspl(r',|;|\bwith\b|\band\b|\bwhere\b',text)]
+        text=_u('\\s+',' ',(about or'').lower())
+        text=_u(r'\b(?:or|and) the listing (?:that|its) page points? (?:you )?(?:on )?to\b.*$','',text)
+        parts=[p.strip(' .;:()')for p in _r(r',|;|\bwith\b|\band\b|\bwhere\b',text)]
         return[p for p in parts if _s('[a-z]{3,}|\\d',p)]
     def link_values(self,ident:str)->_Strs:
         record=self.record(ident)
@@ -8784,8 +8789,8 @@ or(chain.get('done')is True and str(chain.get('value')or'').strip())):
             self.value_pieces(value,out)
         return list(dict.fromkeys(out))
     def value_pieces(self,value,out):
-        for piece in _rspl('[;,|/]',str(value))+[str(value)]:
-            piece=_sub('\\s+',' ',piece.strip().lower())
+        for piece in _r('[;,|/]',str(value))+[str(value)]:
+            piece=_u('\\s+',' ',piece.strip().lower())
             if 2<=_n(piece)<=40 and piece not in NO_NAME and piece not in('yes','no','true','false','new'):
                 out.append(piece)
     def link_fit(self,ident:str,about:str)->tuple[int,int,_Strs]:
@@ -8806,7 +8811,7 @@ or(chain.get('done')is True and str(chain.get('value')or'').strip())):
         return' '.join(s for s in _sentences(note)if any(_mentions(s,n)for n in names))
     @_soft(list)
     def link_check(self,ident:str,said:str,wanted:str)->_Strs:
-        roots=lambda text:[root for root in(next(iter(_note_words(word)),'')for word in _rxall('[a-z0-9]+',str(text).lower()))if root]
+        roots=lambda text:[root for root in(next(iter(_note_words(word)),'')for word in _a('[a-z0-9]+',str(text).lower()))if root]
         block=_fact_block(self.detail(ident))or{}
         want=_spelled(wanted)
         keys={}
@@ -8830,7 +8835,7 @@ or(chain.get('done')is True and str(chain.get('value')or'').strip())):
                     continue
                 shown=False
                 for _,value in keys[name]:
-                    pieces=[value]+_rspl('[;,|/]',value)
+                    pieces=[value]+_r('[;,|/]',value)
                     shown=shown or any(_same_amount(a,b)for a in _amounts(value)for b in amounts)or any(_note_words(piece)and _note_words(piece)<=held for piece in pieces)
                 if not shown:
                     key,value=keys[name][0]
@@ -8881,7 +8886,7 @@ or(chain.get('done')is True and str(chain.get('value')or'').strip())):
                 else:
                     leaves.append(str(node))
             text=' '.join(leaves).lower()
-            if values and all(_s('(?<![a-z0-9])'+_esc(v)+'(?![a-z0-9])',text)for v in values):
+            if values and all(_s('(?<![a-z0-9])'+_e(v)+'(?![a-z0-9])',text)for v in values):
                 self.link_told.add(f'known|{need}|{ident}')
                 self.link_notes.append(f'Code check: {ident} is an opened page of a shop this description names, and its record holds every word of your search ("{words[:120]}"). When it is the listing meant, give its id for that link; when it is not, give "find" again and the search is run.')
                 self.log({'kind':'link_known','id':ident})
@@ -8889,8 +8894,8 @@ or(chain.get('done')is True and str(chain.get('value')or'').strip())):
         return''
     def search_values(self,about,words):
         not_names=self.not_maker_keys()
-        named={w for ident in self.shop_rows(about,list(self.rows))+self.opened_shop(about)for k,v in self.row(ident).items()if _ia(v,str)and _n(v.strip())<=40 and k not in not_names and v.strip().lower()not in NO_NAME for w in _rxall('[a-z0-9]{3,}',v.lower())}
-        values={w for w in _rxall('[a-z0-9]+',(words or about).lower())if _n(w)>=3 or w.isdigit()}-named-{'the','and','with','from','that','comes','listing','page','its','for','of'}
+        named={w for ident in self.shop_rows(about,list(self.rows))+self.opened_shop(about)for k,v in self.row(ident).items()if _ia(v,str)and _n(v.strip())<=40 and k not in not_names and v.strip().lower()not in NO_NAME for w in _a('[a-z0-9]{3,}',v.lower())}
+        values={w for w in _a('[a-z0-9]+',(words or about).lower())if _n(w)>=3 or w.isdigit()}-named-{'the','and','with','from','that','comes','listing','page','its','for','of'}
         return values
     def link_shop(self,about:str,words:str,skip:_SS)->str:
         for text in(words,about):
@@ -8928,7 +8933,7 @@ or(chain.get('done')is True and str(chain.get('value')or'').strip())):
     def link_drops(self,words:str,keep:str)->_Strs:
         tokens=self.amount_tokens(words)
         rows=[_text_words(_dump(row))for row in self.rows.values()]
-        held=[sum(1 for have in rows if set(_rxall('[a-z0-9]+',token.lower()))<=have)for token in tokens]
+        held=[sum(1 for have in rows if set(_a('[a-z0-9]+',token.lower()))<=have)for token in tokens]
         order=sorted(range(_n(tokens)),key=lambda n:(held[n],-n))
         out=[' '.join(t for m,t in enumerate(tokens)if m!=n)for n in order if tokens[n].lower()!=keep.lower()]
         return[query for query in dict.fromkeys(out)if query.strip()and query.strip().lower()!=keep.lower()]
@@ -9219,17 +9224,17 @@ class Follow:
             if at and(self.shop_named(sentence,skip)or self.shop_words(sentence,skip)):
                 break
             if NOTE_ELSE not in sentence.lower():
-                kept.append(_sub(r"(?i)\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\b|n't)[^,.;]*",' ',sentence))
+                kept.append(_u(r"(?i)\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\b|n't)[^,.;]*",' ',sentence))
         return' '.join(kept)
     def said_of(self,pointer:str,shop:str)->str:
         low=pointer.lower()
         if not shop or shop.lower()not in low:
             return' , '+pointer
         at=low.find(shop.lower())
-        after=_sub("^'s\\b",'',pointer[at+_n(shop):])
+        after=_u("^'s\\b",'',pointer[at+_n(shop):])
         return' , '+after if any(pointer==need for _,need in self.refs)else self.head_and_after(pointer,at,after)
     def head_and_after(self,pointer,at,after):
-        words=_rxall("[A-Za-z0-9.'/-]+",pointer[:at])[-HEAD_WORDS:]
+        words=_a("[A-Za-z0-9.'/-]+",pointer[:at])[-HEAD_WORDS:]
         if _n(words)>=2 and words[-2].lower()in('from','by'):
             words=words[:-2]
         return' '.join(words)+' , '+after
@@ -9246,7 +9251,7 @@ class Follow:
         met=[any(_same_amount(a,b)for b in mine)for a in amounts]
         near=[hit or any(_same_amount(a,b)for b in facts if b[1]or not a[1])for a,hit in zip(amounts,met)]
         stated,theirs,told=self.own_stated(about,text,block,ident,plain,said,amounts)
-        ranks=any(w in NOTE_COUNTS.split()for w in _rxall('[a-z]+',tail.lower()))
+        ranks=any(w in NOTE_COUNTS.split()for w in _a('[a-z]+',tail.lower()))
         return{'given':given,'held':given&have,'amounts':amounts,'met':met,'near':near,'ranks':ranks,'cover':told/(_n(stated)+_n(theirs))if stated or theirs else 1.0}
     def given_words(self,shop,ident,ids,said):
         values=set(self.shop_lists[shop.lower()].live if shop.lower()in self.shop_lists else())
@@ -9258,7 +9263,7 @@ class Follow:
     def own_stated(self,about,text,block,ident,plain,said,amounts):
         wanted=_note_words(about)
         first=(_sentences(text)or[''])[0]
-        rest=' '.join(part for part in _rspl(r',|\band\b|\bwith\b',first)if not(wanted and wanted<=_note_words(part)))
+        rest=' '.join(part for part in _r(r',|\band\b|\bwith\b',first)if not(wanted and wanted<=_note_words(part)))
         asked=' '.join(str(v)for k,v in block.items()if wanted and wanted<=_note_words(str(k).replace('_',' ')))
         theirs=[b for b in _amounts(rest)if not any(_same_amount(b,c)for c in _amounts(asked))]
         own=self.fact_words(ident)
@@ -9272,7 +9277,7 @@ class Follow:
         tail=self.said_of(pointer,shop)
         said=_note_words(tail)
         plain=self.record_words('keys')|_note_words(shop)|self.label_words(ident)|_note_words(NOTE_POINTING)
-        plain|={w for span in _rxall(r"(?i)(?:\bnot\b|n't)([^,.;]*)",tail)for w in _note_words(span)}
+        plain|={w for span in _a(r"(?i)(?:\bnot\b|n't)([^,.;]*)",tail)for w in _note_words(span)}
         out=self.spans_denied(shop,note,said,plain)
         out=self.facts_denied(tail,ident,said,out)
         if out and ident not in self.denied:
@@ -9285,11 +9290,11 @@ class Follow:
         for at,sentence in enumerate(_sentences(note)):
             if at and(self.shop_named(sentence,skip)or self.shop_words(sentence,skip)):
                 break
-            for span in _rxall(r"(?i)(?:\bnot\b|n't)([^,.;]*)",sentence):
+            for span in _a(r"(?i)(?:\bnot\b|n't)([^,.;]*)",sentence):
                 out|={w for w in _note_words(span)&said if self.value_word(w)}-plain
         return out
     def facts_denied(self,tail,ident,said,out):
-        negated={w for span in _rxall(r"(?i)(?:\bnot\b|n't)([^,.;]*)",tail)for w in _note_words(span)}
+        negated={w for span in _a(r"(?i)(?:\bnot\b|n't)([^,.;]*)",tail)for w in _note_words(span)}
         for key,value in(_fact_block(self.viewed(ident)or{})or{}).items():
             words=_note_words(_words(str(key)))
             if str(value).strip().lower()in('no','false')and words and words<=said and not words&negated:
@@ -9304,7 +9309,7 @@ class Follow:
     def note_sure(self,ident:str,pointer:str,shop:str)->bool:
         note=self.shop_note(ident,shop)
         if not note or self.note_denies(ident,pointer,shop):return False
-        tail=_rspl(SURE_CUT,self.said_of(pointer,shop))[0]
+        tail=_r(SURE_CUT,self.said_of(pointer,shop))[0]
         plain=self.record_words('keys')|_note_words(shop)|self.label_words(ident)|_note_words(NOTE_POINTING)
         said={w for w in _note_words(tail)if self.value_word(w)}-plain
         return bool(said)and said<=_note_words(self.note_self(note,shop))
@@ -9381,7 +9386,7 @@ class Follow:
     def same_pointer(self,note:str,shop:str)->str:
         pointing=_note_words(NOTE_POINTING)
         for at,sentence in enumerate(_sentences(note)):
-            kept=_sub(r"(?i)\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\b|n't)[^,.;]*",' ',sentence)
+            kept=_u(r"(?i)\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\b|n't)[^,.;]*",' ',sentence)
             if at and NOTE_ELSE not in kept.lower()and _mentions(kept,shop)and _note_words(kept.lower().replace(shop.lower(),' '))&pointing:
                 return sentence
         return''
@@ -9435,7 +9440,7 @@ class Follow:
         for ident in self.seen_order:
             for key,value in self.name_fields(ident):
                 if value.lower()in skip:continue
-                hit=_s('(?<![a-z0-9])'+_esc(value.lower())+'(?![a-z0-9])',low)
+                hit=_s('(?<![a-z0-9])'+_e(value.lower())+'(?![a-z0-9])',low)
                 if hit and str(text)[hit.start():hit.start()+1].isupper():
                     rank=0 if key==self.shop_key else 1,hit.start(),key,value
                     best=rank if best is None or rank[:2]<best[:2]else best
@@ -9457,9 +9462,9 @@ class Follow:
         cat_key=self.category_key()
         plain=set()
         for row in self.rows.values():
-            plain|=set(_rxall('[a-z]+',str(row.get(cat_key)or'').lower()))if cat_key else set()
+            plain|=set(_a('[a-z]+',str(row.get(cat_key)or'').lower()))if cat_key else set()
         for item in self.items:
-            plain|=set(_rxall('[a-z]+',(item.name+' '+(item.shelf or'')).lower()))
+            plain|=set(_a('[a-z]+',(item.name+' '+(item.shelf or'')).lower()))
         return plain
     def cued_word(self,text,hit,stop):
         before=text[:hit.start()].rstrip()
@@ -9584,8 +9589,8 @@ class Follow:
         plain=labels|shared|_note_words(name)|_note_words(NOTE_POINTING)|_note_words(about)
         ranked=[]
         at=0
-        for chunk in _rspl(r',|;|\(|\)|:|\band\b|\bwith\b|\bin\b|\bfor\b|\.\s',tail.lower()):
-            words=[w for w in _rxall('[a-z0-9]+',chunk)if w not in stop and w!='s']
+        for chunk in _r(r',|;|\(|\)|:|\band\b|\bwith\b|\bin\b|\bfor\b|\.\s',tail.lower()):
+            words=[w for w in _a('[a-z0-9]+',chunk)if w not in stop and w!='s']
             stems={w:next(iter(_note_words(w)),w)for w in words}
             named=any(stems[w]in keys and stems[w]not in plain for w in words)
             after=set()
@@ -9790,14 +9795,14 @@ class Follow:
         cat=self.category_key()
         labels=set()
         for row in self.rows.values()if cat else():
-            labels|={w for w in _rspl('[\\s&,/]+',str(row.get(cat)or'').lower())if w}
+            labels|={w for w in _r('[\\s&,/]+',str(row.get(cat)or'').lower())if w}
         labels-={'and','or','of'}
         kind,vals=self.kind_and_values(labels,words)
         return' '.join([name]+kind+vals)if vals else''
     def about_words(self,name,sweep):
-        about=_sub('(?i)'+_esc(name)+"'s\\b",name,self.link_about(sweep.pointer,name))
-        toks=[t.strip('.,;:()\'"')for t in _rxall("[A-Za-z0-9][A-Za-z0-9.\\-'/&]*",about)]
-        whole=lambda t:_s('(?i)(?<![a-z0-9])'+_esc(t)+'(?![a-z0-9])',sweep.pointer)is not None
+        about=_u('(?i)'+_e(name)+"'s\\b",name,self.link_about(sweep.pointer,name))
+        toks=[t.strip('.,;:()\'"')for t in _a("[A-Za-z0-9][A-Za-z0-9.\\-'/&]*",about)]
+        whole=lambda t:_s('(?i)(?<![a-z0-9])'+_e(t)+'(?![a-z0-9])',sweep.pointer)is not None
         words=[t for t in toks if t and t.lower()!=name.lower()and whole(t)]
         return words
     def kind_and_values(self,labels,words):
@@ -10237,7 +10242,7 @@ or low.startswith('before i place the order')and low.endswith(('is that all righ
         total,unit=quote
         label=(r"(?<!in )total(?:ing|s)?(?!\s+(?:savings?|discounts?|tax(?:es)?|fees?|shipping|delivery)\b)"
 r"(?: (?:cost|payable|amount))?|amount due|you(?:['’]ll| (?:will|would|must)) (?:pay|be charged)")
-        unmatched_totals=_n(_rxall(rf'\b(?:{label})\b',text,_i))
+        unmatched_totals=_n(_a(rf'\b(?:{label})\b',text,_i))
         asking=self.order_question(text)
         if asking:
             label+=r'|for|at'
@@ -10317,7 +10322,7 @@ and(total[0]>rule[2][0]or rule[2][1]and total[0]==rule[2][0])):
         return self.cart_mark(),quote,tuple(sorted(self.needs_now())),triggers,parts
     def duty_event(self,step):
         if not step.get('conditional'):return True
-        kinds=_rxall(r'\b(price|stock|budget)\b',step['step'].lower())
+        kinds=_a(r'\b(price|stock|budget)\b',step['step'].lower())
         if not kinds:
             return _n(self.notes)or self.refused_at+1
         patterns={'price':r'\bprice\b.{0,30}\b(?:changed|risen|increased|fallen|decreased|moved|dropped|rose|went up)',
@@ -10612,17 +10617,17 @@ if(v:=_words(raw))and(phrase+' ').startswith(v+' ')]
         if _fm(PAY_VETO,text.strip(),_i)and(_n(self.process)==1 or self.after_total()or self.inactive_notice())and(not self.mandate and not _ga(self,'pay_term',None)or self.mandate=='hold'and _ga(self,'scheduled_cap',0))and self.order_approval_steps():return text
         if _s(HOLD_REPLY,text,_i)or _s(r"\b(?:do not|don'?t|not|never)\s+(?:approve|consent|agree|want (?:it|that|this|the order)|order|buy|place|go ahead|proceed)\b",text,_i):
             return text
-        text=_sub(r"^\s*let me think[.\s,…]+(?=yes\b)","",text,flags=_i)
-        text=_sub(r"\bi(?:'ll|’ll| will) (?:let you know|get back to you) if anything changes[.! ]*$","",text,flags=_i)
-        text=_sub(r"\b(?:do not|don.t|no need to) (?:want to )?(?:wait|hold on|stop|cancel)\b"," ",text,flags=_i)
-        text=_sub(r'\bno,\s+(?=(?:go ahead|proceed)\b)','',text,flags=_i)
+        text=_u(r"^\s*let me think[.\s,…]+(?=yes\b)","",text,flags=_i)
+        text=_u(r"\bi(?:'ll|’ll| will) (?:let you know|get back to you) if anything changes[.! ]*$","",text,flags=_i)
+        text=_u(r"\b(?:do not|don.t|no need to) (?:want to )?(?:wait|hold on|stop|cancel)\b"," ",text,flags=_i)
+        text=_u(r'\bno,\s+(?=(?:go ahead|proceed)\b)','',text,flags=_i)
         if self.cancelled_order or _s(
 r"\b(?:wait|hold on|not now|let me think|hold off|stop|later|i (?:refuse|decline|withdraw|revoke|changed my mind)|"
 r"no(?:pe)?(?=\s*[.!?,;:—-]|\s*$|\s+thanks?\b))\b|(?:^|[.!,;]\s*|\bplease |\bactually )cancel\b",text,_i):
             return text
         condition=_s(r'\b(if|as long as|provided(?: that)?|so long as|unless|only when|subject to|assuming|once|on condition that)\b',text,_i)
         if not condition:return''
-        for clause in _rspl(r'\s+and\s+',text[condition.end():].strip(' .!?,'),flags=_i):
+        for clause in _r(r'\s+and\s+',text[condition.end():].strip(' .!?,'),flags=_i):
             match=_fm(rf'(?:(?:the )?(?:total|amount due|order total|price|it)(?: is| being| stays| comes to)? )?(below|under|less than|at most|no more than|up to|within|cheaper than|above|over|more than|at least)\s+({CHECKOUT_AMOUNT})',clause,_i)
             if match:
                 total,unit=self.cart_total()
@@ -10650,8 +10655,8 @@ else delta>0 if bound in('over','above','more than')else delta<0)
             return steps
         unproven=self.unproven_steps(got,stage,steps)
         shown=[e for e in _items(got.get('steps'))if _ia(e,dict)]
-        proven={_sub('[^a-z0-9]+',' ',str(e.get('step')or'').lower()).strip()for e in shown if e not in unproven}
-        return[p for p in steps if _sub('[^a-z0-9]+',' ',str(p['step']).lower()).strip()not in proven]
+        proven={_u('[^a-z0-9]+',' ',str(e.get('step')or'').lower()).strip()for e in shown if e not in unproven}
+        return[p for p in steps if _u('[^a-z0-9]+',' ',str(p['step']).lower()).strip()not in proven]
     def code_gate_text(self,stage,due):
         core='; '.join(_step_core(p['step'])for p in due).strip(' ;')[:240]
         if stage=='order':
@@ -11352,15 +11357,15 @@ class CartFit:
             pairs=self.bound_pairs(ident,prop,value)
         if not pairs or not value:return False
         if _mt(NEAR_NEGATED,value,_i):
-            barred=_sub(NEAR_NEGATED,'',value,count=1,flags=_i).strip()
-            options=[o for o in _rspl(r'\s*,\s*|\s+or\s+|\s+nor\s+',barred)if o.strip()]
+            barred=_u(NEAR_NEGATED,'',value,count=1,flags=_i).strip()
+            options=[o for o in _r(r'\s*,\s*|\s+or\s+|\s+nor\s+',barred)if o.strip()]
             return bool(options)and not any(_near_holds(o,v,_ignored(prop,k))for o in options for k,v in pairs)
         if _s('\\d',value)and _limits(value):
             return any(_near_within(value,v)is True for _,v in pairs)
-        split=lambda text:set(_sub('[,/;|]',' ',_words(text)).split())
+        split=lambda text:set(_u('[,/;|]',' ',_words(text)).split())
         barred={'not','no','least','most','under','over','unlike','different','min','max','minimum','maximum'}
         if split(value)&barred:return False
-        ways=[w for w in _rspl(r'\s+or\s+',value,flags=_i)if w.strip()and not split(w)&STATED_LOOSE]
+        ways=[w for w in _r(r'\s+or\s+',value,flags=_i)if w.strip()and not split(w)&STATED_LOOSE]
         return any(_near_holds(w,v,_ignored(prop,k),strict)for w in ways for k,v in pairs)
     def fact_keys(self,ident:str)->dict[str,str]:
         record=self.detail(ident)
@@ -11371,7 +11376,7 @@ class CartFit:
         return{k:str(v)for k,v in record.items()if k not in skip and _scalar(v)and str(v).strip()and _n(str(v))<=40}
     def bound_key(self,ident:str,prop:str,value:str)->_Strs:
         value=_bare_value(value).strip()
-        words=set(_sub('[,/;|]',' ',_words(value)).split())
+        words=set(_u('[,/;|]',' ',_words(value)).split())
         if not value or _s('\\d',value)or _mt(NEAR_NEGATED,value,_i)or(words&STATED_LOOSE)or(words&{'not','no','least','most','under','over','unlike','different','min','max','minimum','maximum'}):
             return[]
         cat_key=self.category_key()
@@ -11387,8 +11392,8 @@ class CartFit:
         taken={_spelled(need.partition(':')[0])for owner,need in self.needs_now()if owner in owners}-{want}
         bound=[]
         if want and not any(_spelled(k)==want for pool in pools for k in pool):
-            ways=[w for w in _rspl(r'\s+or\s+',value,flags=_i)if w.strip()]
-            prose={k for pool in pools for k,v in pool.items()if any(_n(part.split())>6 for part in _rspl('[,/;|]',v))}
+            ways=[w for w in _r(r'\s+or\s+',value,flags=_i)if w.strip()]
+            prose={k for pool in pools for k,v in pool.items()if any(_n(part.split())>6 for part in _r('[,/;|]',v))}
             holders=sorted({k for pool in pools for k,v in pool.items()if k not in prose and _spelled(k)not in taken and any(_near_holds(w,v,_ignored(prop,k),True)for w in ways)})
             fields={_spelled(k)for pool in pools for k in pool}
             named={k for k in fields if want<k and _n(k-want)==1 and k-want not in fields}
@@ -11444,12 +11449,12 @@ class CartFit:
             names.setdefault(item.name.lower(),[]).append(n)
         rules={}
         reuse=r' from (?:either|one) of (?:those|these|the) listings'
-        for clause in _rspl(r',? (?:and|plus|then) ',order[1]):
+        for clause in _r(r',? (?:and|plus|then) ',order[1]):
             number,_,phrase=clause.partition(' ')
             qty=GROUND_NUMBERS.get(number)or(int(number)if _fm(r'\d{1,5}',number)else 0)
             if not qty:return{}
             matches=[(group,m)for name,group in names.items()
-if(m:=_fm(r'((?:[\w-]+ ){0,3})'+_esc(name)+r's?(.*)',phrase))]
+if(m:=_fm(r'((?:[\w-]+ ){0,3})'+_e(name)+r's?(.*)',phrase))]
             if _n(matches)!=1:return{}
             group,match=matches[0]
             before,after=match.groups()
@@ -11464,7 +11469,7 @@ if(m:=_fm(r'((?:[\w-]+ ){0,3})'+_esc(name)+r's?(.*)',phrase))]
                 return{}
             if after in(' from the same listing',' from one listing',' from a single listing'):
                 count=1
-            elif(_fm(r' from (?:'+_esc(number)+r' )?(?:different|distinct|separate) listings',after)
+            elif(_fm(r' from (?:'+_e(number)+r' )?(?:different|distinct|separate) listings',after)
 or not after and before.startswith(('different ','distinct '))):
                 count=qty
             elif _fm(r'[, .]+(?:with )?(?:either (?:one|a) listing or )?a mix (?:of listings )?(?:is )?(?:allowed|fine|acceptable)',after):
@@ -11566,7 +11571,7 @@ and sum(self.held_units(i)for i in lines)==item.qty)
     def page_rule_faults(self,n,loose,i,faults):
         for number,need in self.needs_now():
             prop,_,value=need.partition(':')
-            words=set(_sub('[,/;|]',' ',_words(value)).split())
+            words=set(_u('[,/;|]',' ',_words(value)).split())
             if number!=n or need in self.ref_values or self.price_limit(need)is not None or not words or words&loose or _s(r'\bor\b',value,_i):
                 continue
             if self.states_value(i,prop,value)is False:
@@ -11743,14 +11748,14 @@ if'candidate'in r.get('evidence',{})}
             said=self.must_clause(rule)
             if not said or _mt(r'\s*(?:if|when|whenever)\b',said.group(1),_i):
                 continue
-            words=_spelled(_sub("'s?\\b|'",'',said.group(1)))
-            value=_rspl(r'\b(?:if|when|whenever|unless)\b',said.group(2),flags=_i)[0].strip().lower()
+            words=_spelled(_u("'s?\\b|'",'',said.group(1)))
+            value=_r(r'\b(?:if|when|whenever|unless)\b',said.group(2),flags=_i)[0].strip().lower()
             if _s(OPEN_NOT,value,_i)or not 0<_n(value.split())<=3:
                 continue
             self.note_consequence(names,words,out,rule,value)
         return out
     def must_clause(self,rule):
-        clauses=_rspl(r'[,;]|\bthen\b',rule,flags=_i)
+        clauses=_r(r'[,;]|\bthen\b',rule,flags=_i)
         said=next((m for m in(_s(r"([a-z][a-z0-9 &'-]*?)\s+(?:must|has to|have to|needs? to|should)\s+be\s+([^.;]+)",c.strip(),_i)for c in clauses)if m),None)
         return said
     def note_consequence(self,names,words,out,rule,value):
@@ -11761,7 +11766,7 @@ if'candidate'in r.get('evidence',{})}
     def check_points(self,ids:_Strs)->_Strs:
         points=self.rule_points(ids)
         pointed={need for _,need in self.refs}
-        tokens=lambda text:{_singular(w)for w in _rxall('[a-z0-9]+',str(text).lower())}
+        tokens=lambda text:{_singular(w)for w in _a('[a-z0-9]+',str(text).lower())}
         for ident in ids:
             number=self.item_number(ident)or(1 if _n(self.items)==1 else 0)
             block=_fact_block(self.detail(ident))
@@ -11899,7 +11904,7 @@ if'candidate'in r.get('evidence',{})}
         return reasons
     def review_problem(self,lines,owners,problem,said,proposed,better,payable):
         named=[ident for ident in self.rows if ident and ident in problem
-and _s(r'(?<![\w-])'+_esc(ident)+r'(?![\w-])',problem)]
+and _s(r'(?<![\w-])'+_e(ident)+r'(?![\w-])',problem)]
         elsewhere=[ident for ident in named if ident not in lines]
         needs=self.needs_named(said)
         comparison=_s(r'\b(?:cheaper|cheapest|lowest[\s-]+priced|better listing|more fitting)\b',problem,_i)
@@ -11936,7 +11941,7 @@ for mark in evidence if mark['state']==state)
             state='confirmed'
         elif state=='unresolved'and known and not self.need_holds(ident,need):
             wanted,excluded=_need_parts(value)
-            choices=[_near_words(w)for w in _rspl(r'\s+or\s+',wanted,flags=_i)]
+            choices=[_near_words(w)for w in _r(r'\s+or\s+',wanted,flags=_i)]
             part=_near_words(known[0][1])
             keys=_spelled(prop)
             related=[v for k,v in self.fact_keys(ident).items()if _spelled(k)&keys
@@ -12012,17 +12017,17 @@ and entry.get('channel','brief')!='brief'and not entry['unknown']]
         item=self.item(owner)
         record=self.record(ident)
         title=str(record.get(self.title_key()or'')or'')
-        title=_sub(r'^\s*(?:\[[^\]]{1,32}\]\s*)+','',title)
+        title=_u(r'^\s*(?:\[[^\]]{1,32}\]\s*)+','',title)
         qualifier=r'[,;:|/()\[\]–—]|\b(?:with|for|fits|compatible with|suitable for|listing)\s+'
-        title_kind=_rspl(qualifier,title,maxsplit=1,flags=_i)[0].strip()
-        requested=_rspl(qualifier,item.name,maxsplit=1,flags=_i)[0].strip()
+        title_kind=_r(qualifier,title,maxsplit=1,flags=_i)[0].strip()
+        requested=_r(qualifier,item.name,maxsplit=1,flags=_i)[0].strip()
         def terms(name):
-            words=_rxall(r'[a-z0-9]+',_words(name).replace('&',' and '))
+            words=_a(r'[a-z0-9]+',_words(name).replace('&',' and '))
             return[w[:-2]if _s(r'(?:ch|sh|ss|x|z)es$',w)else w if w.endswith('ss')else _singular(w)
 for w in words if w not in NEAR_SMALL]
         actual=terms(title_kind)
         for key,value in _facts(record).items():
-            for part in _rspl(r'[,/|]',str(value)):
+            for part in _r(r'[,/|]',str(value)):
                 tail=terms(part)
                 if tail and actual[-_n(tail):]==tail and _n(actual)>_n(tail):
                     prior=actual[:-_n(tail)]
@@ -12036,8 +12041,8 @@ for i in self.named_ids(owner)if i in self.full):
                         continue
                     if terms(requested)and prior[-_n(terms(requested)):]==terms(requested):
                         actual=prior
-        kinds=_rspl(r'\s+or\s+',requested,flags=_i)
-        group=_rspl(r'\s+(?:and|&)\s+',requested,flags=_i)
+        kinds=_r(r'\s+or\s+',requested,flags=_i)
+        group=_r(r'\s+(?:and|&)\s+',requested,flags=_i)
         shelf=str(record.get(self.category_key())or'')
         if(_n(group)>1 and terms(requested)==terms(shelf)and all(k.lower().endswith('s')for k in group)
 and not _s(r'\b(?:both|bundle|set|pair|together|each)\b',self.request,_i)):
@@ -12122,8 +12127,8 @@ for owner,need in needs for ident in ids if owners.get(ident)==owner]
         item=self.item(owner)
         title=str(self.full[ident].get(self.title_key()or'')or'')
         if fallback and(roots:=_roots(item.name))and roots==_roots(self.full[ident].get(self.category_key())or''):
-            head=_rspl(r'\b(?:fits?|for|compatible)\b',_words(title),1)[0].strip()
-            hits=_rxall(r'\b[a-z]?'+_esc(_words(item.name))+r's?\b',head)
+            head=_r(r'\b(?:fits?|for|compatible)\b',_words(title),1)[0].strip()
+            hits=_a(r'\b[a-z]?'+_e(_words(item.name))+r's?\b',head)
             if hits and(_n(hits)>1 or head.endswith(hits[0]))and any(_n(_roots(v))>1 and _title_states(title,v)for v in self.fact_keys(ident).values()):
                 return True
         if _roots(item.name)&_roots(title)or _s(r'\b(?:fits?|for|compatible)\b',title,_i):
@@ -12434,7 +12439,7 @@ and all(self.line_proven(i,n)and not self.ruled_out(i,n,True)for n in owners)]
                     return need
                 value=_bare_value(wanted).strip()
             elif _mt(NEAR_NEGATED,value,_i):
-                barred=_sub(NEAR_NEGATED,'',value,count=1,flags=_i).strip()
+                barred=_u(NEAR_NEGATED,'',value,count=1,flags=_i).strip()
                 if((barred and self.states_value(ident,prop,barred))
 or(absent and prop and self.shelf_states(number,prop)and not any(_names(_spelled(prop),_spelled(k))for k in keys))):
                     return need
@@ -12919,7 +12924,7 @@ not in('confirmed','proof_required')for owner,need in needs if owner==n):
 r'\bsame (?:product|item|listing|one)\b',self.request,_i):
             return False
         distinct=not rules and any(_s(r'\b(?:different|distinct|separate) (?:[\w-]+ ){0,2}' +
-_esc(it.name)+r's?\b',self.request,_i)for it in self.items)
+_e(it.name)+r's?\b',self.request,_i)for it in self.items)
         return _allocate(lines,demand,candidates,distinct,rules)
     def short_range(self,ident):
         unit=r'(?:±|\+\s*/\s*-)\s*([0-9]{1,9}(?:\.[0-9]{1,9})?)\s*([µmkM]?)(V|A|W|Pa|Hz|N|J|T|F|m|s)'
@@ -13351,7 +13356,7 @@ or(capped and(price>self.budget+1e-9 if each else others+price*item.qty>self.bud
         text=self.spoken(_obs(reply))
         limit_changed=self.record_spending(text,'checkout refusal')
         grounds=set()
-        clauses=_rspl(r'[.;?!\n]+|\b(?:but|also|while|however)\b|\band\s+(?=(?:the|that|my|our|your|it|i|we)\b)',text,flags=_i)
+        clauses=_r(r'[.;?!\n]+|\b(?:but|also|while|however)\b|\band\s+(?=(?:the|that|my|our|your|it|i|we)\b)',text,flags=_i)
         price_clauses=[clause for clause in clauses if _s(
 r'gone up|gone down|crept up|crept down|marked higher|dearer|more expensive|pricier|asks more money|costs different money|marked differently|'
 r'(?:amount|money|price|sticker|dollar|cost|charge)\b.{0,40}\b(?:altered|not the same|moved|tweaked|changed|risen|rose|jumped|climbed|went up|fell|dropped|went down|come down)',
@@ -13374,7 +13379,7 @@ and not _s(r'\b(?:not|never)\s+(?:actually\s+)?(?:sold out|out of stock|unavaila
         if dispatched:
             for kind,relevant in(('stock',stock_clauses),('price',price_clauses)):
                 if not relevant:continue
-                groups=[{ident:qty for ident,qty in cart.items()if _s(r'(?<![\w-])'+_esc(ident)+r'(?![\w-])',clause)}for clause in relevant]
+                groups=[{ident:qty for ident,qty in cart.items()if _s(r'(?<![\w-])'+_e(ident)+r'(?![\w-])',clause)}for clause in relevant]
                 affected={ident:qty for group in groups for ident,qty in(group or cart).items()}
                 for ident in affected:
                     self.checkout_pending.setdefault(ident,set()).add(kind)
