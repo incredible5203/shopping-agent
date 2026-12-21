@@ -9335,6 +9335,8 @@ class Follow:
 ORDER_AMOUNT=r'([0-9]{1,9}(?:\.[0-9]{1,2})?) ([a-z]{3})'
 ORDER_PERMISSION=r"(?:please )?(?:get|obtain|seek|request|require|need|ask (?:me )?for|wait for) (?:(?:my|(?:the )?(?:shopper|customer|buyer)(?:'s)?) )?(?:explicit )?(?:order |purchase )?(?:approval|permission|consent)(?: (?:before (?:you )?|to |for (?:the )?)(?:ordering|plac(?:e|ing) (?:the |my |an )?order|checkout|buying|paying|purchasing|buy|order|pay|purchase))?[.!]?"
 class CartGate:
+  def single_duty(self):
+    return len(self.process)==1 and self.process[0].get('messages')==1 and self.process[0].get('reply') is True and re.fullmatch(ORDER_PERMISSION,self.process[0]['step'],re.I) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty
   def _state(self)->None:
     self.gate_stage=self.last_bad_gate=''
     self.in_gate_step=self.cancelled=False
@@ -9467,7 +9469,7 @@ class CartGate:
     return True
   def simple_sale(self,question,bound=None,scope=None,receipt=False,delivered=False):
     amount=ORDER_AMOUNT
-    if not (self.msg_used==self.msg_limit==1 and len(self.process)==1 and self.process[0].get('messages')==1 and self.process[0].get('reply') is True and re.fullmatch(ORDER_PERMISSION,self.process[0]['step'],re.I) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty):return False
+    if not (self.msg_used==self.msg_limit==1 and self.single_duty()):return False
     it=self.items[0]
     if not self.direct_order(it) or it.musts or it.told or self.stopped() or not self.buy_tool or any(t[3]==self.buy_tool for t in self.step_rows):return False
     i,n=next(iter(self.cart_lines.items()))
@@ -9678,7 +9680,7 @@ class CartGate:
       if any(w not in filler and not w.isdigit() and w.rstrip('s') not in words and w not in words for w in re.findall(r'[\w-]+',obj[1].lower())):
         return False
     r=reply.lower().strip(' .!').replace('’',"'").replace('—',',')
-    if plain and self.msg_used==self.msg_limit and len(self.process)==1 and self.process[0].get('messages')==1 and self.process[0].get('reply') is True and re.fullmatch(ORDER_PERMISSION,self.process[0]['step'],re.I) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty:
+    if plain and self.msg_used==self.msg_limit and self.single_duty():
       i,n=next(iter(self.cart_lines.items()))
       amt=r'(\d{1,9}(?:\.\d{1,2})?) ([a-z]{3})'
       item=self.items[0]
@@ -16444,6 +16446,7 @@ class HrCore:
     if re.fullmatch(r'(?:i (?:need|want)|please (?:get|pick)(?: me)?) a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead[.!]?',reply):return True
     if re.fullmatch(r'(?:that one is (?:much )?too (?:small|large) for me|i have decided to buy something else|could you get me a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead)[.?!]?',reply):return True
     if re.fullmatch(r'no[.!] the '+re.escape((row['color']+' '+row['title']).lower())+r' would clash with (?:the|my) [a-z]+[.!]?',reply):return True
+    if 'finished' in self.view:return False
     included=re.fullmatch(r'only if (?:shipping|delivery) is included and (?:the total is|i pay) ((?:below|under|less than|at most|no more than) [0-9]{1,9}(?:[.][0-9]{1,2})? [a-z]{3})[.!]?',reply)
     if included:reply='only if the total is '+included[1]
     free=re.fullmatch(r'only if (?:shipping|delivery) is free and (?:the total is|i pay) ((?:below|under|less than|at most|no more than) [0-9]{1,9}(?:[.][0-9]{1,2})? [a-z]{3})[.!]?',reply)
@@ -16481,7 +16484,7 @@ class HrCore:
     or not isinstance(row.get('currency'),str) or not re.fullmatch('[A-Z]{3}',row['currency'])
     or not isinstance(row.get('color'),str) or not re.fullmatch('[a-zA-Z]+',row['color'])
     or not set(row)<={'sku','title','category','price','stock','currency','color','material','capacity','shape','height','width','weight','finish','handle','pattern'}
-    or not self.simple_view(row) or not self.plain_store()
+    or not self.simple_view(row,True) or not self.plain_store()
     or not re.fullmatch(r'(?:please )?(?:buy|order|purchase) (?:one|1|an?) '+re.escape(item.name)+r'[.!] '+re.escape(p['step'])+r'(?: you may send (?:[0-9]+|one|two|three) messages?[.!]?)?',self.request.strip(),re.I)):return
     return row
   def send_cancel_notice(self,steps):
