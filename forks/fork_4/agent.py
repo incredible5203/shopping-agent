@@ -4234,7 +4234,7 @@ class SearchStore:
         break
       self.stated_read.add(number)
       item=_line(self,number)
-      wanted=self.stated_wanted(item)
+      wanted,_=self.stated_wanted(item)
       if not self.single_words(number,wanted):
         continue
       room=max(0,stop_at-self.step)
@@ -4247,8 +4247,7 @@ class SearchStore:
     return "\n[Aura searched each item's stated values one word at a time (this store lists every word's rows), read the result with the fewest matches to its end and opened the rows more of the words found]\n"+'\n'.join(shown)
   def stated_wanted(self,item):
     wanted=[m.split(':',1)[1].strip() for m in item.musts if ':' in m and m not in [need for _,need in self.refs]]
-    wanted=[w for w in wanted if w and len(w.split())<=3 and not re.search(OPEN_NOT,w,re.I) and w.lower() not in self.dead_codes]
-    return wanted
+    return [w for w in wanted if w and len(w.split())<=3 and not re.search(OPEN_NOT,w,re.I) and w.lower() not in self.dead_codes],wanted
   def open_ranked(self,number,stop_at,shown):
     rows=self.single_ranked(number)
     if rows and self.step<stop_at:
@@ -6434,9 +6433,7 @@ class SearchOpening:
     self.widen_opening(stop_at)
     return self.opening_report(shown)
   def opening_queries(self,item,tool,field):
-    wanted=[m.split(':',1)[1].strip() for m in item.musts if ':' in m and m not in [need for _,need in self.refs]]
-    stated=wanted
-    wanted=[w for w in wanted if w and len(w.split())<=3 and not re.search(OPEN_NOT,w,re.I) and w.lower() not in self.dead_codes]
+    wanted,stated=self.stated_wanted(item)
     edges=[] if wanted else self.edge_values(stated)
     noun=item.name
     lead=(wanted or edges)[:2]
@@ -9675,7 +9672,7 @@ class CartGate:
     change=r'(?:(?:the )?(?:price|total) (?:has )?(?:changed|increased)|cannot proceed at the specified price)'
     price=re.fullmatch(change+r'[.,;!] (?:the )?new total(?: is|:)? '+ORDER_AMOUNT+r'[.!]?',text)
     return bool('source' not in o and price and(price[2].upper()==self.money and float(price[1])>self.payable or price[2].upper()!=self.money and price[2].upper() in('USD','EUR','GBP','CHF','CAD','AUD','NZD','JPY','CNY','INR','KRW','SEK','NOK','DKK','MXN','BRL','PLN','SGD','HKD','ZAR','CZK','HUF','RON','ISK','TWD','THB','AED','ILS','MYR','PHP','IDR','VND')))
-  def grants(self,reply,question,plain=False):
+  def grants(self,reply,question,plain=False,past=False):
     if not self.quote_matches(question) or not self.quote_matches(reply):
       return False
     obj=re.search(r'\b(?:buy|purchase|order(?: for)?) (?!total\b)(.+?)(?= (?:at|for|with|totaling) |[?.,!]|$)',question,re.I)
@@ -9727,7 +9724,8 @@ class CartGate:
       obj+=r'|#(?: for (?:the|this) order)?'
     grant=r'i (?:approve|confirm|authori[sz]e|consent to) (?:'+obj+')'
     start=r'(?:^|[,.!;]\s*)(?:(?:yes|please|kindly|absolutely|sure) )*'
-    return bool(re.search(start+'(?:'+grant+'|'+prefix+'(?:'+action+'|'+proceed+r'))(?:,? (?:now|please|for me|right away|thank you)){0,2}$',r))
+    m=re.search(start+'(?:'+grant+'|'+prefix+'(?:'+action+'|'+proceed+r'))(?:,? (?:now|please|for me|right away|thank you)){0,2}$',r)
+    return bool(m and (past or not re.fullmatch(r'(?:(?:you|(?:the|an?) [\w-]+|my \w+ message) (?:said|wrote|says|reads|replied)|my \w+ reply was)[,;]',r[:m.start()+1])))
   def grouped_reply(self,data):
     return (self.env.grouped and not self.env.unused and not self.env.kept
     and set(data)==WIRE and data['finished'] is False
@@ -9940,7 +9938,7 @@ class CartGate:
         and re.search(r'\bUS cents\b',self.request,re.I) and self.cart_lines and type(delivery)==dict
         and self.wire_reply(delivery) and delivery['step']==self.step
         and isinstance(obs,dict) and len(obs)==1 and set(obs)<=channels and next(iter(obs.values()))==words
-        else text,plain) or direct and plain and self.limited(words,text))):
+        else text,plain,isinstance(obs,dict) and age and live and words not in live) or direct and plain and self.limited(words,text))):
           if plain and self.direct_reply(reply) and self.charge_conflict(text,direct):
             self.consent,self.denied_key='',key
             return
