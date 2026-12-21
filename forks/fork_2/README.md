@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 21, 2026.** The [v98 diagnosis](analysis/v99-plan/review-Codex.md) maps 1,016 unresolved primary visits to the affected functions and state. The [v99 decision](update-plan-agent-v99-Codex-2026-12-21.md) selects price continuity, repeated basket restrictions and quoted cancellations with separate approval. [Controlled experiments](analysis/v99-plan/README.md) recover 208 primary and 240 chronological visits in separate panels. The disposable trial still permits unauthorized actions.
+
 **December 21, 2026.** [Frozen v98](freeze-agent-v98-Codex-2026-12-21.md) keeps payment on hold through certain conditional answers, printed text and edit-only permissions. The [implementation record](build-log-agent-v98-Codex.md) and [checks](analysis/v98-build/README.md) show 672 more correct chronological visits with unchanged primary results. Evaluation only.
 
 **December 21, 2026.** The [v97 failure and state review](analysis/v98-plan/review-Codex.md) separates 1,016 unresolved primary visits and checks observed actions against the buyer's authority at that turn. The [v98 decision](update-plan-agent-v98-Codex-2026-12-21.md) selects two payment-wait changes. [Independent evidence](analysis/v98-plan/README.md) shows 672 additional correct visits among 10,704 dialogue cases and unchanged results across all 30 store groups. Earlier unauthorized edits remain open.
