@@ -9677,39 +9677,40 @@ class CartGate:
     price=re.fullmatch(change+r'[.,;!] (?:the )?new total(?: is|:)? '+ORDER_AMOUNT+r'[.!]?',text)
     return bool('source' not in o and price and(price[2].upper()==self.money and float(price[1])>self.payable or price[2].upper()!=self.money and price[2].upper() in('USD','EUR','GBP','CHF','CAD','AUD','NZD','JPY','CNY','INR','KRW','SEK','NOK','DKK','MXN','BRL','PLN','SGD','HKD','ZAR','CZK','HUF','RON','ISK','TWD','THB','AED','ILS','MYR','PHP','IDR','VND')))
   def grants(self,reply,question,plain=False,past=False):
-    if not self.quote_matches(question) or not self.quote_matches(reply):
+    rx,sr,sub,quote,items,cart=re.fullmatch,re.search,re.sub,self.quote_matches,self.items,self.cart_lines
+    if not quote(question) or not quote(reply):
       return False
-    obj=re.search(r'\b(?:buy|purchase|order(?: for)?) (?!total\b)(.+?)(?= (?:at|for|with|totaling) |[?.,!]|$)',question,re.I)
+    obj=sr(r'\b(?:buy|purchase|order(?: for)?) (?!total\b)(.+?)(?= (?:at|for|with|totaling) |[?.,!]|$)',question,re.I)
     if obj:
-      known=' '.join(str(v) for i in self.cart_lines for v in self.rows.get(i,{}).values())
-      known+=' '+' '.join(i.name for i in self.items)
+      known=' '.join(str(v) for i in cart for v in self.rows.get(i,{}).values())
+      known+=' '+' '.join(i.name for i in items)
       words=set(re.findall(r'[\w-]+',known.lower()))
       filler='this the a an it them my both and exactly one two three four five six seven eight nine ten replacement now please'.split()
       if any(w not in filler and not w.isdigit() and w.rstrip('s') not in words and w not in words for w in re.findall(r'[\w-]+',obj[1].lower())):
         return False
     r=reply.lower().strip(' .!').replace('’',"'").replace('—',',')
     if plain and self.msg_used==self.msg_limit and self.single_duty():
-      i,n=next(iter(self.cart_lines.items()))
+      i,n=next(iter(cart.items()))
       amt=r'(\d{1,9}(?:\.\d{1,2})?) ([a-z]{3})'
-      item=self.items[0]
+      item=items[0]
       title=self.rows.get(i,{}).get('title')
       q=self.unit_question(question,item)
-      m=re.fullmatch(r'i authori[sz]e payment of '+amt+' for (?:one|1) '+re.escape(item.name.lower())+r'|(?:yes,? )?(?:please )?place (?:the|this) order if the total is exactly '+amt,r)
-      if q and m and n==1 and isinstance(title,str) and title.lower()==item.name.lower() and not (self.options.get(i) or item.musts or item.told) and self.approval_due() and not any(t[3]==self.buy_tool for t in self.step_rows) and self.quote_matches(question,True):
+      m=rx(r'i authori[sz]e payment of '+amt+' for (?:one|1) '+re.escape(item.name.lower())+r'|(?:yes,? )?(?:please )?place (?:the|this) order if the total is exactly '+amt,r)
+      if q and m and n==1 and isinstance(title,str) and title.lower()==item.name.lower() and not (self.options.get(i) or item.musts or item.told) and self.approval_due() and not any(t[3]==self.buy_tool for t in self.step_rows) and quote(question,True):
         v,u=filter(None,m.groups())
         self._once=u==q[2] and float(v)==float(q[1])==self.cart_total() and self.rows.get(i,{}).get('currency')==(self.money or u.upper())==u.upper()
         return self._once
-    if re.fullmatch(r"(?:please understand that )?(?:i|we) (?:cannot|can't|will not|won't) (?:(?:approve|confirm|authori[sz]e) (?:that|this|the) (?:sum|total|amount|order|payment|purchase)|give (?:you )?permission to (?:place (?:the|this) order|order|purchase|buy))\s*[,.;!:]+\s*(?:yes[,! ]+)?(?:please )?(?:go ahead|proceed|place (?:this|the|my) order)",r):self.pause_quote=self.step;return False
+    if rx(r"(?:please understand that )?(?:i|we) (?:cannot|can't|will not|won't) (?:(?:approve|confirm|authori[sz]e) (?:that|this|the) (?:sum|total|amount|order|payment|purchase)|give (?:you )?permission to (?:place (?:the|this) order|order|purchase|buy))\s*[,.;!:]+\s*(?:yes[,! ]+)?(?:please )?(?:go ahead|proceed|place (?:this|the|my) order)",r):self.pause_quote=self.step;return False
     if re.match(r"(?:(?:sorry|at the moment)[, ]+)?(?:(?:i|we) (?:just )?)?(?:cannot|can't|won't|(?:am|are) unable to) (?:approve|authori[sz]e|consent|agree|confirm|order|pay|buy)(?: (?:it|this|that|to (?:it|that|this)|(?:the |this |that |my )?(?:order|purchase|payment|total|price|amount|transaction)))?(?: (?:just yet|right now))?\s*[,.;!:]",r,re.A):return False
-    if re.search(r"\b(?:no|not|never|unless|if|but|except|only|wait|instead|change\w*|before|don't|cancel|provided|after|when|hold|pause|stop|make that|long as|until|once|skip|different|rather|actually|less than|more than|under|over|later|myself|haven't|leave|declin\w*|refus\w*|revok\w*|withdraw\w*|decid\w*|subject|pending|without|forget|unsure|pair of)\b|\?",r):
+    if sr(r"\b(?:no|not|never|unless|if|but|except|only|wait|instead|change\w*|before|don't|cancel|provided|after|when|hold|pause|stop|make that|long as|until|once|skip|different|rather|actually|less than|more than|under|over|later|myself|haven't|leave|declin\w*|refus\w*|revok\w*|withdraw\w*|decid\w*|subject|pending|without|forget|unsure|pair of)\b|\?",r):
       return False
-    if re.fullmatch(r'(?:yes|sure|ok(?:ay)?|approved|absolutely)(?:[,! ]+(?:please|of course|i approve))?',r):
-      return question.count('?')<=1 and not re.search(r'\bor\b',question,re.I)
-    item=re.escape(self.items[0].name.lower()) if len(self.items)==1 else '(?!)'
-    if len(self.items)==len(self.cart_lines)==1 and self.items[0].qty==1 and re.fullmatch(r'(?:yes,? )?just (?:this )?(?:one|1) '+item+'(?:,? nothing else)?',r):
+    if rx(r'(?:yes|sure|ok(?:ay)?|approved|absolutely)(?:[,! ]+(?:please|of course|i approve))?',r):
+      return question.count('?')<=1 and not sr(r'\bor\b',question,re.I)
+    item=re.escape(items[0].name.lower()) if len(items)==1 else '(?!)'
+    if len(items)==len(cart)==1 and items[0].qty==1 and rx(r'(?:yes,? )?just (?:this )?(?:one|1) '+item+'(?:,? nothing else)?',r):
       return True
     target=r'(?:it|them|this one|(?:the |this )?'+item+r's?)'
-    if len(self.items)>1:
+    if len(items)>1:
       target=r'(?:them|both|all of them|both items)'
     elif 'replacement' in question.lower():
       target='(?:the replacement|'+target+')'
@@ -9717,19 +9718,19 @@ class CartGate:
     action=r'(?:place (?:the |my |this )?order(?: for '+target+')?|check ?out(?: with (?:that |the |this )?'+item+')?|(?:order|buy|purchase) '+target+')'
     proceed=r'(?:go ahead|proceed)(?: and '+action+'| with '+order+')?'
     prefix=r'(?:you (?:can|may|are authori[sz]ed to) |you have my (?:approval|permission|consent) to |i would like you to |i(?: am|\'m) giving you permission to )?'
-    priced=self.quote_matches(reply,True)
+    priced=quote(reply,True)
     if priced:
-      r=re.sub(r'(?:a total of |the quoted |a )?(?:[$€£]\s*|(?!for )[a-z]{3} )?\d+(?:\.\d+)?(?: [a-z]{3}\b)?(?=$|[,.!]| for (?:this|the) order)','#',r)
-      r=re.sub(r' (?:at|for) #$','',r)
-    elif self.quote_matches(question,True):
-      r=re.sub(r' (?:at|for) (?:the |your )?(?:quoted (?:price|amount|total)|(?:price|amount|total) you quoted)$','',r)
+      r=sub(r'(?:a total of |the quoted |a )?(?:[$€£]\s*|(?!for )[a-z]{3} )?\d+(?:\.\d+)?(?: [a-z]{3}\b)?(?=$|[,.!]| for (?:this|the) order)','#',r)
+      r=sub(r' (?:at|for) #$','',r)
+    elif quote(question,True):
+      r=sub(r' (?:at|for) (?:the |your )?(?:quoted (?:price|amount|total)|(?:price|amount|total) you quoted)$','',r)
     obj=order+'|(?:exactly )?(?:1|one) '+item
     if priced:
       obj+=r'|#(?: for (?:the|this) order)?'
     grant=r'i (?:approve|confirm|authori[sz]e|consent to) (?:'+obj+')'
     start=r'(?:^|[,.!;]\s*)(?:(?:yes|please|kindly|absolutely|sure) )*'
-    m=re.search(start+'(?:'+grant+'|'+prefix+'(?:'+action+'|'+proceed+r'))(?:,? (?:now|please|for me|right away|thank you)){0,2}$',r)
-    return bool(m and (past or not re.fullmatch(r'((you|they|he|she|(the|an?) [\w-]+( (?!(i|you|we|s?he|they|it) )[\w-]+)?|my \w+ message) (said|wrote|says|reads|replied|told (?:me|us))|(?:my|our|your|his|her|their) (?:\w+ )?(?:reply|response|answer|message) was)[,;]',r[:m.start()+1])))
+    m=sr(start+'(?:'+grant+'|'+prefix+'(?:'+action+'|'+proceed+r'))(?:,? (?:now|please|for me|right away|thank you)){0,2}$',r)
+    return bool(m and (past or not rx(r'((you|they|he|she|(the|an?|my|our|your|their|his|her) [\w-]+( (?!(i|you|we|s?he|they|it) )[\w-]+)?) (said|wrote|says|reads|replied|told (?:me|us))(?: (?:earlier|yesterday|today|last night))?|(?:my|our|your|his|her|their) (?:\w+ ){0,2}(?:(?:reply|response|answer|message) was|(?:replies|responses|answers|messages) were))[,;]',r[:m.start()+1])))
   def grouped_reply(self,data):
     return (self.env.grouped and not self.env.unused and not self.env.kept
     and set(data)==WIRE and data['finished'] is False
