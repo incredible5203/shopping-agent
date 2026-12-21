@@ -1,0 +1,2908 @@
+{
+  "sha256": "687783b340c48bbcbabab5ea5a5e4cc0a164dd2da4c236f4b34d7e27538d6ae6",
+  "reference_sha256": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f",
+  "bytes": 899829,
+  "scope": [
+    "Read-only AST checks. Team snapshots from team_check.SUBMITTED and local S/M/X, releases, fork sources, frozen versions, distributions and selected preparation copies. Coverage ends at the listed inputs.",
+    "Functions with at least 25 nodes use candidate_structure normalization after docstring removal. Prompt lines use lowercased collapsed whitespace, minimum length 80 within strings of 120+ characters. Subtract public v0 matches only.",
+    "Name-based reach from module roots and agent_main includes same-name methods and dynamic string references. Reach metrics use per-root and per-function structural 12-shingles, plus 7-word shingles of strings of length 200 or more.",
+    "Static reach can overcount actual dispatch. Run offline traces separately. This diagnostic cannot establish server acceptance."
+  ],
+  "delta": {
+    "added": [
+      "CartGate.amend",
+      "CartGate.approval_scope",
+      "CartGate.charge_conflict",
+      "CartGate.currency_ok",
+      "CartGate.current_warning",
+      "CartGate.declared_risk",
+      "CartGate.direct_order",
+      "CartGate.direct_reply",
+      "CartGate.direct_result",
+      "CartGate.due",
+      "CartGate.evidence_line",
+      "CartGate.grants",
+      "CartGate.grouped_reply",
+      "CartGate.item_counts",
+      "CartGate.limited",
+      "CartGate.message_evidence",
+      "CartGate.order_key",
+      "CartGate.order_question",
+      "CartGate.payment_recorded",
+      "CartGate.payment_warning",
+      "CartGate.permanent_stock_loss",
+      "CartGate.permission",
+      "CartGate.prior_reply",
+      "CartGate.quote_matches",
+      "CartGate.required_payment_exit",
+      "CartGate.same_variant",
+      "CartGate.send_allowed",
+      "CartGate.simple_sale",
+      "CartGate.simple_tools",
+      "CartGate.simple_view",
+      "CartGate.single_duty",
+      "CartGate.stale_checkout",
+      "CartGate.stopped",
+      "CartGate.switched_variant",
+      "CartGate.unit_question",
+      "CartGate.withdrawn",
+      "CartLines.basket_effect",
+      "CartLines.basket_key",
+      "CartLines.basket_ok",
+      "CartLines.basket_owners",
+      "CartLines.basket_price",
+      "CartLines.basket_ready",
+      "CartLines.edit_kind",
+      "CartLines.field_answer",
+      "CartLines.field_conflict",
+      "CartLines.field_details",
+      "CartLines.field_halt",
+      "CartLines.field_terms",
+      "CartLines.repeated_field",
+      "CartLines.swap_room",
+      "Ending.recall_products",
+      "Ending.recorded",
+      "Ending.rescue_checkout",
+      "Ending.rescue_empty",
+      "Ending.rescue_plan",
+      "Ending.rescue_receipt",
+      "Ending.rescue_restore",
+      "Ending.rescue_room",
+      "Ending.rescue_scoped",
+      "HrCore.check_duties",
+      "HrCore.deferred_offer",
+      "HrCore.display_row",
+      "HrCore.send_cancel_notice",
+      "HrCore.verify_lines",
+      "Interview.choice_due",
+      "Interview.choice_fields",
+      "Interview.choice_ready",
+      "Loom.fixed_conflict",
+      "Loom.recovery_spent",
+      "Runtime.active_lines",
+      "Runtime.ask_tool",
+      "Runtime.blocked",
+      "Runtime.buy_tool",
+      "Runtime.by_measure",
+      "Runtime.can_model",
+      "Runtime.cart_tool",
+      "Runtime.cheapest",
+      "Runtime.check_bill",
+      "Runtime.current_supply_reply",
+      "Runtime.funds_due",
+      "Runtime.issue",
+      "Runtime.item_numbers",
+      "Runtime.live_needs",
+      "Runtime.numbered",
+      "Runtime.numeric_cap",
+      "Runtime.one_mode",
+      "Runtime.open_tool",
+      "Runtime.ordered_steps",
+      "Runtime.other_goal",
+      "Runtime.pair_tool",
+      "Runtime.per_item",
+      "Runtime.plain_store",
+      "Runtime.priced_cap",
+      "Runtime.prior_edits",
+      "Runtime.read_reply",
+      "Runtime.recent_view",
+      "Runtime.remaining_sends",
+      "Runtime.replacement_required",
+      "Runtime.reserved",
+      "Runtime.same_listing",
+      "Runtime.wire_reply",
+      "SearchDepth.page_texts",
+      "_aisle",
+      "_buy_args",
+      "_checkout_fields",
+      "_detail",
+      "_edit",
+      "_effort_pick",
+      "_fields",
+      "_ids",
+      "_line",
+      "_micros",
+      "_no_retry",
+      "_opposed",
+      "_paging_key",
+      "_purchase_seen",
+      "_requested",
+      "_soft_crash",
+      "_total_locked",
+      "_units"
+    ],
+    "removed": [
+      "CartGate.total_done",
+      "CartGate.unproven_steps",
+      "CartLines.adding_calls",
+      "CartLines.cart_sets",
+      "CartLines.count_keys",
+      "CartLines.count_line",
+      "CartLines.line_keys",
+      "CartLines.note_cart",
+      "CartLines.unit_counts",
+      "HeKeep.he_keep_settle",
+      "HeKeep.settle",
+      "HrCore.hr_gate_changed",
+      "HrCore.hr_gate_message",
+      "HrCore.hr_gate_round",
+      "HrCore.hr_gate_step",
+      "HvWidth.hear",
+      "HvWidth.hv_wide_settle",
+      "HvWidth.list_now",
+      "HvWidth.settle",
+      "HwReach.hw_reach_due",
+      "Runtime.call_model",
+      "Runtime.failed_call",
+      "_HrGate.__init__",
+      "_ModelLane.wait",
+      "_he_band_one"
+    ],
+    "changed_structure": [
+      "CartCheck._state",
+      "CartCheck.budget_change",
+      "CartCheck.changes_in_force",
+      "CartCheck.check_points",
+      "CartCheck.check_prompt",
+      "CartCheck.code_checks",
+      "CartCheck.compound_point",
+      "CartCheck.dropped_changes",
+      "CartCheck.offer_tool",
+      "CartCheck.replacements",
+      "CartCheck.reread_offers",
+      "CartCheck.rule_needs",
+      "CartCheck.rule_points",
+      "CartCheck.swap_text",
+      "CartCheck.take_fit",
+      "CartFill._state",
+      "CartFill.affordable_pick",
+      "CartFill.budget_or_words_hold",
+      "CartFill.carry_plan",
+      "CartFill.cart_early_lines",
+      "CartFill.cart_stated_fits",
+      "CartFill.complete_cart",
+      "CartFill.early_line",
+      "CartFill.fill_empty_cart",
+      "CartFill.fill_short_cart",
+      "CartFill.review_entries",
+      "CartFit._state",
+      "CartFit.count_series",
+      "CartFit.fit_plan",
+      "CartFit.fuller_label",
+      "CartFit.kept_leads",
+      "CartFit.line_faults",
+      "CartFit.line_kinds",
+      "CartFit.named_ids",
+      "CartFit.named_label",
+      "CartFit.names_item",
+      "CartFit.pointer_faults",
+      "CartFit.price_faults",
+      "CartFit.read_fit_marks",
+      "CartFit.states_value",
+      "CartFit.unheld_items",
+      "CartFit.unheld_kinds",
+      "CartGate._state",
+      "CartGate.approval_due",
+      "CartGate.approved_note",
+      "CartGate.cart_total",
+      "CartGate.forbidden_approvals",
+      "CartGate.forbids_message",
+      "CartGate.gate_due",
+      "CartGate.gate_prompt",
+      "CartGate.tell_total",
+      "CartLines._state",
+      "CartLines.cart_calls",
+      "CartLines.cart_ids",
+      "CartLines.cart_text",
+      "CartLines.cheaper_read",
+      "CartLines.fix_counts",
+      "CartLines.free_id_keys",
+      "CartLines.held_units",
+      "CartLines.line_owners",
+      "CartLines.resolve_ids",
+      "CartLines.run_count_calls",
+      "CartLines.set_cart",
+      "CartLines.showing_order",
+      "CartLines.sole_owner_lines",
+      "CartLines.whole_removal",
+      "CatalogNotes._state",
+      "CatalogNotes.change_needs",
+      "CatalogNotes.dropped_words",
+      "CatalogNotes.evidence",
+      "CatalogNotes.evidence_lines",
+      "CatalogNotes.take_note",
+      "CatalogOpens._state",
+      "CatalogOpens.compare_batches",
+      "CatalogOpens.compare_facts",
+      "CatalogOpens.compare_room",
+      "CatalogOpens.compare_said",
+      "CatalogOpens.compare_target",
+      "CatalogOpens.foresee",
+      "CatalogOpens.open_ids",
+      "CatalogOpens.page_tools",
+      "CatalogOpens.pages_foreseen",
+      "CatalogPages._state",
+      "CatalogPages.call_mark",
+      "CatalogPages.listed_by",
+      "CatalogPages.next_page",
+      "CatalogPages.page_read",
+      "CatalogPages.shape_named",
+      "CatalogPages.shows_nothing",
+      "CatalogRows._state",
+      "CatalogRows.buyable",
+      "CatalogRows.category_key",
+      "CatalogRows.closest_item",
+      "CatalogRows.item_groups",
+      "CatalogRows.item_ids",
+      "CatalogRows.item_number",
+      "CatalogRows.key_table",
+      "CatalogRows.labels",
+      "CatalogRows.loose_lines",
+      "CatalogRows.nested_records",
+      "CatalogRows.other_property",
+      "CatalogRows.price_figure",
+      "CatalogRows.records_of_item",
+      "CatalogRows.rows_of_item",
+      "CatalogRows.table_of",
+      "CatalogRows.titles_to_ids",
+      "Chains._state",
+      "Chains.amount_tokens",
+      "Chains.chain_room",
+      "Chains.chain_waits",
+      "Chains.early_trail",
+      "Chains.link_check",
+      "Chains.link_query",
+      "Chains.link_spellings",
+      "Chains.link_values",
+      "Chains.other_forms",
+      "Chains.pages_seen",
+      "Chains.pair_notes",
+      "Chains.parts_unshown",
+      "Chains.refuse_trail",
+      "Chains.rows_note",
+      "Chains.show_links",
+      "Chains.trail",
+      "Chains.trail_chains",
+      "Chains.units_by_key",
+      "Ending._state",
+      "Ending.aside_breaks",
+      "Ending.aside_hits",
+      "Ending.audit_judged",
+      "Ending.audit_scope",
+      "Ending.bare_finish",
+      "Ending.can_refuse",
+      "Ending.cart_holding",
+      "Ending.decline_now",
+      "Ending.finish",
+      "Ending.is_buy",
+      "Ending.is_refuse",
+      "Ending.items_off_cart",
+      "Ending.plain_decline",
+      "Ending.quiet",
+      "Ending.scoped_review",
+      "Follow._state",
+      "Follow.ask_plan",
+      "Follow.ask_rows",
+      "Follow.facts_view",
+      "Follow.first_of_forms",
+      "Follow.kind_and_values",
+      "Follow.link_fix",
+      "Follow.note_scores",
+      "Follow.note_self",
+      "Follow.note_unread",
+      "Follow.page_view",
+      "Follow.plain_names",
+      "Follow.shop_note",
+      "Follow.shop_page",
+      "Follow.shop_search",
+      "Follow.side_room",
+      "Follow.spans_denied",
+      "Follow.sweep_look",
+      "Follow.sweep_values",
+      "Follow.values_page",
+      "Follow.values_query",
+      "Follow.view_batch",
+      "HeBand.evidence_lines",
+      "HeBand.he_band_evidence",
+      "HeBand.ref_note",
+      "HeDropMap.he_drop_map",
+      "HeDropMap.hr_take_changes",
+      "HeFair.check_prompt",
+      "HeFair.he_fair_points",
+      "HeRelRef.hear",
+      "HrAddCheck.carry_out",
+      "HrAddCheck.hr_add_note",
+      "HrBoard.context",
+      "HrBoard.hr_board",
+      "HrBoard.hr_board_rows",
+      "HrBoard.interview_summary",
+      "HrBriefWords.context",
+      "HrBriefWords.hr_brief_words",
+      "HrCore.carry_out",
+      "HrCore.gate",
+      "HrCore.hr_carry_after",
+      "HrCore.hr_carry_cart",
+      "HrCore.hr_carry_rows",
+      "HrCore.hr_carry_text",
+      "HrCore.hr_refuse_claims",
+      "HrCore.hr_refuse_review",
+      "HrCore.hr_turn_entry",
+      "HrCore.hr_turn_finish",
+      "HrCore.hr_turn_late_decline",
+      "HrEndgame.hr_complete_basket",
+      "HrEndgame.hr_endgame",
+      "HrEndgame.hr_fill_short",
+      "HrKeepTold.hr_keep_told",
+      "HrKeepTold.hr_turn_hold",
+      "HrLanes.set_lanes",
+      "HrNotice.carry_out",
+      "HrNotice.hr_recheckout",
+      "HrNotice.hr_sold_swap",
+      "HrProof.hr_item_words",
+      "HrProof.hr_line_report",
+      "HrStated.hr_key_states",
+      "HrStated.states_needs",
+      "HrTidy.context",
+      "HrTidy.hear",
+      "HrTidy.hr_hear_tail",
+      "HrTidy.hr_item_records",
+      "HrTidy.hr_regroup",
+      "HrTidy.hr_take_changes",
+      "HrTidy.take_heard",
+      "HrUpgrade.hr_budget_ok",
+      "HrUpgrade.hr_candidates",
+      "HrUpgrade.hr_cart_call",
+      "HrUpgrade.hr_do_swap",
+      "HrUpgrade.hr_swap_ok",
+      "HrUpgrade.hr_upgrade",
+      "HrUpgrade.hr_whole_basket",
+      "HrVeto.hr_sound_cart",
+      "HrVeto.hr_veto",
+      "HvBestEffort.complete_cart",
+      "HvBestEffort.fill_empty_cart",
+      "HvBestEffort.hv_effort_fill",
+      "HvBestEffort.hv_effort_rank",
+      "HvBestEffort.hv_effort_veto",
+      "HvHop.hv_hop_probe",
+      "HvHop.name_key",
+      "HvOwn.owner_of",
+      "HvPage.add_ref",
+      "HvPage.hv_page_check",
+      "HvRepick.hr_recheckout",
+      "HvRepick.hv_repick",
+      "HwEventKeep.hw_event_keep",
+      "HwEventKeep.tools_kept",
+      "HwFacet.hr_need_verdict",
+      "HwLedger.act",
+      "HwLedger.carry_out",
+      "HwLedger.hw_all_fit",
+      "HwLedger.hw_buyable",
+      "HwLedger.hw_next_page_call",
+      "HwLedger.next_page",
+      "HwLedger.pages_foreseen",
+      "HwLedger.read_set",
+      "HwPairMode.hw_pair_check",
+      "HwPairMode.judge_store",
+      "HwReach.list_now",
+      "HwReach.settle",
+      "HwSame.hr_carry_pages",
+      "HwSame.hw_changed_field",
+      "HwSame.hw_reads_field",
+      "HwSame.hw_same_note",
+      "HxAnchor.hx_named",
+      "HxAnchor.take_heard",
+      "HxBelowFit.after_cart",
+      "HxBelowFit.hx_below_fit",
+      "HxDeadPage.act",
+      "HxDeadPage.carry_out",
+      "HxDeadPage.hw_page_block",
+      "HxDeadPage.hx_list_mark",
+      "HxDeadPage.pages_foreseen",
+      "HxDeclineNote.carry_out",
+      "HxDeclineNote.hx_decline_note",
+      "HxDeclineNote.hx_decline_picks",
+      "HxThinLast.hx_item_blocks",
+      "HxThinLast.lanes_in_order",
+      "HxTwin.hx_twin_avoid",
+      "HxTwin.hx_twin_first",
+      "HxTwin.hx_twin_for",
+      "HxTwin.hx_twin_search",
+      "HxTwin.hx_twin_words",
+      "HxTwin.hx_twins",
+      "HxTwin.replacements",
+      "HxTwin.run_calls",
+      "HxTwin.stated_fit",
+      "HxTwin.swap_text",
+      "Interview._state",
+      "Interview.ask_late",
+      "Interview.ask_next",
+      "Interview.fill_required",
+      "Interview.finish_ask",
+      "Interview.fit_ask",
+      "Interview.home_label",
+      "Interview.interview",
+      "Interview.item_said",
+      "Interview.known_words",
+      "Interview.lane_keys",
+      "Interview.lanes_in_order",
+      "Interview.late_question",
+      "Interview.message_args",
+      "Interview.name_parts",
+      "Interview.next_ask",
+      "Interview.note_reply",
+      "Interview.plan_lanes",
+      "Interview.probe_first",
+      "Interview.quiet_reply",
+      "Interview.ready_to_ask",
+      "Interview.samples",
+      "Interview.send",
+      "Interview.spoken",
+      "Interview.told_about",
+      "Interview.unstated_items",
+      "Item.__init__",
+      "Loom._state",
+      "Loom.cart_moves",
+      "Loom.end_episode",
+      "Loom.join_opens",
+      "Loom.late_fit",
+      "Loom.late_swap",
+      "Loom.listed",
+      "Loom.notation_swap",
+      "Loom.run",
+      "Loom.run_calls",
+      "Loom.swap_checkout",
+      "Loom.tools_kept",
+      "Loom.turns",
+      "Loom.views_ahead",
+      "Request._state",
+      "Request.ask_brief",
+      "Request.budget_text",
+      "Request.item_entries",
+      "Request.item_keys",
+      "Request.keep_messages",
+      "Request.merge_twins",
+      "Request.need_codes",
+      "Request.needs_now",
+      "Request.own_condition",
+      "Request.read_budget",
+      "Request.read_forbidden",
+      "Request.read_limits",
+      "Request.read_process",
+      "Request.read_request",
+      "Request.source_of",
+      "Request.split_ends",
+      "Request.start_forbid",
+      "Request.status",
+      "Request.task_text",
+      "Request.told_in_words",
+      "Request.unmix",
+      "Request.unspelled",
+      "Request.untested",
+      "Request.untested_to_wishes",
+      "Runtime.account",
+      "Runtime.act",
+      "Runtime.ask",
+      "Runtime.ask_models",
+      "Runtime.judges",
+      "Runtime.left",
+      "Runtime.msgs_free",
+      "Runtime.note_usage",
+      "Runtime.record",
+      "Runtime.start_counts",
+      "Runtime.tail",
+      "Runtime.think",
+      "SearchCaps._state",
+      "SearchCaps.cap_ignored",
+      "SearchCaps.cap_keys",
+      "SearchCaps.cap_modes",
+      "SearchCaps.cap_template",
+      "SearchCaps.cheapest_here",
+      "SearchCaps.claim_sets",
+      "SearchCaps.cover_of_call",
+      "SearchCaps.coverage",
+      "SearchCaps.describe_cover",
+      "SearchCaps.hold_low_cap",
+      "SearchCaps.probe_shelf",
+      "SearchCaps.reach_rows",
+      "SearchCaps.shelf_by_use",
+      "SearchCaps.unsaid_numbers",
+      "SearchCaps.wider_hold",
+      "SearchDepth.can_open",
+      "SearchDepth.cart_stated",
+      "SearchDepth.category_read",
+      "SearchDepth.category_size",
+      "SearchDepth.change_any",
+      "SearchDepth.change_cut",
+      "SearchDepth.change_meets",
+      "SearchDepth.cheaper_new",
+      "SearchDepth.decline_hold",
+      "SearchDepth.deep_several",
+      "SearchDepth.hits_by_row",
+      "SearchDepth.lines_stated",
+      "SearchDepth.more_pages",
+      "SearchDepth.page_top",
+      "SearchDepth.read_next_pages",
+      "SearchDepth.read_set",
+      "SearchDepth.row_meets",
+      "SearchDepth.sets_to_read",
+      "SearchDepth.tell_changed_pages",
+      "SearchDepth.tell_deep_pages",
+      "SearchDepth.tell_narrow_pages",
+      "SearchDepth.texts_showing",
+      "SearchDepth.unread_pages",
+      "SearchDepth.walk_below",
+      "SearchDepth.walk_pages",
+      "SearchHunt._state",
+      "SearchHunt.change_key",
+      "SearchHunt.changed_item",
+      "SearchHunt.count_probe",
+      "SearchHunt.cut_args",
+      "SearchHunt.fit_queries",
+      "SearchHunt.hunt_cheaper",
+      "SearchHunt.hunt_fits",
+      "SearchHunt.hunt_item",
+      "SearchHunt.hunt_words",
+      "SearchHunt.items_to_hunt",
+      "SearchHunt.maker_misuse",
+      "SearchHunt.names_code",
+      "SearchHunt.noun_of_item",
+      "SearchHunt.open_best_rows",
+      "SearchHunt.query_call",
+      "SearchHunt.query_limit",
+      "SearchHunt.rare_words",
+      "SearchHunt.read_through",
+      "SearchHunt.search_code_alone",
+      "SearchHunt.wants_all",
+      "SearchOpening.code_rows",
+      "SearchOpening.compare_picks",
+      "SearchOpening.early_pages",
+      "SearchOpening.edge_budget",
+      "SearchOpening.edge_pages",
+      "SearchOpening.edge_values",
+      "SearchOpening.first_look",
+      "SearchOpening.first_moves",
+      "SearchOpening.open_by_plan",
+      "SearchOpening.open_rows",
+      "SearchOpening.opening_queries",
+      "SearchOpening.page_number_args",
+      "SearchOpening.part_series",
+      "SearchOpening.parts_note",
+      "SearchOpening.parts_order",
+      "SearchOpening.reread_first_page",
+      "SearchOpening.search_shortened",
+      "SearchOpening.series_tally",
+      "SearchOpening.shorter_search",
+      "SearchOpening.widen",
+      "SearchOpening.widen_lanes",
+      "SearchOpening.widen_opening",
+      "SearchQuery._state",
+      "SearchQuery.rows_to_open",
+      "SearchQuery.told_search",
+      "SearchQuery.trail_glued",
+      "SearchQuery.value_search",
+      "SearchQuery.value_template",
+      "SearchQuery.value_words",
+      "SearchRank._state",
+      "SearchRank.change_walk",
+      "SearchRank.cheaper_picks",
+      "SearchRank.cheaper_rows",
+      "SearchRank.claim_note",
+      "SearchRank.first_lines",
+      "SearchRank.near_hold",
+      "SearchRank.near_stating",
+      "SearchRank.open_near_pool",
+      "SearchRank.rank_pool",
+      "SearchRank.rank_unstated",
+      "SearchRank.swap_names",
+      "SearchRank.unopened_claims",
+      "SearchRank.unstated_lines",
+      "SearchRank.unstated_need",
+      "SearchStore._state",
+      "SearchStore.count_page_order",
+      "SearchStore.judge_store",
+      "SearchStore.page_reach",
+      "SearchStore.pages_walked",
+      "SearchStore.rows_in_budget",
+      "SearchStore.rows_short",
+      "SearchStore.single_moves",
+      "SearchStore.single_ranked",
+      "SearchStore.single_stated",
+      "SearchStore.single_values",
+      "SearchStore.single_words",
+      "SearchStore.stated_wanted",
+      "SearchStore.tally_order",
+      "SearchStore.words_ahead",
+      "_Cover.__init__",
+      "_EnvLane.__init__",
+      "_EnvLane.call",
+      "_EnvLane.keep_group",
+      "_EnvLane.open_groups",
+      "_Hunt.__init__",
+      "_Limits.__init__",
+      "_ModelLane.carry",
+      "_ModelLane.send",
+      "_Shop.__init__",
+      "_Sweep.__init__",
+      "_Sweep.clear_reads",
+      "_Ticket.__init__",
+      "_Walk.__init__",
+      "_attr_block",
+      "_cache_marked",
+      "_cart_refused",
+      "_coerced",
+      "_distinct_values",
+      "_fit_marks",
+      "_flat_block",
+      "_folded_keys",
+      "_glued_forms",
+      "_join_twins",
+      "_pairs_block",
+      "_record_text",
+      "_request",
+      "_shape",
+      "_soft",
+      "_split_fields",
+      "_widest_split"
+    ],
+    "changed_same_normal_form": [
+      "CartCheck.check_cart",
+      "CartCheck.check_key",
+      "CartFill.link_plan",
+      "CartFill.plan_holds",
+      "CartFit.cheapest_sets",
+      "CartFit.exist_series",
+      "CartFit.faulty_cart",
+      "CartFit.fit_faults",
+      "CartFit.fit_index",
+      "CartFit.fit_set",
+      "CartFit.fit_unread",
+      "CartFit.link_faults",
+      "CartFit.link_holds",
+      "CartFit.link_state",
+      "CartFit.link_system",
+      "CartFit.missing_items",
+      "CartFit.pair_links",
+      "CartFit.series_for",
+      "CartGate.total_steps",
+      "CartLines.others",
+      "CatalogNotes.title_value",
+      "CatalogOpens.fill_facts",
+      "CatalogOpens.foresee_pages",
+      "CatalogOpens.open_each",
+      "CatalogOpens.see",
+      "CatalogPages.known_page",
+      "CatalogPages.note_read",
+      "CatalogPages.page_text",
+      "CatalogPages.query_is_new",
+      "CatalogPages.read_on",
+      "CatalogPages.read_shape",
+      "CatalogRows.cheaper_pool",
+      "CatalogRows.entry_item",
+      "CatalogRows.item_words",
+      "CatalogRows.label_wanted",
+      "CatalogRows.not_stated",
+      "CatalogRows.records_in",
+      "CatalogRows.row_ids",
+      "CatalogRows.twins",
+      "CatalogRows.viewed",
+      "CatalogRows.without_misfits",
+      "Chains.dead_end",
+      "Chains.find_link",
+      "Chains.link_drops",
+      "Chains.link_fit",
+      "Chains.link_known",
+      "Chains.link_order",
+      "Chains.link_parts",
+      "Chains.link_said",
+      "Chains.link_shop",
+      "Chains.link_try",
+      "Chains.name_fields",
+      "Chains.open_refs",
+      "Chains.opened_line",
+      "Chains.opened_shop",
+      "Chains.recheck_links",
+      "Chains.same_amounts",
+      "Chains.shop_rows",
+      "Chains.trail_models",
+      "Chains.trail_prompt",
+      "Chains.trail_text",
+      "Chains.walk_kept",
+      "Ending.audit_call",
+      "Ending.audit_fits",
+      "Ending.audit_prompt",
+      "Ending.whole_order",
+      "Follow.fact_words",
+      "Follow.follow_adopt",
+      "Follow.follow_chains",
+      "Follow.follow_check",
+      "Follow.follow_notes",
+      "Follow.followed",
+      "Follow.label_words",
+      "Follow.next_pointer",
+      "Follow.note_denies",
+      "Follow.note_fit",
+      "Follow.note_holds",
+      "Follow.note_match",
+      "Follow.note_pick",
+      "Follow.pointed_rows",
+      "Follow.record_words",
+      "Follow.reopen_note",
+      "Follow.row_rank",
+      "Follow.shop_ids",
+      "Follow.shop_named",
+      "Follow.shop_sweep",
+      "Follow.shop_words",
+      "Follow.sweep_cheap",
+      "Follow.sweep_first",
+      "Follow.sweep_whole",
+      "Follow.walked_names",
+      "Interview.ask_text",
+      "Interview.check_heard",
+      "Interview.late_value_search",
+      "Interview.question",
+      "Loom.context",
+      "Loom.offered",
+      "Loom.swap_links",
+      "Request.forbidden_values",
+      "Request.promote_wishes",
+      "Request.read_items",
+      "Request.shared_shelf",
+      "Runtime.__init__",
+      "SearchCaps.list_below",
+      "SearchCaps.unsaid_hold",
+      "SearchCaps.unsaid_note",
+      "SearchDepth.change_wanting",
+      "SearchDepth.deep_any",
+      "SearchDepth.deep_on",
+      "SearchDepth.fit_wanting",
+      "SearchDepth.open_hits",
+      "SearchDepth.value_hits",
+      "SearchHunt.fit_query",
+      "SearchHunt.hunt_spellings",
+      "SearchHunt.hunt_values",
+      "SearchHunt.known_result",
+      "SearchHunt.strip_dead",
+      "SearchOpening.last_page_first",
+      "SearchOpening.more_rows_for_keys",
+      "SearchQuery.floor_values",
+      "SearchQuery.glued_forms",
+      "SearchQuery.search_template",
+      "SearchQuery.value_forms",
+      "SearchRank.change_seen",
+      "SearchRank.judge_rows",
+      "SearchRank.near_lines",
+      "SearchRank.near_open",
+      "SearchRank.open_order",
+      "SearchRank.rank_claims",
+      "SearchRank.rank_ids",
+      "SearchRank.rank_open",
+      "SearchRank.rank_unfit",
+      "SearchRank.wanted_words",
+      "SearchStore.flat_page",
+      "SearchStore.hand_over",
+      "SearchStore.held_pages",
+      "SearchStore.rare_word",
+      "_Call.__init__",
+      "_EnvLane.foresee",
+      "_Limits.set_times",
+      "_Stamped.append",
+      "_codes",
+      "_column_rows",
+      "_fact_block",
+      "_filler",
+      "_fit_lists",
+      "_free_texts",
+      "_he_band_canon",
+      "_holds_id",
+      "_id_rising",
+      "_id_texts",
+      "_json_obj",
+      "_keyed_rows",
+      "_kinds",
+      "_learn_id",
+      "_near_words",
+      "_note_words",
+      "_register",
+      "_reply_limit",
+      "_reply_obj",
+      "_roots",
+      "_sentences",
+      "_series_marks",
+      "_sized",
+      "_strings",
+      "_table_text",
+      "_text_words",
+      "_used",
+      "_value_forms",
+      "_value_tokens",
+      "agent_main"
+    ],
+    "changed_or_added_reached": 795,
+    "added_or_changed_without_static_path": [],
+    "newly_unreachable": [],
+    "inherited_unreachable": [],
+    "new_self_method_collisions": [],
+    "inherited_self_method_collisions": [],
+    "reach": {
+      "reference": [
+        1305,
+        1305
+      ],
+      "candidate": [
+        1400,
+        1400
+      ],
+      "structure_jaccard": 0.557872,
+      "reference_contained": 0.780957,
+      "candidate_contained": 0.661356,
+      "prompt_jaccard": 0.887951
+    }
+  },
+  "team": {
+    "comparisons": 217,
+    "distinct_peer_hashes": 202,
+    "candidate_distinct_functions": 1361,
+    "candidate_distinct_paragraphs": 264,
+    "functions_beyond_reference": 601,
+    "paragraphs_beyond_reference": 57,
+    "unique_unexplained_matches": 0,
+    "peers": [
+      {
+        "files": [
+          "forks/fork_2/agent_v71.py"
+        ],
+        "sha256": "0067c1f38141960d75552f1e3da5e55f25518b79df624bbe13180fd40ecfd33f",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "miners/02_multi_optimizer/controls/reviewed_agent_v1/agent.py",
+          "miners/02_multi_optimizer/controls/reviewed_agent_v1/agent_v1.py"
+        ],
+        "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v72.py"
+        ],
+        "sha256": "028fd8658e53e8b7ee273281db3626a3780da80f5a29fadd4e35a826ca97c2a8",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "submitted/hot1-S0v19 (free)"
+        ],
+        "sha256": "05d0da80be7d67033d30c30a3202892c755c4b1fdcd7cf53f0aa818a7bcea3b5",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_3/analysis/v5-build/agent_v5c.py"
+        ],
+        "sha256": "06af8831574aebb398a355239ec575af8e2a909da16593c56c84160146ddfb2c",
+        "shared_functions": 60,
+        "shared_paragraphs": 85,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v43.py"
+        ],
+        "sha256": "07b5236888e329824aa44dbf35a8d1e48a92f02e146497871f7448c3a3579c5b",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v27.py"
+        ],
+        "sha256": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940",
+        "shared_functions": 397,
+        "shared_paragraphs": 155,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_1/agent_v0.py"
+        ],
+        "sha256": "0b255e6361e36e428523f49221b06c26a97949bfef97b95583da5d099c02c14f",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_1/agent_v3.py"
+        ],
+        "sha256": "0ba8afd08d1d5482efb37641003f2f356d624da52d2824917c476343802e894e",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_3/analysis/v4-build/agent_v4c.py"
+        ],
+        "sha256": "0ccd55bfe8d822150b517dfbb09b8da3214e0eb8eaf16310145d3d110eef6b3e",
+        "shared_functions": 60,
+        "shared_paragraphs": 85,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v9.py"
+        ],
+        "sha256": "0d517997b66e372b8e01c858816b23aa5a2b58791c8d0a88f9077befcf08c654",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v13.py"
+        ],
+        "sha256": "10e8446d2eab65b2ac18cd942e949a9884d69b1f73780951f25c14532809b5a4",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v58.py"
+        ],
+        "sha256": "115d264989bd3038d3aefc7e86f1906845b4e0a841b5066637c5dcf62f1986b8",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v26.py"
+        ],
+        "sha256": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+        "shared_functions": 422,
+        "shared_paragraphs": 155,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v45.py"
+        ],
+        "sha256": "123d20b480a77cc2dd409e49c2d26b7386f54f9e8fa270ab9e211b685e27d8d0",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v88.py"
+        ],
+        "sha256": "1443da623a112edfb8c342253d38aad06a7c91745ed55dc78b8255901fc343e6",
+        "shared_functions": 356,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v2.py"
+        ],
+        "sha256": "151deba5337e901925e7fb6acca8da8378e86c47916743b73f397b3f440034b8",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "xfamily/X0/agent_v1.py"
+        ],
+        "sha256": "15abb9694c41cf320c3342ae64da9276bea19a5dd50235271c8025099c530cc5",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_1/agent.py",
+          "forks/fork_1/agent_v8.py",
+          "forks/fork_1/dist/agent.py"
+        ],
+        "sha256": "165c112e7f58ab96d94122a522be3ee312ade9e15494df0ccb86352eb36a27a5",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v4.py"
+        ],
+        "sha256": "165d7baed5da53d2a1d6aa52505abf5404c690a675d65f081f6edd473fe8fce2",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v96.py"
+        ],
+        "sha256": "16b4c48a49e1fadce7a26a3dead9fc279f00f7ea3f2fd8d1026baad2103de740",
+        "shared_functions": 296,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v56.py"
+        ],
+        "sha256": "178b98e5dbb8b12b7feda5f7b3458332bb3622cc57f0d6a7cbca479ea2d129c3",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v16.py"
+        ],
+        "sha256": "18a691d7875e8d86597a021179e1ff900fa6db2fb910e02e9480e05b82d4f888",
+        "shared_functions": 585,
+        "shared_paragraphs": 159,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v59.py"
+        ],
+        "sha256": "18c26f49e829db492aae60e662458411b8fe289c0757f81e6eb03590558ea66a",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v46.py"
+        ],
+        "sha256": "18d9bbd3689c70cf96653a2b62494e87f8b4ba25a0b13527fcf1b3bf8762843b",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v69.py"
+        ],
+        "sha256": "19364103da998354b8904427e93f8c55e4b1879243f4b54b2cbced0962b87b7b",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v19.py"
+        ],
+        "sha256": "19c7d990e30505a47a127eb604d1e476ee7ceb2b67cb4551ac0e21adc50f3508",
+        "shared_functions": 481,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v33.py"
+        ],
+        "sha256": "1b2ecaca62aa8976ea81f1a95b13aa10183e1b1f983c98d529da9d5e857f3205",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v51.py"
+        ],
+        "sha256": "1b421fc45aa15f6e573baecb15a74a84614dc8f204d5203ad82919f9bda417b3",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v32.py"
+        ],
+        "sha256": "1c3083ead580864f935b212d412f9844e9e4aa63297c94bc016b30492e8ece4c",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "miners/03_mixed_adaptive/controls/reviewed_agent_v1/agent.py",
+          "miners/03_mixed_adaptive/controls/reviewed_agent_v1/agent_v1.py"
+        ],
+        "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v8.py"
+        ],
+        "sha256": "1dab23efda5ac369ae9c0045b50c0ef3b59fd5c3e0b88b7b5454d1c705adf5cd",
+        "shared_functions": 585,
+        "shared_paragraphs": 159,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent.py",
+          "forks/fork_5/agent_v52.py",
+          "forks/fork_5/dist/agent.py"
+        ],
+        "sha256": "1e926356804a231820c3ef875b2824b3327327cf9b05d30cf001bcf47e41db60",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v77.py"
+        ],
+        "sha256": "1ff4b90025c364d40ec000ca5f168c2d3451b545beb924b45920e7414bacb7b4",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "implementations/mixed_adaptive/alternate.py"
+        ],
+        "sha256": "210a7a9661fc3049507ff55762beab88ce939a5be80b8991e8d4efa5f9ee5f22",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v24.py"
+        ],
+        "sha256": "21f30e2bfe00ee56b644112d3dd88d03ec3267c2adc7ec1bf97122f6436fcd51",
+        "shared_functions": 553,
+        "shared_paragraphs": 155,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v18.py"
+        ],
+        "sha256": "2320605e06ba780c5973c0854fb6ee658b9f10753edcb4106da8449649ee57bc",
+        "shared_functions": 482,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v19.py"
+        ],
+        "sha256": "23d81f9c26caa4abba3177b448acdafd4f2784c0a6c20f6b663b899f620e360c",
+        "shared_functions": 582,
+        "shared_paragraphs": 155,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v86.py"
+        ],
+        "sha256": "2570d27ed7472c04b378af9b33890de5aed220e4fc69c3611d9698df78c5da65",
+        "shared_functions": 356,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v36.py"
+        ],
+        "sha256": "268352de4cb951b2ef8b1b323e2e2a1631e88d06505d84c0c3d98934dff59deb",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "miners/01_single_precision/agent.py"
+        ],
+        "sha256": "27c6e73132a491759f6b83f11a6abd4ec4db294c77f92efad52f7ddb6e3c1fde",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v64.py"
+        ],
+        "sha256": "27e6285c0860c1533524479c543dc5e2125a305c93a1f60525fbcc9b6b00b2e0",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "miners/03_mixed_adaptive/baselines/v1/agent.py"
+        ],
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v6.py"
+        ],
+        "sha256": "2b0bde153b6d70559a88d5a16272420bb067f0f85d098b3aaef7d190e240bb14",
+        "shared_functions": 585,
+        "shared_paragraphs": 159,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v17.py"
+        ],
+        "sha256": "2b23198ad586b55e19b5de27902d1259aa18056c1531c4b015fb98a59c0889a9",
+        "shared_functions": 585,
+        "shared_paragraphs": 160,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v7.py"
+        ],
+        "sha256": "2db9f1e14fa37b78d51eff21e834889f2232fd70769132fb1fc317b9bce199e7",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v48.py"
+        ],
+        "sha256": "2ff58d73c934f8d4391d8bc96a541bd4249486d200e1b369b639e391fe94234a",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v50.py"
+        ],
+        "sha256": "3224a3ab54c54c08ac553bf996f69de682c92d09e103add62d51725c3d36167c",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v16.py"
+        ],
+        "sha256": "3226de57fcfb47bd871d93b21b5a0cbe333df6eb33336beb6483057fb62f1d76",
+        "shared_functions": 482,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "implementations/multi_optimizer/alternate.py"
+        ],
+        "sha256": "329e4d3fdc57de229c29385d93acc1a7702c441c8342111e333f8ba2aeb6937f",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "miners/03_mixed_adaptive/agent_v1.py"
+        ],
+        "sha256": "332f09d941c00e9f464452b3e2eca763f93e6213ffc864743fe7412e2f2c2c37",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "miners/02_multi_optimizer/baselines/v1/agent.py"
+        ],
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_1/agent_v2.py"
+        ],
+        "sha256": "34b5e97f28672f605d1f2617c0604972d753460eb784d592cc172c598a241e65",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v97.py"
+        ],
+        "sha256": "3564abb71e5964875887035e4e04e236b4f1ca60675567e527b0ef6266700288",
+        "shared_functions": 296,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v49.py"
+        ],
+        "sha256": "380469f8318a3c20593c95659a2346300ebdf0016061d822182d9d2a5d813873",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "release/x2/agent.py",
+          "xfamily/X2/agent_v2.py"
+        ],
+        "sha256": "383d47f7df5f49f9df2c9a8f256e662eb9f7b3b24bf531708de137cd2ad2aed0",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v82.py"
+        ],
+        "sha256": "384ae60e6ea76195ab0d2a1197cedf7df66e9c52d417d46ad7e0c370016ddbc6",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v27.py"
+        ],
+        "sha256": "3a253997e154c718ed15b098874ccb9fb2b2a92084e77ddad288367f014389f1",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v25.py"
+        ],
+        "sha256": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+        "shared_functions": 552,
+        "shared_paragraphs": 155,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v65.py"
+        ],
+        "sha256": "3d3b9d4cd9d2911ea6c7d368cac646b8754c6d6c83a0d23b2493af6f931bb51a",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v11.py"
+        ],
+        "sha256": "3dbcb459399a711f731e736d8b5aca4a39d209f490002487d5a825bd45fa627a",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "implementations/mixed_adaptive/x2.py"
+        ],
+        "sha256": "3de497bad1dfa0fb7520f8e1042db356124e0ddd7d702a433471fc06c67f5c5f",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v23.py"
+        ],
+        "sha256": "3eb3572b7d6ec76730a0ffa916c86b396a4196a082ca17a59668622ec105dda9",
+        "shared_functions": 568,
+        "shared_paragraphs": 155,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v95.py"
+        ],
+        "sha256": "3f5018a22220de1bc99e9d634c0b8095659ba6b6a90798cfd8f26544cff14f82",
+        "shared_functions": 296,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v91.py"
+        ],
+        "sha256": "3f8958a46ab542cb4254724173b6ad09f640ae68ae055aeea1b8ee6bce643944",
+        "shared_functions": 356,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v29.py"
+        ],
+        "sha256": "40b3548046f1b2076a347be857a22a3ff4f8c3aaf0c13011673a36928f3f142b",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v12.py"
+        ],
+        "sha256": "4569ca72a1b252ca849e031ebccbe165378e383431b29c188152ac7a21902dc5",
+        "shared_functions": 585,
+        "shared_paragraphs": 159,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_3/agent_v0.py"
+        ],
+        "sha256": "45b23a83a874f0d857e669942f9a92734bf5cb456f11dd6dad8e5ac3aeb737b5",
+        "shared_functions": 60,
+        "shared_paragraphs": 85,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v42.py"
+        ],
+        "sha256": "45d1de10aa3116124bc8347d03662f047979fc68079a2bd5818e4fc514299a37",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v22.py"
+        ],
+        "sha256": "4646ee4ad7c79769d47f16b6d9abc10c41b0964061fde8ba670b6addc76e767d",
+        "shared_functions": 480,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "miners/02_multi_optimizer/agent_v1.py"
+        ],
+        "sha256": "478a85bf9e06c015b9d0336c0339257a4963bf9519a17203729a6a3f0e6097ce",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v28.py"
+        ],
+        "sha256": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v47.py"
+        ],
+        "sha256": "4cc4d4a658ce4215f0b9a84315415c9a08d72446bf14553da48f853ebd037ef3",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "miners/01_single_precision/controls/reviewed_agent_v1/agent.py",
+          "miners/01_single_precision/controls/reviewed_agent_v1/agent_v1.py"
+        ],
+        "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_3/candidates/v14/agent.py"
+        ],
+        "sha256": "4e6e2dd5d153eb65bddfef064586c4a4f7a69a95a6e5c9cd8e57e4e6dbb29b63",
+        "shared_functions": 52,
+        "shared_paragraphs": 85,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v40.py"
+        ],
+        "sha256": "4f88b9cc3323f88fcb54e79c85dcd0531872e1904c5a992438fe5d77d6f52ffc",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v38.py"
+        ],
+        "sha256": "529b4b2b1bde68e8a822f525475ec12f1f45cbcaf70f41898facc6245b883cb6",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v45.py"
+        ],
+        "sha256": "530afe96f7c84ba1ff45fe0a7c2544d5e4bd7885621454a2d2611c41ba4bc971",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v15.py"
+        ],
+        "sha256": "55c7c4ab8246c1f17c9c629f19bdb9969ce939ed4231e76e106c2935ee3f186f",
+        "shared_functions": 585,
+        "shared_paragraphs": 159,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v37.py"
+        ],
+        "sha256": "5712d5125cf766a238f999954f699a75b87fe45d6af5124be80db79d11ce7922",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v6.py"
+        ],
+        "sha256": "575bbf8472335a2af0293a102944f2a4d66488eb178ec1a3db1d7ff7a87e11f1",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "miners/01_single_precision/baselines/v1/agent.py"
+        ],
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v20.py"
+        ],
+        "sha256": "5bd97c54a80a862161c51296d7e0b44e52c813ed8b14dcf699e03772a1986b37",
+        "shared_functions": 581,
+        "shared_paragraphs": 155,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/control/agent_v8.py"
+        ],
+        "sha256": "5f958d105e4e7575f9f1999c8ac78c734289b2d4b9fe90507b2cebf173f85a07",
+        "shared_functions": 606,
+        "shared_paragraphs": 165,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v62.py"
+        ],
+        "sha256": "61467000c52916e7d24db6be00dfe5eb35723c427725cfb91b50d1966c94365c",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "implementations/single_precision/alternate.py",
+          "miners/01_single_precision/agent_v1.py"
+        ],
+        "sha256": "635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v81.py"
+        ],
+        "sha256": "638a5d367ebd9fde9faaea157508779150d3daa8a462087429cb7fc3777cbd94",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v41.py"
+        ],
+        "sha256": "64ab54a6fc5a4acf949cd2d8e30265c16298084276bb39e87909822cee435b8b",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_3/agent.py",
+          "forks/fork_3/dist/agent.py"
+        ],
+        "sha256": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+        "shared_functions": 60,
+        "shared_paragraphs": 85,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "release/x0/agent.py",
+          "xfamily/X0/agent_v2.py"
+        ],
+        "sha256": "66781bf0dae0ac4deda381436815fd258e290beadb4b36902f93f65da3574954",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v21.py"
+        ],
+        "sha256": "68b816451ce4161d27cac5efa0591e669c15eb4d371e5bea4b997fc4ad45dd08",
+        "shared_functions": 581,
+        "shared_paragraphs": 155,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v31.py"
+        ],
+        "sha256": "68f9d7c612bb16cd9e57044f6652cf378eccd015b4bb2b648915608ca035c161",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v52.py"
+        ],
+        "sha256": "6b740174b35e234b89927021e1f383bae91fbc212053003d7befc6ecb4a0e163",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v10.py"
+        ],
+        "sha256": "6babc4a0f11c745ba6dc645c32df3acd04b854693b990b8bbd963d335648f0cb",
+        "shared_functions": 585,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v51.py"
+        ],
+        "sha256": "6dfcc3a1f077599c52de5c507dc943d00d4fae856b317bc1d18c7c940a2bffa4",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_1/agent_v6.py"
+        ],
+        "sha256": "6fe23513038e6939e4d38f1d889347242c76fa911f0830470ee4332481589dde",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v92.py"
+        ],
+        "sha256": "70071c96a756b067338fc9e318a4d62bc0edf5850b05f415f0e3b5b5fd528514",
+        "shared_functions": 356,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "miners/03_mixed_adaptive/controls/preserved_round3/agent.py"
+        ],
+        "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v47.py"
+        ],
+        "sha256": "71e6c0c6fb8d7a41eebe60980ac2a5d5bab3bd064ed0b31d1ba7f1ebcdf68778",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v11.py"
+        ],
+        "sha256": "731d6dfa20f6e757e1e12ed7fddcbac6e905ac320eddc7cfa4c42370991707bb",
+        "shared_functions": 585,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v46.py"
+        ],
+        "sha256": "75e861e5f7ba974e1e00048bea9e7752c625e96ee88ef64b4df852a52ef9392b",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v80.py"
+        ],
+        "sha256": "7628e9763fd3389ec495c692073c552db9cbc91fee3fa50aa24188f0ff381541",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/analysis/v20-prep/e-trial/v19e.py"
+        ],
+        "sha256": "78eee08de36aed0d94e151745d4a4bffde286be61ceed586204c262309350062",
+        "shared_functions": 582,
+        "shared_paragraphs": 155,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v85.py"
+        ],
+        "sha256": "791c118eca6feebb2977deaef583671e855e58bb3997fae7375027530c4ea9df",
+        "shared_functions": 356,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_1/agent_v4.py"
+        ],
+        "sha256": "7af59090766f22cbde1d4e5c8c77d4e0ba191f2c357bca439a4c70e3490c980e",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v36.py"
+        ],
+        "sha256": "7bb95502066341a4d2308d82c602ac752981ad3169e718c84a3cff313f0e3dc2",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v34.py"
+        ],
+        "sha256": "7c1101aaefa51775a5742aa537ca60ad45e1906e543d6c2b23e85e1d70d348d5",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v20.py"
+        ],
+        "sha256": "7c1d03563733da412fee6e7d46b5b5556751b982de35bcd2534dbeaeaae7bf5e",
+        "shared_functions": 480,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v0.py"
+        ],
+        "sha256": "7c605e8d4027bafa6c90eef80ef7cd4469eb07f479439704c55aac6a6febfdb6",
+        "shared_functions": 592,
+        "shared_paragraphs": 160,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v32.py"
+        ],
+        "sha256": "7e14404907f0c64079f0c09e3a6e13583c5feaf16ad1beaf1756ec4cc8a4d454",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v23.py"
+        ],
+        "sha256": "7f8aec2e4547aa98d7df0133f4ebfabea7c8941561601d82e1a61e8c92e5bb18",
+        "shared_functions": 480,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v37.py"
+        ],
+        "sha256": "805c0242d4a8e684759dc4cb54270c25b4ef04ff46669eb06903eb23e91f5f23",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/analysis/v20-prep/f-trial/v19f.py"
+        ],
+        "sha256": "8268973d28440a3f9b941ea466be9e6570875fe5fc240e459f10c99d020f2d9a",
+        "shared_functions": 582,
+        "shared_paragraphs": 155,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_3/agent_v7.py"
+        ],
+        "sha256": "82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a",
+        "shared_functions": 60,
+        "shared_paragraphs": 85,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v78.py"
+        ],
+        "sha256": "832aca56b61966dcc0ce22627e4f11b8967a3af12436a02d30183b098971be81",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v90.py"
+        ],
+        "sha256": "84061cf2646bffbd1e3794ffc69301a354b45fd569bd42a02dcd6bac188f1315",
+        "shared_functions": 356,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v9.py"
+        ],
+        "sha256": "84ad97c03234f468e8cbf1b88c287f4008fba5101af445b4adadc73ac2d3a43d",
+        "shared_functions": 585,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v41.py"
+        ],
+        "sha256": "8766c26cf3faf6f80488cd298d2eb981a15e5f5073e241d87e8fb2b345588bfd",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v34.py"
+        ],
+        "sha256": "8a508aa754cfc8553013a533afbeefd04015453cea0ab125cc768f11c9a35d25",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v76.py"
+        ],
+        "sha256": "8a639c26a8d89ada45e06c0f5ea3f04386ff996d34bdd3ae303a18f94d76e810",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v61.py"
+        ],
+        "sha256": "8d19aa93a3545414b6234173d8b2e3dc4f239e732ea9f0749ef489e5ac237a55",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v7.py"
+        ],
+        "sha256": "8ede13d9dff857e7a668c66cd8dcdce2440e0f92f7aa4d74f1ccf9143f883dfb",
+        "shared_functions": 585,
+        "shared_paragraphs": 159,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "submitted/hot3-X0v33 (find_goods)",
+          "xfamily/X0/agent_v0.py"
+        ],
+        "sha256": "92cf324104b0f1596b990071444f425b9553c1ce33c38d96564565586b305d07",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v44.py"
+        ],
+        "sha256": "934cf25a21a65dec6bec025281a06a6f359edcb0bf2180154c607bc47bd5cc48",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v70.py"
+        ],
+        "sha256": "96027452b922df32c61cd25b8a23a86acdc390f8b454da5007aad6cef24acb5b",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v15.py"
+        ],
+        "sha256": "97d84634846298d8eb197ba12f30d07fcbb30609515cc523d92fe3705ea10d9f",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v49.py"
+        ],
+        "sha256": "97f23527da74332b0e51100edf87129f914c0bfe8fab08ca07ebced640f40dfc",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v30.py"
+        ],
+        "sha256": "9afd7158d8992c20fb9eb52e540f8e506af8c7ee184cf6fe5d5e359c5ae683f3",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v40.py"
+        ],
+        "sha256": "9db299bf9a00b9c060479f37dd0083b012cf6b3982f84dc69b03207626b3d58d",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v18.py"
+        ],
+        "sha256": "9ea1bde8769a937686a5c316140eea3629138006986c6cf15c098f341716b8d7",
+        "shared_functions": 582,
+        "shared_paragraphs": 155,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v84.py"
+        ],
+        "sha256": "9f6c716bc2e8f21a36d8acd0c57c3e8357342c33dc21b0735ef678cb27102cb5",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_3/agent_v6.py"
+        ],
+        "sha256": "a08512e5ed012e94ac81fba9d846eee48474a2b50d54966916d2698686380913",
+        "shared_functions": 60,
+        "shared_paragraphs": 85,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v89.py"
+        ],
+        "sha256": "a212ec31f7c8f8ef7a78204d3ab370bc1ed945d71a22e8cb5e73103e3004502e",
+        "shared_functions": 356,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v10.py"
+        ],
+        "sha256": "a440004065b50b7faa932db829fe39ca3614fa04133a2944739f34ad266703d7",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v94.py"
+        ],
+        "sha256": "a4d6f9f76ed1ce111e801fd548cf30d5f03f83bec8e4e0fbf44269afbd4e57cc",
+        "shared_functions": 307,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v8.py"
+        ],
+        "sha256": "a606f7568c9fac7fa21a077067a3531e44aaa109a16533c462b034038acd161e",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v66.py"
+        ],
+        "sha256": "a65012ac61ee8fff5baa1b49c31a1f9d2d6db4c6b370d8d10c4583ee92f74c5d",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v60.py"
+        ],
+        "sha256": "a86a2ca20ca0ad947b711135d43070d5871153de70eeb2eba72c74c736c0c91a",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v14.py"
+        ],
+        "sha256": "a945c3f4791db0a8d8bf80d3ef832bf71f0a7e320ebdf0b0c65e882e229daf90",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v1.py"
+        ],
+        "sha256": "a98e7064b554081faa8537d55f0c3301585aece1647fa9e14d76b1f605384f2d",
+        "shared_functions": 591,
+        "shared_paragraphs": 160,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v83.py"
+        ],
+        "sha256": "ab0614a12ebf83b0d9d8e5a787248623e9890369ab667f2f7142ba8988f5fc76",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v53.py"
+        ],
+        "sha256": "ac6cb2904cdea91d3e8dc5bd38b864f0e75e38c1462dea81922e27b1a3a2f51b",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v38.py"
+        ],
+        "sha256": "add1b2d7d7e90b5048821443d629613a93220404cd8fb7691c26e33078ba6aa1",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v43.py"
+        ],
+        "sha256": "ae1b642cab50d6e7dc8ce8bf603696500366f724c9af58d39778fc14cbf3a537",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v28.py"
+        ],
+        "sha256": "b03b15df23dcaf8c92e04e7e53c177b5dbe4fe76041a9893a2dadecfa182c06c",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v5.py"
+        ],
+        "sha256": "b0ec388ab84ecdeeb64386d80e57acf8da4c7717783bd5697dc2c95c91615b5d",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v48.py"
+        ],
+        "sha256": "b15e15937a5d6d3e62be1c6d6b283745cb9dc84a1a9922485e65cda5a60a5f86",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v14.py"
+        ],
+        "sha256": "b20147dc48a6cab276de201d58d1d5517a5aaf4833c4ea1ded07a233bda79994",
+        "shared_functions": 585,
+        "shared_paragraphs": 159,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "submitted/hot2-M0v21"
+        ],
+        "sha256": "b5690509a773f8343c9b674c21a7a0ee5d81a9efaee50c0e7d11b03bd16e7907",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_1/agent_v7.py"
+        ],
+        "sha256": "b5dd9cf4947c693a6ca3eab84d5d70c97e70c4f600cba68c0bd92e1c5cc8c857",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v5.py"
+        ],
+        "sha256": "b5fd377ce3738ced0cd0b88e815105da956e34260809a7709f48b617fdde36a3",
+        "shared_functions": 585,
+        "shared_paragraphs": 159,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v74.py"
+        ],
+        "sha256": "b7be3539e1f5576641a3d473a54a98e7fe2a4baf12db9278adafd86464d14aaa",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "submitted/hot2-M0v19"
+        ],
+        "sha256": "b84e1d7dc3e2613e4ce1ea392cf147c0aa4d0478d93f539e2178e80989419abc",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v26.py"
+        ],
+        "sha256": "b9f50cd9dbf6a634164a5414682345c803c15c3274589c7bbc4d83da29d90b54",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_3/analysis/v6-build/agent_v6c.py"
+        ],
+        "sha256": "bf0a0a36d5741aba7e834d365f21de2b1cf668a007c04d1b12d7c5d564d21476",
+        "shared_functions": 60,
+        "shared_paragraphs": 85,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v87.py"
+        ],
+        "sha256": "c0a0f8989db45b16b2c41e10cc4dc7a1fb60cabb9ba41bc1a2ba1bd4e442b927",
+        "shared_functions": 356,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v25.py"
+        ],
+        "sha256": "c1693f960539b459718090a135a494fda1568e1ffb1ac4e6342e40efef2fc35b",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "xfamily/X2/agent_v0.py"
+        ],
+        "sha256": "c2301f05dda78f1096c704a608cea252dd7f41044ef24bcd163c99dba97b6159",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "implementations/mixed_adaptive/agent.py",
+          "miners/03_mixed_adaptive/agent.py"
+        ],
+        "sha256": "c2e0181ee9845ab43d6e30beb7f52718a68c85207fdb140c4ca0caa386f3f8ea",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v73.py"
+        ],
+        "sha256": "c3150ebca8588443457e72722fc274bad439e63d55eca21d4dbae17870157954",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v44.py"
+        ],
+        "sha256": "c5fa490a9e9e6ca5d97a281d9ebed4276aa4baa517087b6c7613c6fdcf15958f",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v39.py"
+        ],
+        "sha256": "c686c0e284d5e6ec22e0ad8b3a20d17622787b5041439a7946d5f1609f5bf152",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v12.py"
+        ],
+        "sha256": "c6fb1f4a1736df9ee4b3a1426c406647f1aa4fbc087bdd6b945bf1de2fc57901",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_1/agent_v5.py"
+        ],
+        "sha256": "c8b2cf10e2ba93a748d2d09930d8ce3a3d9049c76e79596ee70a43a1c6614e0c",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent.py",
+          "forks/fork_2/dist/agent.py"
+        ],
+        "sha256": "ca8d95e8178c08c39e057c01d44acccc410915080775af89738874728076ea3d",
+        "shared_functions": 296,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v42.py"
+        ],
+        "sha256": "cb501173494ff4cd5293c4498b5718c61126d2fc5c97c58e353ad04683c5843d",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_3/agent_v4.py"
+        ],
+        "sha256": "cc58443e38c2aeb04ab8c16e40a24b23357275cd1d69e8f9c52a15b2d78debed",
+        "shared_functions": 60,
+        "shared_paragraphs": 85,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v30.py"
+        ],
+        "sha256": "ccd9a00fe7ea2f40557f5aa2bdc2ebd46c3d1acb72bb67883e3d4bd279bc6647",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v21.py"
+        ],
+        "sha256": "cce563984e24474ffb70432008d2a7559874547ede425a1512b1a1cd03d14a16",
+        "shared_functions": 480,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v29.py"
+        ],
+        "sha256": "d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v50.py"
+        ],
+        "sha256": "d08a301f81d3b2baf0de9ceb72dcec2aa9645e593fa029877416ab2298be16f2",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v3.py"
+        ],
+        "sha256": "d16586b82345581c5a0528edf6c5b6b66a826b17a47a9573ff429c5dbd2dc604",
+        "shared_functions": 587,
+        "shared_paragraphs": 159,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v22.py"
+        ],
+        "sha256": "d5d5f377e488e7ac6f6e35faee6253cbdd857dd743772a43fe99af989ba560f9",
+        "shared_functions": 568,
+        "shared_paragraphs": 155,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v39.py"
+        ],
+        "sha256": "d6fa00131a51d34df2c2044939f27a73804fcb65837bc6ab9c72d9aa8f8a4b87",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v55.py"
+        ],
+        "sha256": "d7c23cf16fd5ff97ecb533bf12570368a5957af6419ceaaf641367215a1c441f",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "submitted/hot3-X0v19 (mind)"
+        ],
+        "sha256": "d8087fdaff96f9fc23d2fde31adf13d05ca0db416edbb9fad4020d7383f3ccf7",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v4.py"
+        ],
+        "sha256": "d95a7a0ce80b4e543a2b50f53dc1bf74c6fce1fb172bb6fb17f2df73b50eee46",
+        "shared_functions": 585,
+        "shared_paragraphs": 159,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_1/control/agent.py"
+        ],
+        "sha256": "d987470bc3691a268a11897b1cf980e71d35b012490a1b2e051026c7bbf86cb4",
+        "shared_functions": 56,
+        "shared_paragraphs": 28,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v54.py"
+        ],
+        "sha256": "da9084a5f15107803eb33532a49a82473374249eee36d72f0fb6ac91161b1b99",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v24.py"
+        ],
+        "sha256": "dab53c82bb0bc1b85046f91be18ff0f5a9e5b06febfa16a4dc1c93d3f1bf823e",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v35.py"
+        ],
+        "sha256": "dc3bd9de80c134326b9a67884cf594a02950053ebaf14fcd6a77c41c6463df39",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "implementations/single_precision/agent.py"
+        ],
+        "sha256": "de88e9725542f347fedf94d067780f1167e8c859de4e76d45de05535ef527bdc",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v33.py"
+        ],
+        "sha256": "dfae9df35329a6f8933ba6f58ca770657239b3b94cbc7fd25f274435d73ca7a1",
+        "shared_functions": 479,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_3/agent_v5.py"
+        ],
+        "sha256": "e035879610416604dfb0538a5ee4e5998e8ce0aef539ddbe36a5284433f501f5",
+        "shared_functions": 60,
+        "shared_paragraphs": 85,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v1.py"
+        ],
+        "sha256": "e17087d9f872773a113ff46ec925a962b1a40cc89c88e861b2bf11406c2f3fe0",
+        "shared_functions": 493,
+        "shared_paragraphs": 159,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v3.py"
+        ],
+        "sha256": "e1879c8584caa3252d60d4ad1203a82032ed2cb5ecdbadc7970f52684ea45972",
+        "shared_functions": 483,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v13.py"
+        ],
+        "sha256": "e40decee0d44fadcb00ab5f0950e017828760bdecbab67c815e601f4037a2975",
+        "shared_functions": 585,
+        "shared_paragraphs": 159,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v75.py"
+        ],
+        "sha256": "e4ecf358e4eaa5e694a5e122602ff5bbb29f65395786af097a949600f47e5bd4",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v2.py"
+        ],
+        "sha256": "e6d9c0c120d4b2e4b70cab4fc022b60c23917171bee55a9099836cec4b7500c0",
+        "shared_functions": 590,
+        "shared_paragraphs": 159,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v93.py"
+        ],
+        "sha256": "e8c0894680d649aa424eebbe171a8e832c500e3499890788caaf020ae27bf314",
+        "shared_functions": 329,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v67.py"
+        ],
+        "sha256": "ea18f9d8d4d3cda3421e09a39f9c1f54308e2c4600edec5c0efed0463be3577b",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_3/candidates/v8-recovery/agent.py"
+        ],
+        "sha256": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+        "shared_functions": 58,
+        "shared_paragraphs": 85,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v0.py"
+        ],
+        "sha256": "ef21166ac98cdd9c8e69317156940a14f0170ae1789848bb7cdfb3f1b8fafa49",
+        "shared_functions": 494,
+        "shared_paragraphs": 160,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v79.py"
+        ],
+        "sha256": "efa71a6e4a74f024d9eed983ea480ab9bba27464f82102ea9ae2f5d6236cc825",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v57.py"
+        ],
+        "sha256": "efaf2523ffd99d63e86d7e71bd57e3efb8b9fb082bc657623e77ee98bcee78dd",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "xfamily/X2/agent_v1.py"
+        ],
+        "sha256": "f28fbf1b5a0d9583a2878fa52254a68fc9365b385efc710888210d3eb9bdc997",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v63.py"
+        ],
+        "sha256": "f3777f6439fe4204138d4d187952df7a705c5b8097af126c6f19ebc26280a047",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v68.py"
+        ],
+        "sha256": "f76f342ab42dff36c2517c9a7cee2a2fe1d59eba86450628776daaeb138e5a83",
+        "shared_functions": 357,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_1/agent_v1.py"
+        ],
+        "sha256": "f8247ff8156675f6fa9bd9faa2b61be03c9e216f86dc0481acdccf26ba497932",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_2/agent_v98.py"
+        ],
+        "sha256": "f96155de47f93d79647521846282b5f08667304ac503afa325f0743f35e1e4fa",
+        "shared_functions": 296,
+        "shared_paragraphs": 153,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "implementations/multi_optimizer/agent.py",
+          "miners/02_multi_optimizer/agent.py"
+        ],
+        "sha256": "fcd81127ba96e72e13a8f2e46c50d02fb285841bcaa0a9183891dd44c641d2ee",
+        "shared_functions": 0,
+        "shared_paragraphs": 0,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      },
+      {
+        "files": [
+          "forks/fork_5/agent_v17.py"
+        ],
+        "sha256": "ff38db878c13901dacbebf9e331b0a41c18db37cb1a0540673a670ece3dc7456",
+        "shared_functions": 482,
+        "shared_paragraphs": 158,
+        "beyond_reference_functions": {},
+        "beyond_reference_paragraphs": []
+      }
+    ]
+  },
+  "static_checks_pass": true
+}
