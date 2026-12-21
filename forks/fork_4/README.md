@@ -1247,3 +1247,9 @@ The next local build will preserve an existing pause on the same offer through a
 [Build and limitations](analysis/v85-build/README.md) · [Replay](analysis/v85-build/replay.md) · [Independent checks](analysis/v85-build/challenge.md) · [List audit](analysis/v85-build/out/step-alias.csv) · [Manifest](analysis/v85-build/out/verified.json)
 
 A previously verified pause survives a neutral follow-up on the same offer. In 432 fresh scripted visits the agent prevented 112 wrong orders and retained all 168 supported purchases. The 152 remaining wrong orders involve unrecognized listing formats or replies. Both local gates passed. No live evaluation or submission took place.
+
+## December 21 · v86 decision after the v85 freeze
+
+[Decision and rollback](update-plan-agent-v86-2026-12-21.md) · [Independent review](analysis/v86-plan/README.md) · [Coverage](analysis/v86-plan/out/coverage.csv) · [State and function map](analysis/v86-plan/out/function-paths.csv) · [Case comparisons](analysis/v86-plan/out/visits.csv) · [Reproduction](analysis/v86-plan/replay.md) · [Verification](analysis/v86-plan/verify.md) · [Manifest](analysis/v86-plan/out/verified.json)
+
+The next local build will narrow the final approval check when a shopper reports someone else's command. In 126 new scripted visits the trial stopped 54 wrong orders, preserved 36 supported purchases and left 15 wrong orders. Mixed messages, repeated payment requests, missed purchases and the cost of exiting without approval remain open. The selected trial changes one method. The frozen version remains v85.

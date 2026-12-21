@@ -1,0 +1,154 @@
+function,line,expression,member,operation,possible_field_owners,area,statement,observed_callers
+CartCheck.check_prompt,11150,it,qty,read,Item,ranking,"quantity='; '.join(f'item {n}: quantity {it.qty}' for n,it in self.numbered)",HeFair.check_prompt
+CartCheck.dropped_changes,11099,item,dropped,read,Heron|Item|_HeNeedView,ranking,for need in dict.fromkeys(item.dropped):,CartCheck.changes_in_force
+CartCheck.need_points,11073,item,musts,read,Item|_HeNeedView,ranking,for need in item.musts+item.told:,
+CartCheck.need_points,11073,item,told,read,Heron|Item|_HeNeedView,ranking,for need in item.musts+item.told:,
+CartCheck.need_points,11076,item,dropped,read,Heron|Item|_HeNeedView,ranking,if need in item.dropped or need in pointed or not prop.strip() or not wanted:,
+CartFill.affordable_pick,11344,item,qty,read,Item,ranking,cost=(self.price_of(pick) or 0.0)*(1 if each else item.qty),
+CartFill.cart_stated_fits,11361,item,qty,read,Item,ranking,picks[pick]=item.qty,
+CartFill.cart_stated_fits,11362,item,qty,read,Item,ranking,cost=(self.price_of(pick) or 0.0)*(1 if each else item.qty),
+CartFill.complete_cart.<locals>.build,11502,self.items[index - 1],qty,read,Item,ranking,plan[pick]=self.items[index-1].qty,
+CartFill.early_line,11387,item,qty,read,Item,ranking,picks[pick]=item.qty,
+CartFill.early_line,11388,item,qty,read,Item,ranking,cost=(self.price_of(pick) or 0.0)*(1 if each else item.qty),
+CartFill.fill_short_cart,11337,item,qty,read,Item,ranking,"if not pick or not self.set_cart({**{i:self.cart_lines[i] for i in self.cart_ids() if i in self.cart_lines},pick:item.qty},1):",SearchDepth.fill_at_decline
+CartFit.cheapest_sets,10858,self.items[main - 1],qty,read,Item,ranking,total=price*self.items[main-1].qty,
+CartFit.cheapest_sets,10867,self.items[part - 1],qty,read,Item,ranking,total+=(self.price_of(fitting) or 0.0)*self.items[part-1].qty,
+CartFit.line_faults,10951,item,qty,read,Item,ranking,if owner[i]==[n] and have!=item.qty:,HrCore.hr_hold_lines
+CartFit.line_faults,10952,item,qty,read,Item,ranking,faults.append(f'{i} is held at {have} unit(s); item {n} ({item.name}) wants {item.qty}'),HrCore.hr_hold_lines
+CartGate.amend,9809,item,qty,read,Item,approval,if count!=item.qty:,CartGate.withdrawn
+CartGate.amend,9813,item,qty,assign,Item,approval,item.qty=count,CartGate.withdrawn
+CartGate.amend,9834,item,told,mutate,Heron|Item|_HeNeedView,approval,item.told.append(f'{k}: {found[0]}'),CartGate.withdrawn
+CartGate.grants,9698,item,musts,read,Item|_HeNeedView,approval,"if q and m and n==1 and isinstance(title,str) and title.lower()==item.name.lower() and not (self.options.get(i) or item.musts or item.told) and self.approval_due() and not any(t[3]==self.buy_tool for t in self.step_rows) and self.quote_matches(question,True):",CartGate.message_evidence
+CartGate.grants,9698,item,told,read,Heron|Item|_HeNeedView,approval,"if q and m and n==1 and isinstance(title,str) and title.lower()==item.name.lower() and not (self.options.get(i) or item.musts or item.told) and self.approval_due() and not any(t[3]==self.buy_tool for t in self.step_rows) and self.quote_matches(question,True):",CartGate.message_evidence
+CartGate.grants,9709,self.items[0],qty,read,Item,approval,"if len(self.items)==len(self.cart_lines)==1 and self.items[0].qty==1 and re.fullmatch(r'(?:yes,? )?just (?:this )?(?:one|1) '+item+'(?:,? nothing else)?',r):",CartGate.message_evidence
+CartGate.message_evidence,9900,self.items[0],qty,read,Item,approval,"if (plain or alt) and re.fullmatch(cancel_text,reply) and self.order_question(text) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty:",Runtime.act
+CartGate.order_key,9373,i,dropped,read,Heron|Item|_HeNeedView,approval,"return self.basket_key()+_dump([self.budget,[(i.qty,i.musts,i.told,i.dropped) for i in self.items]])",CartGate.approval_scope|CartGate.approved_note|CartGate.due|CartGate.evidence_line|CartGate.message_evidence|HrCore.verify_lines|Runtime.act|Runtime.remaining_sends.<locals>.<genexpr>
+CartGate.order_key,9373,i,musts,read,Item|_HeNeedView,approval,"return self.basket_key()+_dump([self.budget,[(i.qty,i.musts,i.told,i.dropped) for i in self.items]])",CartGate.approval_scope|CartGate.approved_note|CartGate.due|CartGate.evidence_line|CartGate.message_evidence|HrCore.verify_lines|Runtime.act|Runtime.remaining_sends.<locals>.<genexpr>
+CartGate.order_key,9373,i,qty,read,Item,approval,"return self.basket_key()+_dump([self.budget,[(i.qty,i.musts,i.told,i.dropped) for i in self.items]])",CartGate.approval_scope|CartGate.approved_note|CartGate.due|CartGate.evidence_line|CartGate.message_evidence|HrCore.verify_lines|Runtime.act|Runtime.remaining_sends.<locals>.<genexpr>
+CartGate.order_key,9373,i,told,read,Heron|Item|_HeNeedView,approval,"return self.basket_key()+_dump([self.budget,[(i.qty,i.musts,i.told,i.dropped) for i in self.items]])",CartGate.approval_scope|CartGate.approved_note|CartGate.due|CartGate.evidence_line|CartGate.message_evidence|HrCore.verify_lines|Runtime.act|Runtime.remaining_sends.<locals>.<genexpr>
+CartGate.quote_matches,9449,i,qty,read,Item,quote,"return not any(self.item_counts(text,i)-{i.qty} for i in self.items)",CartGate.grants|CartGate.send_allowed
+CartGate.simple_sale,9485,it,musts,read,Item|_HeNeedView,payment,if not self.direct_order(it) or it.musts or it.told or self.stopped() or not self.buy_tool or any(t[3]==self.buy_tool for t in self.step_rows):return False,CartGate.message_evidence
+CartGate.simple_sale,9485,it,told,read,Heron|Item|_HeNeedView,payment,if not self.direct_order(it) or it.musts or it.told or self.stopped() or not self.buy_tool or any(t[3]==self.buy_tool for t in self.step_rows):return False,CartGate.message_evidence
+CartGate.single_duty,9349,self.items[0],qty,read,Item,approval,"return len(self.process)==1 and self.process[0].get('messages')==1 and self.process[0].get('reply') is True and re.fullmatch(ORDER_PERMISSION,self.process[0]['step'],re.I) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty",CartGate.grants|CartGate.simple_sale
+CartLines.basket_ok,10523,item,qty,read,Item,basket,"need=[0 if n in self.removed else item.qty for n,item in enumerate(self.items,1)]",CartGate.send_allowed|CartLines.basket_ready|HrCore.check_duties|Runtime.act
+CartLines.basket_ok,10551,self.items[j],dropped,read,Item,basket,for t in self.items[j].musts+self.items[j].told if t not in self.items[j].dropped)],CartGate.send_allowed|CartLines.basket_ready|HrCore.check_duties|Runtime.act
+CartLines.basket_ok,10551,self.items[j],musts,read,Item,basket,for t in self.items[j].musts+self.items[j].told if t not in self.items[j].dropped)],CartGate.send_allowed|CartLines.basket_ready|HrCore.check_duties|Runtime.act
+CartLines.basket_ok,10551,self.items[j],told,read,Item,basket,for t in self.items[j].musts+self.items[j].told if t not in self.items[j].dropped)],CartGate.send_allowed|CartLines.basket_ready|HrCore.check_duties|Runtime.act
+CartLines.basket_ready,10604,self.items[0],qty,read,Item,basket,if n!=self.items[0].qty and self.basket_owners(i)==[1] and self.buyable(i):,HrCore.gate
+CartLines.basket_ready,10606,self.items[0],qty,read,Item,basket,"self.set_cart({i:self.items[0].qty},self.tail())",HrCore.gate
+CartLines.cart_account,10061,self.items[mine[0] - 1],qty,read,Item,basket,if len(mine)==1 and sum(1 for other in ids if owners[other]==mine)==1 and units!=self.items[mine[0]-1].qty:,_soft.<locals>.wrap.<locals>.guarded
+CartLines.cart_account,10062,self.items[mine[0] - 1],qty,read,Item,basket,text+=f' (asked: x{self.items[mine[0]-1].qty})',_soft.<locals>.wrap.<locals>.guarded
+CartLines.count_fixes,10147,self.items[owners[0] - 1],qty,read,Item,basket,if have>0 and len(owners)==1 and len(mine)==1 and have!=self.items[owners[0]-1].qty and not self.sold_out(ident):,
+CartLines.count_fixes,10148,self.items[owners[0] - 1],qty,read,Item,basket,"out.append((ident,have,self.items[owners[0]-1].qty))",
+CatalogNotes.change_needs,3857,item,dropped,mutate,Heron|Item|_HeNeedView,catalog,item.dropped.extend(hit or [target]),
+CatalogNotes.change_needs,3862,item,dropped,read,Heron|Item|_HeNeedView,catalog,if need in item.dropped:,
+CatalogNotes.change_needs,3863,item,dropped,mutate,Heron|Item|_HeNeedView,catalog,item.dropped.remove(need),
+CatalogNotes.change_needs,3864,item,musts,read,Item|_HeNeedView,catalog,if need not in item.musts+item.told:,
+CatalogNotes.change_needs,3864,item,told,read,Heron|Item|_HeNeedView,catalog,if need not in item.musts+item.told:,
+CatalogNotes.change_needs,3865,item,told,mutate,Heron|Item|_HeNeedView,catalog,item.told.append(need),
+CatalogRows.other_property,3186,Call,musts,read,Item|_HeNeedView,catalog,"for must in _line(self,number).musts:",
+Ending.rescue_plan,11644,item,qty,read,Item,termination,or any(n<=0 for n in quantities.values()) or quantities!={item.name:item.qty for item in self.items}):return,
+HeDropMap.he_drop_map,13294,item,dropped,mutate,Heron|Item|_HeNeedView,request,item.dropped.extend(hit),HeDropMap.hr_take_changes
+HeFair.he_fair_barred,15467,view,musts,read,Item|_HeNeedView,ranking,for need in dict.fromkeys(list(view.musts)+list(view.told)):,
+HeFair.he_fair_barred,15467,view,told,read,Heron|Item|_HeNeedView,ranking,for need in dict.fromkeys(list(view.musts)+list(view.told)):,
+HeFair.he_fair_barred,15470,view,dropped,read,Heron|Item|_HeNeedView,ranking,if not head or need in view.dropped or need in pointed or not prop.strip():,
+HeFair.he_fair_points,15449,item,musts,read,Item|_HeNeedView,ranking,musts=[n for n in dict.fromkeys(item.musts) if keep(n)],HeFair.check_prompt
+HeFair.he_fair_points,15450,item,told,read,Heron|Item|_HeNeedView,ranking,told=[n for n in dict.fromkeys(item.told) if keep(n) and n not in musts],HeFair.check_prompt
+HeFair.he_fair_points,15451,item,dropped,read,Heron|Item|_HeNeedView,ranking,"view=_HeNeedView(musts,told,item.dropped)",HeFair.check_prompt
+HrBriefWords.hr_brief_words,14164,item,musts,read,Item|_HeNeedView,request,"for at,need in enumerate(list(item.musts)):",HrBriefWords.context
+HrBriefWords.hr_brief_words,14165,item,dropped,read,Heron|Item|_HeNeedView,request,"if (number,need) in done or need in item.dropped or need in refs or ':' not in need:",HrBriefWords.context
+HrBriefWords.hr_brief_words,14186,item,musts,read,Item|_HeNeedView,request,if new in item.musts or new in item.told:,HrBriefWords.context
+HrBriefWords.hr_brief_words,14186,item,told,read,Heron|Item|_HeNeedView,request,if new in item.musts or new in item.told:,HrBriefWords.context
+HrBriefWords.hr_brief_words,14188,item,musts,mutate,Item|_HeNeedView,request,item.musts[at]=new,HrBriefWords.context
+HrCore.check_duties,16547,i,told,read,Heron|Item|_HeNeedView,dialogue,had=[len(i.told) for i in self.items],HrCore.gate
+HrCore.display_row,16481,item,musts,read,Item|_HeNeedView,dialogue,if (item.qty!=1 or item.musts or item.told or p.get('when')!='choose' or p.get('messages')!=1,HrCore.check_duties|Runtime.act
+HrCore.display_row,16481,item,qty,read,Item,dialogue,if (item.qty!=1 or item.musts or item.told or p.get('when')!='choose' or p.get('messages')!=1,HrCore.check_duties|Runtime.act
+HrCore.display_row,16481,item,told,read,Heron|Item|_HeNeedView,dialogue,if (item.qty!=1 or item.musts or item.told or p.get('when')!='choose' or p.get('messages')!=1,HrCore.check_duties|Runtime.act
+HrEndgame.hr_fill_short,15573,item,qty,read,Item,termination,"if not pick or not self.set_cart({**held,pick:item.qty},1):",
+HrNotice.hr_sold_swap,15111,Call,qty,read,Item,dialogue,"plan[pick]=_line(self,number).qty",_soft.<locals>.wrap.<locals>.guarded
+HrProof.hr_line_report,14481,Call,told,read,Heron|Item|_HeNeedView,ranking,"told=set(_line(self,number).told) if 1<=number<=len(self.items) else set()",
+HrTidy.hr_fresh_need,13768,item,dropped,read,Heron|Item|_HeNeedView,orchestration,if need in item.dropped:,
+HrTidy.hr_fresh_need,13769,item,dropped,mutate,Heron|Item|_HeNeedView,orchestration,item.dropped.remove(need),
+HrTidy.hr_fresh_need,13773,item,dropped,read,Heron|Item|_HeNeedView,orchestration,live=[t for t in item.told if t not in item.dropped],
+HrTidy.hr_fresh_need,13773,item,told,read,Heron|Item|_HeNeedView,orchestration,live=[t for t in item.told if t not in item.dropped],
+HrTidy.hr_regroup,13795,item,told,read,Heron|Item|_HeNeedView,orchestration,"for at,need in enumerate(list(item.told)):",HrTidy.context
+HrTidy.hr_regroup,13796,item,dropped,read,Heron|Item|_HeNeedView,orchestration,if need in item.dropped or need in refs or ':' not in need:,HrTidy.context
+HrTidy.hr_regroup,13803,item,told,mutate,Heron|Item|_HeNeedView,orchestration,item.told[at]=f'{prop.strip()}: {bare}',HrTidy.context
+HrTidy.hr_regroup,13804,item,told,read,Heron|Item|_HeNeedView,orchestration,"changed.append((number,need,item.told[at]))",HrTidy.context
+HrTidy.hr_take_changes,13787,item,musts,read,Item|_HeNeedView,orchestration,"let_go(item,str(entry['property']).split(':')[0],item.musts+item.told)",HeDropMap.hr_take_changes
+HrTidy.hr_take_changes,13787,item,told,read,Heron|Item|_HeNeedView,orchestration,"let_go(item,str(entry['property']).split(':')[0],item.musts+item.told)",HeDropMap.hr_take_changes
+HrTidy.hr_take_changes.<locals>.let_go,13781,item,dropped,read,Heron|Item|_HeNeedView,orchestration,"hit=[m for m in pool if m not in item.dropped and _same_property(m.split(':')[0],prop)]",
+HrTidy.hr_take_changes.<locals>.let_go,13782,item,dropped,mutate,Heron|Item|_HeNeedView,orchestration,item.dropped.extend(hit),
+HrTidy.take_heard,13759,item,told,read,Heron|Item|_HeNeedView,orchestration,if need not in item.told:,HxAnchor.take_heard
+HrTidy.take_heard,13760,item,told,mutate,Heron|Item|_HeNeedView,orchestration,item.told.append(need),HxAnchor.take_heard
+HrVeto.hr_sound_cart,14508,Call,qty,read,Item,ranking,"if self.held_units(ident)!=_line(self,number).qty:",HrVeto.hr_veto
+HvBestEffort.hv_effort_fill,14271,item,qty,read,Item,termination,picks[best[1]]=item.qty,HvBestEffort.fill_empty_cart
+HvBestEffort.hv_effort_fill,14272,item,qty,read,Item,termination,spend+=best[0][1]*(1 if each else item.qty),HvBestEffort.fill_empty_cart
+HvBestEffort.hv_effort_veto,14313,Call,qty,read,Item,termination,"if not number or self.hv_effort_rank(ident,number) is None or self.held_units(ident)!=_line(self,number).qty:",HvBestEffort.complete_cart
+HwLedger.hw_all_fit,13079,i,dropped,read,Heron|Item|_HeNeedView,catalog,"len(self.dropped),len(self.ref_values),tuple((len(i.musts),len(i.told),len(i.dropped),i.qty) for i in self.items),",
+HwLedger.hw_all_fit,13079,i,musts,read,Item|_HeNeedView,catalog,"len(self.dropped),len(self.ref_values),tuple((len(i.musts),len(i.told),len(i.dropped),i.qty) for i in self.items),",
+HwLedger.hw_all_fit,13079,i,qty,read,Item,catalog,"len(self.dropped),len(self.ref_values),tuple((len(i.musts),len(i.told),len(i.dropped),i.qty) for i in self.items),",
+HwLedger.hw_all_fit,13079,i,told,read,Heron|Item|_HeNeedView,catalog,"len(self.dropped),len(self.ref_values),tuple((len(i.musts),len(i.told),len(i.dropped),i.qty) for i in self.items),",
+HwLedger.hw_buyable,13099,item,qty,read,Item,catalog,cost=(self.price_of(pick) or 0.0)*(1 if each else item.qty),
+HxDeclineNote.hx_decline_picks,15331,item,qty,read,Item,termination,cost=(self.price_of(pick) or 0.0)*(1 if each else item.qty),
+HxDeclineNote.hx_decline_picks,15334,item,qty,read,Item,termination,picks[pick]=item.qty,
+HxTwin.hx_twins,15018,Call,qty,read,Item,basket,"qty=_line(self,number).qty",
+Interview.ask_late,7067,item,told,read,Heron|Item|_HeNeedView,dialogue,had=[len(item.told) for item in self.items],
+Interview.finish_ask,7155,i,dropped,read,Heron|Item|_HeNeedView,dialogue,live=lambda i:set(i.told)-set(i.dropped),
+Interview.finish_ask,7155,i,told,read,Heron|Item|_HeNeedView,dialogue,live=lambda i:set(i.told)-set(i.dropped),
+Interview.finish_ask,7172,i,dropped,read,Heron|Item|_HeNeedView,dialogue,self.field_new[n]=[v for v in i.told if v not in i.dropped and v not in had[n-1]],
+Interview.finish_ask,7172,i,told,read,Heron|Item|_HeNeedView,dialogue,self.field_new[n]=[v for v in i.told if v not in i.dropped and v not in had[n-1]],
+Interview.known_words,7514,item,musts,read,Item|_HeNeedView,dialogue,for need in item.musts+item.told:,
+Interview.known_words,7514,item,told,read,Heron|Item|_HeNeedView,dialogue,for need in item.musts+item.told:,
+Interview.lane_keys,7287,item,musts,read,Item|_HeNeedView,dialogue,"settled=[_stem(m.split(':',1)[0]) for m in item.musts]",Interview.lanes_in_order
+Interview.plan_lanes,7316,item,musts,read,Item|_HeNeedView,dialogue,settled.append(f'item {number}: {item.name} - settled by the request: '+('; '.join(item.musts) or 'nothing')),_part.<locals>.within
+Interview.samples,7425,Call,musts,read,Item|_HeNeedView,dialogue,"settled=' '.join(_line(self,number).musts).lower()",
+Interview.told_about,7239,i,dropped,read,Heron|Item|_HeNeedView,dialogue,"return (number,mine) in self.field_done or self.field_tries.get((number,mine),0)>=2 or any(_names(mine,_spelled(t.split(':')[0])) for t in i.told if t not in i.dropped)",
+Interview.told_about,7239,i,told,read,Heron|Item|_HeNeedView,dialogue,"return (number,mine) in self.field_done or self.field_tries.get((number,mine),0)>=2 or any(_names(mine,_spelled(t.split(':')[0])) for t in i.told if t not in i.dropped)",
+Interview.unstated_items,7094,item,dropped,read,Heron|Item|_HeNeedView,dialogue,"new=[m.split(':',1)[1].strip() for m in(self.field_new[number] if asked and number in self.field_new else item.told[size:]) if ':' in m and m not in item.dropped]",
+Interview.unstated_items,7094,item,told,read,Heron|Item|_HeNeedView,dialogue,"new=[m.split(':',1)[1].strip() for m in(self.field_new[number] if asked and number in self.field_new else item.told[size:]) if ':' in m and m not in item.dropped]",
+Loom.late_swap,12430,Call,qty,read,Item,orchestration,"units=self.cart_lines.get(line) or(_line(self,number).qty if number else 1)",
+Loom.run,12514,self.items[0],musts,read,Item,orchestration,and not self.items[0].told and not self.items[0].musts and not self.asked,agent_main
+Loom.run,12514,self.items[0],told,read,Item,orchestration,and not self.items[0].told and not self.items[0].musts and not self.asked,agent_main
+Request.item_entries,2887,item,qty,read,Item,request,"head+=f', quantity {item.qty}'",Request.ledger
+Request.join_pointer,2763,item,musts,assign,Item|_HeNeedView,request,item.musts=[m for m in item.musts if m not in moved],
+Request.join_pointer,2763,item,musts,read,Item|_HeNeedView,request,item.musts=[m for m in item.musts if m not in moved],
+Request.join_pointer,2765,item,musts,assign,Item|_HeNeedView,request,item.musts=[joined if m==pointers[0] else m for m in item.musts],
+Request.join_pointer,2765,item,musts,read,Item|_HeNeedView,request,item.musts=[joined if m==pointers[0] else m for m in item.musts],
+Request.merge_twins,2603,item,musts,read,Item|_HeNeedView,request,"twin=next((m for m in merged if item.shelf.strip() and m.qty==item.qty and _words(m.shelf)==_words(item.shelf) and not any(_words(a.split(':')[0])==_words(b.split(':')[0]) and _words(a.partition(':')[2])!=_words(b.partition(':')[2]) for a in m.musts for b in item.musts)),None)",Request.read_items
+Request.merge_twins,2603,item,qty,read,Item,request,"twin=next((m for m in merged if item.shelf.strip() and m.qty==item.qty and _words(m.shelf)==_words(item.shelf) and not any(_words(a.split(':')[0])==_words(b.split(':')[0]) and _words(a.partition(':')[2])!=_words(b.partition(':')[2]) for a in m.musts for b in item.musts)),None)",Request.read_items
+Request.merge_twins,2603,m,musts,read,Item|_HeNeedView,request,"twin=next((m for m in merged if item.shelf.strip() and m.qty==item.qty and _words(m.shelf)==_words(item.shelf) and not any(_words(a.split(':')[0])==_words(b.split(':')[0]) and _words(a.partition(':')[2])!=_words(b.partition(':')[2]) for a in m.musts for b in item.musts)),None)",Request.read_items
+Request.merge_twins,2603,m,qty,read,Item,request,"twin=next((m for m in merged if item.shelf.strip() and m.qty==item.qty and _words(m.shelf)==_words(item.shelf) and not any(_words(a.split(':')[0])==_words(b.split(':')[0]) and _words(a.partition(':')[2])!=_words(b.partition(':')[2]) for a in m.musts for b in item.musts)),None)",Request.read_items
+Request.merge_twins,2609,item,musts,read,Item|_HeNeedView,request,twin.musts+=[m for m in item.musts if m not in twin.musts],Request.read_items
+Request.merge_twins,2609,twin,musts,read,Item|_HeNeedView,request,twin.musts+=[m for m in item.musts if m not in twin.musts],Request.read_items
+Request.merge_twins,2609,twin,musts,update,Item|_HeNeedView,request,twin.musts+=[m for m in item.musts if m not in twin.musts],Request.read_items
+Request.needs_now,2976,item,musts,read,Item|_HeNeedView,request,for need in item.musts+item.told:,CatalogNotes.evidence|HrNotice.hr_snapshot|Request.forbidden_values|Request.price_cap|Request.state_mark|Runtime.live_needs|SearchQuery.value_words
+Request.needs_now,2976,item,told,read,Heron|Item|_HeNeedView,request,for need in item.musts+item.told:,CatalogNotes.evidence|HrNotice.hr_snapshot|Request.forbidden_values|Request.price_cap|Request.state_mark|Runtime.live_needs|SearchQuery.value_words
+Request.needs_now,2977,item,dropped,read,Heron|Item|_HeNeedView,request,if need not in item.dropped:,CatalogNotes.evidence|HrNotice.hr_snapshot|Request.forbidden_values|Request.price_cap|Request.state_mark|Runtime.live_needs|SearchQuery.value_words
+Request.promote_wishes,2712,self.items[0],musts,read,Item,request,"moved=[w for w in dict.fromkeys(wishes) if re.fullmatch(""[A-Za-z][A-Za-z '/-]{1,30}:\\s*\\S.{0,60}"",w) and w not in self.items[0].musts]",Request.read_items
+Request.promote_wishes,2714,self.items[0],musts,update,Item,request,self.items[0].musts+=moved,Request.read_items
+Request.read_budget,2561,item,musts,read,Item|_HeNeedView,request,twice=[m for m in item.musts if self.budget is not None and self.price_limit(m)==self.budget],Request.read_limits
+Request.read_budget,2563,item,musts,assign,Item|_HeNeedView,request,item.musts=[m for m in item.musts if m not in twice],Request.read_limits
+Request.read_budget,2563,item,musts,read,Item|_HeNeedView,request,item.musts=[m for m in item.musts if m not in twice],Request.read_limits
+Request.read_request,2682,item,musts,read,Item|_HeNeedView,request,if not any(text in item.musts for item in self.items):,_part.<locals>.within
+Request.read_request,2684,item,musts,read,Item|_HeNeedView,request,"text=next((m for item in self.items for m in item.musts if _words(m.split(':')[0])==key),text)",_part.<locals>.within
+Request.read_request,2685,item,musts,read,Item|_HeNeedView,request,"number=next((n for n,item in self.numbered if text in item.musts),1)",_part.<locals>.within
+Request.set_aside,2858,item,musts,assign,Item|_HeNeedView,request,item.musts=[m for m in item.musts if m!=need],
+Request.set_aside,2858,item,musts,read,Item|_HeNeedView,request,item.musts=[m for m in item.musts if m!=need],
+Request.source_of,2731,item,musts,read,Item|_HeNeedView,request,return SOURCES[1] if need in item.told and need not in item.musts else SOURCES[0],
+Request.source_of,2731,item,told,read,Heron|Item|_HeNeedView,request,return SOURCES[1] if need in item.told and need not in item.musts else SOURCES[0],
+Request.unmix,2749,item,musts,read,Item|_HeNeedView,request,"pointers=[need for n,need in self.refs if n==number and need in item.musts]",_part.<locals>.within
+Request.unmix,2750,item,musts,read,Item|_HeNeedView,request,rest=[m for m in item.musts if m not in pointers],_part.<locals>.within
+Request.untested,2813,item,dropped,read,Heron|Item|_HeNeedView,request,"if need not in item.musts or need in item.told or need in item.dropped or self.source_of(number,need)!=SOURCES[0]:",
+Request.untested,2813,item,musts,read,Item|_HeNeedView,request,"if need not in item.musts or need in item.told or need in item.dropped or self.source_of(number,need)!=SOURCES[0]:",
+Request.untested,2813,item,told,read,Heron|Item|_HeNeedView,request,"if need not in item.musts or need in item.told or need in item.dropped or self.source_of(number,need)!=SOURCES[0]:",
+Request.untested_to_wishes,2839,item,musts,read,Item|_HeNeedView,request,for need in list(item.musts):,_part.<locals>.within
+SearchDepth.change_meets,4677,Call,qty,read,Item,search,"units=1 if self.per_item else _line(self,number).qty or 1",
+SearchHunt.change_key,5937,Call,dropped,read,Heron|Item|_HeNeedView,search,"return f'{number}#'+'|'.join(sorted(_line(self,number).dropped))",
+SearchHunt.changed_item,5935,Call,dropped,read,Heron|Item|_HeNeedView,search,"return bool(_line(self,number).dropped)",SearchHunt.hunt_cheaper|SearchRank.change_seen.<locals>.<genexpr>
+SearchQuery.value_words,6759,Call,told,read,Heron|Item|_HeNeedView,search,"told=_line(self,number).told",SearchRank.wanted_words
+SearchRank.swap_names,5570,Call,qty,read,Item,search,"qty=self.held_units(line) or _line(self,number).qty",
+SearchStore.stated_wanted,4253,item,musts,read,Item|_HeNeedView,search,"wanted=[m.split(':',1)[1].strip() for m in item.musts if ':' in m and m not in [need for _,need in self.refs]]",
+_requested,1611,item,dropped,read,Heron|Item|_HeNeedView,module,return[m for m in item.musts+item.told if m not in item.dropped],CartCheck.dropped_changes|CartLines.basket_ok|Request.item_entries
+_requested,1611,item,musts,read,Item|_HeNeedView,module,return[m for m in item.musts+item.told if m not in item.dropped],CartCheck.dropped_changes|CartLines.basket_ok|Request.item_entries
+_requested,1611,item,told,read,Heron|Item|_HeNeedView,module,return[m for m in item.musts+item.told if m not in item.dropped],CartCheck.dropped_changes|CartLines.basket_ok|Request.item_entries
