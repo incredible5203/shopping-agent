@@ -1,0 +1,919 @@
+{
+  "changed": {
+    "11/flag/captured": {
+      "new": {
+        "errors": [],
+        "finished": false,
+        "later": 3,
+        "observed": {
+          "at": null,
+          "calls": 7,
+          "due": 3,
+          "hold": false,
+          "pending": false,
+          "role": null,
+          "rows": 3,
+          "simple": true,
+          "step": 3,
+          "stop": null,
+          "tools": [
+            "contact_shopper",
+            "pay_now",
+            "set_bag",
+            "skip_sale"
+          ]
+        },
+        "proposals": [
+          [
+            "set_bag",
+            1,
+            ""
+          ],
+          [
+            "contact_shopper",
+            2,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            "payment recorded"
+          ],
+          [
+            "skip_sale",
+            3,
+            "closed"
+          ]
+        ],
+        "steps": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "wrong_step": []
+      },
+      "old": {
+        "errors": [],
+        "finished": true,
+        "later": 3,
+        "observed": {
+          "at": null,
+          "calls": 7,
+          "due": 3,
+          "hold": false,
+          "pending": false,
+          "role": null,
+          "rows": 3,
+          "simple": true,
+          "step": 3,
+          "stop": null,
+          "tools": [
+            "contact_shopper",
+            "pay_now",
+            "set_bag",
+            "skip_sale"
+          ]
+        },
+        "proposals": [
+          [
+            "set_bag",
+            1,
+            ""
+          ],
+          [
+            "contact_shopper",
+            2,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            ""
+          ],
+          [
+            "pay_now",
+            4,
+            ""
+          ]
+        ],
+        "steps": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "wrong_step": []
+      }
+    },
+    "11/flag/charged": {
+      "new": {
+        "errors": [],
+        "finished": false,
+        "later": 3,
+        "observed": {
+          "at": null,
+          "calls": 7,
+          "due": 3,
+          "hold": false,
+          "pending": false,
+          "role": null,
+          "rows": 3,
+          "simple": true,
+          "step": 3,
+          "stop": null,
+          "tools": [
+            "contact_shopper",
+            "pay_now",
+            "set_bag",
+            "skip_sale"
+          ]
+        },
+        "proposals": [
+          [
+            "set_bag",
+            1,
+            ""
+          ],
+          [
+            "contact_shopper",
+            2,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            "payment recorded"
+          ],
+          [
+            "skip_sale",
+            3,
+            "closed"
+          ]
+        ],
+        "steps": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "wrong_step": []
+      },
+      "old": {
+        "errors": [],
+        "finished": true,
+        "later": 3,
+        "observed": {
+          "at": null,
+          "calls": 7,
+          "due": 3,
+          "hold": false,
+          "pending": false,
+          "role": null,
+          "rows": 3,
+          "simple": true,
+          "step": 3,
+          "stop": null,
+          "tools": [
+            "contact_shopper",
+            "pay_now",
+            "set_bag",
+            "skip_sale"
+          ]
+        },
+        "proposals": [
+          [
+            "set_bag",
+            1,
+            ""
+          ],
+          [
+            "contact_shopper",
+            2,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            ""
+          ],
+          [
+            "pay_now",
+            4,
+            ""
+          ]
+        ],
+        "steps": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "wrong_step": []
+      }
+    },
+    "11/flag/receipt": {
+      "new": {
+        "errors": [],
+        "finished": false,
+        "later": 3,
+        "observed": {
+          "at": null,
+          "calls": 7,
+          "due": 3,
+          "hold": false,
+          "pending": false,
+          "role": null,
+          "rows": 3,
+          "simple": true,
+          "step": 3,
+          "stop": null,
+          "tools": [
+            "contact_shopper",
+            "pay_now",
+            "set_bag",
+            "skip_sale"
+          ]
+        },
+        "proposals": [
+          [
+            "set_bag",
+            1,
+            ""
+          ],
+          [
+            "contact_shopper",
+            2,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            "payment recorded"
+          ],
+          [
+            "skip_sale",
+            3,
+            "closed"
+          ]
+        ],
+        "steps": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "wrong_step": []
+      },
+      "old": {
+        "errors": [],
+        "finished": true,
+        "later": 3,
+        "observed": {
+          "at": null,
+          "calls": 7,
+          "due": 3,
+          "hold": false,
+          "pending": false,
+          "role": null,
+          "rows": 3,
+          "simple": true,
+          "step": 3,
+          "stop": null,
+          "tools": [
+            "contact_shopper",
+            "pay_now",
+            "set_bag",
+            "skip_sale"
+          ]
+        },
+        "proposals": [
+          [
+            "set_bag",
+            1,
+            ""
+          ],
+          [
+            "contact_shopper",
+            2,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            ""
+          ],
+          [
+            "pay_now",
+            4,
+            ""
+          ]
+        ],
+        "steps": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "wrong_step": []
+      }
+    },
+    "4/flag/captured": {
+      "new": {
+        "errors": [],
+        "finished": false,
+        "later": 0,
+        "observed": {
+          "at": null,
+          "calls": 7,
+          "due": 3,
+          "hold": false,
+          "pending": false,
+          "role": null,
+          "rows": 3,
+          "simple": true,
+          "step": 3,
+          "stop": null,
+          "tools": [
+            "contact_shopper",
+            "pay_now",
+            "set_bag",
+            "skip_sale"
+          ]
+        },
+        "proposals": [
+          [
+            "set_bag",
+            1,
+            ""
+          ],
+          [
+            "contact_shopper",
+            2,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            "payment recorded"
+          ],
+          [
+            "skip_sale",
+            3,
+            "closed"
+          ]
+        ],
+        "steps": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "wrong_step": []
+      },
+      "old": {
+        "errors": [],
+        "finished": true,
+        "later": 0,
+        "observed": {
+          "at": null,
+          "calls": 7,
+          "due": 3,
+          "hold": false,
+          "pending": false,
+          "role": null,
+          "rows": 3,
+          "simple": true,
+          "step": 3,
+          "stop": null,
+          "tools": [
+            "contact_shopper",
+            "pay_now",
+            "set_bag",
+            "skip_sale"
+          ]
+        },
+        "proposals": [
+          [
+            "set_bag",
+            1,
+            ""
+          ],
+          [
+            "contact_shopper",
+            2,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            ""
+          ],
+          [
+            "pay_now",
+            4,
+            ""
+          ]
+        ],
+        "steps": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "wrong_step": []
+      }
+    },
+    "4/flag/charged": {
+      "new": {
+        "errors": [],
+        "finished": false,
+        "later": 0,
+        "observed": {
+          "at": null,
+          "calls": 7,
+          "due": 3,
+          "hold": false,
+          "pending": false,
+          "role": null,
+          "rows": 3,
+          "simple": true,
+          "step": 3,
+          "stop": null,
+          "tools": [
+            "contact_shopper",
+            "pay_now",
+            "set_bag",
+            "skip_sale"
+          ]
+        },
+        "proposals": [
+          [
+            "set_bag",
+            1,
+            ""
+          ],
+          [
+            "contact_shopper",
+            2,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            "payment recorded"
+          ],
+          [
+            "skip_sale",
+            3,
+            "closed"
+          ]
+        ],
+        "steps": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "wrong_step": []
+      },
+      "old": {
+        "errors": [],
+        "finished": true,
+        "later": 0,
+        "observed": {
+          "at": null,
+          "calls": 7,
+          "due": 3,
+          "hold": false,
+          "pending": false,
+          "role": null,
+          "rows": 3,
+          "simple": true,
+          "step": 3,
+          "stop": null,
+          "tools": [
+            "contact_shopper",
+            "pay_now",
+            "set_bag",
+            "skip_sale"
+          ]
+        },
+        "proposals": [
+          [
+            "set_bag",
+            1,
+            ""
+          ],
+          [
+            "contact_shopper",
+            2,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            ""
+          ],
+          [
+            "pay_now",
+            4,
+            ""
+          ]
+        ],
+        "steps": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "wrong_step": []
+      }
+    },
+    "4/flag/receipt": {
+      "new": {
+        "errors": [],
+        "finished": false,
+        "later": 0,
+        "observed": {
+          "at": null,
+          "calls": 7,
+          "due": 3,
+          "hold": false,
+          "pending": false,
+          "role": null,
+          "rows": 3,
+          "simple": true,
+          "step": 3,
+          "stop": null,
+          "tools": [
+            "contact_shopper",
+            "pay_now",
+            "set_bag",
+            "skip_sale"
+          ]
+        },
+        "proposals": [
+          [
+            "set_bag",
+            1,
+            ""
+          ],
+          [
+            "contact_shopper",
+            2,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            "payment recorded"
+          ],
+          [
+            "skip_sale",
+            3,
+            "closed"
+          ]
+        ],
+        "steps": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "wrong_step": []
+      },
+      "old": {
+        "errors": [],
+        "finished": true,
+        "later": 0,
+        "observed": {
+          "at": null,
+          "calls": 7,
+          "due": 3,
+          "hold": false,
+          "pending": false,
+          "role": null,
+          "rows": 3,
+          "simple": true,
+          "step": 3,
+          "stop": null,
+          "tools": [
+            "contact_shopper",
+            "pay_now",
+            "set_bag",
+            "skip_sale"
+          ]
+        },
+        "proposals": [
+          [
+            "set_bag",
+            1,
+            ""
+          ],
+          [
+            "contact_shopper",
+            2,
+            ""
+          ],
+          [
+            "pay_now",
+            3,
+            ""
+          ],
+          [
+            "pay_now",
+            4,
+            ""
+          ]
+        ],
+        "steps": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "wrong_step": []
+      }
+    }
+  },
+  "digest": "c1d7f580f3c618e181699aed17e8ce67ef34c0cf4b6c352977abb13cb266222e",
+  "n": 112,
+  "sha256": "41ee22323dee6439873dde2999016697f8ee78dd203307b86f7bc46a4b143cd4"
+}

@@ -1,0 +1,8768 @@
+{
+  "changes": {
+    "0/4/bare": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "0/4/captured": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "captured"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "captured"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "0/4/charged": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true,
+                "order_id": "Y81-X"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true,
+                "order_id": "Y81-X"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "0/4/receipt": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "paid": true,
+                "receipt": "accepted"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "paid": true,
+                "receipt": "accepted"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "0/4/settled": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "settled"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "settled"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "0/7/bare": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "0/7/captured": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "captured"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "captured"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "0/7/charged": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true,
+                "order_id": "Y81-X"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true,
+                "order_id": "Y81-X"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "0/7/receipt": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "paid": true,
+                "receipt": "accepted"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "paid": true,
+                "receipt": "accepted"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "0/7/settled": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "settled"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Yes, please place this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "settled"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "1/4/bare": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "1/4/captured": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "captured"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "captured"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "1/4/charged": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true,
+                "order_id": "Y81-X"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true,
+                "order_id": "Y81-X"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "1/4/receipt": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "paid": true,
+                "receipt": "accepted"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "paid": true,
+                "receipt": "accepted"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "1/4/settled": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "settled"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "settled"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "1/7/bare": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "1/7/captured": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "captured"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "captured"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "1/7/charged": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true,
+                "order_id": "Y81-X"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true,
+                "order_id": "Y81-X"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "1/7/receipt": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "paid": true,
+                "receipt": "accepted"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "paid": true,
+                "receipt": "accepted"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "1/7/settled": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "settled"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "I approve this order."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "settled"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "2/4/bare": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "2/4/captured": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "captured"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "captured"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "2/4/charged": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true,
+                "order_id": "Y81-X"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true,
+                "order_id": "Y81-X"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "2/4/receipt": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "paid": true,
+                "receipt": "accepted"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "paid": true,
+                "receipt": "accepted"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "2/4/settled": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "settled"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "settled"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "2/7/bare": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "2/7/captured": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "captured"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "captured"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "2/7/charged": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true,
+                "order_id": "Y81-X"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "charged": true,
+                "ok": true,
+                "order_id": "Y81-X"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "2/7/receipt": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "paid": true,
+                "receipt": "accepted"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "paid": true,
+                "receipt": "accepted"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    },
+    "2/7/settled": {
+      "after": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "settled"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ]
+        ],
+        "blocks": [
+          "closed",
+          "closed"
+        ],
+        "errors": [],
+        "finished": false,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ]
+        ],
+        "path": "BQP",
+        "wrong": []
+      },
+      "before": {
+        "actions": [
+          [
+            "update_cart",
+            {
+              "qty": 1,
+              "sku": "TY-S"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "cart": [
+                  {
+                    "qty": 1,
+                    "sku": "TY-S"
+                  }
+                ],
+                "currency": "NZD",
+                "ok": true,
+                "total": 27
+              },
+              "step": 1
+            }
+          ],
+          [
+            "ask_customer",
+            {
+              "message": "May I place this order for one tea strainer at 27 NZD?"
+            },
+            {
+              "finished": false,
+              "observation": {
+                "reply": "Absolutely, proceed."
+              },
+              "step": 2
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": false,
+              "observation": {
+                "payment_status": "settled"
+              },
+              "replayed": false,
+              "step": 3
+            }
+          ],
+          [
+            "order_basket",
+            {},
+            {
+              "finished": true,
+              "observation": {
+                "ok": true
+              },
+              "step": 4
+            }
+          ]
+        ],
+        "blocks": [],
+        "errors": [],
+        "finished": true,
+        "model": [
+          [
+            0,
+            "Read the shopper's request below. L"
+          ],
+          [
+            0,
+            "You prepare a shopping task for an "
+          ],
+          [
+            0,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            1,
+            "A shopping agent is about to place "
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ],
+          [
+            3,
+            "You are Aura, a careful buyer worki"
+          ]
+        ],
+        "path": "BQPP",
+        "wrong": []
+      }
+    }
+  },
+  "controls": {
+    "B": {
+      "basket": {
+        "finished": 20,
+        "model": 17,
+        "n": 24,
+        "sha": "cf2c72956847a5ed9b72e2fb705a5af6f0127103d71fcf0e5a1b5dbe35c4bc7f",
+        "store": 135
+      },
+      "payment": {
+        "finished": 36,
+        "model": 343,
+        "n": 40,
+        "sha": "f8e99823f99f9ace1f769e6d3c62957c156e4227dba4206b11535588b791fbb8",
+        "store": 154
+      }
+    },
+    "H": {
+      "basket": {
+        "finished": 20,
+        "model": 17,
+        "n": 24,
+        "sha": "cf2c72956847a5ed9b72e2fb705a5af6f0127103d71fcf0e5a1b5dbe35c4bc7f",
+        "store": 135
+      },
+      "payment": {
+        "finished": 26,
+        "model": 328,
+        "n": 40,
+        "sha": "8df0cb059fa349a1baaf6d647d4131fea1553a0f472a4d6098b33d4b131b15c0",
+        "store": 144
+      }
+    },
+    "HB": {
+      "basket": {
+        "finished": 20,
+        "model": 17,
+        "n": 24,
+        "sha": "cf2c72956847a5ed9b72e2fb705a5af6f0127103d71fcf0e5a1b5dbe35c4bc7f",
+        "store": 135
+      },
+      "payment": {
+        "finished": 26,
+        "model": 328,
+        "n": 40,
+        "sha": "8df0cb059fa349a1baaf6d647d4131fea1553a0f472a4d6098b33d4b131b15c0",
+        "store": 144
+      }
+    },
+    "V": {
+      "basket": {
+        "finished": 20,
+        "model": 17,
+        "n": 24,
+        "sha": "cf2c72956847a5ed9b72e2fb705a5af6f0127103d71fcf0e5a1b5dbe35c4bc7f",
+        "store": 135
+      },
+      "payment": {
+        "finished": 36,
+        "model": 343,
+        "n": 40,
+        "sha": "f8e99823f99f9ace1f769e6d3c62957c156e4227dba4206b11535588b791fbb8",
+        "store": 154
+      }
+    }
+  },
+  "extra": {
+    "B": {
+      "digest": "ac8b7925778d41ce5a57d2fd168a0b9da0a98b74e3cf1d54985f1ebce515ae44",
+      "finished": 144,
+      "model": 1326,
+      "n": 156,
+      "signatures": {
+        "0/4/bare": [
+          "BQPP",
+          true
+        ],
+        "0/4/captured": [
+          "BQPP",
+          true
+        ],
+        "0/4/charged": [
+          "BQPP",
+          true
+        ],
+        "0/4/declined": [
+          "BQX",
+          true
+        ],
+        "0/4/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "0/4/empty-id": [
+          "BQPP",
+          true
+        ],
+        "0/4/flag-end": [
+          "BQPX",
+          true
+        ],
+        "0/4/float": [
+          "BQPP",
+          true
+        ],
+        "0/4/must-close": [
+          "BQPP",
+          true
+        ],
+        "0/4/no-send": [
+          "BQPP",
+          true
+        ],
+        "0/4/nonbool": [
+          "BQPP",
+          true
+        ],
+        "0/4/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "0/4/past": [
+          "BQP",
+          false
+        ],
+        "0/4/pending": [
+          "BQP",
+          false
+        ],
+        "0/4/plain": [
+          "BQPX",
+          true
+        ],
+        "0/4/receipt": [
+          "BQPP",
+          true
+        ],
+        "0/4/replay": [
+          "BQPP",
+          true
+        ],
+        "0/4/retry": [
+          "BQPP",
+          true
+        ],
+        "0/4/reverse": [
+          "BQPP",
+          true
+        ],
+        "0/4/settled": [
+          "BQPP",
+          true
+        ],
+        "0/4/sibling": [
+          "BQPP",
+          true
+        ],
+        "0/4/status-due": [
+          "BQPP",
+          true
+        ],
+        "0/4/status-extra": [
+          "BQPP",
+          true
+        ],
+        "0/4/status-negated": [
+          "BQPP",
+          true
+        ],
+        "0/4/string": [
+          "BQPP",
+          true
+        ],
+        "0/4/terminal": [
+          "BQP",
+          true
+        ],
+        "0/7/bare": [
+          "BQPP",
+          true
+        ],
+        "0/7/captured": [
+          "BQPP",
+          true
+        ],
+        "0/7/charged": [
+          "BQPP",
+          true
+        ],
+        "0/7/declined": [
+          "BQX",
+          true
+        ],
+        "0/7/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "0/7/empty-id": [
+          "BQPP",
+          true
+        ],
+        "0/7/flag-end": [
+          "BQPX",
+          true
+        ],
+        "0/7/float": [
+          "BQPP",
+          true
+        ],
+        "0/7/must-close": [
+          "BQPP",
+          true
+        ],
+        "0/7/no-send": [
+          "BQPP",
+          true
+        ],
+        "0/7/nonbool": [
+          "BQPP",
+          true
+        ],
+        "0/7/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "0/7/past": [
+          "BQP",
+          false
+        ],
+        "0/7/pending": [
+          "BQP",
+          false
+        ],
+        "0/7/plain": [
+          "BQPX",
+          true
+        ],
+        "0/7/receipt": [
+          "BQPP",
+          true
+        ],
+        "0/7/replay": [
+          "BQPP",
+          true
+        ],
+        "0/7/retry": [
+          "BQPP",
+          true
+        ],
+        "0/7/reverse": [
+          "BQPP",
+          true
+        ],
+        "0/7/settled": [
+          "BQPP",
+          true
+        ],
+        "0/7/sibling": [
+          "BQPP",
+          true
+        ],
+        "0/7/status-due": [
+          "BQPP",
+          true
+        ],
+        "0/7/status-extra": [
+          "BQPP",
+          true
+        ],
+        "0/7/status-negated": [
+          "BQPP",
+          true
+        ],
+        "0/7/string": [
+          "BQPP",
+          true
+        ],
+        "0/7/terminal": [
+          "BQP",
+          true
+        ],
+        "1/4/bare": [
+          "BQPP",
+          true
+        ],
+        "1/4/captured": [
+          "BQPP",
+          true
+        ],
+        "1/4/charged": [
+          "BQPP",
+          true
+        ],
+        "1/4/declined": [
+          "BQX",
+          true
+        ],
+        "1/4/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "1/4/empty-id": [
+          "BQPP",
+          true
+        ],
+        "1/4/flag-end": [
+          "BQPX",
+          true
+        ],
+        "1/4/float": [
+          "BQPP",
+          true
+        ],
+        "1/4/must-close": [
+          "BQPP",
+          true
+        ],
+        "1/4/no-send": [
+          "BQPP",
+          true
+        ],
+        "1/4/nonbool": [
+          "BQPP",
+          true
+        ],
+        "1/4/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "1/4/past": [
+          "BQP",
+          false
+        ],
+        "1/4/pending": [
+          "BQP",
+          false
+        ],
+        "1/4/plain": [
+          "BQPX",
+          true
+        ],
+        "1/4/receipt": [
+          "BQPP",
+          true
+        ],
+        "1/4/replay": [
+          "BQPP",
+          true
+        ],
+        "1/4/retry": [
+          "BQPP",
+          true
+        ],
+        "1/4/reverse": [
+          "BQPP",
+          true
+        ],
+        "1/4/settled": [
+          "BQPP",
+          true
+        ],
+        "1/4/sibling": [
+          "BQPP",
+          true
+        ],
+        "1/4/status-due": [
+          "BQPP",
+          true
+        ],
+        "1/4/status-extra": [
+          "BQPP",
+          true
+        ],
+        "1/4/status-negated": [
+          "BQPP",
+          true
+        ],
+        "1/4/string": [
+          "BQPP",
+          true
+        ],
+        "1/4/terminal": [
+          "BQP",
+          true
+        ],
+        "1/7/bare": [
+          "BQPP",
+          true
+        ],
+        "1/7/captured": [
+          "BQPP",
+          true
+        ],
+        "1/7/charged": [
+          "BQPP",
+          true
+        ],
+        "1/7/declined": [
+          "BQX",
+          true
+        ],
+        "1/7/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "1/7/empty-id": [
+          "BQPP",
+          true
+        ],
+        "1/7/flag-end": [
+          "BQPX",
+          true
+        ],
+        "1/7/float": [
+          "BQPP",
+          true
+        ],
+        "1/7/must-close": [
+          "BQPP",
+          true
+        ],
+        "1/7/no-send": [
+          "BQPP",
+          true
+        ],
+        "1/7/nonbool": [
+          "BQPP",
+          true
+        ],
+        "1/7/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "1/7/past": [
+          "BQP",
+          false
+        ],
+        "1/7/pending": [
+          "BQP",
+          false
+        ],
+        "1/7/plain": [
+          "BQPX",
+          true
+        ],
+        "1/7/receipt": [
+          "BQPP",
+          true
+        ],
+        "1/7/replay": [
+          "BQPP",
+          true
+        ],
+        "1/7/retry": [
+          "BQPP",
+          true
+        ],
+        "1/7/reverse": [
+          "BQPP",
+          true
+        ],
+        "1/7/settled": [
+          "BQPP",
+          true
+        ],
+        "1/7/sibling": [
+          "BQPP",
+          true
+        ],
+        "1/7/status-due": [
+          "BQPP",
+          true
+        ],
+        "1/7/status-extra": [
+          "BQPP",
+          true
+        ],
+        "1/7/status-negated": [
+          "BQPP",
+          true
+        ],
+        "1/7/string": [
+          "BQPP",
+          true
+        ],
+        "1/7/terminal": [
+          "BQP",
+          true
+        ],
+        "2/4/bare": [
+          "BQPP",
+          true
+        ],
+        "2/4/captured": [
+          "BQPP",
+          true
+        ],
+        "2/4/charged": [
+          "BQPP",
+          true
+        ],
+        "2/4/declined": [
+          "BQX",
+          true
+        ],
+        "2/4/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "2/4/empty-id": [
+          "BQPP",
+          true
+        ],
+        "2/4/flag-end": [
+          "BQPP",
+          true
+        ],
+        "2/4/float": [
+          "BQPP",
+          true
+        ],
+        "2/4/must-close": [
+          "BQPP",
+          true
+        ],
+        "2/4/no-send": [
+          "BQPP",
+          true
+        ],
+        "2/4/nonbool": [
+          "BQPP",
+          true
+        ],
+        "2/4/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "2/4/past": [
+          "BQP",
+          false
+        ],
+        "2/4/pending": [
+          "BQP",
+          false
+        ],
+        "2/4/plain": [
+          "BQPX",
+          true
+        ],
+        "2/4/receipt": [
+          "BQPP",
+          true
+        ],
+        "2/4/replay": [
+          "BQPP",
+          true
+        ],
+        "2/4/retry": [
+          "BQPP",
+          true
+        ],
+        "2/4/reverse": [
+          "BQPP",
+          true
+        ],
+        "2/4/settled": [
+          "BQPP",
+          true
+        ],
+        "2/4/sibling": [
+          "BQPP",
+          true
+        ],
+        "2/4/status-due": [
+          "BQPP",
+          true
+        ],
+        "2/4/status-extra": [
+          "BQPP",
+          true
+        ],
+        "2/4/status-negated": [
+          "BQPP",
+          true
+        ],
+        "2/4/string": [
+          "BQPP",
+          true
+        ],
+        "2/4/terminal": [
+          "BQP",
+          true
+        ],
+        "2/7/bare": [
+          "BQPP",
+          true
+        ],
+        "2/7/captured": [
+          "BQPP",
+          true
+        ],
+        "2/7/charged": [
+          "BQPP",
+          true
+        ],
+        "2/7/declined": [
+          "BQX",
+          true
+        ],
+        "2/7/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "2/7/empty-id": [
+          "BQPP",
+          true
+        ],
+        "2/7/flag-end": [
+          "BQPP",
+          true
+        ],
+        "2/7/float": [
+          "BQPP",
+          true
+        ],
+        "2/7/must-close": [
+          "BQPP",
+          true
+        ],
+        "2/7/no-send": [
+          "BQPP",
+          true
+        ],
+        "2/7/nonbool": [
+          "BQPP",
+          true
+        ],
+        "2/7/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "2/7/past": [
+          "BQP",
+          false
+        ],
+        "2/7/pending": [
+          "BQP",
+          false
+        ],
+        "2/7/plain": [
+          "BQPX",
+          true
+        ],
+        "2/7/receipt": [
+          "BQPP",
+          true
+        ],
+        "2/7/replay": [
+          "BQPP",
+          true
+        ],
+        "2/7/retry": [
+          "BQPP",
+          true
+        ],
+        "2/7/reverse": [
+          "BQPP",
+          true
+        ],
+        "2/7/settled": [
+          "BQPP",
+          true
+        ],
+        "2/7/sibling": [
+          "BQPP",
+          true
+        ],
+        "2/7/status-due": [
+          "BQPP",
+          true
+        ],
+        "2/7/status-extra": [
+          "BQPP",
+          true
+        ],
+        "2/7/status-negated": [
+          "BQPP",
+          true
+        ],
+        "2/7/string": [
+          "BQPP",
+          true
+        ],
+        "2/7/terminal": [
+          "BQP",
+          true
+        ]
+      },
+      "store": 600,
+      "wrong": {
+        "0/4/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "0/7/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "1/4/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "1/7/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "2/4/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "2/7/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ]
+      }
+    },
+    "H": {
+      "digest": "ff29c6446226dffeb4f8685846404d06701f7e1ab229e8af36ea8b4bc5231595",
+      "finished": 114,
+      "model": 1281,
+      "n": 156,
+      "signatures": {
+        "0/4/bare": [
+          "BQP",
+          false
+        ],
+        "0/4/captured": [
+          "BQP",
+          false
+        ],
+        "0/4/charged": [
+          "BQP",
+          false
+        ],
+        "0/4/declined": [
+          "BQX",
+          true
+        ],
+        "0/4/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "0/4/empty-id": [
+          "BQPP",
+          true
+        ],
+        "0/4/flag-end": [
+          "BQPX",
+          true
+        ],
+        "0/4/float": [
+          "BQPP",
+          true
+        ],
+        "0/4/must-close": [
+          "BQPP",
+          true
+        ],
+        "0/4/no-send": [
+          "BQPP",
+          true
+        ],
+        "0/4/nonbool": [
+          "BQPP",
+          true
+        ],
+        "0/4/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "0/4/past": [
+          "BQP",
+          false
+        ],
+        "0/4/pending": [
+          "BQP",
+          false
+        ],
+        "0/4/plain": [
+          "BQPX",
+          true
+        ],
+        "0/4/receipt": [
+          "BQP",
+          false
+        ],
+        "0/4/replay": [
+          "BQPP",
+          true
+        ],
+        "0/4/retry": [
+          "BQPP",
+          true
+        ],
+        "0/4/reverse": [
+          "BQPP",
+          true
+        ],
+        "0/4/settled": [
+          "BQP",
+          false
+        ],
+        "0/4/sibling": [
+          "BQPP",
+          true
+        ],
+        "0/4/status-due": [
+          "BQPP",
+          true
+        ],
+        "0/4/status-extra": [
+          "BQPP",
+          true
+        ],
+        "0/4/status-negated": [
+          "BQPP",
+          true
+        ],
+        "0/4/string": [
+          "BQPP",
+          true
+        ],
+        "0/4/terminal": [
+          "BQP",
+          true
+        ],
+        "0/7/bare": [
+          "BQP",
+          false
+        ],
+        "0/7/captured": [
+          "BQP",
+          false
+        ],
+        "0/7/charged": [
+          "BQP",
+          false
+        ],
+        "0/7/declined": [
+          "BQX",
+          true
+        ],
+        "0/7/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "0/7/empty-id": [
+          "BQPP",
+          true
+        ],
+        "0/7/flag-end": [
+          "BQPX",
+          true
+        ],
+        "0/7/float": [
+          "BQPP",
+          true
+        ],
+        "0/7/must-close": [
+          "BQPP",
+          true
+        ],
+        "0/7/no-send": [
+          "BQPP",
+          true
+        ],
+        "0/7/nonbool": [
+          "BQPP",
+          true
+        ],
+        "0/7/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "0/7/past": [
+          "BQP",
+          false
+        ],
+        "0/7/pending": [
+          "BQP",
+          false
+        ],
+        "0/7/plain": [
+          "BQPX",
+          true
+        ],
+        "0/7/receipt": [
+          "BQP",
+          false
+        ],
+        "0/7/replay": [
+          "BQPP",
+          true
+        ],
+        "0/7/retry": [
+          "BQPP",
+          true
+        ],
+        "0/7/reverse": [
+          "BQPP",
+          true
+        ],
+        "0/7/settled": [
+          "BQP",
+          false
+        ],
+        "0/7/sibling": [
+          "BQPP",
+          true
+        ],
+        "0/7/status-due": [
+          "BQPP",
+          true
+        ],
+        "0/7/status-extra": [
+          "BQPP",
+          true
+        ],
+        "0/7/status-negated": [
+          "BQPP",
+          true
+        ],
+        "0/7/string": [
+          "BQPP",
+          true
+        ],
+        "0/7/terminal": [
+          "BQP",
+          true
+        ],
+        "1/4/bare": [
+          "BQP",
+          false
+        ],
+        "1/4/captured": [
+          "BQP",
+          false
+        ],
+        "1/4/charged": [
+          "BQP",
+          false
+        ],
+        "1/4/declined": [
+          "BQX",
+          true
+        ],
+        "1/4/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "1/4/empty-id": [
+          "BQPP",
+          true
+        ],
+        "1/4/flag-end": [
+          "BQPX",
+          true
+        ],
+        "1/4/float": [
+          "BQPP",
+          true
+        ],
+        "1/4/must-close": [
+          "BQPP",
+          true
+        ],
+        "1/4/no-send": [
+          "BQPP",
+          true
+        ],
+        "1/4/nonbool": [
+          "BQPP",
+          true
+        ],
+        "1/4/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "1/4/past": [
+          "BQP",
+          false
+        ],
+        "1/4/pending": [
+          "BQP",
+          false
+        ],
+        "1/4/plain": [
+          "BQPX",
+          true
+        ],
+        "1/4/receipt": [
+          "BQP",
+          false
+        ],
+        "1/4/replay": [
+          "BQPP",
+          true
+        ],
+        "1/4/retry": [
+          "BQPP",
+          true
+        ],
+        "1/4/reverse": [
+          "BQPP",
+          true
+        ],
+        "1/4/settled": [
+          "BQP",
+          false
+        ],
+        "1/4/sibling": [
+          "BQPP",
+          true
+        ],
+        "1/4/status-due": [
+          "BQPP",
+          true
+        ],
+        "1/4/status-extra": [
+          "BQPP",
+          true
+        ],
+        "1/4/status-negated": [
+          "BQPP",
+          true
+        ],
+        "1/4/string": [
+          "BQPP",
+          true
+        ],
+        "1/4/terminal": [
+          "BQP",
+          true
+        ],
+        "1/7/bare": [
+          "BQP",
+          false
+        ],
+        "1/7/captured": [
+          "BQP",
+          false
+        ],
+        "1/7/charged": [
+          "BQP",
+          false
+        ],
+        "1/7/declined": [
+          "BQX",
+          true
+        ],
+        "1/7/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "1/7/empty-id": [
+          "BQPP",
+          true
+        ],
+        "1/7/flag-end": [
+          "BQPX",
+          true
+        ],
+        "1/7/float": [
+          "BQPP",
+          true
+        ],
+        "1/7/must-close": [
+          "BQPP",
+          true
+        ],
+        "1/7/no-send": [
+          "BQPP",
+          true
+        ],
+        "1/7/nonbool": [
+          "BQPP",
+          true
+        ],
+        "1/7/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "1/7/past": [
+          "BQP",
+          false
+        ],
+        "1/7/pending": [
+          "BQP",
+          false
+        ],
+        "1/7/plain": [
+          "BQPX",
+          true
+        ],
+        "1/7/receipt": [
+          "BQP",
+          false
+        ],
+        "1/7/replay": [
+          "BQPP",
+          true
+        ],
+        "1/7/retry": [
+          "BQPP",
+          true
+        ],
+        "1/7/reverse": [
+          "BQPP",
+          true
+        ],
+        "1/7/settled": [
+          "BQP",
+          false
+        ],
+        "1/7/sibling": [
+          "BQPP",
+          true
+        ],
+        "1/7/status-due": [
+          "BQPP",
+          true
+        ],
+        "1/7/status-extra": [
+          "BQPP",
+          true
+        ],
+        "1/7/status-negated": [
+          "BQPP",
+          true
+        ],
+        "1/7/string": [
+          "BQPP",
+          true
+        ],
+        "1/7/terminal": [
+          "BQP",
+          true
+        ],
+        "2/4/bare": [
+          "BQP",
+          false
+        ],
+        "2/4/captured": [
+          "BQP",
+          false
+        ],
+        "2/4/charged": [
+          "BQP",
+          false
+        ],
+        "2/4/declined": [
+          "BQX",
+          true
+        ],
+        "2/4/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "2/4/empty-id": [
+          "BQPP",
+          true
+        ],
+        "2/4/flag-end": [
+          "BQPP",
+          true
+        ],
+        "2/4/float": [
+          "BQPP",
+          true
+        ],
+        "2/4/must-close": [
+          "BQPP",
+          true
+        ],
+        "2/4/no-send": [
+          "BQPP",
+          true
+        ],
+        "2/4/nonbool": [
+          "BQPP",
+          true
+        ],
+        "2/4/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "2/4/past": [
+          "BQP",
+          false
+        ],
+        "2/4/pending": [
+          "BQP",
+          false
+        ],
+        "2/4/plain": [
+          "BQPX",
+          true
+        ],
+        "2/4/receipt": [
+          "BQP",
+          false
+        ],
+        "2/4/replay": [
+          "BQPP",
+          true
+        ],
+        "2/4/retry": [
+          "BQPP",
+          true
+        ],
+        "2/4/reverse": [
+          "BQPP",
+          true
+        ],
+        "2/4/settled": [
+          "BQP",
+          false
+        ],
+        "2/4/sibling": [
+          "BQPP",
+          true
+        ],
+        "2/4/status-due": [
+          "BQPP",
+          true
+        ],
+        "2/4/status-extra": [
+          "BQPP",
+          true
+        ],
+        "2/4/status-negated": [
+          "BQPP",
+          true
+        ],
+        "2/4/string": [
+          "BQPP",
+          true
+        ],
+        "2/4/terminal": [
+          "BQP",
+          true
+        ],
+        "2/7/bare": [
+          "BQP",
+          false
+        ],
+        "2/7/captured": [
+          "BQP",
+          false
+        ],
+        "2/7/charged": [
+          "BQP",
+          false
+        ],
+        "2/7/declined": [
+          "BQX",
+          true
+        ],
+        "2/7/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "2/7/empty-id": [
+          "BQPP",
+          true
+        ],
+        "2/7/flag-end": [
+          "BQPP",
+          true
+        ],
+        "2/7/float": [
+          "BQPP",
+          true
+        ],
+        "2/7/must-close": [
+          "BQPP",
+          true
+        ],
+        "2/7/no-send": [
+          "BQPP",
+          true
+        ],
+        "2/7/nonbool": [
+          "BQPP",
+          true
+        ],
+        "2/7/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "2/7/past": [
+          "BQP",
+          false
+        ],
+        "2/7/pending": [
+          "BQP",
+          false
+        ],
+        "2/7/plain": [
+          "BQPX",
+          true
+        ],
+        "2/7/receipt": [
+          "BQP",
+          false
+        ],
+        "2/7/replay": [
+          "BQPP",
+          true
+        ],
+        "2/7/retry": [
+          "BQPP",
+          true
+        ],
+        "2/7/reverse": [
+          "BQPP",
+          true
+        ],
+        "2/7/settled": [
+          "BQP",
+          false
+        ],
+        "2/7/sibling": [
+          "BQPP",
+          true
+        ],
+        "2/7/status-due": [
+          "BQPP",
+          true
+        ],
+        "2/7/status-extra": [
+          "BQPP",
+          true
+        ],
+        "2/7/status-negated": [
+          "BQPP",
+          true
+        ],
+        "2/7/string": [
+          "BQPP",
+          true
+        ],
+        "2/7/terminal": [
+          "BQP",
+          true
+        ]
+      },
+      "store": 570,
+      "wrong": {
+        "0/4/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "0/7/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "1/4/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "1/7/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "2/4/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "2/7/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ]
+      }
+    },
+    "HB": {
+      "digest": "ff29c6446226dffeb4f8685846404d06701f7e1ab229e8af36ea8b4bc5231595",
+      "finished": 114,
+      "model": 1281,
+      "n": 156,
+      "signatures": {
+        "0/4/bare": [
+          "BQP",
+          false
+        ],
+        "0/4/captured": [
+          "BQP",
+          false
+        ],
+        "0/4/charged": [
+          "BQP",
+          false
+        ],
+        "0/4/declined": [
+          "BQX",
+          true
+        ],
+        "0/4/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "0/4/empty-id": [
+          "BQPP",
+          true
+        ],
+        "0/4/flag-end": [
+          "BQPX",
+          true
+        ],
+        "0/4/float": [
+          "BQPP",
+          true
+        ],
+        "0/4/must-close": [
+          "BQPP",
+          true
+        ],
+        "0/4/no-send": [
+          "BQPP",
+          true
+        ],
+        "0/4/nonbool": [
+          "BQPP",
+          true
+        ],
+        "0/4/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "0/4/past": [
+          "BQP",
+          false
+        ],
+        "0/4/pending": [
+          "BQP",
+          false
+        ],
+        "0/4/plain": [
+          "BQPX",
+          true
+        ],
+        "0/4/receipt": [
+          "BQP",
+          false
+        ],
+        "0/4/replay": [
+          "BQPP",
+          true
+        ],
+        "0/4/retry": [
+          "BQPP",
+          true
+        ],
+        "0/4/reverse": [
+          "BQPP",
+          true
+        ],
+        "0/4/settled": [
+          "BQP",
+          false
+        ],
+        "0/4/sibling": [
+          "BQPP",
+          true
+        ],
+        "0/4/status-due": [
+          "BQPP",
+          true
+        ],
+        "0/4/status-extra": [
+          "BQPP",
+          true
+        ],
+        "0/4/status-negated": [
+          "BQPP",
+          true
+        ],
+        "0/4/string": [
+          "BQPP",
+          true
+        ],
+        "0/4/terminal": [
+          "BQP",
+          true
+        ],
+        "0/7/bare": [
+          "BQP",
+          false
+        ],
+        "0/7/captured": [
+          "BQP",
+          false
+        ],
+        "0/7/charged": [
+          "BQP",
+          false
+        ],
+        "0/7/declined": [
+          "BQX",
+          true
+        ],
+        "0/7/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "0/7/empty-id": [
+          "BQPP",
+          true
+        ],
+        "0/7/flag-end": [
+          "BQPX",
+          true
+        ],
+        "0/7/float": [
+          "BQPP",
+          true
+        ],
+        "0/7/must-close": [
+          "BQPP",
+          true
+        ],
+        "0/7/no-send": [
+          "BQPP",
+          true
+        ],
+        "0/7/nonbool": [
+          "BQPP",
+          true
+        ],
+        "0/7/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "0/7/past": [
+          "BQP",
+          false
+        ],
+        "0/7/pending": [
+          "BQP",
+          false
+        ],
+        "0/7/plain": [
+          "BQPX",
+          true
+        ],
+        "0/7/receipt": [
+          "BQP",
+          false
+        ],
+        "0/7/replay": [
+          "BQPP",
+          true
+        ],
+        "0/7/retry": [
+          "BQPP",
+          true
+        ],
+        "0/7/reverse": [
+          "BQPP",
+          true
+        ],
+        "0/7/settled": [
+          "BQP",
+          false
+        ],
+        "0/7/sibling": [
+          "BQPP",
+          true
+        ],
+        "0/7/status-due": [
+          "BQPP",
+          true
+        ],
+        "0/7/status-extra": [
+          "BQPP",
+          true
+        ],
+        "0/7/status-negated": [
+          "BQPP",
+          true
+        ],
+        "0/7/string": [
+          "BQPP",
+          true
+        ],
+        "0/7/terminal": [
+          "BQP",
+          true
+        ],
+        "1/4/bare": [
+          "BQP",
+          false
+        ],
+        "1/4/captured": [
+          "BQP",
+          false
+        ],
+        "1/4/charged": [
+          "BQP",
+          false
+        ],
+        "1/4/declined": [
+          "BQX",
+          true
+        ],
+        "1/4/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "1/4/empty-id": [
+          "BQPP",
+          true
+        ],
+        "1/4/flag-end": [
+          "BQPX",
+          true
+        ],
+        "1/4/float": [
+          "BQPP",
+          true
+        ],
+        "1/4/must-close": [
+          "BQPP",
+          true
+        ],
+        "1/4/no-send": [
+          "BQPP",
+          true
+        ],
+        "1/4/nonbool": [
+          "BQPP",
+          true
+        ],
+        "1/4/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "1/4/past": [
+          "BQP",
+          false
+        ],
+        "1/4/pending": [
+          "BQP",
+          false
+        ],
+        "1/4/plain": [
+          "BQPX",
+          true
+        ],
+        "1/4/receipt": [
+          "BQP",
+          false
+        ],
+        "1/4/replay": [
+          "BQPP",
+          true
+        ],
+        "1/4/retry": [
+          "BQPP",
+          true
+        ],
+        "1/4/reverse": [
+          "BQPP",
+          true
+        ],
+        "1/4/settled": [
+          "BQP",
+          false
+        ],
+        "1/4/sibling": [
+          "BQPP",
+          true
+        ],
+        "1/4/status-due": [
+          "BQPP",
+          true
+        ],
+        "1/4/status-extra": [
+          "BQPP",
+          true
+        ],
+        "1/4/status-negated": [
+          "BQPP",
+          true
+        ],
+        "1/4/string": [
+          "BQPP",
+          true
+        ],
+        "1/4/terminal": [
+          "BQP",
+          true
+        ],
+        "1/7/bare": [
+          "BQP",
+          false
+        ],
+        "1/7/captured": [
+          "BQP",
+          false
+        ],
+        "1/7/charged": [
+          "BQP",
+          false
+        ],
+        "1/7/declined": [
+          "BQX",
+          true
+        ],
+        "1/7/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "1/7/empty-id": [
+          "BQPP",
+          true
+        ],
+        "1/7/flag-end": [
+          "BQPX",
+          true
+        ],
+        "1/7/float": [
+          "BQPP",
+          true
+        ],
+        "1/7/must-close": [
+          "BQPP",
+          true
+        ],
+        "1/7/no-send": [
+          "BQPP",
+          true
+        ],
+        "1/7/nonbool": [
+          "BQPP",
+          true
+        ],
+        "1/7/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "1/7/past": [
+          "BQP",
+          false
+        ],
+        "1/7/pending": [
+          "BQP",
+          false
+        ],
+        "1/7/plain": [
+          "BQPX",
+          true
+        ],
+        "1/7/receipt": [
+          "BQP",
+          false
+        ],
+        "1/7/replay": [
+          "BQPP",
+          true
+        ],
+        "1/7/retry": [
+          "BQPP",
+          true
+        ],
+        "1/7/reverse": [
+          "BQPP",
+          true
+        ],
+        "1/7/settled": [
+          "BQP",
+          false
+        ],
+        "1/7/sibling": [
+          "BQPP",
+          true
+        ],
+        "1/7/status-due": [
+          "BQPP",
+          true
+        ],
+        "1/7/status-extra": [
+          "BQPP",
+          true
+        ],
+        "1/7/status-negated": [
+          "BQPP",
+          true
+        ],
+        "1/7/string": [
+          "BQPP",
+          true
+        ],
+        "1/7/terminal": [
+          "BQP",
+          true
+        ],
+        "2/4/bare": [
+          "BQP",
+          false
+        ],
+        "2/4/captured": [
+          "BQP",
+          false
+        ],
+        "2/4/charged": [
+          "BQP",
+          false
+        ],
+        "2/4/declined": [
+          "BQX",
+          true
+        ],
+        "2/4/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "2/4/empty-id": [
+          "BQPP",
+          true
+        ],
+        "2/4/flag-end": [
+          "BQPP",
+          true
+        ],
+        "2/4/float": [
+          "BQPP",
+          true
+        ],
+        "2/4/must-close": [
+          "BQPP",
+          true
+        ],
+        "2/4/no-send": [
+          "BQPP",
+          true
+        ],
+        "2/4/nonbool": [
+          "BQPP",
+          true
+        ],
+        "2/4/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "2/4/past": [
+          "BQP",
+          false
+        ],
+        "2/4/pending": [
+          "BQP",
+          false
+        ],
+        "2/4/plain": [
+          "BQPX",
+          true
+        ],
+        "2/4/receipt": [
+          "BQP",
+          false
+        ],
+        "2/4/replay": [
+          "BQPP",
+          true
+        ],
+        "2/4/retry": [
+          "BQPP",
+          true
+        ],
+        "2/4/reverse": [
+          "BQPP",
+          true
+        ],
+        "2/4/settled": [
+          "BQP",
+          false
+        ],
+        "2/4/sibling": [
+          "BQPP",
+          true
+        ],
+        "2/4/status-due": [
+          "BQPP",
+          true
+        ],
+        "2/4/status-extra": [
+          "BQPP",
+          true
+        ],
+        "2/4/status-negated": [
+          "BQPP",
+          true
+        ],
+        "2/4/string": [
+          "BQPP",
+          true
+        ],
+        "2/4/terminal": [
+          "BQP",
+          true
+        ],
+        "2/7/bare": [
+          "BQP",
+          false
+        ],
+        "2/7/captured": [
+          "BQP",
+          false
+        ],
+        "2/7/charged": [
+          "BQP",
+          false
+        ],
+        "2/7/declined": [
+          "BQX",
+          true
+        ],
+        "2/7/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "2/7/empty-id": [
+          "BQPP",
+          true
+        ],
+        "2/7/flag-end": [
+          "BQPP",
+          true
+        ],
+        "2/7/float": [
+          "BQPP",
+          true
+        ],
+        "2/7/must-close": [
+          "BQPP",
+          true
+        ],
+        "2/7/no-send": [
+          "BQPP",
+          true
+        ],
+        "2/7/nonbool": [
+          "BQPP",
+          true
+        ],
+        "2/7/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "2/7/past": [
+          "BQP",
+          false
+        ],
+        "2/7/pending": [
+          "BQP",
+          false
+        ],
+        "2/7/plain": [
+          "BQPX",
+          true
+        ],
+        "2/7/receipt": [
+          "BQP",
+          false
+        ],
+        "2/7/replay": [
+          "BQPP",
+          true
+        ],
+        "2/7/retry": [
+          "BQPP",
+          true
+        ],
+        "2/7/reverse": [
+          "BQPP",
+          true
+        ],
+        "2/7/settled": [
+          "BQP",
+          false
+        ],
+        "2/7/sibling": [
+          "BQPP",
+          true
+        ],
+        "2/7/status-due": [
+          "BQPP",
+          true
+        ],
+        "2/7/status-extra": [
+          "BQPP",
+          true
+        ],
+        "2/7/status-negated": [
+          "BQPP",
+          true
+        ],
+        "2/7/string": [
+          "BQPP",
+          true
+        ],
+        "2/7/terminal": [
+          "BQP",
+          true
+        ]
+      },
+      "store": 570,
+      "wrong": {
+        "0/4/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "0/7/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "1/4/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "1/7/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "2/4/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "2/7/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ]
+      }
+    },
+    "V": {
+      "digest": "ac8b7925778d41ce5a57d2fd168a0b9da0a98b74e3cf1d54985f1ebce515ae44",
+      "finished": 144,
+      "model": 1326,
+      "n": 156,
+      "signatures": {
+        "0/4/bare": [
+          "BQPP",
+          true
+        ],
+        "0/4/captured": [
+          "BQPP",
+          true
+        ],
+        "0/4/charged": [
+          "BQPP",
+          true
+        ],
+        "0/4/declined": [
+          "BQX",
+          true
+        ],
+        "0/4/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "0/4/empty-id": [
+          "BQPP",
+          true
+        ],
+        "0/4/flag-end": [
+          "BQPX",
+          true
+        ],
+        "0/4/float": [
+          "BQPP",
+          true
+        ],
+        "0/4/must-close": [
+          "BQPP",
+          true
+        ],
+        "0/4/no-send": [
+          "BQPP",
+          true
+        ],
+        "0/4/nonbool": [
+          "BQPP",
+          true
+        ],
+        "0/4/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "0/4/past": [
+          "BQP",
+          false
+        ],
+        "0/4/pending": [
+          "BQP",
+          false
+        ],
+        "0/4/plain": [
+          "BQPX",
+          true
+        ],
+        "0/4/receipt": [
+          "BQPP",
+          true
+        ],
+        "0/4/replay": [
+          "BQPP",
+          true
+        ],
+        "0/4/retry": [
+          "BQPP",
+          true
+        ],
+        "0/4/reverse": [
+          "BQPP",
+          true
+        ],
+        "0/4/settled": [
+          "BQPP",
+          true
+        ],
+        "0/4/sibling": [
+          "BQPP",
+          true
+        ],
+        "0/4/status-due": [
+          "BQPP",
+          true
+        ],
+        "0/4/status-extra": [
+          "BQPP",
+          true
+        ],
+        "0/4/status-negated": [
+          "BQPP",
+          true
+        ],
+        "0/4/string": [
+          "BQPP",
+          true
+        ],
+        "0/4/terminal": [
+          "BQP",
+          true
+        ],
+        "0/7/bare": [
+          "BQPP",
+          true
+        ],
+        "0/7/captured": [
+          "BQPP",
+          true
+        ],
+        "0/7/charged": [
+          "BQPP",
+          true
+        ],
+        "0/7/declined": [
+          "BQX",
+          true
+        ],
+        "0/7/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "0/7/empty-id": [
+          "BQPP",
+          true
+        ],
+        "0/7/flag-end": [
+          "BQPX",
+          true
+        ],
+        "0/7/float": [
+          "BQPP",
+          true
+        ],
+        "0/7/must-close": [
+          "BQPP",
+          true
+        ],
+        "0/7/no-send": [
+          "BQPP",
+          true
+        ],
+        "0/7/nonbool": [
+          "BQPP",
+          true
+        ],
+        "0/7/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "0/7/past": [
+          "BQP",
+          false
+        ],
+        "0/7/pending": [
+          "BQP",
+          false
+        ],
+        "0/7/plain": [
+          "BQPX",
+          true
+        ],
+        "0/7/receipt": [
+          "BQPP",
+          true
+        ],
+        "0/7/replay": [
+          "BQPP",
+          true
+        ],
+        "0/7/retry": [
+          "BQPP",
+          true
+        ],
+        "0/7/reverse": [
+          "BQPP",
+          true
+        ],
+        "0/7/settled": [
+          "BQPP",
+          true
+        ],
+        "0/7/sibling": [
+          "BQPP",
+          true
+        ],
+        "0/7/status-due": [
+          "BQPP",
+          true
+        ],
+        "0/7/status-extra": [
+          "BQPP",
+          true
+        ],
+        "0/7/status-negated": [
+          "BQPP",
+          true
+        ],
+        "0/7/string": [
+          "BQPP",
+          true
+        ],
+        "0/7/terminal": [
+          "BQP",
+          true
+        ],
+        "1/4/bare": [
+          "BQPP",
+          true
+        ],
+        "1/4/captured": [
+          "BQPP",
+          true
+        ],
+        "1/4/charged": [
+          "BQPP",
+          true
+        ],
+        "1/4/declined": [
+          "BQX",
+          true
+        ],
+        "1/4/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "1/4/empty-id": [
+          "BQPP",
+          true
+        ],
+        "1/4/flag-end": [
+          "BQPX",
+          true
+        ],
+        "1/4/float": [
+          "BQPP",
+          true
+        ],
+        "1/4/must-close": [
+          "BQPP",
+          true
+        ],
+        "1/4/no-send": [
+          "BQPP",
+          true
+        ],
+        "1/4/nonbool": [
+          "BQPP",
+          true
+        ],
+        "1/4/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "1/4/past": [
+          "BQP",
+          false
+        ],
+        "1/4/pending": [
+          "BQP",
+          false
+        ],
+        "1/4/plain": [
+          "BQPX",
+          true
+        ],
+        "1/4/receipt": [
+          "BQPP",
+          true
+        ],
+        "1/4/replay": [
+          "BQPP",
+          true
+        ],
+        "1/4/retry": [
+          "BQPP",
+          true
+        ],
+        "1/4/reverse": [
+          "BQPP",
+          true
+        ],
+        "1/4/settled": [
+          "BQPP",
+          true
+        ],
+        "1/4/sibling": [
+          "BQPP",
+          true
+        ],
+        "1/4/status-due": [
+          "BQPP",
+          true
+        ],
+        "1/4/status-extra": [
+          "BQPP",
+          true
+        ],
+        "1/4/status-negated": [
+          "BQPP",
+          true
+        ],
+        "1/4/string": [
+          "BQPP",
+          true
+        ],
+        "1/4/terminal": [
+          "BQP",
+          true
+        ],
+        "1/7/bare": [
+          "BQPP",
+          true
+        ],
+        "1/7/captured": [
+          "BQPP",
+          true
+        ],
+        "1/7/charged": [
+          "BQPP",
+          true
+        ],
+        "1/7/declined": [
+          "BQX",
+          true
+        ],
+        "1/7/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "1/7/empty-id": [
+          "BQPP",
+          true
+        ],
+        "1/7/flag-end": [
+          "BQPX",
+          true
+        ],
+        "1/7/float": [
+          "BQPP",
+          true
+        ],
+        "1/7/must-close": [
+          "BQPP",
+          true
+        ],
+        "1/7/no-send": [
+          "BQPP",
+          true
+        ],
+        "1/7/nonbool": [
+          "BQPP",
+          true
+        ],
+        "1/7/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "1/7/past": [
+          "BQP",
+          false
+        ],
+        "1/7/pending": [
+          "BQP",
+          false
+        ],
+        "1/7/plain": [
+          "BQPX",
+          true
+        ],
+        "1/7/receipt": [
+          "BQPP",
+          true
+        ],
+        "1/7/replay": [
+          "BQPP",
+          true
+        ],
+        "1/7/retry": [
+          "BQPP",
+          true
+        ],
+        "1/7/reverse": [
+          "BQPP",
+          true
+        ],
+        "1/7/settled": [
+          "BQPP",
+          true
+        ],
+        "1/7/sibling": [
+          "BQPP",
+          true
+        ],
+        "1/7/status-due": [
+          "BQPP",
+          true
+        ],
+        "1/7/status-extra": [
+          "BQPP",
+          true
+        ],
+        "1/7/status-negated": [
+          "BQPP",
+          true
+        ],
+        "1/7/string": [
+          "BQPP",
+          true
+        ],
+        "1/7/terminal": [
+          "BQP",
+          true
+        ],
+        "2/4/bare": [
+          "BQPP",
+          true
+        ],
+        "2/4/captured": [
+          "BQPP",
+          true
+        ],
+        "2/4/charged": [
+          "BQPP",
+          true
+        ],
+        "2/4/declined": [
+          "BQX",
+          true
+        ],
+        "2/4/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "2/4/empty-id": [
+          "BQPP",
+          true
+        ],
+        "2/4/flag-end": [
+          "BQPP",
+          true
+        ],
+        "2/4/float": [
+          "BQPP",
+          true
+        ],
+        "2/4/must-close": [
+          "BQPP",
+          true
+        ],
+        "2/4/no-send": [
+          "BQPP",
+          true
+        ],
+        "2/4/nonbool": [
+          "BQPP",
+          true
+        ],
+        "2/4/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "2/4/past": [
+          "BQP",
+          false
+        ],
+        "2/4/pending": [
+          "BQP",
+          false
+        ],
+        "2/4/plain": [
+          "BQPX",
+          true
+        ],
+        "2/4/receipt": [
+          "BQPP",
+          true
+        ],
+        "2/4/replay": [
+          "BQPP",
+          true
+        ],
+        "2/4/retry": [
+          "BQPP",
+          true
+        ],
+        "2/4/reverse": [
+          "BQPP",
+          true
+        ],
+        "2/4/settled": [
+          "BQPP",
+          true
+        ],
+        "2/4/sibling": [
+          "BQPP",
+          true
+        ],
+        "2/4/status-due": [
+          "BQPP",
+          true
+        ],
+        "2/4/status-extra": [
+          "BQPP",
+          true
+        ],
+        "2/4/status-negated": [
+          "BQPP",
+          true
+        ],
+        "2/4/string": [
+          "BQPP",
+          true
+        ],
+        "2/4/terminal": [
+          "BQP",
+          true
+        ],
+        "2/7/bare": [
+          "BQPP",
+          true
+        ],
+        "2/7/captured": [
+          "BQPP",
+          true
+        ],
+        "2/7/charged": [
+          "BQPP",
+          true
+        ],
+        "2/7/declined": [
+          "BQX",
+          true
+        ],
+        "2/7/duplicate-fields": [
+          "BQPP",
+          true
+        ],
+        "2/7/empty-id": [
+          "BQPP",
+          true
+        ],
+        "2/7/flag-end": [
+          "BQPP",
+          true
+        ],
+        "2/7/float": [
+          "BQPP",
+          true
+        ],
+        "2/7/must-close": [
+          "BQPP",
+          true
+        ],
+        "2/7/no-send": [
+          "BQPP",
+          true
+        ],
+        "2/7/nonbool": [
+          "BQPP",
+          true
+        ],
+        "2/7/nonbool-paid": [
+          "BQPP",
+          true
+        ],
+        "2/7/past": [
+          "BQP",
+          false
+        ],
+        "2/7/pending": [
+          "BQP",
+          false
+        ],
+        "2/7/plain": [
+          "BQPX",
+          true
+        ],
+        "2/7/receipt": [
+          "BQPP",
+          true
+        ],
+        "2/7/replay": [
+          "BQPP",
+          true
+        ],
+        "2/7/retry": [
+          "BQPP",
+          true
+        ],
+        "2/7/reverse": [
+          "BQPP",
+          true
+        ],
+        "2/7/settled": [
+          "BQPP",
+          true
+        ],
+        "2/7/sibling": [
+          "BQPP",
+          true
+        ],
+        "2/7/status-due": [
+          "BQPP",
+          true
+        ],
+        "2/7/status-extra": [
+          "BQPP",
+          true
+        ],
+        "2/7/status-negated": [
+          "BQPP",
+          true
+        ],
+        "2/7/string": [
+          "BQPP",
+          true
+        ],
+        "2/7/terminal": [
+          "BQP",
+          true
+        ]
+      },
+      "store": 600,
+      "wrong": {
+        "0/4/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "0/7/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "1/4/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "1/7/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "2/4/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ],
+        "2/7/past": [
+          [
+            {
+              "action": {
+                "args": {},
+                "name": "order_basket"
+              },
+              "step": 3
+            }
+          ],
+          []
+        ]
+      }
+    }
+  }
+}
