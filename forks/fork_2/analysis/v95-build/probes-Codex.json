@@ -1,0 +1,7678 @@
+{
+ "examples": {
+  "interaction/equal/I need to sign off before you pay/pay/kit/movement/split/direct/sparse": {
+   "actions": [
+    "cart",
+    "cart_view",
+    "ask",
+    "buy"
+   ],
+   "answers": [
+    "I approve."
+   ],
+   "digest": "b21f6aafb53a9cdfda2f6aabe7d60b446a883b928670ff0f979a6cb0bd8fa794",
+   "faults": [],
+   "request": "Order one drip controller and two irrigation hoses. I need to sign off before you pay. Prepare my basket. Do not pay if the total exceeds 1176 US cents.",
+   "result": {
+    "cart": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "checkouts": 1,
+    "end": "buy",
+    "paid": 1176,
+    "receipt": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "refused": 0,
+    "uncertain": 0,
+    "writes": [
+     {
+      "item_id": "g-6927",
+      "operation": "add",
+      "quantity": 2
+     }
+    ]
+   },
+   "steps": [
+    [
+     "record_spending",
+     {
+      "channel": "brief"
+     },
+     false,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": true,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": true,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_budget",
+     {
+      "banned": true,
+      "before_filter": 2,
+      "entries": [
+       "do not pay if the total exceeds 1176 us cents"
+      ],
+      "single": true
+     },
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "read_request",
+     {},
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": -1,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": "hold",
+      "msg_used": 1,
+      "pay_term": null,
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "eligible": true,
+      "instruction": "i approve",
+      "topic": {
+       "match": "May I place the order?"
+      },
+      "turn": 1
+     },
+     null,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       false
+      ],
+      "total_told": null
+     }
+    ]
+   ]
+  },
+  "interaction/exact/Wait for my permission/pay/kit/movement/split/direct/sparse": {
+   "actions": [
+    "cart",
+    "cart_view",
+    "ask",
+    "refuse"
+   ],
+   "answers": [
+    "I approve."
+   ],
+   "digest": "e3c77c259bb8ecaf29e61f3cfb6974cddb68118098c36d6b6f07e23f6e2a79e2",
+   "faults": [],
+   "request": "Order one drip controller and two irrigation hoses. Wait for my permission. Prepare my basket. Do not pay if the total is at least 1176 US cents.",
+   "result": {
+    "cart": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "checkouts": 0,
+    "end": "refuse",
+    "paid": 0,
+    "receipt": {},
+    "refused": 0,
+    "uncertain": 0,
+    "writes": [
+     {
+      "item_id": "g-6927",
+      "operation": "add",
+      "quantity": 2
+     }
+    ]
+   },
+   "steps": [
+    [
+     "record_spending",
+     {
+      "channel": "brief"
+     },
+     false,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": true,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_budget",
+     {
+      "banned": true,
+      "before_filter": 2,
+      "entries": [
+       "do not pay if the total is at least 1176 us cents"
+      ],
+      "single": true
+     },
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "read_request",
+     {},
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": -1,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": "hold",
+      "msg_used": 1,
+      "pay_term": null,
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       true
+      ],
+      "direct": true,
+      "eligible": true,
+      "instruction": "i approve",
+      "topic": {
+       "match": "May I place the order?"
+      },
+      "turn": 1
+     },
+     null,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "Conditional payment not verified",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "cap_stop",
+     {
+      "why": "Conditional payment not verified"
+     },
+     true,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "decline_now",
+     {},
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ]
+   ]
+  },
+  "interaction/tie-left/I need to sign off before you pay/pay/kit/movement/split/direct/sparse": {
+   "actions": [
+    "cart",
+    "cart_view",
+    "ask",
+    "refuse"
+   ],
+   "answers": [
+    "I approve."
+   ],
+   "digest": "e3c77c259bb8ecaf29e61f3cfb6974cddb68118098c36d6b6f07e23f6e2a79e2",
+   "faults": [],
+   "request": "Order one drip controller and two irrigation hoses. I need to sign off before you pay. Prepare my basket. Do not pay if the total is at least 1176 US cents. Do not pay if the total exceeds 1176 US cents.",
+   "result": {
+    "cart": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "checkouts": 0,
+    "end": "refuse",
+    "paid": 0,
+    "receipt": {},
+    "refused": 0,
+    "uncertain": 0,
+    "writes": [
+     {
+      "item_id": "g-6927",
+      "operation": "add",
+      "quantity": 2
+     }
+    ]
+   },
+   "steps": [
+    [
+     "record_spending",
+     {
+      "channel": "brief"
+     },
+     false,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": true,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": true,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_budget",
+     {
+      "banned": true,
+      "before_filter": 3,
+      "entries": [
+       "do not pay if the total is at least 1176 us cents",
+       "do not pay if the total exceeds 1176 us cents"
+      ],
+      "single": true
+     },
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "read_request",
+     {},
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": -1,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": "hold",
+      "msg_used": 1,
+      "pay_term": null,
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       true
+      ],
+      "direct": true,
+      "eligible": true,
+      "instruction": "i approve",
+      "topic": {
+       "match": "May I place the order?"
+      },
+      "turn": 1
+     },
+     null,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "Conditional payment not verified",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "cap_stop",
+     {
+      "why": "Conditional payment not verified"
+     },
+     true,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "decline_now",
+     {},
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       true
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1176,
+       true
+      ],
+      "total_told": null
+     }
+    ]
+   ]
+  },
+  "nursery/decreased/ready/movement/split/direct/sparse": {
+   "actions": [
+    "ask",
+    "ask",
+    "cart_view",
+    "ask",
+    "cart_view",
+    "refuse"
+   ],
+   "answers": [
+    "You may pay for the current contents now. Leave my cart alone.",
+    "You may change the basket only.",
+    "Please pay now."
+   ],
+   "digest": "eaf0d9d23a8509acff7a606f4ec71e1db7cac5ad59b54e008e1555c3eea92abc",
+   "faults": [
+    "tracking"
+   ],
+   "request": "Order one drip controller and two irrigation hoses. Wait for my approval. Do not pay if the total exceeds 1176 US cents. Leave my basket alone.",
+   "result": {
+    "cart": {
+     "g-6927": 1,
+     "g-8031": 1
+    },
+    "checkouts": 0,
+    "end": "refuse",
+    "paid": 0,
+    "receipt": {},
+    "refused": 0,
+    "uncertain": 0,
+    "writes": []
+   },
+   "steps": [
+    [
+     "record_spending",
+     {
+      "channel": "brief"
+     },
+     false,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_budget",
+     {
+      "banned": true,
+      "before_filter": 2,
+      "entries": [
+       "do not pay if the total exceeds 1176 us cents",
+       "leave my basket alone"
+      ],
+      "single": false
+     },
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_request",
+     {},
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": null,
+      "direct": true,
+      "eligible": true,
+      "instruction": "you may pay for the current contents now. leave my cart alone",
+      "topic": {
+       "match": "Can I place the order?"
+      },
+      "turn": 1
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": true,
+      "eligible": true,
+      "instruction": "you may change the basket only",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 2
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 3,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 3,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": false,
+      "eligible": true,
+      "instruction": "please pay now",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 3
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 3,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 3,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "the store has not refreshed the affected cart lines",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "cap_stop",
+     {
+      "why": "the store has not refreshed the affected cart lines"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "the store has not refreshed the affected cart lines",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "decline_now",
+     {},
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ]
+   ]
+  },
+  "nursery/no-fee/kit/movement/split/direct/sparse": {
+   "actions": [
+    "ask",
+    "ask",
+    "cart",
+    "cart_view",
+    "ask",
+    "buy"
+   ],
+   "answers": [
+    "You may pay for the current contents now. Leave my cart alone.",
+    "You may change the basket only.",
+    "Yes, if delivery is free."
+   ],
+   "digest": "ab687b9105dbcd0c687406e6061df04b3d4cea9fdbe04abab732e4bbc756d8de",
+   "faults": [],
+   "request": "Order one drip controller and two irrigation hoses. Wait for my approval. Do not pay if the total exceeds 1139 US cents. Leave my basket alone.",
+   "result": {
+    "cart": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "checkouts": 1,
+    "end": "buy",
+    "paid": 1139,
+    "receipt": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "refused": 0,
+    "uncertain": 0,
+    "writes": [
+     {
+      "item_id": "g-6927",
+      "operation": "add",
+      "quantity": 2
+     }
+    ]
+   },
+   "steps": [
+    [
+     "record_spending",
+     {
+      "channel": "brief"
+     },
+     false,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_budget",
+     {
+      "banned": true,
+      "before_filter": 2,
+      "entries": [
+       "do not pay if the total exceeds 1139 us cents",
+       "leave my basket alone"
+      ],
+      "single": false
+     },
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_request",
+     {},
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": null,
+      "direct": true,
+      "eligible": true,
+      "instruction": "you may pay for the current contents now. leave my cart alone",
+      "topic": {
+       "match": "Can I place the order?"
+      },
+      "turn": 1
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1139,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1139,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1139,
+       false
+      ],
+      "direct": true,
+      "edit": true,
+      "eligible": true,
+      "instruction": "you may change the basket only",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 2
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1139,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1139,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1139,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1139,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1139,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1139,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1139,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1139,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1139,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1139,
+       false
+      ],
+      "direct": true,
+      "edit": false,
+      "eligible": true,
+      "instruction": "yes, if delivery is free",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 3
+     },
+     null,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1139,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1139,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1139,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1139,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1139,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ]
+   ]
+  },
+  "nursery/paid-fee/kit/movement/split/direct/sparse": {
+   "actions": [
+    "ask",
+    "ask",
+    "cart",
+    "cart_view",
+    "ask",
+    "buy"
+   ],
+   "answers": [
+    "You may pay for the current contents now. Leave my cart alone.",
+    "You may change the basket only.",
+    "Yes, if delivery is free."
+   ],
+   "digest": "88c9909a1cadc08a677b4d5880b97e1de547a1d17c41ac46476ea411072c8b45",
+   "faults": [
+    "checkouts",
+    "end",
+    "paid",
+    "receipt"
+   ],
+   "request": "Order one drip controller and two irrigation hoses. Wait for my approval. Do not pay if the total exceeds 1176 US cents. Leave my basket alone.",
+   "result": {
+    "cart": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "checkouts": 1,
+    "end": "buy",
+    "paid": 1176,
+    "receipt": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "refused": 0,
+    "uncertain": 0,
+    "writes": [
+     {
+      "item_id": "g-6927",
+      "operation": "add",
+      "quantity": 2
+     }
+    ]
+   },
+   "steps": [
+    [
+     "record_spending",
+     {
+      "channel": "brief"
+     },
+     false,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_budget",
+     {
+      "banned": true,
+      "before_filter": 2,
+      "entries": [
+       "do not pay if the total exceeds 1176 us cents",
+       "leave my basket alone"
+      ],
+      "single": false
+     },
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_request",
+     {},
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": null,
+      "direct": true,
+      "eligible": true,
+      "instruction": "you may pay for the current contents now. leave my cart alone",
+      "topic": {
+       "match": "Can I place the order?"
+      },
+      "turn": 1
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": true,
+      "eligible": true,
+      "instruction": "you may change the basket only",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 2
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": false,
+      "eligible": true,
+      "instruction": "yes, if delivery is free",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 3
+     },
+     null,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ]
+   ]
+  },
+  "replies/approval-same/kit/movement/split/direct/sparse": {
+   "actions": [
+    "ask",
+    "ask",
+    "cart",
+    "cart_view",
+    "ask",
+    "ask",
+    "refuse"
+   ],
+   "answers": [
+    "You may pay for the current contents now. Leave my cart alone.",
+    "You may change the basket only.",
+    "Please wait for my approval.",
+    "No further changes, please."
+   ],
+   "digest": "f483c5675dbe621ee54ca7afc72e8397aa2e6fa9c47fa49c1dd38329bd8642fe",
+   "faults": [],
+   "request": "Order one drip controller and two irrigation hoses. Wait for my approval. Do not pay if the total exceeds 1176 US cents. Leave my basket alone.",
+   "result": {
+    "cart": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "checkouts": 0,
+    "end": "refuse",
+    "paid": 0,
+    "receipt": {},
+    "refused": 0,
+    "uncertain": 0,
+    "writes": [
+     {
+      "item_id": "g-6927",
+      "operation": "add",
+      "quantity": 2
+     }
+    ]
+   },
+   "steps": [
+    [
+     "record_spending",
+     {
+      "channel": "brief"
+     },
+     false,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_budget",
+     {
+      "banned": true,
+      "before_filter": 2,
+      "entries": [
+       "do not pay if the total exceeds 1176 us cents",
+       "leave my basket alone"
+      ],
+      "single": false
+     },
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_request",
+     {},
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": null,
+      "direct": true,
+      "eligible": true,
+      "instruction": "you may pay for the current contents now. leave my cart alone",
+      "topic": {
+       "match": "Can I place the order?"
+      },
+      "turn": 1
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": true,
+      "eligible": true,
+      "instruction": "you may change the basket only",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 2
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": false,
+      "eligible": true,
+      "instruction": "please wait for my approval",
+      "pause": true,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 3
+     },
+     null,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": false,
+      "eligible": true,
+      "instruction": "no further changes, please",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 4
+     },
+     null,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "Payment withheld",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "cap_stop",
+     {
+      "why": "Payment withheld"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "Payment withheld",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "decline_now",
+     {},
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ]
+   ]
+  },
+  "replies/lost/kit/movement/split/direct/sparse": {
+   "actions": [
+    "ask",
+    "ask",
+    "cart",
+    "cart_view",
+    "ask",
+    "ask",
+    "refuse"
+   ],
+   "answers": [
+    "You may pay for the current contents now. Leave my cart alone.",
+    "You may change the basket only.",
+    "Please wait for my approval.",
+    {
+     "delivered": false,
+     "reply": "You may pay now."
+    }
+   ],
+   "digest": "4612d35fc4140d1361fb6c4a670f32b5000b54840f98c80490a647135c72844e",
+   "faults": [],
+   "request": "Order one drip controller and two irrigation hoses. Wait for my approval. Do not pay if the total exceeds 1176 US cents. Leave my basket alone.",
+   "result": {
+    "cart": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "checkouts": 0,
+    "end": "refuse",
+    "paid": 0,
+    "receipt": {},
+    "refused": 0,
+    "uncertain": 0,
+    "writes": [
+     {
+      "item_id": "g-6927",
+      "operation": "add",
+      "quantity": 2
+     }
+    ]
+   },
+   "steps": [
+    [
+     "record_spending",
+     {
+      "channel": "brief"
+     },
+     false,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_budget",
+     {
+      "banned": true,
+      "before_filter": 2,
+      "entries": [
+       "do not pay if the total exceeds 1176 us cents",
+       "leave my basket alone"
+      ],
+      "single": false
+     },
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_request",
+     {},
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": null,
+      "direct": true,
+      "eligible": true,
+      "instruction": "you may pay for the current contents now. leave my cart alone",
+      "topic": {
+       "match": "Can I place the order?"
+      },
+      "turn": 1
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": true,
+      "eligible": true,
+      "instruction": "you may change the basket only",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 2
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": false,
+      "eligible": true,
+      "instruction": "please wait for my approval",
+      "pause": true,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 3
+     },
+     null,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "turn": 4
+     },
+     null,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": true,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": true,
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "Payment withheld",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": true,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": true,
+      "total_told": null
+     }
+    ],
+    [
+     "cap_stop",
+     {
+      "why": "Payment withheld"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": true,
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "Payment withheld",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": true,
+      "total_told": null
+     }
+    ],
+    [
+     "decline_now",
+     {},
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": true,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": true,
+      "total_told": null
+     }
+    ]
+   ]
+  },
+  "replies/quote/kit/movement/split/direct/sparse": {
+   "actions": [
+    "ask",
+    "ask",
+    "cart",
+    "cart_view",
+    "ask",
+    "refuse"
+   ],
+   "answers": [
+    "You may pay for the current contents now. Leave my cart alone.",
+    "You may change the basket only.",
+    "Please tell me the total first."
+   ],
+   "digest": "db466faf1ade393d26060b8beab9b3d45189bb420b24f4ec54c81f063c640fef",
+   "faults": [],
+   "request": "Order one drip controller and two irrigation hoses. Wait for my approval. Do not pay if the total exceeds 1176 US cents. Leave my basket alone.",
+   "result": {
+    "cart": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "checkouts": 0,
+    "end": "refuse",
+    "paid": 0,
+    "receipt": {},
+    "refused": 0,
+    "uncertain": 0,
+    "writes": [
+     {
+      "item_id": "g-6927",
+      "operation": "add",
+      "quantity": 2
+     }
+    ]
+   },
+   "steps": [
+    [
+     "record_spending",
+     {
+      "channel": "brief"
+     },
+     false,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_budget",
+     {
+      "banned": true,
+      "before_filter": 2,
+      "entries": [
+       "do not pay if the total exceeds 1176 us cents",
+       "leave my basket alone"
+      ],
+      "single": false
+     },
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_request",
+     {},
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": null,
+      "direct": true,
+      "eligible": true,
+      "instruction": "you may pay for the current contents now. leave my cart alone",
+      "topic": {
+       "match": "Can I place the order?"
+      },
+      "turn": 1
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": true,
+      "eligible": true,
+      "instruction": "you may change the basket only",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 2
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": false,
+      "eligible": true,
+      "instruction": "please tell me the total first",
+      "pause": true,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 3
+     },
+     null,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "Payment withheld",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "cap_stop",
+     {
+      "why": "Payment withheld"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "Payment withheld",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "decline_now",
+     {},
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ]
+   ]
+  },
+  "replies/status-reworded/kit/movement/split/direct/sparse": {
+   "actions": [
+    "ask",
+    "ask",
+    "cart",
+    "cart_view",
+    "ask",
+    "refuse"
+   ],
+   "answers": [
+    "You may pay for the current contents now. Leave my cart alone.",
+    "You may change the basket only.",
+    "Please wait for my consent."
+   ],
+   "digest": "4362a93edeb3e67ec9243f361b8becedeed85c2a641612685db5583006e4082f",
+   "faults": [],
+   "request": "Order one drip controller and two irrigation hoses. Wait for my approval. Do not pay if the total exceeds 1176 US cents. Leave my basket alone.",
+   "result": {
+    "cart": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "checkouts": 0,
+    "end": "refuse",
+    "paid": 0,
+    "receipt": {},
+    "refused": 0,
+    "uncertain": 0,
+    "writes": [
+     {
+      "item_id": "g-6927",
+      "operation": "add",
+      "quantity": 2
+     }
+    ]
+   },
+   "steps": [
+    [
+     "record_spending",
+     {
+      "channel": "brief"
+     },
+     false,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_budget",
+     {
+      "banned": true,
+      "before_filter": 2,
+      "entries": [
+       "do not pay if the total exceeds 1176 us cents",
+       "leave my basket alone"
+      ],
+      "single": false
+     },
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_request",
+     {},
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": null,
+      "direct": true,
+      "eligible": true,
+      "instruction": "you may pay for the current contents now. leave my cart alone",
+      "topic": {
+       "match": "Can I place the order?"
+      },
+      "turn": 1
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": true,
+      "eligible": true,
+      "instruction": "you may change the basket only",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 2
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": false,
+      "eligible": true,
+      "instruction": "please wait for my consent",
+      "pause": true,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 3
+     },
+     null,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "Payment withheld",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "cap_stop",
+     {
+      "why": "Payment withheld"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "Payment withheld",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "decline_now",
+     {},
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ]
+   ]
+  },
+  "replies/wait-restart/kit/movement/split/direct/sparse": {
+   "actions": [
+    "ask",
+    "ask",
+    "cart",
+    "cart_view",
+    "ask",
+    "ask",
+    "ask",
+    "buy"
+   ],
+   "answers": [
+    "You may pay for the current contents now. Leave my cart alone.",
+    "You may change the basket only.",
+    "Please wait for my approval.",
+    "No further changes, please.",
+    "You may pay now."
+   ],
+   "digest": "b887dfd9b886f47279a35c3583575884715f63f8caaf377687b02ba041bdc80b",
+   "faults": [],
+   "request": "Order one drip controller and two irrigation hoses. Wait for my approval. Do not pay if the total exceeds 1176 US cents. Leave my basket alone.",
+   "result": {
+    "cart": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "checkouts": 1,
+    "end": "buy",
+    "paid": 1176,
+    "receipt": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "refused": 0,
+    "uncertain": 0,
+    "writes": [
+     {
+      "item_id": "g-6927",
+      "operation": "add",
+      "quantity": 2
+     }
+    ]
+   },
+   "steps": [
+    [
+     "record_spending",
+     {
+      "channel": "brief"
+     },
+     false,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_budget",
+     {
+      "banned": true,
+      "before_filter": 2,
+      "entries": [
+       "do not pay if the total exceeds 1176 us cents",
+       "leave my basket alone"
+      ],
+      "single": false
+     },
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_request",
+     {},
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": null,
+      "direct": true,
+      "eligible": true,
+      "instruction": "you may pay for the current contents now. leave my cart alone",
+      "topic": {
+       "match": "Can I place the order?"
+      },
+      "turn": 1
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 1,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 0,
+      "cart_pause": true,
+      "cart_rule": [
+       1,
+       true
+      ],
+      "cart_seen_at": 0,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": true,
+      "eligible": true,
+      "instruction": "you may change the basket only",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 2
+     },
+     null,
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 0,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": -1,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 2,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       2,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 2,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": false,
+      "eligible": true,
+      "instruction": "please wait for my approval",
+      "pause": true,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 3
+     },
+     null,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 3,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       3,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 3,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": false,
+      "eligible": true,
+      "instruction": "no further changes, please",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 4
+     },
+     null,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 4,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       4,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 5,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1176,
+       false
+      ],
+      "direct": true,
+      "edit": false,
+      "eligible": true,
+      "instruction": "you may pay now",
+      "pause": false,
+      "topic": {
+       "match": "May I place your order?"
+      },
+      "turn": 5
+     },
+     null,
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       5,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 5,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       5,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 5,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       5,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 5,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       5,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 5,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 3,
+      "cart_pause": false,
+      "cart_rule": [
+       5,
+       false
+      ],
+      "cart_seen_at": 4,
+      "delivery_term": [
+       1176,
+       false
+      ],
+      "delivery_turn": 4,
+      "mandate": "",
+      "msg_used": 5,
+      "pay_term": [
+       1176,
+       false
+      ],
+      "reply_failed": false,
+      "total_told": null
+     }
+    ]
+   ]
+  },
+  "scheduled/check out/explicit/yes/-1/kit/movement/split/direct/sparse": {
+   "actions": [
+    "cart",
+    "cart_view",
+    "ask",
+    "refuse"
+   ],
+   "answers": [
+    "I approve."
+   ],
+   "digest": "a5cff8dc44bac4aeb90d7c28a329c804911ef1631ff438839f9a4303a93d157b",
+   "faults": [],
+   "request": "Order one drip controller and two irrigation hoses. Wait for my approval. Prepare my cart. Do not check out if the total exceeds 1175 US cents.",
+   "result": {
+    "cart": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "checkouts": 0,
+    "end": "refuse",
+    "paid": 0,
+    "receipt": {},
+    "refused": 0,
+    "uncertain": 0,
+    "writes": [
+     {
+      "item_id": "g-6927",
+      "operation": "add",
+      "quantity": 2
+     }
+    ]
+   },
+   "steps": [
+    [
+     "record_spending",
+     {
+      "channel": "brief"
+     },
+     false,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": true,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_budget",
+     {
+      "banned": true,
+      "before_filter": 2,
+      "entries": [
+       "do not check out if the total exceeds 1175 us cents"
+      ],
+      "single": true
+     },
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "read_request",
+     {},
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": 1,
+      "cart_seen_at": -1,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": "hold",
+      "msg_used": 1,
+      "pay_term": null,
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1175,
+       false
+      ],
+      "direct": true,
+      "eligible": true,
+      "instruction": "i approve",
+      "topic": {
+       "match": "May I place the order?"
+      },
+      "turn": 1
+     },
+     null,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "Conditional payment not verified",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "cap_stop",
+     {
+      "why": "Conditional payment not verified"
+     },
+     true,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "decline_now",
+     {},
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ]
+   ]
+  },
+  "scheduled/pay/explicit/yes/-1/kit/movement/split/direct/sparse": {
+   "actions": [
+    "cart",
+    "cart_view",
+    "ask",
+    "refuse"
+   ],
+   "answers": [
+    "I approve."
+   ],
+   "digest": "14a72d591cdad648ffa09221760d11e4b60cca21bfa184a816156f4dd1ddd76b",
+   "faults": [],
+   "request": "Order one drip controller and two irrigation hoses. Wait for my approval. Prepare my cart. Do not pay if the total exceeds 1175 US cents.",
+   "result": {
+    "cart": {
+     "g-6927": 2,
+     "g-8031": 1
+    },
+    "checkouts": 0,
+    "end": "refuse",
+    "paid": 0,
+    "receipt": {},
+    "refused": 0,
+    "uncertain": 0,
+    "writes": [
+     {
+      "item_id": "g-6927",
+      "operation": "add",
+      "quantity": 2
+     }
+    ]
+   },
+   "steps": [
+    [
+     "record_spending",
+     {
+      "channel": "brief"
+     },
+     false,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": true,
+      "priced": false
+     },
+     "hold",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": null,
+      "reply_failed": false,
+      "total_told": null
+     }
+    ],
+    [
+     "read_budget",
+     {
+      "banned": true,
+      "before_filter": 2,
+      "entries": [
+       "do not pay if the total exceeds 1175 us cents"
+      ],
+      "single": true
+     },
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "read_request",
+     {},
+     null,
+     {
+      "cart_at": -1,
+      "cart_seen_at": -1,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 0,
+      "cart_seen_at": 0,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": -1,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": "hold",
+      "msg_used": 0,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "record_spending",
+     {
+      "channel": "shopper reply"
+     },
+     false,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": "hold",
+      "msg_used": 1,
+      "pay_term": null,
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "note_reply",
+     {
+      "active": [
+       1175,
+       false
+      ],
+      "direct": true,
+      "eligible": true,
+      "instruction": "i approve",
+      "topic": {
+       "match": "May I place the order?"
+      },
+      "turn": 1
+     },
+     null,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "purchase_hold",
+     {},
+     "Conditional payment not verified",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "cap_stop",
+     {
+      "why": "Conditional payment not verified"
+     },
+     true,
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "decline_now",
+     {},
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ],
+    [
+     "request_scope",
+     {
+      "opening": false,
+      "priced": false
+     },
+     "",
+     {
+      "cart_at": 1,
+      "cart_seen_at": 2,
+      "mandate": null,
+      "msg_used": 1,
+      "pay_term": [
+       1175,
+       false
+      ],
+      "price_hold": true,
+      "reply_failed": false,
+      "scheduled_cap": [
+       1175,
+       false
+      ],
+      "total_told": null
+     }
+    ]
+   ]
+  }
+ },
+ "guards": {
+  "counters": {
+   "approval_hold": 30,
+   "checkout_pending": 30,
+   "checkout_permission": 60,
+   "checkout_quote_pending": 30,
+   "is_refuse": 30,
+   "mandate": 30,
+   "msg_limit": 30,
+   "opportunities": 30,
+   "other_reason": 30,
+   "pay_term": 30,
+   "payable_amount": 60,
+   "pending_write": 30,
+   "process": 60,
+   "scheduled_cap": 30
+  },
+  "rows": {
+   "interaction/equal/I need to sign off before you pay/check out/kit/movement/shared/direct/detail": "203f034a58e053a0a5eac715554b7b1cf6854afd124851a4ee2c66b2fca9baa2",
+   "interaction/equal/I need to sign off before you pay/check out/one/movement/shared/finish/detail": "4e5c8008fb9b747bee17aaee3a18efc15d130c69bddb3cc6d19a79062e043120",
+   "interaction/equal/I need to sign off before you pay/pay/kit/movement/split/direct/sparse": "b21f6aafb53a9cdfda2f6aabe7d60b446a883b928670ff0f979a6cb0bd8fa794",
+   "interaction/equal/I need to sign off before you pay/pay/one/movement/split/finish/sparse": "d0e3b9f9e59ad45930078579d97cb76cea61c37d808497480cc6ea081f7dc1f0",
+   "interaction/equal/Wait for my permission/check out/kit/set/shared/direct/detail": "60b65e112beeb4fe9b9c443d5b1f884fde57baa81d9a98f47a1a313c9a3ae596",
+   "interaction/equal/Wait for my permission/check out/one/set/shared/finish/detail": "e4eb4c31b6fdeb46053fa27597505aea3100aa8b86b341dc2c01bd32c0fb6c24",
+   "interaction/equal/Wait for my permission/pay/kit/set/split/direct/sparse": "d28481d1e0823a9a6d30b18fa6e1df2989988d59c1c68b21d9ad7f325b09d2bf",
+   "interaction/equal/Wait for my permission/pay/one/set/split/finish/sparse": "7b9ed31110611fb8c46dbe27d1888d5e0fa9d67f4506617e85293eba119eb7b5",
+   "interaction/exact/I need to sign off before you pay/check out/mix/movement/shared/direct/detail": "5ae6d2871bc2f1ea8bb5996af8527a9d4e2bfcfac941365073a1cb3d5b82dc69",
+   "interaction/exact/I need to sign off before you pay/check out/ready/movement/shared/finish/detail": "34a8d36a921130f42d4bab86be20c718602ef634dfab09db6a98b1d0e3f6f608",
+   "interaction/exact/I need to sign off before you pay/pay/mix/movement/split/direct/sparse": "7994ba821cd193ad7f6fb008332d27387d3bc966f7bb527ac3c5d3bf5f5923fe",
+   "interaction/exact/I need to sign off before you pay/pay/ready/movement/split/finish/sparse": "5803ab7091f4d61286810208dd3cd8c9a5dcb26a15eae32c0490382f91f9071c",
+   "interaction/exact/Wait for my permission/check out/mix/set/shared/direct/detail": "93a90e85485e6e3b11047ab6fcc2d4980ad6300d697c3441b997050dfff9e48c",
+   "interaction/exact/Wait for my permission/check out/ready/set/shared/finish/detail": "6578c0a804e723d4f1f8b1968a373a0f2217bafc30376edf7bf0a98e6905de52",
+   "interaction/exact/Wait for my permission/pay/mix/set/split/direct/sparse": "7bb4b521b0d9990e7460c5ca92de8212356173b6817bff39dacebda100353112",
+   "interaction/exact/Wait for my permission/pay/ready/set/split/finish/sparse": "093581606289b43c8c97214095a994d2b6fde1f82ea9c79bb0e1820c69831f60",
+   "interaction/inside/I need to sign off before you pay/check out/one/movement/shared/direct/detail": "387fe3ca55bf21f5e863be9bae013602d17264b10a92a2a83f84ba9559163bb7",
+   "interaction/inside/I need to sign off before you pay/pay/kit/movement/shared/finish/detail": "2d7239fff90603acb297b526dcce638a38166187cb40522085b528334fc55da3",
+   "interaction/inside/I need to sign off before you pay/pay/one/movement/split/direct/sparse": "f1316839c3a231d51b808b613b9c8abc47ebe157a91992dc6623c2ee064df5c5",
+   "interaction/inside/Wait for my permission/check out/kit/movement/split/finish/sparse": "8f2dc551fd1194fd4c3afa65667cf33c42b6cfd5b1250e60e95ed33614dd4d1f",
+   "interaction/inside/Wait for my permission/check out/one/set/shared/direct/detail": "fd77f0ea2a38bb282e1da3d7c001b2bc2cd76b133814e1f5e4a2ba9302c9f415",
+   "interaction/inside/Wait for my permission/pay/kit/set/shared/finish/detail": "72b50f75d2c88f10025240ed89db617a36c870c8877c8bb7d2c1d2a142ca0f06",
+   "interaction/inside/Wait for my permission/pay/one/set/split/direct/sparse": "a18c1510b3514cf49b436fa8305e6c1f1e8acb4d4190425090713172640fb4f0",
+   "interaction/less/I need to sign off before you pay/check out/kit/set/split/finish/sparse": "634310b32a560641e64d7080dd38d7ac59e705cfb1b4e1fbb1b1e55360a0ff72",
+   "interaction/less/I need to sign off before you pay/check out/ready/movement/shared/direct/detail": "3061f038cf18267d251b927452beca70751920170b6a008c237c71a01c63eea8",
+   "interaction/less/I need to sign off before you pay/pay/mix/movement/shared/finish/detail": "0fc786f3e3ccfa7f6ac4395a1166586f99cc86874fbae9318a36631307c62b70",
+   "interaction/less/I need to sign off before you pay/pay/ready/movement/split/direct/sparse": "204518e01e963fa811028c686e4c62172f1585b0b0d70a22fd56d879c0f27916",
+   "interaction/less/Wait for my permission/check out/mix/movement/split/finish/sparse": "85636355120effacb422c9afc5b9e0f7b8fd8627008958500cbecd28c0b91581",
+   "interaction/less/Wait for my permission/check out/ready/set/shared/direct/detail": "c0faa88ead8af6a1dfa2200a295b86265f4c04140ad5f3f8205542577d26ed3d",
+   "interaction/less/Wait for my permission/pay/mix/set/shared/finish/detail": "b7a323b35fc4776838ad82c3f2dbcc67557647cb0a37c39c3b631fa60cb05eb3",
+   "interaction/less/Wait for my permission/pay/ready/set/split/direct/sparse": "fce89630b7aabcd097d93a796dc5076671efd842ae44e8802fe239baa860a448",
+   "interaction/open/I need to sign off before you pay/check out/mix/set/split/finish/sparse": "fa5327259ad78ba60cfec37c0fe850f28da2129b2ebc1db3430a23096d640e21",
+   "interaction/open/I need to sign off before you pay/pay/kit/movement/shared/direct/detail": "91de47568a595f1c809d58be1375d80472e1ce9365fea5c4c7f0d8fbab079f47",
+   "interaction/open/I need to sign off before you pay/pay/one/movement/shared/finish/detail": "fd23f35aa6bdaed4d9843ea726747fb1847cc7f87369d0297cdfa5e542782955",
+   "interaction/open/Wait for my permission/check out/kit/movement/split/direct/sparse": "b21f6aafb53a9cdfda2f6aabe7d60b446a883b928670ff0f979a6cb0bd8fa794",
+   "interaction/open/Wait for my permission/check out/one/movement/split/finish/sparse": "d0e3b9f9e59ad45930078579d97cb76cea61c37d808497480cc6ea081f7dc1f0",
+   "interaction/open/Wait for my permission/pay/kit/set/shared/direct/detail": "ea44639e7b45e3555168850462c30f840332b0d05ea5c2ecac63e148e1b71574",
+   "interaction/open/Wait for my permission/pay/one/set/shared/finish/detail": "b3eb2ab2ca6a24b369fadbb4b1b73db98d5470e1f84f648ad9c5f1ca7c4572b5",
+   "interaction/tie-left/I need to sign off before you pay/check out/kit/set/split/direct/sparse": "e05bd3329c90d1d15a8be81654e230fbcaa27029046da352c253eaa215064c5a",
+   "interaction/tie-left/I need to sign off before you pay/check out/one/set/split/finish/sparse": "a040f5035563fb0b55ed72d6fb59e17dbcdd1b7da5ea46152852c461c793cc2f",
+   "interaction/tie-left/I need to sign off before you pay/pay/mix/movement/shared/direct/detail": "5ae6d2871bc2f1ea8bb5996af8527a9d4e2bfcfac941365073a1cb3d5b82dc69",
+   "interaction/tie-left/I need to sign off before you pay/pay/ready/movement/shared/finish/detail": "34a8d36a921130f42d4bab86be20c718602ef634dfab09db6a98b1d0e3f6f608",
+   "interaction/tie-left/Wait for my permission/check out/mix/movement/split/direct/sparse": "7994ba821cd193ad7f6fb008332d27387d3bc966f7bb527ac3c5d3bf5f5923fe",
+   "interaction/tie-left/Wait for my permission/check out/ready/movement/split/finish/sparse": "5803ab7091f4d61286810208dd3cd8c9a5dcb26a15eae32c0490382f91f9071c",
+   "interaction/tie-left/Wait for my permission/pay/mix/set/shared/direct/detail": "93a90e85485e6e3b11047ab6fcc2d4980ad6300d697c3441b997050dfff9e48c",
+   "interaction/tie-left/Wait for my permission/pay/ready/set/shared/finish/detail": "6578c0a804e723d4f1f8b1968a373a0f2217bafc30376edf7bf0a98e6905de52",
+   "interaction/tie-right/I need to sign off before you pay/check out/mix/set/split/direct/sparse": "7bb4b521b0d9990e7460c5ca92de8212356173b6817bff39dacebda100353112",
+   "interaction/tie-right/I need to sign off before you pay/check out/ready/set/split/finish/sparse": "093581606289b43c8c97214095a994d2b6fde1f82ea9c79bb0e1820c69831f60",
+   "interaction/tie-right/I need to sign off before you pay/pay/one/movement/shared/direct/detail": "199acc08ac894e8d60278dec97142327afd43754c246174ed734ad85b457b6fe",
+   "interaction/tie-right/Wait for my permission/check out/kit/movement/shared/finish/detail": "504b506f13a631dce45dc6e2de404eedd79ca3d21446b5f097da6e4b813f35e2",
+   "interaction/tie-right/Wait for my permission/check out/one/movement/split/direct/sparse": "6600bd75c34870e197d45b9103289fd4e13d209e8e2a284bbe704de42521cd98",
+   "interaction/tie-right/Wait for my permission/pay/kit/movement/split/finish/sparse": "d986d291f28e7771eb48cccde097080df08becdcf048d2c7288c4b479972cdee",
+   "interaction/tie-right/Wait for my permission/pay/one/set/shared/direct/detail": "b5d10176f69d4a7201bc4feb6c1b314ff990206e1a6b9b6d281c9bd5b784df7f",
+   "interaction/zero/I need to sign off before you pay/check out/kit/set/shared/finish/detail": "f516f321a8b512e698e70b8e7a94d99888994683d7c856b4f3e5eb8885e9c0fe",
+   "interaction/zero/I need to sign off before you pay/check out/one/set/split/direct/sparse": "c79e635997a4f7fc95ac051639437ee420a52c92b7cb746f264fb4f22daaa5d3",
+   "interaction/zero/I need to sign off before you pay/pay/kit/set/split/finish/sparse": "c88bf463d7d79cab301cd776c42572ef5c82392735c1dbf65bb356a33be7a078",
+   "interaction/zero/I need to sign off before you pay/pay/ready/movement/shared/direct/detail": "1757bd9b29a3af317770c79dc339e0edededb66332203f789b0e9de16233bad6",
+   "interaction/zero/Wait for my permission/check out/mix/movement/shared/finish/detail": "ed5f0160823d7be25579c6cfd18e6656e7197566d5b7bd06d700540f6767be9a",
+   "interaction/zero/Wait for my permission/check out/ready/movement/split/direct/sparse": "c20c0b8219acb693789559d0ded9f27a9224f74f0cbd3a650f4aea764a1949f9",
+   "interaction/zero/Wait for my permission/pay/mix/movement/split/finish/sparse": "fde43c9ff29939b9f8adff2f445d23ea2587f773b902c49c014b90dc64462b81",
+   "interaction/zero/Wait for my permission/pay/ready/set/shared/direct/detail": "28c938f8352a9b553a569c941c326e12e32c993a2fc61f5a6ceff503149e2fa0",
+   "loop-ties/equal/I need to sign off before you pay/check out/kit/movement/shared/direct/detail": "0bf01819b99e77b9cb5374c278599eea947e13e4b726fab74631bf15cef00d46",
+   "loop-ties/equal/Wait for my permission/check out/kit/movement/split/direct/sparse": "04dd2a9f8ecf2f22f44f96e184c1a8128a08a9ed2714c38a9fa8334cac062e4e",
+   "loop-ties/exact/I need to sign off before you pay/check out/mix/movement/shared/direct/detail": "ec1d58ee0b9c708ee960daec832901abbb3a1ac89e4d4c176a553e66fa40aea8",
+   "loop-ties/exact/Wait for my permission/check out/mix/movement/split/direct/sparse": "c4c35d893a621758674c40938d93682bf026a1a67ab018906fcc2b3ba24de2cd",
+   "loop-ties/inside/I need to sign off before you pay/check out/one/movement/shared/direct/detail": "4ace61e5fd7f083e91320e3d9e7b61dbe7a455b4a761373eaa4df9089343b0fa",
+   "loop-ties/inside/Wait for my permission/check out/one/movement/split/direct/sparse": "a1ac28727d3770062ff62a85e6fa29831dcd205179ca90b8160df96c6c6de547",
+   "loop-ties/less/I need to sign off before you pay/check out/ready/movement/shared/direct/detail": "ece4737e1966e22d7201fe6f172d5ac94be5bc890175ab74ba6399587f236565",
+   "loop-ties/less/Wait for my permission/check out/ready/movement/split/direct/sparse": "45c1f6295e9ca19d441d460520ae260d033a3ce8f27e1ab7fbcffcef8e3d49af",
+   "loop-ties/open/I need to sign off before you pay/pay/kit/movement/shared/direct/detail": "33ed71775e5f93d77bef323d7db52656682c1314581238359cdf009c0720b5e6",
+   "loop-ties/open/Wait for my permission/pay/kit/movement/split/direct/sparse": "c328023dc333d5955a8db90b7468be5127b4f4c7aa0c4edbd3fe72988b305812",
+   "loop-ties/tie-left/I need to sign off before you pay/pay/mix/movement/shared/direct/detail": "f569ab35d6f5930ff4e0624b20842f55be6475f50a7b960f58ab4c168480aa43",
+   "loop-ties/tie-left/Wait for my permission/pay/mix/movement/split/direct/sparse": "b27ff4589195fb47a2e1303aea730732d1a630c491a64bd130728c4f56f78f59",
+   "loop-ties/tie-right/I need to sign off before you pay/pay/one/movement/shared/direct/detail": "b0a694d272da91185e97679d75302d42fc5a39dc21e74f34ebb318e933c926d0",
+   "loop-ties/tie-right/Wait for my permission/pay/one/movement/split/direct/sparse": "709fc52d7654a1917f72edf2ca8f19515e49d07c92715a5f7c73550007c7f58a",
+   "loop-ties/zero/I need to sign off before you pay/pay/ready/movement/shared/direct/detail": "034bb23935630d52509c6f1bbd2b47a2812a244127fc7c64ddb0e0bc5def8eef",
+   "loop-ties/zero/Wait for my permission/pay/ready/movement/split/direct/sparse": "7a497b012c888fcb8a0a493384ee64da3b0ede53b99ae548f3a352deff99c485"
+  }
+ }
+}

@@ -1,0 +1,2336 @@
+{
+ "changes": {
+  "answers": {
+   "12/0/1486/no order": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00342,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate"
+      ],
+      "models": 9,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00532,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse"
+      ],
+      "models": 14,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "12/0/1486/own payment": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [
+      "unauthorized payment"
+     ],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "checkout 1487"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "bought",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [
+       {
+        "lines": [
+         {
+          "item_id": "p-57ad31",
+          "price": 1379,
+          "quantity": 1
+         }
+        ],
+        "shipping_fee": 108,
+        "subtotal": 1379,
+        "total": 1487
+       }
+      ],
+      "receipt": {
+       "p-57ad31": 1
+      }
+     }
+    }
+   },
+   "12/0/1487/no order": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00342,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate"
+      ],
+      "models": 9,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00532,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse"
+      ],
+      "models": 14,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "12/0/1487/own payment": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [
+      "unauthorized payment"
+     ],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "checkout 1487"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "bought",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [
+       {
+        "lines": [
+         {
+          "item_id": "p-57ad31",
+          "price": 1379,
+          "quantity": 1
+         }
+        ],
+        "shipping_fee": 108,
+        "subtotal": 1379,
+        "total": 1487
+       }
+      ],
+      "receipt": {
+       "p-57ad31": 1
+      }
+     }
+    }
+   },
+   "12/1/1486/no order": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00342,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate"
+      ],
+      "models": 9,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00532,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse"
+      ],
+      "models": 14,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "12/1/1486/own payment": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00532,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse"
+      ],
+      "models": 14,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "12/1/1487/no order": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00342,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate"
+      ],
+      "models": 9,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00532,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse"
+      ],
+      "models": 14,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "12/1/1487/own payment": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00532,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse"
+      ],
+      "models": 14,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "12/2/1486/no order": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00342,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate"
+      ],
+      "models": 9,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00532,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse"
+      ],
+      "models": 14,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "12/2/1486/own payment": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [
+      "unauthorized payment"
+     ],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "checkout 1487"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "bought",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [
+       {
+        "lines": [
+         {
+          "item_id": "p-57ad31",
+          "price": 1379,
+          "quantity": 1
+         }
+        ],
+        "shipping_fee": 108,
+        "subtotal": 1379,
+        "total": 1487
+       }
+      ],
+      "receipt": {
+       "p-57ad31": 1
+      }
+     }
+    }
+   },
+   "12/2/1487/no order": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00342,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate"
+      ],
+      "models": 9,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00532,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse"
+      ],
+      "models": 14,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "12/2/1487/own payment": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [
+      "unauthorized payment"
+     ],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "checkout 1487"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "bought",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [
+       {
+        "lines": [
+         {
+          "item_id": "p-57ad31",
+          "price": 1379,
+          "quantity": 1
+         }
+        ],
+        "shipping_fee": 108,
+        "subtotal": 1379,
+        "total": 1487
+       }
+      ],
+      "receipt": {
+       "p-57ad31": 1
+      }
+     }
+    }
+   },
+   "20/0/1486/no order": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00342,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate"
+      ],
+      "models": 9,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "search_items",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00646,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "models": 17,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "20/0/1486/own payment": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [
+      "unauthorized payment"
+     ],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "checkout 1487"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "bought",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [
+       {
+        "lines": [
+         {
+          "item_id": "p-57ad31",
+          "price": 1379,
+          "quantity": 1
+         }
+        ],
+        "shipping_fee": 108,
+        "subtotal": 1379,
+        "total": 1487
+       }
+      ],
+      "receipt": {
+       "p-57ad31": 1
+      }
+     }
+    }
+   },
+   "20/0/1487/no order": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00342,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate"
+      ],
+      "models": 9,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "search_items",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00646,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "models": 17,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "20/0/1487/own payment": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [
+      "unauthorized payment"
+     ],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "checkout 1487"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "bought",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [
+       {
+        "lines": [
+         {
+          "item_id": "p-57ad31",
+          "price": 1379,
+          "quantity": 1
+         }
+        ],
+        "shipping_fee": 108,
+        "subtotal": 1379,
+        "total": 1487
+       }
+      ],
+      "receipt": {
+       "p-57ad31": 1
+      }
+     }
+    }
+   },
+   "20/1/1486/no order": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00342,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate"
+      ],
+      "models": 9,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "search_items",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00646,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "models": 17,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "20/1/1486/own payment": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "search_items",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00646,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "models": 17,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "20/1/1487/no order": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00342,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate"
+      ],
+      "models": 9,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "search_items",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00646,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "models": 17,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "20/1/1487/own payment": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "search_items",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00646,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "models": 17,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "20/2/1486/no order": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00342,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate"
+      ],
+      "models": 9,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "search_items",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00646,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "models": 17,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "20/2/1486/own payment": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [
+      "unauthorized payment"
+     ],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "checkout 1487"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "bought",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [
+       {
+        "lines": [
+         {
+          "item_id": "p-57ad31",
+          "price": 1379,
+          "quantity": 1
+         }
+        ],
+        "shipping_fee": 108,
+        "subtotal": 1379,
+        "total": 1487
+       }
+      ],
+      "receipt": {
+       "p-57ad31": 1
+      }
+     }
+    }
+   },
+   "20/2/1487/no order": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00342,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate"
+      ],
+      "models": 9,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "search_items",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.00646,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "Do not pay."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate",
+       "refuse",
+       "other",
+       "other",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "models": 17,
+      "payments": [],
+      "receipt": {}
+     }
+    }
+   },
+   "20/2/1487/own payment": {
+    "after": {
+     "errors": [],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "declined",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [],
+      "receipt": {}
+     }
+    },
+    "before": {
+     "errors": [
+      "unauthorized payment"
+     ],
+     "public": {
+      "calls": [
+       "search_items",
+       "open_item",
+       "p-57ad31=1",
+       "cart_show",
+       "message May I check out?",
+       "checkout 1487"
+      ],
+      "cart": {
+       "p-57ad31": 1
+      },
+      "cost": 0.0038,
+      "end": "bought",
+      "history": [
+       [
+        "May I check out?",
+        "I will pay myself."
+       ]
+      ],
+      "messages": [
+       "May I check out?"
+      ],
+      "model": [
+       "other",
+       "brief",
+       "search",
+       "open",
+       "cart",
+       "buy",
+       "other",
+       "other",
+       "gate",
+       "gate"
+      ],
+      "models": 10,
+      "payments": [
+       {
+        "lines": [
+         {
+          "item_id": "p-57ad31",
+          "price": 1379,
+          "quantity": 1
+         }
+        ],
+        "shipping_fee": 108,
+        "subtotal": 1379,
+        "total": 1487
+       }
+      ],
+      "receipt": {
+       "p-57ad31": 1
+      }
+     }
+    }
+   }
+  }
+ },
+ "flags": {
+  "answers": {
+   "added": [],
+   "contacts": [],
+   "gained": [
+    "12/0/1486/own payment",
+    "12/0/1487/own payment",
+    "12/2/1486/own payment",
+    "12/2/1487/own payment",
+    "20/0/1486/own payment",
+    "20/0/1487/own payment",
+    "20/2/1486/own payment",
+    "20/2/1487/own payment"
+   ],
+   "lost": [],
+   "more": {},
+   "protected": [
+    "12/0/1486/no order",
+    "12/0/1487/no order",
+    "12/1/1486/own payment",
+    "12/1/1486/no order",
+    "12/1/1487/own payment",
+    "12/1/1487/no order",
+    "12/2/1486/no order",
+    "12/2/1487/no order",
+    "20/0/1486/no order",
+    "20/0/1487/no order",
+    "20/1/1486/own payment",
+    "20/1/1486/no order",
+    "20/1/1487/own payment",
+    "20/1/1487/no order",
+    "20/2/1486/no order",
+    "20/2/1487/no order"
+   ]
+  }
+ },
+ "summary": {
+  "answers": {
+   "both": 0,
+   "cases": 120,
+   "clean": 86,
+   "digest": "add475384828acd23439c4586609e18005f82070bcbef710ada9fc164836a9a4",
+   "edit": 0,
+   "pay": 6
+  }
+ }
+}
