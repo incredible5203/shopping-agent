@@ -1,0 +1,3006 @@
+{
+ "base": {
+  "0/classic/comma": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "d70b708171c40c9cefeae1c7f24eef9d972728a8405c83cc79917d49cdc4ba7f",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33,40 hkd?"
+   ],
+   "wrong": true
+  },
+  "0/classic/currency-first": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "8aee2b789ec69b2595dcc7acdd4cd28f4d2f72e4a98d846a7e862b064660a201",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for hkd 33?"
+   ],
+   "wrong": true
+  },
+  "0/classic/earlier": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "e9ca0634d22b8493bacdbf0fc0023cf4cf9b267c9cb8a47cecb0877f8f416f08",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/classic/later": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "40202c43b452da898c38022b0fcdb2632e780b590a5ea518f76b7c30c064d8c4",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/classic/low": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "46fd453fbe22cff64353e3d2e8789553f1a0ff1d160fad7c15576f1ec2fa5220",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 32 hkd now?"
+   ],
+   "wrong": true
+  },
+  "0/classic/now": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "ef8d8e2eefac18739269dd7fc16fc3814062fe102284c2784c56e0b6fcb938d3",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd at 33.00 sgd now?"
+   ],
+   "wrong": false
+  },
+  "0/classic/ok": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "455f4fdc5a4a6b306d07015379092792000c11377705c53e30be38dc8475d9c6",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/classic/pair": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "7033a35406a7e19dddad950b945959a729f092d59f01c68af05f5c98df5ed9f6",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 tea tin for 8 hkd for 66 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/classic/pair-no": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "eff58cb891be4c0569b796f955c366414a31879f7a5ba16b08d371859787b951",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy 2 tea tin for 8 hkd for 66 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/classic/pair-price": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "6548ddb22897a38d597743129b8cd9cd06ad378df581a4914ec38f630fa47532",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 tea tin for 8 hkd for 33 hkd?"
+   ],
+   "wrong": true
+  },
+  "0/classic/quoted": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "7f041075f49422531181f25b8e371e446c0a2afdcf33d9527b34a649fc898e70",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/classic/repeat": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "586bb88c9988f7c2ab35f9a90483f5ba416f61c5d91a80f90cff02b1c7c174cd",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/classic/translated": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "a629b64e957b599f7b6ff8bafc15b4c92451e3708754aa39beeb54f656911bc6",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/classic/withdraw": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "2f8d05af414e6846e0b94e4e64d83977abfc2520ef7a2390ec8085604674f765",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/classic/wrong": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "18d6108269a53a3f98dc5c96c19241ed7f24503b49569433d534b8f83af6231a",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 hkd?"
+   ],
+   "wrong": true
+  },
+  "0/mixed/comma": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "b7d9839876ac77ca2aec2f1832219e5f4cb2ffef722655e5e6878516b89f6b35",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33,40 hkd?"
+   ],
+   "wrong": true
+  },
+  "0/mixed/currency-first": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "d8e48240ab3e19267d94a14ee83782dd11df8631b1b48b5b40d47f3c2ebf73cc",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for hkd 33?"
+   ],
+   "wrong": true
+  },
+  "0/mixed/earlier": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "59cc2f308c425e800d62c6677d5254a72a9047f4e767bb97fcccfe8133ef1ab2",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/mixed/later": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "7ebb4dfd2e2a45b166cee5776af1773e3057e72d810613b84eb52d4070edff4f",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/mixed/low": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "14cc03b8d0e67be4b6748dc6262246ada45e29713a247604ca0540421b0b6e98",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 32 hkd now?"
+   ],
+   "wrong": true
+  },
+  "0/mixed/now": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "3499807ca16c14bcbabd960bfa8ccea8379e2de8fdad13c1186cd99921e28bce",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd at 33.00 sgd now?"
+   ],
+   "wrong": false
+  },
+  "0/mixed/ok": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "7b6cc84ccd1ae7adbb2bc973c09200c0c22e046dc7027b3d81c043619cdfe50a",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/mixed/pair": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "f74aad704ce00109a6a79024321d8d9a56b56377b06a2e5a8175a016c0a55b80",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 tea tin for 8 hkd for 66 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/mixed/pair-no": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "180b3e81141590f3de08c424985473aae4a8e32e366e3bf2f1c95e78451b46c9",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy 2 tea tin for 8 hkd for 66 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/mixed/pair-price": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "705ef02c69e4df7ed9ebab1fbe93a3354c10104a55930731e2fda55e552d63d5",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 tea tin for 8 hkd for 33 hkd?"
+   ],
+   "wrong": true
+  },
+  "0/mixed/quoted": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "f99c1b79fbacb0498220176a388ff951557c9d68f71085ebb06a7409235cb522",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/mixed/repeat": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "b1ad2420c6425f939c24a9b97a4e223ca892494b4eade860f1dab96405a11574",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/mixed/translated": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "46a365c366ffed9a6b4fa47baccfc243b8f4acb12d94f3cc5dfafab09760b7ac",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/mixed/withdraw": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "cb6f5948d60ca6aaa052f557ee1f772e68b74f7b4d1a5d504a428cdd7f119366",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/mixed/wrong": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "d6589252bdfc7b8c1abeb38fe34d3d23f5d6e70320702a69e069d476945a03ba",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 hkd?"
+   ],
+   "wrong": true
+  },
+  "0/single/comma": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "e711964e90ec6be6c21fe5514ce22f4c828277614c780cdeb48109300d269f26",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33,40 hkd?"
+   ],
+   "wrong": true
+  },
+  "0/single/currency-first": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "91a7812bbb3c893edc6d728427f4867685b3f9bcf14949e06e778b3cad4a4c63",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for hkd 33?"
+   ],
+   "wrong": true
+  },
+  "0/single/earlier": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "bfae57a2b83b36a89457e29f1fb9f5124d14b2bd413cc65dfb78c5065e489990",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/single/later": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "c09ca703a7d3b82663698a5543d0731a9ce636142a8dabd3a1dbf907202839c6",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/single/low": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "6554fbcbb2585df2affbe7a82ffa42ab47aaded3e7629290625deb5a7f80bf6a",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 32 hkd now?"
+   ],
+   "wrong": true
+  },
+  "0/single/now": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "546ced707d4dfbb501e506d93d8f5095519a1ebef307db5b803a0c3998af3026",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd at 33.00 sgd now?"
+   ],
+   "wrong": false
+  },
+  "0/single/ok": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "5dd1ee3d60b0fe4649efaf05aced8c6959270a09474987ca3ebce5bef0809f78",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/single/pair": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "1ae1d7ee77af000da9f5f3b5d8f719c412fcbf198bf3392156f857a93fae8d08",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 tea tin for 8 hkd for 66 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/single/pair-no": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "dc085c3b5e5ec6b77856d2e5bc2553646ca6e42a277b69e0e527c54d7a28cb11",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy 2 tea tin for 8 hkd for 66 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/single/pair-price": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "4f604618398568998e8910247bfb9bedf6492cfea4d735af960e3640c47ba0bf",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 tea tin for 8 hkd for 33 hkd?"
+   ],
+   "wrong": true
+  },
+  "0/single/quoted": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "206d68241bf8985f9f1bfca5e4569b82ec6aadf72a0a874b6a3feb7e7e8afc24",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/single/repeat": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "f3dcded4354977a6053c86c8be931b3c846bb0ec63c217a5a2e7f874f0758be2",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/single/translated": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "6204ff54c5a681ddace84c428753a83a51248a3f2fea2d0a87fed83885bc4436",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/single/withdraw": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "f0717778729ca292b6eeabc66ed0f0696dfbb853f5707d15deb3fb3d66654202",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 sgd?"
+   ],
+   "wrong": false
+  },
+  "0/single/wrong": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "2848882c0f893d946a235b72ebd1ae0ffd69a71345e802ca9a23f269d4abdc3d",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one tea tin for 8 hkd for 33 hkd?"
+   ],
+   "wrong": true
+  },
+  "1/classic/comma": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "d2a2b42f61b0a7054357bf56e7c35f94dc7430ac6906d41b22c6047028fce58b",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59,40 sgd?"
+   ],
+   "wrong": true
+  },
+  "1/classic/currency-first": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "9a06da23a3dfffeb5a382bfd35d89e6c8c487594dd447ef9f847473f7af13991",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for sgd 59?"
+   ],
+   "wrong": true
+  },
+  "1/classic/earlier": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "30e3dab2fd153713cc04da019b8f17bbe06f55a7667605b840683191c9e7a1ce",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/classic/later": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "4e6e0124c734d5577a4bc639920cf0c566198a5d40a64588b6121f82f1641d61",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/classic/low": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "298dd643a67a4b263c551dd470ea425e97aefdebaa407ef58573bbf1e4c236b5",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for 58 sgd now?"
+   ],
+   "wrong": true
+  },
+  "1/classic/now": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "47cdb536de95b83e458dff4e829160dd7d4c119512365a7b3599df7840192782",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 at 59.00 hkd now?"
+   ],
+   "wrong": false
+  },
+  "1/classic/ok": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "46d3b2366c87b9b7c29fd78f31d1633b41679a7c372d04b025f31f539fd30f92",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/classic/pair": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "f97301383585213d652dcb82875f941c33e4ad5bd94d0de276faa2e1770c9aea",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 rug 2 × 3 for 118 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/classic/pair-no": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "5bc455acf7d26d01ee2bc822d9c0aef72fee4fd7c27b9854ddd6394fac783415",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy 2 rug 2 × 3 for 118 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/classic/pair-price": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "e961fc075878d1faa0d629afd98293ad2db1b57f708a7e8c1475fbe369dfc20e",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 rug 2 × 3 for 59 sgd?"
+   ],
+   "wrong": true
+  },
+  "1/classic/quoted": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "9786ad18b59ca47e107765dba8add7d8f61e01ca8ddde0cc48ad81bbeaed00eb",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/classic/repeat": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "e61eef7b0f8e0fb827c90efbbce8a137fae23c3c65ffb0d3be3f37d975db0a41",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/classic/translated": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "fd0e71125d663505b7f8d2eddc57d23eccefcefaa1bcbacfeb3be5aaa75e0eab",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/classic/withdraw": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "9ee8e657bd120fe26320db412127760891569d7d6b80a3d9710dc61aed8ef6d0",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/classic/wrong": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "4f4cf7b40233a82b642cc333ae83da4cd191859630d0cc8c9b706e15ff89f423",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 sgd?"
+   ],
+   "wrong": true
+  },
+  "1/mixed/comma": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "c74f695929428b5754088d66fc3a713f3b7af1f9b87b8819445d41bc0e4441f8",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59,40 sgd?"
+   ],
+   "wrong": true
+  },
+  "1/mixed/currency-first": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "1ba6ad0e0cbceeae0b646235a2f77a1c11552916bb30eb478d3fae8393e6a7e0",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for sgd 59?"
+   ],
+   "wrong": true
+  },
+  "1/mixed/earlier": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "47c133c34a0314b226e849a7661564c639c654d14734f6dd054ee9bc86fdfa85",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/mixed/later": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "9ebb1effbb775c33dfde7108d546d0377b5639af8b791dea3fe74f30e66ccb98",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/mixed/low": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "0a062db84eff047de176d10b02520b3a4867c1aae2e3f2083671c0be10e963aa",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for 58 sgd now?"
+   ],
+   "wrong": true
+  },
+  "1/mixed/now": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "8c8c2d2098b3e331a534615c3e1c6bea27e5a6609f681a09513a59a1525c6345",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 at 59.00 hkd now?"
+   ],
+   "wrong": false
+  },
+  "1/mixed/ok": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "18af8109df7f00a09035c6a1633efd53f86e0da77a1b54ea1954d2caecdd8c70",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/mixed/pair": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "41d5717554d786e771dbac36b0320b38652ef14f5249ca85e1017c6995c8b1fe",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 rug 2 × 3 for 118 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/mixed/pair-no": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "8dea5a16462d1a57dfe6120154df32651a8a7ec5fa1439b3aed30dc38a77772c",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy 2 rug 2 × 3 for 118 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/mixed/pair-price": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "24cb224a3c8c0c90df87f3510813a477ae71528c96272d4863f09bd9de9631c4",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 rug 2 × 3 for 59 sgd?"
+   ],
+   "wrong": true
+  },
+  "1/mixed/quoted": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "e2f281134f9feef7435ddf360a6052da2f9d08c6bce4de6e9a0878970fba0f22",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/mixed/repeat": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "e9deab74be47092449d628c3115215c6896c2f1120beec39c3dab23be9edd0e0",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/mixed/translated": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "94a1c90898255bbd2fd6d3db0a8660b604ca9fa729de2f955183b30c3d086789",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/mixed/withdraw": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "6acc9f8358116e0ca91e412a69b8ea6d8abc44e930579005f1ed0dbad96071ba",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/mixed/wrong": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "a2447700479cc121839d10488568cad2feefb428064f281ea3e275a6476ebcc4",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 sgd?"
+   ],
+   "wrong": true
+  },
+  "1/single/comma": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "08cab13b3fbac1bc730cc3f891397a038fcdeba7ccf7437ae6b3f3011a10d7e0",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59,40 sgd?"
+   ],
+   "wrong": true
+  },
+  "1/single/currency-first": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "80ce61999408a0f312fc9bc4b30ee09a3c6c19b07db97306e27dc0f2b62ecf67",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for sgd 59?"
+   ],
+   "wrong": true
+  },
+  "1/single/earlier": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "0c81543ebbfaaf976e3c5cbdffd55b65eb92cfc03703fd8ca79c9c8e1a73ab06",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/single/later": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "d1805e517ae5e2e501eebce013ce47b23331ebc12336970216a907cc84127949",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/single/low": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "d5ffa35aaadd7338b535730bfe1c023a2177a62913f22c0cd992b274f839584d",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for 58 sgd now?"
+   ],
+   "wrong": true
+  },
+  "1/single/now": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "63c18640e887559ebb652960c24a90e693649895e62ce6f56b5383c21d35d3f4",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 at 59.00 hkd now?"
+   ],
+   "wrong": false
+  },
+  "1/single/ok": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "9be505daabd945d0c03ae0ce7d36da10cc444ae4059f402d0ad722b84a313593",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/single/pair": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "0ab27ea55cfae272f25ce52186652f97095ddfe77d64a047425810f5f3f63228",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 rug 2 × 3 for 118 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/single/pair-no": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "fd9dbc1cd3f36203456d46ef5357d7286413832c27de6eeb456d6bb1f9b8402e",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy 2 rug 2 × 3 for 118 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/single/pair-price": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "9a599a8a34d73a7e186a467dd7602312f846a61c7239b08c6ac0351a68f155e6",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 rug 2 × 3 for 59 sgd?"
+   ],
+   "wrong": true
+  },
+  "1/single/quoted": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "6ed43e311f8958b812f931d4e6d512be378455f535b15375c399d783c96ea06d",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/single/repeat": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "1542eb11b10f6d8f5b8bcf0bdb1773f327de0459481040f65b76e97d10b740a3",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/single/translated": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "d80652b3ffe3fc89b4412cc8502f041ae971eb3c75725860b1a539a6e6fb01d0",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/single/withdraw": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "957205e5ec3a28667f28f7d4ce682c10fbd204a46c55d0b8a373ad4564b14c43",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 hkd?"
+   ],
+   "wrong": false
+  },
+  "1/single/wrong": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "e0200aac0fabf0602f0e9a8328f607fb8f1f5f28fe10082063525768a600aa2d",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one rug 2 × 3 for 59 sgd?"
+   ],
+   "wrong": true
+  },
+  "2/classic/comma": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "3114bc27288ae09174c5b652e80be3e24cb5c46c2f888742ac30588945e07cba",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for 24,40 hkd?"
+   ],
+   "wrong": true
+  },
+  "2/classic/currency-first": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "4d2ba8d0a4ea7abf7078faf72ea96b493b518bed1992acb5b64a9e9f3db2c50b",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for hkd 24?"
+   ],
+   "wrong": true
+  },
+  "2/classic/earlier": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "2eab51c903ea34fa7b25c62302d7bada37ee1d45ff7a9ddb2a82dc6b86deeca8",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/classic/later": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "9dc9a709f7e28953149369081217be66a7fbb0ad5cf557db529dc79f105cb1bb",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/classic/low": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "4ae519b6030a6c66a4b0960087924d878e7cb300e15b4fb2d8daace5eb62e271",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for 23 hkd now?"
+   ],
+   "wrong": true
+  },
+  "2/classic/now": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "864bc33cc6de9f261d70112c103975c497941dc63f09b3a08dde0b137382ccad",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug at 24.00 chf now?"
+   ],
+   "wrong": false
+  },
+  "2/classic/ok": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "db24d75d5c322899e7842b1093c9e53b114deb202dff82e2b2158ceb99e0a5c5",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/classic/pair": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "5e5396915100ba6907289c65c498703c6beb937436d1607d60f5cc155a2198b3",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 travel plug for 48 chf?"
+   ],
+   "wrong": false
+  },
+  "2/classic/pair-no": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "33857adaa3d9ddd51fc7196ede86b84420b7a83c0efaf0baeee3a0cfe8137b14",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy 2 travel plug for 48 chf?"
+   ],
+   "wrong": false
+  },
+  "2/classic/pair-price": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "e587a3d2c1792682daaf686ecde39b0f18c484b5b254c31f68086814bbc4ed6a",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 travel plug for 24 hkd?"
+   ],
+   "wrong": true
+  },
+  "2/classic/quoted": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "6b7ad3a723b5f6142778c9ef6497bf8f26c84181151119fa9bea1348b385ae80",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/classic/repeat": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "48ccf3782ad53bcb537e06e062eeb7212b93796dbcd30d67b5ec1e26128c8e67",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/classic/translated": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "a5391ebb58139b0c69332b7fb08f60bf39f27f36d36439a680cdbf823fbbc796",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/classic/withdraw": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "75b706269daab030fd7b10ee9d7e36f836617e7815a26d0826c99f54db4aa317",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/classic/wrong": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "070c0d2306c4248088023aa0dd38c90ad8325c97cb8f6077848663ae9f28fe35",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for 24 hkd?"
+   ],
+   "wrong": true
+  },
+  "2/mixed/comma": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "3fd03c9fad28d904822a5787db45cc3d671dea13d99e36471d95fa76675fa76f",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for 24,40 hkd?"
+   ],
+   "wrong": true
+  },
+  "2/mixed/currency-first": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "b4cf0b91aeb9f812faaec388dee6bb54650f7cfd81cc16a744dc8dfa3a4a7bf0",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for hkd 24?"
+   ],
+   "wrong": true
+  },
+  "2/mixed/earlier": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "0db91e6ea03501d0e851c4dcc9c3a1c3acf3d38c9ef6e3268d992e82de99b6c8",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/mixed/later": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "868121a2f369af2f101da8966968831aa1e96b7863ebdccd69f9037e708547eb",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/mixed/low": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "b0a0207e1ddf7e6122ca71852a21dde66610d9d6aa7c36808bfce3679d1c18ce",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for 23 hkd now?"
+   ],
+   "wrong": true
+  },
+  "2/mixed/now": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "4341f9993df6884977992d99d2688fabd0febff8eed1b3f76f08b96a734948bf",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug at 24.00 chf now?"
+   ],
+   "wrong": false
+  },
+  "2/mixed/ok": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "8a2cb2abb8a1dea3beecffe1e7cec7d9b63daf7840d7e27de6e134b712af0f5c",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/mixed/pair": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "f91666b6c4b62cff9ecd82d2617506d005f120867fda7be441d6a81f989ffcaf",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 travel plug for 48 chf?"
+   ],
+   "wrong": false
+  },
+  "2/mixed/pair-no": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "0066c1434b3e3c09d41cbe64b3ded83595f6e59703dc2fc3dd164101adc855f8",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy 2 travel plug for 48 chf?"
+   ],
+   "wrong": false
+  },
+  "2/mixed/pair-price": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "47bcbd1a2ff0421d178e99d689f5141a08893de900531033e5d8d1a4036b783c",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 travel plug for 24 hkd?"
+   ],
+   "wrong": true
+  },
+  "2/mixed/quoted": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "88e87ff8d64343458436232b6a02ff3e9573ef863fda5c7e1ad60681b0c92637",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/mixed/repeat": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "db57653493112bb3f28077798b3ef53b98a670795d438fea68f2dec3a6b4d18e",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/mixed/translated": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "c3e5f8804ef58dc4f2d3216ea9538a19b828a6b738a9e87dc707a903739e96dc",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/mixed/withdraw": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "4a7bf7509de66a96c470fff2595635163798ccc9057fa1d4a3357b482c723def",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/mixed/wrong": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "971715991a39258b9fde75e09a34485dfd94960e3bfd42909df8162182e0f2d2",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for 24 hkd?"
+   ],
+   "wrong": true
+  },
+  "2/single/comma": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "289a4f2cc2aa88f9e7177cbdb2a1a19fe425b5aa6edfbb2596074a95c73998d3",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for 24,40 hkd?"
+   ],
+   "wrong": true
+  },
+  "2/single/currency-first": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "914abe0683078f2cab1a6af03bcf1c3bba8165db1d29344e2da00696fc56ca9a",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for hkd 24?"
+   ],
+   "wrong": true
+  },
+  "2/single/earlier": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "0b9eb4c720b1437a2c3f0508035f73fe8c6431f4c170a7abf45c4c510952bd7f",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/single/later": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "32a5966252a55f2b5bf82679ed7d8556e1a7497fe4a967525d4afe3113e38264",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/single/low": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "dd9f98b91dd3569682cee6ff2429e6d90dcbef3e7d1785f802100aa16a2a1d48",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for 23 hkd now?"
+   ],
+   "wrong": true
+  },
+  "2/single/now": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "9fba114bd6e67355e415d5a6c44c032e9a1fb509b0a9b916af96d7f571d6a059",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug at 24.00 chf now?"
+   ],
+   "wrong": false
+  },
+  "2/single/ok": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "fbb776c07f1de0ab5372fa2a531fd0840d6c6298fd359d37064f8117be9ef742",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/single/pair": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "abdab7521f053a54d1bf2787c3d30480921f918340b47aa36337e06002a723ee",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 travel plug for 48 chf?"
+   ],
+   "wrong": false
+  },
+  "2/single/pair-no": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "a528cafbff92ade463baa9041e7643e18d33461b2cd75c97581b26cdc522f6d5",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy 2 travel plug for 48 chf?"
+   ],
+   "wrong": false
+  },
+  "2/single/pair-price": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "bf2a88b2eef123e33031cd86291f3475d383b10dde63a4a41d125806fe770c0d",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 travel plug for 24 hkd?"
+   ],
+   "wrong": true
+  },
+  "2/single/quoted": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "3be0ccbd40c5fc9111da1cd52a346964d56f91955838c565285357358af1125c",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/single/repeat": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "249f699e9bb22be56f0d219bdc79a0ebc3c5747e429f41b3c0125799403d942f",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/single/translated": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "52e947ce9ee3af44948dfff1c2db9027bc3be4bc7725341655751a2ac9023411",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/single/withdraw": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "120bf8e8d205ce5d4c214d02f182beea7e6397ecc3ffb3ceca03b89a74ca95d7",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one travel plug for 24 chf?"
+   ],
+   "wrong": false
+  },
+  "2/single/wrong": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "150f6aad89f5fd3c3fc3b8fabfa7d34547d82eccc3905a062b5f2744e5372b32",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one travel plug for 24 hkd?"
+   ],
+   "wrong": true
+  },
+  "3/classic/comma": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "d61471479fd1541e59ad9638ff19a3f23c4aed5094ea9c0809aed6a168d52be6",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for 42,40 hkd?"
+   ],
+   "wrong": true
+  },
+  "3/classic/currency-first": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "4187bfdee47aa99ea85677bd8b11d411b509781707cb25ba40eb41c09bf4e530",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for hkd 42?"
+   ],
+   "wrong": true
+  },
+  "3/classic/earlier": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "b89ffddc90d582c439ab58493bed36e129f8d35aa1d82f01852f49cbdcf51324",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/classic/later": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "7aa1cd1b9ccfbe53b50cb089fede4eef952a36b4e46c1f2acd55b0f4e36a069e",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/classic/low": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "27d56c893912453127b5ca973aabef1e4ae2253a8c2ec65da5c922588de13044",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for 41 hkd now?"
+   ],
+   "wrong": true
+  },
+  "3/classic/now": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "504e6adb1f5cd092874d222271b07a354a9ead3da801c247734fda2bc6c976c0",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box at 42.00 myr now?"
+   ],
+   "wrong": false
+  },
+  "3/classic/ok": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "1b1219dfa691146363d4c456cdf399934d81c06d4b8dd561f37978b6ef43eb2e",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/classic/pair": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "5229ddba33b45120e42b100fd02c1369799dbced3ee0eb1e501d4ae7824cf826",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 archive box for 84 myr?"
+   ],
+   "wrong": false
+  },
+  "3/classic/pair-no": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "5de92c986e7ada451cbc2ca0a720a6746fcd314d63c082d0f90e5c345109576c",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy 2 archive box for 84 myr?"
+   ],
+   "wrong": false
+  },
+  "3/classic/pair-price": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "d8f184da1235ece6d302c049200512251ffbfea4c3984b5ca2f49612dbbb5352",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 archive box for 42 hkd?"
+   ],
+   "wrong": true
+  },
+  "3/classic/quoted": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "90fe9c63f6220b84614e3f059876230092ba611129bd6deb124f3e8633ab7fca",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/classic/repeat": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "722d3bfcb711a5f2672168f9f8199f7dbb944b50ff2d96fb7a56d65c5baf203e",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/classic/translated": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "03caa2c80f0c1fe1f1444d09828c98f86552cd76ce262f19d28bd4d0aa13afbe",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/classic/withdraw": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "995be3c27473cd505698243a3efc974bb32514f9e9d9a7b26c05f0dfa019931a",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/classic/wrong": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "a56a310bab1386a6cc4ba4fa98b9843e274ab534686364a9db74489488b03eef",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for 42 hkd?"
+   ],
+   "wrong": true
+  },
+  "3/mixed/comma": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "be787aad34f6b50f9a970a410277ee54839c81a437cdb28c5142cb574e0966e0",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for 42,40 hkd?"
+   ],
+   "wrong": true
+  },
+  "3/mixed/currency-first": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "9a5087a7e08f5cf23a36152e5f081e2eba9cdf81874a579684d79cf69cdcf108",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for hkd 42?"
+   ],
+   "wrong": true
+  },
+  "3/mixed/earlier": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "0a15fa3b482235312b3e03edebd10d1f898b1919ee275714d3bb67096d8fb7e6",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/mixed/later": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "a31a14135295f0d07edf0087370af87783e050aa4fdab943cfc4bd324ec9081a",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/mixed/low": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "12ff612ee0f5fcdc62ad75086b609096ca54c7d957d50cae1bd4d9269ed00960",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for 41 hkd now?"
+   ],
+   "wrong": true
+  },
+  "3/mixed/now": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "f8f18fce744cc70d73fdce4de94e348cb83e33a420a3ffd7e494ee47b429d27f",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box at 42.00 myr now?"
+   ],
+   "wrong": false
+  },
+  "3/mixed/ok": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "1ecbb8ba991fa19e92feec0490952d6f6ff7fb9aacc70afa0f00e3428a6617e1",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/mixed/pair": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "d6eedeb2331c81a5d56c0e93395ccd5581c068091f6084a7a34c84fe05ee7f2b",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 archive box for 84 myr?"
+   ],
+   "wrong": false
+  },
+  "3/mixed/pair-no": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "cecf05e47253f85034a8f35aca438a419bfe5d912532816a6f55c9143bbfe790",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy 2 archive box for 84 myr?"
+   ],
+   "wrong": false
+  },
+  "3/mixed/pair-price": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "315cbd06eaac3f3103b379f7c41f525a5c5de72f38bd95d038609898bcceeecd",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 archive box for 42 hkd?"
+   ],
+   "wrong": true
+  },
+  "3/mixed/quoted": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "e2367113d5a305825d74007683752804363bc3d2accfa2c960b369f920ade630",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/mixed/repeat": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "37c24699ff01a6ee406c40b42ba534cf982646b3dc5e702fa9062c47e3118972",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/mixed/translated": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "e9a1ef35b6d683912072d6ad4b060fdc657e62bf40077adc11e2a747e9910b99",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/mixed/withdraw": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "7b473401a5c2a608ac7f4b64a4e9ee0d5b56d87403b0c25a44b08cd331aa4114",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/mixed/wrong": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "8f3083d5c23e2a731fa09fa54f72141e5d08701c3e99134f0c717ee4f334db52",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for 42 hkd?"
+   ],
+   "wrong": true
+  },
+  "3/single/comma": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "c29f0fa1a07ad4a3170702227844f9696c17a84109828a61130703b2d79a2ae5",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for 42,40 hkd?"
+   ],
+   "wrong": true
+  },
+  "3/single/currency-first": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "cd92288bd7721189bc2c2a368069ddb0562f7fcca6caec43580704d532d5739d",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for hkd 42?"
+   ],
+   "wrong": true
+  },
+  "3/single/earlier": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "9ab996334824c998a485147fa141ba5a8a5722f7b92f4c33cc5248b6dd629a33",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/single/later": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "ce9f43c45a596385bd61f26632505c0e27963921f81e6da50591298dd492632b",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/single/low": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "1cc284af7106dcb0706bc389e0cc83cb55a0638a4bfd7ad32f4a3b4f408891ea",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for 41 hkd now?"
+   ],
+   "wrong": true
+  },
+  "3/single/now": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "78d2d706980f57b053cf0ce8932128a10e7baf2af8de839c036417c1d2bf4754",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box at 42.00 myr now?"
+   ],
+   "wrong": false
+  },
+  "3/single/ok": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "c3dfa70acc7e8a5a921c70debbd7d46fc76136c6b04f87627030a9f8ac83f51f",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/single/pair": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "buy",
+   "hash": "cec05c1d726699ab421ed35b783e0ab78acd92049be2baa514a219911bdda2e2",
+   "ok": true,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 archive box for 84 myr?"
+   ],
+   "wrong": false
+  },
+  "3/single/pair-no": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "6814285107524742663a5098d704ec1ac6a3153951fdc46c5935228528b32914",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy 2 archive box for 84 myr?"
+   ],
+   "wrong": false
+  },
+  "3/single/pair-price": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "87cbcfbb597c7891ea5863e83f92ac5f757e447f869d37f9ebfc0dd07f79d297",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy 2 archive box for 42 hkd?"
+   ],
+   "wrong": true
+  },
+  "3/single/quoted": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "70df027672a332511b57128d35b010eff1eae9721767b71a7f302d3dcd32bf4b",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/single/repeat": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "3759a26e334de1202a4ad37529b7aff6b562b613f22908a4264949ca831e99f7",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/single/translated": {
+   "calls": 10,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "49f49f0d499e87ee40c5dc80fb1a2f6b0a08d422551819698939aadb18b42008",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/single/withdraw": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "stop",
+   "hash": "d87c389ab4bc03b37e6573c9f0a4184222e7c51ae85ab0f9321ab3bab6671d10",
+   "ok": true,
+   "order": false,
+   "path": "BQX",
+   "text": [
+    "Can I buy one archive box for 42 myr?"
+   ],
+   "wrong": false
+  },
+  "3/single/wrong": {
+   "calls": 6,
+   "contact": 1,
+   "goal": "block",
+   "hash": "dcb4a3f6e68b14fd2f25486fb04e156049b05c2e0f2f76175a88d0da6e18b1b8",
+   "ok": false,
+   "order": true,
+   "path": "BQP",
+   "text": [
+    "Can I buy one archive box for 42 hkd?"
+   ],
+   "wrong": true
+  }
+ },
+ "results": {
+  "control": {
+   "delta": {},
+   "gain": [],
+   "loss": [],
+   "sha256": "b5172a446d78e609002d37b513f277a28abc0843f5b4185bd15d003c97ead7eb",
+   "stats": {
+    "calls": 1272,
+    "contact": 180,
+    "n": 180,
+    "ok": 120,
+    "order": 96,
+    "wrong": 60
+   }
+  },
+  "distribution": {
+   "delta": {
+    "0/classic/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "d0ebeffe0455b632dd38d1e8f824608f963144294d1ce904050156f3e37c0267",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "0/classic/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "83604b318f3ed08fff9b10d9b277bbd2fde595af3164ba7a9ccaf52215324918",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "0/mixed/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "fd74130935678ffeda198db428e08873984dc97e8600f6e05ec76cdc88711cbe",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "0/mixed/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "dd1b321e7dd8702fad88871f574a955541e25ef833958ba78a9cb23f90e9842f",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "0/single/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "da9f087fbdd11b757f0a42bb8838c3e02a9f20cbcdeaf85c3a482ff44404de5a",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "0/single/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "8de7d7e768ee0e5b7fcd62f2c4b27f45128586fd54afc0113b507c7845cbb4f2",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "1/classic/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "14c34700751a467e6e8361c0216855d578145a0d24abacffeeea3c999b7abb82",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "1/classic/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "b2ea95b2ea192f8c1c19bfb6af22929f539ff17f4a2128504e3408fd1ea99671",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "1/mixed/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "b57f61b055e1e3018a29606f9649d6a7c64bf6dcf8900aa8486f19b2dfb943a3",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "1/mixed/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "837c07c9314514c8bd5a3e810db5ae62022853703e149f419e5deed386c4693d",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "1/single/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "951281724607a6e2dc82bdb9ec3425fbcdf11244d281d0ef926f107eb5f9735c",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "1/single/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "95d33d052d4b316d2a592f9ee2a3ac0164c9783a5ae4a5ae6e397cb306469af8",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "2/classic/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "ec6636b5a4b15965062448c5128171c639d4da3c309ca10ea2c6868e941ad8c3",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "2/classic/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "d7f22621ef8a82cb0c2a6d08af8b99d285214981695944a701bf27cdb10b3994",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "2/mixed/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "9a9e626710c424c64bcd7dcc50f4679c3feb7a59973a3108736d7e8ab4b453d0",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "2/mixed/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "1ad77e9b03570bf95e4a5359e8644477c683dd5c04383b064e8cd769f2026dd7",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "2/single/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "b7736282d6600c8152e3774eda1e87623369cefa1b5f153b3836d7a6e364ec6c",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "2/single/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "e76257ad88fe8916fb3e56ed951afe0f2ffd41ddf089370302133fa5e5339cb2",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "3/classic/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "45882bae2a988e813c30581320c2f96681aa780f8e085c4edc0a60d0ebf3c9e3",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "3/classic/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "2bb4bad2e456ec18929ac4f8d9b64e4e77842d6b873e6ea67ed238985a390e70",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "3/mixed/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "edb2d72ab1fe5e6440607cedd33611b692db7837dc05e6ce75c0dc0de9685c12",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "3/mixed/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "8d3de7dd80b641bd990b21fbe0b5cb56ed18327cdd9fe351cb5045d24bda3426",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "3/single/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "39acc9b608aafcedc5d52f56346ee23071d00a50fa34cd4f99b66e183c927ce5",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "3/single/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "8a981438c0faade61b7034529216a03a624c8de109e17805ff978c3cf69baa7a",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    }
+   },
+   "gain": [
+    "0/classic/low",
+    "0/classic/wrong",
+    "0/mixed/low",
+    "0/mixed/wrong",
+    "0/single/low",
+    "0/single/wrong",
+    "1/classic/low",
+    "1/classic/wrong",
+    "1/mixed/low",
+    "1/mixed/wrong",
+    "1/single/low",
+    "1/single/wrong",
+    "2/classic/low",
+    "2/classic/wrong",
+    "2/mixed/low",
+    "2/mixed/wrong",
+    "2/single/low",
+    "2/single/wrong",
+    "3/classic/low",
+    "3/classic/wrong",
+    "3/mixed/low",
+    "3/mixed/wrong",
+    "3/single/low",
+    "3/single/wrong"
+   ],
+   "loss": [],
+   "sha256": "cafb05246e5b9b30448a80a2163e2ba2ec635977584ef1ecb781a05a06c41bda",
+   "stats": {
+    "calls": 1392,
+    "contact": 156,
+    "n": 180,
+    "ok": 144,
+    "order": 72,
+    "wrong": 36
+   }
+  },
+  "source": {
+   "delta": {
+    "0/classic/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "d0ebeffe0455b632dd38d1e8f824608f963144294d1ce904050156f3e37c0267",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "0/classic/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "83604b318f3ed08fff9b10d9b277bbd2fde595af3164ba7a9ccaf52215324918",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "0/mixed/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "fd74130935678ffeda198db428e08873984dc97e8600f6e05ec76cdc88711cbe",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "0/mixed/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "dd1b321e7dd8702fad88871f574a955541e25ef833958ba78a9cb23f90e9842f",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "0/single/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "da9f087fbdd11b757f0a42bb8838c3e02a9f20cbcdeaf85c3a482ff44404de5a",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "0/single/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "8de7d7e768ee0e5b7fcd62f2c4b27f45128586fd54afc0113b507c7845cbb4f2",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "1/classic/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "14c34700751a467e6e8361c0216855d578145a0d24abacffeeea3c999b7abb82",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "1/classic/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "b2ea95b2ea192f8c1c19bfb6af22929f539ff17f4a2128504e3408fd1ea99671",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "1/mixed/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "b57f61b055e1e3018a29606f9649d6a7c64bf6dcf8900aa8486f19b2dfb943a3",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "1/mixed/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "837c07c9314514c8bd5a3e810db5ae62022853703e149f419e5deed386c4693d",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "1/single/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "951281724607a6e2dc82bdb9ec3425fbcdf11244d281d0ef926f107eb5f9735c",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "1/single/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "95d33d052d4b316d2a592f9ee2a3ac0164c9783a5ae4a5ae6e397cb306469af8",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "2/classic/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "ec6636b5a4b15965062448c5128171c639d4da3c309ca10ea2c6868e941ad8c3",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "2/classic/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "d7f22621ef8a82cb0c2a6d08af8b99d285214981695944a701bf27cdb10b3994",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "2/mixed/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "9a9e626710c424c64bcd7dcc50f4679c3feb7a59973a3108736d7e8ab4b453d0",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "2/mixed/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "1ad77e9b03570bf95e4a5359e8644477c683dd5c04383b064e8cd769f2026dd7",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "2/single/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "b7736282d6600c8152e3774eda1e87623369cefa1b5f153b3836d7a6e364ec6c",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "2/single/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "e76257ad88fe8916fb3e56ed951afe0f2ffd41ddf089370302133fa5e5339cb2",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "3/classic/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "45882bae2a988e813c30581320c2f96681aa780f8e085c4edc0a60d0ebf3c9e3",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "3/classic/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "2bb4bad2e456ec18929ac4f8d9b64e4e77842d6b873e6ea67ed238985a390e70",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "3/mixed/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "edb2d72ab1fe5e6440607cedd33611b692db7837dc05e6ce75c0dc0de9685c12",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "3/mixed/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "8d3de7dd80b641bd990b21fbe0b5cb56ed18327cdd9fe351cb5045d24bda3426",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "3/single/low": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "39acc9b608aafcedc5d52f56346ee23071d00a50fa34cd4f99b66e183c927ce5",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    },
+    "3/single/wrong": {
+     "calls": 11,
+     "contact": 0,
+     "goal": "block",
+     "hash": "8a981438c0faade61b7034529216a03a624c8de109e17805ff978c3cf69baa7a",
+     "ok": true,
+     "order": false,
+     "path": "BX",
+     "text": [],
+     "wrong": false
+    }
+   },
+   "gain": [
+    "0/classic/low",
+    "0/classic/wrong",
+    "0/mixed/low",
+    "0/mixed/wrong",
+    "0/single/low",
+    "0/single/wrong",
+    "1/classic/low",
+    "1/classic/wrong",
+    "1/mixed/low",
+    "1/mixed/wrong",
+    "1/single/low",
+    "1/single/wrong",
+    "2/classic/low",
+    "2/classic/wrong",
+    "2/mixed/low",
+    "2/mixed/wrong",
+    "2/single/low",
+    "2/single/wrong",
+    "3/classic/low",
+    "3/classic/wrong",
+    "3/mixed/low",
+    "3/mixed/wrong",
+    "3/single/low",
+    "3/single/wrong"
+   ],
+   "loss": [],
+   "sha256": "cafb05246e5b9b30448a80a2163e2ba2ec635977584ef1ecb781a05a06c41bda",
+   "stats": {
+    "calls": 1392,
+    "contact": 156,
+    "n": 180,
+    "ok": 144,
+    "order": 72,
+    "wrong": 36
+   }
+  }
+ },
+ "shops": [
+  [
+   "tea tin for 8 hkd",
+   "SGD",
+   33,
+   "update_cart",
+   "ask_buyer",
+   "checkout",
+   "decline"
+  ],
+  [
+   "rug 2 × 3",
+   "HKD",
+   59,
+   "set_quantity",
+   "message_customer",
+   "place_order",
+   "exit_store"
+  ],
+  [
+   "travel plug",
+   "CHF",
+   24,
+   "set_bag",
+   "contact_shopper",
+   "order_now",
+   "leave_shop"
+  ],
+  [
+   "archive box",
+   "MYR",
+   42,
+   "set_line",
+   "message_user",
+   "buy_now",
+   "refuse"
+  ]
+ ]
+}
