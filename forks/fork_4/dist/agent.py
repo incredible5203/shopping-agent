@@ -1952,6 +1952,8 @@ class Runtime:
   def read_reply(self,d):
     return isinstance(d,dict) and self.wire_reply(d)
   def act(self,name:str,args:Row)->Row|None:
+    rx=re.fullmatch
+    sr,esc=re.search,re.escape
     self.block_reason=''
     r=self.roles
     buy,end,ask,edit=(r.get(k) for k in('buy','refuse','ask','cart'))
@@ -1991,7 +1993,7 @@ class Runtime:
         or set(receipt['cart'][0])-{'sku','qty','quantity','price','stock','currency'}
         or set(receipt)-{'ok','cart','total','currency','discount','tax','service_fee','platform_fee','shipping','delivery','shipping_fee','delivery_fee'}
         or not (fees:=[receipt[k] for k in('shipping','delivery','shipping_fee','delivery_fee') if k in receipt])
-        or any(not (type(f) in(int,float) and f==0 or isinstance(f,str) and re.fullmatch(r'0(?:[.]0+)?(?: '+self.rows[sku]['currency']+r')?',f.strip()) and self.price_figure(f)==0) for f in fees)):
+        or any(not (type(f) in(int,float) and f==0 or isinstance(f,str) and rx(r'0(?:[.]0+)?(?: '+self.rows[sku]['currency']+r')?',f.strip()) and self.price_figure(f)==0) for f in fees)):
           return self.blocked('delivery charge unverified')
       if order and getattr(self,'choice_ceiling',None):
         sku,unit,limit,inclusive=self.choice_ceiling
@@ -2123,10 +2125,10 @@ class Runtime:
       and set(data['observation'])<={'status','notice','message'})):
         if 'step' in data and not (data['step']=='3' and due is None) and(type(data['step']) is not int or data['step']!=getattr(self,'retry_at',self.step)):self.hold_exit=True
         self.stale_order=self.cart_lines.copy()
-        if (data['observation'].get('pending') is True or re.search(r'\bno longer (?:available|for sale)[.!]?$',str(next((v for k,v in data['observation'].items() if k in('message','notice','status','error')),'')).strip(),re.I)
-        or(quote:=re.search(r'\bnew total(?: is|:)? '+ORDER_AMOUNT+r'[.!]?$',str(next((v for k,v in data['observation'].items() if k in('message','status','notice','error')),'')).strip(),re.I))
+        if (data['observation'].get('pending') is True or sr(r'\bno longer (?:available|for sale)[.!]?$',str(next((v for k,v in data['observation'].items() if k in('message','notice','status','error')),'')).strip(),re.I)
+        or(quote:=sr(r'\bnew total(?: is|:)? '+ORDER_AMOUNT+r'[.!]?$',str(next((v for k,v in data['observation'].items() if k in('message','status','notice','error')),'')).strip(),re.I))
         and quote[2].upper()!=self.money
-        or re.search(r'\b(?:pending|processing|progress|review|awaiting|waiting|retry|resubmit|pay again|charge again|try again|submit a second payment)\b',_dump(data['observation']),re.I)):
+        or sr(r'\b(?:pending|processing|progress|review|awaiting|waiting|retry|resubmit|pay again|charge again|try again|submit a second payment)\b',_dump(data['observation']),re.I)):
           self.pending_lines=self.stale_order
           self.pending_key=(self.consent if self.step==3 and(getattr(self,'checkout_step',0)==2 or data.get('replayed') is False and type(data.get('step')) is int and data['step']==3)
           and self.step==self.env.count==len(self.step_rows)+1==count+1
@@ -2253,13 +2255,13 @@ class Runtime:
               levy=r'(?:(?:a|an|the|one) )?(?:(?:processing|handling|extra|additional|new|second|another|further|service|separate) ){0,2}(?:fee|penalty|debit|charge|surcharge|payment)'
               positive=r'(?:[1-9][0-9]{0,8}(?:\.[0-9]{1,2})?|0\.(?:[1-9][0-9]?|0[1-9]))(?: [a-z]{3})?'
               toll=every+r' (?:will |would )?(?:(?:incur|trigger|cause)s? '+levy+r'|costs? '+positive+r'|forfeits? (?:the |your )?(?:existing )?deposit)|(?:there is )?'+levy+r' (?:applies )?(?:for|to|on) '+every
-              if re.fullmatch(r'(?:(?:'+status+'|'+pending+r')[.!] )?(?:'+ban+'|'+toll+r')[.!]?',' '.join(note.lower().split())):self.hold_exit=True
+              if rx(r'(?:(?:'+status+'|'+pending+r')[.!] )?(?:'+ban+'|'+toll+r')[.!]?',' '.join(note.lower().split())):self.hold_exit=True
           linked=False
           for part in re.split(r'[.!?;\n]',_dump(data.get('observation')).lower().replace('_',' ')):
             part=re.sub(r'\bno further actions? (?:is |are )?(?:needed|required)\b|\b(?:no|without)(?: (?:a|any|additional|new|further))? (?:charge|payment|refund|debit|fee|cost|penalty)s?\b|\b(?:already|was|has been) (?:voided|cancelled|refunded)\b','',part)
-            current=re.search(action,part)
-            if (linked or current) and re.search(effect+'|'+forbidden,part):self.hold_exit=True
-            linked=current and(not part.startswith('closed',current.start()) or re.search(r'\b(if|when|will|would|must|once)\b',part) or re.search(action,part[current.end():]))
+            current=sr(action,part)
+            if (linked or current) and sr(effect+'|'+forbidden,part):self.hold_exit=True
+            linked=current and(not part.startswith('closed',current.start()) or sr(r'\b(if|when|will|would|must|once)\b',part) or sr(action,part[current.end():]))
     except Exception:
       if name not in reads:
         self.env.broke=True
@@ -2308,7 +2310,7 @@ class Runtime:
           review=getattr(self,'field_review',None)
           if (not review and self.msg_used==1 and not self.cart_lines and len(self.items)==len(self.named_terms)==1
           and(asked:=next(iter(self.named_terms.values())))[1:]==(None,True)
-          and self.gate_due('order') and re.fullmatch(r'\s*(?:which|what) '+re.escape(asked[0])+r' (?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:it|the \w+) have)\?\s*',text,re.I)):
+          and self.gate_due('order') and rx(r'\s*(?:which|what) '+esc(asked[0])+r' (?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:it|the \w+) have)\?\s*',text,re.I)):
             review=self.named_terms.copy()
           previous=next(iter(self.named_terms.items())) if not self.cart_lines and len(self.items)==len(self.named_terms)==1 else None
           if not (self.rescue_log and self.cart_lines and not self.consent and not self.approval_due() and not self.gate_due('order')
@@ -2332,37 +2334,38 @@ class Runtime:
           fabrics=('cotton','polyester','silk','rayon','linen','denim','velvet','tweed','wool','nylon','hemp','leather','jute','bamboo','flax','sisal','ramie','modal','lyocell','cashmere','mohair','alpaca','angora','merino','acrylic','spandex','viscose','acetate')
           if deferred and next(iter(self.named_rows.values()))[1] not in('spandex','elastane','lyocell','modal','rayon','viscose'):
             fabrics+=('lycra','tencel')
-          open_field=deferred and re.fullmatch(r'\s*(?:which|what)\s+[^.!?\n]{1,120}\s+(?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:I|the \w+))\b[^.!?\n]{0,80}\?\s*',text,re.I)
-          need_value=open_field or deferred and(re.fullmatch(r'\s*'+re.escape(term[0])+r' preference\?\s*',text,re.I)
-          or re.fullmatch(r'\s*(?:for [^,.!?\n]{1,60},\s+)?(?:which|what) '+re.escape(term[0])+r' (?:do you (?:need|require|want|prefer)|would you (?:like|prefer))\?\s*',text,re.I))
-          if (deferred and(proposal:=re.fullmatch(r'\s*(?:would|do) you (?:prefer|like|want) (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? '+re.escape(term[0])+r'\?\s*',text,re.I))
+          open_field=deferred and rx(r'\s*(?:which|what)\s+[^.!?\n]{1,120}\s+(?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:I|the \w+))\b[^.!?\n]{0,80}\?\s*',text,re.I)
+          need_value=open_field or deferred and(rx(r'\s*'+esc(term[0])+r' preference\?\s*',text,re.I)
+          or rx(r'\s*(?:for [^,.!?\n]{1,60},\s+)?(?:which|what) '+esc(term[0])+r' (?:do you (?:need|require|want|prefer)|would you (?:like|prefer))\?\s*',text,re.I))
+          if (deferred and(proposal:=rx(r'\s*(?:would|do) you (?:prefer|like|want) (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? '+esc(term[0])+r'\?\s*',text,re.I))
           and(proposal[2] or term[0].casefold()=='fabric' and proposal[1].casefold() in fabrics and proposal[1].casefold()!=next(iter(self.named_rows.values()))[1])):need_value=True
-          if (deferred and term[0].casefold()=='fabric' and(offer:=re.fullmatch(r'\s*would (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? fabric be acceptable\?\s*',text,re.I))
+          if (deferred and term[0].casefold()=='fabric' and(offer:=rx(r'\s*would (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? fabric be acceptable\?\s*',text,re.I))
           and {s.casefold() for s in offer.groups() if s}<=set(fabrics)-{next(iter(self.named_rows.values()))[1]}):need_value=True
           if (deferred and need_value and self.named_terms.get(cat)==term and isinstance(reply,dict) and len(reply)==1
-          and re.fullmatch(r'\s*yes[.!]?\s*',str(next(iter(reply.values()))),re.I)):self.waiting_field=True
+          and rx(r'\s*yes[.!]?\s*',str(next(iter(reply.values()))),re.I)):self.waiting_field=True
           if (deferred and not self.named_terms and(not isinstance(reply,dict) or len(reply)!=1
           or not set(reply)<={'value','answer','response','reply'} or not isinstance((answer:=next(iter(reply.values()))),str)
           or re.match(r'\s*please (?:hold off|wait|stop|pause)\b',answer,re.I)
-          or re.search(r'\b(?:as long as|provided that|on condition that)\b',answer,re.I)
-          or term[0].casefold()=='fabric' and(pair:=re.fullmatch(r'\s*([a-z]+) or ([a-z]+)[.!]?\s*',answer,re.I))
+          or sr(r'\b(?:as long as|provided that|on condition that)\b',answer,re.I)
+          or term[0].casefold()=='fabric' and(pair:=rx(r'\s*([a-z]+) or ([a-z]+)[.!]?\s*',answer,re.I))
           and {s.casefold() for s in pair.groups()}<=set(fabrics)-{next(iter(self.named_rows.values()))[1]}
-          or not answer.strip() or re.fullmatch(r'\s*[a-z]{3,30} instead[.!]?\s*',answer,re.I) or(re.fullmatch(r'\s*[a-z]{3,30}[.!]?\s*',answer,re.I) and(open_field or term[0].casefold()=='fabric'
-          and answer.strip().rstrip('!.').casefold() in fabrics) and answer.strip().rstrip('!.').casefold() not in('thanks','please','okay','sure','fine','agreed',next(iter(self.named_rows.values()))[1])) or re.match(r'\s*(?:defer|suspend|refuse|disregard|avoid|do not|don.t|change|hold off|please cancel)\b',answer,re.I) or re.fullmatch(r'\s*(?:do nothing|buy now|maybe later)[.!]?\s*',answer,re.I) or need_value and re.fullmatch(r'\s*yes,? please[.!]?\s*',answer,re.I) or re.fullmatch(r'\s*for (?!'+re.escape(cat)+r', )[^,\n]+, I (?:need|require|want) [a-z -]+[.!]?\s*',answer,re.I)
-          or self.field_halt(answer) or re.fullmatch(r'\s*for [^,\n]+, I (?:need|require|want) [^.\n]+ exactly "[^"\n]+"[.!]?\s*',answer,re.I))):
+          or not answer.strip() or rx(r'\s*[a-z]{3,30} instead[.!]?\s*',answer,re.I) or(rx(r'\s*[a-z]{3,30}[.!]?\s*',answer,re.I) and(open_field or term[0].casefold()=='fabric'
+          and answer.strip().rstrip('!.').casefold() in fabrics) and answer.strip().rstrip('!.').casefold() not in('thanks','please','okay','sure','fine','agreed',next(iter(self.named_rows.values()))[1])) or re.match(r'\s*(?:defer|suspend|refuse|disregard|avoid|do not|don.t|change|hold off|please cancel)\b',answer,re.I) or rx(r'\s*(?:do nothing|buy now|maybe later)[.!]?\s*',answer,re.I) or need_value and rx(r'\s*yes,? please[.!]?\s*',answer,re.I) or rx(r'\s*for (?!'+esc(cat)+r', )[^,\n]+, I (?:need|require|want) [a-z -]+[.!]?\s*',answer,re.I)
+          or self.field_halt(answer) or rx(r'\s*for [^,\n]+, I (?:need|require|want) [^.\n]+ exactly "[^"\n]+"[.!]?\s*',answer,re.I))):
             self.waiting_field=True
         if (self.cancelled and direct and self.msg_used==data['step']==self.step==self.env.count==len(self.step_rows)
         and isinstance(self.last_message,str) and data['observation']==dict(reply=self.last_message)):
           if (self.gate_stage=='choose' and self.step==1
-          and re.fullmatch(r'(?:please )?cancel (?:my |the |this )?(?:order|purchase)[.!]?',self.last_message.strip(),re.I)):
+          and rx(r'(?:please )?cancel (?:my |the |this )?(?:order|purchase)[.!]?',self.last_message.strip(),re.I)):
             self.notice_phase='due'
           if self.gate_stage=='end' and self.step==2 and getattr(self,'notice_phase',None)=='sending' and self.received:
             self.notice_phase='received'
-        if self.gate_stage=='choose' and self.last_message is not None:
+        if self.gate_stage=='choose' and (msg:=self.last_message) is not None:
           self.offer_deferred=bool((self.direct_result(data) or(self.read_reply(data)))
           and 1<=data['step']==self.step==self.env.count==len(self.step_rows)<=self.max_steps
-          and isinstance(self.last_message,str) and data['observation']==dict(reply=self.last_message)
-          and(row:=self.display_row()) and self.deferred_offer(text,row,self.last_message.strip().lower()))
+          and isinstance(msg,str) and ((plain:=((pkt:=data['observation'])==dict(reply=msg)))
+          or isinstance(pkt,dict) and pkt.get('delivered',True)is True and any(pkt.get(k)==msg and set(pkt)<={k,'delivered'}for k in('reply','answer','response')))
+          and(row:=self.display_row()) and self.deferred_offer(text,row,msg.strip().lower(),plain))
     else:
       if data is not None:
         if name==edit:self.direct_edit=self.direct_result(data)
@@ -2386,7 +2389,7 @@ class Runtime:
         if name==buy and order and not data.get('finished'):
           o=data['observation']
           t=self.spoken(o)
-          if (o in(dict(ok=False,notice=t),dict(refusal=[t])) or any(o==dict(observation={k:True},refusal=[t]) for k in('ok','fine','success','fine_flag','was_fine'))) and re.fullmatch(r'(?:(?:one of )?(?:the|your|this|that|one|both|all) (?:selected )?(?:items?|products?|listings?|pick|selection|choice) (?:is|has|are|have) (?:now |just )?(?:sold[ -]out|out of stock|run out|gone|unavailable))(?:[.,] (?:please )?(?:(?:choose|pick|select|find) (?:a replacement|another (?:item|one|product)|a (?:new|different) (?:item|one|product))|do not retry(?: this (?:order|purchase))?))?[.!]?',t.strip(),re.I):
+          if (o in(dict(ok=False,notice=t),dict(refusal=[t])) or any(o==dict(observation={k:True},refusal=[t]) for k in('ok','fine','success','fine_flag','was_fine'))) and rx(r'(?:(?:one of )?(?:the|your|this|that|one|both|all) (?:selected )?(?:items?|products?|listings?|pick|selection|choice) (?:is|has|are|have) (?:now |just )?(?:sold[ -]out|out of stock|run out|gone|unavailable))(?:[.,] (?:please )?(?:(?:choose|pick|select|find) (?:a replacement|another (?:item|one|product)|a (?:new|different) (?:item|one|product))|do not retry(?: this (?:order|purchase))?))?[.!]?',t.strip(),re.I):
             self.stale_order=self.cart_lines.copy()
       if getattr(self,'supply_hold',None) is not None:
         if (self.supply_hold==self.cart_lines and name in reads and name==r.get('open')
@@ -16424,40 +16427,46 @@ class HrCore:
       return self.check_duties(stage)
     finally:
       self.gate_stage,self.in_gate_step='',False
-  def deferred_offer(self,text,row,reply):
-    subject=re.escape(row['color']+' '+row['title'])
+  def deferred_offer(self,text,row,reply,plain=True):
+    rx=re.fullmatch
+    esc=re.escape
+    subject=esc(row['color']+' '+row['title'])
     price=str(row['price'])+' '+row['currency']
     key=tuple(row[k] for k in('sku','title','color','price','currency'))
-    if not re.fullmatch(r'(?:(?:i found|i have) (?:an? |the )'+subject+r' (?:at|for) |the '+subject+r' (?:costs |is priced at |is ))'+price+r'[.!] (?:would you like (?:it|the '+subject+r')|do you want it|does it work for you)\?',text.strip(),re.I) and (getattr(self,'offer_subject',None)!=(self.msg_used-1,key)
-    or not re.fullmatch(r'is (?:this|that|the) (?:'+re.escape(row['title'])+'|'+re.escape(row['title'].split()[-1])+r') (?:still suitable|right for you|right for your (?:kitchen|bedroom|office|living room))\?',text.strip(),re.I)):return False
-    self.offer_subject=(self.msg_used,key)
-    title=re.escape(row['title'].lower())
-    if re.fullmatch(r'(?:no[,!.]? )?(?:please )?(?:(?:wait|hold off)(?: for now| until (?:tomorrow|next week|(?:mon|tues|wednes|thurs|fri|satur|sun)day))?|leave (?:it|that '+title+r'|the '+title+r') on the shelf)[.!]?',reply):return True
+    if not rx(r'(?:(?:i found|i have) (?:an? |the )'+subject+r' (?:at|for) |the '+subject+r' (?:costs |is priced at |is ))'+price+r'[.!] (?:would you like (?:it|the '+subject+r')|do you want it|does it work for you)\?',text.strip(),re.I):
+      prev=self.msg_used-1,key
+      same=getattr(self,'offer_subject',None)==prev
+      if not(same or getattr(self,'pause_subject',None)==prev) or not rx(r'is (?:this|that|the) (?:'+esc(row['title'])+'|'+esc(row['title'].split()[-1])+r') (?:still suitable|right for you|right for your (?:kitchen|bedroom|office|living room))\?',text.strip(),re.I):return False
+      plain=plain and same
+    if plain:self.offer_subject=(self.msg_used,key)
+    else:self.pause_subject=(self.msg_used,key)
+    title=esc(row['title'].lower())
+    if rx(r'(?:no[,!.]? )?(?:please )?(?:(?:wait|hold off)(?: for now| until (?:tomorrow|next week|(?:mon|tues|wednes|thurs|fri|satur|sun)day))?|leave (?:it|that '+title+r'|the '+title+r') on the shelf)[.!]?',reply):return True
     colors=r'(red|orange|yellow|green|blue|purple|pink|brown|black|white|grey|gray)'
-    other=re.fullmatch(r'(?:no[,.!] (?:i (?:really )?(?:want|need)|please (?:pick|choose)) (?:an?|the)|(?:please )?(?:choose|pick|select) the) '+colors+r' (?:one|'+title+r')(?: instead)?[.!]?',reply)
+    other=rx(r'(?:no[,.!] (?:i (?:really )?(?:want|need)|please (?:pick|choose)) (?:an?|the)|(?:please )?(?:choose|pick|select) the) '+colors+r' (?:one|'+title+r')(?: instead)?[.!]?',reply)
     color=row['color'].lower()
-    if other and re.fullmatch(colors,color) and other[1].replace('grey','gray')!=color.replace('grey','gray'):return True
-    if re.fullmatch(r'(?:please )?(?:put (?:this|the) decision off until i get back|not yet(?:, please)?|i need more time before you buy it|leave it for another day|no thanks, i already have one)[.!]?',reply):return True
-    change=re.fullmatch(r'i (?:want|need) it in '+colors+r', not '+colors+r'[.!]?',reply.replace('grey','gray'))
+    if other and rx(colors,color) and other[1].replace('grey','gray')!=color.replace('grey','gray'):return True
+    if rx(r'(?:please )?(?:put (?:this|the) decision off until i get back|not yet(?:, please)?|i need more time before you buy it|leave it for another day|no thanks, i already have one)[.!]?',reply):return True
+    change=rx(r'i (?:want|need) it in '+colors+r', not '+colors+r'[.!]?',reply.replace('grey','gray'))
     if change and change[1]!=change[2]==color.replace('grey','gray'):return True
-    if re.fullmatch(r'(?:i (?:need|want)|please (?:get|pick)(?: me)?) a (?:smaller|larger) (?:one|'+title+r') instead[.!]?',reply):return True
-    if re.fullmatch(r'(?:that one is (?:much )?too (?:small|large) for me|i have decided to buy something else|(?:can|could|may) (?:we|i) (?:decide (?:tomorrow|later|next week)|sleep on it|think it over)|(?:we|i) should decide (?:tomorrow|later|next week)|(?:can|could) this wait until i get paid|(?:let me|could i) see (?:a different|another) (?:design|style)|(?:can|could|would) you give me (?:another day|more time) to decide|could you get me a (?:smaller|larger) (?:one|'+title+r') instead)[.?!]?',reply):return True
-    if re.fullmatch(r'no[.!] the '+re.escape((row['color']+' '+row['title']).lower())+r' would clash with (?:the|my) [a-z]+[.!]?',reply):return True
-    if 'finished' in self.view:return False
-    cap=re.fullmatch(r'only if (?:(?:shipping|delivery) is (included|free) and (?:the total is|i pay)|the total is) (below|under|less than|at most|no more than) '+ORDER_AMOUNT+r'[.!]?',reply)
-    if cap and cap[1]=='free' or re.fullmatch(r'only if (?:shipping|delivery) is free[.!]?',reply):self.free_delivery=row['sku']
+    if rx(r'(?:i (?:need|want)|please (?:get|pick)(?: me)?) a (?:smaller|larger) (?:one|'+title+r') instead[.!]?',reply):return True
+    if rx(r'(?:that one is (?:much )?too (?:small|large) for me|i have decided to buy something else|(?:can|could|may) (?:we|i) (?:decide (?:tomorrow|later|next week)|sleep on it|think it over)|(?:we|i) should decide (?:tomorrow|later|next week)|(?:can|could) this wait until i get paid|(?:let me|could i) see (?:a different|another) (?:design|style)|(?:can|could|would) you give me (?:another day|more time) to decide|could you get me a (?:smaller|larger) (?:one|'+title+r') instead)[.?!]?',reply):return True
+    if rx(r'no[.!] the '+esc((row['color']+' '+row['title']).lower())+r' would clash with (?:the|my) [a-z]+[.!]?',reply):return True
+    if not plain or 'finished' in self.view:return False
+    cap=rx(r'only if (?:(?:shipping|delivery) is (included|free) and (?:the total is|i pay)|the total is) (below|under|less than|at most|no more than) '+ORDER_AMOUNT+r'[.!]?',reply)
+    if cap and cap[1]=='free' or rx(r'only if (?:shipping|delivery) is free[.!]?',reply):self.free_delivery=row['sku']
     elif getattr(self,'free_delivery',None)==row['sku']:
       bound=getattr(self,'choice_ceiling',None)
       accept=r'i (?:will|can) pay (?:for )?(?:shipping|delivery)'
       if bound:
-        amount=re.escape(str(bound[2]))
+        amount=esc(str(bound[2]))
         if type(bound[2]) is float:
           amount=(str(int(bound[2]))+r'(?:[.]00?)?' if bound[2].is_integer() else amount+('0?' if len(str(bound[2]).split('.')[1])==1 else ''))
-      if re.fullmatch(accept+r'[.!]?',reply) or(bound and bound[0]==row['sku'] and re.fullmatch(accept+r'[.!] keep the '+amount+' '+bound[1].lower()+r' limit and (?:get|buy|order) (?:it|the '+title+r')[.!]?',reply)):
+      if rx(accept+r'[.!]?',reply) or(bound and bound[0]==row['sku'] and rx(accept+r'[.!] keep the '+amount+' '+bound[1].lower()+r' limit and (?:get|buy|order) (?:it|the '+title+r')[.!]?',reply)):
         self.free_delivery=None
     if cap:self.choice_ceiling=(row['sku'],cap[4].upper(),(float(cap[3]) if '.' in cap[3] else int(cap[3])),cap[2] in('at most','no more than'))
     elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']
-    and re.fullmatch(r'(?:i changed my mind[.!] )?(?:i withdraw|remove|drop) (?:the|that|my) (?:total |price |spending )?limit(?:[.!] | and )(?:please )?(?:buy|order|get) (?:it|the '+title+r')(?: now)?[.!]?',reply)):
+    and rx(r'(?:i changed my mind[.!] )?(?:i withdraw|remove|drop) (?:the|that|my) (?:total |price |spending )?limit(?:[.!] | and )(?:please )?(?:buy|order|get) (?:it|the '+title+r')(?: now)?[.!]?',reply)):
       self.choice_ceiling=None
     return False
   def display_row(self):
