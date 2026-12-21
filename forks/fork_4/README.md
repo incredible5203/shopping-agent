@@ -996,6 +996,10 @@ Source `a5496319c78ca5b648f0e1beb0e82f2e0944d486`, verified build `476105c883cb8
 
 ## December 21 · v67 review and v68 decision
 
+**Reconfirmed after Race 60.** [Current plan](update-plan-agent-v68-2026-12-21.md#what-race-60-changes) · [Purchase recovery and cross-store controls](analysis/v68-race60/README.md) · [Offline replay](analysis/v68-race60/replay.md) · [Paired outputs](analysis/v68-race60/out/verified.json)
+
+The implementation remains limited to the proven failed payment and mandatory exit rule. The new acceptance suite covers withdrawal scope, both decline paths, detail selection and question allocation. An upper-bound withdrawal repeated in different words can erase a lower bound. Resolve that before enabling automatic purchase recovery. The payment predicate matched zero of 214 public terminal replies. Live score impact remains unknown.
+
 [Decision and rollback](update-plan-agent-v68-2026-12-21.md) · [Failure analysis](analysis/v68-plan/README.md) · [Reproduction](analysis/v68-plan/replay.md) · [Verified inputs](analysis/v68-plan/out/verified.json)
 
 The frozen v67 commit is `d4e48872baa1f800c86240b3ab1de91f543ed36b`. Select DOS alone for future implementation. The disposable candidate has 899,991 bytes and SHA-256 `dfc57d24e137bd01c56a70d27d207393261c0e0f55ebd079bae6c21a2e5ae6ce`. On 144 further payment episodes it replaces 18 repeated payment sends with mandatory exits while retaining 135 confirmed finishes. The excluded answer change loses two legitimate orders on a separate 108-case panel. Correcting a Boolean step without financial safeguards allows eight additional transmissions in the ordinal trial. Recorded or uncertain payments, unresolved authority and terminal duties still block release. No v68 working source, freeze, paid evaluation or submission.

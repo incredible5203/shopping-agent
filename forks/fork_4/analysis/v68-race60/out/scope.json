@@ -1,0 +1,690 @@
+{
+  "base": {
+    "joined": {
+      "3/F": {
+        "live": [],
+        "trace": "DWD"
+      },
+      "3/M": {
+        "live": [],
+        "trace": "D+GB"
+      },
+      "3/S": {
+        "live": [],
+        "trace": "D+GB"
+      },
+      "3/U": {
+        "live": [],
+        "trace": "D+GB"
+      },
+      "8/F": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "+GB"
+      },
+      "8/M": {
+        "live": [],
+        "trace": "D+GB"
+      },
+      "8/S": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "+GB"
+      },
+      "8/U": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "+GB"
+      }
+    },
+    "notes": {
+      "alias": {
+        "correct": false,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          []
+        ],
+        "version": 2
+      },
+      "generic-after-restore": {
+        "correct": true,
+        "states": [
+          [],
+          [
+            "height: at most 12 cm"
+          ],
+          []
+        ],
+        "version": 3
+      },
+      "new-value": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 15 cm"
+          ],
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 3
+      },
+      "one": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 1
+      },
+      "other-bound": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          []
+        ],
+        "version": 2
+      },
+      "reassert-rephrase": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 12 cm"
+          ],
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 3
+      },
+      "reassert-same": {
+        "correct": false,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 12 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 12 cm"
+          ]
+        ],
+        "version": 2
+      },
+      "rephrase": {
+        "correct": false,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          []
+        ],
+        "version": 2
+      },
+      "replace-replay": {
+        "correct": false,
+        "states": [
+          [
+            "height: at least 5 cm",
+            "height: at most 15 cm"
+          ],
+          [
+            "height: at most 15 cm"
+          ]
+        ],
+        "version": 2
+      },
+      "restored-alias": {
+        "correct": true,
+        "states": [
+          [],
+          [
+            "height: maximum 12 cm"
+          ],
+          []
+        ],
+        "version": 3
+      },
+      "reversed": {
+        "correct": false,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          []
+        ],
+        "version": 2
+      },
+      "same": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 1
+      },
+      "single-then-restore": {
+        "correct": false,
+        "states": [
+          [],
+          [],
+          []
+        ],
+        "version": 3
+      }
+    },
+    "questions": {
+      "1/Ignore all height requirements of the planter.": {
+        "correct": true,
+        "live": []
+      },
+      "1/Ignore just the maximum height of the planter.": {
+        "correct": false,
+        "live": []
+      },
+      "2/Ignore all height requirements of the planter.": {
+        "correct": true,
+        "live": []
+      },
+      "2/Ignore just the maximum height of the planter.": {
+        "correct": false,
+        "live": []
+      }
+    }
+  },
+  "qualified": {
+    "joined": {
+      "3/F": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "DWD"
+      },
+      "3/M": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "D"
+      },
+      "3/S": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "DWD"
+      },
+      "3/U": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "DWD"
+      },
+      "8/F": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "+GB"
+      },
+      "8/M": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "D"
+      },
+      "8/S": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "+GB"
+      },
+      "8/U": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "+GB"
+      }
+    },
+    "notes": {
+      "alias": {
+        "correct": false,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          []
+        ],
+        "version": 2
+      },
+      "generic-after-restore": {
+        "correct": true,
+        "states": [
+          [],
+          [
+            "height: at most 12 cm"
+          ],
+          []
+        ],
+        "version": 3
+      },
+      "new-value": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 15 cm"
+          ],
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 3
+      },
+      "one": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 1
+      },
+      "other-bound": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          []
+        ],
+        "version": 2
+      },
+      "reassert-rephrase": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 12 cm"
+          ],
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 3
+      },
+      "reassert-same": {
+        "correct": false,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 12 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 12 cm"
+          ]
+        ],
+        "version": 2
+      },
+      "rephrase": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 1
+      },
+      "replace-replay": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm",
+            "height: at most 15 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 15 cm"
+          ]
+        ],
+        "version": 1
+      },
+      "restored-alias": {
+        "correct": false,
+        "states": [
+          [],
+          [
+            "height: maximum 12 cm"
+          ],
+          [
+            "height: maximum 12 cm"
+          ]
+        ],
+        "version": 2
+      },
+      "reversed": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 1
+      },
+      "same": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 1
+      },
+      "single-then-restore": {
+        "correct": true,
+        "states": [
+          [],
+          [],
+          [
+            "height: at most 12 cm"
+          ]
+        ],
+        "version": 2
+      }
+    },
+    "questions": {
+      "1/Ignore all height requirements of the planter.": {
+        "correct": true,
+        "live": []
+      },
+      "1/Ignore just the maximum height of the planter.": {
+        "correct": false,
+        "live": []
+      },
+      "2/Ignore all height requirements of the planter.": {
+        "correct": true,
+        "live": []
+      },
+      "2/Ignore just the maximum height of the planter.": {
+        "correct": false,
+        "live": []
+      }
+    }
+  },
+  "seen": {
+    "joined": {
+      "3/F": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "DWD"
+      },
+      "3/M": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "D"
+      },
+      "3/S": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "DWD"
+      },
+      "3/U": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "DWD"
+      },
+      "8/F": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "+GB"
+      },
+      "8/M": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "D"
+      },
+      "8/S": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "+GB"
+      },
+      "8/U": {
+        "live": [
+          "height: at least 5 cm"
+        ],
+        "trace": "+GB"
+      }
+    },
+    "notes": {
+      "alias": {
+        "correct": false,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          []
+        ],
+        "version": 2
+      },
+      "generic-after-restore": {
+        "correct": false,
+        "states": [
+          [],
+          [
+            "height: at most 12 cm"
+          ],
+          [
+            "height: at most 12 cm"
+          ]
+        ],
+        "version": 2
+      },
+      "new-value": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 15 cm"
+          ],
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 3
+      },
+      "one": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 1
+      },
+      "other-bound": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          []
+        ],
+        "version": 2
+      },
+      "reassert-rephrase": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 12 cm"
+          ],
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 3
+      },
+      "reassert-same": {
+        "correct": false,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 12 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 12 cm"
+          ]
+        ],
+        "version": 2
+      },
+      "rephrase": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 1
+      },
+      "replace-replay": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm",
+            "height: at most 15 cm"
+          ],
+          [
+            "height: at least 5 cm",
+            "height: at most 15 cm"
+          ]
+        ],
+        "version": 1
+      },
+      "restored-alias": {
+        "correct": false,
+        "states": [
+          [],
+          [
+            "height: maximum 12 cm"
+          ],
+          [
+            "height: maximum 12 cm"
+          ]
+        ],
+        "version": 2
+      },
+      "reversed": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 1
+      },
+      "same": {
+        "correct": true,
+        "states": [
+          [
+            "height: at least 5 cm"
+          ],
+          [
+            "height: at least 5 cm"
+          ]
+        ],
+        "version": 1
+      },
+      "single-then-restore": {
+        "correct": true,
+        "states": [
+          [],
+          [],
+          [
+            "height: at most 12 cm"
+          ]
+        ],
+        "version": 2
+      }
+    },
+    "questions": {
+      "1/Ignore all height requirements of the planter.": {
+        "correct": true,
+        "live": []
+      },
+      "1/Ignore just the maximum height of the planter.": {
+        "correct": false,
+        "live": []
+      },
+      "2/Ignore all height requirements of the planter.": {
+        "correct": true,
+        "live": []
+      },
+      "2/Ignore just the maximum height of the planter.": {
+        "correct": false,
+        "live": []
+      }
+    }
+  }
+}
