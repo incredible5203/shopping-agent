@@ -1986,6 +1986,7 @@ class Runtime:
           for i in left:
             d=self.rows.get(i)or{}
             if any(type(x)in(dict,list)for x in d.values())or any(len({_spelled(k)for k in q})!=len(q)or q!=d for q in[d,self.full.get(i,d)]):continue
+            if any(_words(k)in('orderable','is orderable','purchasable','is purchasable','can buy','can order','sellable')and (v is False or type(v)is str and v.strip().casefold()in('no','false'))for k,v in d.items()):continue
             if self.cart_lines[i]!=t.qty or str(d.get('title','')).casefold()!=t.name.casefold():continue
             if type(d.get('stock'))is not int or d['stock']<t.qty or any(d.get(x)for x in('stale','error','partial','truncated','replayed')):continue
             if all(k and v.strip()and type(u:=d.get(k.strip()))is str and u.casefold()==v.strip().casefold()for key,x in self.needs_now()if key==n for k,_,v in[x.partition(':')]):choices.append(i)
