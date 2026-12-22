@@ -1972,7 +1972,7 @@ class Runtime:
       od,decline=self.is_buy(name,args),self.is_refuse(name,args)
       if od==decline:
         return self.blocked('terminal mode')
-      if decline and getattr(self,'rescue_log',None) and not self.gate_due('end'):
+      if decline and self.rescue_log and not self.gate_due('end'):
         try:result=self.rescue_empty()
         except Exception as exc:
           self.trace.append(_soft_crash('rescue_empty',exc))
@@ -2284,7 +2284,7 @@ class Runtime:
     steps.append([self.env.step,round(at,1),self.where(),name,round(self.clock()-at,2),round(self.env.paused-paused,2),self.env.count-ct])
     if callable(getattr(self,'verify_receipt',None)):
       self.verify_receipt=self.verify_receipt()
-    if getattr(self,'rescue_log',None) is not None:
+    if self.rescue_log is not None:
       self.recall_products(d,name,args)
     if (n:=getattr(self,'view_due',0)) and not self.recorded(d,n):
       self.cart_view=self.rescue_log=None;self.cart_seen_at,self.unclear,self.consent=-1,True,''
@@ -9368,6 +9368,7 @@ class CartGate:
     self.in_gate_step=self.cancelled=False
     self.terminal_at=self.delivery_stop=self.notice_phase=self.free_delivery=self.choice_ceiling=None
     self._once=self.offer_deferred=False
+    self.hx_twin_said=self.hr_sold_swap_at=None
     self.early_terms=()
     self.unknown_terms=self.early_clock=self.hold_exit=False
     self.plain_prefix=self.checkout_step=0
@@ -9928,6 +9929,10 @@ class CartGate:
       if n==1 and len({str(x)for x in(self.money,row.get('currency'))if x})==1 and str(row.get('title') or '').lower()==item.name.lower() and self.unit_question(text,item) and self.quote_matches(text,True) and self.direct_order(item):
         self.stop_key=self.msg_used,self.order_key()
     self.received=obs=={'delivered':True} and obs['delivered'] is True or plain and reply.strip(' .!') in('ok','okay','thanks','thank you','got it','understood','received')
+    fresh=current and (plain or alt) and bool(self.cart_lines)
+    asked=fresh and self.gate_stage in ('','order') and rx('(?:may i place|do you approve) this order(?: now)?[?]',text,re.I)
+    revoked=fresh and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',' '.join(reply.split())if asked else reply)
+    if asked and (revoked or rx('no[.!]?',reply)):self.cart_only=getattr(self,'cart_only',False)
     if self.withdrawn(reply,current and(plain or self.rejected_variant and alt) and delivery) or hasattr(self,'cancel_at'):
       self.consent=''
       return
@@ -9943,7 +9948,7 @@ class CartGate:
           if n and(isinstance(z,list) and 0<len(z)<=b or isinstance(z,dict) and 0<len(z)<=b and set(z)<=channels):
             return [v for i in (z if isinstance(z,list) else z.values())for v in parts(i,n-1,b//len(z))]
           return [z]
-        if current and (plain or alt) and self.cart_lines and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)
+        if revoked or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)
         and (current and words in obs.values()if v is not x else not self.gate_due('end')) and v.strip().casefold()!=words.strip().casefold()
         and (v is not x and rx(cancel_text,v.strip().replace("’","'"),re.I) or rx(r"\s*(?:i (?:revoke|withdraw|rescind|take back) my (?:approval|permission|consent|authori[sz]ation)|(?:on second thought,? |actually,? )?(?:please )?(?:wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|wait until my (?:spouse|partner) (?:calls|replies|confirms|approves|signs off)|(?:wait|hold off) until i (?:give (?:you )?the go[ -]ahead|approve|confirm|reply(?: to this request)?|respond|have (?:confirmed|approved|replied|reviewed (?:the|my) (?:price|total|amount)))|(?:do not|don['’]t) (?:submit|place) (?:this|the|my) order yet|suspend (?:the|my|this) (?:purchase|order|transaction) until i (?:can )?(?:check|verify|review) my (?:balance|budget)|(?:put (?:my|this|the) purchase on hold|hold (?:my|this|the) (?:purchase|order) until i (?:reply|confirm)))|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*",v,re.I))
         for v in parts(x))for k,x in obs.items())):
@@ -13346,12 +13351,12 @@ class HeDropMap:
       self.trace.append({'kind':'he_drop_map','item':number,'prop':prop[:60],'dropped':[m[:80]for m in hit],
       'named':(named or '')[:160],'store_values':sorted(values)[:8]})
   def he_store_words(self):
-    stamp=len(getattr(self,'full',{}) or{})
+    stamp=len(self.full)
     memo=getattr(self,'he_words_memo',None)
     if memo and memo[0]==stamp:
       return memo[1],memo[2]
     names,vals={},{}
-    for record in list((getattr(self,'full',{}) or{}).values()):
+    for record in list((self.full).values()):
       if not isinstance(record,dict):
         continue
       for key,value in(_fact_block(record) or{}).items():
@@ -13474,13 +13479,13 @@ class HeBand:
     memo=getattr(self,'he_band_memo',None)
     if memo is None:
       memo=self.he_band_memo={}
-    stamp=need,len(getattr(self,'full',{}) or{}),len(getattr(self,'rows',{}) or{})
+    stamp=need,len(self.full),len(self.rows)
     if stamp in memo:
       return memo[stamp]
     want=_stem(prop)
     canon=_he_band_canon(label)
     found=None
-    for source in(getattr(self,'full',{}) or{},getattr(self,'rows',{}) or{}):
+    for source in(self.full,self.rows):
       for record in list(source.values()):
         block=_fact_block(record)if isinstance(record,dict) else None
         for key,val in(block or{}).items():
@@ -14911,9 +14916,9 @@ class HxTwin:
       self.trace.append(_soft_crash('hx_twin_text',exc))
     return text
   def hr_hold_sold(self,run):
-    prior=getattr(self,'hx_twin_said',None)
+    prior=self.hx_twin_said
     text=super().hr_hold_sold(run)
-    said=getattr(self,'hx_twin_said',None)
+    said=self.hx_twin_said
     if text and said and said is not prior and said[0]==self.step and said[1] and text.startswith(HX_TWIN_HOLD):
       text=HX_TWIN_HOLD_NEW+text[len(HX_TWIN_HOLD):]
     return text
@@ -14922,9 +14927,9 @@ class HxTwin:
     try:
       wait=[line for line in self.__dict__.pop('hx_twin_wait',[])if line in self.cart_ids()]
       if wait and out and not self.finished and not self.env.kept:
-        prior=getattr(self,'hx_twin_said',None)
+        prior=self.hx_twin_said
         self.hx_twin_search(wait)
-        said=getattr(self,'hx_twin_said',None)
+        said=self.hx_twin_said
         if said and said is not prior and said[0]==self.step and said[1]:
           found=next((twins for _,twins in said[1]if twins),[])
           out[-1]=out[-1][0],out[-1][1]+'\n[Aura]'+self.hx_twin_words(wait,found)
@@ -14964,7 +14969,7 @@ class HxTwin:
     if self.by_measure:
       return ''
     words=''
-    said=getattr(self,'hx_twin_said',None)
+    said=self.hx_twin_said
     if said and said[0]==self.step and said[1]:
       count=len(said[1])
       words+=(f" Aura searched the sold-out listing's own title ({count} step{'s' if count>1 else ''}): "
@@ -15100,9 +15105,9 @@ class HrNotice:
       return text
     again=self.hr_recheckout(before)
     if not again and not self.finished and self.refused_at==self.step:
-      mark=getattr(self,'hr_sold_swap_at',None)
+      mark=self.hr_sold_swap_at
       again=self.hr_sold_swap(before)
-      if again and getattr(self,'hr_sold_swap_at',None) is not None and getattr(self,'hr_sold_swap_at',None)!=mark:
+      if again and self.hr_sold_swap_at is not None and self.hr_sold_swap_at!=mark:
         text='\n'.join(line for line in text.split('\n')if not line.startswith('[Aura] Sold out now:'))
     return text+again
   def hr_cheaper_seen(self,lines):
@@ -15591,7 +15596,7 @@ class HrEndgame:
       return ''
     if self.cart_ids() or self.cart_lines:
       return self.hr_complete_basket()
-    if (self.chain_waits() or self.by_measure or getattr(self,'turn_carted',False)
+    if (self.chain_waits() or self.by_measure or self.turn_carted
     or self.prior_edits):
       return ''
     self.hr_end_done=True
@@ -15630,7 +15635,7 @@ class HrEndgame:
   def hr_complete_basket(self):
     if len(self.items)<2 or not self.category_key() or self.bound or self.env.kept:
       return ''
-    if self.by_measure or getattr(self,'turn_carted',False):
+    if self.by_measure or self.turn_carted:
       return ''
     if _total_locked(self):
       return ''
@@ -16611,7 +16616,7 @@ class HrCore:
       if faults or not isinstance(args,dict):
         break
       if name==self.ask_tool:
-        if (stage=='end' and getattr(self,'rejected_variant',{}) and len(steps)==1 and steps[0]['messages']==1
+        if (stage=='end' and self.rejected_variant and len(steps)==1 and steps[0]['messages']==1
         and re.fullmatch(r'before declining,? (please )?(send me a message|notify me)[.!]?',steps[0]['step'],re.I)
         and any(self.same_variant(self.rows.get(i,{}),self.basket_owners(i))for i in self.cart_lines)
         and any(self.order_question(x) or re.match(r'(may|can|should|shall) (i|we) (place|submit|order|buy|proceed|check out)\b',x.strip(),re.I)
@@ -16664,7 +16669,7 @@ class HrCore:
         self.in_gate_step=True
       said.append(self.done_log[-1]if self.done_log else name)
     valid=not self.gate_due(stage) and(stage=='end' or not self.stopped())
-    switched=(stage=='end' and not valid and getattr(self,'rejected_variant',{}) and any(
+    switched=(stage=='end' and not valid and self.rejected_variant and any(
     self.same_variant(self.rows.get(i,{}),self.basket_owners(i))for i in self.cart_lines))
     if (stage=='end' and not valid and(self.revised_fields or switched) and not self.basket_ok() and self.ask_tool
     and not self.forbidden and not self.stopped() and len(steps)==1 and(p:=steps[0])['messages']==1
