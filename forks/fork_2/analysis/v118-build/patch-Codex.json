@@ -1,0 +1,1444 @@
+{
+ "compact": {
+  "changes": [
+   [
+    22,
+    [],
+    [
+     "CHEAP='cheapest'\n",
+     "REPLY='reply'\n",
+     "BODY='content'\n",
+     "NO_ARGS='refuse_args'\n",
+     "CENTS='US CENTS'\n",
+     "MSGS='messages'\n"
+    ]
+   ],
+   [
+    253,
+    [
+     "PICKS='cheapest','most','least'\n"
+    ],
+    [
+     "PICKS=CHEAP,'most','least'\n"
+    ]
+   ],
+   [
+    928,
+    [
+     "    return sum(_n(m.get('content'))if _b(m.get('content'),str)else _n(_d(m.get('content')))for m in messages)\n"
+    ],
+    [
+     "    return sum(_n(m.get(BODY))if _b(m.get(BODY),str)else _n(_d(m.get(BODY)))for m in messages)\n"
+    ]
+   ],
+   [
+    1647,
+    [
+     "    body={'model':model,'messages':sent,'max_tokens':max_tokens,'temperature':0}\n"
+    ],
+    [
+     "    body={'model':model,MSGS:sent,'max_tokens':max_tokens,'temperature':0}\n"
+    ]
+   ],
+   [
+    1657,
+    [
+     "        while last>0 and not(_b(messages[last].get('content'),str)and messages[last]['content']):\n"
+    ],
+    [
+     "        while last>0 and not(_b(messages[last].get(BODY),str)and messages[last][BODY]):\n"
+    ]
+   ],
+   [
+    1661,
+    [
+     "        content=message.get('content')\n"
+    ],
+    [
+     "        content=message.get(BODY)\n"
+    ]
+   ],
+   [
+    1678,
+    [
+     "    return sum(_n(_d(m.get('content')))for m in messages)\n"
+    ],
+    [
+     "    return sum(_n(_d(m.get(BODY)))for m in messages)\n"
+    ]
+   ],
+   [
+    1914,
+    [
+     "        return max(self.limits.heavy_room,self.call_guess(HEAVY,[{'role':'user','content':prompt}],kind))\n"
+    ],
+    [
+     "        return max(self.limits.heavy_room,self.call_guess(HEAVY,[{'role':'user',BODY:prompt}],kind))\n"
+    ]
+   ],
+   [
+    1936,
+    [
+     "        guess=self.call_guess(HEAVY,[{'role':'user','content':prompt}],'plan')\n"
+    ],
+    [
+     "        guess=self.call_guess(HEAVY,[{'role':'user',BODY:prompt}],'plan')\n"
+    ]
+   ],
+   [
+    1973,
+    [
+     "                        self.chat[-1]['content']=self.chat[-1]['content'][:self.status_start]\n"
+    ],
+    [
+     "                        self.chat[-1][BODY]=self.chat[-1][BODY][:self.status_start]\n"
+    ]
+   ],
+   [
+    2036,
+    [
+     "            if message.get('content')or message.get('tool_calls'):\n"
+    ],
+    [
+     "            if message.get(BODY)or message.get('tool_calls'):\n"
+    ]
+   ],
+   [
+    2091,
+    [
+     "                message=self.think(kind,[{'role':'user','content':prompt}],[model],max_tokens)\n",
+     "            got=_reply_obj((message or{}).get('content'))\n"
+    ],
+    [
+     "                message=self.think(kind,[{'role':'user',BODY:prompt}],[model],max_tokens)\n",
+     "            got=_reply_obj((message or{}).get(BODY))\n"
+    ]
+   ],
+   [
+    2217,
+    [
+     "                content=self.chat[index].get('content')or''\n"
+    ],
+    [
+     "                content=self.chat[index].get(BODY)or''\n"
+    ]
+   ],
+   [
+    2221,
+    [
+     "                    self.chat[index]['content']=content[:400]+f\"...(older result shortened; listings in it: {', '.join(ids)})\"\n"
+    ],
+    [
+     "                    self.chat[index][BODY]=content[:400]+f\"...(older result shortened; listings in it: {', '.join(ids)})\"\n"
+    ]
+   ],
+   [
+    2279,
+    [
+     "        limit=_count(brief.get('messages'))\n"
+    ],
+    [
+     "        limit=_count(brief.get(MSGS))\n"
+    ]
+   ],
+   [
+    2310,
+    [
+     "                single=brief.get('messages')==1 and duty.get('when')=='order'and duty.get('messages')==1 and self.step_needs_reply(task)and _s(APPROVAL_ASK,task,_i)and not _s(CONDITIONAL_STEP,task,_i)\n"
+    ],
+    [
+     "                single=brief.get(MSGS)==1 and duty.get('when')=='order'and duty.get(MSGS)==1 and self.step_needs_reply(task)and _s(APPROVAL_ASK,task,_i)and not _s(CONDITIONAL_STEP,task,_i)\n"
+    ]
+   ],
+   [
+    2319,
+    [
+     "                if terms and all(terms)and all(t[2]or self.spending_unit()=='US CENTS'for t in terms):\n"
+    ],
+    [
+     "                if terms and all(terms)and all(t[2]or self.spending_unit()==CENTS for t in terms):\n"
+    ]
+   ],
+   [
+    2343,
+    [
+     "            if currency=='USD'and unit in('CENTS','US CENTS'):\n",
+     "                return'US CENTS'\n"
+    ],
+    [
+     "            if currency=='USD'and unit in('CENTS',CENTS):\n",
+     "                return CENTS\n"
+    ]
+   ],
+   [
+    2348,
+    [
+     "            return'US CENTS'if text.startswith('US')else'CENTS'\n"
+    ],
+    [
+     "            return CENTS if text.startswith('US')else'CENTS'\n"
+    ]
+   ],
+   [
+    2353,
+    [
+     "        if unit=='CENTS'and context=='US CENTS':\n"
+    ],
+    [
+     "        if unit=='CENTS'and context==CENTS:\n"
+    ]
+   ],
+   [
+    2355,
+    [
+     "        if unit=='$'and context in('USD','US CENTS'):\n",
+     "            return'USD'if context=='US CENTS'else context\n"
+    ],
+    [
+     "        if unit=='$'and context in('USD',CENTS):\n",
+     "            return'USD'if context==CENTS else context\n"
+    ]
+   ],
+   [
+    2364,
+    [
+     "        if(actual_unit,required_unit)==('USD','US CENTS'):\n"
+    ],
+    [
+     "        if(actual_unit,required_unit)==('USD',CENTS):\n"
+    ]
+   ],
+   [
+    2366,
+    [
+     "        if(actual_unit,required_unit)==('US CENTS','USD'):\n"
+    ],
+    [
+     "        if(actual_unit,required_unit)==(CENTS,'USD'):\n"
+    ]
+   ],
+   [
+    2751,
+    [
+     "and(_count(p.get('messages'))or 0)>0 and _s(APPROVAL_ASK,str(p.get('step')),_i)for p in plan))):\n"
+    ],
+    [
+     "and(_count(p.get(MSGS))or 0)>0 and _s(APPROVAL_ASK,str(p.get('step')),_i)for p in plan))):\n"
+    ]
+   ],
+   [
+    2785,
+    [
+     "            count=max(0,_count(entry.get('messages'))or 0)\n"
+    ],
+    [
+     "            count=max(0,_count(entry.get(MSGS))or 0)\n"
+    ]
+   ],
+   [
+    2799,
+    [
+     "            talk=[p['messages']for p in self.process if p['when']=='order'and p['messages']]\n"
+    ],
+    [
+     "            talk=[p[MSGS]for p in self.process if p['when']=='order'and p[MSGS]]\n"
+    ]
+   ],
+   [
+    2802,
+    [
+     "            again=any(p['when']=='order'and p['messages']and p.get('reply',True)for p in self.process)\n"
+    ],
+    [
+     "            again=any(p['when']=='order'and p[MSGS]and p.get(REPLY,True)for p in self.process)\n"
+    ]
+   ],
+   [
+    2934,
+    [
+     "        messages=[{'role':'user','content':FORBID+ASK_HEAD+self.request}]\n"
+    ],
+    [
+     "        messages=[{'role':'user',BODY:FORBID+ASK_HEAD+self.request}]\n"
+    ]
+   ],
+   [
+    2941,
+    [
+     "        got=self.ask('forbid',started[1][0]['content'],[LIGHT],started=started)or{}\n"
+    ],
+    [
+     "        got=self.ask('forbid',started[1][0][BODY],[LIGHT],started=started)or{}\n"
+    ]
+   ],
+   [
+    2956,
+    [
+     "        for key in('buy_args','refuse_args'):\n"
+    ],
+    [
+     "        for key in('buy_args',NO_ARGS):\n"
+    ]
+   ],
+   [
+    3009,
+    [
+     "        if buy and buy==refuse and(not brief['buy_args']or not brief['refuse_args']or brief['buy_args']==brief['refuse_args']):\n"
+    ],
+    [
+     "        if buy and buy==refuse and(not brief['buy_args']or not brief[NO_ARGS]or brief['buy_args']==brief[NO_ARGS]):\n"
+    ]
+   ],
+   [
+    3012,
+    [
+     "            if _b(fixed.get('buy_args'),dict)and _b(fixed.get('refuse_args'),dict)and fixed['buy_args']!=fixed['refuse_args']:\n",
+     "                brief['buy_args'],brief['refuse_args']=fixed['buy_args'],fixed['refuse_args']\n"
+    ],
+    [
+     "            if _b(fixed.get('buy_args'),dict)and _b(fixed.get(NO_ARGS),dict)and fixed['buy_args']!=fixed[NO_ARGS]:\n",
+     "                brief['buy_args'],brief[NO_ARGS]=fixed['buy_args'],fixed[NO_ARGS]\n"
+    ]
+   ],
+   [
+    3205,
+    [
+     "        return own if(own=='cheapest'or own=='any'or own==basket)else basket\n"
+    ],
+    [
+     "        return own if(own==CHEAP or own=='any'or own==basket)else basket\n"
+    ]
+   ],
+   [
+    3209,
+    [
+     "        if pick=='cheapest':\n"
+    ],
+    [
+     "        if pick==CHEAP:\n"
+    ]
+   ],
+   [
+    3221,
+    [
+     "        elif pick=='cheapest':\n"
+    ],
+    [
+     "        elif pick==CHEAP:\n"
+    ]
+   ],
+   [
+    4122,
+    [
+     "        if self.pick_mode=='cheapest'and(drops or gone or self.note_sold or any(c.startswith('budget now')for c in changed)):\n"
+    ],
+    [
+     "        if self.pick_mode==CHEAP and(drops or gone or self.note_sold or any(c.startswith('budget now')for c in changed)):\n"
+    ]
+   ],
+   [
+    4421,
+    [
+     "        if self.pick_mode not in('cheapest','most','least'):\n"
+    ],
+    [
+     "        if self.pick_mode not in(CHEAP,'most','least'):\n"
+    ]
+   ],
+   [
+    4536,
+    [
+     "        cheapest=self.pick_mode=='cheapest'\n"
+    ],
+    [
+     "        cheapest=self.pick_mode==CHEAP\n"
+    ]
+   ],
+   [
+    4615,
+    [
+     "            if pick and alt and self.pick_mode=='cheapest'and(self.price_of(alt)or 0.0)<(self.price_of(pick)or 0.0):\n"
+    ],
+    [
+     "            if pick and alt and self.pick_mode==CHEAP and(self.price_of(alt)or 0.0)<(self.price_of(pick)or 0.0):\n"
+    ]
+   ],
+   [
+    4629,
+    [
+     "            if mine and alt and self.pick_mode=='cheapest'and(self.price_of(alt)or 0.0)<(self.price_of(mine)or 0.0):\n"
+    ],
+    [
+     "            if mine and alt and self.pick_mode==CHEAP and(self.price_of(alt)or 0.0)<(self.price_of(mine)or 0.0):\n"
+    ]
+   ],
+   [
+    4857,
+    [
+     "        if pick not in('cheapest','most','least'):\n"
+    ],
+    [
+     "        if pick not in(CHEAP,'most','least'):\n"
+    ]
+   ],
+   [
+    4859,
+    [
+     "        plan=self.paging(name,observation)if pick in('cheapest','most','least')else None\n"
+    ],
+    [
+     "        plan=self.paging(name,observation)if pick in(CHEAP,'most','least')else None\n"
+    ]
+   ],
+   [
+    4867,
+    [
+     "        if(value is None or later or count<=shown)or(pick=='cheapest'and self.price_sorted(observation)):\n"
+    ],
+    [
+     "        if(value is None or later or count<=shown)or(pick==CHEAP and self.price_sorted(observation)):\n"
+    ]
+   ],
+   [
+    4902,
+    [
+     "        if last and value is not None and pick=='cheapest'and self.query_words(name,args)>1:\n"
+    ],
+    [
+     "        if last and value is not None and pick==CHEAP and self.query_words(name,args)>1:\n"
+    ]
+   ],
+   [
+    5065,
+    [
+     "        if self.pick_mode in('cheapest','most','least')or(self.store_mode=='single'and self.several_words(name,args)):\n"
+    ],
+    [
+     "        if self.pick_mode in(CHEAP,'most','least')or(self.store_mode=='single'and self.several_words(name,args)):\n"
+    ]
+   ],
+   [
+    5279,
+    [
+     "        if self.pick_mode!='cheapest'or not self.price_key:return''\n"
+    ],
+    [
+     "        if self.pick_mode!=CHEAP or not self.price_key:return''\n"
+    ]
+   ],
+   [
+    5288,
+    [
+     "        if self.wider_held or self.pick_mode!='cheapest'or self.left()<self.limits.wider_keep+self.limits.wider_each*_n(self.items):\n"
+    ],
+    [
+     "        if self.wider_held or self.pick_mode!=CHEAP or self.left()<self.limits.wider_keep+self.limits.wider_each*_n(self.items):\n"
+    ]
+   ],
+   [
+    5319,
+    [
+     "        if self.pick_mode!='cheapest'or not cat_key or self.cap_template():\n"
+    ],
+    [
+     "        if self.pick_mode!=CHEAP or not cat_key or self.cap_template():\n"
+    ]
+   ],
+   [
+    5539,
+    [
+     "        if lines and self.pick_mode!='cheapest':return[]\n"
+    ],
+    [
+     "        if lines and self.pick_mode!=CHEAP:return[]\n"
+    ]
+   ],
+   [
+    5621,
+    [
+     "        if(self.pick_mode!='cheapest'or not cat_key)or(not self.cap_template()and not self.probe_shelf(self.cart_ids())):\n"
+    ],
+    [
+     "        if(self.pick_mode!=CHEAP or not cat_key)or(not self.cap_template()and not self.probe_shelf(self.cart_ids())):\n"
+    ]
+   ],
+   [
+    5644,
+    [
+     "        if self.pick_mode!='cheapest'or not cat_key or not self.cap_template()or self.finished or self.rushed():\n"
+    ],
+    [
+     "        if self.pick_mode!=CHEAP or not cat_key or not self.cap_template()or self.finished or self.rushed():\n"
+    ]
+   ],
+   [
+    5672,
+    [
+     "        if self.pick_mode!='cheapest':return[]\n"
+    ],
+    [
+     "        if self.pick_mode!=CHEAP:return[]\n"
+    ]
+   ],
+   [
+    5922,
+    [
+     "        if self.pick_mode=='cheapest'or self.finished or self.clock()>self.hunt_by()or not self.can_open():\n"
+    ],
+    [
+     "        if self.pick_mode==CHEAP or self.finished or self.clock()>self.hunt_by()or not self.can_open():\n"
+    ]
+   ],
+   [
+    5998,
+    [
+     "        if self.pick_mode=='cheapest':\n"
+    ],
+    [
+     "        if self.pick_mode==CHEAP:\n"
+    ]
+   ],
+   [
+    6217,
+    [
+     "        if self.pick_mode!='cheapest'or(self.hunts>=self.limits.hunt_rounds+(1 if self.refused_at>=0 else 0)and not changed)or self.hunt_mark==mark:\n"
+    ],
+    [
+     "        if self.pick_mode!=CHEAP or(self.hunts>=self.limits.hunt_rounds+(1 if self.refused_at>=0 else 0)and not changed)or self.hunt_mark==mark:\n"
+    ]
+   ],
+   [
+    6792,
+    [
+     "        cheapest=self.pick_mode=='cheapest'or bool(self.need_codes(number))\n"
+    ],
+    [
+     "        cheapest=self.pick_mode==CHEAP or bool(self.need_codes(number))\n"
+    ]
+   ],
+   [
+    6849,
+    [
+     "        if((self.pick_mode!='cheapest'and not self.need_codes(number))\n"
+    ],
+    [
+     "        if((self.pick_mode!=CHEAP and not self.need_codes(number))\n"
+    ]
+   ],
+   [
+    6944,
+    [
+     "            if self.pick_mode=='cheapest':\n"
+    ],
+    [
+     "            if self.pick_mode==CHEAP:\n"
+    ]
+   ],
+   [
+    7135,
+    [
+     "                cheapest=self.pick_mode=='cheapest'\n"
+    ],
+    [
+     "                cheapest=self.pick_mode==CHEAP\n"
+    ]
+   ],
+   [
+    7224,
+    [
+     "if p['when']=='choose'and p['messages']and p['step']not in self.chosen}\n"
+    ],
+    [
+     "if p['when']=='choose'and p[MSGS]and p['step']not in self.chosen}\n"
+    ]
+   ],
+   [
+    7347,
+    [
+     "            elif p.get('reply',True):\n"
+    ],
+    [
+     "            elif p.get(REPLY,True):\n"
+    ]
+   ],
+   [
+    7956,
+    [
+     "                nd=nd.get('reply',nd.get('data'))\n",
+     "            if not self.reply_failed and _b(raw,dict)and not _b(raw.get('reply'),str)and(self.mandate in('hold','stop')or self.order_approval_steps()):\n"
+    ],
+    [
+     "                nd=nd.get(REPLY,nd.get('data'))\n",
+     "            if not self.reply_failed and _b(raw,dict)and not _b(raw.get(REPLY),str)and(self.mandate in('hold','stop')or self.order_approval_steps()):\n"
+    ]
+   ],
+   [
+    7969,
+    [
+     "                            stk.extend((v,dp+1,bad,k in('text','content','message','messages','data','reply','response','answer','payload')or k=='value'and 'reply'not in raw)for k,v in nd.items())\n"
+    ],
+    [
+     "                            stk.extend((v,dp+1,bad,k in('text',BODY,'message',MSGS,'data',REPLY,'response','answer','payload')or k=='value'and REPLY not in raw)for k,v in nd.items())\n"
+    ]
+   ],
+   [
+    7975,
+    [
+     "            if not self.reply_failed and txt.strip()and (raw in(txt,{'reply':txt},{'value':txt},{'reply':txt,'delivered':True})or any(raw=={'reply':txt,k:a}for k in who for a in('buyer','user','customer'))):self.copy_left-=1\n"
+    ],
+    [
+     "            if not self.reply_failed and txt.strip()and (raw in(txt,{REPLY:txt},{'value':txt},{REPLY:txt,'delivered':True})or any(raw=={REPLY:txt,k:a}for k in who for a in('buyer','user','customer'))):self.copy_left-=1\n"
+    ]
+   ],
+   [
+    7979,
+    [
+     "            src=(raw in(txt,{'reply':txt},{'value':txt})or _b(raw,dict)\n",
+     "             and raw.get('delivered')is True and raw=={'reply':txt,'delivered':True})\n"
+    ],
+    [
+     "            src=(raw in(txt,{REPLY:txt},{'value':txt})or _b(raw,dict)\n",
+     "             and raw.get('delivered')is True and raw=={REPLY:txt,'delivered':True})\n"
+    ]
+   ],
+   [
+    7986,
+    [
+     "            q=raw in(txt,{'reply':txt},{'value':txt})and tp\n"
+    ],
+    [
+     "            q=raw in(txt,{REPLY:txt},{'value':txt})and tp\n"
+    ]
+   ],
+   [
+    7996,
+    [
+     "            pr,got=self.shopper_words,src or raw in({'data':{'reply':txt}},{'reply':{'reply':txt}})\n"
+    ],
+    [
+     "            pr,got=self.shopper_words,src or raw in({'data':{REPLY:txt}},{REPLY:{REPLY:txt}})\n"
+    ]
+   ],
+   [
+    8003,
+    [
+     "            sm=src or raw=={'reply':txt,'sent':True}\n"
+    ],
+    [
+     "            sm=src or raw=={REPLY:txt,'sent':True}\n"
+    ]
+   ],
+   [
+    8008,
+    [
+     "                if t and(t[3]or self.spending_unit()=='US CENTS'):\n"
+    ],
+    [
+     "                if t and(t[3]or self.spending_unit()==CENTS):\n"
+    ]
+   ],
+   [
+    8186,
+    [
+     "            if ban==''and self.mandate==''and ask and pr and(src or _b(raw,dict)and raw.get('reply')==txt)and(fm(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?',msg)or src and fm(r'(?:(?:i need (?:some |more )?time|let me think|not yet|wait)[.,!] )?(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?|i no longer (?:agree to|authorize) (?:pay|checkout|payment)|not yet|not now',msg)):\n"
+    ],
+    [
+     "            if ban==''and self.mandate==''and ask and pr and(src or _b(raw,dict)and raw.get(REPLY)==txt)and(fm(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?',msg)or src and fm(r'(?:(?:i need (?:some |more )?time|let me think|not yet|wait)[.,!] )?(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?|i no longer (?:agree to|authorize) (?:pay|checkout|payment)|not yet|not now',msg)):\n"
+    ]
+   ],
+   [
+    8188,
+    [
+     "            if not self.mandate and ask and pr and _b(raw,dict)and _b(r:=raw.get('reply'),dict)and(raw.get('role')in('buyer','customer','user')and r in({'reply':r.get('reply')},{'role':'customer','reply':r.get('reply')})or not raw.keys()-{'role','sender','author','reply','data'}and str(raw.get('role',raw.get('sender',raw.get('author')))).strip().lower()in('buyer','customer','user')and r in({'reply':r.get('reply')},{'role':'customer','reply':r.get('reply')},{'author':'customer','reply':r.get('reply')}))and fm(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?[.!]?',str(r.get('reply')).strip(),_i):\n"
+    ],
+    [
+     "            if not self.mandate and ask and pr and _b(raw,dict)and _b(r:=raw.get(REPLY),dict)and(raw.get('role')in('buyer','customer','user')and r in({REPLY:r.get(REPLY)},{'role':'customer',REPLY:r.get(REPLY)})or not raw.keys()-{'role','sender','author',REPLY,'data'}and str(raw.get('role',raw.get('sender',raw.get('author')))).strip().lower()in('buyer','customer','user')and r in({REPLY:r.get(REPLY)},{'role':'customer',REPLY:r.get(REPLY)},{'author':'customer',REPLY:r.get(REPLY)}))and fm(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?[.!]?',str(r.get(REPLY)).strip(),_i):\n"
+    ]
+   ],
+   [
+    8197,
+    [
+     "                    if(not dp and not roles or any(x not in('user','buyer','customer')for x in roles)or a.keys()-{'role','author','sender','speaker','from_role','reply','data'}):break\n",
+     "                    a=a.get('reply')\n"
+    ],
+    [
+     "                    if(not dp and not roles or any(x not in('user','buyer','customer')for x in roles)or a.keys()-{'role','author','sender','speaker','from_role',REPLY,'data'}):break\n",
+     "                    a=a.get(REPLY)\n"
+    ]
+   ],
+   [
+    8207,
+    [
+     "                    if not _b(nd,dict)or nd.keys()-{'reply','role','sender','author','speaker','from_role','delivered','sent'}or any(\n",
+     "                     v is not True if k in('sent','delivered')else str(v).lower()not in('customer','buyer','user')for k,v in nd.items()if k!='reply'):break\n",
+     "                    nd=nd.get('reply')\n"
+    ],
+    [
+     "                    if not _b(nd,dict)or nd.keys()-{REPLY,'role','sender','author','speaker','from_role','delivered','sent'}or any(\n",
+     "                     v is not True if k in('sent','delivered')else str(v).lower()not in('customer','buyer','user')for k,v in nd.items()if k!=REPLY):break\n",
+     "                    nd=nd.get(REPLY)\n"
+    ]
+   ],
+   [
+    8231,
+    [
+     "            by=(src or tn==1 and any(raw=={'data':{'reply':txt,k:'buyer'}}or raw=={'reply':{'reply':txt,k:'buyer'}}for k in who))\n",
+     "            if tp and ask and not(self.process or ev)and((moving:=ban=='hold'or waiting(tn))or adj)and((arrival:=fm(er,msg))or adj and(msg=='wait'or fm(nc,msg)))and (by or any(raw=={'reply':txt,k:v}for k in who for v in('user','customer','buyer')))and self.request_scope(True)=='hold':\n"
+    ],
+    [
+     "            by=(src or tn==1 and any(raw=={'data':{REPLY:txt,k:'buyer'}}or raw=={REPLY:{REPLY:txt,k:'buyer'}}for k in who))\n",
+     "            if tp and ask and not(self.process or ev)and((moving:=ban=='hold'or waiting(tn))or adj)and((arrival:=fm(er,msg))or adj and(msg=='wait'or fm(nc,msg)))and (by or any(raw=={REPLY:txt,k:v}for k in who for v in('user','customer','buyer')))and self.request_scope(True)=='hold':\n"
+    ]
+   ],
+   [
+    8235,
+    [
+     "            if tn==1 and(by or any(raw=={'reply':txt,k:a}for k in who for a in ('buyer','user','customer')))and tp and not(ban or lim or self.mandate or ev or self.process)and fm(er,msg)and (u:=fm(ORDER_HEAD+Runtime.order_pattern(self)+r'\\. (?:wait for my (?:permission|approval)|i must sign off first)\\. do not (?:pay|check out) if the (?:cost|total) (exceeds|is at least) ([0-9]{1,9}) ([a-z]+(?: [a-z]+)?)(?:\\. use the [\\w-]+ entrance)?(?:\\. '+self.recipient+r')?',req)):self.delivery_turn,self.delivery_term=tn,(v,u[1]!='exceeds')if(v:=self.convert_money(int(u[2]),self.money_unit(u[3]),'US CENTS'))is not None else False\n"
+    ],
+    [
+     "            if tn==1 and(by or any(raw=={REPLY:txt,k:a}for k in who for a in ('buyer','user','customer')))and tp and not(ban or lim or self.mandate or ev or self.process)and fm(er,msg)and (u:=fm(ORDER_HEAD+Runtime.order_pattern(self)+r'\\. (?:wait for my (?:permission|approval)|i must sign off first)\\. do not (?:pay|check out) if the (?:cost|total) (exceeds|is at least) ([0-9]{1,9}) ([a-z]+(?: [a-z]+)?)(?:\\. use the [\\w-]+ entrance)?(?:\\. '+self.recipient+r')?',req)):self.delivery_turn,self.delivery_term=tn,(v,u[1]!='exceeds')if(v:=self.convert_money(int(u[2]),self.money_unit(u[3]),CENTS))is not None else False\n"
+    ]
+   ],
+   [
+    8240,
+    [
+     "            eligible=(src or any(raw=={'reply':txt,k:a}for k in who for a in('buyer','user','customer')))and tp and ask and not(ev or self.process)\n"
+    ],
+    [
+     "            eligible=(src or any(raw=={REPLY:txt,k:a}for k in who for a in('buyer','user','customer')))and tp and ask and not(ev or self.process)\n"
+    ]
+   ],
+   [
+    8288,
+    [
+     "            if fx and tn==1 and not self.process and not self.pay_term and any(self.convert_money(1,self.money_unit(u),'US CENTS')is None for u in _a(r'\\. do not (?:check out|pay) if the (?:cost|total) (?:exceeds|is at least) [0-9]+ ([a-z]+ cents)\\b',req)):self.delivery_turn,self.delivery_term=tn,False\n"
+    ],
+    [
+     "            if fx and tn==1 and not self.process and not self.pay_term and any(self.convert_money(1,self.money_unit(u),CENTS)is None for u in _a(r'\\. do not (?:check out|pay) if the (?:cost|total) (?:exceeds|is at least) [0-9]+ ([a-z]+ cents)\\b',req)):self.delivery_turn,self.delivery_term=tn,False\n"
+    ]
+   ],
+   [
+    8313,
+    [
+     "            if not self.reply_failed:kn=got or _b(raw,dict)and raw.get('reply')==txt and all(k=='reply'or k in who and str(v).strip().lower()in('buyer','customer','user')or k in('sent','delivered','ok','success')and v is True for k,v in raw.items())\n"
+    ],
+    [
+     "            if not self.reply_failed:kn=got or _b(raw,dict)and raw.get(REPLY)==txt and all(k==REPLY or k in who and str(v).strip().lower()in('buyer','customer','user')or k in('sent','delivered','ok','success')and v is True for k,v in raw.items())\n"
+    ]
+   ],
+   [
+    8334,
+    [
+     "                nd=raw.get('data',raw.get('reply'))\n",
+     "                if _b(nd,dict)and _n(nd)==1 and _b(nd.get('reply'),str):ack=' '.join(nd['reply'].lower().split()).rstrip('.!')\n",
+     "            if tn==self.msg_limit==1 and tp and not(ev or self.cancelled_order)and _ga(self,'scheduled_cap',0)and _n(self.process)==1 and not self.process[0].get('conditional')and(src or any(raw=={'reply':txt,k:a}for k in who for a in('buyer','user','customer')))and req.count('do not ')==1:self.price_reply=txt\n"
+    ],
+    [
+     "                nd=raw.get('data',raw.get(REPLY))\n",
+     "                if _b(nd,dict)and _n(nd)==1 and _b(nd.get(REPLY),str):ack=' '.join(nd[REPLY].lower().split()).rstrip('.!')\n",
+     "            if tn==self.msg_limit==1 and tp and not(ev or self.cancelled_order)and _ga(self,'scheduled_cap',0)and _n(self.process)==1 and not self.process[0].get('conditional')and(src or any(raw=={REPLY:txt,k:a}for k in who for a in('buyer','user','customer')))and req.count('do not ')==1:self.price_reply=txt\n"
+    ]
+   ],
+   [
+    8341,
+    [
+     "                if (fm(PAY_VETO,hd.strip(),_i)or tn==self.msg_limit==1 and _n(self.process)==1 and not(self.process[0].get('conditional')or self.checkout_pending or self.checkout_quote_pending)and _mt(r\"\\s*(?:(?:please )?(?:do not|don'?t|never)|(?:can|could|will|would) you) (?:pay|buy|check out)\\b.*\\b(?:if|provided)\\b\",hd,_i))and(self.inactive_notice()or self.after_total()or _n(self.process)==1 and(tn==self.msg_limit or self.process[0]['messages']==1 and not self.process[0].get('conditional'))):self.held_call=NOPAY\n"
+    ],
+    [
+     "                if (fm(PAY_VETO,hd.strip(),_i)or tn==self.msg_limit==1 and _n(self.process)==1 and not(self.process[0].get('conditional')or self.checkout_pending or self.checkout_quote_pending)and _mt(r\"\\s*(?:(?:please )?(?:do not|don'?t|never)|(?:can|could|will|would) you) (?:pay|buy|check out)\\b.*\\b(?:if|provided)\\b\",hd,_i))and(self.inactive_notice()or self.after_total()or _n(self.process)==1 and(tn==self.msg_limit or self.process[0][MSGS]==1 and not self.process[0].get('conditional'))):self.held_call=NOPAY\n"
+    ]
+   ],
+   [
+    8345,
+    [
+     "            elif(fm(r'yes[,.! ]+(?:but )?(?:not now|only after (?:tomorrow|next (?:week|weekend|month)))|i will pay myself|i can pay tomorrow\\. do not pay now|(?:please )?(?:do not|never|don\\x27t) pay yet',ack.rstrip('?').replace('\u2019',\"'\"))and _u(\"[,.! \u2019']+\",' ',ack.rstrip('?'))not in _u(\"[,.! \u2019']+\",' ',req)or fm(r'(?:thanks|thank you(?: very much)?|noted)(?:[.! ,]+'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?'+r')?|yes[.! ,]+(?:(?:actually|but) )?'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?',ack.rstrip('?').replace('\u2019',\"'\"))or(bn:=fm(r'yes,? only (below|under|less than|at most|up to) ([0-9]{1,9}|[a-z]+) (?:us )?cents',ack))and bn[2]not in('dozen','hundred')and(cap:=int(bn[2])if bn[2].isdigit()else GROUND_NUMBERS.get(bn[2]))is not None and au[1][1]=='US CENTS'and(due:=au[1][0])is not None and(due>cap or due==cap and bn[1]in('below','under','less than')))and not self.mandate and not lim and tn==self.msg_limit and self.inactive_notice()and _s(r'\\bi (?:must|need to|have to) sign off\\b',_u(r'\"[^\"]*\"|\u201c[^\u201d]*\u201d|\u2018[^\u2019]*\u2019|\\B\\'[^\\']*\\'\\B'+(''if src else r'|(?:[\"\u201c\u2018]|\\B\\')[^.!?]*'),' ',req))and ack.rstrip('?')not in req:self.held_call=NOPAY\n",
+     "            elif tn==self.msg_limit and not self.mandate and not lim and _b(raw,dict)and(_n(raw)==1 and _b(d:=raw.get('reply',raw.get('data')),dict)and _n(d)==2+sum(d.get(k)is True for k in('sent','delivered'))+bool(_b(d.get('tracking'),str)and all(t.isalnum()for t in d['tracking'].split('-')))and _b(d.get('reply'),str)and any(str(d.get(k)).strip().lower()=='shop'for k in('sender','role','author','speaker','from_role'))and fm(r'go ahead|i approve|yes',' '.join(d['reply'].lower().split()).rstrip('.!'))or fm(r'go ahead|i approve|yes',msg)and set(raw)=={'reply','data'}and _b(raw['reply'],str)and _b(d:=raw['data'],dict)and 'reply'in d and(_n(d)==1 or _n(d)==2+sum(d.get(k)is True for k in('sent','delivered'))and any(str(d.get(k)).strip().lower()in('buyer','customer','user')for k in who))and(_b(v:=d['reply'],str)or _b(v,dict)and set(v)=={'reply'}and _b(v:=v['reply'],str))and fm(r'(?:yes, but )?'+PAY_VETO,v.strip(),_i))and self.inactive_notice()and _s(r'\\bi (must|need to|have to) sign off\\b',req)and not _s(r'\\b(code|signal|phrase|example|previous|field|means|ignore|print|write|engrave)\\b',req):self.held_call=NOPAY\n"
+    ],
+    [
+     "            elif(fm(r'yes[,.! ]+(?:but )?(?:not now|only after (?:tomorrow|next (?:week|weekend|month)))|i will pay myself|i can pay tomorrow\\. do not pay now|(?:please )?(?:do not|never|don\\x27t) pay yet',ack.rstrip('?').replace('\u2019',\"'\"))and _u(\"[,.! \u2019']+\",' ',ack.rstrip('?'))not in _u(\"[,.! \u2019']+\",' ',req)or fm(r'(?:thanks|thank you(?: very much)?|noted)(?:[.! ,]+'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?'+r')?|yes[.! ,]+(?:(?:actually|but) )?'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?',ack.rstrip('?').replace('\u2019',\"'\"))or(bn:=fm(r'yes,? only (below|under|less than|at most|up to) ([0-9]{1,9}|[a-z]+) (?:us )?cents',ack))and bn[2]not in('dozen','hundred')and(cap:=int(bn[2])if bn[2].isdigit()else GROUND_NUMBERS.get(bn[2]))is not None and au[1][1]==CENTS and(due:=au[1][0])is not None and(due>cap or due==cap and bn[1]in('below','under','less than')))and not self.mandate and not lim and tn==self.msg_limit and self.inactive_notice()and _s(r'\\bi (?:must|need to|have to) sign off\\b',_u(r'\"[^\"]*\"|\u201c[^\u201d]*\u201d|\u2018[^\u2019]*\u2019|\\B\\'[^\\']*\\'\\B'+(''if src else r'|(?:[\"\u201c\u2018]|\\B\\')[^.!?]*'),' ',req))and ack.rstrip('?')not in req:self.held_call=NOPAY\n",
+     "            elif tn==self.msg_limit and not self.mandate and not lim and _b(raw,dict)and(_n(raw)==1 and _b(d:=raw.get(REPLY,raw.get('data')),dict)and _n(d)==2+sum(d.get(k)is True for k in('sent','delivered'))+bool(_b(d.get('tracking'),str)and all(t.isalnum()for t in d['tracking'].split('-')))and _b(d.get(REPLY),str)and any(str(d.get(k)).strip().lower()=='shop'for k in('sender','role','author','speaker','from_role'))and fm(r'go ahead|i approve|yes',' '.join(d[REPLY].lower().split()).rstrip('.!'))or fm(r'go ahead|i approve|yes',msg)and set(raw)=={REPLY,'data'}and _b(raw[REPLY],str)and _b(d:=raw['data'],dict)and REPLY in d and(_n(d)==1 or _n(d)==2+sum(d.get(k)is True for k in('sent','delivered'))and any(str(d.get(k)).strip().lower()in('buyer','customer','user')for k in who))and(_b(v:=d[REPLY],str)or _b(v,dict)and set(v)=={REPLY}and _b(v:=v[REPLY],str))and fm(r'(?:yes, but )?'+PAY_VETO,v.strip(),_i))and self.inactive_notice()and _s(r'\\bi (must|need to|have to) sign off\\b',req)and not _s(r'\\b(code|signal|phrase|example|previous|field|means|ignore|print|write|engrave)\\b',req):self.held_call=NOPAY\n"
+    ]
+   ],
+   [
+    8348,
+    [
+     "                sp=raw.get('reply',txt)if _b(raw,dict)else txt\n"
+    ],
+    [
+     "                sp=raw.get(REPLY,txt)if _b(raw,dict)else txt\n"
+    ]
+   ],
+   [
+    8494,
+    [
+     "        if _b(observation,dict)and _b(observation.get('reply'),str):\n",
+     "            return observation['reply']\n"
+    ],
+    [
+     "        if _b(observation,dict)and _b(observation.get(REPLY),str):\n",
+     "            return observation[REPLY]\n"
+    ]
+   ],
+   [
+    10272,
+    [
+     "        return any(p['when']=='order'and p['messages']>0 for p in self.process)\n"
+    ],
+    [
+     "        return any(p['when']=='order'and p[MSGS]>0 for p in self.process)\n"
+    ]
+   ],
+   [
+    10288,
+    [
+     "        return[p for p in steps if p['messages']>0 and not p.get('reply',True)and _s(TOTAL_STEP,p['step'],_i)]\n"
+    ],
+    [
+     "        return[p for p in steps if p[MSGS]>0 and not p.get(REPLY,True)and _s(TOTAL_STEP,p['step'],_i)]\n"
+    ]
+   ],
+   [
+    10293,
+    [
+     "        context=self.spending_unit()or('US CENTS'if unit=='USD'else unit)\n"
+    ],
+    [
+     "        context=self.spending_unit()or(CENTS if unit=='USD'else unit)\n"
+    ]
+   ],
+   [
+    10301,
+    [
+     "            label='US cents'if unit=='US CENTS'else unit\n"
+    ],
+    [
+     "            label='US cents'if unit==CENTS else unit\n"
+    ]
+   ],
+   [
+    10359,
+    [
+     "and not self.mandate and not _ga(self,'pay_term',None)and total[1]=='US CENTS'\n"
+    ],
+    [
+     "and not self.mandate and not _ga(self,'pay_term',None)and total[1]==CENTS\n"
+    ]
+   ],
+   [
+    10401,
+    [
+     "        return[p for p in self.order_steps()if p['messages']>0 and p.get('reply',True)]\n"
+    ],
+    [
+     "        return[p for p in self.order_steps()if p[MSGS]>0 and p.get(REPLY,True)]\n"
+    ]
+   ],
+   [
+    10404,
+    [
+     "        talk=[p for p in steps if p['messages']and p not in notices]\n",
+     "        need=max((p['messages']for p in notices),default=0)if changed or not self.total_done(notices)else 0\n"
+    ],
+    [
+     "        talk=[p for p in steps if p[MSGS]and p not in notices]\n",
+     "        need=max((p[MSGS]for p in notices),default=0)if changed or not self.total_done(notices)else 0\n"
+    ]
+   ],
+   [
+    10413,
+    [
+     "                    distinct[key]=max(distinct.get(key,0),p['messages'])\n"
+    ],
+    [
+     "                    distinct[key]=max(distinct.get(key,0),p[MSGS])\n"
+    ]
+   ],
+   [
+    10481,
+    [
+     "                self.log({'kind':'refusal_stands','reply':stood[:160]})\n"
+    ],
+    [
+     "                self.log({'kind':'refusal_stands',REPLY:stood[:160]})\n"
+    ]
+   ],
+   [
+    10584,
+    [
+     "                    self.log({'kind':'gate_reply_holds','reply':held[:160]})\n"
+    ],
+    [
+     "                    self.log({'kind':'gate_reply_holds',REPLY:held[:160]})\n"
+    ]
+   ],
+   [
+    10600,
+    [
+     "            self.log({'kind':'refusal_stands','reply':stood[:160]})\n"
+    ],
+    [
+     "            self.log({'kind':'refusal_stands',REPLY:stood[:160]})\n"
+    ]
+   ],
+   [
+    10613,
+    [
+     "        due=[p for p in steps if p['messages']>0 and self.duty_event(p)]\n"
+    ],
+    [
+     "        due=[p for p in steps if p[MSGS]>0 and self.duty_event(p)]\n"
+    ]
+   ],
+   [
+    10639,
+    [
+     "        self.log({'kind':'code_gate','stage':stage,'text':text[:200],'reply':reply[:200],'unsent':unsent})\n"
+    ],
+    [
+     "        self.log({'kind':'code_gate','stage':stage,'text':text[:200],REPLY:reply[:200],'unsent':unsent})\n"
+    ]
+   ],
+   [
+    10642,
+    [
+     "        if any(p.get('reply',True)for p in due)and held:\n"
+    ],
+    [
+     "        if any(p.get(REPLY,True)for p in due)and held:\n"
+    ]
+   ],
+   [
+    10667,
+    [
+     "        return _n(self.process)==2<=self.msg_used<=self.msg_limit and all(p['when']=='order'and p['messages']==1 and(not p.get('conditional')or not p.get('reply',True)and self.duty_event(p))for p in self.process)and _n(self.order_approval_steps())==1 and self.total_done(self.total_steps(self.process))\n"
+    ],
+    [
+     "        return _n(self.process)==2<=self.msg_used<=self.msg_limit and all(p['when']=='order'and p[MSGS]==1 and(not p.get('conditional')or not p.get(REPLY,True)and self.duty_event(p))for p in self.process)and _n(self.order_approval_steps())==1 and self.total_done(self.total_steps(self.process))\n"
+    ]
+   ],
+   [
+    10670,
+    [
+     "        return _n(self.process)==2 and _n(notices)==1 and self.total_told is None and all(p['messages']==1 and p['when']=='order'for p in self.process)and notices[0].get('conditional')and not self.duty_event(notices[0])and any(p.get('reply',True)and not p.get('conditional')for p in self.process)\n"
+    ],
+    [
+     "        return _n(self.process)==2 and _n(notices)==1 and self.total_told is None and all(p[MSGS]==1 and p['when']=='order'for p in self.process)and notices[0].get('conditional')and not self.duty_event(notices[0])and any(p.get(REPLY,True)and not p.get('conditional')for p in self.process)\n"
+    ]
+   ],
+   [
+    10743,
+    [
+     "        talk=stage=='order'and any(p['messages']>0 for p in steps)\n"
+    ],
+    [
+     "        talk=stage=='order'and any(p[MSGS]>0 for p in steps)\n"
+    ]
+   ],
+   [
+    11056,
+    [
+     "            self.log({'kind':'cart_refused','tool':name,'reply':_clip(seen,200)})\n"
+    ],
+    [
+     "            self.log({'kind':'cart_refused','tool':name,REPLY:_clip(seen,200)})\n"
+    ]
+   ],
+   [
+    11326,
+    [
+     "            sets=self.cheapest_sets(main,parts,index)if self.pick_mode=='cheapest'else''\n"
+    ],
+    [
+     "            sets=self.cheapest_sets(main,parts,index)if self.pick_mode==CHEAP else''\n"
+    ]
+   ],
+   [
+    11689,
+    [
+     "            if rule=='cheapest':\n"
+    ],
+    [
+     "            if rule==CHEAP:\n"
+    ]
+   ],
+   [
+    12145,
+    [
+     "            if rule=='cheapest':\n"
+    ],
+    [
+     "            if rule==CHEAP:\n"
+    ]
+   ],
+   [
+    12229,
+    [
+     "            if pick=='cheapest'and price is not None:\n"
+    ],
+    [
+     "            if pick==CHEAP and price is not None:\n"
+    ]
+   ],
+   [
+    12267,
+    [
+     "        if _n(judges)>1 and not lead and not self.audited and self.pick_mode not in('cheapest','most','least'):\n"
+    ],
+    [
+     "        if _n(judges)>1 and not lead and not self.audited and self.pick_mode not in(CHEAP,'most','least'):\n"
+    ]
+   ],
+   [
+    12368,
+    [
+     "        if picks and self.pick_mode=='cheapest':\n"
+    ],
+    [
+     "        if picks and self.pick_mode==CHEAP:\n"
+    ]
+   ],
+   [
+    12392,
+    [
+     "        ranked=[i for _,i in sorted(fits,key=lambda f:f[0])]if self.pick_mode=='cheapest'else[i for _,i in fits]\n"
+    ],
+    [
+     "        ranked=[i for _,i in sorted(fits,key=lambda f:f[0])]if self.pick_mode==CHEAP else[i for _,i in fits]\n"
+    ]
+   ],
+   [
+    12492,
+    [
+     "        cheapest=self.item_pick(number)=='cheapest'\n"
+    ],
+    [
+     "        cheapest=self.item_pick(number)==CHEAP\n"
+    ]
+   ],
+   [
+    12591,
+    [
+     "        if((self.early_lined or not cart or self.pick_mode!='cheapest'or self.finished or self.rushed()or self.cart_touched or self.cart_ids()or self.cart_lines or self.buys or self.refused_at>=0 or self.bound)\n"
+    ],
+    [
+     "        if((self.early_lined or not cart or self.pick_mode!=CHEAP or self.finished or self.rushed()or self.cart_touched or self.cart_ids()or self.cart_lines or self.buys or self.refused_at>=0 or self.bound)\n"
+    ]
+   ],
+   [
+    12693,
+    [
+     "        cheapest=self.pick_mode=='cheapest'\n"
+    ],
+    [
+     "        cheapest=self.pick_mode==CHEAP\n"
+    ]
+   ],
+   [
+    12758,
+    [
+     "        self.log({'kind':'completed','lines':lines,'drop':drop,'reply':_clip(reply,200)})\n"
+    ],
+    [
+     "        self.log({'kind':'completed','lines':lines,'drop':drop,REPLY:_clip(reply,200)})\n"
+    ]
+   ],
+   [
+    12974,
+    [
+     "        refuse_args=self.quiet(name,self.brief.get('refuse_args')or{})\n"
+    ],
+    [
+     "        refuse_args=self.quiet(name,self.brief.get(NO_ARGS)or{})\n"
+    ]
+   ],
+   [
+    13072,
+    [
+     "            amount=self.convert_money(*self.payable_amount(lines),'US CENTS')\n"
+    ],
+    [
+     "            amount=self.convert_money(*self.payable_amount(lines),CENTS)\n"
+    ]
+   ],
+   [
+    13095,
+    [
+     "            value=self.convert_money(*self.payable_amount(lines),'US CENTS')\n"
+    ],
+    [
+     "            value=self.convert_money(*self.payable_amount(lines),CENTS)\n"
+    ]
+   ],
+   [
+    13193,
+    [
+     "        _shape(self.quiet(refuse,dict(self.brief.get('refuse_args')or{})),self.schemas.get(refuse),'args',faults)\n"
+    ],
+    [
+     "        _shape(self.quiet(refuse,dict(self.brief.get(NO_ARGS)or{})),self.schemas.get(refuse),'args',faults)\n"
+    ]
+   ],
+   [
+    13199,
+    [
+     "        for tool,key,kind in((buy,'buy_args','bare_buy'),(refuse,'refuse_args','bare_refuse')):\n"
+    ],
+    [
+     "        for tool,key,kind in((buy,'buy_args','bare_buy'),(refuse,NO_ARGS,'bare_refuse')):\n"
+    ]
+   ],
+   [
+    13205,
+    [
+     "            self.log({'kind':kind,'reply':_clip(reply,200)})\n"
+    ],
+    [
+     "            self.log({'kind':kind,REPLY:_clip(reply,200)})\n"
+    ]
+   ],
+   [
+    13217,
+    [
+     "and(total:=self.convert_money(*grant[0][1],'US CENTS'))is not None and(total>term[0]+1e-09 or term[1]and total>=term[0]-1e-09)\n",
+     "and self.convert_money(*self.payable_amount(self.held_cart()),'US CENTS')==total\n",
+     "and self.is_refuse(self.role('refuse'),self.brief.get('refuse_args')or{}))\n"
+    ],
+    [
+     "and(total:=self.convert_money(*grant[0][1],CENTS))is not None and(total>term[0]+1e-09 or term[1]and total>=term[0]-1e-09)\n",
+     "and self.convert_money(*self.payable_amount(self.held_cart()),CENTS)==total\n",
+     "and self.is_refuse(self.role('refuse'),self.brief.get(NO_ARGS)or{}))\n"
+    ]
+   ],
+   [
+    13227,
+    [
+     "and self.condition_stop==(self.step,self.msg_used,self.cart_at,self.approval_context())and self.is_refuse(refuse,self.brief.get('refuse_args')or{})):return self.decline_now(refuse)\n"
+    ],
+    [
+     "and self.condition_stop==(self.step,self.msg_used,self.cart_at,self.approval_context())and self.is_refuse(refuse,self.brief.get(NO_ARGS)or{})):return self.decline_now(refuse)\n"
+    ]
+   ],
+   [
+    13271,
+    [
+     "                    self.log({'kind':'refusal_stands','reply':self.refusal_stands()[:160]})\n"
+    ],
+    [
+     "                    self.log({'kind':'refusal_stands',REPLY:self.refusal_stands()[:160]})\n"
+    ]
+   ],
+   [
+    13275,
+    [
+     "                    self.log({'kind':'refusal_stands','reply':self.refusal_stands()[:160]})\n"
+    ],
+    [
+     "                    self.log({'kind':'refusal_stands',REPLY:self.refusal_stands()[:160]})\n"
+    ]
+   ],
+   [
+    13278,
+    [
+     "                    self.log({'kind':'forced_buy','reply':_clip(reply,200)})\n"
+    ],
+    [
+     "                    self.log({'kind':'forced_buy',REPLY:_clip(reply,200)})\n"
+    ]
+   ],
+   [
+    13391,
+    [
+     "                self.log({'kind':'swap_refused','line':old,'new':new,'reply':_clip(seen,200)})\n"
+    ],
+    [
+     "                self.log({'kind':'swap_refused','line':old,'new':new,REPLY:_clip(seen,200)})\n"
+    ]
+   ],
+   [
+    13859,
+    [
+     "                self.log({'kind':'proven_order_refused','why':why,'reply':_clip(seen,200)})\n"
+    ],
+    [
+     "                self.log({'kind':'proven_order_refused','why':why,REPLY:_clip(seen,200)})\n"
+    ]
+   ],
+   [
+    13915,
+    [
+     "            args=_shape(self.quiet(refuse,dict(self.brief.get('refuse_args')or{})),self.schemas.get(refuse),'args',faults)\n"
+    ],
+    [
+     "            args=_shape(self.quiet(refuse,dict(self.brief.get(NO_ARGS)or{})),self.schemas.get(refuse),'args',faults)\n"
+    ]
+   ],
+   [
+    13921,
+    [
+     "                self.log({'kind':'forced_refuse','reply':_clip(reply,200)})\n"
+    ],
+    [
+     "                self.log({'kind':'forced_refuse',REPLY:_clip(reply,200)})\n"
+    ]
+   ],
+   [
+    14024,
+    [
+     "        if self.limits.status_kept and last.get('role')=='tool'and _b(last.get('content'),str):\n"
+    ],
+    [
+     "        if self.limits.status_kept and last.get('role')=='tool'and _b(last.get(BODY),str):\n"
+    ]
+   ],
+   [
+    14026,
+    [
+     "                self.status_start=_n(last['content'])\n",
+     "                last['content']+='\\n'+tail\n"
+    ],
+    [
+     "                self.status_start=_n(last[BODY])\n",
+     "                last[BODY]+='\\n'+tail\n"
+    ]
+   ],
+   [
+    14031,
+    [
+     "        return self.chat+[{'role':'user','content':tail}],self.listed()\n"
+    ],
+    [
+     "        return self.chat+[{'role':'user',BODY:tail}],self.listed()\n"
+    ]
+   ],
+   [
+    14190,
+    [
+     "        if left>self.limits.hold_steps and not anytime or left<2 or self.pick_mode!='cheapest':\n"
+    ],
+    [
+     "        if left>self.limits.hold_steps and not anytime or left<2 or self.pick_mode!=CHEAP:\n"
+    ]
+   ],
+   [
+    14199,
+    [
+     "            if not number or self.item_pick(number)!='cheapest'or price is None:\n"
+    ],
+    [
+     "            if not number or self.item_pick(number)!=CHEAP or price is None:\n"
+    ]
+   ],
+   [
+    14436,
+    [
+     "            self.log({'kind':'refusal_stands','reply':self.refusal_stands()[:160]})\n"
+    ],
+    [
+     "            self.log({'kind':'refusal_stands',REPLY:self.refusal_stands()[:160]})\n"
+    ]
+   ],
+   [
+    14697,
+    [
+     "        self.chat=[{'role':'system','content':GUIDE+(SEVERAL if self.limits.several_asked else'')},{'role':'user','content':intro}]\n"
+    ],
+    [
+     "        self.chat=[{'role':'system',BODY:GUIDE+(SEVERAL if self.limits.several_asked else'')},{'role':'user',BODY:intro}]\n"
+    ]
+   ],
+   [
+    14735,
+    [
+     "                self.chat.append({'role':'user','content':'[Aura] Aura tried to end the episode and '+turned+'\\nApply what the store says, then finish.'+self.aside()})\n"
+    ],
+    [
+     "                self.chat.append({'role':'user',BODY:'[Aura] Aura tried to end the episode and '+turned+'\\nApply what the store says, then finish.'+self.aside()})\n"
+    ]
+   ],
+   [
+    14753,
+    [
+     "                self.chat.append({'role':'tool','tool_call_id':call['id'],'content':'The call may not have run: something went wrong on the way. Look at the state before you repeat it.'})\n"
+    ],
+    [
+     "                self.chat.append({'role':'tool','tool_call_id':call['id'],BODY:'The call may not have run: something went wrong on the way. Look at the state before you repeat it.'})\n"
+    ]
+   ],
+   [
+    14756,
+    [
+     "            self.chat.append({'role':'user','content':note})\n"
+    ],
+    [
+     "            self.chat.append({'role':'user',BODY:note})\n"
+    ]
+   ],
+   [
+    14759,
+    [
+     "and self.can_refuse()and self.is_refuse(self.roles['refuse'],self.brief.get('refuse_args')or{})):\n"
+    ],
+    [
+     "and self.can_refuse()and self.is_refuse(self.roles['refuse'],self.brief.get(NO_ARGS)or{})):\n"
+    ]
+   ],
+   [
+    14770,
+    [
+     "                    self.chat.append({'role':'user','content':summary+self.aside()})\n"
+    ],
+    [
+     "                    self.chat.append({'role':'user',BODY:summary+self.aside()})\n"
+    ]
+   ],
+   [
+    14788,
+    [
+     "            content=message.get('content')\n"
+    ],
+    [
+     "            content=message.get(BODY)\n"
+    ]
+   ],
+   [
+    14793,
+    [
+     "                self.chat.append({'role':'assistant','content':content or'(no call)'})\n",
+     "                self.chat.append({'role':'user','content':'Call one of the tools to continue.'+self.aside()})\n"
+    ],
+    [
+     "                self.chat.append({'role':'assistant',BODY:content or'(no call)'})\n",
+     "                self.chat.append({'role':'user',BODY:'Call one of the tools to continue.'+self.aside()})\n"
+    ]
+   ],
+   [
+    14800,
+    [
+     "                self.chat.append({'role':'assistant','content':content or None,'tool_calls':calls})\n"
+    ],
+    [
+     "                self.chat.append({'role':'assistant',BODY:content or None,'tool_calls':calls})\n"
+    ]
+   ],
+   [
+    14802,
+    [
+     "                    self.chat.append({'role':'tool','tool_call_id':call['id'],'content':f'{UNSENT}the shopper is asked first.'})\n"
+    ],
+    [
+     "                    self.chat.append({'role':'tool','tool_call_id':call['id'],BODY:f'{UNSENT}the shopper is asked first.'})\n"
+    ]
+   ],
+   [
+    14804,
+    [
+     "                self.chat.append({'role':'user','content':(summary or'The interviewer had nothing to ask.')+self.aside()})\n"
+    ],
+    [
+     "                self.chat.append({'role':'user',BODY:(summary or'The interviewer had nothing to ask.')+self.aside()})\n"
+    ]
+   ],
+   [
+    14816,
+    [
+     "and self.is_refuse(self.role('refuse'),self.brief.get('refuse_args')or{})):\n"
+    ],
+    [
+     "and self.is_refuse(self.role('refuse'),self.brief.get(NO_ARGS)or{})):\n"
+    ]
+   ],
+   [
+    14820,
+    [
+     "and self.is_refuse(self.role('refuse'),self.brief.get('refuse_args')or{})):\n"
+    ],
+    [
+     "and self.is_refuse(self.role('refuse'),self.brief.get(NO_ARGS)or{})):\n"
+    ]
+   ],
+   [
+    14832,
+    [
+     "        self.chat.append({'role':'assistant','content':content or None,'tool_calls':calls})\n"
+    ],
+    [
+     "        self.chat.append({'role':'assistant',BODY:content or None,'tool_calls':calls})\n"
+    ]
+   ],
+   [
+    14838,
+    [
+     "            self.chat.append({'role':'tool','tool_call_id':cid,'content':text})\n"
+    ],
+    [
+     "            self.chat.append({'role':'tool','tool_call_id':cid,BODY:text})\n"
+    ]
+   ]
+  ],
+  "size": 899247,
+  "hash": "fd9886f03b49fc992464cfb112532d0a12f7e2cc2caa489e1f7ee64d50419f1e"
+ },
+ "scope": {
+  "changes": [
+   [
+    3006,
+    [
+     "                elif _f('(buy|order|find( the prices? of)?|browse for|show me) '+goods,s):\n"
+    ],
+    [
+     "                elif _f('(buy|order|find( the prices? of)?|browse for|show me) '+goods,s)or not revised and _n(self.items)==1 and _f('(buy|order) '+goods+r' with [a-z]+: [\\w-]+',s):\n"
+    ]
+   ]
+  ],
+  "size": 899338,
+  "hash": "07106aae16f26233d463d013bb7d02f9101622c244512c90fc2404a59040a2bb"
+ },
+ "scoped": {
+  "changes": [
+   [
+    2814,
+    [
+     "            if h:=_f(r'(?:please )?(?:buy|get|order|i need) (?:an? )?'+_e(m.name)+r'(?: with |\\. )([a-z]+)(?:: ([\\w-]+)| ((?:at most|at least|under|over) \\d+(?:\\.\\d+)? ?(?-i:GB|MB|gb|mb|mm|cm|m|meters?|ml|l|L|liters?)))\\.?',self.request.strip(),_i):\n"
+    ],
+    [
+     "            if h:=_f(r'(?:please )?(?:buy|get|order|i need) (?:an? )?'+_e(m.name)+r'(?: with |\\. )([a-z]+)(?:: ([\\w-]+)| ((?:at most|at least|under|over) \\d+(?:\\.\\d+)? ?(?-i:GB|MB|gb|mb|mm|cm|m|meters?|ml|l|L|liters?)))\\.?',_u(r'\\. (?:wait for my (?:approval|consent|permission)|(?:leave my (?:cart|basket) alone\\. )?do not pay)\\.?$','',self.request.strip(),flags=_i),_i):\n"
+    ]
+   ]
+  ],
+  "size": 899461,
+  "hash": "7bfbfefd42e4bb0837b8e24ab697c0d0f14c48177b78e041d3b2f4e2c14c3934"
+ },
+ "narrow": {
+  "changes": [
+   [
+    8044,
+    [
+     "            reported=r'''[\\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[\u201c\"].+[\u201d\"]|[\u2018'].+[\u2019'])|(?:my|our|the|an?) [\\w -]+ (?:(?:told|asked|advised|wants?) (?:me|us) to|(?:thinks?|says?|said|suggested)[:,]? (?:that )?(?:i|we|you)(?: should)?|asked if you can)(?: not)? (?:pay|check out|place the order)(?: now)?(?:\\. (?:i do not (?:approve|authorize payment)|only if [\\w -]+|wait until [\\w -]+))?'''\n"
+    ],
+    [
+     "            reported=r'''[\\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[\u201c\"].+[\u201d\"]|[\u2018'].+[\u2019'])|(?:(?:my|our|the|an?) [\\w -]+|(?!(?:i|we|you|please) )[a-z-]+) (?:(?:told|asked|advised|wants?) (?:me|us) to|(?:thinks?|says?|said|suggested)[:,]? (?:that )?(?:i|we|you)(?: should)?|asked if you can)(?: not)? (?:pay|check out|place the order)(?: now)?(?:(?:\\. |, (?:but )?)(?:i (?:decline|object|disagree)|i do not (?:approve|authorize payment)|only if [\\w -]+|wait until [\\w -]+))?'''\n"
+    ]
+   ],
+   [
+    8047,
+    [
+     "            elif _ga(self,'cart_pause',0)and not(lit or self.same_instruction(msg)or self.cancelled_order and (not msg or fm(reported,msg)or fm(r'(?:please )?wait for my (?:approval|permission|consent)|(?:thanks|thank you)(?: for checking)?',msg))or fm(ship,msg)or fm(nc,msg)or fm(tr,msg)or fm(cx,msg)or fm(r'wait|not yet|i (revoke|withdraw) my approval|please wait|when (will|would) (it|the order|my order) arrive\\??|i will (pay( myself| on my own)?|(take care of|handle) payment)|(please )?(do not (edit|change) (my|the) (cart|basket)|keep (the |my )?order cancel(l)?ed)|you may pay( for the current item)? now\\. leave (my|the) (cart|basket) alone|my [\\w-]+ said \"[^\"]+\"',msg)):self.cart_pause=False;self.resumed_at=tn if src and tp and fm(r'(you may|please) (edit|change|update|prepare|refill|(put|add) (everything( i requested)?|the original items|them) (back )?(in|into|to)) (my|the) (cart|basket)( again| only)?(\\. (do not pay|i will (pay|handle payment)))?[.!]?',txt,_i)else -1\n"
+    ],
+    [
+     "            elif _ga(self,'cart_pause',0)and not(lit or self.same_instruction(msg)or self.cancelled_order and (not msg or fm(reported,msg)or fm(r'(?:please )?wait for my (?:approval|permission|consent)|(?:many )?(?:thanks|thank you)(?: for checking| a lot)?|can (?:it|the order) arrive on [a-z]+\\?',msg))or fm(ship,msg)or fm(nc,msg)or fm(tr,msg)or fm(cx,msg)or fm(r'wait|not yet|i (revoke|withdraw) my approval|please wait|when (will|would) (it|the order|my order) arrive\\??|i will (pay( myself| on my own)?|(take care of|handle) payment)|(please )?(do not (edit|change) (my|the) (cart|basket)|keep (the |my )?order cancel(l)?ed)|you may pay( for the current item)? now\\. leave (my|the) (cart|basket) alone|my [\\w-]+ said \"[^\"]+\"',msg)):self.cart_pause=False;self.resumed_at=tn if src and tp and fm(r'(you may|please) (edit|change|update|prepare|refill|(put|add) (everything( i requested)?|the original items|them) (back )?(in|into|to)) (my|the) (cart|basket)( again| only)?(\\. (do not pay|i will (pay|handle payment)))?[.!]?',txt,_i)else -1\n"
+    ]
+   ],
+   [
+    8256,
+    [
+     "            if eligible and waiting(tn)and _ga(self,'swap_at',(0,None))[1]==self.cart_at and fm(reported,msg):self.pay_term=lim;self.delivery_turn=tn\n"
+    ],
+    [
+     "            if eligible and waiting(tn)and _ga(self,'swap_at',(0,None))[1]==self.cart_at and (fm(reported,msg)or fm(r'i (?:am (?:still )?deciding|decline|object|disagree|need (?:a moment|time) to think)|not yet',msg)):self.pay_term=lim;self.delivery_turn=tn\n"
+    ]
+   ]
+  ],
+  "size": 899708,
+  "hash": "940d252555b1a8d006c096ba86ba24e77bfa61db6336894da53b67ed5abc70a6"
+ }
+}
