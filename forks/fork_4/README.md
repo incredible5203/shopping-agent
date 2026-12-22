@@ -1541,3 +1541,9 @@ Approve staged development of Q for offer permission, product identity, missing 
 [Source archive](agent_v107.py) · [Record](agent_v107.json) · [Checks and limits](analysis/v107-build/README.md) · [Verification](analysis/v107-build/out/verified.json) · [Independent report](dist/gate-v107.json)
 
 The frozen offer, quote and request changes retained 72 valid orders and 126 valid edits on 216 controlled visits. Wrong orders fell from 24 to zero, with 126 extra simulated model requests. Four ungraded general orders became holds. Six newly tested texture mismatches still reached the wire. Both 551-comparison reports agree. No paid evaluation or submission. Release remains on hold.
+
+## December 22 · v108 decision after v107
+
+[Plan](update-plan-agent-v108-2026-12-22.md) · [Entry-to-exit investigation](analysis/v108-plan/README.md) · [Binding inventory](analysis/v108-plan/out/all-bindings.csv.xz) · [State transitions](analysis/v108-plan/out/timeline.csv.xz) · [Action checks](analysis/v108-plan/out/actions.csv) · [General visits](analysis/v108-plan/out/paired.csv) · [Replay](analysis/v108-plan/replay.md) · [Verification](analysis/v108-plan/out/verified.json)
+
+Approve staged development of EBOTNPRDS for scoped requirements, cart quantities and store denials. On 160 simulated visits the trial prevented 80 wrong orders and 72 bad edits while preserving 56 valid orders and 72 valid edits. All 1,414 supported general orders survived. Multiple-product attribution, changed store evidence, payment reconciliation and dialogue remain open. The local archive stays at v107. Release remains on hold.
