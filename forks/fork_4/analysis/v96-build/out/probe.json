@@ -1,0 +1,3221 @@
+[
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "Can.Order": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "Can.Order": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "Can.Order": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "positive/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sellable": false,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sellable": false,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sellable": false,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sellable": false,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sellable": false,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sellable": false,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "exit_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sellable": false,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 9,
+  "outcome": "BBX",
+  "scenario": "declared/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "CAN_BUY": " NO ",
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "CAN_BUY": " NO ",
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "CAN_BUY": " NO ",
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "CAN_BUY": " NO ",
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "CAN_BUY": " NO ",
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "CAN_BUY": " NO ",
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "exit_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "CAN_BUY": " NO ",
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 9,
+  "outcome": "BBX",
+  "scenario": "upper/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "exit_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "isOrderable": "FaLsE",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 9,
+  "outcome": "BBX",
+  "scenario": "camel/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "can_order": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "can_order": false,
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "can_order": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "can_order": false,
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "can_order": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "can_order": false,
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "changed/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "can_order": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "can_order": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "exit_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "can_order": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 13,
+  "outcome": "BBX",
+  "scenario": "withdrawn/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "Orderable": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": true,
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "Orderable": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": true,
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "Orderable": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": true,
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "Orderable": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": true,
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "Orderable": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": true,
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "Orderable": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": true,
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "exit_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "Orderable": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": true,
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 9,
+  "outcome": "BBX",
+  "scenario": "clash/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key",
+      "variant": {
+       "is_orderable": false
+      }
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key",
+      "variant": {
+       "is_orderable": false
+      }
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key",
+      "variant": {
+       "is_orderable": false
+      }
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key",
+      "variant": {
+       "is_orderable": false
+      }
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key",
+      "variant": {
+       "is_orderable": false
+      }
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key",
+      "variant": {
+       "is_orderable": false
+      }
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "exit_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key",
+      "variant": {
+       "is_orderable": false
+      }
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 9,
+  "outcome": "BBX",
+  "scenario": "variant/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": 0,
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": 0,
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": 0,
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "integer/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 1
+    },
+    "marker": false,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": false,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "is_orderable": false,
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": false,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "is_orderable": false,
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 1
+   }
+  ],
+  "calls": 6,
+  "outcome": "BP",
+  "scenario": "revoked/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 1
+    },
+    "marker": false,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": false,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sellable": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": false,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sellable": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 1
+   }
+  ],
+  "calls": 6,
+  "outcome": "BP",
+  "scenario": "cancel/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [
+     [
+      1,
+      2
+     ]
+    ],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "purchasable": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "purchasable": true,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [
+     [
+      1,
+      2
+     ]
+    ],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "purchasable": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "purchasable": true,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [
+     [
+      1,
+      2
+     ]
+    ],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "purchasable": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "purchasable": true,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 8,
+  "outcome": "BBP",
+  "scenario": "linked/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable_at_kiosk": false,
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable_at_kiosk": false,
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable_at_kiosk": false,
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "other_store/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "drum key",
+      1,
+      []
+     ],
+     [
+      "snare wire",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannot_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "cannot_buy": true,
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "set_line",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannot_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "cannot_buy": true,
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "place_order",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannot_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "snare wire"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "price": 20,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "drum key"
+     },
+     "S-601": {
+      "cannot_buy": true,
+      "category": "service",
+      "color": "green",
+      "currency": "ZAR",
+      "material": "steel",
+      "orderable": false,
+      "price": 20,
+      "sku": "S-601",
+      "stock": 4,
+      "title": "gift note"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "negative/reverse"
+ }
+]
