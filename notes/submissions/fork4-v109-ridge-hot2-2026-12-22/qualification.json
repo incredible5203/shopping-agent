@@ -1,0 +1,152 @@
+{
+  "race": {
+    "race_id": "edff670a-2f80-4fba-9c04-025280541286",
+    "suite_id": 160,
+    "race_number": 62,
+    "status": "QUALIFYING_OPEN",
+    "qualifying_closes_at": "2026-12-22T19:00:00",
+    "race_started_at": null,
+    "race_completed_at": null,
+    "winner_agent_version_id": null,
+    "winner_score": null,
+    "qualifying_threshold": 0.55,
+    "winner_agent_name": null,
+    "qualifier_count": 124,
+    "scored_count": 0,
+    "top50_mean": null,
+    "top50_std": null,
+    "created_at": "2026-12-22T01:03:31.960527",
+    "projected_completion_at": null
+  },
+  "race_snapshot_utc": "2026-12-22T18:53:35+00:00",
+  "qualifiers_checked": 124,
+  "hotkey_present": false,
+  "versions": [
+    {
+      "local_version": 83,
+      "version_number": 2,
+      "agent_version_id": "06b296a7-bc62-7945-8000-11cf566ad291",
+      "score": 0.7834,
+      "captured_utc": "2026-12-22T18:53:34+00:00",
+      "runs": [
+        {
+          "eval_run_id": "06b296a8-1058-7784-8000-75afc55e154c",
+          "completed_at": "2026-12-21T18:13:31.137557",
+          "status": "SUCCESS",
+          "is_included": true,
+          "validator_score": 0.8,
+          "score_components_summary": {
+            "task_count": 30,
+            "outcome_counts": {
+              "completed": 30
+            },
+            "schema_version": "oro.generated_run_score.v1",
+            "backend_verified": true,
+            "mean_aggregate_reward": 0.8
+          },
+          "inference_failure_count": 0,
+          "inference_total": 470
+        },
+        {
+          "eval_run_id": "06b296a8-3d0e-7403-8000-735d1825ae2b",
+          "completed_at": "2026-12-21T18:07:19.197212",
+          "status": "SUCCESS",
+          "is_included": true,
+          "validator_score": 0.7667,
+          "score_components_summary": {
+            "task_count": 30,
+            "outcome_counts": {
+              "completed": 30
+            },
+            "schema_version": "oro.generated_run_score.v1",
+            "backend_verified": true,
+            "mean_aggregate_reward": 0.7666666666666667
+          },
+          "inference_failure_count": 2,
+          "inference_total": 453
+        }
+      ]
+    },
+    {
+      "local_version": 109,
+      "version_number": 3,
+      "agent_version_id": "06b2ac59-f6c3-72b4-8000-a8501b021996",
+      "score": 0.1,
+      "captured_utc": "2026-12-22T18:53:33+00:00",
+      "runs": [
+        {
+          "eval_run_id": "06b2ac5a-9cb2-7fac-8000-50e5405776cc",
+          "completed_at": "2026-12-22T18:48:42.032614",
+          "status": "SUCCESS",
+          "is_included": true,
+          "validator_score": 0.1,
+          "score_components_summary": {
+            "task_count": 30,
+            "outcome_counts": {
+              "completed": 30
+            },
+            "schema_version": "oro.generated_run_score.v1",
+            "backend_verified": true,
+            "mean_aggregate_reward": 0.1
+          },
+          "inference_failure_count": 0,
+          "inference_total": 377
+        },
+        {
+          "eval_run_id": "06b2ac5b-1f99-7012-8000-5c18849e09a9",
+          "completed_at": "2026-12-22T18:48:40.006156",
+          "status": "SUCCESS",
+          "is_included": true,
+          "validator_score": 0.1,
+          "score_components_summary": {
+            "task_count": 30,
+            "outcome_counts": {
+              "completed": 30
+            },
+            "schema_version": "oro.generated_run_score.v1",
+            "backend_verified": true,
+            "mean_aggregate_reward": 0.1
+          },
+          "inference_failure_count": 5,
+          "inference_total": 386
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "display_name": "ORO-Bench",
+    "catalog_epoch": "w-2385fe7c5e6d",
+    "contract_version": "oro.world.contract.8",
+    "runtime_version": "4.0.0",
+    "result_schema_version": "1"
+  },
+  "matched_task_ids_and_goals": 30,
+  "goals_sha256": "444428b837cbd897fb66eb06615f0e56b478c199a44c5f46251069f14ed3c1ea",
+  "task_pairs": [
+    {
+      "v83_passes": 0,
+      "v109_passes": 0,
+      "tasks": 2
+    },
+    {
+      "v83_passes": 0,
+      "v109_passes": 2,
+      "tasks": 1
+    },
+    {
+      "v83_passes": 1,
+      "v109_passes": 0,
+      "tasks": 7
+    },
+    {
+      "v83_passes": 2,
+      "v109_passes": 0,
+      "tasks": 18
+    },
+    {
+      "v83_passes": 2,
+      "v109_passes": 2,
+      "tasks": 2
+    }
+  ]
+}
