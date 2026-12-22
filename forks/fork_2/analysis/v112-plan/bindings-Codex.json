@@ -1,0 +1,935 @@
+{
+ "archive": "d34298db861ae2ae4f3df589a60204507ddf020c6ff7679d16f0555a5b7d3bdd",
+ "programs": {
+  "base": {
+   "bytes": 899972,
+   "room": 27,
+   "sha256": "b3c0c91711b62d331cc4fcda164b80002a643b60511efcb70a060b647209fac3"
+  },
+  "base110": {
+   "bytes": 899689,
+   "room": 310,
+   "sha256": "9be35dde69725042b2e8a665a91749a4b5bed3452a63072fb5c96023d3505b7f"
+  },
+  "block": {
+   "bytes": 899708,
+   "room": 291,
+   "sha256": "18a82373b9f0d049c3fb1c8305206a3e9929a926d04a6d5d7b6be481e01696c1"
+  },
+  "cache": {
+   "bytes": 899314,
+   "room": 685,
+   "sha256": "d446960a0830f5db12d60525bc87c30bcd9c1fcb7ac01761b222ce43e33bf236"
+  },
+  "compact": {
+   "bytes": 899314,
+   "room": 685,
+   "sha256": "8fdfd7f9e7ccaae6f5e983fb023594a7f371835462bf902439e66453a1563d72"
+  },
+  "edit": {
+   "bytes": 899824,
+   "room": 175,
+   "sha256": "f42e9571887f6149276f6d744f15e8c17fe43610b2a279c7fe69ea0823363387"
+  },
+  "fresh": {
+   "bytes": 899438,
+   "room": 561,
+   "sha256": "511421efd0428fdbbff957eb573929c2a683f49ea731760a00e7a68dd6720770"
+  },
+  "metric": {
+   "bytes": 899543,
+   "room": 456,
+   "sha256": "7ae430452612779c97488e41aef89b84d293882aa64a297df61dfd2c10703fb9"
+  },
+  "paired": {
+   "bytes": 899543,
+   "room": 456,
+   "sha256": "68c9aeac3127bec5779b033db4667798697b9811a636ddc1d2d3c651b2744d2b"
+  },
+  "parse": {
+   "bytes": 899345,
+   "room": 654,
+   "sha256": "030f58e1283ad84a805f0b418e4b8b11221ecff284d5c68b85ecd0682c87957b"
+  },
+  "scale": {
+   "bytes": 899512,
+   "room": 487,
+   "sha256": "cf4413c4e4a77e3384eda16bfe0d696ea53819a546f6125c921a7aae29ea7133"
+  },
+  "selected": {
+   "bytes": 899667,
+   "room": 332,
+   "sha256": "f7d0fe75a941c4c773f3e1e5e16bfb79b1d5839c077f362bd7db6e3d60921265"
+  },
+  "together": {
+   "bytes": 900053,
+   "room": -54,
+   "sha256": "192daeb9089bba1c2a3c2ed817935b90d262fba1f0ba66f456d0a42eeb37ce5f"
+  }
+ },
+ "summary": {
+  "block": {
+   "added": 20,
+   "changed": 90,
+   "changed_scopes": [
+    "CartFit.need_stated.<locals>.v@11418",
+    "CartFit.need_stated@11402",
+    "CatalogRows.absorb.<locals>.walk@3369",
+    "Loom.buy_holds@14423",
+    "Loom.call_reply.<locals>.<genexpr>@14368",
+    "Loom.call_reply@14278",
+    "Loom.fit_hold@14500",
+    "Loom.refuse_holds@14506",
+    "Loom.refuse_swap@14148",
+    "Request.read_items@2797",
+    "SearchCaps.hold_low_cap@5576",
+    "SearchCaps.unsaid_hold@5559",
+    "SearchCaps.wider_hold@5279",
+    "SearchDepth.refused_again@4670",
+    "SearchHunt.empty_narrower@6170",
+    "SearchHunt.known_result@6140",
+    "SearchHunt.maker_misuse@6128"
+   ],
+   "existing_uses": 64178,
+   "indirect_added": 6,
+   "indirect_removed": 4,
+   "introduced": {
+    "<module>@1": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "CartFit.need_stated@11402": [
+     "_y",
+     "p",
+     "q"
+    ],
+    "CatalogRows.absorb.<locals>.walk@3369": [
+     "_facts"
+    ],
+    "Loom.buy_holds@14423": [
+     "DEFER"
+    ],
+    "Loom.call_reply@14278": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.fit_hold@14500": [
+     "DEFER"
+    ],
+    "Loom.refuse_holds@14506": [
+     "DEFER"
+    ],
+    "Loom.refuse_swap@14148": [
+     "UNSENT"
+    ],
+    "Loom.turns@14741": [
+     "UNSENT"
+    ],
+    "SearchCaps.hold_low_cap@5576": [
+     "UNSENT"
+    ],
+    "SearchCaps.unsaid_hold@5559": [
+     "UNSENT"
+    ],
+    "SearchCaps.wider_hold@5279": [
+     "DEFER"
+    ],
+    "SearchDepth.refused_again@4670": [
+     "DEFER"
+    ],
+    "SearchHunt.empty_narrower@6170": [
+     "UNSENT"
+    ],
+    "SearchHunt.known_result@6140": [
+     "UNSENT"
+    ],
+    "SearchHunt.maker_misuse@6128": [
+     "UNSENT"
+    ]
+   },
+   "matched": 19078,
+   "new_uses": 52,
+   "unmatched": 0
+  },
+  "cache": {
+   "added": 16,
+   "changed": 73,
+   "changed_scopes": [
+    "Follow.record_words@9211",
+    "Follow.unit_sizes@9217",
+    "Loom.buy_holds@14420",
+    "Loom.call_reply.<locals>.<genexpr>@14365",
+    "Loom.call_reply@14275",
+    "Loom.fit_hold@14497",
+    "Loom.refuse_holds@14503",
+    "Loom.refuse_swap@14145",
+    "SearchCaps.hold_low_cap@5575",
+    "SearchCaps.unsaid_hold@5558",
+    "SearchCaps.wider_hold@5278",
+    "SearchDepth.refused_again@4669",
+    "SearchHunt.empty_narrower@6169",
+    "SearchHunt.known_result@6139",
+    "SearchHunt.maker_misuse@6127"
+   ],
+   "existing_uses": 64157,
+   "indirect_added": 2,
+   "indirect_removed": 2,
+   "introduced": {
+    "<module>@1": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.buy_holds@14420": [
+     "DEFER"
+    ],
+    "Loom.call_reply@14275": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.fit_hold@14497": [
+     "DEFER"
+    ],
+    "Loom.refuse_holds@14503": [
+     "DEFER"
+    ],
+    "Loom.refuse_swap@14145": [
+     "UNSENT"
+    ],
+    "Loom.turns@14738": [
+     "UNSENT"
+    ],
+    "SearchCaps.hold_low_cap@5575": [
+     "UNSENT"
+    ],
+    "SearchCaps.unsaid_hold@5558": [
+     "UNSENT"
+    ],
+    "SearchCaps.wider_hold@5278": [
+     "DEFER"
+    ],
+    "SearchDepth.refused_again@4669": [
+     "DEFER"
+    ],
+    "SearchHunt.empty_narrower@6169": [
+     "UNSENT"
+    ],
+    "SearchHunt.known_result@6139": [
+     "UNSENT"
+    ],
+    "SearchHunt.maker_misuse@6127": [
+     "UNSENT"
+    ]
+   },
+   "matched": 19093,
+   "new_uses": 45,
+   "removed": 2,
+   "unmatched": 0
+  },
+  "compact": {
+   "added": 16,
+   "changed": 71,
+   "changed_scopes": [
+    "Loom.buy_holds@14420",
+    "Loom.call_reply.<locals>.<genexpr>@14365",
+    "Loom.call_reply@14275",
+    "Loom.fit_hold@14497",
+    "Loom.refuse_holds@14503",
+    "Loom.refuse_swap@14145",
+    "SearchCaps.hold_low_cap@5575",
+    "SearchCaps.unsaid_hold@5558",
+    "SearchCaps.wider_hold@5278",
+    "SearchDepth.refused_again@4669",
+    "SearchHunt.empty_narrower@6169",
+    "SearchHunt.known_result@6139",
+    "SearchHunt.maker_misuse@6127"
+   ],
+   "existing_uses": 64161,
+   "indirect_added": 2,
+   "indirect_removed": 2,
+   "introduced": {
+    "<module>@1": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.buy_holds@14420": [
+     "DEFER"
+    ],
+    "Loom.call_reply@14275": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.fit_hold@14497": [
+     "DEFER"
+    ],
+    "Loom.refuse_holds@14503": [
+     "DEFER"
+    ],
+    "Loom.refuse_swap@14145": [
+     "UNSENT"
+    ],
+    "Loom.turns@14738": [
+     "UNSENT"
+    ],
+    "SearchCaps.hold_low_cap@5575": [
+     "UNSENT"
+    ],
+    "SearchCaps.unsaid_hold@5558": [
+     "UNSENT"
+    ],
+    "SearchCaps.wider_hold@5278": [
+     "DEFER"
+    ],
+    "SearchDepth.refused_again@4669": [
+     "DEFER"
+    ],
+    "SearchHunt.empty_narrower@6169": [
+     "UNSENT"
+    ],
+    "SearchHunt.known_result@6139": [
+     "UNSENT"
+    ],
+    "SearchHunt.maker_misuse@6127": [
+     "UNSENT"
+    ]
+   },
+   "matched": 19097,
+   "new_uses": 45,
+   "unmatched": 0
+  },
+  "edit": {
+   "added": 22,
+   "changed": 78,
+   "changed_scopes": [
+    "Loom.buy_holds@14425",
+    "Loom.call_reply.<locals>.<genexpr>@14370",
+    "Loom.call_reply@14280",
+    "Loom.fit_hold@14502",
+    "Loom.refuse_holds@14508",
+    "Loom.refuse_swap@14150",
+    "Runtime.act@2112",
+    "SearchCaps.hold_low_cap@5580",
+    "SearchCaps.unsaid_hold@5563",
+    "SearchCaps.wider_hold@5283",
+    "SearchDepth.refused_again@4674",
+    "SearchHunt.empty_narrower@6174",
+    "SearchHunt.known_result@6144",
+    "SearchHunt.maker_misuse@6132"
+   ],
+   "existing_uses": 64191,
+   "indirect_added": 6,
+   "indirect_removed": 2,
+   "introduced": {
+    "<module>@1": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.buy_holds@14425": [
+     "DEFER"
+    ],
+    "Loom.call_reply@14280": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.fit_hold@14502": [
+     "DEFER"
+    ],
+    "Loom.refuse_holds@14508": [
+     "DEFER"
+    ],
+    "Loom.refuse_swap@14150": [
+     "UNSENT"
+    ],
+    "Loom.turns@14743": [
+     "UNSENT"
+    ],
+    "Runtime.act@2112": [
+     "_b",
+     "_n",
+     "int",
+     "key",
+     "mode",
+     "str"
+    ],
+    "SearchCaps.hold_low_cap@5580": [
+     "UNSENT"
+    ],
+    "SearchCaps.unsaid_hold@5563": [
+     "UNSENT"
+    ],
+    "SearchCaps.wider_hold@5283": [
+     "DEFER"
+    ],
+    "SearchDepth.refused_again@4674": [
+     "DEFER"
+    ],
+    "SearchHunt.empty_narrower@6174": [
+     "UNSENT"
+    ],
+    "SearchHunt.known_result@6144": [
+     "UNSENT"
+    ],
+    "SearchHunt.maker_misuse@6132": [
+     "UNSENT"
+    ]
+   },
+   "matched": 19090,
+   "new_uses": 54,
+   "unmatched": 0
+  },
+  "fresh": {
+   "added": 17,
+   "changed": 74,
+   "changed_scopes": [
+    "CatalogRows.absorb.<locals>.walk@3369",
+    "Loom.buy_holds@14421",
+    "Loom.call_reply.<locals>.<genexpr>@14366",
+    "Loom.call_reply@14276",
+    "Loom.fit_hold@14498",
+    "Loom.refuse_holds@14504",
+    "Loom.refuse_swap@14146",
+    "SearchCaps.hold_low_cap@5576",
+    "SearchCaps.unsaid_hold@5559",
+    "SearchCaps.wider_hold@5279",
+    "SearchDepth.refused_again@4670",
+    "SearchHunt.empty_narrower@6170",
+    "SearchHunt.known_result@6140",
+    "SearchHunt.maker_misuse@6128"
+   ],
+   "existing_uses": 64168,
+   "indirect_added": 3,
+   "indirect_removed": 2,
+   "introduced": {
+    "<module>@1": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "CatalogRows.absorb.<locals>.walk@3369": [
+     "_facts"
+    ],
+    "Loom.buy_holds@14421": [
+     "DEFER"
+    ],
+    "Loom.call_reply@14276": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.fit_hold@14498": [
+     "DEFER"
+    ],
+    "Loom.refuse_holds@14504": [
+     "DEFER"
+    ],
+    "Loom.refuse_swap@14146": [
+     "UNSENT"
+    ],
+    "Loom.turns@14739": [
+     "UNSENT"
+    ],
+    "SearchCaps.hold_low_cap@5576": [
+     "UNSENT"
+    ],
+    "SearchCaps.unsaid_hold@5559": [
+     "UNSENT"
+    ],
+    "SearchCaps.wider_hold@5279": [
+     "DEFER"
+    ],
+    "SearchDepth.refused_again@4670": [
+     "DEFER"
+    ],
+    "SearchHunt.empty_narrower@6170": [
+     "UNSENT"
+    ],
+    "SearchHunt.known_result@6140": [
+     "UNSENT"
+    ],
+    "SearchHunt.maker_misuse@6128": [
+     "UNSENT"
+    ]
+   },
+   "matched": 19094,
+   "new_uses": 47,
+   "unmatched": 0
+  },
+  "metric": {
+   "added": 18,
+   "changed": 83,
+   "changed_scopes": [
+    "CartFit.need_stated.<locals>.v@11417",
+    "CartFit.need_stated@11401",
+    "Loom.buy_holds@14422",
+    "Loom.call_reply.<locals>.<genexpr>@14367",
+    "Loom.call_reply@14277",
+    "Loom.fit_hold@14499",
+    "Loom.refuse_holds@14505",
+    "Loom.refuse_swap@14147",
+    "Request.read_items@2797",
+    "SearchCaps.hold_low_cap@5575",
+    "SearchCaps.unsaid_hold@5558",
+    "SearchCaps.wider_hold@5278",
+    "SearchDepth.refused_again@4669",
+    "SearchHunt.empty_narrower@6169",
+    "SearchHunt.known_result@6139",
+    "SearchHunt.maker_misuse@6127"
+   ],
+   "existing_uses": 64167,
+   "indirect_added": 5,
+   "indirect_removed": 4,
+   "introduced": {
+    "<module>@1": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "CartFit.need_stated@11401": [
+     "p",
+     "q"
+    ],
+    "Loom.buy_holds@14422": [
+     "DEFER"
+    ],
+    "Loom.call_reply@14277": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.fit_hold@14499": [
+     "DEFER"
+    ],
+    "Loom.refuse_holds@14505": [
+     "DEFER"
+    ],
+    "Loom.refuse_swap@14147": [
+     "UNSENT"
+    ],
+    "Loom.turns@14740": [
+     "UNSENT"
+    ],
+    "SearchCaps.hold_low_cap@5575": [
+     "UNSENT"
+    ],
+    "SearchCaps.unsaid_hold@5558": [
+     "UNSENT"
+    ],
+    "SearchCaps.wider_hold@5278": [
+     "DEFER"
+    ],
+    "SearchDepth.refused_again@4669": [
+     "DEFER"
+    ],
+    "SearchHunt.empty_narrower@6169": [
+     "UNSENT"
+    ],
+    "SearchHunt.known_result@6139": [
+     "UNSENT"
+    ],
+    "SearchHunt.maker_misuse@6127": [
+     "UNSENT"
+    ]
+   },
+   "matched": 19085,
+   "new_uses": 49,
+   "unmatched": 0
+  },
+  "paired": {
+   "added": 18,
+   "changed": 85,
+   "changed_scopes": [
+    "CartFit.need_stated.<locals>.v@11417",
+    "CartFit.need_stated@11401",
+    "Follow.record_words@9211",
+    "Follow.unit_sizes@9217",
+    "Loom.buy_holds@14422",
+    "Loom.call_reply.<locals>.<genexpr>@14367",
+    "Loom.call_reply@14277",
+    "Loom.fit_hold@14499",
+    "Loom.refuse_holds@14505",
+    "Loom.refuse_swap@14147",
+    "Request.read_items@2797",
+    "SearchCaps.hold_low_cap@5575",
+    "SearchCaps.unsaid_hold@5558",
+    "SearchCaps.wider_hold@5278",
+    "SearchDepth.refused_again@4669",
+    "SearchHunt.empty_narrower@6169",
+    "SearchHunt.known_result@6139",
+    "SearchHunt.maker_misuse@6127"
+   ],
+   "existing_uses": 64163,
+   "indirect_added": 5,
+   "indirect_removed": 4,
+   "introduced": {
+    "<module>@1": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "CartFit.need_stated@11401": [
+     "p",
+     "q"
+    ],
+    "Loom.buy_holds@14422": [
+     "DEFER"
+    ],
+    "Loom.call_reply@14277": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.fit_hold@14499": [
+     "DEFER"
+    ],
+    "Loom.refuse_holds@14505": [
+     "DEFER"
+    ],
+    "Loom.refuse_swap@14147": [
+     "UNSENT"
+    ],
+    "Loom.turns@14740": [
+     "UNSENT"
+    ],
+    "SearchCaps.hold_low_cap@5575": [
+     "UNSENT"
+    ],
+    "SearchCaps.unsaid_hold@5558": [
+     "UNSENT"
+    ],
+    "SearchCaps.wider_hold@5278": [
+     "DEFER"
+    ],
+    "SearchDepth.refused_again@4669": [
+     "DEFER"
+    ],
+    "SearchHunt.empty_narrower@6169": [
+     "UNSENT"
+    ],
+    "SearchHunt.known_result@6139": [
+     "UNSENT"
+    ],
+    "SearchHunt.maker_misuse@6127": [
+     "UNSENT"
+    ]
+   },
+   "matched": 19081,
+   "new_uses": 49,
+   "removed": 2,
+   "unmatched": 0
+  },
+  "parse": {
+   "added": 16,
+   "changed": 73,
+   "changed_scopes": [
+    "Loom.buy_holds@14420",
+    "Loom.call_reply.<locals>.<genexpr>@14365",
+    "Loom.call_reply@14275",
+    "Loom.fit_hold@14497",
+    "Loom.refuse_holds@14503",
+    "Loom.refuse_swap@14145",
+    "Request.read_items@2797",
+    "SearchCaps.hold_low_cap@5575",
+    "SearchCaps.unsaid_hold@5558",
+    "SearchCaps.wider_hold@5278",
+    "SearchDepth.refused_again@4669",
+    "SearchHunt.empty_narrower@6169",
+    "SearchHunt.known_result@6139",
+    "SearchHunt.maker_misuse@6127"
+   ],
+   "existing_uses": 64161,
+   "indirect_added": 2,
+   "indirect_removed": 2,
+   "introduced": {
+    "<module>@1": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.buy_holds@14420": [
+     "DEFER"
+    ],
+    "Loom.call_reply@14275": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.fit_hold@14497": [
+     "DEFER"
+    ],
+    "Loom.refuse_holds@14503": [
+     "DEFER"
+    ],
+    "Loom.refuse_swap@14145": [
+     "UNSENT"
+    ],
+    "Loom.turns@14738": [
+     "UNSENT"
+    ],
+    "SearchCaps.hold_low_cap@5575": [
+     "UNSENT"
+    ],
+    "SearchCaps.unsaid_hold@5558": [
+     "UNSENT"
+    ],
+    "SearchCaps.wider_hold@5278": [
+     "DEFER"
+    ],
+    "SearchDepth.refused_again@4669": [
+     "DEFER"
+    ],
+    "SearchHunt.empty_narrower@6169": [
+     "UNSENT"
+    ],
+    "SearchHunt.known_result@6139": [
+     "UNSENT"
+    ],
+    "SearchHunt.maker_misuse@6127": [
+     "UNSENT"
+    ]
+   },
+   "matched": 19095,
+   "new_uses": 45,
+   "unmatched": 0
+  },
+  "scale": {
+   "added": 18,
+   "changed": 81,
+   "changed_scopes": [
+    "CartFit.need_stated.<locals>.v@11417",
+    "CartFit.need_stated@11401",
+    "Loom.buy_holds@14422",
+    "Loom.call_reply.<locals>.<genexpr>@14367",
+    "Loom.call_reply@14277",
+    "Loom.fit_hold@14499",
+    "Loom.refuse_holds@14505",
+    "Loom.refuse_swap@14147",
+    "SearchCaps.hold_low_cap@5575",
+    "SearchCaps.unsaid_hold@5558",
+    "SearchCaps.wider_hold@5278",
+    "SearchDepth.refused_again@4669",
+    "SearchHunt.empty_narrower@6169",
+    "SearchHunt.known_result@6139",
+    "SearchHunt.maker_misuse@6127"
+   ],
+   "existing_uses": 64167,
+   "indirect_added": 5,
+   "indirect_removed": 4,
+   "introduced": {
+    "<module>@1": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "CartFit.need_stated@11401": [
+     "p",
+     "q"
+    ],
+    "Loom.buy_holds@14422": [
+     "DEFER"
+    ],
+    "Loom.call_reply@14277": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.fit_hold@14499": [
+     "DEFER"
+    ],
+    "Loom.refuse_holds@14505": [
+     "DEFER"
+    ],
+    "Loom.refuse_swap@14147": [
+     "UNSENT"
+    ],
+    "Loom.turns@14740": [
+     "UNSENT"
+    ],
+    "SearchCaps.hold_low_cap@5575": [
+     "UNSENT"
+    ],
+    "SearchCaps.unsaid_hold@5558": [
+     "UNSENT"
+    ],
+    "SearchCaps.wider_hold@5278": [
+     "DEFER"
+    ],
+    "SearchDepth.refused_again@4669": [
+     "DEFER"
+    ],
+    "SearchHunt.empty_narrower@6169": [
+     "UNSENT"
+    ],
+    "SearchHunt.known_result@6139": [
+     "UNSENT"
+    ],
+    "SearchHunt.maker_misuse@6127": [
+     "UNSENT"
+    ]
+   },
+   "matched": 19087,
+   "new_uses": 49,
+   "unmatched": 0
+  },
+  "selected": {
+   "added": 19,
+   "changed": 86,
+   "changed_scopes": [
+    "CartFit.need_stated.<locals>.v@11418",
+    "CartFit.need_stated@11402",
+    "CatalogRows.absorb.<locals>.walk@3369",
+    "Loom.buy_holds@14423",
+    "Loom.call_reply.<locals>.<genexpr>@14368",
+    "Loom.call_reply@14278",
+    "Loom.fit_hold@14500",
+    "Loom.refuse_holds@14506",
+    "Loom.refuse_swap@14148",
+    "Request.read_items@2797",
+    "SearchCaps.hold_low_cap@5576",
+    "SearchCaps.unsaid_hold@5559",
+    "SearchCaps.wider_hold@5279",
+    "SearchDepth.refused_again@4670",
+    "SearchHunt.empty_narrower@6170",
+    "SearchHunt.known_result@6140",
+    "SearchHunt.maker_misuse@6128"
+   ],
+   "existing_uses": 64174,
+   "indirect_added": 6,
+   "indirect_removed": 4,
+   "introduced": {
+    "<module>@1": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "CartFit.need_stated@11402": [
+     "p",
+     "q"
+    ],
+    "CatalogRows.absorb.<locals>.walk@3369": [
+     "_facts"
+    ],
+    "Loom.buy_holds@14423": [
+     "DEFER"
+    ],
+    "Loom.call_reply@14278": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.fit_hold@14500": [
+     "DEFER"
+    ],
+    "Loom.refuse_holds@14506": [
+     "DEFER"
+    ],
+    "Loom.refuse_swap@14148": [
+     "UNSENT"
+    ],
+    "Loom.turns@14741": [
+     "UNSENT"
+    ],
+    "SearchCaps.hold_low_cap@5576": [
+     "UNSENT"
+    ],
+    "SearchCaps.unsaid_hold@5559": [
+     "UNSENT"
+    ],
+    "SearchCaps.wider_hold@5279": [
+     "DEFER"
+    ],
+    "SearchDepth.refused_again@4670": [
+     "DEFER"
+    ],
+    "SearchHunt.empty_narrower@6170": [
+     "UNSENT"
+    ],
+    "SearchHunt.known_result@6140": [
+     "UNSENT"
+    ],
+    "SearchHunt.maker_misuse@6128": [
+     "UNSENT"
+    ]
+   },
+   "matched": 19082,
+   "new_uses": 51,
+   "unmatched": 0
+  },
+  "together": {
+   "added": 24,
+   "changed": 92,
+   "changed_scopes": [
+    "CartFit.need_stated.<locals>.v@11422",
+    "CartFit.need_stated@11406",
+    "Follow.record_words@9216",
+    "Follow.unit_sizes@9222",
+    "Loom.buy_holds@14427",
+    "Loom.call_reply.<locals>.<genexpr>@14372",
+    "Loom.call_reply@14282",
+    "Loom.fit_hold@14504",
+    "Loom.refuse_holds@14510",
+    "Loom.refuse_swap@14152",
+    "Request.read_items@2802",
+    "Runtime.act@2112",
+    "SearchCaps.hold_low_cap@5580",
+    "SearchCaps.unsaid_hold@5563",
+    "SearchCaps.wider_hold@5283",
+    "SearchDepth.refused_again@4674",
+    "SearchHunt.empty_narrower@6174",
+    "SearchHunt.known_result@6144",
+    "SearchHunt.maker_misuse@6132"
+   ],
+   "existing_uses": 64193,
+   "indirect_added": 9,
+   "indirect_removed": 4,
+   "introduced": {
+    "<module>@1": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "CartFit.need_stated@11406": [
+     "p",
+     "q"
+    ],
+    "Loom.buy_holds@14427": [
+     "DEFER"
+    ],
+    "Loom.call_reply@14282": [
+     "DEFER",
+     "UNSENT"
+    ],
+    "Loom.fit_hold@14504": [
+     "DEFER"
+    ],
+    "Loom.refuse_holds@14510": [
+     "DEFER"
+    ],
+    "Loom.refuse_swap@14152": [
+     "UNSENT"
+    ],
+    "Loom.turns@14745": [
+     "UNSENT"
+    ],
+    "Runtime.act@2112": [
+     "_b",
+     "_n",
+     "int",
+     "key",
+     "mode",
+     "str"
+    ],
+    "SearchCaps.hold_low_cap@5580": [
+     "UNSENT"
+    ],
+    "SearchCaps.unsaid_hold@5563": [
+     "UNSENT"
+    ],
+    "SearchCaps.wider_hold@5283": [
+     "DEFER"
+    ],
+    "SearchDepth.refused_again@4674": [
+     "DEFER"
+    ],
+    "SearchHunt.empty_narrower@6174": [
+     "UNSENT"
+    ],
+    "SearchHunt.known_result@6144": [
+     "UNSENT"
+    ],
+    "SearchHunt.maker_misuse@6132": [
+     "UNSENT"
+    ]
+   },
+   "matched": 19074,
+   "new_uses": 58,
+   "removed": 2,
+   "unmatched": 0
+  }
+ }
+}

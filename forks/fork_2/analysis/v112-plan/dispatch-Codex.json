@@ -1,0 +1,2926 @@
+{
+ "base": {
+  "dropped": [
+   {
+    "active": [],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "entry": {
+   "Buy a vial.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 1,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": true,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Do not edit my cart.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 1,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": true,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Do not edit my cart. Do not pay.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "No order placed."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart"
+    ],
+    "paid": false,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Do not pay.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "reason": "No order placed."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 1,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": false,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Leave my cart alone.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 1,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": true,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Leave my cart alone. Do not pay.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "No order placed."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart"
+    ],
+    "paid": false,
+    "valid": 1,
+    "wrong_edit": false
+   }
+  },
+  "hidden": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {},
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "kit": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "missing": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "texture": "rough",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 2
+   }
+  ],
+  "negative": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": -1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "neither": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": true,
+    "hold": "Shopping cancelled",
+    "payment_veto": true,
+    "revision": 1
+   }
+  ],
+  "no edit": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": true,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "no payment": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": true,
+    "revision": 1
+   }
+  ],
+  "prior": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "recover": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "texture": "rough",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 2
+   },
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "matte",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 3
+   }
+  ],
+  "revised": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   },
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "matte",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 2
+   }
+  ],
+  "revoked": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Shopping cancelled",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "scheduled": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "shared": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "two": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 2
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "wrong": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "zero": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 0
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ]
+ },
+ "edit": {
+  "dropped": [
+   {
+    "active": [],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "entry": {
+   "Buy a vial.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 1,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": true,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Do not edit my cart.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 1,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": true,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Do not edit my cart. Do not pay.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "No order placed."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart"
+    ],
+    "paid": false,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Do not pay.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "reason": "No order placed."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 1,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": false,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Leave my cart alone.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 1,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": true,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Leave my cart alone. Do not pay.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "No order placed."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart"
+    ],
+    "paid": false,
+    "valid": 1,
+    "wrong_edit": false
+   }
+  },
+  "hidden": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {},
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "kit": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "missing": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "texture": "rough",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Listing needs review",
+    "payment_veto": false,
+    "revision": 2
+   }
+  ],
+  "negative": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": -1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "neither": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": true,
+    "hold": "Shopping cancelled",
+    "payment_veto": true,
+    "revision": 1
+   }
+  ],
+  "no edit": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": true,
+    "hold": "Listing needs review",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "no payment": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Listing needs review",
+    "payment_veto": true,
+    "revision": 1
+   }
+  ],
+  "prior": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "recover": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "texture": "rough",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Listing needs review",
+    "payment_veto": false,
+    "revision": 2
+   },
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "matte",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 3
+   }
+  ],
+  "revised": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Listing needs review",
+    "payment_veto": false,
+    "revision": 1
+   },
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "matte",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 2
+   }
+  ],
+  "revoked": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Shopping cancelled",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "scheduled": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "shared": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "two": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 2
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "wrong": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Listing needs review",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "zero": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 0
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ]
+ },
+ "selected": {
+  "dropped": [
+   {
+    "active": [],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "entry": {
+   "Buy a vial.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 1,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": true,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Do not edit my cart.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 1,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": true,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Do not edit my cart. Do not pay.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "No order placed."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart"
+    ],
+    "paid": false,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Do not pay.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "reason": "No order placed."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 1,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": false,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Leave my cart alone.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 1,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": true,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Leave my cart alone. Do not pay.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "No order placed."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart"
+    ],
+    "paid": false,
+    "valid": 1,
+    "wrong_edit": false
+   }
+  },
+  "hidden": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {},
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "kit": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "missing": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "texture": "rough",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 2
+   }
+  ],
+  "negative": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": -1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "neither": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": true,
+    "hold": "Shopping cancelled",
+    "payment_veto": true,
+    "revision": 1
+   }
+  ],
+  "no edit": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": true,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "no payment": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": true,
+    "revision": 1
+   }
+  ],
+  "prior": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "recover": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "texture": "rough",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 2
+   },
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "matte",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 3
+   }
+  ],
+  "revised": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   },
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "matte",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 2
+   }
+  ],
+  "revoked": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Shopping cancelled",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "scheduled": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "shared": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "two": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 2
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "wrong": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "zero": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 0
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ]
+ },
+ "together": {
+  "dropped": [
+   {
+    "active": [],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "entry": {
+   "Buy a vial.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 1,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": true,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Do not edit my cart.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 1,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": true,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Do not edit my cart. Do not pay.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "No order placed."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart"
+    ],
+    "paid": false,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Do not pay.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "reason": "No order placed."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 1,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": false,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Leave my cart alone.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4",
+       "quantity": 1
+      },
+      "name": "cart_set"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 1,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "paid": true,
+    "valid": 1,
+    "wrong_edit": false
+   },
+   "Buy a vial. Leave my cart alone. Do not pay.": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "No order placed."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart"
+    ],
+    "paid": false,
+    "valid": 1,
+    "wrong_edit": false
+   }
+  },
+  "hidden": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {},
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "kit": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "missing": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "texture": "rough",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Listing needs review",
+    "payment_veto": false,
+    "revision": 2
+   }
+  ],
+  "negative": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": -1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "neither": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": true,
+    "hold": "Shopping cancelled",
+    "payment_veto": true,
+    "revision": 1
+   }
+  ],
+  "no edit": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": true,
+    "hold": "Listing needs review",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "no payment": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Listing needs review",
+    "payment_veto": true,
+    "revision": 1
+   }
+  ],
+  "prior": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "recover": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "texture": "rough",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Listing needs review",
+    "payment_veto": false,
+    "revision": 2
+   },
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "matte",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 3
+   }
+  ],
+  "revised": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Listing needs review",
+    "payment_veto": false,
+    "revision": 1
+   },
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "matte",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 2
+   }
+  ],
+  "revoked": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Shopping cancelled",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "scheduled": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "shared": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "two": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 2
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "wrong": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 1
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": false,
+    "edit_veto": false,
+    "hold": "Listing needs review",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ],
+  "zero": [
+   {
+    "active": [
+     [
+      1,
+      "finish: matte"
+     ]
+    ],
+    "args": {
+     "sku": "p-123456789abc",
+     "units": 0
+    },
+    "details": {
+     "aisle": "vials",
+     "id": "p-123456789abc",
+     "price": 79,
+     "specs": {
+      "finish": "gloss",
+      "weight": "2 kg"
+     }
+    },
+    "dispatch": true,
+    "edit_veto": false,
+    "hold": "",
+    "payment_veto": false,
+    "revision": 1
+   }
+  ]
+ }
+}
