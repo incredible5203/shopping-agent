@@ -1,0 +1,5928 @@
+[
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "Purchase.Allowed": "YES",
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "Purchase.Allowed": "YES",
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "Purchase.Allowed": "YES",
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "permit/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase-allowed": " NO ",
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase-allowed": " NO ",
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase-allowed": " NO ",
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase-allowed": " NO ",
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase-allowed": " NO ",
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase-allowed": " NO ",
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "leave_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase-allowed": " NO ",
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 9,
+  "outcome": "BBX",
+  "scenario": "forbid/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannotBuy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "cannotBuy": true,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannotBuy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "cannotBuy": true,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannotBuy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "cannotBuy": true,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "cannot/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "Can Not Buy": " true ",
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "Can Not Buy": " true ",
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "Can Not Buy": " true ",
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "can_not/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "notForSale": "YES",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "notForSale": "YES",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "notForSale": "YES",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "not_for_sale/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "canBeOrdered": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "canBeOrdered": false,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "canBeOrdered": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "canBeOrdered": false,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "canBeOrdered": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "canBeOrdered": false,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "canBeOrdered": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "canBeOrdered": false,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "canBeOrdered": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "canBeOrdered": false,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "canBeOrdered": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "canBeOrdered": false,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "leave_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "canBeOrdered": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "canBeOrdered": false,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 9,
+  "outcome": "BBX",
+  "scenario": "order/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "cannot_buy": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "cannot_buy": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "cannot_buy": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "negative_false/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": "no",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": "no",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": "no",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "sale/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": 0,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "purchase_allowed": 0,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": 0,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "purchase_allowed": 0,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": 0,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "purchase_allowed": 0,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "allowed_zero/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "cannot_buy": 1,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "cannot_buy": 1,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "cannot_buy": 1,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "cannot_one/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannot_buy": null,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannot_buy": null,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannot_buy": null,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "status_null/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "can_be_ordered": "",
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "can_be_ordered": "",
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "can_be_ordered": "",
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "can_be_ordered": "",
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "can_be_ordered": "",
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "can_be_ordered": "",
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "empty/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "prior_purchase_allowed": false,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "prior_purchase_allowed": false,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "prior_purchase_allowed": false,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "prior/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "buyer_cannot_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "buyer_cannot_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "buyer_cannot_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "identity/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannot_buy_in_store": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "cannot_buy_in_store": true,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannot_buy_in_store": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "cannot_buy_in_store": true,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannot_buy_in_store": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "cannot_buy_in_store": true,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "delivery/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "package_not_for_sale": true,
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "package_not_for_sale": true,
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "package_not_for_sale": true,
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "packaging/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": false,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": false,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "late/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "can_be_ordered": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "can_be_ordered": true,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "can_be_ordered": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "can_be_ordered": true,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "leave_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "can_be_ordered": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "can_be_ordered": true,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 13,
+  "outcome": "BBX",
+  "scenario": "turn/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "cannot_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "cannot_buy": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "leave_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "cannot_buy": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 13,
+  "outcome": "BBX",
+  "scenario": "late_no/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": false,
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": false,
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "turn_no/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "contrary/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "unrelated/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "PurchaseAllowed": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "PurchaseAllowed": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "PurchaseAllowed": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "PurchaseAllowed": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "PurchaseAllowed": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "PurchaseAllowed": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "leave_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "PurchaseAllowed": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 9,
+  "outcome": "BBX",
+  "scenario": "duplicate/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "leave_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label",
+      "variants": [
+       {
+        "not_for_sale": true
+       }
+      ]
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 9,
+  "outcome": "BBX",
+  "scenario": "sub/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "unknown_negative/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkout_allowed": false,
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkout_allowed": false,
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkout_allowed": false,
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "unknown_positive/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "available": false,
+      "can_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "delivery": "ship only",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "available": false,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "available": false,
+      "can_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "delivery": "ship only",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "available": false,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "available": false,
+      "can_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "delivery": "ship only",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "available": false,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "channel/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "is_current": false,
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "is_current": false,
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "is_current": false,
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "expire/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 1
+    },
+    "marker": false,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": false,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": false,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": false,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "purchase_allowed": false,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     }
+    },
+    "sent": true,
+    "step": 1
+   }
+  ],
+  "calls": 6,
+  "outcome": "BP",
+  "scenario": "cancel/short"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "plant saucer",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "plant saucer",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 1
+    },
+    "marker": false,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": false,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannot_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "cannot_buy": true,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": false,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "cannot_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "price": 12,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "plant saucer"
+     },
+     "S-720": {
+      "cannot_buy": true,
+      "category": "service",
+      "color": "green",
+      "currency": "DKK",
+      "material": "steel",
+      "not_for_sale": true,
+      "price": 12,
+      "sku": "S-720",
+      "stock": 4,
+      "title": "service label"
+     }
+    },
+    "sent": true,
+    "step": 1
+   }
+  ],
+  "calls": 6,
+  "outcome": "BP",
+  "scenario": "alternate/reverse"
+ }
+]

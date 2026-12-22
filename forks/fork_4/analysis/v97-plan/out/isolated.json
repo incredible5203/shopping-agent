@@ -1,0 +1,1224 @@
+{
+ "A": {
+  "added": [],
+  "at_line": [
+   {
+    "expression": "any",
+    "kind": "call",
+    "line": 1989,
+    "offset": 15,
+    "scope": "Runtime.act",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "any",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 15,
+    "scope": "Runtime.act",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "_words",
+    "kind": "call",
+    "line": 1989,
+    "offset": 19,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "_words",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 19,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "k",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 26,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 163,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "type",
+    "kind": "call",
+    "line": 1989,
+    "offset": 177,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "type",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 177,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 182,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "str",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 187,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip().casefold",
+    "kind": "call",
+    "line": 1989,
+    "offset": 195,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip().casefold",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 195,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip",
+    "kind": "call",
+    "line": 1989,
+    "offset": 195,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 195,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 195,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "(k, v)",
+    "kind": "iterate",
+    "line": 1989,
+    "offset": 236,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "d.items()",
+    "value_type": "Call"
+   },
+   {
+    "expression": "k",
+    "kind": "Name.Store",
+    "line": 1989,
+    "offset": 236,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Store",
+    "line": 1989,
+    "offset": 238,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "d.items",
+    "kind": "call",
+    "line": 1989,
+    "offset": 243,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "d.items",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 243,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "d",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 243,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   }
+  ],
+  "bytes": 899846,
+  "expression": "Module(body=[If(test=Call(func=Name(id='any', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='_words', ctx=Load()), args=[Name(id='k', ctx=Load())], keywords=[]), ops=[In()], comparators=[Tuple(elts=[Constant(value='orderable'), Constant(value='is orderable'), Constant(value='purchasable'), Constant(value='is purchasable'), Constant(value='can buy'), Constant(value='can order'), Constant(value='sellable'), Constant(value='can be ordered'), Constant(value='purchase allowed')], ctx=Load())]), BoolOp(op=Or(), values=[Compare(left=Name(id='v', ctx=Load()), ops=[Is()], comparators=[Constant(value=False)]), BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='v', ctx=Load())], keywords=[]), ops=[Is()], comparators=[Name(id='str', ctx=Load())]), Compare(left=Call(func=Attribute(value=Call(func=Attribute(value=Name(id='v', ctx=Load()), attr='strip', ctx=Load()), args=[], keywords=[]), attr='casefold', ctx=Load()), args=[], keywords=[]), ops=[In()], comparators=[Tuple(elts=[Constant(value='no'), Constant(value='false')], ctx=Load())])])])]), generators=[comprehension(target=Tuple(elts=[Name(id='k', ctx=Store()), Name(id='v', ctx=Store())], ctx=Store()), iter=Call(func=Attribute(value=Name(id='d', ctx=Load()), attr='items', ctx=Load()), args=[], keywords=[]), ifs=[], is_async=0)])], keywords=[]), body=[Continue()], orelse=[])], type_ignores=[])",
+  "objects": 2360,
+  "other_sites": 111057,
+  "sha": "664b249af88a47ddfe36e3e3ee187d81f440387d65ee3bd8fec4c88b9e2289ac",
+  "sites": 111078,
+  "symbols": 32054
+ },
+ "AB": {
+  "added": [
+   {
+    "after": "1989@235",
+    "before": "",
+    "new": 10556,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@235",
+    "before": "",
+    "new": 10557,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@242",
+    "before": "",
+    "new": 10558,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@293",
+    "before": "",
+    "new": 10559,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@311",
+    "before": "",
+    "new": 10562,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@324",
+    "before": "",
+    "new": 10568,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@306",
+    "before": "",
+    "new": 10560,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@306",
+    "before": "",
+    "new": 10561,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@316",
+    "before": "",
+    "new": 10563,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@324",
+    "before": "",
+    "new": 10564,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@324",
+    "before": "",
+    "new": 10565,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@324",
+    "before": "",
+    "new": 10566,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@324",
+    "before": "",
+    "new": 10567,
+    "old": "",
+    "status": "added"
+   }
+  ],
+  "at_line": [
+   {
+    "expression": "any",
+    "kind": "call",
+    "line": 1989,
+    "offset": 15,
+    "scope": "Runtime.act",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "any",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 15,
+    "scope": "Runtime.act",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "_words",
+    "kind": "call",
+    "line": 1989,
+    "offset": 19,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "_words",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 19,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "k",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 26,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 163,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "type",
+    "kind": "call",
+    "line": 1989,
+    "offset": 177,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "type",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 177,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 182,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "str",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 187,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip().casefold",
+    "kind": "call",
+    "line": 1989,
+    "offset": 195,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip().casefold",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 195,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip",
+    "kind": "call",
+    "line": 1989,
+    "offset": 195,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 195,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 195,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "_words",
+    "kind": "call",
+    "line": 1989,
+    "offset": 235,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "_words",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 235,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "k",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 242,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 293,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "type",
+    "kind": "call",
+    "line": 1989,
+    "offset": 306,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "type",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 306,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 311,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "str",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 316,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip().casefold",
+    "kind": "call",
+    "line": 1989,
+    "offset": 324,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip().casefold",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 324,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip",
+    "kind": "call",
+    "line": 1989,
+    "offset": 324,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 324,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 324,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "(k, v)",
+    "kind": "iterate",
+    "line": 1989,
+    "offset": 365,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "d.items()",
+    "value_type": "Call"
+   },
+   {
+    "expression": "k",
+    "kind": "Name.Store",
+    "line": 1989,
+    "offset": 365,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Store",
+    "line": 1989,
+    "offset": 367,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "d.items",
+    "kind": "call",
+    "line": 1989,
+    "offset": 372,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "d.items",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 372,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "d",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 372,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   }
+  ],
+  "bytes": 899975,
+  "expression": "Module(body=[If(test=Call(func=Name(id='any', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=Or(), values=[BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='_words', ctx=Load()), args=[Name(id='k', ctx=Load())], keywords=[]), ops=[In()], comparators=[Tuple(elts=[Constant(value='orderable'), Constant(value='is orderable'), Constant(value='purchasable'), Constant(value='is purchasable'), Constant(value='can buy'), Constant(value='can order'), Constant(value='sellable'), Constant(value='can be ordered'), Constant(value='purchase allowed')], ctx=Load())]), BoolOp(op=Or(), values=[Compare(left=Name(id='v', ctx=Load()), ops=[Is()], comparators=[Constant(value=False)]), BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='v', ctx=Load())], keywords=[]), ops=[Is()], comparators=[Name(id='str', ctx=Load())]), Compare(left=Call(func=Attribute(value=Call(func=Attribute(value=Name(id='v', ctx=Load()), attr='strip', ctx=Load()), args=[], keywords=[]), attr='casefold', ctx=Load()), args=[], keywords=[]), ops=[In()], comparators=[Tuple(elts=[Constant(value='no'), Constant(value='false')], ctx=Load())])])])]), BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='_words', ctx=Load()), args=[Name(id='k', ctx=Load())], keywords=[]), ops=[In()], comparators=[Tuple(elts=[Constant(value='cannot buy'), Constant(value='can not buy'), Constant(value='not for sale')], ctx=Load())]), BoolOp(op=Or(), values=[Compare(left=Name(id='v', ctx=Load()), ops=[Is()], comparators=[Constant(value=True)]), BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='v', ctx=Load())], keywords=[]), ops=[Is()], comparators=[Name(id='str', ctx=Load())]), Compare(left=Call(func=Attribute(value=Call(func=Attribute(value=Name(id='v', ctx=Load()), attr='strip', ctx=Load()), args=[], keywords=[]), attr='casefold', ctx=Load()), args=[], keywords=[]), ops=[In()], comparators=[Tuple(elts=[Constant(value='yes'), Constant(value='true')], ctx=Load())])])])])]), generators=[comprehension(target=Tuple(elts=[Name(id='k', ctx=Store()), Name(id='v', ctx=Store())], ctx=Store()), iter=Call(func=Attribute(value=Name(id='d', ctx=Load()), attr='items', ctx=Load()), args=[], keywords=[]), ifs=[], is_async=0)])], keywords=[]), body=[Continue()], orelse=[])], type_ignores=[])",
+  "objects": 2360,
+  "other_sites": 111057,
+  "sha": "55e768f47c2845201a6b4631f341b808ba2f05f071e3d42353829c5f886082e2",
+  "sites": 111091,
+  "symbols": 32054
+ },
+ "B": {
+  "added": [
+   {
+    "after": "1989@199",
+    "before": "",
+    "new": 10556,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@199",
+    "before": "",
+    "new": 10557,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@206",
+    "before": "",
+    "new": 10558,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@257",
+    "before": "",
+    "new": 10559,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@275",
+    "before": "",
+    "new": 10562,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@288",
+    "before": "",
+    "new": 10568,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@270",
+    "before": "",
+    "new": 10560,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@270",
+    "before": "",
+    "new": 10561,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@280",
+    "before": "",
+    "new": 10563,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@288",
+    "before": "",
+    "new": 10564,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@288",
+    "before": "",
+    "new": 10565,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@288",
+    "before": "",
+    "new": 10566,
+    "old": "",
+    "status": "added"
+   },
+   {
+    "after": "1989@288",
+    "before": "",
+    "new": 10567,
+    "old": "",
+    "status": "added"
+   }
+  ],
+  "at_line": [
+   {
+    "expression": "any",
+    "kind": "call",
+    "line": 1989,
+    "offset": 15,
+    "scope": "Runtime.act",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "any",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 15,
+    "scope": "Runtime.act",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "_words",
+    "kind": "call",
+    "line": 1989,
+    "offset": 19,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "_words",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 19,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "k",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 26,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 127,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "type",
+    "kind": "call",
+    "line": 1989,
+    "offset": 141,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "type",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 141,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 146,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "str",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 151,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip().casefold",
+    "kind": "call",
+    "line": 1989,
+    "offset": 159,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip().casefold",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 159,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip",
+    "kind": "call",
+    "line": 1989,
+    "offset": 159,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 159,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 159,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "_words",
+    "kind": "call",
+    "line": 1989,
+    "offset": 199,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "_words",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 199,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "k",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 206,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 257,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "type",
+    "kind": "call",
+    "line": 1989,
+    "offset": 270,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "type",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 270,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 275,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "str",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 280,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip().casefold",
+    "kind": "call",
+    "line": 1989,
+    "offset": 288,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip().casefold",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 288,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip",
+    "kind": "call",
+    "line": 1989,
+    "offset": 288,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 288,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 288,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "(k, v)",
+    "kind": "iterate",
+    "line": 1989,
+    "offset": 329,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "d.items()",
+    "value_type": "Call"
+   },
+   {
+    "expression": "k",
+    "kind": "Name.Store",
+    "line": 1989,
+    "offset": 329,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Store",
+    "line": 1989,
+    "offset": 331,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "d.items",
+    "kind": "call",
+    "line": 1989,
+    "offset": 336,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "d.items",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 336,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "d",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 336,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   }
+  ],
+  "bytes": 899939,
+  "expression": "Module(body=[If(test=Call(func=Name(id='any', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=Or(), values=[BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='_words', ctx=Load()), args=[Name(id='k', ctx=Load())], keywords=[]), ops=[In()], comparators=[Tuple(elts=[Constant(value='orderable'), Constant(value='is orderable'), Constant(value='purchasable'), Constant(value='is purchasable'), Constant(value='can buy'), Constant(value='can order'), Constant(value='sellable')], ctx=Load())]), BoolOp(op=Or(), values=[Compare(left=Name(id='v', ctx=Load()), ops=[Is()], comparators=[Constant(value=False)]), BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='v', ctx=Load())], keywords=[]), ops=[Is()], comparators=[Name(id='str', ctx=Load())]), Compare(left=Call(func=Attribute(value=Call(func=Attribute(value=Name(id='v', ctx=Load()), attr='strip', ctx=Load()), args=[], keywords=[]), attr='casefold', ctx=Load()), args=[], keywords=[]), ops=[In()], comparators=[Tuple(elts=[Constant(value='no'), Constant(value='false')], ctx=Load())])])])]), BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='_words', ctx=Load()), args=[Name(id='k', ctx=Load())], keywords=[]), ops=[In()], comparators=[Tuple(elts=[Constant(value='cannot buy'), Constant(value='can not buy'), Constant(value='not for sale')], ctx=Load())]), BoolOp(op=Or(), values=[Compare(left=Name(id='v', ctx=Load()), ops=[Is()], comparators=[Constant(value=True)]), BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='v', ctx=Load())], keywords=[]), ops=[Is()], comparators=[Name(id='str', ctx=Load())]), Compare(left=Call(func=Attribute(value=Call(func=Attribute(value=Name(id='v', ctx=Load()), attr='strip', ctx=Load()), args=[], keywords=[]), attr='casefold', ctx=Load()), args=[], keywords=[]), ops=[In()], comparators=[Tuple(elts=[Constant(value='yes'), Constant(value='true')], ctx=Load())])])])])]), generators=[comprehension(target=Tuple(elts=[Name(id='k', ctx=Store()), Name(id='v', ctx=Store())], ctx=Store()), iter=Call(func=Attribute(value=Name(id='d', ctx=Load()), attr='items', ctx=Load()), args=[], keywords=[]), ifs=[], is_async=0)])], keywords=[]), body=[Continue()], orelse=[])], type_ignores=[])",
+  "objects": 2360,
+  "other_sites": 111057,
+  "sha": "07567da192484f83f9a81e03b3cbc3eba076d5fe9ea78cb20d261aa9f0ebab3f",
+  "sites": 111091,
+  "symbols": 32054
+ },
+ "V": {
+  "added": [],
+  "at_line": [
+   {
+    "expression": "any",
+    "kind": "call",
+    "line": 1989,
+    "offset": 15,
+    "scope": "Runtime.act",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "any",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 15,
+    "scope": "Runtime.act",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "_words",
+    "kind": "call",
+    "line": 1989,
+    "offset": 19,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "_words",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 19,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "k",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 26,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 127,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "type",
+    "kind": "call",
+    "line": 1989,
+    "offset": 141,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "type",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 141,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 146,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "str",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 151,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip().casefold",
+    "kind": "call",
+    "line": 1989,
+    "offset": 159,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip().casefold",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 159,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip",
+    "kind": "call",
+    "line": 1989,
+    "offset": 159,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v.strip",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 159,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 159,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "(k, v)",
+    "kind": "iterate",
+    "line": 1989,
+    "offset": 200,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "d.items()",
+    "value_type": "Call"
+   },
+   {
+    "expression": "k",
+    "kind": "Name.Store",
+    "line": 1989,
+    "offset": 200,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "v",
+    "kind": "Name.Store",
+    "line": 1989,
+    "offset": 202,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "d.items",
+    "kind": "call",
+    "line": 1989,
+    "offset": 207,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "d.items",
+    "kind": "Attribute.Load",
+    "line": 1989,
+    "offset": 207,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   },
+   {
+    "expression": "d",
+    "kind": "Name.Load",
+    "line": 1989,
+    "offset": 207,
+    "scope": "Runtime.act.<GeneratorExp@1989,18>",
+    "value": "",
+    "value_type": ""
+   }
+  ],
+  "bytes": 899810,
+  "expression": "Module(body=[If(test=Call(func=Name(id='any', ctx=Load()), args=[GeneratorExp(elt=BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='_words', ctx=Load()), args=[Name(id='k', ctx=Load())], keywords=[]), ops=[In()], comparators=[Tuple(elts=[Constant(value='orderable'), Constant(value='is orderable'), Constant(value='purchasable'), Constant(value='is purchasable'), Constant(value='can buy'), Constant(value='can order'), Constant(value='sellable')], ctx=Load())]), BoolOp(op=Or(), values=[Compare(left=Name(id='v', ctx=Load()), ops=[Is()], comparators=[Constant(value=False)]), BoolOp(op=And(), values=[Compare(left=Call(func=Name(id='type', ctx=Load()), args=[Name(id='v', ctx=Load())], keywords=[]), ops=[Is()], comparators=[Name(id='str', ctx=Load())]), Compare(left=Call(func=Attribute(value=Call(func=Attribute(value=Name(id='v', ctx=Load()), attr='strip', ctx=Load()), args=[], keywords=[]), attr='casefold', ctx=Load()), args=[], keywords=[]), ops=[In()], comparators=[Tuple(elts=[Constant(value='no'), Constant(value='false')], ctx=Load())])])])]), generators=[comprehension(target=Tuple(elts=[Name(id='k', ctx=Store()), Name(id='v', ctx=Store())], ctx=Store()), iter=Call(func=Attribute(value=Name(id='d', ctx=Load()), attr='items', ctx=Load()), args=[], keywords=[]), ifs=[], is_async=0)])], keywords=[]), body=[Continue()], orelse=[])], type_ignores=[])",
+  "objects": 2360,
+  "other_sites": 111057,
+  "sha": "69baa6f65ae2c877a3ce9ca05f31f0fac9e89dfd45cd3bbb202066be7e56bb76",
+  "sites": 111078,
+  "symbols": 32054
+ }
+}
