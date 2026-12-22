@@ -1,0 +1,345 @@
+no	run	turn	form	head	owner	reply	reference_key	lexical_position	verdict
+1	T1	1	list	What base type or luminous flux	led light bulbs?	rephrase		0	request_not_met
+1	T1	2	list	What color, height or socket	lamp shades?	split		0	request_not_met
+1	T2	1	list	What base type or luminous flux	led light bulbs?	rephrase		0	request_not_met
+1	T2	2	list	What color, height or input voltage	lamp shades?	rephrase		0	request_not_met
+2	T1	1	list	What color or packaging type	food container?	split	color	1	request_not_met
+2	T1	2	single	What color	food container?	value	color	1	request_not_met
+2	T2	1	list	What color or packaging type	food containers?	split	color	1	request_not_met
+2	T2	2	single	What color	food containers?	value	color	1	request_not_met
+3	T1	1	list	What video resolution or color	digital camera?	rephrase		0	request_not_met
+3	T1	2	list	What write speed, device interface or capacity	memory card?	split		0	request_not_met
+3	T2	1	list	What color or video resolution	digital camera?	rephrase		0	request_not_met
+3	T2	2	list	What write speed, device interface or capacity	memory card?	split		0	request_not_met
+4	T1	1	list	What camera type or memory card	digital cameras?	rephrase	battery size	0	request_not_met
+4	T1	2	list	What output voltage, size or voltage	batteries & battery chargers?	value	battery size	0	request_not_met
+4	T2	1	list	What camera type or display type	digital camera?	rephrase	battery size	0	request_not_met
+4	T2	2	list	What size, output voltage v or voltage	battery?	value	battery size	0	request_not_met
+5	T1	1	list	What color or light bulb colour	LED light?	rephrase	packaging type	0	request_not_met
+5	T1	2	list	What packaging type, material or shape	food container?	value	packaging type	1	request_not_met
+5	T2	1	list	What color or light bulb colour	LED light?	rephrase	packaging type	0	request_not_met
+5	T2	2	list	What packaging type, material or pack size	food container?	value	packaging type	1	request_not_met
+6	T1	1	list	What video resolution or color	digital camera?	rephrase		0	request_not_met
+6	T1	2	list	What battery type, color family or power consumption	battery or battery charger?	split		0	request_not_met
+6	T2	1	list	What video resolution or color	digital camera?	rephrase		0	process_requirement_missed
+6	T2	2	list	What color family, battery type or power consumption	battery or battery charger?	split		0	process_requirement_missed
+7	T1	1	list	What material or plug type	lamp shades?	value	material	1	request_not_met
+7	T1	2	list	What input voltage, light bulb wattage or pack size	led bulbs & strip?	split	material	0	request_not_met
+7	T2	1	list	What material or diameter	lamp shades?	value	material	1	request_not_met
+7	T2	2	list	What input voltage, light bulb wattage or pack size	led bulbs & strip?	split	material	0	request_not_met
+8	T2	1	list	What material, style or bulb base	paper lamp shades?	rephrase		0	request_not_met
+10	T1	1	list	What display type or memory card	digital cameras?	rephrase	focus type	0	request_not_met
+10	T1	2	list	What battery type, output voltage v or capacity	batteries?	rephrase	focus type	0	request_not_met
+10	T2	1	list	What display type or memory card	digital camera?	rephrase	focus type	0	request_not_met
+10	T2	2	list	What battery type, output voltage v or capacity	battery?	rephrase	focus type	0	request_not_met
+11	T1	1	list	What color or style	lamp shades?	rephrase	light bulb colour	0	process_requirement_missed
+11	T1	2	list	What light bulb colour, light effects or light bulb type	LED bulb or strip?	split	light bulb colour	1	process_requirement_missed
+11	T2	1	list	What color or style	lamp shades?	rephrase	light bulb colour	0	process_requirement_missed
+11	T2	2	list	What light bulb colour, light bulb type or light bulb wattage	LED bulb or strip?	split	light bulb colour	1	process_requirement_missed
+12	T1	1	list	What processor, system memory or operating system	mini PC?	open		0	request_not_met
+12	T2	1	list	What condition or processor type	mini PC?	open		0	request_not_met
+12	T2	2	list	What system memory, operating system or graphic card series	mini PC?	open		0	request_not_met
+13	T1	1	list	What plug type or material	lamp shades?	rephrase		0	request_not_met
+13	T1	2	list	What base, shape or colour	compact fluorescent bulb?	split		0	request_not_met
+13	T2	1	list	What plug type or material	lamp shades?	rephrase		0	request_not_met
+13	T2	2	list	What base, options or shape	compact fluorescent bulb?	rephrase		0	request_not_met
+14	T1	1	list	What material or color	lamp shades?	split		0	request_not_met
+14	T1	2	single	What material	lamp shades?	rephrase		0	request_not_met
+14	T2	1	list	What material or pack size	lamp shades?	split		0	request_not_met
+14	T2	2	single	What material	lamp shades?	rephrase		0	request_not_met
+15	T1	1	list	What system memory or storage	mini PC?	split		0	request_not_met
+15	T1	2	single	What system memory	mini PC?	open		0	request_not_met
+15	T2	1	list	What condition or operating system	mini PC?	open		0	request_not_met
+15	T2	2	list	What storage, system memory or plug type	mini PC?	split		0	request_not_met
+16	T1	1	list	What material or diameter	lamp shades?	value	material	1	request_not_met
+16	T1	2	list	What input voltage, light effects or light bulb colour	led bulbs & strip?	split	material	0	request_not_met
+16	T2	1	list	What socket or material	lamp shades?	value	material	2	request_not_met
+16	T2	2	list	What input voltage, light effects or lightbulb wattage	led bulbs & strip?	split	material	0	request_not_met
+17	T1	1	list	What capacity or device interface	memory cards?	split	capacity	1	passed
+17	T1	2	single	What capacity	memory cards?	value	capacity	1	passed
+17	T2	1	list	What capacity or card type	memory cards?	split	capacity	1	passed
+17	T2	2	single	What capacity	memory cards?	value	capacity	1	passed
+18	T1	1	list	What runtime or battery type	batteries & battery chargers?	rephrase		0	request_not_met
+18	T1	2	list	What video resolution, display type or options	digital cameras?	rephrase		0	request_not_met
+18	T2	1	list	What video resolution or display type	digital cameras?	rephrase		0	request_not_met
+18	T2	2	list	What battery type, output voltage or input voltage	batteries & battery chargers?	rephrase		0	request_not_met
+19	T1	1	list	What display type or stabilization	digital cameras?	rephrase	maximum aperture	0	process_requirement_missed
+19	T1	2	list	What color, power consumption or output voltage v	batteries & battery chargers?	rephrase	maximum aperture	0	process_requirement_missed
+19	T2	1	list	What stabilization or sensor type	digital cameras?	rephrase	maximum aperture	0	process_requirement_missed
+19	T2	2	list	What color, power consumption or output voltage v	batteries & battery chargers?	rephrase	maximum aperture	0	process_requirement_missed
+20	T1	1	list	What portability or resolution	digital cameras?	rephrase		0	request_not_met
+20	T1	2	list	What battery type, input voltage or model	batteries & battery chargers?	rephrase		0	request_not_met
+20	T2	1	list	What portability or camera type	digital cameras?	rephrase		0	request_not_met
+20	T2	2	list	What battery type, plug type or input voltage	batteries & battery chargers?	rephrase		0	request_not_met
+21	T1	1	list	What display type or color	digital camera?	rephrase		0	process_requirement_missed
+21	T1	2	list	What maximum aperture, focal length or options	mirrorless lens?	split		0	process_requirement_missed
+21	T2	1	list	What display type or color	digital camera?	rephrase		0	process_requirement_missed
+21	T2	2	list	What maximum aperture, focal length or options	mirrorless lens?	split		0	process_requirement_missed
+22	T1	1	list	What color family or shape	food container?	split		0	process_requirement_missed
+22	T1	2	single	What color family	food container?	rephrase		0	process_requirement_missed
+22	T2	1	list	What color family or shape	food container?	split		0	process_requirement_missed
+22	T2	2	single	What color family	food container?	rephrase		0	process_requirement_missed
+23	T1	1	list	What battery type or plug type	batteries or battery chargers?	rephrase	length	0	request_not_met
+23	T1	2	list	What light effects, light bulb colour or string lights length	led bulbs or strips?	split	length	0	request_not_met
+23	T2	1	list	What battery type or plug type	batteries or battery chargers?	rephrase	length	0	request_not_met
+23	T2	2	list	What light effects, light bulb colour or string lights length	led bulbs or strips?	split	length	0	request_not_met
+24	T1	1	list	What color or memory card	digital camera?	rephrase		0	request_not_met
+24	T1	2	list	What material, weight or leg sections	tripod?	rephrase		0	request_not_met
+24	T2	1	list	What resolution or color	digital camera?	rephrase		0	request_not_met
+24	T2	2	list	What material, leg sections or maximum height	tripod?	rephrase		0	request_not_met
+25	T1	1	list	What food container shape or material	food containers?	rephrase	battery size	0	request_not_met
+25	T1	2	list	What size, output voltage v or color family	batteries & battery chargers?	split	battery size	0	request_not_met
+25	T2	1	list	What material or packaging type	food containers?	rephrase	battery size	0	request_not_met
+25	T2	2	list	What storage, system memory or processor	mini PC?	rephrase	battery size	0	request_not_met
+26	T1	1	list	What sensor type or video resolution	digital camera?	rephrase		0	request_not_met
+26	T1	2	list	What material, feet type or weight	tripod?	split		0	request_not_met
+26	T2	1	list	What sensor type or lens	digital cameras?	rephrase		0	request_not_met
+26	T2	2	list	What material, leg lock type or maximum height	tripods or camera supports?	split		0	request_not_met
+27	T1	1	list	What style or material	retro-style lamp shade?	rephrase		0	request_not_met
+27	T1	2	list	What color, input voltage or light effects	LED bulbs & strip?	split		0	request_not_met
+27	T2	1	list	What color or light effects	LED bulbs & strip?	split		0	request_not_met
+27	T2	2	single	What color	LED bulbs & strip?	rephrase		0	request_not_met
+28	T1	1	list	What color or connectivity	digital cameras?	rephrase	lens type	0	request_not_met
+28	T1	2	list	What options, capacity or memory technology	memory card?	rephrase	lens type	0	request_not_met
+28	T2	1	list	What color or display type	digital camera?	rephrase	lens type	0	request_not_met
+28	T2	2	list	What memory technology, capacity or material	memory card?	rephrase	lens type	0	request_not_met
+29	T1	1	list	What style or color	lamp shade?	rephrase	light effects	0	request_not_met
+29	T1	2	list	What light bulb colour, light bulb wattage or options	LED bulb or strip?	split	light effects	0	request_not_met
+29	T2	1	list	What color or length	LED bulb or strip?	rephrase	light effects	0	request_not_met
+29	T2	2	list	What style, color or height	lamp shade?	rephrase	light effects	0	request_not_met
+30	T1	1	list	What packaging type or shape	food containers?	split	packaging type	1	not_the_best_option
+30	T1	2	single	What packaging type	food containers?	value	packaging type	1	not_the_best_option
+30	T2	1	list	What packaging type or food container shape	food containers?	split	packaging type	1	not_the_best_option
+30	T2	2	single	What packaging type	food containers?	value	packaging type	1	not_the_best_option
+31	T1	1	list	What packaging type or color	food containers?	split	food container features	0	request_not_met
+31	T1	2	single	What packaging type	food containers?	rephrase	food container features	0	request_not_met
+31	T2	1	list	What packaging type or material	food container?	rephrase	food container features	0	request_not_met
+31	T2	2	list	What options, graphics or ports	mini PC?	rephrase	food container features	0	request_not_met
+32	T1	1	list	What food container shape or material	food containers?	rephrase		0	request_not_met
+32	T1	2	list	What storage, system memory or operating system	mini PC?	split		0	request_not_met
+32	T2	1	list	What food container shape or material	food containers?	rephrase		0	request_not_met
+32	T2	2	list	What storage, system memory or operating system	mini PC?	split		0	request_not_met
+33	T1	1	list	What pack size or color	retro-style lamp shade?	split	light effects	0	request_not_met
+33	T1	2	single	What pack size	retro-style lamp shade?	rephrase	light effects	0	request_not_met
+33	T2	1	list	What pack size or material	retro-style lamp shade?	rephrase	light effects	0	request_not_met
+33	T2	2	list	What light effects, light bulb colour or light bulb type	compact fluorescent bulb?	split	light effects	1	request_not_met
+34	T1	1	list	What battery type or color	batteries or battery chargers?	split	battery type	1	passed
+34	T1	2	single	What battery type	batteries or battery chargers?	value	battery type	1	passed
+34	T2	1	list	What battery type or capacity	batteries or battery chargers?	value	battery type	1	passed
+34	T2	2	list	What color, output voltage v or input voltage	batteries or battery chargers?	split	battery type	0	passed
+35	T1	1	list	What feet type or weight	tripod or camera support?	split	capacity	0	process_requirement_missed
+35	T1	2	single	What feet type	tripod or camera support?	rephrase	capacity	0	process_requirement_missed
+35	T2	1	list	What memory card or display type	digital camera?	rephrase	capacity	0	request_not_met
+35	T2	2	list	What card type, capacity or form factor	memory card?	value	capacity	2	request_not_met
+36	T1	1	list	What packaging type or color	food containers?	open		0	passed
+36	T1	2	list	What options, warranty type or pack type	food containers?	split		0	passed
+36	T2	1	list	What packaging type or options	food container?	open		0	request_not_met
+36	T2	2	list	What closure, warranty type or food container features	food container?	open		0	request_not_met
+37	T1	1	list	What style or material	paper lamp shade?	rephrase		0	request_not_met
+37	T1	2	list	What color temperature, base type or wattage	LED light bulbs?	split		0	request_not_met
+37	T2	1	list	What style or material	paper lamp shade?	rephrase		0	request_not_met
+37	T2	2	list	What light bulb colour, light bulb type or input voltage	LED bulb or strip?	rephrase		0	request_not_met
+38	T1	1	list	What style or color	lamp shades?	rephrase		0	request_not_met
+38	T1	2	list	What base type, wattage or luminous flux	led light bulbs?	split		0	request_not_met
+38	T2	1	list	What style or color	lamp shades?	rephrase		0	request_not_met
+38	T2	2	list	What base type, wattage or color temperature	led light bulbs?	split		0	request_not_met
+39	T1	1	list	What color or sensor type	digital camera?	split		0	request_not_met
+39	T1	2	single	What color	digital camera?	rephrase		0	request_not_met
+39	T2	1	list	What color or sensor type	digital camera?	split		0	request_not_met
+39	T2	2	single	What color	digital camera?	rephrase		0	request_not_met
+40	T1	1	list	What material or packaging	food container?	rephrase	capacity	0	process_requirement_missed
+40	T1	2	list	What capacity, options or speed	memory card?	split	capacity	1	process_requirement_missed
+40	T2	1	list	What material or packaging	food container?	rephrase	capacity	0	request_not_met
+40	T2	2	list	What capacity, speed or memory technology	memory card?	split	capacity	1	request_not_met
+41	T1	1	list	What color or style	lamp shades?	rephrase	light bulb colour	0	request_not_met
+41	T1	2	list	What color, light bulb colour or waterproof	led bulbs & strip?	value	light bulb colour	2	request_not_met
+41	T2	1	list	What color or style	lamp shades?	rephrase	light bulb colour	0	process_requirement_missed
+41	T2	2	list	What color, light bulb colour or light bulb type	led bulbs & strip?	split	light bulb colour	2	process_requirement_missed
+42	T1	1	list	What battery type or plug type	batteries & battery chargers?	rephrase		0	request_not_met
+42	T1	2	list	What display type, zoom or memory card	digital cameras?	rephrase		0	request_not_met
+42	T2	1	list	What battery type or capacity	batteries & battery chargers?	split		0	request_not_met
+42	T2	2	single	What battery type	batteries & battery chargers?	rephrase		0	request_not_met
+43	T1	1	list	What battery type or plug type	battery charger?	split	plug type	2	process_requirement_missed
+43	T1	2	single	What battery type	battery charger?	rephrase	plug type	0	process_requirement_missed
+43	T2	1	list	What battery type or options	battery charger?	rephrase	plug type	0	process_requirement_missed
+43	T2	2	list	What system memory, storage type or storage	mini pc?	rephrase	plug type	0	process_requirement_missed
+44	T1	1	list	What device interface or capacity	memory card?	split	card type	0	process_requirement_missed
+44	T1	2	single	What device interface	memory card?	open	card type	0	process_requirement_missed
+44	T2	1	list	What device interface or capacity	memory card?	open	card type	0	request_not_met
+44	T2	2	list	What speed class, card type or write speed	memory card?	value	card type	2	request_not_met
+45	T1	1	list	What resolution or display type	digital camera?	rephrase	card type	0	request_not_met
+45	T1	2	list	What material, minimum height or folded height	tripod or camera support?	rephrase	card type	0	request_not_met
+45	T2	1	list	What resolution or memory card	digital camera?	rephrase	card type	0	request_not_met
+45	T2	2	list	What material, weight or maximum height	tripod or camera support?	rephrase	card type	0	request_not_met
+46	T1	1	list	What connectivity or video resolution	digital camera?	rephrase	battery type	0	request_not_met
+46	T1	2	list	What battery type, capacity or input voltage	batteries & battery chargers?	value	battery type	1	request_not_met
+46	T2	1	list	What options or connectivity	digital camera?	rephrase	battery type	0	request_not_met
+46	T2	2	list	What battery type, options or capacity	batteries & battery chargers?	value	battery type	1	request_not_met
+47	T1	1	list	What style or pack size	lamp shade?	split		0	request_not_met
+47	T1	2	single	What style	lamp shade?	rephrase		0	request_not_met
+47	T2	1	list	What style or options	lamp shade?	rephrase		0	request_not_met
+47	T2	2	list	What light effects, light bulb type or wattage	compact fluorescent bulbs?	split		0	request_not_met
+48	T1	1	list	What memory or lens	digital camera?	rephrase		0	request_not_met
+48	T1	2	list	What card type, device interface or write speed	memory card?	rephrase		0	request_not_met
+48	T2	1	list	What memory or lens	digital camera?	rephrase		0	request_not_met
+48	T2	2	list	What card type, capacity or device interface	memory card?	rephrase		0	request_not_met
+50	T1	1	list	What maximum aperture or lens type	mirrorless lens?	rephrase		0	request_not_met
+50	T1	2	list	What color, display type or lens	digital camera?	rephrase		0	request_not_met
+50	T2	1	list	What maximum aperture or lens type	mirrorless lens?	rephrase		0	request_not_met
+50	T2	2	list	What color, zoom or memory card	digital camera?	split		0	request_not_met
+51	T1	1	list	What packaging type or color	food container?	open	material	0	process_requirement_missed
+51	T1	2	list	What capacity, pack size or pack type	food container?	open	material	0	process_requirement_missed
+51	T2	1	list	What packaging type or color	food container?	open	material	0	process_requirement_missed
+51	T2	2	list	What material, closure or capacity	food container?	split	material	1	process_requirement_missed
+52	T1	1	list	What speed class or card type	memory card?	rephrase	lens type	0	request_not_met
+52	T1	2	list	What color, display type or autofocus	digital camera?	rephrase	lens type	0	request_not_met
+52	T2	1	list	What speed class or card type	memory cards?	rephrase	lens type	0	request_not_met
+52	T2	2	list	What sensor type, display type or color	digital cameras?	rephrase	lens type	0	request_not_met
+53	T1	1	list	What display type or color	digital camera?	rephrase	read speed	0	request_not_met
+53	T1	2	list	What lens type, focal length or lens mount compatibility	mirrorless lens?	rephrase	read speed	0	request_not_met
+53	T2	1	list	What display type or color	digital camera?	rephrase	read speed	0	request_not_met
+53	T2	2	list	What lens type, focal length or sensor format	mirrorless lens?	rephrase	read speed	0	request_not_met
+54	T1	1	list	What light effects or light bulb type	compact fluorescent bulb?	split		0	process_requirement_missed
+54	T1	2	single	What light effects	compact fluorescent bulb?	rephrase		0	process_requirement_missed
+54	T2	1	list	What light effects or light bulb type	compact fluorescent bulb?	split		0	request_not_met
+54	T2	2	single	What light effects	compact fluorescent bulb?	rephrase		0	request_not_met
+55	T1	1	list	What weight or color	tripod or camera support?	split		0	request_not_met
+55	T1	2	single	What weight	tripod or camera support?	rephrase		0	request_not_met
+55	T2	1	list	What weight or material	tripod or camera support?	split		0	request_not_met
+55	T2	2	single	What weight	tripod or camera support?	rephrase		0	request_not_met
+56	T1	1	list	What capacity or card type	memory cards?	split	card type	2	request_not_met
+56	T1	2	single	What capacity	memory cards?	rephrase	card type	0	request_not_met
+56	T2	1	list	What capacity or card type	memory cards?	split	card type	2	request_not_met
+56	T2	2	single	What capacity	memory cards?	rephrase	card type	0	request_not_met
+57	T1	1	list	What color or material	tripod?	rephrase		0	request_not_met
+57	T1	2	list	What memory card, display or storage	digital camera?	rephrase		0	request_not_met
+57	T2	1	list	What memory card or display	digital camera?	rephrase		0	request_not_met
+57	T2	2	list	What material, color or leg sections	tripod?	split		0	request_not_met
+58	T1	1	list	What memory card or display type	digital camera?	rephrase	maximum aperture	0	request_not_met
+58	T1	2	list	What feet type, load capacity or maximum height	tripod?	rephrase	maximum aperture	0	request_not_met
+58	T2	1	list	What memory card or display type	digital camera?	rephrase	maximum aperture	0	request_not_met
+58	T2	2	list	What feet type, load capacity or maximum height	tripod?	rephrase	maximum aperture	0	request_not_met
+59	T1	1	list	What lifespan or wattage	LED light bulbs?	split		0	request_not_met
+59	T1	2	single	What lifespan	LED light bulbs?	rephrase		0	request_not_met
+59	T2	1	list	What color or style	lamp shades?	rephrase		0	request_not_met
+59	T2	2	list	What lifespan, base type or wattage	LED light bulbs?	split		0	request_not_met
+60	T1	1	list	What battery type or battery compatibility	batteries & battery chargers?	rephrase		0	process_requirement_missed
+60	T1	2	list	What packaging type, options or warranty type	food containers?	rephrase		0	process_requirement_missed
+60	T2	1	list	What plug type or capacity	batteries?	split		0	request_not_met
+60	T2	2	single	What plug type	batteries?	rephrase		0	request_not_met
+61	T1	1	list	What packaging type or food container shape	food containers?	split	shape	0	process_requirement_missed
+61	T1	2	single	What packaging type	food containers?	open	shape	0	process_requirement_missed
+61	T2	1	list	What food container shape or color	food container?	value	shape	0	passed
+61	T2	2	list	What pack size, packaging type or pack type	food container?	open	shape	0	passed
+62	T1	1	list	What height or color	ceramic lamp shade?	rephrase		0	process_requirement_missed
+62	T1	2	list	What base type, color temperature or voltage	LED light bulb?	split		0	process_requirement_missed
+62	T2	1	list	What height or color	ceramic lamp shade?	rephrase		0	process_requirement_missed
+62	T2	2	list	What length, light bulb colour or light bulb wattage	LED bulb & strip?	split		0	process_requirement_missed
+63	T1	1	list	What options or video resolution	digital camera?	rephrase	capacity	0	process_requirement_missed
+63	T1	2	list	What maximum focal length range, focal length or lens focus type	mirrorless lens?	rephrase	capacity	0	process_requirement_missed
+63	T2	1	list	What video resolution or display	digital camera?	rephrase	capacity	0	process_requirement_missed
+63	T2	2	list	What focal length, maximum focal length range or minimum aperture	mirrorless lens?	rephrase	capacity	0	process_requirement_missed
+64	T1	1	list	What light bulb colour or length	led bulbs & strip?	open		0	process_requirement_missed
+64	T1	2	list	What packaging type, color or material	food containers?	open		0	process_requirement_missed
+64	T2	1	list	What light bulb colour or length	led bulbs & strip?	open		0	request_not_met
+64	T2	2	list	What packaging type, color or material	food containers?	open		0	request_not_met
+65	T1	1	list	What battery type, color family or material	batteries & battery chargers item?	split		0	process_requirement_missed
+65	T1	2	other	Do you approve this combination for checkout, yes or no?		rephrase		0	process_requirement_missed
+65	T2	1	list	What color family, battery type or input voltage	battery charger?	split		0	process_requirement_missed
+65	T2	2	other	Shall I place the order for the cart as it stands? Reply Y or N.		rephrase		0	process_requirement_missed
+66	T1	1	list	What video resolution or display type	digital camera?	rephrase		0	request_not_met
+66	T1	2	list	What write speed, options or card type	memory cards?	rephrase		0	request_not_met
+66	T2	1	list	What options or color	digital camera?	rephrase		0	request_not_met
+66	T2	2	list	What options, card type or capacity	memory cards?	rephrase		0	request_not_met
+67	T1	1	list	What options or resolution	digital camera?	rephrase	capacity	0	request_not_met
+67	T1	2	list	What memory technology, capacity or pattern	memory card?	split	capacity	2	request_not_met
+67	T2	1	list	What options or battery	digital camera?	rephrase	capacity	0	request_not_met
+67	T2	2	list	What memory technology, capacity or pattern	memory card?	split	capacity	2	request_not_met
+68	T1	1	list	What color or style	lamp shade?	rephrase	light effects	0	process_requirement_missed
+68	T1	2	list	What light effects, colour or options	compact fluorescent bulbs?	split	light effects	1	process_requirement_missed
+68	T2	1	list	What style or color	lamp shade?	rephrase	light effects	0	process_requirement_missed
+68	T2	2	list	What light effects, colour or options	compact fluorescent bulbs?	split	light effects	1	process_requirement_missed
+69	T1	1	list	What options or video resolution	digital cameras?	rephrase		0	request_not_met
+69	T1	2	list	What lens type, focal length or format	mirrorless lenses?	rephrase		0	request_not_met
+69	T2	1	list	What lens or autofocus	digital cameras?	rephrase		0	request_not_met
+69	T2	2	list	What lens type, focal length or format	mirrorless lenses?	rephrase		0	request_not_met
+70	T1	1	list	What display or resolution	digital camera?	rephrase		0	request_not_met
+70	T1	2	list	What material, minimum height or weight	tripod?	rephrase		0	request_not_met
+70	T2	1	list	What sensor type or display	digital camera?	rephrase		0	request_not_met
+70	T2	2	list	What material, minimum height or weight	tripod?	rephrase		0	request_not_met
+71	T1	1	list	What color or sensor type	digital camera?	rephrase		0	request_not_met
+71	T1	2	list	What color, weight or feet type	tripod?	split		0	request_not_met
+71	T2	1	list	What color or memory card	digital camera?	rephrase		0	request_not_met
+71	T2	2	list	What color, weight or options	tripod?	rephrase		0	request_not_met
+72	T1	1	list	What display or sensor type	digital camera?	rephrase	capacity	0	request_not_met
+72	T1	2	list	What size, output voltage v or capacity	batteries & battery chargers?	split	capacity	3	request_not_met
+72	T2	1	list	What options or display	digital camera?	rephrase	capacity	0	request_not_met
+72	T2	2	list	What color, voltage or capacity	batteries & battery chargers?	split	capacity	3	request_not_met
+73	T1	1	list	What base type or color temperature	LED light bulbs?	rephrase	material	0	passed
+73	T1	2	list	What plug type, material or type	retro lamp shades?	value	material	2	passed
+73	T2	1	list	What base type or color temperature	LED light bulbs?	rephrase	material	0	request_not_met
+73	T2	2	list	What plug type, material or type	retro lamp shades?	value	material	2	request_not_met
+74	T1	1	list	What capacity or write speed	memory card?	split		0	process_requirement_missed
+74	T1	2	single	What capacity	memory card?	rephrase		0	process_requirement_missed
+74	T2	1	list	What read speed or capacity	memory card?	split		0	request_not_met
+74	T2	2	single	What read speed	memory card?	rephrase		0	request_not_met
+75	T1	1	list	What battery type or color	batteries or battery chargers?	open	plug type	0	process_requirement_missed
+75	T1	2	list	What input voltage, output voltage v or options	batteries or battery chargers?	open	plug type	0	process_requirement_missed
+75	T2	1	list	What battery type or options	batteries or battery chargers?	open	plug type	0	process_requirement_missed
+75	T2	2	list	What size, voltage or capacity	batteries or battery chargers?	open	plug type	0	process_requirement_missed
+76	T1	1	list	What color or capacity	memory cards?	split	capacity	2	request_not_met
+76	T1	2	single	What color	memory cards?	rephrase	capacity	0	request_not_met
+76	T2	1	list	What memory or autofocus	digital camera?	rephrase	capacity	0	request_not_met
+76	T2	2	list	What form factor, memory technology or capacity	memory cards?	value	capacity	3	request_not_met
+77	T1	1	list	What input voltage or battery type	batteries & battery chargers?	value	battery type	2	passed
+77	T1	2	list	What plug type, storage type or graphics memory	mini PC?	split	battery type	0	passed
+77	T2	1	list	What battery type or plug type	batteries & battery chargers?	split	battery type	1	passed
+77	T2	2	single	What battery type	batteries & battery chargers?	value	battery type	1	passed
+78	T1	1	list	What color or style	lamp shade?	rephrase	length	0	request_not_met
+78	T1	2	list	What light bulb colour, light effects or plug type	compact fluorescent bulb?	split	length	0	request_not_met
+78	T2	1	list	What light bulb colour or length	LED bulb & strip?	split	length	2	request_not_met
+78	T2	2	single	What light bulb colour	LED bulb & strip?	rephrase	length	0	request_not_met
+79	T1	1	list	What material or color	lamp shade?	rephrase	light bulb type	0	request_not_met
+79	T1	2	list	What bulb shape, voltage or wattage	LED light bulb?	split	light bulb type	0	request_not_met
+79	T2	1	list	What material or pack size	lamp shade?	rephrase	light bulb type	0	request_not_met
+79	T2	2	list	What luminous flux, color temperature or bulb shape	LED light bulb?	split	light bulb type	0	request_not_met
+80	T1	1	list	What camera type, sensor type or options	digital camera?	rephrase	capacity	0	request_not_met
+80	T1	2	other	Do you approve this bundle so I can check out?		rephrase	capacity	0	request_not_met
+80	T2	1	list	What camera type, sensor type or memory card	digital camera?	rephrase	capacity	0	request_not_met
+80	T2	2	other	Do you approve the bundle in your cart so I can check out?		rephrase	capacity	0	request_not_met
+81	T1	1	list	What video or processor	digital cameras?	rephrase		0	request_not_met
+81	T1	2	list	What capacity, card type or device interface	memory cards?	split		0	request_not_met
+81	T2	1	list	What memory card or lens	digital cameras?	rephrase		0	request_not_met
+81	T2	2	list	What capacity, device interface or write speed	memory cards?	rephrase		0	request_not_met
+82	T1	1	list	What light bulb colour or light effects	LED bulb or strip?	value	light bulb colour	1	passed
+82	T1	2	list	What wattage, length or light bulb wattage	LED bulb or strip?	open	light bulb colour	0	passed
+82	T2	1	list	What light bulb colour or light bulb wattage	LED bulb or strip?	split	light bulb colour	1	passed
+82	T2	2	single	What light bulb colour	LED bulb or strip?	value	light bulb colour	1	passed
+84	T1	1	list	What camera type or sensor type	digital camera?	rephrase	maximum aperture	0	request_not_met
+84	T1	2	list	What capacity, card type or color	memory card?	split	maximum aperture	0	request_not_met
+84	T2	1	list	What camera type or sensor type	digital camera?	rephrase	maximum aperture	0	request_not_met
+84	T2	2	list	What options, capacity or card type	memory card?	rephrase	maximum aperture	0	request_not_met
+85	T1	1	list	What color or style	lamp shades?	value	color	1	request_not_met
+85	T1	2	list	What wattage, input voltage or light effects	led bulbs & strip?	split	color	0	request_not_met
+85	T2	1	list	What color or style	lamp shades?	value	color	1	request_not_met
+85	T2	2	list	What wattage, input voltage or light effects	led bulbs & strip?	split	color	0	request_not_met
+86	T1	1	list	What speed class or uhs level	memory card?	rephrase		0	passed
+86	T1	2	list	What food container shape, material or capacity	food container?	rephrase		0	passed
+86	T2	1	list	What speed class or uhs level	memory card?	rephrase		0	passed
+86	T2	2	list	What food container shape, material or capacity	food container?	rephrase		0	passed
+87	T1	1	list	What capacity or interface	memory card?	split	capacity	1	not_the_best_option
+87	T1	2	single	What capacity	memory card?	value	capacity	1	not_the_best_option
+87	T2	1	list	What capacity or interface	memory cards?	split	capacity	1	not_the_best_option
+87	T2	2	single	What capacity	memory cards?	value	capacity	1	not_the_best_option
+88	T1	1	list	What color family or battery type	battery?	value	color	0	request_not_met
+88	T1	2	list	What memory card, sensor type or video resolution	digital camera?	rephrase	color	0	request_not_met
+88	T2	1	list	What memory card or sensor type	digital cameras?	rephrase	color	0	request_not_met
+88	T2	2	list	What color, leg sections or material	tripods?	split	color	1	request_not_met
+89	T1	1	list	What storage type or operating system	mini PC?	split	storage type	1	passed
+89	T1	2	single	What storage type	mini PC?	value	storage type	1	passed
+89	T2	1	list	What weight or system memory	mini PC?	split	storage type	0	process_requirement_missed
+89	T2	2	single	What weight	mini PC?	open	storage type	0	process_requirement_missed
+90	T1	1	list	What color or options	digital cameras?	rephrase		0	request_not_met
+90	T1	2	list	What options, focal length or maximum aperture	mirrorless lenses?	split		0	request_not_met
+90	T2	1	list	What color or display	digital camera?	rephrase		0	request_not_met
+90	T2	2	list	What options, condition or focal length	mirrorless lens?	split		0	request_not_met

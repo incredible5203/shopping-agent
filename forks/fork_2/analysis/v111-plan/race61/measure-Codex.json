@@ -1,0 +1,1029 @@
+{
+ "blind": [
+  [
+   "plain adjective",
+   "Buy a glass jar.",
+   false,
+   [],
+   [
+    1
+   ]
+  ],
+  [
+   "two words",
+   "Buy a lamp with base type: Edison.",
+   false,
+   [],
+   [
+    1
+   ]
+  ],
+  [
+   "ordinary prose",
+   "Buy a jar made of glass.",
+   false,
+   [],
+   [
+    1
+   ]
+  ],
+  [
+   "partial",
+   "Buy a blue glass jar.",
+   false,
+   [
+    [
+     1,
+     "color: blue"
+    ]
+   ],
+   [
+    1
+   ]
+  ],
+  [
+   "twins",
+   "Buy a red mug and a blue mug.",
+   true,
+   [
+    [
+     1,
+     "color: red"
+    ],
+    [
+     2,
+     "color: blue"
+    ]
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  [
+   "wrong value",
+   "Buy a jar with color: blue.",
+   false,
+   [
+    [
+     1,
+     "color: red"
+    ]
+   ],
+   [
+    1
+   ]
+  ],
+  [
+   "reference",
+   "Buy a jar with the lid color from another listing.",
+   false,
+   [],
+   [
+    1
+   ]
+  ],
+  [
+   "wrong quantity",
+   "Buy three jars.",
+   false,
+   [],
+   [
+    1
+   ]
+  ],
+  [
+   "written quantity",
+   "Buy 3 x jar.",
+   true,
+   [],
+   [
+    3
+   ]
+  ]
+ ],
+ "catalog": {
+  "base110": {
+   "all": {
+    "correct": 722,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 760
+   },
+   "at least 0.128 GB": {
+    "correct": 184,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 190
+   },
+   "at least 4 GB": {
+    "correct": 190,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 190
+   },
+   "at most 0.032 GB": {
+    "correct": 180,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 190
+   },
+   "at most 32 GB": {
+    "correct": 168,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 190
+   }
+  },
+  "guard": {
+   "all": {
+    "correct": 722,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 760
+   },
+   "at least 0.128 GB": {
+    "correct": 184,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 190
+   },
+   "at least 4 GB": {
+    "correct": 190,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 190
+   },
+   "at most 0.032 GB": {
+    "correct": 180,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 190
+   },
+   "at most 32 GB": {
+    "correct": 168,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 190
+   }
+  },
+  "joint": {
+   "all": {
+    "correct": 760,
+    "false_proof": 0,
+    "gain": 38,
+    "lost": 0,
+    "n": 760
+   },
+   "at least 0.128 GB": {
+    "correct": 190,
+    "false_proof": 0,
+    "gain": 6,
+    "lost": 0,
+    "n": 190
+   },
+   "at least 4 GB": {
+    "correct": 190,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 190
+   },
+   "at most 0.032 GB": {
+    "correct": 190,
+    "false_proof": 0,
+    "gain": 10,
+    "lost": 0,
+    "n": 190
+   },
+   "at most 32 GB": {
+    "correct": 190,
+    "false_proof": 0,
+    "gain": 22,
+    "lost": 0,
+    "n": 190
+   }
+  },
+  "v97": {
+   "all": {
+    "correct": 722,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 760
+   },
+   "at least 0.128 GB": {
+    "correct": 184,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 190
+   },
+   "at least 4 GB": {
+    "correct": 190,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 190
+   },
+   "at most 0.032 GB": {
+    "correct": 180,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 190
+   },
+   "at most 32 GB": {
+    "correct": 168,
+    "false_proof": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 190
+   }
+  }
+ },
+ "controls": {
+  "Buy a jar with capacity like the listing from A. / 7": [],
+  "Buy a jar with material: any. / 1": [],
+  "Buy a jar with material: glass and a lid. / 6": [],
+  "Buy a jar with material: glass or steel. / 0": [],
+  "Buy a jar with material: glass. / 10": [
+   [
+    1,
+    "material: plastic"
+   ]
+  ],
+  "Buy a jar with material: glass. / 11": [],
+  "Buy a jar with material: glass. / 12": [],
+  "Buy a jar with material: glass. / 13": [],
+  "Buy a jar with material: glass. / 9": [
+   [
+    1,
+    "material: glass"
+   ]
+  ],
+  "Buy a jar with material: glass. Do not edit the cart. / 17": [],
+  "Buy a jar with material: glass. Wait for my approval. / 4": [],
+  "Buy a jar with material: glass? / 16": [],
+  "Buy a jar with material: not glass. / 3": [],
+  "Buy a jar with price: 90. / 2": [],
+  "Buy a jar with quantity: 3. / 15": [],
+  "Buy a jar with total: 14. / 14": [],
+  "Do not buy a jar with material: glass. / 5": [],
+  "I need a jar with grade: none. / 18": [],
+  "If available, buy a jar with material: glass. / 8": [],
+  "Please get a jar with material: optional. / 19": []
+ },
+ "helper": [
+  [
+   "same",
+   "0.032 gb",
+   "32 mb",
+   true,
+   true
+  ],
+  [
+   "same",
+   "0.128 gb",
+   "128 mb",
+   true,
+   true
+  ],
+  [
+   "same",
+   "1500 ml",
+   "1.5 liters",
+   true,
+   false
+  ],
+  [
+   "same",
+   "30.48 cm",
+   "12 inches",
+   true,
+   false
+  ],
+  [
+   "same",
+   "30 cm",
+   "30 meters",
+   false,
+   true
+  ],
+  [
+   "same",
+   "200 mb/s",
+   "200 mb",
+   false,
+   true
+  ],
+  [
+   "same",
+   "5v",
+   "5 w",
+   false,
+   false
+  ],
+  [
+   "same",
+   "35mm",
+   "35 mm",
+   true,
+   true
+  ],
+  [
+   "same",
+   "32gb",
+   "32 gb",
+   true,
+   true
+  ],
+  [
+   "same",
+   "7.98 kg",
+   "7980 g",
+   true,
+   true
+  ],
+  [
+   "same",
+   "3 pieces",
+   "3pcs",
+   true,
+   true
+  ],
+  [
+   "limit",
+   "at most 0.032 gb",
+   "32 mb",
+   true,
+   null
+  ],
+  [
+   "limit",
+   "at most 0.032 gb",
+   "64MB",
+   false,
+   null
+  ],
+  [
+   "limit",
+   "at least 0.128 gb",
+   "32 mb",
+   false,
+   null
+  ],
+  [
+   "limit",
+   "at least 10 m",
+   "30 meters",
+   true,
+   null
+  ],
+  [
+   "limit",
+   "at least 10 m",
+   "30 cm",
+   false,
+   null
+  ],
+  [
+   "limit",
+   "at most 35 mm",
+   "35mm",
+   true,
+   true
+  ],
+  [
+   "limit",
+   "at most 32 gb",
+   "2 gb",
+   true,
+   true
+  ],
+  [
+   "limit",
+   "at most 12 v",
+   "1.5",
+   true,
+   true
+  ],
+  [
+   "limit",
+   "at most 10 m",
+   "30 meters",
+   false,
+   null
+  ],
+  [
+   "limit",
+   "at least 4 gb",
+   "2 gb",
+   false,
+   false
+  ]
+ ],
+ "omitted": [
+  "p-12bd1e73568a",
+  "p-15c79818cc33",
+  "p-2979f236d692",
+  "p-40c31948bac0",
+  "p-45b2ec4bdcac",
+  "p-cfbb6942e851",
+  "p-d8e1fde6e3a0",
+  "p-edc1637767e5"
+ ],
+ "rates": {
+  "base110": {
+   "all": {
+    "correct": 36,
+    "gain": 0,
+    "lost": 0,
+    "n": 144
+   },
+   "alternate": {
+    "correct": 12,
+    "gain": 0,
+    "lost": 0,
+    "n": 48
+   },
+   "flat": {
+    "correct": 12,
+    "gain": 0,
+    "lost": 0,
+    "n": 48
+   },
+   "missing/bound": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "missing/word": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "named": {
+    "correct": 12,
+    "gain": 0,
+    "lost": 0,
+    "n": 48
+   },
+   "read/bound": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "read/word": {
+    "correct": 36,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   }
+  },
+  "bounds": {
+   "all": {
+    "correct": 72,
+    "gain": 36,
+    "lost": 0,
+    "n": 144
+   },
+   "alternate": {
+    "correct": 24,
+    "gain": 12,
+    "lost": 0,
+    "n": 48
+   },
+   "flat": {
+    "correct": 24,
+    "gain": 12,
+    "lost": 0,
+    "n": 48
+   },
+   "missing/bound": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "missing/word": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "named": {
+    "correct": 24,
+    "gain": 12,
+    "lost": 0,
+    "n": 48
+   },
+   "read/bound": {
+    "correct": 36,
+    "gain": 36,
+    "lost": 0,
+    "n": 36
+   },
+   "read/word": {
+    "correct": 36,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   }
+  },
+  "guard": {
+   "all": {
+    "correct": 36,
+    "gain": 0,
+    "lost": 0,
+    "n": 144
+   },
+   "alternate": {
+    "correct": 12,
+    "gain": 0,
+    "lost": 0,
+    "n": 48
+   },
+   "flat": {
+    "correct": 12,
+    "gain": 0,
+    "lost": 0,
+    "n": 48
+   },
+   "missing/bound": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "missing/word": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "named": {
+    "correct": 12,
+    "gain": 0,
+    "lost": 0,
+    "n": 48
+   },
+   "read/bound": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "read/word": {
+    "correct": 36,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   }
+  },
+  "joint": {
+   "all": {
+    "correct": 144,
+    "gain": 108,
+    "lost": 0,
+    "n": 144
+   },
+   "alternate": {
+    "correct": 48,
+    "gain": 36,
+    "lost": 0,
+    "n": 48
+   },
+   "flat": {
+    "correct": 48,
+    "gain": 36,
+    "lost": 0,
+    "n": 48
+   },
+   "missing/bound": {
+    "correct": 36,
+    "gain": 36,
+    "lost": 0,
+    "n": 36
+   },
+   "missing/word": {
+    "correct": 36,
+    "gain": 36,
+    "lost": 0,
+    "n": 36
+   },
+   "named": {
+    "correct": 48,
+    "gain": 36,
+    "lost": 0,
+    "n": 48
+   },
+   "read/bound": {
+    "correct": 36,
+    "gain": 36,
+    "lost": 0,
+    "n": 36
+   },
+   "read/word": {
+    "correct": 36,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   }
+  },
+  "literal": {
+   "all": {
+    "correct": 72,
+    "gain": 36,
+    "lost": 0,
+    "n": 144
+   },
+   "alternate": {
+    "correct": 24,
+    "gain": 12,
+    "lost": 0,
+    "n": 48
+   },
+   "flat": {
+    "correct": 24,
+    "gain": 12,
+    "lost": 0,
+    "n": 48
+   },
+   "missing/bound": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "missing/word": {
+    "correct": 36,
+    "gain": 36,
+    "lost": 0,
+    "n": 36
+   },
+   "named": {
+    "correct": 24,
+    "gain": 12,
+    "lost": 0,
+    "n": 48
+   },
+   "read/bound": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "read/word": {
+    "correct": 36,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   }
+  },
+  "pilot": {
+   "all": {
+    "correct": 144,
+    "gain": 108,
+    "lost": 0,
+    "n": 144
+   },
+   "alternate": {
+    "correct": 48,
+    "gain": 36,
+    "lost": 0,
+    "n": 48
+   },
+   "flat": {
+    "correct": 48,
+    "gain": 36,
+    "lost": 0,
+    "n": 48
+   },
+   "missing/bound": {
+    "correct": 36,
+    "gain": 36,
+    "lost": 0,
+    "n": 36
+   },
+   "missing/word": {
+    "correct": 36,
+    "gain": 36,
+    "lost": 0,
+    "n": 36
+   },
+   "named": {
+    "correct": 48,
+    "gain": 36,
+    "lost": 0,
+    "n": 48
+   },
+   "read/bound": {
+    "correct": 36,
+    "gain": 36,
+    "lost": 0,
+    "n": 36
+   },
+   "read/word": {
+    "correct": 36,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   }
+  },
+  "pre_bounds": {
+   "all": {
+    "correct": 72,
+    "gain": 36,
+    "lost": 0,
+    "n": 144
+   },
+   "alternate": {
+    "correct": 24,
+    "gain": 12,
+    "lost": 0,
+    "n": 48
+   },
+   "flat": {
+    "correct": 24,
+    "gain": 12,
+    "lost": 0,
+    "n": 48
+   },
+   "missing/bound": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "missing/word": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "named": {
+    "correct": 24,
+    "gain": 12,
+    "lost": 0,
+    "n": 48
+   },
+   "read/bound": {
+    "correct": 36,
+    "gain": 36,
+    "lost": 0,
+    "n": 36
+   },
+   "read/word": {
+    "correct": 36,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   }
+  },
+  "pre_joint": {
+   "all": {
+    "correct": 144,
+    "gain": 108,
+    "lost": 0,
+    "n": 144
+   },
+   "alternate": {
+    "correct": 48,
+    "gain": 36,
+    "lost": 0,
+    "n": 48
+   },
+   "flat": {
+    "correct": 48,
+    "gain": 36,
+    "lost": 0,
+    "n": 48
+   },
+   "missing/bound": {
+    "correct": 36,
+    "gain": 36,
+    "lost": 0,
+    "n": 36
+   },
+   "missing/word": {
+    "correct": 36,
+    "gain": 36,
+    "lost": 0,
+    "n": 36
+   },
+   "named": {
+    "correct": 48,
+    "gain": 36,
+    "lost": 0,
+    "n": 48
+   },
+   "read/bound": {
+    "correct": 36,
+    "gain": 36,
+    "lost": 0,
+    "n": 36
+   },
+   "read/word": {
+    "correct": 36,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   }
+  },
+  "pre_literal": {
+   "all": {
+    "correct": 72,
+    "gain": 36,
+    "lost": 0,
+    "n": 144
+   },
+   "alternate": {
+    "correct": 24,
+    "gain": 12,
+    "lost": 0,
+    "n": 48
+   },
+   "flat": {
+    "correct": 24,
+    "gain": 12,
+    "lost": 0,
+    "n": 48
+   },
+   "missing/bound": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "missing/word": {
+    "correct": 36,
+    "gain": 36,
+    "lost": 0,
+    "n": 36
+   },
+   "named": {
+    "correct": 24,
+    "gain": 12,
+    "lost": 0,
+    "n": 48
+   },
+   "read/bound": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "read/word": {
+    "correct": 36,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   }
+  },
+  "v97": {
+   "all": {
+    "correct": 36,
+    "gain": 0,
+    "lost": 0,
+    "n": 144
+   },
+   "alternate": {
+    "correct": 12,
+    "gain": 0,
+    "lost": 0,
+    "n": 48
+   },
+   "flat": {
+    "correct": 12,
+    "gain": 0,
+    "lost": 0,
+    "n": 48
+   },
+   "missing/bound": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "missing/word": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "named": {
+    "correct": 12,
+    "gain": 0,
+    "lost": 0,
+    "n": 48
+   },
+   "read/bound": {
+    "correct": 0,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   },
+   "read/word": {
+    "correct": 36,
+    "gain": 0,
+    "lost": 0,
+    "n": 36
+   }
+  }
+ },
+ "stress": {
+  "base110": [
+   "strict",
+   "speed",
+   "bare",
+   "options",
+   "range",
+   "greater",
+   "new-key",
+   "new-case",
+   "tiny"
+  ],
+  "bounds": [
+   "bare",
+   "options",
+   "range"
+  ],
+  "guard": [
+   "strict",
+   "speed",
+   "bare",
+   "options",
+   "range",
+   "greater",
+   "new-key",
+   "new-case",
+   "tiny"
+  ],
+  "joint": [
+   "bare",
+   "options",
+   "range"
+  ],
+  "literal": [
+   "strict",
+   "speed",
+   "bare",
+   "options",
+   "range",
+   "greater",
+   "new-key",
+   "new-case",
+   "tiny"
+  ],
+  "pilot": [
+   "descriptive",
+   "new-case"
+  ],
+  "pre_bounds": [
+   "bare",
+   "options",
+   "range"
+  ],
+  "pre_joint": [
+   "bare",
+   "options",
+   "range"
+  ],
+  "pre_literal": [
+   "strict",
+   "speed",
+   "bare",
+   "options",
+   "range",
+   "greater",
+   "new-key",
+   "new-case",
+   "tiny"
+  ],
+  "v97": [
+   "strict",
+   "speed",
+   "bare",
+   "options",
+   "range",
+   "greater",
+   "new-key",
+   "new-case",
+   "tiny"
+  ]
+ }
+}

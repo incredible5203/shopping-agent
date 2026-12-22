@@ -1,0 +1,12 @@
+case	question	reply	item	proposal	valid	admitted	bound	same_owner
+direct	What color would you like for the vial?	I want blue.	1	color: blue	True	True	[(1, 'color: blue')]	True
+different number	What capacity would you like for the vial?	I want 16 GB.	1	capacity: 32 GB	False	False	[]	False
+wrong owner	What color would you like for the vial?	I want blue.	2	color: blue	False	True	[(2, 'color: blue')]	False
+out of range	What color would you like for the vial?	I want blue.	99	color: blue	False	True	[(2, 'color: blue')]	False
+negation	What color would you like for the vial?	I do not want blue.	1	color: blue	False	True	[(1, 'color: blue')]	True
+different unit	What capacity would you like for the vial?	I want 32 MB.	1	capacity: 32 GB	False	True	[(1, 'capacity: 32 GB')]	True
+different relation	What capacity would you like for the vial?	At most 32 GB.	1	capacity: at least 32 GB	False	True	[(1, 'capacity: at least 32 GB')]	True
+same meaning	What capacity would you like for the vial?	I want 0.032 GB.	1	capacity: 32 MB	True	False	[]	False
+wrong key	What color would you like for the vial?	Only blue, thanks.	1	finish: blue	False	False	[]	False
+no delimiter	What color would you like for the vial?	Blue.	1	green	False	True	[(1, 'green')]	True
+multi item volunteered	What color would you like for the vial?	The sleeve needs blue.	2	color: blue	True	True	[(2, 'color: blue')]	False

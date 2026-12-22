@@ -1,0 +1,125 @@
+query	mode	reverse	raw	expected_hint	existing	naive	scoped	matched
+Buy a glass jar.	adjective	0	"[{""material"": ""glass"", ""origin"": ""north""}, {""material"": ""ceramic"", ""origin"": ""north""}]"	material		material	material	True
+Buy a glass jar.	adjective	1	"[{""material"": ""ceramic"", ""origin"": ""north""}, {""material"": ""glass"", ""origin"": ""north""}]"	material		material	material	True
+Buy a jar made of glass.	after	0	"[{""material"": ""glass"", ""origin"": ""north""}, {""material"": ""ceramic"", ""origin"": ""north""}]"	material			material	True
+Buy a jar made of glass.	after	1	"[{""material"": ""ceramic"", ""origin"": ""north""}, {""material"": ""glass"", ""origin"": ""north""}]"	material			material	True
+I prefer a glass jar.	preference	0	"[{""material"": ""glass"", ""origin"": ""north""}, {""material"": ""ceramic"", ""origin"": ""north""}]"			material		True
+I prefer a glass jar.	preference	1	"[{""material"": ""ceramic"", ""origin"": ""north""}, {""material"": ""glass"", ""origin"": ""north""}]"			material		True
+Do not buy a glass jar.	negated	0	"[{""material"": ""glass"", ""origin"": ""north""}, {""material"": ""ceramic"", ""origin"": ""north""}]"			material		True
+Do not buy a glass jar.	negated	1	"[{""material"": ""ceramic"", ""origin"": ""north""}, {""material"": ""glass"", ""origin"": ""north""}]"			material		True
+The example shows a glass jar.	example	0	"[{""material"": ""glass"", ""origin"": ""north""}, {""material"": ""ceramic"", ""origin"": ""north""}]"			material		True
+The example shows a glass jar.	example	1	"[{""material"": ""ceramic"", ""origin"": ""north""}, {""material"": ""glass"", ""origin"": ""north""}]"			material		True
+Buy a glass jar if discounted.	conditional	0	"[{""material"": ""glass"", ""origin"": ""north""}, {""material"": ""ceramic"", ""origin"": ""north""}]"			material		True
+Buy a glass jar if discounted.	conditional	1	"[{""material"": ""ceramic"", ""origin"": ""north""}, {""material"": ""glass"", ""origin"": ""north""}]"			material		True
+Buy a blue mug.	adjective	0	"[{""finish"": ""blue"", ""origin"": ""north""}, {""finish"": ""gold"", ""origin"": ""north""}]"	finish		finish	finish	True
+Buy a blue mug.	adjective	1	"[{""finish"": ""gold"", ""origin"": ""north""}, {""finish"": ""blue"", ""origin"": ""north""}]"	finish		finish	finish	True
+I prefer a blue mug.	preference	0	"[{""finish"": ""blue"", ""origin"": ""north""}, {""finish"": ""gold"", ""origin"": ""north""}]"			finish		True
+I prefer a blue mug.	preference	1	"[{""finish"": ""gold"", ""origin"": ""north""}, {""finish"": ""blue"", ""origin"": ""north""}]"			finish		True
+Do not buy a blue mug.	negated	0	"[{""finish"": ""blue"", ""origin"": ""north""}, {""finish"": ""gold"", ""origin"": ""north""}]"			finish		True
+Do not buy a blue mug.	negated	1	"[{""finish"": ""gold"", ""origin"": ""north""}, {""finish"": ""blue"", ""origin"": ""north""}]"			finish		True
+The example shows a blue mug.	example	0	"[{""finish"": ""blue"", ""origin"": ""north""}, {""finish"": ""gold"", ""origin"": ""north""}]"			finish		True
+The example shows a blue mug.	example	1	"[{""finish"": ""gold"", ""origin"": ""north""}, {""finish"": ""blue"", ""origin"": ""north""}]"			finish		True
+Buy a blue mug if discounted.	conditional	0	"[{""finish"": ""blue"", ""origin"": ""north""}, {""finish"": ""gold"", ""origin"": ""north""}]"			finish		True
+Buy a blue mug if discounted.	conditional	1	"[{""finish"": ""gold"", ""origin"": ""north""}, {""finish"": ""blue"", ""origin"": ""north""}]"			finish		True
+Buy a soft reed.	adjective	0	"[{""grade"": ""soft"", ""origin"": ""north""}, {""grade"": ""hard"", ""origin"": ""north""}]"	grade		grade	grade	True
+Buy a soft reed.	adjective	1	"[{""grade"": ""hard"", ""origin"": ""north""}, {""grade"": ""soft"", ""origin"": ""north""}]"	grade		grade	grade	True
+I prefer a soft reed.	preference	0	"[{""grade"": ""soft"", ""origin"": ""north""}, {""grade"": ""hard"", ""origin"": ""north""}]"			grade		True
+I prefer a soft reed.	preference	1	"[{""grade"": ""hard"", ""origin"": ""north""}, {""grade"": ""soft"", ""origin"": ""north""}]"			grade		True
+Do not buy a soft reed.	negated	0	"[{""grade"": ""soft"", ""origin"": ""north""}, {""grade"": ""hard"", ""origin"": ""north""}]"			grade		True
+Do not buy a soft reed.	negated	1	"[{""grade"": ""hard"", ""origin"": ""north""}, {""grade"": ""soft"", ""origin"": ""north""}]"			grade		True
+The example shows a soft reed.	example	0	"[{""grade"": ""soft"", ""origin"": ""north""}, {""grade"": ""hard"", ""origin"": ""north""}]"			grade		True
+The example shows a soft reed.	example	1	"[{""grade"": ""hard"", ""origin"": ""north""}, {""grade"": ""soft"", ""origin"": ""north""}]"			grade		True
+Buy a soft reed if discounted.	conditional	0	"[{""grade"": ""soft"", ""origin"": ""north""}, {""grade"": ""hard"", ""origin"": ""north""}]"			grade		True
+Buy a soft reed if discounted.	conditional	1	"[{""grade"": ""hard"", ""origin"": ""north""}, {""grade"": ""soft"", ""origin"": ""north""}]"			grade		True
+Buy a orange tape.	adjective	0	"[{""shade"": ""orange"", ""origin"": ""north""}, {""shade"": ""green"", ""origin"": ""north""}]"	shade		shade	shade	True
+Buy a orange tape.	adjective	1	"[{""shade"": ""green"", ""origin"": ""north""}, {""shade"": ""orange"", ""origin"": ""north""}]"	shade		shade	shade	True
+I prefer a orange tape.	preference	0	"[{""shade"": ""orange"", ""origin"": ""north""}, {""shade"": ""green"", ""origin"": ""north""}]"			shade		True
+I prefer a orange tape.	preference	1	"[{""shade"": ""green"", ""origin"": ""north""}, {""shade"": ""orange"", ""origin"": ""north""}]"			shade		True
+Do not buy a orange tape.	negated	0	"[{""shade"": ""orange"", ""origin"": ""north""}, {""shade"": ""green"", ""origin"": ""north""}]"			shade		True
+Do not buy a orange tape.	negated	1	"[{""shade"": ""green"", ""origin"": ""north""}, {""shade"": ""orange"", ""origin"": ""north""}]"			shade		True
+The example shows a orange tape.	example	0	"[{""shade"": ""orange"", ""origin"": ""north""}, {""shade"": ""green"", ""origin"": ""north""}]"			shade		True
+The example shows a orange tape.	example	1	"[{""shade"": ""green"", ""origin"": ""north""}, {""shade"": ""orange"", ""origin"": ""north""}]"			shade		True
+Buy a orange tape if discounted.	conditional	0	"[{""shade"": ""orange"", ""origin"": ""north""}, {""shade"": ""green"", ""origin"": ""north""}]"			shade		True
+Buy a orange tape if discounted.	conditional	1	"[{""shade"": ""green"", ""origin"": ""north""}, {""shade"": ""orange"", ""origin"": ""north""}]"			shade		True
+Buy a matte black wheel.	adjective	0	"[{""coating"": ""matte black"", ""origin"": ""north""}, {""coating"": ""green"", ""origin"": ""north""}]"	coating		coating	coating	True
+Buy a matte black wheel.	adjective	1	"[{""coating"": ""green"", ""origin"": ""north""}, {""coating"": ""matte black"", ""origin"": ""north""}]"	coating		coating	coating	True
+I prefer a matte black wheel.	preference	0	"[{""coating"": ""matte black"", ""origin"": ""north""}, {""coating"": ""green"", ""origin"": ""north""}]"			coating		True
+I prefer a matte black wheel.	preference	1	"[{""coating"": ""green"", ""origin"": ""north""}, {""coating"": ""matte black"", ""origin"": ""north""}]"			coating		True
+Do not buy a matte black wheel.	negated	0	"[{""coating"": ""matte black"", ""origin"": ""north""}, {""coating"": ""green"", ""origin"": ""north""}]"			coating		True
+Do not buy a matte black wheel.	negated	1	"[{""coating"": ""green"", ""origin"": ""north""}, {""coating"": ""matte black"", ""origin"": ""north""}]"			coating		True
+The example shows a matte black wheel.	example	0	"[{""coating"": ""matte black"", ""origin"": ""north""}, {""coating"": ""green"", ""origin"": ""north""}]"			coating		True
+The example shows a matte black wheel.	example	1	"[{""coating"": ""green"", ""origin"": ""north""}, {""coating"": ""matte black"", ""origin"": ""north""}]"			coating		True
+Buy a matte black wheel if discounted.	conditional	0	"[{""coating"": ""matte black"", ""origin"": ""north""}, {""coating"": ""green"", ""origin"": ""north""}]"			coating		True
+Buy a matte black wheel if discounted.	conditional	1	"[{""coating"": ""green"", ""origin"": ""north""}, {""coating"": ""matte black"", ""origin"": ""north""}]"			coating		True
+Buy a red case.	adjective	0	"[{""color"": ""red"", ""origin"": ""north"", ""pattern"": ""red""}, {""color"": ""green"", ""origin"": ""north"", ""pattern"": ""striped""}]"			color		True
+Buy a red case.	adjective	1	"[{""color"": ""green"", ""origin"": ""north"", ""pattern"": ""striped""}, {""color"": ""red"", ""origin"": ""north"", ""pattern"": ""red""}]"			color		True
+I prefer a red case.	preference	0	"[{""color"": ""red"", ""origin"": ""north"", ""pattern"": ""red""}, {""color"": ""green"", ""origin"": ""north"", ""pattern"": ""striped""}]"			color		True
+I prefer a red case.	preference	1	"[{""color"": ""green"", ""origin"": ""north"", ""pattern"": ""striped""}, {""color"": ""red"", ""origin"": ""north"", ""pattern"": ""red""}]"			color		True
+Do not buy a red case.	negated	0	"[{""color"": ""red"", ""origin"": ""north"", ""pattern"": ""red""}, {""color"": ""green"", ""origin"": ""north"", ""pattern"": ""striped""}]"			color		True
+Do not buy a red case.	negated	1	"[{""color"": ""green"", ""origin"": ""north"", ""pattern"": ""striped""}, {""color"": ""red"", ""origin"": ""north"", ""pattern"": ""red""}]"			color		True
+The example shows a red case.	example	0	"[{""color"": ""red"", ""origin"": ""north"", ""pattern"": ""red""}, {""color"": ""green"", ""origin"": ""north"", ""pattern"": ""striped""}]"			color		True
+The example shows a red case.	example	1	"[{""color"": ""green"", ""origin"": ""north"", ""pattern"": ""striped""}, {""color"": ""red"", ""origin"": ""north"", ""pattern"": ""red""}]"			color		True
+Buy a red case if discounted.	conditional	0	"[{""color"": ""red"", ""origin"": ""north"", ""pattern"": ""red""}, {""color"": ""green"", ""origin"": ""north"", ""pattern"": ""striped""}]"			color		True
+Buy a red case if discounted.	conditional	1	"[{""color"": ""green"", ""origin"": ""north"", ""pattern"": ""striped""}, {""color"": ""red"", ""origin"": ""north"", ""pattern"": ""red""}]"			color		True
+Buy a glass vase.	adjective	0	"[{""material"": ""glass"", ""origin"": ""north"", ""style"": ""glass""}, {""material"": ""acrylic"", ""origin"": ""north"", ""style"": ""metal""}]"			material		True
+Buy a glass vase.	adjective	1	"[{""material"": ""acrylic"", ""origin"": ""north"", ""style"": ""metal""}, {""material"": ""glass"", ""origin"": ""north"", ""style"": ""glass""}]"			material		True
+Buy a vase made of glass.	after	0	"[{""material"": ""glass"", ""origin"": ""north"", ""style"": ""glass""}, {""material"": ""acrylic"", ""origin"": ""north"", ""style"": ""metal""}]"					True
+Buy a vase made of glass.	after	1	"[{""material"": ""acrylic"", ""origin"": ""north"", ""style"": ""metal""}, {""material"": ""glass"", ""origin"": ""north"", ""style"": ""glass""}]"					True
+I prefer a glass vase.	preference	0	"[{""material"": ""glass"", ""origin"": ""north"", ""style"": ""glass""}, {""material"": ""acrylic"", ""origin"": ""north"", ""style"": ""metal""}]"			material		True
+I prefer a glass vase.	preference	1	"[{""material"": ""acrylic"", ""origin"": ""north"", ""style"": ""metal""}, {""material"": ""glass"", ""origin"": ""north"", ""style"": ""glass""}]"			material		True
+Do not buy a glass vase.	negated	0	"[{""material"": ""glass"", ""origin"": ""north"", ""style"": ""glass""}, {""material"": ""acrylic"", ""origin"": ""north"", ""style"": ""metal""}]"			material		True
+Do not buy a glass vase.	negated	1	"[{""material"": ""acrylic"", ""origin"": ""north"", ""style"": ""metal""}, {""material"": ""glass"", ""origin"": ""north"", ""style"": ""glass""}]"			material		True
+The example shows a glass vase.	example	0	"[{""material"": ""glass"", ""origin"": ""north"", ""style"": ""glass""}, {""material"": ""acrylic"", ""origin"": ""north"", ""style"": ""metal""}]"			material		True
+The example shows a glass vase.	example	1	"[{""material"": ""acrylic"", ""origin"": ""north"", ""style"": ""metal""}, {""material"": ""glass"", ""origin"": ""north"", ""style"": ""glass""}]"			material		True
+Buy a glass vase if discounted.	conditional	0	"[{""material"": ""glass"", ""origin"": ""north"", ""style"": ""glass""}, {""material"": ""acrylic"", ""origin"": ""north"", ""style"": ""metal""}]"			material		True
+Buy a glass vase if discounted.	conditional	1	"[{""material"": ""acrylic"", ""origin"": ""north"", ""style"": ""metal""}, {""material"": ""glass"", ""origin"": ""north"", ""style"": ""glass""}]"			material		True
+Buy a white light.	adjective	0	"[{""frame"": ""white"", ""origin"": ""north""}, {""frame"": ""white"", ""origin"": ""north""}]"			frame		True
+Buy a white light.	adjective	1	"[{""frame"": ""white"", ""origin"": ""north""}, {""frame"": ""white"", ""origin"": ""north""}]"			frame		True
+I prefer a white light.	preference	0	"[{""frame"": ""white"", ""origin"": ""north""}, {""frame"": ""white"", ""origin"": ""north""}]"			frame		True
+I prefer a white light.	preference	1	"[{""frame"": ""white"", ""origin"": ""north""}, {""frame"": ""white"", ""origin"": ""north""}]"			frame		True
+Do not buy a white light.	negated	0	"[{""frame"": ""white"", ""origin"": ""north""}, {""frame"": ""white"", ""origin"": ""north""}]"			frame		True
+Do not buy a white light.	negated	1	"[{""frame"": ""white"", ""origin"": ""north""}, {""frame"": ""white"", ""origin"": ""north""}]"			frame		True
+The example shows a white light.	example	0	"[{""frame"": ""white"", ""origin"": ""north""}, {""frame"": ""white"", ""origin"": ""north""}]"			frame		True
+The example shows a white light.	example	1	"[{""frame"": ""white"", ""origin"": ""north""}, {""frame"": ""white"", ""origin"": ""north""}]"			frame		True
+Buy a white light if discounted.	conditional	0	"[{""frame"": ""white"", ""origin"": ""north""}, {""frame"": ""white"", ""origin"": ""north""}]"			frame		True
+Buy a white light if discounted.	conditional	1	"[{""frame"": ""white"", ""origin"": ""north""}, {""frame"": ""white"", ""origin"": ""north""}]"			frame		True
+Buy a blue vessel.	adjective	0	"[{""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}, {""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}]"			finish		True
+Buy a blue vessel.	adjective	1	"[{""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}, {""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}]"			finish		True
+I prefer a blue vessel.	preference	0	"[{""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}, {""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}]"			finish		True
+I prefer a blue vessel.	preference	1	"[{""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}, {""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}]"			finish		True
+Do not buy a blue vessel.	negated	0	"[{""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}, {""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}]"			finish		True
+Do not buy a blue vessel.	negated	1	"[{""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}, {""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}]"			finish		True
+The example shows a blue vessel.	example	0	"[{""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}, {""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}]"			finish		True
+The example shows a blue vessel.	example	1	"[{""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}, {""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}]"			finish		True
+Buy a blue vessel if discounted.	conditional	0	"[{""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}, {""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}]"			finish		True
+Buy a blue vessel if discounted.	conditional	1	"[{""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}, {""finish"": ""blue"", ""origin"": ""north"", ""shipping"": ""blue""}]"			finish		True
+Buy a short mount.	adjective	0	"[{""span"": ""short"", ""origin"": ""north"", ""name"": ""short""}, {""span"": ""long"", ""origin"": ""north"", ""name"": ""long""}]"			span		True
+Buy a short mount.	adjective	1	"[{""span"": ""long"", ""origin"": ""north"", ""name"": ""long""}, {""span"": ""short"", ""origin"": ""north"", ""name"": ""short""}]"			span		True
+I prefer a short mount.	preference	0	"[{""span"": ""short"", ""origin"": ""north"", ""name"": ""short""}, {""span"": ""long"", ""origin"": ""north"", ""name"": ""long""}]"			span		True
+I prefer a short mount.	preference	1	"[{""span"": ""long"", ""origin"": ""north"", ""name"": ""long""}, {""span"": ""short"", ""origin"": ""north"", ""name"": ""short""}]"			span		True
+Do not buy a short mount.	negated	0	"[{""span"": ""short"", ""origin"": ""north"", ""name"": ""short""}, {""span"": ""long"", ""origin"": ""north"", ""name"": ""long""}]"			span		True
+Do not buy a short mount.	negated	1	"[{""span"": ""long"", ""origin"": ""north"", ""name"": ""long""}, {""span"": ""short"", ""origin"": ""north"", ""name"": ""short""}]"			span		True
+The example shows a short mount.	example	0	"[{""span"": ""short"", ""origin"": ""north"", ""name"": ""short""}, {""span"": ""long"", ""origin"": ""north"", ""name"": ""long""}]"			span		True
+The example shows a short mount.	example	1	"[{""span"": ""long"", ""origin"": ""north"", ""name"": ""long""}, {""span"": ""short"", ""origin"": ""north"", ""name"": ""short""}]"			span		True
+Buy a short mount if discounted.	conditional	0	"[{""span"": ""short"", ""origin"": ""north"", ""name"": ""short""}, {""span"": ""long"", ""origin"": ""north"", ""name"": ""long""}]"			span		True
+Buy a short mount if discounted.	conditional	1	"[{""span"": ""long"", ""origin"": ""north"", ""name"": ""long""}, {""span"": ""short"", ""origin"": ""north"", ""name"": ""short""}]"			span		True
+Buy a brass jar.	adjective	0	"[{""finish"": ""silver"", ""origin"": ""north""}, {""finish"": ""chrome"", ""origin"": ""north""}]"					True
+Buy a brass jar.	adjective	1	"[{""finish"": ""chrome"", ""origin"": ""north""}, {""finish"": ""silver"", ""origin"": ""north""}]"					True
+I prefer a brass jar.	preference	0	"[{""finish"": ""silver"", ""origin"": ""north""}, {""finish"": ""chrome"", ""origin"": ""north""}]"					True
+I prefer a brass jar.	preference	1	"[{""finish"": ""chrome"", ""origin"": ""north""}, {""finish"": ""silver"", ""origin"": ""north""}]"					True
+Do not buy a brass jar.	negated	0	"[{""finish"": ""silver"", ""origin"": ""north""}, {""finish"": ""chrome"", ""origin"": ""north""}]"					True
+Do not buy a brass jar.	negated	1	"[{""finish"": ""chrome"", ""origin"": ""north""}, {""finish"": ""silver"", ""origin"": ""north""}]"					True
+The example shows a brass jar.	example	0	"[{""finish"": ""silver"", ""origin"": ""north""}, {""finish"": ""chrome"", ""origin"": ""north""}]"					True
+The example shows a brass jar.	example	1	"[{""finish"": ""chrome"", ""origin"": ""north""}, {""finish"": ""silver"", ""origin"": ""north""}]"					True
+Buy a brass jar if discounted.	conditional	0	"[{""finish"": ""silver"", ""origin"": ""north""}, {""finish"": ""chrome"", ""origin"": ""north""}]"					True
+Buy a brass jar if discounted.	conditional	1	"[{""finish"": ""chrome"", ""origin"": ""north""}, {""finish"": ""silver"", ""origin"": ""north""}]"					True
+Buy a red cover.	adjective	0	"[{""housing"": ""red"", ""origin"": ""north"", ""liner"": ""red""}, {""housing"": ""green"", ""origin"": ""north"", ""liner"": ""blue""}]"			housing		True
+Buy a red cover.	adjective	1	"[{""housing"": ""green"", ""origin"": ""north"", ""liner"": ""blue""}, {""housing"": ""red"", ""origin"": ""north"", ""liner"": ""red""}]"			housing		True
+I prefer a red cover.	preference	0	"[{""housing"": ""red"", ""origin"": ""north"", ""liner"": ""red""}, {""housing"": ""green"", ""origin"": ""north"", ""liner"": ""blue""}]"			housing		True
+I prefer a red cover.	preference	1	"[{""housing"": ""green"", ""origin"": ""north"", ""liner"": ""blue""}, {""housing"": ""red"", ""origin"": ""north"", ""liner"": ""red""}]"			housing		True
+Do not buy a red cover.	negated	0	"[{""housing"": ""red"", ""origin"": ""north"", ""liner"": ""red""}, {""housing"": ""green"", ""origin"": ""north"", ""liner"": ""blue""}]"			housing		True
+Do not buy a red cover.	negated	1	"[{""housing"": ""green"", ""origin"": ""north"", ""liner"": ""blue""}, {""housing"": ""red"", ""origin"": ""north"", ""liner"": ""red""}]"			housing		True
+The example shows a red cover.	example	0	"[{""housing"": ""red"", ""origin"": ""north"", ""liner"": ""red""}, {""housing"": ""green"", ""origin"": ""north"", ""liner"": ""blue""}]"			housing		True
+The example shows a red cover.	example	1	"[{""housing"": ""green"", ""origin"": ""north"", ""liner"": ""blue""}, {""housing"": ""red"", ""origin"": ""north"", ""liner"": ""red""}]"			housing		True
+Buy a red cover if discounted.	conditional	0	"[{""housing"": ""red"", ""origin"": ""north"", ""liner"": ""red""}, {""housing"": ""green"", ""origin"": ""north"", ""liner"": ""blue""}]"			housing		True
+Buy a red cover if discounted.	conditional	1	"[{""housing"": ""green"", ""origin"": ""north"", ""liner"": ""blue""}, {""housing"": ""red"", ""origin"": ""north"", ""liner"": ""red""}]"			housing		True

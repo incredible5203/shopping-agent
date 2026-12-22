@@ -10,7 +10,7 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
-**December 22, 2026.** The [v110 review](analysis/v111-plan/review-Codex.md) traces literal text, price loss, premature edits and seller conflicts. The [v111 decision](update-plan-agent-v111-Codex-2026-12-22.md) selects a trial with 408 additional correct product histories. The [reproduction guide](analysis/v111-plan/README.md) includes the broader holds that lost valid orders.
+**December 22, 2026.** The [Race 61 review](analysis/v111-plan/race61/review-Codex.md) separates the submitted v97 from frozen v110. The [revised v111 plan](update-plan-agent-v111-Codex-2026-12-22.md) pairs missing requirement recovery with decimal capacity checks and retains the [earlier payment controls](analysis/v111-plan/review-Codex.md). The [reproduction guide](analysis/v111-plan/race61/README-Codex.md) includes the four lost purchases that ruled out the broader trial. The miner remains at v110.
 
 **December 22, 2026.** [Frozen v110](freeze-agent-v110-Codex-2026-12-22.md) preserves the buyer's price and approval conditions when products change. The [build log](build-log-agent-v110-Codex.md) and [offline checks](analysis/v110-build/README.md) document 312 additional correct product visits and 24 additional correct conversations. This version remains for evaluation.
 

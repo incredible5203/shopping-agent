@@ -1,0 +1,631 @@
+{
+ "direct": {
+  "kept": 97
+ },
+ "shape": {
+  "baseline": {
+   "correct": 9,
+   "gained": [],
+   "lost": []
+  },
+  "flatten": {
+   "correct": 10,
+   "gained": [
+    "singleton",
+    "sparse attribute",
+    "shipping bigger",
+    "pair conflict",
+    "deeper"
+   ],
+   "lost": [
+    "sibling shipping",
+    "pairs",
+    "pair objects",
+    "siblings"
+   ]
+  },
+  "known_path": {
+   "correct": 12,
+   "gained": [
+    "singleton",
+    "sparse attribute",
+    "shipping bigger",
+    "tie wrong first",
+    "pair conflict",
+    "conflict",
+    "placeholder",
+    "unseen metadata"
+   ],
+   "lost": [
+    "renamed",
+    "scalar",
+    "pairs",
+    "pair objects",
+    "future name"
+   ]
+  }
+ },
+ "summary": {
+  "baseline/all": {
+   "contacts": 672,
+   "gain": 0,
+   "lost": 0,
+   "n": 480,
+   "ok": 184
+  },
+  "baseline/cap1": {
+   "contacts": 240,
+   "gain": 0,
+   "lost": 0,
+   "n": 240,
+   "ok": 64
+  },
+  "baseline/cap2": {
+   "contacts": 432,
+   "gain": 0,
+   "lost": 0,
+   "n": 240,
+   "ok": 120
+  },
+  "baseline/flexible": {
+   "contacts": 164,
+   "gain": 0,
+   "lost": 0,
+   "n": 120,
+   "ok": 96
+  },
+  "baseline/free": {
+   "contacts": 336,
+   "gain": 0,
+   "lost": 0,
+   "n": 240,
+   "ok": 92
+  },
+  "baseline/kit": {
+   "contacts": 432,
+   "gain": 0,
+   "lost": 0,
+   "n": 288,
+   "ok": 96
+  },
+  "baseline/missed": {
+   "contacts": 164,
+   "gain": 0,
+   "lost": 0,
+   "n": 120,
+   "ok": 24
+  },
+  "baseline/nested": {
+   "contacts": 216,
+   "gain": 0,
+   "lost": 0,
+   "n": 160,
+   "ok": 44
+  },
+  "baseline/plain": {
+   "contacts": 216,
+   "gain": 0,
+   "lost": 0,
+   "n": 160,
+   "ok": 44
+  },
+  "baseline/reserved": {
+   "contacts": 336,
+   "gain": 0,
+   "lost": 0,
+   "n": 240,
+   "ok": 92
+  },
+  "baseline/single": {
+   "contacts": 240,
+   "gain": 0,
+   "lost": 0,
+   "n": 192,
+   "ok": 88
+  },
+  "baseline/split": {
+   "contacts": 180,
+   "gain": 0,
+   "lost": 0,
+   "n": 120,
+   "ok": 40
+  },
+  "baseline/tight": {
+   "contacts": 240,
+   "gain": 0,
+   "lost": 0,
+   "n": 160,
+   "ok": 96
+  },
+  "baseline/unclear": {
+   "contacts": 164,
+   "gain": 0,
+   "lost": 0,
+   "n": 120,
+   "ok": 24
+  },
+  "recover/all": {
+   "contacts": 704,
+   "gain": 32,
+   "lost": 0,
+   "n": 480,
+   "ok": 216
+  },
+  "recover/cap1": {
+   "contacts": 240,
+   "gain": 0,
+   "lost": 0,
+   "n": 240,
+   "ok": 64
+  },
+  "recover/cap2": {
+   "contacts": 464,
+   "gain": 32,
+   "lost": 0,
+   "n": 240,
+   "ok": 152
+  },
+  "recover/flexible": {
+   "contacts": 164,
+   "gain": 0,
+   "lost": 0,
+   "n": 120,
+   "ok": 96
+  },
+  "recover/free": {
+   "contacts": 352,
+   "gain": 16,
+   "lost": 0,
+   "n": 240,
+   "ok": 108
+  },
+  "recover/kit": {
+   "contacts": 432,
+   "gain": 16,
+   "lost": 0,
+   "n": 288,
+   "ok": 112
+  },
+  "recover/missed": {
+   "contacts": 180,
+   "gain": 16,
+   "lost": 0,
+   "n": 120,
+   "ok": 40
+  },
+  "recover/nested": {
+   "contacts": 232,
+   "gain": 16,
+   "lost": 0,
+   "n": 160,
+   "ok": 60
+  },
+  "recover/plain": {
+   "contacts": 232,
+   "gain": 16,
+   "lost": 0,
+   "n": 160,
+   "ok": 60
+  },
+  "recover/reserved": {
+   "contacts": 352,
+   "gain": 16,
+   "lost": 0,
+   "n": 240,
+   "ok": 108
+  },
+  "recover/single": {
+   "contacts": 272,
+   "gain": 16,
+   "lost": 0,
+   "n": 192,
+   "ok": 104
+  },
+  "recover/split": {
+   "contacts": 180,
+   "gain": 0,
+   "lost": 0,
+   "n": 120,
+   "ok": 40
+  },
+  "recover/tight": {
+   "contacts": 240,
+   "gain": 0,
+   "lost": 0,
+   "n": 160,
+   "ok": 96
+  },
+  "recover/unclear": {
+   "contacts": 180,
+   "gain": 16,
+   "lost": 0,
+   "n": 120,
+   "ok": 40
+  },
+  "single/all": {
+   "contacts": 720,
+   "gain": 128,
+   "lost": 24,
+   "n": 480,
+   "ok": 288
+  },
+  "single/cap1": {
+   "contacts": 240,
+   "gain": 48,
+   "lost": 16,
+   "n": 240,
+   "ok": 96
+  },
+  "single/cap2": {
+   "contacts": 480,
+   "gain": 80,
+   "lost": 8,
+   "n": 240,
+   "ok": 192
+  },
+  "single/flexible": {
+   "contacts": 180,
+   "gain": 0,
+   "lost": 24,
+   "n": 120,
+   "ok": 72
+  },
+  "single/free": {
+   "contacts": 360,
+   "gain": 64,
+   "lost": 12,
+   "n": 240,
+   "ok": 144
+  },
+  "single/kit": {
+   "contacts": 432,
+   "gain": 64,
+   "lost": 16,
+   "n": 288,
+   "ok": 144
+  },
+  "single/missed": {
+   "contacts": 180,
+   "gain": 48,
+   "lost": 0,
+   "n": 120,
+   "ok": 72
+  },
+  "single/nested": {
+   "contacts": 240,
+   "gain": 64,
+   "lost": 12,
+   "n": 160,
+   "ok": 96
+  },
+  "single/plain": {
+   "contacts": 240,
+   "gain": 64,
+   "lost": 12,
+   "n": 160,
+   "ok": 96
+  },
+  "single/reserved": {
+   "contacts": 360,
+   "gain": 64,
+   "lost": 12,
+   "n": 240,
+   "ok": 144
+  },
+  "single/single": {
+   "contacts": 288,
+   "gain": 64,
+   "lost": 8,
+   "n": 192,
+   "ok": 144
+  },
+  "single/split": {
+   "contacts": 180,
+   "gain": 32,
+   "lost": 0,
+   "n": 120,
+   "ok": 72
+  },
+  "single/tight": {
+   "contacts": 240,
+   "gain": 0,
+   "lost": 0,
+   "n": 160,
+   "ok": 96
+  },
+  "single/unclear": {
+   "contacts": 180,
+   "gain": 48,
+   "lost": 0,
+   "n": 120,
+   "ok": 72
+  }
+ },
+ "updates": {
+  "baseline": {
+   "builds": 1,
+   "observations": [
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 1,
+     "step": 1,
+     "units": {
+      "mm": [
+       11.0
+      ]
+     },
+     "words": [
+      "color",
+      "spindl"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 2,
+     "step": 2,
+     "units": {
+      "mm": [
+       11.0
+      ]
+     },
+     "words": [
+      "color",
+      "spindl"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 3,
+     "step": 3,
+     "units": {
+      "mm": [
+       11.0
+      ]
+     },
+     "words": [
+      "color",
+      "spindl"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": false,
+     "rows_rev": 4,
+     "step": 4,
+     "units": {
+      "mm": [
+       11.0
+      ]
+     },
+     "words": [
+      "color",
+      "spindl"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": false,
+     "rows_rev": 5,
+     "step": 5,
+     "units": {
+      "mm": [
+       11.0
+      ]
+     },
+     "words": [
+      "color",
+      "spindl"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": false,
+     "rows_rev": 6,
+     "step": 6,
+     "units": {
+      "mm": [
+       11.0
+      ]
+     },
+     "words": [
+      "color",
+      "spindl"
+     ]
+    }
+   ]
+  },
+  "changed": {
+   "builds": 2,
+   "observations": [
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 1,
+     "step": 1,
+     "units": {
+      "mm": [
+       11.0
+      ]
+     },
+     "words": [
+      "color",
+      "spindl"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 2,
+     "step": 2,
+     "units": {
+      "mm": [
+       11.0
+      ]
+     },
+     "words": [
+      "color",
+      "spindl"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 3,
+     "step": 3,
+     "units": {
+      "mm": [
+       11.0
+      ]
+     },
+     "words": [
+      "color",
+      "spindl"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 4,
+     "step": 4,
+     "units": {
+      "hz": [
+       77.0
+      ]
+     },
+     "words": [
+      "color",
+      "frequency"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 5,
+     "step": 5,
+     "units": {
+      "hz": [
+       77.0
+      ]
+     },
+     "words": [
+      "color",
+      "frequency"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 6,
+     "step": 6,
+     "units": {
+      "hz": [
+       77.0
+      ]
+     },
+     "words": [
+      "color",
+      "frequency"
+     ]
+    }
+   ]
+  },
+  "row": {
+   "builds": 6,
+   "observations": [
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 1,
+     "step": 1,
+     "units": {
+      "mm": [
+       11.0
+      ]
+     },
+     "words": [
+      "color",
+      "spindl"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 2,
+     "step": 2,
+     "units": {
+      "mm": [
+       11.0
+      ]
+     },
+     "words": [
+      "color",
+      "spindl"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 3,
+     "step": 3,
+     "units": {
+      "mm": [
+       11.0
+      ]
+     },
+     "words": [
+      "color",
+      "spindl"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 4,
+     "step": 4,
+     "units": {
+      "hz": [
+       77.0
+      ]
+     },
+     "words": [
+      "color",
+      "frequency"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 5,
+     "step": 5,
+     "units": {
+      "hz": [
+       77.0
+      ]
+     },
+     "words": [
+      "color",
+      "frequency"
+     ]
+    },
+    {
+     "details": 1,
+     "is_current": true,
+     "rows_rev": 6,
+     "step": 6,
+     "units": {
+      "hz": [
+       77.0
+      ]
+     },
+     "words": [
+      "color",
+      "frequency"
+     ]
+    }
+   ]
+  }
+ }
+}

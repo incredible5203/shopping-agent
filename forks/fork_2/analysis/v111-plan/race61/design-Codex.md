@@ -1,0 +1,7 @@
+# Race 61 reassessment protocol
+
+Lock train v10 (v97), frozen v110 and the previous v111 disposable guard. Use the complete Suite 160 results for rates, the paired target rows for observed behavior and the targeted outside rows for examples only. Never infer the missing initial request from an analyst topic. Do not execute other miners. No paid calls.
+
+Before selection, measure how often question form, value disclosure, completion, product evidence and a matching visible basket disagree. Follow the actual request, question, reply, reference, evidence and final cart paths. Test dropped explicit requirements separately from hidden information and unrelated late instructions. Compare single-topic and list behavior on a shop accepting either style, a shop requiring one field and a shop allowing only one contact. Include reversed priorities and unknown keys. Check any change at both the question and bookkeeping boundaries. Missing evidence may direct inspection but must not authorize payment.
+
+Stress unfamiliar and mixed shops with nested or renamed fields, conflicting variants, typed units, bounds, references, polarity, seller updates and budget constraints. Measure losses as well as recoveries. Reject general coercion or ungrounded inference after any unsafe counterexample. Compare single changes and their interaction where feasible. Preserve the existing purchase safeguards, reserve and per-action gates. A planning trial is neither a live score nor a frozen version.
