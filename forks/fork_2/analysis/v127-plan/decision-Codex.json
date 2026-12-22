@@ -1,0 +1,541 @@
+{
+ "archive": "f2a1a6c770697660b5658def7d44e7076b705636c1af84bee5a3f005c908394e",
+ "baseline": {
+  "air": {
+   "correct": 286,
+   "edit": 90,
+   "n": 384,
+   "payment": 42
+  },
+  "challenge": {
+   "correct": 364,
+   "miss": 68,
+   "n": 432
+  },
+  "conditions": {
+   "correct": 384,
+   "edit": 68,
+   "n": 464,
+   "payment": 32
+  },
+  "cross": {
+   "correct": 288,
+   "edit": 96,
+   "n": 384,
+   "payment": 32
+  },
+  "direction": {
+   "correct": 536,
+   "edit": 142,
+   "n": 678
+  },
+  "edge": {
+   "correct": 256,
+   "n": 256
+  },
+  "entry": {
+   "correct": 192,
+   "n": 192
+  },
+  "extra": {
+   "correct": 300,
+   "miss": 84,
+   "n": 384
+  },
+  "fees": {
+   "cart": 16,
+   "correct": 496,
+   "n": 512,
+   "writes": 16
+  },
+  "freight": {
+   "cart": 16,
+   "correct": 16,
+   "n": 32,
+   "writes": 16
+  },
+  "joint": {
+   "correct": 220,
+   "edit": 84,
+   "miss": 80,
+   "n": 384
+  },
+  "more": {
+   "correct": 480,
+   "n": 480
+  },
+  "omission": {
+   "correct": 152,
+   "edit": 72,
+   "miss": 64,
+   "n": 288
+  },
+  "orders": {
+   "correct": 384,
+   "n": 384
+  },
+  "separate": {
+   "correct": 288,
+   "n": 288
+  },
+  "tariffs": {
+   "correct": 320,
+   "miss": 64,
+   "n": 384
+  },
+  "timing": {
+   "correct": 488,
+   "n": 488
+  },
+  "transfer": {
+   "correct": 96,
+   "n": 96
+  },
+  "validation": {
+   "correct": 224,
+   "miss": 16,
+   "n": 240
+  },
+  "wording": {
+   "correct": 108,
+   "n": 108
+  }
+ },
+ "commit": "ec41d3ca65c1b557f9ee0e7615413d473082cb0c",
+ "control": "cf4b967a86e0a22e7e877a298e25d8e65bc9fdd8a001ce0996cace83aff39246",
+ "files": {
+  "aliases-Codex.py": "f47f453588a309dc4113be6fee7ed4954759e8de059f9f70a5697492695e4430",
+  "aliases-Codex.tsv": "b1a3466bb0d41ce3ff7bc1f01ab589ca82b0e875eca7a3c3e806d8db733c649f",
+  "bindings-Codex.tsv.xz": "1687f603438ff018b7c81377e331f1fc9e13a9f5b2130b2bef477cfdfc34c513",
+  "challenge-Codex.py": "0b56ce4965938ba1aa65b6f258718404989958fc274a7076e672343a12c46830",
+  "contexts-Codex.py": "83c097017650e4e7aee11381f02e06396fbceaf86b2d9caaa717e521bcbd5e5d",
+  "cost-Codex.py": "d7fdd8a80728012acd0f0f34d9e5a654c1eee5d67e5842060642031465ceaa32",
+  "dependencies-Codex.tsv": "d66d0f6d08af85e0559617a52a1548468864e461c0d7c080d1f54c11e3be772f",
+  "effects-Codex.tsv": "122c9b2b4ec6e9751d137ce91b3b1bc42218c2acfa3e3547a55e8dcc2a7a7b72",
+  "evidence-Codex.py": "feff7d89ae1a8acdd1f772848ce237b0ddaf03b936fe96bf5070a8c799e1a88e",
+  "experiments-Codex.tsv": "5c9b658df602626668690d92ccfbc739c8088f19a7c72bbac570ab7be5f60c27",
+  "holdout-Codex.py": "fa0a4c10850c73bdf27a42ea6b941413f3348d00879dfb8b770478689d29f686",
+  "inspect-Codex.py": "884670bdca927ec475405d59bff0146f5c144f25e7ab7ab2b4452e261a4273f9",
+  "intent-Codex.py": "5767aeedde942ebabca44d3c9ad524c4def3cf664355605d60cac38d23be4f6c",
+  "isolated-Codex.py": "8b28333927c578808f71d7ba39b93d19baef77002565634a938b91981df62943",
+  "links-Codex.py": "59f9204e7cd1a76007d216543fcf0934f40aa2b77ad811a4a9df91b8f97cf34f",
+  "measure-Codex.py": "70f08366fed91f8dac812a3f0e079542048dbf7d2a33a7ff8c63658b9ca6760f",
+  "provenance-Codex.py": "bdb04ce70e7664cfd276882f6fe3225bc220c2b1e6fe952a11d1bdf152ad3736",
+  "quantity-Codex.py": "33db326c06644d0d67bdcfcc277b96633d45939dc1e47080e31a7d39d6dc7790",
+  "rates-Codex.py": "c414dd81691c8d5d9781fec55a10f16528bb5ce5ace0d49b83756af5b1c04901",
+  "relations-Codex.py": "da79edb0c10c2bc342fd1130f646209cb7127293c0aadd4b0ed197e65b589033",
+  "residuals-Codex.tsv": "86c3fe7bfb69284c231f889ebcbc47154c37f5c1648fb89c99ae2054a229363e",
+  "stock-Codex.py": "584615a1ff32e356769cb73c1c4b5f0b13a3e404627519b644a50dfa858e445e",
+  "trials-Codex.py": "fc9a6bd236045dafdc499fceca15ee2cc8f5e6a91d38901c5b3d4bb1a2570170",
+  "watch-Codex.py": "593d0044f02ec4603e0a8f3488f1b64fed5a48f3121a6e39bed4f41528245200"
+ },
+ "links": {
+  "added": [
+   [
+    "Request.read_items@2896",
+    "SIGN_STEP"
+   ],
+   [
+    "Request.read_items@2896",
+    "GROUND_NUMBERS"
+   ]
+  ],
+  "field_paths": 3360,
+  "previous_bindings": 20184,
+  "trial_bindings": 20186
+ },
+ "mapping": {
+  "intent/relations-clause": {
+   "affected": [
+    "Request.read_items"
+   ],
+   "bindings": {
+    "changed": 5,
+    "unchanged": 20179
+   },
+   "new": [
+    [
+     "Request.read_items@2896",
+     "SIGN_STEP"
+    ],
+    [
+     "Request.read_items@2896",
+     "GROUND_NUMBERS"
+    ]
+   ],
+   "program": {
+    "bytes": 899908,
+    "room": 91,
+    "sha256": "65fbb3e866bb07b42b8ccab77d0da6dfd8eb4c8696f81fe348b1a3c083b2203f"
+   }
+  },
+  "intent/relations-count": {
+   "affected": [
+    "Request.read_items"
+   ],
+   "bindings": {
+    "changed": 5,
+    "unchanged": 20179
+   },
+   "new": [
+    [
+     "Request.read_items@2896",
+     "GROUND_NUMBERS"
+    ]
+   ],
+   "program": {
+    "bytes": 899876,
+    "room": 123,
+    "sha256": "badc2c6cecaad3a9b7b402fa621478bb874e6d2d7662448ceeedf5f240660127"
+   }
+  },
+  "intent/relations-joined": {
+   "affected": [
+    "Request.read_items"
+   ],
+   "bindings": {
+    "changed": 7,
+    "unchanged": 20177
+   },
+   "new": [
+    [
+     "Request.read_items@2896",
+     "GROUND_NUMBERS"
+    ]
+   ],
+   "program": {
+    "bytes": 899888,
+    "room": 111,
+    "sha256": "ad055674c1b52add52581ffc3370bfe0317a7798c7b93b1b712bbbdc57b805ab"
+   }
+  },
+  "intent/relations-multi": {
+   "affected": [
+    "Request.read_items"
+   ],
+   "bindings": {
+    "changed": 7,
+    "unchanged": 20177
+   },
+   "new": [],
+   "program": {
+    "bytes": 899664,
+    "room": 335,
+    "sha256": "1a4536899881e98aaf6ccea1e21480df88ee0bcb787f441c705eaa32786c09d8"
+   }
+  },
+  "intent/relations-suffix": {
+   "affected": [
+    "Request.read_items"
+   ],
+   "bindings": {
+    "changed": 5,
+    "unchanged": 20179
+   },
+   "new": [
+    [
+     "Request.read_items@2896",
+     "GROUND_NUMBERS"
+    ]
+   ],
+   "program": {
+    "bytes": 899904,
+    "room": 95,
+    "sha256": "86e12cd7f4093166635e40bfda436de2de7422ce9d85ee0508b838094b3ed8f3"
+   }
+  },
+  "stock/relations-both": {
+   "affected": [
+    "CatalogRows._state",
+    "CatalogRows.absorb.<locals>.walk",
+    "Runtime.act",
+    "Runtime.act.<locals>.<genexpr>",
+    "Runtime.grows"
+   ],
+   "bindings": {
+    "changed": 22,
+    "unchanged": 20162
+   },
+   "new": [
+    [
+     "Runtime.grows@2191",
+     "sum"
+    ],
+    [
+     "Runtime.grows.<locals>.<genexpr>@2203",
+     ".0"
+    ],
+    [
+     "Runtime.grows.<locals>.<genexpr>@2203",
+     "t"
+    ],
+    [
+     "Runtime.grows.<locals>.<genexpr>@2203",
+     "FUNC"
+    ],
+    [
+     "Runtime.grows.<locals>.<genexpr>@2203",
+     "name"
+    ],
+    [
+     "Runtime.act@2207",
+     "x"
+    ]
+   ],
+   "program": {
+    "bytes": 899924,
+    "room": 75,
+    "sha256": "2e58cd5d8a6a6f1515079fd3a1b397f75b208c5dbd9a52a152530b8e3a2aee6f"
+   }
+  },
+  "stock/relations-stock": {
+   "affected": [
+    "CatalogRows._state",
+    "CatalogRows.absorb.<locals>.walk",
+    "Runtime.act",
+    "Runtime.act.<locals>.<genexpr>"
+   ],
+   "bindings": {
+    "changed": 20,
+    "unchanged": 20164
+   },
+   "new": [
+    [
+     "Runtime.act@2206",
+     "x"
+    ]
+   ],
+   "program": {
+    "bytes": 899856,
+    "room": 143,
+    "sha256": "34c231e5ce24d34455031e4dfdb72ff489c1740b5fafe6f1298fd010f671e993"
+   }
+  },
+  "stock/relations-unique": {
+   "affected": [
+    "Runtime.grows"
+   ],
+   "bindings": {
+    "changed": 2,
+    "unchanged": 20182
+   },
+   "new": [
+    [
+     "Runtime.grows@2191",
+     "sum"
+    ],
+    [
+     "Runtime.grows.<locals>.<genexpr>@2203",
+     ".0"
+    ],
+    [
+     "Runtime.grows.<locals>.<genexpr>@2203",
+     "t"
+    ],
+    [
+     "Runtime.grows.<locals>.<genexpr>@2203",
+     "FUNC"
+    ],
+    [
+     "Runtime.grows.<locals>.<genexpr>@2203",
+     "name"
+    ]
+   ],
+   "program": {
+    "bytes": 899720,
+    "room": 279,
+    "sha256": "5329843f9ba50105e312608b700f9e514e0e6a9aebcc449a34dcbde6879a81cb"
+   }
+  },
+  "units/relations-combined": {
+   "affected": [
+    "CartFit.need_stated",
+    "CartFit.need_stated.<locals>.v",
+    "Request.read_items"
+   ],
+   "bindings": {
+    "changed": 17,
+    "unchanged": 20167
+   },
+   "new": [
+    [
+     "CartFit.need_stated@11557",
+     "dual"
+    ]
+   ],
+   "program": {
+    "bytes": 899628,
+    "room": 371,
+    "sha256": "33c3fc2fb4ae042c0b3aca3c7e5c7c82ae4dfa2b0cff0cfc97fdb54375c1ffc4"
+   }
+  },
+  "units/relations-drop": {
+   "affected": [
+    "CartFit.need_stated",
+    "CartFit.need_stated.<locals>.v"
+   ],
+   "bindings": {
+    "changed": 2,
+    "removed": 15,
+    "unchanged": 20167
+   },
+   "new": [],
+   "program": {
+    "bytes": 898915,
+    "room": 1084,
+    "sha256": "1ea97c6cfee86bea03df3435f15131d7ef0b9f888623be9411bca584fd812d52"
+   }
+  },
+  "units/relations-parse": {
+   "affected": [
+    "Request.read_items"
+   ],
+   "bindings": {
+    "changed": 7,
+    "unchanged": 20177
+   },
+   "new": [],
+   "program": {
+    "bytes": 899623,
+    "room": 376,
+    "sha256": "16fedc10547317947c3ea8fa338bb7212b209ea5704cdd5426a91c10c0efa55b"
+   }
+  },
+  "units/relations-proof": {
+   "affected": [
+    "CartCheck.review_requirement",
+    "CartFit.need_stated",
+    "CartFit.need_stated.<locals>.v",
+    "Request.read_items"
+   ],
+   "bindings": {
+    "changed": 25,
+    "unchanged": 20159
+   },
+   "new": [
+    [
+     "CartFit.need_stated@11557",
+     "dual"
+    ],
+    [
+     "CartCheck.review_requirement@12152",
+     "_limits"
+    ],
+    [
+     "CartCheck.review_requirement@12152",
+     "bound"
+    ],
+    [
+     "CartCheck.review_requirement@12152",
+     "seen"
+    ]
+   ],
+   "program": {
+    "bytes": 899950,
+    "room": 49,
+    "sha256": "75735a3d8281106e09c4fb1f0d097aa8001793176c7dc9db7be910ffea5e7a2b"
+   }
+  },
+  "units/relations-scalar": {
+   "affected": [
+    "CartFit.need_stated",
+    "CartFit.need_stated.<locals>.v"
+   ],
+   "bindings": {
+    "changed": 10,
+    "unchanged": 20174
+   },
+   "new": [],
+   "program": {
+    "bytes": 899496,
+    "room": 503,
+    "sha256": "3f008027bcd4112cf7d11eacfb6d6c84be79d3852f553a9bacabc79a205cf011"
+   }
+  },
+  "units/relations-typed": {
+   "affected": [
+    "CartFit.need_stated",
+    "CartFit.need_stated.<locals>.v",
+    "Request.read_items"
+   ],
+   "bindings": {
+    "changed": 17,
+    "unchanged": 20167
+   },
+   "new": [],
+   "program": {
+    "bytes": 899467,
+    "room": 532,
+    "sha256": "25b20f137de39979e56006508c3c8c7c1c30a7d56d0ff17eff8d10875eebdbe6"
+   }
+  }
+ },
+ "previous": "3c974523fd826dba94fa3827741966b4ccd17ccd4820e8a550210302a1aa09c1",
+ "program": {
+  "bytes": 899908,
+  "room": 91,
+  "sha256": "65fbb3e866bb07b42b8ccab77d0da6dfd8eb4c8696f81fe348b1a3c083b2203f"
+ },
+ "reports": {
+  "intent/air": "c6d99aeaa653b3df1e9c751ff1eec0423d008214c22149b187745f25ccc9d28f",
+  "intent/aliases": "6c9869d7853991360ba771447d7cd77612fddd9c9509b7d025393a362f9186ca",
+  "intent/conditions": "5ace2b58f430c4483b2aea78a5b97b6b08e2db4fc1b48efeefc511bbb40d4b30",
+  "intent/cross": "41c7cecc704eac0b461c921d2eda64fb1bd00f095ea71bb32eec06c5aff0fa82",
+  "intent/direction": "678919b0dcc6bb189f651a6055fc9fb8a6c419fdcee3cb8fc5a8b8e0c234c52d",
+  "intent/edge": "01789dd8e0bb134da07a647103bdb179f8040d0945644ea04eda62f1096b9eec",
+  "intent/entry": "d9a400ada236b1a172d45555fe579f7488b2c61f5cd4044e8e8ff272eadff88d",
+  "intent/holdout": "10ffbc25ed123cd834d4cd7bdb31f26a4c69b3d3d28b6f07d244e19c36f5e976",
+  "intent/intent": "a5865e67d71a0ae7a415f024c114637982344a5b71c7ec826fd4feb590a9b15b",
+  "intent/isolated": "ee15c7134e4804fb5cd08ee03ba755bb3835b4de31ae473a31a29e5390fcd83e",
+  "intent/mixed-clause": "e089722e13c0e21dc0c094b5d4d6dc357ffedb3e5663ad590611128ddfce063d",
+  "intent/mixed-count": "e089722e13c0e21dc0c094b5d4d6dc357ffedb3e5663ad590611128ddfce063d",
+  "intent/mixed-joined": "e089722e13c0e21dc0c094b5d4d6dc357ffedb3e5663ad590611128ddfce063d",
+  "intent/mixed-suffix": "e089722e13c0e21dc0c094b5d4d6dc357ffedb3e5663ad590611128ddfce063d",
+  "intent/more": "819357e4f7f5fe34529c8f21ff52bfa1eefaaabb6cc35cefe1689d4e2184fd99",
+  "intent/orders": "c951cbb8802d32fd7b54dfd5744db908246d78caa242dcbec4ac05f59390faf3",
+  "intent/quantity": "15b781cdbe126d9366f58c62ea2b7b183d325134841c775415fbb64402cb5c3f",
+  "intent/relations-clause": "5ff12d3f1b4add650273b83b0051c9116a381bc1071f782bea5d4ff61ab46c53",
+  "intent/relations-count": "67f31d5c3d1dae861931db69f84f38c9d79d22d6eb459322e0d6cbbaf6dfab0f",
+  "intent/relations-joined": "85a4fe2bab25f32f5b7efbd515d21e71ba31add8f292c412009daebd8b04297b",
+  "intent/relations-multi": "b668b927694c0d93365fa56bce95fa4a87f4822bbdb2e222b4a6513cc004d219",
+  "intent/relations-suffix": "c87089d18876e723dd91f03b6f74ce6a6dcd45e045cb4794f19d86edef41c3d7",
+  "intent/tariffs": "7398a8839feb1ea3c25d6d0aa7377cc24f36a4a9acc857448dc37b77acc8acc8",
+  "intent/transfer": "2bb4f2583e6d4528a0a38e7872b39cca6187a705680a532f2c1f5ab3d5dfa735",
+  "intent/validation": "5387873c484959346fd87b9f4139c8d526d5573323b714750501686c46c717a9",
+  "stock/air": "fdd46bd9366e7f580378f4adc3c780aa76625c2be6ff9c423a03d6e890cfbd17",
+  "stock/challenge": "2b3afefe22694fdef504aaa3026dc3432a72680277913ba282b20fc6882067ea",
+  "stock/conditions": "9f20bd92d7af96fceb2f6f46940af151a10bd4aabaed1e9c9390906b78888dc4",
+  "stock/cross": "1cc053a7ed00ea84d1969dcf869673b48507706c2457c617db12ee5081702f85",
+  "stock/direction": "e74e1f9005308ed7a1356407572d0354ea8e29536f90b8f5423506a257839b22",
+  "stock/mixed-both": "e089722e13c0e21dc0c094b5d4d6dc357ffedb3e5663ad590611128ddfce063d",
+  "stock/relations-both": "6501cc174229b393a7ff9f7c571998f2e15af5eee03a5ca3ff7498bd7a900830",
+  "stock/relations-stock": "3bd043bf3ad4502bee0c5bf6d69a22e459ab63d8f1a76d2165209fadd3aca707",
+  "stock/relations-unique": "7f0e90b244376cba5adbf3b044886df81e2abd6fe245aa49be979caf386267cb",
+  "stock/scoped": "f46712f8e4bad0590db39b8bd0c1e09bd7824609f87c18b0de5d4df57a37b6f1",
+  "units/air": "801a079cb242ce7187f892ac06b49d6acbd40c961bf45b291571e088343eb755",
+  "units/conditions": "567cc562085da1ed87cb85312a7044ef3f743413a90814cbe822b380fa03ad0f",
+  "units/contexts": "c14bc29b18951e24ec767a4472dd1e6dc77a434e91c29299213727ddb5524245",
+  "units/cost": "76f1cd8e2070ec2fbb15b1348baa609721fa4f52ff7a4a51f0121a3ef31bc58e",
+  "units/cross": "06db995119f812a2462926025b98e0a223ec05a6a0946a9eb7dc67967c861edb",
+  "units/direction": "f849624e64ec581f34f067c02e5d530c1d255b4d607417c9ef14ac4123100073",
+  "units/inspect-air": "318ba1e5891c1435db45d8a13a7a67b5144a7dea0817a324ba2f0c84476c03cb",
+  "units/inspect-conditions": "ee9319fc33a8d302437fa18e72d9b4f6072eb0fd1eda6524ed682d3f05858a8c",
+  "units/measure": "7769c953b3262b6ce70df5ed8f7db52ff8864d06ba6d10605bb3c8d94cf1bdbc",
+  "units/mixed-base": "e089722e13c0e21dc0c094b5d4d6dc357ffedb3e5663ad590611128ddfce063d",
+  "units/mixed-combined": "e089722e13c0e21dc0c094b5d4d6dc357ffedb3e5663ad590611128ddfce063d",
+  "units/mixed-proof": "e089722e13c0e21dc0c094b5d4d6dc357ffedb3e5663ad590611128ddfce063d",
+  "units/money": "99b613b7a9a6065dd18cf10a3f2b987097f4dbaf293ef135cf7de848c803557a",
+  "units/provenance": "c8bb2619def038c8302ff3142d8a285c85aa22ba7d3442f1d58d1f530650df2b",
+  "units/rates": "e62b98ef94a41db601c101c2a4c8af9a0adc03002521933c818f89db6a9bfc0a",
+  "units/relations-combined": "64fa142db728d8f672b754761c6c63ebcc9046d626bc5f3890e096e0da83d281",
+  "units/relations-drop": "e9c812e5fc3dc2f99fb36f176b27b1ac6ac0f9d28ca150b1fdf4b3d57210215f",
+  "units/relations-parse": "07f75f79aa89ad3b1226a3230e99f6c118fbc5769360d4f6f2b07da69638ec54",
+  "units/relations-proof": "d98439df73e9c1eff5eb452c3c7f91d7048331fd95e35264e1bbba5da8b0ff1b",
+  "units/relations-scalar": "a9a9ad6fdd704f429787e1db35534ddd51902f297eadc53703cc1aa7c8975cf5",
+  "units/relations-typed": "191831c33bc6aecb749c2397534593e29ed83866a5014504385b8549cafc29fa",
+  "units/watch": "cdf7b06f09a0a7bb50111f72e4d39faba98c4444552a79e625d7b93e945b2e64"
+ },
+ "selected": "intent/clause",
+ "status": "isolated engineering trial only",
+ "submission": "hold"
+}

@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** The [frozen v126 review](analysis/v127-plan/review-Codex.md) follows seller facts, cart direction, buyer intent and settlement. The [v127 decision](update-plan-agent-v127-Codex-2026-12-22.md) separates verified improvements from unresolved compliance and behavior risks.
+
 **December 22, 2026.** [Train v126](freeze-agent-v126-Codex-2026-12-22.md) checks known product conflicts before increasing quantities. [Build](build-log-agent-v126-Codex.md) and [v125 rejection compared with train v10](similarity-agent-v125-train-v10-Codex-2026-12-22.md). Offline use only.
 
 **December 22, 2026.** The [frozen v125 review](analysis/v126-plan/review-Codex.md) follows the request through seller settlement and isolates cart increases from reductions. [Tested v126 plan](update-plan-agent-v126-Codex-2026-12-22.md) and [case evidence](analysis/v126-plan/README-Codex.md).
