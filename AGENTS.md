@@ -1335,6 +1335,14 @@ version and link it from the plan and the build review.
    not declare the review complete with unaccounted variables or promote a
    change with an unresolved safety dependency, lost valid outcome or
    unexplained regression. Reopen the review whenever the candidate changes.
+6. Reconcile the source inventory with the review records before approving
+   the plan and again on the final build. Match old and new definitions and
+   uses by scope and location, including renamed, moved and removed bindings
+   after compaction. Account for nested fields and computed keys. Check units,
+   valid ranges and revision boundaries where relevant, and distinguish missing,
+   unknown, empty, zero and false. Link each affected path to the test that
+   checks its intermediate values and effects. Resolve every unmatched entry.
+   Absence from a trace cannot establish that a variable is unused.
 
 ### Test for regressions before finalizing every update plan (user, December 17, 2026)
 
