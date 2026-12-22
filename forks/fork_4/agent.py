@@ -2003,6 +2003,13 @@ class Runtime:
          bad=(x in ('yes','true'))==(no or k in ('sale blocked','not orderable'))
          if bad or sale:flags.add(bad)
        if flags=={True}:return self.blocked('line uncertain')
+     if od and (getattr(self,'listed_items',False)or len(self.items)>1 and getattr(self,'source_lines',False)):
+      remain=set(self.cart_lines)
+      for t in self.items:
+       found=[i for i in remain if self.cart_lines[i]==t.qty and str(self.rows.get(i,{}).get('title','')).casefold()==t.name.casefold()]
+       if len(found)!=1:return self.blocked('incomplete list')
+       remain.remove(found[0])
+      if remain:return self.blocked('unexpected line')
      if od and getattr(self,'separate_pair',False):
       left=set(self.cart_lines)
       for n,t in self.numbered:
@@ -2671,8 +2678,9 @@ class Request:
      if len(set(names))==1 and all(i.qty==1 and i.musts==self.items[0].musts for i in self.items)and re.fullmatch(prefix+single+re.escape(names[0])+r'[.!]?',q):
       self.items=self.items[:1]
       return {i:1 for i in range(1,len(names)+1)}
-     units=[(single if i.qty==1 else str(i.qty)+' ')+re.escape(n) for n,i in zip(names,self.items)]
-     if getattr(self,'source_lines',False)or len(set(names))==len(names)and re.fullmatch(prefix+' and '.join(units)+r'[.!]?',q):
+     if len(set(names))==len(names)and re.fullmatch(prefix+' and '.join((single if i.qty==1 else str(i.qty)+' ')+(r'(?:separate )?'if j else '')+re.escape(n) for j,(n,i)in enumerate(zip(names,self.items)))+r'[.!]?',q)and (len(names)>2 or ' separate 'not in q):
+      self.listed_items=True
+     if getattr(self,'source_lines',False)or getattr(self,'listed_items',False):
       return {i:i for i in range(1,len(names)+1)}
     merged:list[Item]=[]
     became:dict[int,int]={}
