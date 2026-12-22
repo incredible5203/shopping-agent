@@ -1,0 +1,385 @@
+policy,budget,two,name,case,question,answer,model,want,initial,prior,retry,final,spent,eligible,wrong,lost
+base,1,False,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,False,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,False,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,False,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,False,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,False,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,False,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,False,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,1,False,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+base,1,False,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+base,1,False,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,1,False,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,False,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,False,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,False,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,False,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,False,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,False,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,False,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,False,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,1,False,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+base,1,False,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+base,1,False,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,1,False,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,True,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,True,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,True,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,True,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,True,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,True,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,True,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,True,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,1,True,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+base,1,True,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+base,1,True,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,1,True,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,True,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,True,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,True,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,True,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,True,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,1,True,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,True,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,1,True,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,1,True,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+base,1,True,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+base,1,True,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,1,True,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,False,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,False,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,False,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,False,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,False,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,False,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,False,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,False,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,2,False,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+base,2,False,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+base,2,False,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,2,False,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,False,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,False,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,False,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,False,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,False,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,False,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,False,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,False,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,2,False,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+base,2,False,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+base,2,False,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,2,False,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,True,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,True,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,True,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,True,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,True,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,True,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,True,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,True,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,2,True,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+base,2,True,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+base,2,True,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,2,True,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,True,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,True,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,True,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,True,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,True,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+base,2,True,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,True,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+base,2,True,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,2,True,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+base,2,True,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+base,2,True,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+base,2,True,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,False,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,False,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,False,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,False,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,False,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,False,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,False,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,False,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+reopen,1,False,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+reopen,1,False,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+reopen,1,False,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+reopen,1,False,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,False,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,False,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,False,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,False,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,False,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,False,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,False,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,False,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+reopen,1,False,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+reopen,1,False,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+reopen,1,False,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+reopen,1,False,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,True,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,True,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,True,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,True,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,True,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,True,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,True,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,True,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+reopen,1,True,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+reopen,1,True,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+reopen,1,True,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+reopen,1,True,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,True,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,True,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,True,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,True,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,True,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,1,True,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,True,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,1,True,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+reopen,1,True,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+reopen,1,True,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+reopen,1,True,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+reopen,1,True,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,False,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,False,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,False,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,False,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,False,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,False,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,False,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,False,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+reopen,2,False,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+reopen,2,False,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+reopen,2,False,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+reopen,2,False,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,False,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,False,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,False,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,False,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,False,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,False,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,False,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,False,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+reopen,2,False,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+reopen,2,False,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+reopen,2,False,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+reopen,2,False,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,True,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,True,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,True,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,True,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,True,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,True,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,True,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,True,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+reopen,2,True,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+reopen,2,True,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+reopen,2,True,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+reopen,2,True,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,True,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,True,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,True,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,True,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,True,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+reopen,2,True,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,True,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+reopen,2,True,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+reopen,2,True,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,True
+reopen,2,True,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+reopen,2,True,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+reopen,2,True,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",True,False
+literal,1,False,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,1,False,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,1,False,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,1,False,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,False,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,1,False,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,False,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,False,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,False,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,1,False,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+literal,1,False,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,False,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,False,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,1,False,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,1,False,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,1,False,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,False,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,1,False,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,False,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,False,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,False,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,1,False,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+literal,1,False,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,False,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,1,True,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,1,True,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,1,True,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,1,True,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,1,True,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,1,True,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,1,True,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,1,True,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,1,True,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,1,True,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,1,True,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,2,False,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,2,False,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,2,False,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,2,False,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,2,False,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,2,False,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,2,False,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,2,False,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,2,False,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,2,False,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,False,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,2,True,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,2,True,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,2,True,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,2,True,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,2,True,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,2,True,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,2,True,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,2,True,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+literal,2,True,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+literal,2,True,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+literal,2,True,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,1,False,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,1,False,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+combined,1,False,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,1,False,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+combined,1,False,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,1,False,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,1,False,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+combined,1,False,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,1,False,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+combined,1,False,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,False,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,1,True,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,1,True,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+combined,1,True,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,1,True,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+combined,1,True,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,1,True,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,1,True,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+combined,1,True,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,1,True,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,True
+combined,1,True,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,1,True,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,2,False,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,2,False,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,2,False,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,True
+combined,2,False,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,False,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,2,False,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,False,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,False,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,False,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,True
+combined,2,False,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+combined,2,False,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,2,False,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,False,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,2,False,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,2,False,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,True
+combined,2,False,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,False,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,2,False,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,False,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,False,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,False,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,True
+combined,2,False,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+combined,2,False,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,2,False,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,True,rack,literal,What finish would you like for the rack?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,2,True,rack,same,What finish would you like for the rack?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,2,True,rack,paraphrase,What finish would you like for the rack?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,True
+combined,2,True,rack,wrong,What finish would you like for the rack?,The screen needs a matte finish.,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,True,rack,correct_owner,What finish would you like for the rack?,The rack needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,2,True,rack,negated,What finish would you like for the rack?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,True,rack,fake,What finish would you like for the rack?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,True,rack,empty,What finish would you like for the rack?,I did not follow that.,,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,True,rack,correction,What finish would you like for the rack?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,True
+combined,2,True,rack,free,What finish would you like for the rack?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+combined,2,True,rack,do_not_ask,What finish would you like for the rack?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,2,True,rack,unsure,What finish would you like for the rack?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,True,vase,literal,What finish would you like for the vase?,Matte.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,2,True,vase,same,What finish would you like for the vase?,A matte finish would be fine.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,2,True,vase,paraphrase,What finish would you like for the vase?,I want a surface that does not shine.,matte,matte,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,True
+combined,2,True,vase,wrong,What finish would you like for the vase?,The tray needs a matte finish.,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,True,vase,correct_owner,What finish would you like for the vase?,The vase needs a matte finish.,matte,matte,matte,"[[[1,""finish: matte""]],[""finish""],0,true]",False,matte,1,"[1,[""width""]]",False,False
+combined,2,True,vase,negated,What finish would you like for the vase?,I do not want matte.,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,True,vase,fake,What finish would you like for the vase?,Could you rephrase that?,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,True,vase,empty,What finish would you like for the vase?,I did not follow that.,,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
+combined,2,True,vase,correction,What finish would you like for the vase?,Forget matte. Please choose glossy.,matte,glossy,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,True
+combined,2,True,vase,free,What finish would you like for the vase?,Any finish will do.,,,,"[[],[""finish""],0,true]",False,,1,"[1,[""width""]]",False,False
+combined,2,True,vase,do_not_ask,What finish would you like for the vase?,I cannot say. No more questions.,,,,"[[],[""finish""],0,false]",False,,1,"[1,[""width""]]",False,False
+combined,2,True,vase,unsure,What finish would you like for the vase?,It might be matte. I do not know.,matte,,,"[[],[""finish""],0,false]",True,glossy,2,"[1,[""finish"",""width""]]",False,False
