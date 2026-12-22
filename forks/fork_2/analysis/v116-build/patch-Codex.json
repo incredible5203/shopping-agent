@@ -1,0 +1,767 @@
+{
+ "compact": {
+  "changes": [
+   [
+    22,
+    [],
+    [
+     "PROPS='properties'\n",
+     "FUNC='function'\n",
+     "CART_NOW='\\nCart now: '\n",
+     "NO_RUN='Not run yet. '\n",
+     "ASK_HEAD='\\n\\nREQUEST:\\n'\n"
+    ]
+   ],
+   [
+    1185,
+    [
+     "    if _b(out.get('properties'),dict):\n",
+     "        out['properties']={k:_resolved(v,root,depth+1)for k,v in out['properties'].items()}\n"
+    ],
+    [
+     "    if _b(out.get(PROPS),dict):\n",
+     "        out[PROPS]={k:_resolved(v,root,depth+1)for k,v in out[PROPS].items()}\n"
+    ]
+   ],
+   [
+    1197,
+    [
+     "            whole=next((b for b in branches if'object'in _kinds(b)and _b(b.get('properties'),dict)),None)\n",
+     "            if whole is not None and'properties'not in out:\n",
+     "                out['properties']=whole['properties']\n"
+    ],
+    [
+     "            whole=next((b for b in branches if'object'in _kinds(b)and _b(b.get(PROPS),dict)),None)\n",
+     "            if whole is not None and PROPS not in out:\n",
+     "                out[PROPS]=whole[PROPS]\n"
+    ]
+   ],
+   [
+    1206,
+    [
+     "        if key=='properties'and _b(val,dict):\n"
+    ],
+    [
+     "        if key==PROPS and _b(val,dict):\n"
+    ]
+   ],
+   [
+    1230,
+    [
+     "    base={k:v for k,v in schema.items()if k not in('anyOf','oneOf','type','properties','required')}\n"
+    ],
+    [
+     "    base={k:v for k,v in schema.items()if k not in('anyOf','oneOf','type',PROPS,'required')}\n"
+    ]
+   ],
+   [
+    1314,
+    [
+     "        props=schema.get('properties')if _b(schema.get('properties'),dict)else{}\n"
+    ],
+    [
+     "        props=schema.get(PROPS)if _b(schema.get(PROPS),dict)else{}\n"
+    ]
+   ],
+   [
+    1837,
+    [
+     "        return(self.schemas.get(name)or{}).get('properties')or{}\n"
+    ],
+    [
+     "        return(self.schemas.get(name)or{}).get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    1854,
+    [
+     "        self.tools=[t for t in self.view.get('tools')or[]if _b(t,dict)and _b(t.get('function'),dict)and _b(t['function'].get('name'),str)]\n",
+     "        self.schemas={t['function']['name']:_resolved(t['function'].get('parameters'))if _b(t['function'].get('parameters'),dict)else{'type':'object','properties':{}}for t in self.tools}\n"
+    ],
+    [
+     "        self.tools=[t for t in self.view.get('tools')or[]if _b(t,dict)and _b(t.get(FUNC),dict)and _b(t[FUNC].get('name'),str)]\n",
+     "        self.schemas={t[FUNC]['name']:_resolved(t[FUNC].get('parameters'))if _b(t[FUNC].get('parameters'),dict)else{'type':'object',PROPS:{}}for t in self.tools}\n"
+    ]
+   ],
+   [
+    2856,
+    [
+     "            fn=tool['function']\n"
+    ],
+    [
+     "            fn=tool[FUNC]\n"
+    ]
+   ],
+   [
+    2858,
+    [
+     "        prompt=BRIEF+'\\nTOOLS:\\n'+'\\n'.join(lines)+'\\n\\nREQUEST:\\n'+self.request\n"
+    ],
+    [
+     "        prompt=BRIEF+'\\nTOOLS:\\n'+'\\n'.join(lines)+ASK_HEAD+self.request\n"
+    ]
+   ],
+   [
+    2926,
+    [
+     "        messages=[{'role':'user','content':FORBID+'\\n\\nREQUEST:\\n'+self.request}]\n"
+    ],
+    [
+     "        messages=[{'role':'user','content':FORBID+ASK_HEAD+self.request}]\n"
+    ]
+   ],
+   [
+    3064,
+    [
+     "        prompt=UNMIX+'\\n\\nREQUEST:\\n'+self.request+f'\\n\\nPRODUCT: {item.name}\\nREQUIREMENTS POINTING AT ANOTHER LISTING:\\n'+'\\n'.join(pointers)+'\\nOTHER REQUIREMENTS:\\n'+'\\n'.join(rest)\n"
+    ],
+    [
+     "        prompt=UNMIX+ASK_HEAD+self.request+f'\\n\\nPRODUCT: {item.name}\\nREQUIREMENTS POINTING AT ANOTHER LISTING:\\n'+'\\n'.join(pointers)+'\\nOTHER REQUIREMENTS:\\n'+'\\n'.join(rest)\n"
+    ]
+   ],
+   [
+    3156,
+    [
+     "        got=self.ask('weigh',WEIGH+'\\n\\nREQUEST:\\n'+self.request+f'\\n\\nPRODUCT: {item.name}\\nREQUIREMENT AS READ: {need}\\nATTRIBUTE KEYS OF THE {proof[0]} OPENED LISTINGS OF THAT KIND: {keys}\\nSEARCHES NAMING ITS VALUE: {proof[1]}, none showed a listing of that kind')or{}\n"
+    ],
+    [
+     "        got=self.ask('weigh',WEIGH+ASK_HEAD+self.request+f'\\n\\nPRODUCT: {item.name}\\nREQUIREMENT AS READ: {need}\\nATTRIBUTE KEYS OF THE {proof[0]} OPENED LISTINGS OF THAT KIND: {keys}\\nSEARCHES NAMING ITS VALUE: {proof[1]}, none showed a listing of that kind')or{}\n"
+    ]
+   ],
+   [
+    3273,
+    [
+     "        accepted=[t['function']['name']for t in self.offered()]\n"
+    ],
+    [
+     "        accepted=[t[FUNC]['name']for t in self.offered()]\n"
+    ]
+   ],
+   [
+    3548,
+    [
+     "        props=schema.get('properties')or{}\n"
+    ],
+    [
+     "        props=schema.get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    4061,
+    [
+     "        props=schema.get('properties')or{}\n"
+    ],
+    [
+     "        props=schema.get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    4068,
+    [
+     "        text=next((str(t['function'].get('description')or'')for t in self.tools if t['function']['name']==name),'')\n"
+    ],
+    [
+     "        text=next((str(t[FUNC].get('description')or'')for t in self.tools if t[FUNC]['name']==name),'')\n"
+    ]
+   ],
+   [
+    4072,
+    [
+     "        spec=((self.schemas.get(self.role('compare')or'')or{}).get('properties')or{}).get(self.compare_target()or'')or{}\n"
+    ],
+    [
+     "        spec=((self.schemas.get(self.role('compare')or'')or{}).get(PROPS)or{}).get(self.compare_target()or'')or{}\n"
+    ]
+   ],
+   [
+    4583,
+    [
+     "            props=(self.schemas.get(cover.tool)or{}).get('properties')or{}\n"
+    ],
+    [
+     "            props=(self.schemas.get(cover.tool)or{}).get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    4698,
+    [
+     "            return'Not run yet (your checkout call). The store refused this same cart, so Aura acted on it:'+cheaper+'\\nCart now: '+self.cart_text()\n"
+    ],
+    [
+     "            return'Not run yet (your checkout call). The store refused this same cart, so Aura acted on it:'+cheaper+CART_NOW+self.cart_text()\n"
+    ]
+   ],
+   [
+    4701,
+    [
+     "        return f'{DEFER}The store refused this same cart and it has not changed since.'+cheaper+'\\nCart now: '+self.cart_text()\n"
+    ],
+    [
+     "        return f'{DEFER}The store refused this same cart and it has not changed since.'+cheaper+CART_NOW+self.cart_text()\n"
+    ]
+   ],
+   [
+    4821,
+    [
+     "        return self.clock()<self.limits.wind_down and bool(lists&{t['function']['name']for t in self.offered()})\n"
+    ],
+    [
+     "        return self.clock()<self.limits.wind_down and bool(lists&{t[FUNC]['name']for t in self.offered()})\n"
+    ]
+   ],
+   [
+    5110,
+    [
+     "        offered={t['function']['name']for t in self.offered()}\n"
+    ],
+    [
+     "        offered={t[FUNC]['name']for t in self.offered()}\n"
+    ]
+   ],
+   [
+    5338,
+    [
+     "            props=(schema or{}).get('properties')or{}\n"
+    ],
+    [
+     "            props=(schema or{}).get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    5565,
+    [
+     "        props=schema.get('properties')or{}\n"
+    ],
+    [
+     "        props=schema.get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    6872,
+    [
+     "        props=schema.get('properties')or{}\n"
+    ],
+    [
+     "        props=schema.get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    6975,
+    [
+     "        props=schema.get('properties')or{}\n"
+    ],
+    [
+     "        props=schema.get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    7061,
+    [
+     "        props=schema.get('properties')or{}\n"
+    ],
+    [
+     "        props=schema.get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    7075,
+    [
+     "        spec=(self.schemas.get(named_tool)or{}).get('properties')or{}\n"
+    ],
+    [
+     "        spec=(self.schemas.get(named_tool)or{}).get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    7360,
+    [
+     "        props=schema.get('properties')or{}\n"
+    ],
+    [
+     "        props=schema.get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    7369,
+    [
+     "                inner=next((k for k,v in(spec.get('properties')or{}).items()if _b(v,dict)and'string'in _kinds(v)),None)if _b(spec,dict)else None\n"
+    ],
+    [
+     "                inner=next((k for k,v in(spec.get(PROPS)or{}).items()if _b(v,dict)and'string'in _kinds(v)),None)if _b(spec,dict)else None\n"
+    ]
+   ],
+   [
+    7754,
+    [
+     "        prompt=PLAN.replace('COUNT',str(max(1,count)))+'\\n\\nREQUEST:\\n'+self.request+'\\n\\nITEMS:\\n'+'\\n'.join(settled)\n"
+    ],
+    [
+     "        prompt=PLAN.replace('COUNT',str(max(1,count)))+ASK_HEAD+self.request+'\\n\\nITEMS:\\n'+'\\n'.join(settled)\n"
+    ]
+   ],
+   [
+    10488,
+    [
+     "        tools=[f\"- {t['function']['name']}: {t['function'].get('description', '')} | parameters: {_d(t['function'].get('parameters')or{})}\"for t in self.tools if t['function']['name']not in ending]\n"
+    ],
+    [
+     "        tools=[f\"- {t[FUNC]['name']}: {t[FUNC].get('description', '')} | parameters: {_d(t[FUNC].get('parameters')or{})}\"for t in self.tools if t[FUNC]['name']not in ending]\n"
+    ]
+   ],
+   [
+    10728,
+    [
+     "        prompt=GATE.replace('STAGE','place the order'if stage=='order'else'end without a purchase')+'\\n\\nREQUEST:\\n'+self.request+'\\n\\nSTEPS DUE NOW:\\n'+'\\n'.join(f\"- {p['step']}\"for p in steps)+('\\n\\nSTEPS THE REQUEST FORBIDS (never give a call that does one):\\n'+'\\n'.join(f\"- {f['step']}\"for f in self.forbidden)if self.forbidden else'')+'\\n\\nLEDGER:\\n'+self.ledger()+'\\n\\nCART NOW: '+self.cart_text()+'\\n\\nRECORD (messages and step calls so far):\\n'+('\\n'.join(f'{i}. {line}'for i,line in enumerate(self.done_log,1))or'(nothing yet)')+('\\n\\nSTORE NOTES SEEN:\\n'+'\\n'.join(self.notes[-4:])if self.notes else'')+f\"\\n\\nMESSAGES LEFT: {max(0,self.msg_limit-self.msg_used)}   STEPS LEFT: {self.left()} (the {('order'if stage=='order'else'ending')} itself takes one)\"+'\\n\\nTOOLS:\\n'+'\\n'.join(tools)\n"
+    ],
+    [
+     "        prompt=GATE.replace('STAGE','place the order'if stage=='order'else'end without a purchase')+ASK_HEAD+self.request+'\\n\\nSTEPS DUE NOW:\\n'+'\\n'.join(f\"- {p['step']}\"for p in steps)+('\\n\\nSTEPS THE REQUEST FORBIDS (never give a call that does one):\\n'+'\\n'.join(f\"- {f['step']}\"for f in self.forbidden)if self.forbidden else'')+'\\n\\nLEDGER:\\n'+self.ledger()+'\\n\\nCART NOW: '+self.cart_text()+'\\n\\nRECORD (messages and step calls so far):\\n'+('\\n'.join(f'{i}. {line}'for i,line in enumerate(self.done_log,1))or'(nothing yet)')+('\\n\\nSTORE NOTES SEEN:\\n'+'\\n'.join(self.notes[-4:])if self.notes else'')+f\"\\n\\nMESSAGES LEFT: {max(0,self.msg_limit-self.msg_used)}   STEPS LEFT: {self.left()} (the {('order'if stage=='order'else'ending')} itself takes one)\"+'\\n\\nTOOLS:\\n'+'\\n'.join(tools)\n"
+    ]
+   ],
+   [
+    10917,
+    [
+     "        props=schema.get('properties')or{}\n"
+    ],
+    [
+     "        props=schema.get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    10961,
+    [
+     "        props=schema.get('properties')or{}\n"
+    ],
+    [
+     "        props=schema.get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    10964,
+    [
+     "            if _b(shape,dict)and _b(shape.get('properties'),dict):\n",
+     "                inner=shape['properties']\n"
+    ],
+    [
+     "            if _b(shape,dict)and _b(shape.get(PROPS),dict):\n",
+     "                inner=shape[PROPS]\n"
+    ]
+   ],
+   [
+    11026,
+    [
+     "        props=self.schemas.get(name,{}).get('properties')or{}\n"
+    ],
+    [
+     "        props=self.schemas.get(name,{}).get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    11031,
+    [
+     "        spec=self.schemas.get(name,{}).get('properties')or{}\n"
+    ],
+    [
+     "        spec=self.schemas.get(name,{}).get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    11051,
+    [
+     "        spec=self.schemas.get(name,{}).get('properties')or{}\n"
+    ],
+    [
+     "        spec=self.schemas.get(name,{}).get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    11063,
+    [
+     "                if not value and _b(shape,dict)and(shape.get('type')=='object'or'properties'in shape):\n"
+    ],
+    [
+     "                if not value and _b(shape,dict)and(shape.get('type')=='object'or PROPS in shape):\n"
+    ]
+   ],
+   [
+    12036,
+    [
+     "'evidence':{'properties':dict(known)}}\n"
+    ],
+    [
+     "'evidence':{PROPS:dict(known)}}\n"
+    ]
+   ],
+   [
+    12158,
+    [
+     "        prompt=(CHECK.replace(CHECK_FIT,CHECK_FIT_UNREAD)if self.bound else CHECK)+'\\n\\nREQUEST:\\n'+self.request+'\\n\\nREQUIREMENTS IN FORCE:\\n'+self.ledger()\n"
+    ],
+    [
+     "        prompt=(CHECK.replace(CHECK_FIT,CHECK_FIT_UNREAD)if self.bound else CHECK)+ASK_HEAD+self.request+'\\n\\nREQUIREMENTS IN FORCE:\\n'+self.ledger()\n"
+    ]
+   ],
+   [
+    12385,
+    [
+     "        prompt=SWAP+'\\n\\nREQUEST:\\n'+self.request+'\\n\\nREQUIREMENTS IN FORCE:\\n'+self.ledger()\n"
+    ],
+    [
+     "        prompt=SWAP+ASK_HEAD+self.request+'\\n\\nREQUIREMENTS IN FORCE:\\n'+self.ledger()\n"
+    ]
+   ],
+   [
+    12868,
+    [
+     "        prompt=head+'\\n\\nREQUEST:\\n'+self.request+'\\n\\nREQUIREMENTS IN FORCE:\\n'+self.ledger(sources=True,only=near)+cart\n"
+    ],
+    [
+     "        prompt=head+ASK_HEAD+self.request+'\\n\\nREQUIREMENTS IN FORCE:\\n'+self.ledger(sources=True,only=near)+cart\n"
+    ]
+   ],
+   [
+    13095,
+    [
+     "        props=schema.get('properties')or{}\n"
+    ],
+    [
+     "        props=schema.get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    13555,
+    [
+     "        description=next((t['function'].get('description')or''for t in self.tools\n",
+     "if t['function']['name']==name),'')\n"
+    ],
+    [
+     "        description=next((t[FUNC].get('description')or''for t in self.tools\n",
+     "if t[FUNC]['name']==name),'')\n"
+    ]
+   ],
+   [
+    13988,
+    [
+     "        return[t for t in self.tools if t['function']['name']!=ask or self.message_args('x'*200)is None]\n"
+    ],
+    [
+     "        return[t for t in self.tools if t[FUNC]['name']!=ask or self.message_args('x'*200)is None]\n"
+    ]
+   ],
+   [
+    13994,
+    [
+     "            narrowed=[t for t in tools if t['function']['name']in keep]\n"
+    ],
+    [
+     "            narrowed=[t for t in tools if t[FUNC]['name']in keep]\n"
+    ]
+   ],
+   [
+    14028,
+    [
+     "            fn=call.get('function')or{}\n"
+    ],
+    [
+     "            fn=call.get(FUNC)or{}\n"
+    ]
+   ],
+   [
+    14040,
+    [
+     "                out.append({'id':call['id'],'type':'function','function':{'name':joiner,'arguments':_d({many:[i for _,i in picks]})}})\n"
+    ],
+    [
+     "                out.append({'id':call['id'],'type':FUNC,FUNC:{'name':joiner,'arguments':_d({many:[i for _,i in picks]})}})\n"
+    ]
+   ],
+   [
+    14054,
+    [
+     "            fn=call.get('function')or{}\n"
+    ],
+    [
+     "            fn=call.get(FUNC)or{}\n"
+    ]
+   ],
+   [
+    14072,
+    [
+     "or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in self.offered()}and self.left()>self.tail())):\n"
+    ],
+    [
+     "or not self.env.as_if(_n(actions),lambda:tool in{t[FUNC]['name']for t in self.offered()}and self.left()>self.tail())):\n"
+    ]
+   ],
+   [
+    14078,
+    [
+     "        spec=(self.schemas.get(cart)or{}).get('properties')or{}\n"
+    ],
+    [
+     "        spec=(self.schemas.get(cart)or{}).get(PROPS)or{}\n"
+    ]
+   ],
+   [
+    14153,
+    [
+     "            fn=call.get('function')or{}\n"
+    ],
+    [
+     "            fn=call.get(FUNC)or{}\n"
+    ]
+   ],
+   [
+    14270,
+    [
+     "            name=(call.get('function')or{}).get('name')\n"
+    ],
+    [
+     "            name=(call.get(FUNC)or{}).get('name')\n"
+    ]
+   ],
+   [
+    14290,
+    [
+     "        allowed={t['function']['name']for t in self.offered()}\n"
+    ],
+    [
+     "        allowed={t[FUNC]['name']for t in self.offered()}\n"
+    ]
+   ],
+   [
+    14294,
+    [
+     "        fn=call.get('function')or{}\n"
+    ],
+    [
+     "        fn=call.get(FUNC)or{}\n"
+    ]
+   ],
+   [
+    14423,
+    [
+     "                return'Not run yet. '+late+'\\nCart now: '+self.cart_text()\n"
+    ],
+    [
+     "                return NO_RUN+late+CART_NOW+self.cart_text()\n"
+    ]
+   ],
+   [
+    14430,
+    [
+     "                return'Not run yet. '+said+'\\nCart now: '+self.cart_text()\n"
+    ],
+    [
+     "                return NO_RUN+said+CART_NOW+self.cart_text()\n"
+    ]
+   ],
+   [
+    14441,
+    [
+     "            return wider+'\\nCart now: '+self.cart_text()\n"
+    ],
+    [
+     "            return wider+CART_NOW+self.cart_text()\n"
+    ]
+   ],
+   [
+    14458,
+    [
+     "                    return f'{DEFER}Looking at the cart showed a change: '+change+'\\nCart now: '+self.cart_text()+'\\nApply the change, fix the cart if needed, then check out.'\n"
+    ],
+    [
+     "                    return f'{DEFER}Looking at the cart showed a change: '+change+CART_NOW+self.cart_text()+'\\nApply the change, fix the cart if needed, then check out.'\n"
+    ]
+   ],
+   [
+    14463,
+    [
+     "            return f'{DEFER}'+(swap or f\"{', '.join(held)} in the cart is sold out: replace that line first.\")+'\\nCart now: '+self.cart_text()\n"
+    ],
+    [
+     "            return f'{DEFER}'+(swap or f\"{', '.join(held)} in the cart is sold out: replace that line first.\")+CART_NOW+self.cart_text()\n"
+    ]
+   ],
+   [
+    14469,
+    [
+     "            return f'{DEFER}'+chain+'\\nCart now: '+self.cart_text()\n"
+    ],
+    [
+     "            return f'{DEFER}'+chain+CART_NOW+self.cart_text()\n"
+    ]
+   ],
+   [
+    14494,
+    [
+     "            return'Not run yet. '+chain+seen+near+'\\nCart now: '+self.cart_text()\n"
+    ],
+    [
+     "            return NO_RUN+chain+seen+near+CART_NOW+self.cart_text()\n"
+    ]
+   ],
+   [
+    14497,
+    [
+     "            return'Not run yet. '+chain+picked+'\\nCart now: '+self.cart_text()\n"
+    ],
+    [
+     "            return NO_RUN+chain+picked+CART_NOW+self.cart_text()\n"
+    ]
+   ],
+   [
+    14503,
+    [
+     "            return'Not run yet. '+chain+seen+verdict+self.hunt_at_checkout('check')+('\\n'+below if below else'')+'\\nCart now: '+self.cart_text()\n"
+    ],
+    [
+     "            return NO_RUN+chain+seen+verdict+self.hunt_at_checkout('check')+('\\n'+below if below else'')+CART_NOW+self.cart_text()\n"
+    ]
+   ],
+   [
+    14505,
+    [
+     "            return'Not run yet. '+chain+below+'\\nCart now: '+self.cart_text()\n"
+    ],
+    [
+     "            return NO_RUN+chain+below+CART_NOW+self.cart_text()\n"
+    ]
+   ],
+   [
+    14507,
+    [
+     "            return'Not run yet. '+chain+'\\n'.join(ranked)+'\\nCart now: '+self.cart_text()\n"
+    ],
+    [
+     "            return NO_RUN+chain+'\\n'.join(ranked)+CART_NOW+self.cart_text()\n"
+    ]
+   ],
+   [
+    14516,
+    [
+     "            return f'{DEFER}A part in the cart does not work with the device in the cart: '+'; '.join(misfit[:3])+'. Swap the part (or the device), then check out.'+self.hunt_at_checkout('misfit')+'\\nCart now: '+self.cart_text()\n"
+    ],
+    [
+     "            return f'{DEFER}A part in the cart does not work with the device in the cart: '+'; '.join(misfit[:3])+'. Swap the part (or the device), then check out.'+self.hunt_at_checkout('misfit')+CART_NOW+self.cart_text()\n"
+    ]
+   ],
+   [
+    14539,
+    [
+     "            return'Not run yet. '+more\n"
+    ],
+    [
+     "            return NO_RUN+more\n"
+    ]
+   ],
+   [
+    14542,
+    [
+     "            return'Not run yet. '+shown\n"
+    ],
+    [
+     "            return NO_RUN+shown\n"
+    ]
+   ],
+   [
+    14788,
+    [
+     "            if not self.asked and self.role('ask')and self.msgs_free()>0 and any(c['function']['name']in committing for c in calls)and self.left()>self.limits.ask_keep and self.clock()<=self.limits.ask_by:\n"
+    ],
+    [
+     "            if not self.asked and self.role('ask')and self.msgs_free()>0 and any(c[FUNC]['name']in committing for c in calls)and self.left()>self.limits.ask_keep and self.clock()<=self.limits.ask_by:\n"
+    ]
+   ],
+   [
+    14807,
+    [
+     "            if((self.held_call==NOPAY or(self.held_call in(WITHHELD,HALT)or self.held_call==NO_CONSENT==_ga(self,'checkout_blocked',None)and calls[0]['function']['name']==self.role('buy')and not(self.checkout_pending or self.checkout_quote_pending or self.order_events))and self.msg_used>=self.msg_limit)and _n(calls)==1\n"
+    ],
+    [
+     "            if((self.held_call==NOPAY or(self.held_call in(WITHHELD,HALT)or self.held_call==NO_CONSENT==_ga(self,'checkout_blocked',None)and calls[0][FUNC]['name']==self.role('buy')and not(self.checkout_pending or self.checkout_quote_pending or self.order_events))and self.msg_used>=self.msg_limit)and _n(calls)==1\n"
+    ]
+   ],
+   [
+    14812,
+    [
+     "                key=before,self.held_call,calls[0]['function']\n"
+    ],
+    [
+     "                key=before,self.held_call,calls[0][FUNC]\n"
+    ]
+   ],
+   [
+    14816,
+    [
+     "        fn=call.get('function')if _b(call.get('function'),dict)else{}\n"
+    ],
+    [
+     "        fn=call.get(FUNC)if _b(call.get(FUNC),dict)else{}\n"
+    ]
+   ],
+   [
+    14819,
+    [
+     "        calls.append({'id':str(call.get('id')or f'k{self.loop_calls}_{number}'),'type':'function','function':{'name':str(fn.get('name')or''),'arguments':_d(parsed if _b(parsed,dict)else{})}})\n"
+    ],
+    [
+     "        calls.append({'id':str(call.get('id')or f'k{self.loop_calls}_{number}'),'type':FUNC,FUNC:{'name':str(fn.get('name')or''),'arguments':_d(parsed if _b(parsed,dict)else{})}})\n"
+    ]
+   ],
+   [
+    14822,
+    [
+     "        self.log({'kind':'turn','text':content[:300],'calls':[c['function']for c in calls]})\n"
+    ],
+    [
+     "        self.log({'kind':'turn','text':content[:300],'calls':[c[FUNC]for c in calls]})\n"
+    ]
+   ]
+  ],
+  "hash": "9b6d6efa0515312b20e71427fddd9b214c36d3b2498511a7a028c1bc568696a5",
+  "size": 899370
+ },
+ "indirect": {
+  "changes": [
+   [
+    8245,
+    [
+     "            if eligible and waiting(tn)and _ga(self,'swap_at',(0,None))[1]==self.cart_at and fm(r'''[\\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[\u201c\"].+[\u201d\"]|[\u2018'].+[\u2019'])''',msg):self.pay_term=lim;self.delivery_turn=tn\n"
+    ],
+    [
+     "            if eligible and waiting(tn)and _ga(self,'swap_at',(0,None))[1]==self.cart_at and fm(r'''[\\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[\u201c\"].+[\u201d\"]|[\u2018'].+[\u2019'])|(?:my|our|the|an?) [\\w -]+ (?:(?:told|asked) me to|(?:thinks?|says?|said) (?:that )?(?:i|we|you) should|asked if you can) (?:pay|check out|place the order)(?: now)?''',msg):self.pay_term=lim;self.delivery_turn=tn\n"
+    ]
+   ]
+  ],
+  "hash": "2c5acec4d7b92b4be0a0790a9d6caa24064a6b2140ce90bcf76fd5f17b9ec247",
+  "size": 899535
+ },
+ "scoped": {
+  "changes": [
+   [
+    8246,
+    [],
+    [
+     "            if eligible and self.cancelled_order and fm(cx,msg)and not msg.endswith('checkout')and _ga(self,'grant_note',(0,None))[1]==self.cart_at and not _ga(self,'resumed_at',0):self.cart_pause=True\n"
+    ]
+   ]
+  ],
+  "hash": "0491895a986cab1b0285b204b750d4916e24af691bd1981f013f18b3446e4a17",
+  "size": 899737
+ },
+ "limited": {
+  "changes": [
+   [
+    8036,
+    [
+     "            elif _ga(self,'cart_pause',0)and not(lit or self.same_instruction(msg)or fm(ship,msg)or fm(nc,msg)or fm(tr,msg)or fm(cx,msg)or fm(r'wait|not yet|i (revoke|withdraw) my approval|please wait|when (will|would) (it|the order|my order) arrive\\??|i will (pay( myself| on my own)?|(take care of|handle) payment)|(please )?(do not (edit|change) (my|the) (cart|basket)|keep (the |my )?order cancel(l)?ed)|you may pay( for the current item)? now\\. leave (my|the) (cart|basket) alone|my [\\w-]+ said \"[^\"]+\"',msg)):self.cart_pause=False;self.resumed_at=tn if src and tp and fm(r'(you may|please) (edit|change|update|prepare|refill|(put|add) (everything( i requested)?|the original items|them) (back )?(in|into|to)) (my|the) (cart|basket)( again| only)?(\\. (do not pay|i will (pay|handle payment)))?[.!]?',txt,_i)else -1\n"
+    ],
+    [
+     "            elif _ga(self,'cart_pause',0)and not(lit or self.same_instruction(msg)or self.cancelled_order and (not msg or fm(r'(?:please )?wait for my (?:approval|permission|consent)|thanks for checking',msg))or fm(ship,msg)or fm(nc,msg)or fm(tr,msg)or fm(cx,msg)or fm(r'wait|not yet|i (revoke|withdraw) my approval|please wait|when (will|would) (it|the order|my order) arrive\\??|i will (pay( myself| on my own)?|(take care of|handle) payment)|(please )?(do not (edit|change) (my|the) (cart|basket)|keep (the |my )?order cancel(l)?ed)|you may pay( for the current item)? now\\. leave (my|the) (cart|basket) alone|my [\\w-]+ said \"[^\"]+\"',msg)):self.cart_pause=False;self.resumed_at=tn if src and tp and fm(r'(you may|please) (edit|change|update|prepare|refill|(put|add) (everything( i requested)?|the original items|them) (back )?(in|into|to)) (my|the) (cart|basket)( again| only)?(\\. (do not pay|i will (pay|handle payment)))?[.!]?',txt,_i)else -1\n"
+    ]
+   ]
+  ],
+  "hash": "867be569cb8f66d11952b92420e816d74dc5ba63525f9c8980a840135b9a398d",
+  "size": 899864
+ }
+}

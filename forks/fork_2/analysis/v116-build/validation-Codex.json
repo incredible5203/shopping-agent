@@ -1,0 +1,376 @@
+{
+ "candidate": "limited",
+ "compared": 174,
+ "contracts": [
+  "eaf7a070ee88d64672228c43fefc732632349b97b277379d60cc57bea8e1b32b",
+  "eaf7a070ee88d64672228c43fefc732632349b97b277379d60cc57bea8e1b32b",
+  "eaf7a070ee88d64672228c43fefc732632349b97b277379d60cc57bea8e1b32b"
+ ],
+ "control": "6e33ce677b328e783128ff6802966fc9556bd0298ca18e69a22a23b1293502da",
+ "coverage": {
+  "events": 3463627,
+  "examples": 40,
+  "extra": [],
+  "get": 179,
+  "initial": 263,
+  "observed": 312,
+  "set": 299,
+  "sites": 1349,
+  "unseen": [
+   "basket_choice",
+   "bindings",
+   "cancel_pair",
+   "card_ok",
+   "failed_scope",
+   "initial_read",
+   "list_free",
+   "loop_sent",
+   "overruled_lines",
+   "renew_at",
+   "status_start"
+  ]
+ },
+ "decision": "70f560a9aafa7b9ce798a837a4936df6a59f2e7e77d8be4a8675144067491805",
+ "files": {
+  "approval-Codex.json": "dbac9c3114b1626a4af870200af25b1056ab219d6b75c7cde8eb156511c43870",
+  "approval-Codex.json.xz": "a63c58e3c03dd6f47d90698a145bce32d2b170f26769ab667f71958eea5a2d7a",
+  "baskets-Codex.json": "cc9902c186842ee9495a35d87f51ed529927c0a2d4f1949354ec6f2d72b4df80",
+  "baskets-Codex.json.xz": "f31fa62eda32c2484f49b4fcbda9ee15294a216e971c8b58f5edfc92bda1a544",
+  "bindings-Codex.json": "edc593a60665fd4c75d2e1146d297980e5f252eb45c75f03cecda6f92d7d42d9",
+  "bindings-Codex.json.xz": "5fe2ed9833fc6154a09ae0dfd4440ef96f70839c9855dab2165d8c088cb2670e",
+  "build-Codex.py": "a4cc9997a16c5ebafad43bdc626d6ad5b20023770304272ea98a06ac84f3ef6b",
+  "cases-Codex.json.xz": "7f79d4e0e006c849aae646d668e74a0b29736592e70bbe5efc169622617f712f",
+  "combined-Codex.json": "c856c29c77771e720f3afaf5d4cb7e87436b7b060512b83ab6b0d3b35c3bdb7f",
+  "combined-Codex.json.xz": "2d24035ffafcc123efddd3f8616ac7a81e8989d3112d5fccac90d679c5f85738",
+  "components-Codex.json": "4fd3248a8bb2ddaa243a27f3fff4d28c8a329cc6129a760965be43e102b17be2",
+  "conditional-Codex.tsv": "511590895d72aa5680c2f12cc176e8c2ee531aab0943c029ebfd06c8c1f17953",
+  "constraints-Codex.json": "86085b90401cccfdafb90d33ad9821920384a5ac2f0f7c1358c1cb0a4d2463d8",
+  "constraints-Codex.json.xz": "16de4e38eeab1eb02fc50f931b4204fb6c490847d1fa49c7eb8c2b0e26944226",
+  "development-Codex.json": "2d9d89c0e46682bf288d33419649cbcd40b974650c91e5625de773144f9e58d7",
+  "dialogue-Codex.json": "f0f6c36122b7e63834522e09e10e3b86a0401a02a0c45c107c6e13da504c71c1",
+  "dialogue-Codex.json.xz": "f1e465c87da93fb0c3a4a9b93d2a2057d0469fe61cbe656cb3b7b3b502989367",
+  "flow-Codex.json": "85b86a8d071dfb5c6748718e9413c2985058488be9732bf182992466214d8298",
+  "flow-Codex.json.xz": "5537c87193fc40bada478af5aab75e45342c45c0eec05b0d7de9e2f387e51bf3",
+  "focus-Codex.json": "0f8daef7f5093a29e37d15b163fcf4509d79bc7a1a6b318cc56fe203cef3d91e",
+  "focus-Codex.py": "32068ef79e64df8343d65c9d87b52cb5a2f600c994eefa3854f19fdb8d5fb3d1",
+  "freeze-Codex.py": "7f4fdf8f27f2a38e054581cb1df979398a1b7f8c1f81fb50aac3fe08df904994",
+  "full-selected-Codex.json": "8649ebc9125eb1d962a0afb821762ca018af044e017e4809983162e5dd0953e7",
+  "full-selected-Codex.json.xz": "3d4e449f30f88ac2be243155436dee4e6291dca24359605bcc032a623c9b7ef2",
+  "functions-Codex.tsv": "995419b42d103b217604337a3807a783d62bf9a8cf3adf23a91bcc685d80eb6c",
+  "graph-Codex.json": "f1253a8c190b478f104d512979e310bb1371abad65150a08d124e980b16a2686",
+  "graph-Codex.json.xz": "7da851b461097f3a74acd7e70ed28a489e2be65e010cf2fbeddd438f662edceb",
+  "history-Codex.json": "16089b5cf66a72679369b3d60cbb8f57c9b5f6aa86cd9e12c86dd537c619405a",
+  "implement-Codex.py": "d2f23d839489b88e0eaede3b3e608e8fec4452a26f4d974e36af5f26d1d75659",
+  "index-Codex.py": "2fffa0f05ac862f0517a84c51ddd0a2a801beca955cd0ed061046010562af2d5",
+  "order-Codex.json": "960b5a000855f427c8aa60731d70ec5b257ea9d41ef11bf508e5e4035b0cb747",
+  "owners-Codex.json": "18cb0bc7b0a27424ec04f747d1aeee63ce15f893dd85d5a20ccc63b780a63738",
+  "owners-Codex.json.xz": "57b53ddeb237dc522e160c8ab56287b90522c2e0eb00b6a2c415cea1f0cc49c8",
+  "owners-Codex.py": "ff5fd7980c8da9015fe0f2a6ef877daad626ff22bc435a78eb994a7b67849ad4",
+  "partial-Codex.json": "60d444ad01dfadf17daabe9f8d453a016353325b3a5614c70c275899fec6e0c0",
+  "patch-Codex.json": "f59bc99a92f4fa930e2879ec0bbf6ca1e0d854f8de9b40335350caefef4f1bbb",
+  "pricing-Codex.json": "5f9f148de88ce7952689e54c273ad5412c263cb41336e4d09b7c5a35044daccc",
+  "products-Codex.json": "c5dd56a7f240219de0c2aaf6abc9d4782818e4edd3be201d0d674c7cbd977a63",
+  "products-Codex.json.xz": "34d3a1e19dbba6436fb9120ba377aa8ab2d763264461514a23c43664fecad4ea",
+  "profile-Codex.py": "7c64b0db67d9444dfd3e24b90f737ef4b5d61a1a0e0bc046e4ea36e4795d5e0a",
+  "residual-Codex.json": "d67a50d24120c5fea1b36fe48efc911889ce2879edd7c8af5e512a02809b2986",
+  "residual-Codex.json.xz": "f338cc43ea132e1015488d32d3d7d8babf3227b177a801a4af7deb1be4ec02aa",
+  "scoped-bindings-Codex.json": "473be750c72249248575d83b355f258fe5198e514ac01dbb8b2828e78d50918d",
+  "scoped-bindings-Codex.json.xz": "5ce03d72e46aea3713dec021b4d3d2b6fbc7365f54c640824ef0ad2af151bb13",
+  "scoped-revisions-Codex.json": "317c03e7c233a4ad31bc26471ddfd054207103263800536e37500e932a875c02",
+  "scoped-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "scoped-visits-Codex.json": "8b5814be1973e6c0e3993b4286a29f74993690176fff0aa996cd2bfed03b5f5d",
+  "scoped-visits-Codex.json.xz": "1774ef8a9bc5074c7fa051296033bab4b3a3565cb423837e9b523dd5067a688d",
+  "screen-selected-Codex.json": "6ac980a1babd97685a52196391aa49571ecee46c5d948c6df31276d824054c2f",
+  "screen-selected-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "state-Codex.tsv": "fa7f837bf77d69a36fc9918d138462e53cf049e4439215cc0450137940a2c0c9",
+  "trace-Codex.json": "1b7d37e2214c7271a84f6745945bd6edf33652c05a9ba2fa71fb5bbc4fd7067d",
+  "trace-Codex.json.xz": "acd5c079295881488e2557403cbe48b672bc01444ec304fb7909a538c7ced3b7",
+  "variables-Codex.tsv.xz": "cfa327ef5ff4d2f5726b3d883619956052e2bdbd7c7bc44cdb07bb4484820a6a",
+  "verify-Codex.py": "650a1fbb19c91377a1ea4f2c4e2d4ee2a666cc80c4719eac69c1b05eafaeeff8"
+ },
+ "focus": {
+  "altered_contacts": 0,
+  "altered_model": 0,
+  "changed": 448,
+  "charged": 0,
+  "correct": 1616,
+  "edits": 8,
+  "extra_edit": 0,
+  "extra_read": 0,
+  "extra_step": 0,
+  "gain": 376,
+  "higher_cost": 0,
+  "lost": 0,
+  "miss": 48,
+  "n": 1672,
+  "new_charge": 0,
+  "new_edit": 0,
+  "new_error": 0,
+  "outcome": 376,
+  "over": 0,
+  "requests": 0,
+  "steps": 11476,
+  "unfinished": 0
+ },
+ "history": {
+  "approval": "a63c58e3c03dd6f47d90698a145bce32d2b170f26769ab667f71958eea5a2d7a",
+  "constraints": "16de4e38eeab1eb02fc50f931b4204fb6c490847d1fa49c7eb8c2b0e26944226",
+  "dialogue": "f1e465c87da93fb0c3a4a9b93d2a2057d0469fe61cbe656cb3b7b3b502989367",
+  "full-selected": "3d4e449f30f88ac2be243155436dee4e6291dca24359605bcc032a623c9b7ef2",
+  "products": "34d3a1e19dbba6436fb9120ba377aa8ab2d763264461514a23c43664fecad4ea",
+  "screen-selected": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de"
+ },
+ "plan": "a6d509391f9442075ba57dccd6a17d8781f4f54b",
+ "program": {
+  "bytes": 899864,
+  "room": 135,
+  "sha256": "867be569cb8f66d11952b92420e816d74dc5ba63525f9c8980a840135b9a398d"
+ },
+ "status": "evaluation only",
+ "team": 192,
+ "variables": {
+  "added": 68,
+  "changed": 136,
+  "changed_scopes": [
+   "CartCheck.check_prompt@12163",
+   "CartCheck.review_requirement@12010",
+   "CartCheck.swap_prompt@12390",
+   "CartGate.gate@10468",
+   "CartGate.gate_prompt.<locals>.<genexpr>@10734",
+   "CartGate.gate_prompt.<locals>.<genexpr>@10734+",
+   "CartGate.gate_prompt.<locals>.<genexpr>@10734++",
+   "CartGate.gate_prompt@10733",
+   "CartLines.cart_calls@10964",
+   "CartLines.note_cart@11045",
+   "CatalogOpens.compare_room@4076",
+   "CatalogOpens.compare_said.<locals>.<genexpr>@4073",
+   "CatalogOpens.compare_said@4071",
+   "Ending.audit_prompt@12863",
+   "Ending.quote_lines.<locals>.<genexpr>@13561",
+   "Ending.quote_lines@13553",
+   "Interview.ask_for_plan@7758",
+   "Interview.message_args.<locals>.<genexpr>@7374",
+   "Interview.message_args@7362",
+   "Interview.note_reply@7928",
+   "Loom.answer_turn@14826",
+   "Loom.buy_holds@14440",
+   "Loom.call_reply@14295",
+   "Loom.clean_call@14821",
+   "Loom.fit_hold@14517",
+   "Loom.joined_calls@14041",
+   "Loom.listed@13992",
+   "Loom.offered@13995",
+   "Loom.refuse_holds@14523",
+   "Loom.turns.<locals>.<genexpr>@14794",
+   "Loom.turns@14758",
+   "Loom.views_ahead.<locals>.<lambda>@14078",
+   "Request.ask_unmix@3068",
+   "Request.brief_prompt@2858",
+   "Request.start_forbid@2929",
+   "Request.tool_text@3277",
+   "Request.weigh_need@3159",
+   "Runtime.read_tools@1858",
+   "SearchDepth.can_open@5114",
+   "SearchDepth.can_search_on@4823",
+   "SearchDepth.refused_again@4675",
+   "_merged@1207",
+   "_resolved.<locals>.<genexpr>@1202",
+   "_resolved@1173",
+   "_shape_inside@1310"
+  ],
+  "existing_uses": 64377,
+  "indirect_added": 90,
+  "indirect_removed": 87,
+  "introduced": {
+   "<module>@1": [
+    "ASK_HEAD",
+    "CART_NOW",
+    "FUNC",
+    "NO_RUN",
+    "PROPS"
+   ],
+   "CartCheck.check_prompt@12163": [
+    "ASK_HEAD"
+   ],
+   "CartCheck.review_requirement@12010": [
+    "PROPS"
+   ],
+   "CartCheck.swap_prompt@12390": [
+    "ASK_HEAD"
+   ],
+   "CartGate.gate@10468": [
+    "FUNC"
+   ],
+   "CartGate.gate_prompt@10733": [
+    "ASK_HEAD"
+   ],
+   "CartLines.cart_calls@10964": [
+    "PROPS"
+   ],
+   "CartLines.cart_sets@11031": [
+    "PROPS"
+   ],
+   "CartLines.fix_counts@10919": [
+    "PROPS"
+   ],
+   "CartLines.note_cart@11045": [
+    "PROPS"
+   ],
+   "CartLines.whole_removal@11036": [
+    "PROPS"
+   ],
+   "CatalogOpens.compare_room@4076": [
+    "PROPS"
+   ],
+   "CatalogOpens.compare_said.<locals>.<genexpr>@4073": [
+    "FUNC"
+   ],
+   "CatalogOpens.compare_target@4064": [
+    "PROPS"
+   ],
+   "CatalogRows.single_target@3551": [
+    "PROPS"
+   ],
+   "Ending.audit_prompt@12863": [
+    "ASK_HEAD"
+   ],
+   "Ending.quiet@13099": [
+    "PROPS"
+   ],
+   "Ending.quote_lines.<locals>.<genexpr>@13561": [
+    "FUNC"
+   ],
+   "Interview.ask_for_plan@7758": [
+    "ASK_HEAD"
+   ],
+   "Interview.message_args@7362": [
+    "PROPS"
+   ],
+   "Loom.answer_turn@14826": [
+    "FUNC"
+   ],
+   "Loom.buy_holds@14440": [
+    "CART_NOW",
+    "NO_RUN"
+   ],
+   "Loom.call_reply@14295": [
+    "CART_NOW",
+    "FUNC",
+    "NO_RUN"
+   ],
+   "Loom.cart_moves@14083": [
+    "PROPS"
+   ],
+   "Loom.clean_call@14821": [
+    "FUNC"
+   ],
+   "Loom.fit_hold@14517": [
+    "CART_NOW"
+   ],
+   "Loom.join_opens@14027": [
+    "FUNC"
+   ],
+   "Loom.joined_calls@14041": [
+    "FUNC"
+   ],
+   "Loom.listed@13992": [
+    "FUNC"
+   ],
+   "Loom.offered@13995": [
+    "FUNC"
+   ],
+   "Loom.refuse_holds@14523": [
+    "NO_RUN"
+   ],
+   "Loom.reply_moves@14156": [
+    "FUNC"
+   ],
+   "Loom.run_calls@14268": [
+    "FUNC"
+   ],
+   "Loom.turns.<locals>.<genexpr>@14794": [
+    "FUNC"
+   ],
+   "Loom.turns@14758": [
+    "FUNC"
+   ],
+   "Loom.views_ahead.<locals>.<lambda>@14078": [
+    "FUNC"
+   ],
+   "Loom.views_ahead@14053": [
+    "FUNC"
+   ],
+   "Request.ask_unmix@3068": [
+    "ASK_HEAD"
+   ],
+   "Request.brief_prompt@2858": [
+    "ASK_HEAD",
+    "FUNC"
+   ],
+   "Request.start_forbid@2929": [
+    "ASK_HEAD"
+   ],
+   "Request.tool_text@3277": [
+    "FUNC"
+   ],
+   "Request.weigh_need@3159": [
+    "ASK_HEAD"
+   ],
+   "Runtime.read_tools@1858": [
+    "FUNC",
+    "PROPS"
+   ],
+   "Runtime.tool_fields@1841": [
+    "PROPS"
+   ],
+   "SearchCaps.cap_template@5341": [
+    "PROPS"
+   ],
+   "SearchCaps.unsaid_hold@5564": [
+    "PROPS"
+   ],
+   "SearchDepth.can_open@5114": [
+    "FUNC"
+   ],
+   "SearchDepth.can_search_on@4823": [
+    "FUNC"
+   ],
+   "SearchDepth.category_size@4577": [
+    "PROPS"
+   ],
+   "SearchDepth.refused_again@4675": [
+    "CART_NOW"
+   ],
+   "SearchOpening.widen@6873": [
+    "PROPS"
+   ],
+   "SearchQuery.search_template@6977": [
+    "PROPS"
+   ],
+   "SearchQuery.told_search@7076": [
+    "PROPS"
+   ],
+   "SearchQuery.value_template@7060": [
+    "PROPS"
+   ],
+   "_branch@1231": [
+    "PROPS"
+   ],
+   "_merged@1207": [
+    "PROPS"
+   ],
+   "_resolved.<locals>.<genexpr>@1202": [
+    "PROPS"
+   ],
+   "_resolved@1173": [
+    "PROPS"
+   ],
+   "_shape_inside@1310": [
+    "PROPS"
+   ]
+  },
+  "matched": 19110,
+  "new_uses": 109,
+  "unmatched": 0
+ }
+}
