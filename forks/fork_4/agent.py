@@ -6739,7 +6739,7 @@ class SearchQuery:
     alone=lambda a:not any(k not in named and k not in turns and not isinstance((props.get(k) or{}).get('enum'),list) and v not in(None,'')for k,v in a.items())
     told=self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}
     proven=[a for a in self.searched if alone(a)]if named else list(self.searched)
-    if named and not proven and told.get('field') in props:
+    if named and not proven and isinstance(told.get('field'),str) and told['field'] in props:
       return None
     for args in reversed(proven or self.searched):
       fields=[k for k in named or texts if isinstance(args.get(k),str) and re.search('[a-z]',args[k],re.I)]
@@ -8057,10 +8057,7 @@ class Chains:
       out+=[low.replace(written,form)for form in dict.fromkeys(forms)]
     return[query for query in dict.fromkeys(out)if query!=low]
   def other_forms(self,texts,written,amount):
-    forms:Texts=[]
-    for text in texts:
-      forms+=[other for other,got in _amount_texts(text)if other!=written and _same_amount(amount,got) and(got[1]==amount[1] or _prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False)]
-    return forms
+    return[other for text in texts for other,got in _amount_texts(text)if other!=written and _same_amount(amount,got) and(got[1]==amount[1] or _prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False)]
   def link_drops(self,words:str,keep:str)->Texts:
     tokens=self.amount_tokens(words)
     rows=[_text_words(_dump(row))for row in self.rows.values()]
