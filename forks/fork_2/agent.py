@@ -20,6 +20,8 @@ from src.agent.proxy_client import ProxyClient
 _b=isinstance
 _ga=getattr
 _n=len
+UNSENT='Not run (no step used): '
+DEFER='Not run yet (no step used). '
 LIGHT='anthropic/claude-haiku-5.5'
 HEAVY='anthropic/claude-sonnet-5.5'
 SPARE='openai/gpt-6-luna'
@@ -2795,7 +2797,7 @@ messages=count,reply=reply,conditional=bool(_s(CONDITIONAL_STEP,text,_i)))
     def read_items(self,brief:_D)->dict[int,int]:
         self.items_of_brief(brief)
         if _n(self.items)==1 and not(m:=self.items[0]).musts and m.name and not(brief.get('lookups')or brief.get('wishes')):
-            if h:=_f(r'(?:please )?(?:buy|get|order|i need) (?:an? )?'+_e(m.name)+r'(?: with |\. )([a-z]+)(?:: ([\w-]+)| ((?:at most|at least|under|over) \d+(?:\.\d+)? ?(?-i:GB|MB|gb|mb)))\.?',self.request.strip(),_i):
+            if h:=_f(r'(?:please )?(?:buy|get|order|i need) (?:an? )?'+_e(m.name)+r'(?: with |\. )([a-z]+)(?:: ([\w-]+)| ((?:at most|at least|under|over) \d+(?:\.\d+)? ?(?-i:GB|MB|gb|mb|mm|cm|m|meters?|ml|l|L|liters?)))\.?',self.request.strip(),_i):
                 if not _s(r'\b(any|optional|none|no|not|price|budget|quantity|qty|total|and|or|if|unless|prefer|without)\b',h[0],_i):m.musts.append(h[1]+': '+(h[2]or h[3]))
         became=self.merge_twins()
         self.promote_wishes(brief)
@@ -3383,6 +3385,7 @@ class CatalogRows:
                     elif any(old.get(k)is False and v is True for k,v in flips.items()):
                         self.unavailable.discard(ident)
                     self.rows[ident].update(node)
+                    if ident in self.full and _facts(self.full[ident])!=_facts(old):self.word_cache=self.unit_cache=-1,None
                     if _g(node):
                         self.full[ident]=dict(self.rows[ident])
                     elif ident in self.full:
@@ -4681,12 +4684,12 @@ or(self.clock()>=self.limits.last_turn-self.limits.time_margin or self.left()<=s
         if over or lost:
             repair=self.refusal_repair()
             if repair:
-                return'Not run yet (no step used). '+repair
+                return f'{DEFER}'+repair
             last=self.trace[-1]if self.trace and _b(self.trace[-1],dict)else{}
             if last.get('kind')=='refusal_repair'and last.get('plan')is None:
                 self.refusal_repaired=False
             why='; '.join(([f"{', '.join(lost)} is no longer in stock"]if lost else[])+([f'the cart costs more than the budget of {self.budget:g} now in force']if over else[]))
-            return f'Not run yet (no step used). The store refused this same cart and it has not changed since: {why}. Replace that line with an in-stock listing whose record meets every requirement, inside the budget, then check out.\nCart now: '+self.cart_text()
+            return f'{DEFER}The store refused this same cart and it has not changed since: {why}. Replace that line with an in-stock listing whose record meets every requirement, inside the budget, then check out.\nCart now: '+self.cart_text()
         if self.bound or self.open_refs({need for _,need in self.needs_now()}):
             return''
         before=self.step
@@ -4695,7 +4698,7 @@ or(self.clock()>=self.limits.last_turn-self.limits.time_margin or self.left()<=s
             return'Not run yet (your checkout call). The store refused this same cart, so Aura acted on it:'+cheaper+'\nCart now: '+self.cart_text()
         if not cheaper or self.finished:
             return cheaper.strip()
-        return'Not run yet (no step used). The store refused this same cart and it has not changed since.'+cheaper+'\nCart now: '+self.cart_text()
+        return f'{DEFER}The store refused this same cart and it has not changed since.'+cheaper+'\nCart now: '+self.cart_text()
     def decline_hold(self)->str:
         if self.finished:return''
         repair=self.refusal_repair()
@@ -5278,7 +5281,7 @@ class SearchCaps:
             return''
         self.wider_held=True
         lines=[f'{i} at {self.price_of(i):g}'for i in self.cart_ids()if self.price_of(i)is not None]
-        return f"Not run yet (no step used). {self.left()} steps are left and the pick is the cheapest. Searches may read only part of a listing, so a requirement's value finds only some of the fitting listings, and rows come in no price order. Before checking out, run a few more searches for each item under other names for the product (its plain one-word name, synonyms, words from fitting titles you have seen) and look only at buyable rows priced below the cart's line"+(f" ({'; '.join(lines)})"if lines else'')+'; read the attributes of the cheapest such rows, swap in any that fits, then check out.'
+        return f"{DEFER}{self.left()} steps are left and the pick is the cheapest. Searches may read only part of a listing, so a requirement's value finds only some of the fitting listings, and rows come in no price order. Before checking out, run a few more searches for each item under other names for the product (its plain one-word name, synonyms, words from fitting titles you have seen) and look only at buyable rows priced below the cart's line"+(f" ({'; '.join(lines)})"if lines else'')+'; read the attributes of the cheapest such rows, swap in any that fits, then check out.'
     def shelf_by_use(self,tool:str)->tuple[_L,_L]:
         props=self.tool_fields(tool)
         plan=self.value_template()
@@ -5568,7 +5571,7 @@ class SearchCaps:
         if not any(ok and k==key for(k,_),ok in self.cap_modes(name).items()):
             self.unsaid_sent.add(mark)
             self.log({'kind':'unsaid_held','arg':key,'value':args[key],'shown':False})
-            return f'Not run (no step used): the tool does not say what {key} does, and no search here has shown it yet. If it is a price ceiling, this call shows only listings priced at {args[key]:g} or less and hides every other one; whether it is something else (a number of rows, say) is not known. '+again
+            return f'{UNSENT}the tool does not say what {key} does, and no search here has shown it yet. If it is a price ceiling, this call shows only listings priced at {args[key]:g} or less and hides every other one; whether it is something else (a number of rows, say) is not known. '+again
         return self.hold_low_cap(args,key,mark,again)
     def hold_low_cap(self,args,key,mark,again):
         prices=[p for p in(self.price_of(i)for i in self.rows)if p is not None]
@@ -5576,7 +5579,7 @@ class SearchCaps:
         self.unsaid_sent.add(mark)
         self.log({'kind':'unsaid_held','arg':key,'value':args[key],'shown':True})
         cap=self.budget if self.has_budget()and self.budget>args[key]else None
-        return f'Not run (no step used): searches here have shown that {key} is a price ceiling, and no listing seen costs {args[key]:g} or less (the lowest price seen is {min(prices):g}), so this call would likely show nothing. '+(f'The budget is {cap:g}: {key}={cap:g} keeps every listing within it. 'if cap is not None else'')+again
+        return f'{UNSENT}searches here have shown that {key} is a price ceiling, and no listing seen costs {args[key]:g} or less (the lowest price seen is {min(prices):g}), so this call would likely show nothing. '+(f'The budget is {cap:g}: {key}={cap:g} keeps every listing within it. 'if cap is not None else'')+again
     @_soft('')
     def unsaid_note(self,name:str,args:_D,observation:Any)->str:
         keys=[k for k in self.unsaid_numbers(name)if _b(args.get(k),(int,float))and not _b(args.get(k),bool)]
@@ -6132,7 +6135,7 @@ class SearchHunt:
 if _b(v,str)and _w(v)==_w(value)}
             if observed and all(not _p(k)&_p(key)for k in observed)and any(
 _p(k)==_p(key)for row in self.rows.values()for k in row):
-                return f'Not run (no step used): "{value}" was observed under {sorted(observed)}, not under {key}. Check the filter.'
+                return f'{UNSENT}"{value}" was observed under {sorted(observed)}, not under {key}. Check the filter.'
         return''
     @_soft('')
     def known_result(self,name:str,args:_D)->str:
@@ -6141,7 +6144,7 @@ _p(k)==_p(key)for row in self.rows.values()for k in row):
         if seen is not None:
             at,note=self.read_before_note(mark,name,args)
             self.log({'kind':'known_result','step':at})
-            return f'Not run (no step used): this same search was read at step {at} and nothing has changed since. It showed:\n'+self.show(seen)+self.held_pages(name,args,seen)+note
+            return f'{UNSENT}this same search was read at step {at} and nothing has changed since. It showed:\n'+self.show(seen)+self.held_pages(name,args,seen)+note
         plan=self.value_template()
         field=plan[2]if plan and plan[0]==name else None
         text=args.get(field)if field else None
@@ -6171,7 +6174,7 @@ _p(k)==_p(key)for row in self.rows.values()for k in row):
             if max(map(len,other))<min(shown):continue
             if words[:_n(other)]==other or(_n(other)<=read and _n(words)<=read and set(other)<=set(words)):
                 self.log({'kind':'known_result','step':self.read_at[m][1],'empty':' '.join(other)})
-                return f'''Not run (no step used): this store's search shows only rows that hold every word ({proof}), and "{' '.join(other)}" showed no row at step {self.read_at[m][1]}, so the same words with more added can show none either. Search with fewer or other words.'''
+                return f'''{UNSENT}this store's search shows only rows that hold every word ({proof}), and "{' '.join(other)}" showed no row at step {self.read_at[m][1]}, so the same words with more added can show none either. Search with fewer or other words.'''
         return''
     @_soft(None)
     def strip_dead(self,name:str,args:_D)->tuple[_D,str]|None:
@@ -11407,15 +11410,17 @@ class CartFit:
             return bool(options)and not any(_x(o,v,_ignored(prop,k))for o in options for k,v in pairs)
         if _s('\\d',value)and _limits(value):
             if _n(pairs)==1 and _w(pairs[0][0])==_w(prop):
-                u=r'(\d{1,12})(\.\d{1,12})? ?(GB|MB|gb|mb)'
+                u=r'(\d{1,12})(\.\d{1,12})? ?(GB|MB|gb|mb|mm|cm|m|meters?|ml|l|L|liters?)'
                 a=_f('((?i:at least|at most|under|over)) '+u,value)
                 z=pairs[0][1].strip()
                 if a and _f(u+'/s',z):return False
                 if a and(b:=_f(u,z)):
                     def v(i,f,k):
                         f=(f or'')[1:]
-                        return int(i+f)*10**(12-_n(f)+3*(k[0].lower()=='g'))
-                    x,y=v(*a.groups()[1:]),v(*b.groups())
+                        k=k.lower()
+                        return (0 if k[-1]=='b'else 1 if k=='ml'or k[0]=='l'else 2),int(i+f)*10**(12-_n(f)+(0 if k in('mb','ml','mm')else 1 if k=='cm'else 3))
+                    (p,x),(q,y)=v(*a.groups()[1:]),v(*b.groups())
+                    if p!=q:return False
                     return {'at least':y>=x,'at most':y<=x,'under':y<x,'over':y>x}[a[1].lower()]
             return any(_near_within(value,v)is True for _,v in pairs)
         split=lambda text:set(_u('[,/;|]',' ',_w(text)).split())
@@ -14153,8 +14158,8 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
             if links:
                 self.log({'kind':'notation_swap_links','keep':old,'add':new,'links':links})
                 break
-            out[cid]=f'Not run (no step used): {old} in the cart already meets the requirements, and {new} states the same values in other wording ({same}) at a higher price ({dear:g} against {cheap:g}). Spelling, notation and small words such as "the" do not make a value different, so keep {old}.'
-            out.update({c:f'Not run (no step used): {old} stays in the cart; it meets the requirements and {new} differs from it only in wording ({same}).'for c,i,o in moves if o and i==old and c!=cid})
+            out[cid]=f'{UNSENT}{old} in the cart already meets the requirements, and {new} states the same values in other wording ({same}) at a higher price ({dear:g} against {cheap:g}). Spelling, notation and small words such as "the" do not make a value different, so keep {old}.'
+            out.update({c:f'{UNSENT}{old} stays in the cart; it meets the requirements and {new} differs from it only in wording ({same}).'for c,i,o in moves if o and i==old and c!=cid})
             self.log({'kind':'notation_swap','keep':old,'add':new,'same':same[:200],'checked':bool(verdict)})
             break
     @_soft('')
@@ -14283,30 +14288,30 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
         if cid in kept:
             return kept[cid]
         if name==self.role('ask')and self.message_args('x'*200)is not None:
-            return"Not run (no step used): Aura's interviewer handles every message to the shopper."
+            return f"{UNSENT}Aura's interviewer handles every message to the shopper."
         if name not in self.schemas:
-            return f"Not run (no step used): unknown tool. Tools: {', '.join(sorted(allowed))}."
+            return f"{UNSENT}unknown tool. Tools: {', '.join(sorted(allowed))}."
         if name not in allowed:
-            return'Not run (no step used): too few steps are left for that; use: '+', '.join(sorted(allowed))+'.'
+            return f'{UNSENT}too few steps are left for that; use: '+', '.join(sorted(allowed))+'.'
         if _b(raw,dict):
             args=raw
         else:
             args=_json_obj(raw)if(raw or'').strip()else{}
             if args is None:
-                return'Not run (no step used): the arguments were not one JSON object.'
+                return f'{UNSENT}the arguments were not one JSON object.'
         faults=[]
         asked=args
         args=_shape(args,self.schemas[name],'args',faults)
         if faults:
-            return'Not run (no step used): '+'; '.join(faults[:6])
+            return f'{UNSENT}'+'; '.join(faults[:6])
         args,wrong=self.resolve_ids(name,args)
         if wrong:
-            return'Not run (no step used): '+wrong+'.'
+            return f'{UNSENT}'+wrong+'.'
         if name==self.role('ask'):
             barred=self.forbids_message(max(_strings(args),key=len,default=''))
             if barred:
                 self.log({'kind':'forbidden_message','where':'loop','step':barred})
-                return f'Not run (no step used): the request says not to do this ({barred}). Place the order without asking the shopper to approve it.'
+                return f'{UNSENT}the request says not to do this ({barred}). Place the order without asking the shopper to approve it.'
         if name==self.role('cart'):
             args=self.whole_removal(name,args)
         trimmed=self.cut_note(name,asked,args)
@@ -14317,18 +14322,18 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
             args={**args,many:args[many][:room]}
         target=self.single_target(name)
         if target and name in(self.role('open'),self.role('offer'))and str(args.get(target))in self.gone:
-            return f'Not run (no step used): {args[target]} sold out at step {self.gone[str(args[target])]} and will not come back. Replace its cart line with another fitting listing.'
+            return f'{UNSENT}{args[target]} sold out at step {self.gone[str(args[target])]} and will not come back. Replace its cart line with another fitting listing.'
         if name==self.role('cart')and any((_count(v)or 0)<0 for v in args.values()if not _b(v,str)):
             view=_d(self.cart_view)if self.cart_seen_at>=self.cart_at else''
             absent=[v for v in args.values()if _b(v,str)and v in self.rows and v not in self.cart_lines and v not in view and v not in self.cart_said]
             if absent:
-                return f'Not run (no step used): {absent[0]} is not in the cart, so there is nothing to take off. Cart now: '+self.cart_text()
+                return f'{UNSENT}{absent[0]} is not in the cart, so there is nothing to take off. Cart now: '+self.cart_text()
         ending=self.is_buy(name,args)or self.is_refuse(name,args)
         plain_jobs={tool for job,tool in self.roles.items()if job!='search'}
         if ending and _n(calls)>1:
-            return'Not run (no step used): send the finishing call on its own, after reading your other results.'
+            return f'{UNSENT}send the finishing call on its own, after reading your other results.'
         if not ending and self.left()<=self.tail()and(self.role('buy')or self.role('refuse')):
-            return"Not run (no step used): the last steps are kept for checking out (with the shopper's approval of the basket when it is due) or ending without a purchase."
+            return f"{UNSENT}the last steps are kept for checking out (with the shopper's approval of the basket when it is due) or ending without a purchase."
         fresh=name not in plain_jobs and self.query_is_new(name,args)
         asked_for=args
         args=self.first_look(name,args,fresh)
@@ -14342,25 +14347,25 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
         if unsaid:
             return unsaid
         if name==self.role('search')and self.codes_dead and self.names_code(args):
-            return"Not run (no step used): this store's search found nothing for a model or part code. Search by words and values, list the category, and read the codes on the rows."
+            return f"{UNSENT}this store's search found nothing for a model or part code. Search by words and values, list the category, and read the codes on the rows."
         mark=name+_d(args)
         if not ending and name!=self.role('cart')and mark in self.recent:
-            return'Not run (no step used): you just made this same call and nothing changed; its result is above.'
+            return f'{UNSENT}you just made this same call and nothing changed; its result is above.'
         readers={self.role(r)for r in('search','open','offer','compare')}-{None}
         cached=self.read_cache.get(mark)
         if name in readers and cached and cached[0]==self.version:
-            return f'Not run (no step used): the same call at step {cached[1]} returned this, and nothing has changed since:\n'+cached[2][:3000]
+            return f'{UNSENT}the same call at step {cached[1]} returned this, and nothing has changed since:\n'+cached[2][:3000]
         known=self.maker_misuse(name,args)or(self.known_result(name,args)if name not in plain_jobs and(name==self.role('search')or self.shapes.get(name))else'')
         if known:
             if name==self.role('search')and self.records_in(self.known_page(name,args)):
                 self.searched=(self.searched+[dict(args)])[-8:]
             return known+trimmed
         if target and name in readers and name!=self.role('compare')and(self.shown_already(name,str(args.get(target)))or(name,str(args.get(target)))in self.factless):
-            return f'Not run (no step used): {args[target]} has shown everything this view gives since the last change. Its record: '+self.record_of(str(args[target]))
+            return f'{UNSENT}{args[target]} has shown everything this view gives since the last change. Its record: '+self.record_of(str(args[target]))
         if many and _b(args.get(many),list)and args[many]:
             keep=[i for i in args[many]if not self.shown_already(name,str(i))]
             if not keep:
-                return'Not run (no step used): these listings have shown everything this view gives since the last change. Their records:\n'+'\n'.join(f'{i}: {self.record_of(str(i))}'for i in args[many])[:4000]
+                return f'{UNSENT}these listings have shown everything this view gives since the last change. Their records:\n'+'\n'.join(f'{i}: {self.record_of(str(i))}'for i in args[many])[:4000]
             if _n(keep)<_n(args[many]):
                 trimmed+=f"\n[Aura] Left out {', '.join(str(i)for i in args[many]if i not in keep)}: shown in full already, nothing changed since."
                 args={**args,many:keep}
@@ -14379,7 +14384,7 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
             return'Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those listings. [episode finished]'
         late=self.late_review()if recover and self.is_refuse(name,args)and self.left()<=self.limits.late_refuse_steps else''
         if late:
-            return'Not run yet (no step used). '+late
+            return f'{DEFER}'+late
         if recover and self.is_refuse(name,args)and self.left()<=self.limits.late_refuse_steps and not self.late_held:
             lines=[i for i in self.built if not self.sold_out(i)]
             fresh=self.current_view()
@@ -14388,10 +14393,10 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
                 self.late_held=True
                 self.log({'kind':'late_decline_held','lines':lines,'missing':missing})
                 redo=f"Put {', '.join(missing)} back in the cart at the requested quantities, then check out."if missing else'Check out the cart as it is.'
-                return'Not run yet (no step used). Ending without a purchase earns nothing when the store has a fitting listing, and running short of steps does not show that it has none. '+redo+' End without a purchase only if your search showed that some requested item has no listing that meets its requirements; then send the ending call again.'
+                return f'{DEFER}Ending without a purchase earns nothing when the store has a fitting listing, and running short of steps does not show that it has none. '+redo+' End without a purchase only if your search showed that some requested item has no listing that meets its requirements; then send the ending call again.'
         if recover and self.is_refuse(name,args)and not self.leads and not self.pushed and self.left()>self.max_steps//self.limits.push_share and self.can_search_on():
             self.pushed=True
-            return f"Not run yet (no step used). {self.left()} steps are still left, so search in ways you have not tried before ending: browse the category of each requested item and page through it with the token or offset the store returns, try single-word value queries and the property's other names, and open the listings that might fit. End without a purchase only after that."
+            return f"{DEFER}{self.left()} steps are still left, so search in ways you have not tried before ending: browse the category of each requested item and page through it with the token or offset the store returns, try single-word value queries and the property's other names, and open the listings that might fit. End without a purchase only after that."
         if recover and self.is_refuse(name,args):
             turned=self.sound_end()
             if turned:
@@ -14407,7 +14412,7 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
                 return'Not run yet. '+late+'\nCart now: '+self.cart_text()
         if self.is_buy(name,args)and self.left()<self.limits.gate_steps and self.refusal_stands():
             self.log({'kind':'refusal_stands','reply':self.refusal_stands()[:160]})
-            return f'Not run (no step used): at the approval step the shopper held this basket ("{self.refusal_stands()[:200]}"), and no step is left to ask again. Change the cart, or end without a purchase.'
+            return f'{UNSENT}at the approval step the shopper held this basket ("{self.refusal_stands()[:200]}"), and no step is left to ask again. Change the cart, or end without a purchase.'
         if ending and self.left()>=self.limits.gate_steps:
             go,said=self.gate('order'if self.is_buy(name,args)else'end')
             if not go:
@@ -14439,18 +14444,18 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
                 change=self.observe(self.roles['cart_view'],observation)
                 if change:
                     self.queued=[]
-                    return'Not run yet (no step used). Looking at the cart showed a change: '+change+'\nCart now: '+self.cart_text()+'\nApply the change, fix the cart if needed, then check out.'
+                    return f'{DEFER}Looking at the cart showed a change: '+change+'\nCart now: '+self.cart_text()+'\nApply the change, fix the cart if needed, then check out.'
         swap=self.swap_hint()
         held=[i for i in self.cart_ids()if i in self.gone]if self.sold_holds<2 else[]
         if swap or held:
             self.sold_holds+=0 if swap else 1
-            return'Not run yet (no step used). '+(swap or f"{', '.join(held)} in the cart is sold out: replace that line first.")+'\nCart now: '+self.cart_text()
+            return f'{DEFER}'+(swap or f"{', '.join(held)} in the cart is sold out: replace that line first.")+'\nCart now: '+self.cart_text()
         again=self.refused_again()
         if again:
             return again
         chain,hold=self.trail(None,self.limits.last_turn)
         if hold:
-            return'Not run yet (no step used). '+chain+'\nCart now: '+self.cart_text()
+            return f'{DEFER}'+chain+'\nCart now: '+self.cart_text()
         fit=self.fit_hold()
         if fit is not None:
             return fit
@@ -14461,11 +14466,11 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
             faults=self.line_faults(True)if fixed else faults
             if fixed and not faults:
                 self.line_holds+=1
-                return"Not run yet (no step used). Aura set the cart's quantities itself: "+'; '.join(fixed)+'. If the store refused any of these, fix those lines; then check out.\nCart now: '+self.cart_text()
+                return f"{DEFER}Aura set the cart's quantities itself: "+'; '.join(fixed)+'. If the store refused any of these, fix those lines; then check out.\nCart now: '+self.cart_text()
         if faults:
             self.line_holds+=1
             self.log({'kind':'line_hold','faults':faults[:6]})
-            return'Not run yet (no step used). The cart does not match the request yet: '+'; '.join(faults[:6])+". Fix those lines (the cart tool's own way to add or take off units), then check out.\nCart now: "+self.cart_text()
+            return f'{DEFER}The cart does not match the request yet: '+'; '.join(faults[:6])+". Fix those lines (the cart tool's own way to add or take off units), then check out.\nCart now: "+self.cart_text()
         lines=self.cart_ids()
         read=self.fill_facts(lines,self.tail()+(1 if _n(lines)>=2 else self.limits.single_line_keep))
         self.show_links(lines,self.tail()+1)
@@ -14490,18 +14495,18 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
         if ranked:
             return'Not run yet. '+chain+'\n'.join(ranked)+'\nCart now: '+self.cart_text()
         if reread and self.cost>self.limits.spend_soft:
-            return"Not run yet (no step used). Aura re-read the cart's listings just now:\n"+reread+'\nCheck out again when every line still shows stock and a price inside the budget; otherwise replace that line first.'
+            return f"{DEFER}Aura re-read the cart's listings just now:\n"+reread+'\nCheck out again when every line still shows stock and a price inside the budget; otherwise replace that line first.'
         return
     def fit_hold(self)->str|None:
         misfit=self.fit_faults()if self.fit_holds<2 and self.left()>self.tail()+self.limits.hold_keep else[]
         if misfit:
             self.fit_holds+=1
             self.log({'kind':'fit_hold','faults':misfit[:4]})
-            return'Not run yet (no step used). A part in the cart does not work with the device in the cart: '+'; '.join(misfit[:3])+'. Swap the part (or the device), then check out.'+self.hunt_at_checkout('misfit')+'\nCart now: '+self.cart_text()
+            return f'{DEFER}A part in the cart does not work with the device in the cart: '+'; '.join(misfit[:3])+'. Swap the part (or the device), then check out.'+self.hunt_at_checkout('misfit')+'\nCart now: '+self.cart_text()
     def refuse_holds(self)->str|None:
         pointed=self.refuse_trail()
         if pointed:
-            return'Not run yet (no step used). '+pointed
+            return f'{DEFER}'+pointed
         again=self.fit_hunted
         self.rank_unfit()
         self.hunt_fits()
@@ -14509,7 +14514,7 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
             self.unread_pages(self.unheld_items()or list(self.item_numbers()),self.read_room(),False)
         review=self.audit()
         if review:
-            return'Not run yet (no step used). '+review
+            return f'{DEFER}'+review
         if self.leads and self.left()>self.limits.refuse_block_keep and self.refuse_blocks==0:
             self.refuse_blocks=1
             first=self.leads[0]
@@ -14517,7 +14522,7 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
             if self.review_verdict([first])and first in self.leads:
                 self.confirmed=first
                 self.log({'kind':'refuse_blocked','confirmed':first})
-                return f"Not run yet (no step used). An independent check of {first}'s records says it meets every requirement. Add it to the cart at the requested quantity and check out; end without a purchase only if its record clearly breaks a requirement."
+                return f"{DEFER}An independent check of {first}'s records says it meets every requirement. Add it to the cart at the requested quantity and check out; end without a purchase only if its record clearly breaks a requirement."
         more=self.claim_note()
         if more:
             return'Not run yet. '+more
@@ -14526,7 +14531,7 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
             return'Not run yet. '+shown
         held=self.decline_hold()
         if held:
-            return'Not run yet (no step used). '+held
+            return f'{DEFER}'+held
     def carry_out(self,calls:_RR,index:int,name:str,args:_D,mark:str,trimmed:str,ending:bool,many:str|None,fresh:bool,readers:_SS)->str:
         if not self.env.kept:
             self.env.foresee(self.views_ahead(calls,index,name,args))
@@ -14772,7 +14777,7 @@ self.spending_limits,_ga(self,'checkout_permission',None))))
             if not self.asked and self.role('ask')and self.msgs_free()>0 and any(c['function']['name']in committing for c in calls)and self.left()>self.limits.ask_keep and self.clock()<=self.limits.ask_by:
                 self.chat.append({'role':'assistant','content':content or None,'tool_calls':calls})
                 for call in calls:
-                    self.chat.append({'role':'tool','tool_call_id':call['id'],'content':'Not run (no step used): the shopper is asked first.'})
+                    self.chat.append({'role':'tool','tool_call_id':call['id'],'content':f'{UNSENT}the shopper is asked first.'})
                 summary=self.interview()
                 self.chat.append({'role':'user','content':(summary or'The interviewer had nothing to ask.')+self.aside()})
                 continue

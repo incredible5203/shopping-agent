@@ -1,0 +1,436 @@
+{
+ "compact": [
+  [
+   23,
+   [],
+   [
+    "UNSENT='Not run (no step used): '\n",
+    "DEFER='Not run yet (no step used). '\n"
+   ]
+  ],
+  [
+   4684,
+   [
+    "                return'Not run yet (no step used). '+repair\n"
+   ],
+   [
+    "                return f'{DEFER}'+repair\n"
+   ]
+  ],
+  [
+   4689,
+   [
+    "            return f'Not run yet (no step used). The store refused this same cart and it has not changed since: {why}. Replace that line with an in-stock listing whose record meets every requirement, inside the budget, then check out.\\nCart now: '+self.cart_text()\n"
+   ],
+   [
+    "            return f'{DEFER}The store refused this same cart and it has not changed since: {why}. Replace that line with an in-stock listing whose record meets every requirement, inside the budget, then check out.\\nCart now: '+self.cart_text()\n"
+   ]
+  ],
+  [
+   4698,
+   [
+    "        return'Not run yet (no step used). The store refused this same cart and it has not changed since.'+cheaper+'\\nCart now: '+self.cart_text()\n"
+   ],
+   [
+    "        return f'{DEFER}The store refused this same cart and it has not changed since.'+cheaper+'\\nCart now: '+self.cart_text()\n"
+   ]
+  ],
+  [
+   5281,
+   [
+    "        return f\"Not run yet (no step used). {self.left()} steps are left and the pick is the cheapest. Searches may read only part of a listing, so a requirement's value finds only some of the fitting listings, and rows come in no price order. Before checking out, run a few more searches for each item under other names for the product (its plain one-word name, synonyms, words from fitting titles you have seen) and look only at buyable rows priced below the cart's line\"+(f\" ({'; '.join(lines)})\"if lines else'')+'; read the attributes of the cheapest such rows, swap in any that fits, then check out.'\n"
+   ],
+   [
+    "        return f\"{DEFER}{self.left()} steps are left and the pick is the cheapest. Searches may read only part of a listing, so a requirement's value finds only some of the fitting listings, and rows come in no price order. Before checking out, run a few more searches for each item under other names for the product (its plain one-word name, synonyms, words from fitting titles you have seen) and look only at buyable rows priced below the cart's line\"+(f\" ({'; '.join(lines)})\"if lines else'')+'; read the attributes of the cheapest such rows, swap in any that fits, then check out.'\n"
+   ]
+  ],
+  [
+   5571,
+   [
+    "            return f'Not run (no step used): the tool does not say what {key} does, and no search here has shown it yet. If it is a price ceiling, this call shows only listings priced at {args[key]:g} or less and hides every other one; whether it is something else (a number of rows, say) is not known. '+again\n"
+   ],
+   [
+    "            return f'{UNSENT}the tool does not say what {key} does, and no search here has shown it yet. If it is a price ceiling, this call shows only listings priced at {args[key]:g} or less and hides every other one; whether it is something else (a number of rows, say) is not known. '+again\n"
+   ]
+  ],
+  [
+   5579,
+   [
+    "        return f'Not run (no step used): searches here have shown that {key} is a price ceiling, and no listing seen costs {args[key]:g} or less (the lowest price seen is {min(prices):g}), so this call would likely show nothing. '+(f'The budget is {cap:g}: {key}={cap:g} keeps every listing within it. 'if cap is not None else'')+again\n"
+   ],
+   [
+    "        return f'{UNSENT}searches here have shown that {key} is a price ceiling, and no listing seen costs {args[key]:g} or less (the lowest price seen is {min(prices):g}), so this call would likely show nothing. '+(f'The budget is {cap:g}: {key}={cap:g} keeps every listing within it. 'if cap is not None else'')+again\n"
+   ]
+  ],
+  [
+   6135,
+   [
+    "                return f'Not run (no step used): \"{value}\" was observed under {sorted(observed)}, not under {key}. Check the filter.'\n"
+   ],
+   [
+    "                return f'{UNSENT}\"{value}\" was observed under {sorted(observed)}, not under {key}. Check the filter.'\n"
+   ]
+  ],
+  [
+   6144,
+   [
+    "            return f'Not run (no step used): this same search was read at step {at} and nothing has changed since. It showed:\\n'+self.show(seen)+self.held_pages(name,args,seen)+note\n"
+   ],
+   [
+    "            return f'{UNSENT}this same search was read at step {at} and nothing has changed since. It showed:\\n'+self.show(seen)+self.held_pages(name,args,seen)+note\n"
+   ]
+  ],
+  [
+   6174,
+   [
+    "                return f'''Not run (no step used): this store's search shows only rows that hold every word ({proof}), and \"{' '.join(other)}\" showed no row at step {self.read_at[m][1]}, so the same words with more added can show none either. Search with fewer or other words.'''\n"
+   ],
+   [
+    "                return f'''{UNSENT}this store's search shows only rows that hold every word ({proof}), and \"{' '.join(other)}\" showed no row at step {self.read_at[m][1]}, so the same words with more added can show none either. Search with fewer or other words.'''\n"
+   ]
+  ],
+  [
+   14156,
+   [
+    "            out[cid]=f'Not run (no step used): {old} in the cart already meets the requirements, and {new} states the same values in other wording ({same}) at a higher price ({dear:g} against {cheap:g}). Spelling, notation and small words such as \"the\" do not make a value different, so keep {old}.'\n",
+    "            out.update({c:f'Not run (no step used): {old} stays in the cart; it meets the requirements and {new} differs from it only in wording ({same}).'for c,i,o in moves if o and i==old and c!=cid})\n"
+   ],
+   [
+    "            out[cid]=f'{UNSENT}{old} in the cart already meets the requirements, and {new} states the same values in other wording ({same}) at a higher price ({dear:g} against {cheap:g}). Spelling, notation and small words such as \"the\" do not make a value different, so keep {old}.'\n",
+    "            out.update({c:f'{UNSENT}{old} stays in the cart; it meets the requirements and {new} differs from it only in wording ({same}).'for c,i,o in moves if o and i==old and c!=cid})\n"
+   ]
+  ],
+  [
+   14286,
+   [
+    "            return\"Not run (no step used): Aura's interviewer handles every message to the shopper.\"\n"
+   ],
+   [
+    "            return f\"{UNSENT}Aura's interviewer handles every message to the shopper.\"\n"
+   ]
+  ],
+  [
+   14288,
+   [
+    "            return f\"Not run (no step used): unknown tool. Tools: {', '.join(sorted(allowed))}.\"\n"
+   ],
+   [
+    "            return f\"{UNSENT}unknown tool. Tools: {', '.join(sorted(allowed))}.\"\n"
+   ]
+  ],
+  [
+   14290,
+   [
+    "            return'Not run (no step used): too few steps are left for that; use: '+', '.join(sorted(allowed))+'.'\n"
+   ],
+   [
+    "            return f'{UNSENT}too few steps are left for that; use: '+', '.join(sorted(allowed))+'.'\n"
+   ]
+  ],
+  [
+   14296,
+   [
+    "                return'Not run (no step used): the arguments were not one JSON object.'\n"
+   ],
+   [
+    "                return f'{UNSENT}the arguments were not one JSON object.'\n"
+   ]
+  ],
+  [
+   14301,
+   [
+    "            return'Not run (no step used): '+'; '.join(faults[:6])\n"
+   ],
+   [
+    "            return f'{UNSENT}'+'; '.join(faults[:6])\n"
+   ]
+  ],
+  [
+   14304,
+   [
+    "            return'Not run (no step used): '+wrong+'.'\n"
+   ],
+   [
+    "            return f'{UNSENT}'+wrong+'.'\n"
+   ]
+  ],
+  [
+   14309,
+   [
+    "                return f'Not run (no step used): the request says not to do this ({barred}). Place the order without asking the shopper to approve it.'\n"
+   ],
+   [
+    "                return f'{UNSENT}the request says not to do this ({barred}). Place the order without asking the shopper to approve it.'\n"
+   ]
+  ],
+  [
+   14320,
+   [
+    "            return f'Not run (no step used): {args[target]} sold out at step {self.gone[str(args[target])]} and will not come back. Replace its cart line with another fitting listing.'\n"
+   ],
+   [
+    "            return f'{UNSENT}{args[target]} sold out at step {self.gone[str(args[target])]} and will not come back. Replace its cart line with another fitting listing.'\n"
+   ]
+  ],
+  [
+   14325,
+   [
+    "                return f'Not run (no step used): {absent[0]} is not in the cart, so there is nothing to take off. Cart now: '+self.cart_text()\n"
+   ],
+   [
+    "                return f'{UNSENT}{absent[0]} is not in the cart, so there is nothing to take off. Cart now: '+self.cart_text()\n"
+   ]
+  ],
+  [
+   14329,
+   [
+    "            return'Not run (no step used): send the finishing call on its own, after reading your other results.'\n"
+   ],
+   [
+    "            return f'{UNSENT}send the finishing call on its own, after reading your other results.'\n"
+   ]
+  ],
+  [
+   14331,
+   [
+    "            return\"Not run (no step used): the last steps are kept for checking out (with the shopper's approval of the basket when it is due) or ending without a purchase.\"\n"
+   ],
+   [
+    "            return f\"{UNSENT}the last steps are kept for checking out (with the shopper's approval of the basket when it is due) or ending without a purchase.\"\n"
+   ]
+  ],
+  [
+   14345,
+   [
+    "            return\"Not run (no step used): this store's search found nothing for a model or part code. Search by words and values, list the category, and read the codes on the rows.\"\n"
+   ],
+   [
+    "            return f\"{UNSENT}this store's search found nothing for a model or part code. Search by words and values, list the category, and read the codes on the rows.\"\n"
+   ]
+  ],
+  [
+   14348,
+   [
+    "            return'Not run (no step used): you just made this same call and nothing changed; its result is above.'\n"
+   ],
+   [
+    "            return f'{UNSENT}you just made this same call and nothing changed; its result is above.'\n"
+   ]
+  ],
+  [
+   14352,
+   [
+    "            return f'Not run (no step used): the same call at step {cached[1]} returned this, and nothing has changed since:\\n'+cached[2][:3000]\n"
+   ],
+   [
+    "            return f'{UNSENT}the same call at step {cached[1]} returned this, and nothing has changed since:\\n'+cached[2][:3000]\n"
+   ]
+  ],
+  [
+   14359,
+   [
+    "            return f'Not run (no step used): {args[target]} has shown everything this view gives since the last change. Its record: '+self.record_of(str(args[target]))\n"
+   ],
+   [
+    "            return f'{UNSENT}{args[target]} has shown everything this view gives since the last change. Its record: '+self.record_of(str(args[target]))\n"
+   ]
+  ],
+  [
+   14363,
+   [
+    "                return'Not run (no step used): these listings have shown everything this view gives since the last change. Their records:\\n'+'\\n'.join(f'{i}: {self.record_of(str(i))}'for i in args[many])[:4000]\n"
+   ],
+   [
+    "                return f'{UNSENT}these listings have shown everything this view gives since the last change. Their records:\\n'+'\\n'.join(f'{i}: {self.record_of(str(i))}'for i in args[many])[:4000]\n"
+   ]
+  ],
+  [
+   14382,
+   [
+    "            return'Not run yet (no step used). '+late\n"
+   ],
+   [
+    "            return f'{DEFER}'+late\n"
+   ]
+  ],
+  [
+   14391,
+   [
+    "                return'Not run yet (no step used). Ending without a purchase earns nothing when the store has a fitting listing, and running short of steps does not show that it has none. '+redo+' End without a purchase only if your search showed that some requested item has no listing that meets its requirements; then send the ending call again.'\n"
+   ],
+   [
+    "                return f'{DEFER}Ending without a purchase earns nothing when the store has a fitting listing, and running short of steps does not show that it has none. '+redo+' End without a purchase only if your search showed that some requested item has no listing that meets its requirements; then send the ending call again.'\n"
+   ]
+  ],
+  [
+   14394,
+   [
+    "            return f\"Not run yet (no step used). {self.left()} steps are still left, so search in ways you have not tried before ending: browse the category of each requested item and page through it with the token or offset the store returns, try single-word value queries and the property's other names, and open the listings that might fit. End without a purchase only after that.\"\n"
+   ],
+   [
+    "            return f\"{DEFER}{self.left()} steps are still left, so search in ways you have not tried before ending: browse the category of each requested item and page through it with the token or offset the store returns, try single-word value queries and the property's other names, and open the listings that might fit. End without a purchase only after that.\"\n"
+   ]
+  ],
+  [
+   14410,
+   [
+    "            return f'Not run (no step used): at the approval step the shopper held this basket (\"{self.refusal_stands()[:200]}\"), and no step is left to ask again. Change the cart, or end without a purchase.'\n"
+   ],
+   [
+    "            return f'{UNSENT}at the approval step the shopper held this basket (\"{self.refusal_stands()[:200]}\"), and no step is left to ask again. Change the cart, or end without a purchase.'\n"
+   ]
+  ],
+  [
+   14442,
+   [
+    "                    return'Not run yet (no step used). Looking at the cart showed a change: '+change+'\\nCart now: '+self.cart_text()+'\\nApply the change, fix the cart if needed, then check out.'\n"
+   ],
+   [
+    "                    return f'{DEFER}Looking at the cart showed a change: '+change+'\\nCart now: '+self.cart_text()+'\\nApply the change, fix the cart if needed, then check out.'\n"
+   ]
+  ],
+  [
+   14447,
+   [
+    "            return'Not run yet (no step used). '+(swap or f\"{', '.join(held)} in the cart is sold out: replace that line first.\")+'\\nCart now: '+self.cart_text()\n"
+   ],
+   [
+    "            return f'{DEFER}'+(swap or f\"{', '.join(held)} in the cart is sold out: replace that line first.\")+'\\nCart now: '+self.cart_text()\n"
+   ]
+  ],
+  [
+   14453,
+   [
+    "            return'Not run yet (no step used). '+chain+'\\nCart now: '+self.cart_text()\n"
+   ],
+   [
+    "            return f'{DEFER}'+chain+'\\nCart now: '+self.cart_text()\n"
+   ]
+  ],
+  [
+   14464,
+   [
+    "                return\"Not run yet (no step used). Aura set the cart's quantities itself: \"+'; '.join(fixed)+'. If the store refused any of these, fix those lines; then check out.\\nCart now: '+self.cart_text()\n"
+   ],
+   [
+    "                return f\"{DEFER}Aura set the cart's quantities itself: \"+'; '.join(fixed)+'. If the store refused any of these, fix those lines; then check out.\\nCart now: '+self.cart_text()\n"
+   ]
+  ],
+  [
+   14468,
+   [
+    "            return'Not run yet (no step used). The cart does not match the request yet: '+'; '.join(faults[:6])+\". Fix those lines (the cart tool's own way to add or take off units), then check out.\\nCart now: \"+self.cart_text()\n"
+   ],
+   [
+    "            return f'{DEFER}The cart does not match the request yet: '+'; '.join(faults[:6])+\". Fix those lines (the cart tool's own way to add or take off units), then check out.\\nCart now: \"+self.cart_text()\n"
+   ]
+  ],
+  [
+   14493,
+   [
+    "            return\"Not run yet (no step used). Aura re-read the cart's listings just now:\\n\"+reread+'\\nCheck out again when every line still shows stock and a price inside the budget; otherwise replace that line first.'\n"
+   ],
+   [
+    "            return f\"{DEFER}Aura re-read the cart's listings just now:\\n\"+reread+'\\nCheck out again when every line still shows stock and a price inside the budget; otherwise replace that line first.'\n"
+   ]
+  ],
+  [
+   14500,
+   [
+    "            return'Not run yet (no step used). A part in the cart does not work with the device in the cart: '+'; '.join(misfit[:3])+'. Swap the part (or the device), then check out.'+self.hunt_at_checkout('misfit')+'\\nCart now: '+self.cart_text()\n"
+   ],
+   [
+    "            return f'{DEFER}A part in the cart does not work with the device in the cart: '+'; '.join(misfit[:3])+'. Swap the part (or the device), then check out.'+self.hunt_at_checkout('misfit')+'\\nCart now: '+self.cart_text()\n"
+   ]
+  ],
+  [
+   14504,
+   [
+    "            return'Not run yet (no step used). '+pointed\n"
+   ],
+   [
+    "            return f'{DEFER}'+pointed\n"
+   ]
+  ],
+  [
+   14512,
+   [
+    "            return'Not run yet (no step used). '+review\n"
+   ],
+   [
+    "            return f'{DEFER}'+review\n"
+   ]
+  ],
+  [
+   14520,
+   [
+    "                return f\"Not run yet (no step used). An independent check of {first}'s records says it meets every requirement. Add it to the cart at the requested quantity and check out; end without a purchase only if its record clearly breaks a requirement.\"\n"
+   ],
+   [
+    "                return f\"{DEFER}An independent check of {first}'s records says it meets every requirement. Add it to the cart at the requested quantity and check out; end without a purchase only if its record clearly breaks a requirement.\"\n"
+   ]
+  ],
+  [
+   14529,
+   [
+    "            return'Not run yet (no step used). '+held\n"
+   ],
+   [
+    "            return f'{DEFER}'+held\n"
+   ]
+  ],
+  [
+   14775,
+   [
+    "                    self.chat.append({'role':'tool','tool_call_id':call['id'],'content':'Not run (no step used): the shopper is asked first.'})\n"
+   ],
+   [
+    "                    self.chat.append({'role':'tool','tool_call_id':call['id'],'content':f'{UNSENT}the shopper is asked first.'})\n"
+   ]
+  ]
+ ],
+ "scale": [
+  [
+   11412,
+   [
+    "                u=r'(\\d{1,12})(\\.\\d{1,12})? ?(GB|MB|gb|mb)'\n"
+   ],
+   [
+    "                u=r'(\\d{1,12})(\\.\\d{1,12})? ?(GB|MB|gb|mb|mm|cm|m|meters?|ml|l|L|liters?)'\n"
+   ]
+  ],
+  [
+   11419,
+   [
+    "                        return int(i+f)*10**(12-_n(f)+3*(k[0].lower()=='g'))\n",
+    "                    x,y=v(*a.groups()[1:]),v(*b.groups())\n"
+   ],
+   [
+    "                        k=k.lower()\n",
+    "                        return (0 if k[-1]=='b'else 1 if k=='ml'or k[0]=='l'else 2),int(i+f)*10**(12-_n(f)+(0 if k in('mb','ml','mm')else 1 if k=='cm'else 3))\n",
+    "                    (p,x),(q,y)=v(*a.groups()[1:]),v(*b.groups())\n",
+    "                    if p!=q:return False\n"
+   ]
+  ]
+ ],
+ "metric": [
+  [
+   2800,
+   [
+    "            if h:=_f(r'(?:please )?(?:buy|get|order|i need) (?:an? )?'+_e(m.name)+r'(?: with |\\. )([a-z]+)(?:: ([\\w-]+)| ((?:at most|at least|under|over) \\d+(?:\\.\\d+)? ?(?-i:GB|MB|gb|mb)))\\.?',self.request.strip(),_i):\n"
+   ],
+   [
+    "            if h:=_f(r'(?:please )?(?:buy|get|order|i need) (?:an? )?'+_e(m.name)+r'(?: with |\\. )([a-z]+)(?:: ([\\w-]+)| ((?:at most|at least|under|over) \\d+(?:\\.\\d+)? ?(?-i:GB|MB|gb|mb|mm|cm|m|meters?|ml|l|L|liters?)))\\.?',self.request.strip(),_i):\n"
+   ]
+  ]
+ ],
+ "selected": [
+  [
+   3388,
+   [],
+   [
+    "                    if ident in self.full and _facts(self.full[ident])!=_facts(old):self.word_cache=self.unit_cache=-1,None\n"
+   ]
+  ]
+ ]
+}
