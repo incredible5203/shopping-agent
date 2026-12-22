@@ -8218,7 +8218,7 @@ class Chains:
     return sorted(ids,key=lambda i:(0 if self.same_amounts(said,i) else 1,-self.link_fit(i,said)[0]))
   def same_amounts(self,said:str,ident:str)->Pairs:
     text=_dump(self.rows.get(ident) or{})
-    return[(written,other)for written,amount in _amount_texts(said)for other,got in _amount_texts(text)if other!=written and _same_amount(amount,got) and(got[1]==amount[1] or _prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False)]
+    return[(written,other)for written,amount in _amount_texts(said)for other in self.other_forms([text],written,amount)]
   @_soft('')
   def rows_note(self,pending:Texts,room:int)->str:
     heads:Texts=[]
