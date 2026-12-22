@@ -1547,3 +1547,9 @@ The frozen offer, quote and request changes retained 72 valid orders and 126 val
 [Plan](update-plan-agent-v108-2026-12-22.md) · [Entry-to-exit investigation](analysis/v108-plan/README.md) · [Binding inventory](analysis/v108-plan/out/all-bindings.csv.xz) · [State transitions](analysis/v108-plan/out/timeline.csv.xz) · [Action checks](analysis/v108-plan/out/actions.csv) · [General visits](analysis/v108-plan/out/paired.csv) · [Replay](analysis/v108-plan/replay.md) · [Verification](analysis/v108-plan/out/verified.json)
 
 Approve staged development of EBOTNPRDS for scoped requirements, cart quantities and store denials. On 160 simulated visits the trial prevented 80 wrong orders and 72 bad edits while preserving 56 valid orders and 72 valid edits. All 1,414 supported general orders survived. Multiple-product attribution, changed store evidence, payment reconciliation and dialogue remain open. The local archive stays at v107. Release remains on hold.
+
+## December 22 · v108 local freeze
+
+[Source archive](agent_v108.py) · [Record](agent_v108.json) · [Implementation review](analysis/v108-build/README.md) · [Checked files](analysis/v108-build/out/verified.json) · [Replay](analysis/v108-build/replay.md)
+
+The local build tightened explicit item requirements, cart quantities and shop denials. In 160 scripted visits it retained all 56 intended orders and 72 intended edits, preventing 80 wrong orders and 72 wrong edits on labelled cases. The 3,512 general histories retained all supported orders. Nested attributes from a different seller and ambiguous multi-item ownership still block release. No paid run or submission.
