@@ -1523,3 +1523,9 @@ The frozen source checks projected changes, handles disputed cart results throug
 [Decision](update-plan-agent-v106-2026-12-22.md) · [Forward review](analysis/v106-plan/README.md) · [Function and state coverage](analysis/v106-plan/out/coverage.csv.xz) · [Field lineage](analysis/v106-plan/out/lineage.csv.xz) · [Focused trials](analysis/v106-plan/out/focused.csv) · [General visits](analysis/v106-plan/out/comparison.csv) · [Replay](analysis/v106-plan/replay.md) · [Verification](analysis/v106-plan/out/verified.json)
 
 Approve staged development of instruction and fact recovery, optional cart quantities, offer-bound approval and early quote reconciliation. The chosen experiment retained every recorded field on 3,512 general visits. On 216 targeted entries it reduced wrong orders from 52 to 24 and wrong edits from 22 to zero. A broader alternative with no wrong orders on those entries lost 134 valid general orders. Permission history, missing unit prices, changed identity and incomplete owner evidence require further work. Keep the v105 archive and the release hold.
+
+## December 22 · v106 local freeze
+
+[Archive](agent_v106.py) · [Record](agent_v106.json) · [Build and controls](analysis/v106-build/README.md) · [Verification](analysis/v106-build/out/verified.json) · [Independent check](dist/gate-v106.json)
+
+Six methods now check literal buyer restrictions, scoped evidence, typed cart quantities, current offer approval and currency and price changes. Wrong order and edit sends moved from 52 and 22 to 24 and zero on 216 local entries. The 3,512 general histories retained the same recorded paths and call counts. Both 550-comparison reports agree. The first loaded timing overrun and the full passing repeat remain in the build evidence. Release is held.
