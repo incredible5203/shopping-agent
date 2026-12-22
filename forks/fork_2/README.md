@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** [Train v120](freeze-agent-v120-Codex-2026-12-22.md) is frozen for local evaluation. The [implementation review](build-log-agent-v120-Codex.md) and [independent checks](analysis/v120-build/README-Codex.md) reproduce the selected payment, copy and cart operation changes. Mixed visits recover 64 purchases and eight preparations. Improper payments and edits remain unresolved.
+
 **December 22, 2026.** The [frozen v119 review](analysis/v120-plan/review-Codex.md) follows instructions through seller acceptance and settlement. The [v120 plan](update-plan-agent-v120-Codex-2026-12-22.md) recovers 64 purchases and 8 preparations in local trials. It rejects a variant that introduced 16 improper payments. The [test records](analysis/v120-plan/README-Codex.md) cover the remaining failures and the separate limits on a future release.
 
 **December 22, 2026.** [Train v119](freeze-agent-v119-Codex-2026-12-22.md) is frozen for local evaluation. [Build checks](build-log-agent-v119-Codex.md) show 120 recovered visits in 3,880 mixed cases, lower local request counts and 248 remaining failures. [Independent evidence](analysis/v119-build/README-Codex.md) includes the archived source map and paired actions. Release remains blocked.
