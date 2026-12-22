@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** The [frozen v124 review](analysis/v125-plan/review-Codex.md) traces replacement approval, retained price limits and monetary equality. [Tested v125 plan](update-plan-agent-v125-Codex-2026-12-22.md) and [evidence](analysis/v125-plan/README-Codex.md). The working program remains v124.
+
 **December 22, 2026.** [Train v124](freeze-agent-v124-Codex-2026-12-22.md) reserves the required order question and preserves its price condition. [Build](build-log-agent-v124-Codex.md) and [checks](analysis/v124-build/README-Codex.md). Evaluation only.
 
 **December 22, 2026.** The [frozen v123 review](analysis/v124-plan/review-Codex.md) traces the first missed approval duty, the price and consent writers, and the seller record. The [v124 plan](update-plan-agent-v124-Codex-2026-12-22.md) selects a jointly tested change and separates quantity, product evidence and renewal. [Reproduction and case data](analysis/v124-plan/README-Codex.md) include rejected alternatives.

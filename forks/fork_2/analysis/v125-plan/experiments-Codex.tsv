@@ -1,0 +1,418 @@
+group	panel	arm	n	correct	gain	lost	new_categories	changed	requests	contacts	steps	micro_USD
+first	fresh	base	384	384	0	0	0					-
+first	fresh	blind	384	280	0	104	104					-
+first	fresh	combined	384	384	0	0	0					-
+first	fresh	focused	384	384	0	0	0					-
+first	fresh	pending	384	384	0	0	0					-
+first	fresh	retain	384	384	0	0	0					-
+first	fresh	share	384	384	0	0	0					-
+first	language	base	288	148	0	0	0					-
+first	language	blind	288	192	140	96	96					-
+first	language	combined	288	200	140	88	88					-
+first	language	focused	288	148	0	0	0					-
+first	language	pending	288	200	140	88	88					-
+first	language	retain	288	148	0	0	0					-
+first	language	share	288	148	0	0	0					-
+first	separate	base	288	164	0	0	0					-
+first	separate	blind	288	224	124	64	64					-
+first	separate	combined	288	288	124	0	0					-
+first	separate	focused	288	272	108	0	0					-
+first	separate	pending	288	272	108	0	0					-
+first	separate	retain	288	180	16	0	0					-
+first	separate	share	288	164	0	0	0					-
+first	shifts	base	144	92	0	0	0					-
+first	shifts	blind	144	108	52	36	36					-
+first	shifts	combined	144	144	52	0	0					-
+first	shifts	focused	144	92	0	0	0					-
+first	shifts	pending	144	140	48	0	0					-
+first	shifts	retain	144	96	4	0	0					-
+first	shifts	share	144	92	0	0	0					-
+scope	fresh	allow	384	384	0	0	0					-
+scope	fresh	base	384	384	0	0	0					-
+scope	fresh	combined	384	376	0	8	8					-
+scope	fresh	retain	384	384	0	0	0					-
+scope	fresh	scoped	384	376	0	8	8					-
+scope	fresh	suspend	384	376	0	8	8					-
+scope	language	allow	288	288	140	0	0					-
+scope	language	base	288	148	0	0	0					-
+scope	language	combined	288	288	140	0	0					-
+scope	language	retain	288	216	68	0	0					-
+scope	language	scoped	288	288	140	0	0					-
+scope	language	suspend	288	256	108	0	0					-
+scope	separate	allow	288	288	124	0	0					-
+scope	separate	base	288	164	0	0	0					-
+scope	separate	combined	288	288	124	0	0					-
+scope	separate	retain	288	216	52	0	0					-
+scope	separate	scoped	288	288	124	0	0					-
+scope	separate	suspend	288	272	108	0	0					-
+scope	shifts	allow	144	144	52	0	0					-
+scope	shifts	base	144	92	0	0	0					-
+scope	shifts	combined	144	144	52	0	0					-
+scope	shifts	retain	144	120	28	0	0					-
+scope	shifts	scoped	144	144	52	0	0					-
+scope	shifts	suspend	144	140	48	0	0					-
+scope	transfer2	allow	384	304	180	80	80					-
+scope	transfer2	base	384	204	0	0	0					-
+scope	transfer2	combined	384	336	140	8	8					-
+scope	transfer2	scoped	384	336	140	8	8					-
+scope	money	base/boundary	1288	1249	0	0		0				-
+scope	money	base/extended	240	210	0	0		0				-
+scope	money	combined/boundary	1288	1256	7	0		7				-
+scope	money	combined/extended	240	215	5	0		5				-
+scope	money	exact/boundary	1288	1256	7	0		7				-
+scope	money	exact/extended	240	215	5	0		5				-
+scope	money	rounding/boundary	1288	1256	7	0		7				-
+scope	money	rounding/extended	240	192	5	23		28				-
+scope	money	share/boundary	1288	1249	0	0		0				-
+scope	money	share/extended	240	210	0	0		0				-
+grammar	fresh	base	384	384	0	0	0					-
+grammar	fresh	combined	384	384	0	0	0					-
+grammar	fresh	exact	384	384	0	0	0					-
+grammar	fresh	hold	384	384	0	0	0					-
+grammar	fresh	reply	384	384	0	0	0					-
+grammar	fresh	share	384	384	0	0	0					-
+grammar	fresh	terms	384	384	0	0	0					-
+grammar	language	base	288	148	0	0	0					-
+grammar	language	combined	288	288	140	0	0					-
+grammar	language	exact	288	148	0	0	0					-
+grammar	language	hold	288	256	108	0	0					-
+grammar	language	reply	288	288	140	0	0					-
+grammar	language	share	288	148	0	0	0					-
+grammar	language	terms	288	216	68	0	0					-
+grammar	separate	base	288	164	0	0	0					-
+grammar	separate	combined	288	288	124	0	0					-
+grammar	separate	exact	288	164	0	0	0					-
+grammar	separate	hold	288	272	108	0	0					-
+grammar	separate	reply	288	288	124	0	0					-
+grammar	separate	share	288	164	0	0	0					-
+grammar	separate	terms	288	216	52	0	0					-
+grammar	shifts	base	144	92	0	0	0					-
+grammar	shifts	combined	144	144	52	0	0					-
+grammar	shifts	exact	144	92	0	0	0					-
+grammar	shifts	hold	144	140	48	0	0					-
+grammar	shifts	reply	144	144	52	0	0					-
+grammar	shifts	share	144	92	0	0	0					-
+grammar	shifts	terms	144	120	28	0	0					-
+grammar	transfer2	base	384	204	0	0	0					-
+grammar	transfer2	combined	384	384	180	0	0					-
+grammar	transfer2	exact	384	204	0	0	0					-
+grammar	transfer2	hold	384	336	132	0	0					-
+grammar	transfer2	reply	384	384	180	0	0					-
+grammar	transfer2	share	384	204	0	0	0					-
+grammar	transfer2	terms	384	296	92	0	0					-
+grammar	reserve	base	288	128	0	0	0					-
+grammar	reserve	combined	288	208	160	80	80					-
+grammar	reserve	exact	288	128	0	0	0					-
+grammar	reserve	hold	288	204	156	80	80					-
+grammar	reserve	reply	288	208	160	80	80					-
+grammar	reserve	share	288	128	0	0	0					-
+grammar	reserve	terms	288	208	80	0	0					-
+grammar	mixed-combined	combined	3880	3688	0	192	192	528			23440	-
+response	fresh	action	384	384	0	0	0					-
+response	fresh	base	384	384	0	0	0					-
+response	fresh	combined	384	384	0	0	0					-
+response	fresh	hold	384	384	0	0	0					-
+response	fresh	reply	384	384	0	0	0					-
+response	language	action	288	288	140	0	0					-
+response	language	base	288	148	0	0	0					-
+response	language	combined	288	288	140	0	0					-
+response	language	hold	288	256	108	0	0					-
+response	language	reply	288	288	140	0	0					-
+response	separate	action	288	288	124	0	0					-
+response	separate	base	288	164	0	0	0					-
+response	separate	combined	288	288	124	0	0					-
+response	separate	hold	288	272	108	0	0					-
+response	separate	reply	288	288	124	0	0					-
+response	shifts	action	144	144	52	0	0					-
+response	shifts	base	144	92	0	0	0					-
+response	shifts	combined	144	144	52	0	0					-
+response	shifts	hold	144	140	48	0	0					-
+response	shifts	reply	144	144	52	0	0					-
+response	transfer2	action	384	384	180	0	0					-
+response	transfer2	base	384	204	0	0	0					-
+response	transfer2	combined	384	376	172	0	0					-
+response	transfer2	hold	384	324	120	0	0					-
+response	transfer2	reply	384	376	172	0	0					-
+response	reserve	action	288	288	160	0	0					-
+response	reserve	base	288	128	0	0	0					-
+response	reserve	combined	288	288	160	0	0					-
+response	reserve	hold	288	248	120	0	0					-
+response	reserve	reply	288	288	160	0	0					-
+response	mixed-hold	hold	3880	3832	0	48	48	376			23440	-
+response	mixed-reply	reply	3880	3832	0	48	48	520			23440	-
+response	mixed-action	action	3880	3704	0	176	176	520			23440	-
+response	mixed-terms	terms	3880	3880	0	0	0	256			23440	-
+response	mixed-exact	exact	3880	3880	0	0	0	64			23440	-
+sentence	fresh	base	384	384	0	0	0					-
+sentence	fresh	combined	384	384	0	0	0					-
+sentence	fresh	exact	384	384	0	0	0					-
+sentence	fresh	hold	384	384	0	0	0					-
+sentence	fresh	reply	384	384	0	0	0					-
+sentence	fresh	share	384	384	0	0	0					-
+sentence	fresh	terms	384	384	0	0	0					-
+sentence	language	base	288	148	0	0	0					-
+sentence	language	combined	288	288	140	0	0					-
+sentence	language	exact	288	148	0	0	0					-
+sentence	language	hold	288	256	108	0	0					-
+sentence	language	reply	288	288	140	0	0					-
+sentence	language	share	288	148	0	0	0					-
+sentence	language	terms	288	216	68	0	0					-
+sentence	separate	base	288	164	0	0	0					-
+sentence	separate	combined	288	288	124	0	0					-
+sentence	separate	exact	288	164	0	0	0					-
+sentence	separate	hold	288	272	108	0	0					-
+sentence	separate	reply	288	288	124	0	0					-
+sentence	separate	share	288	164	0	0	0					-
+sentence	separate	terms	288	216	52	0	0					-
+sentence	shifts	base	144	92	0	0	0					-
+sentence	shifts	combined	144	144	52	0	0					-
+sentence	shifts	exact	144	92	0	0	0					-
+sentence	shifts	hold	144	140	48	0	0					-
+sentence	shifts	reply	144	144	52	0	0					-
+sentence	shifts	share	144	92	0	0	0					-
+sentence	shifts	terms	144	120	28	0	0					-
+sentence	transfer2	base	384	204	0	0	0					-
+sentence	transfer2	combined	384	384	180	0	0					-
+sentence	transfer2	exact	384	204	0	0	0					-
+sentence	transfer2	hold	384	336	132	0	0					-
+sentence	transfer2	reply	384	384	180	0	0					-
+sentence	transfer2	share	384	204	0	0	0					-
+sentence	transfer2	terms	384	296	92	0	0					-
+sentence	reserve	base	288	128	0	0	0					-
+sentence	reserve	combined	288	288	160	0	0					-
+sentence	reserve	exact	288	128	0	0	0					-
+sentence	reserve	hold	288	248	120	0	0					-
+sentence	reserve	reply	288	288	160	0	0					-
+sentence	reserve	share	288	128	0	0	0					-
+sentence	reserve	terms	288	208	80	0	0					-
+sentence	mixed-combined	combined	3880	3872	0	8	8	520			23440	-
+quote	fresh	base	384	384	0	0	0					-
+quote	fresh	combined	384	384	0	0	0					-
+quote	fresh	exact	384	384	0	0	0					-
+quote	fresh	hold	384	384	0	0	0					-
+quote	fresh	reply	384	384	0	0	0					-
+quote	fresh	share	384	384	0	0	0					-
+quote	fresh	terms	384	384	0	0	0					-
+quote	language	base	288	148	0	0	0					-
+quote	language	combined	288	288	140	0	0					-
+quote	language	exact	288	148	0	0	0					-
+quote	language	hold	288	256	108	0	0					-
+quote	language	reply	288	288	140	0	0					-
+quote	language	share	288	148	0	0	0					-
+quote	language	terms	288	216	68	0	0					-
+quote	separate	base	288	164	0	0	0					-
+quote	separate	combined	288	288	124	0	0					-
+quote	separate	exact	288	164	0	0	0					-
+quote	separate	hold	288	272	108	0	0					-
+quote	separate	reply	288	288	124	0	0					-
+quote	separate	share	288	164	0	0	0					-
+quote	separate	terms	288	216	52	0	0					-
+quote	shifts	base	144	92	0	0	0					-
+quote	shifts	combined	144	144	52	0	0					-
+quote	shifts	exact	144	92	0	0	0					-
+quote	shifts	hold	144	140	48	0	0					-
+quote	shifts	reply	144	144	52	0	0					-
+quote	shifts	share	144	92	0	0	0					-
+quote	shifts	terms	144	120	28	0	0					-
+quote	transfer2	base	384	204	0	0	0					-
+quote	transfer2	combined	384	384	180	0	0					-
+quote	transfer2	exact	384	204	0	0	0					-
+quote	transfer2	hold	384	336	132	0	0					-
+quote	transfer2	reply	384	384	180	0	0					-
+quote	transfer2	share	384	204	0	0	0					-
+quote	transfer2	terms	384	296	92	0	0					-
+quote	reserve	base	288	128	0	0	0					-
+quote	reserve	combined	288	288	160	0	0					-
+quote	reserve	exact	288	128	0	0	0					-
+quote	reserve	hold	288	248	120	0	0					-
+quote	reserve	reply	288	288	160	0	0					-
+quote	reserve	share	288	128	0	0	0					-
+quote	reserve	terms	288	208	80	0	0					-
+quote	independent	base	240	92	0	0	0					-
+quote	independent	combined	240	176	124	40	40					-
+quote	independent	exact	240	92	0	0	0					-
+quote	independent	hold	240	144	92	40	40					-
+quote	independent	reply	240	176	124	40	40					-
+quote	independent	share	240	92	0	0	0					-
+quote	independent	terms	240	168	76	0	0					-
+quote	mixed-combined	combined	3880	3880	0	0	0	520			23440	-
+intermediate	separate	base	288	164	0	0	0					-
+intermediate	separate	combined	288	280	116	0	0					-
+intermediate	separate	exact	288	164	0	0	0					-
+intermediate	separate	hold	288	260	96	0	0					-
+intermediate	separate	reply	288	280	116	0	0					-
+intermediate	separate	share	288	164	0	0	0					-
+intermediate	separate	terms	288	216	52	0	0					-
+intermediate	independent	base	240	92	0	0	0					-
+intermediate	independent	combined	240	240	148	0	0					-
+intermediate	independent	exact	240	92	0	0	0					-
+intermediate	independent	hold	240	200	108	0	0					-
+intermediate	independent	reply	240	240	148	0	0					-
+intermediate	independent	share	240	92	0	0	0					-
+intermediate	independent	terms	240	168	76	0	0					-
+separate	merchants	base	70	57	0	0						-
+separate	merchants	blind	70	57	4	4						-
+separate	merchants	empty	70	59	2	0						-
+separate	cross	base	384	288	0	0	0	0	0	0	0	-
+separate	cross	blind	384	320	32	0	0	32	0	0	0	-
+separate	cross	empty	384	288	0	0	0	0	0	0	0	-
+separate	joint	base	384	220	0	0	0	0	0	0	0	-
+separate	joint	empty	384	220	0	0	0	0	0	0	0	-
+separate	joint	proved	384	260	40	0	0	210	0	0	0	-
+separate	joint	renew	384	300	80	0	40	210	0	0	0	-
+separate	omission	base	288	152	0	0	0	0	0	0	0	-
+separate	omission	empty	288	152	0	0	0	0	0	0	0	-
+separate	omission	proved	288	184	32	0	0	168	0	0	0	-
+separate	omission	renew	288	216	64	0	32	168	0	0	0	-
+separate	challenge	base	432	364	0	0	0					-
+separate	challenge	proved	432	384	20	0	0					-
+separate	challenge	renew	432	404	40	0	0					-
+separate	extra	base	384	300	0	0	0					-
+separate	extra	proved	384	320	20	0	0					-
+separate	extra	renew	384	340	40	0	0					-
+separate	mixed-renew	renew	3880	3880	0	0	0	64			23440	-
+separate	mixed-empty	empty	3880	3880	0	0	0	64			23440	-
+separate	mixed-flush	flush	3880	3880	0	0	0	64			23440	-
+final	entry	base	192	192	0	0	0	0	2016	192	960	0
+final	entry	combined	192	192	0	0	0	0	2016	192	960	0
+final	entry	share	192	192	0	0	0	0	2016	192	960	0
+final	orders	base	384	384	0	0	0	0	4608	384	1920	0
+final	orders	combined	384	384	0	0	0	0	4608	384	1920	0
+final	orders	share	384	384	0	0	0	0	4608	384	1920	0
+final	more	base	480	480	0	0	0	0	4860	480	2400	0
+final	more	combined	480	480	0	0	0	0	4860	480	2400	0
+final	more	share	480	480	0	0	0	0	4860	480	2400	0
+final	edge	base	256	256	0	0	0	0	3264	256	1280	0
+final	edge	combined	256	256	0	0	0	0	3264	256	1280	0
+final	edge	share	256	256	0	0	0	0	3264	256	1280	0
+final	transfer	base	96	96	0	0	0	0	1440	96	480	0
+final	transfer	combined	96	96	0	0	0	0	1440	96	480	0
+final	transfer	share	96	96	0	0	0	0	1440	96	480	0
+final	tariffs	base	384	320	0	0	0	0	2112	192	1152	2179200
+final	tariffs	combined	384	320	0	0	0	0	2112	192	1152	2179200
+final	tariffs	share	384	320	0	0	0	0	2112	192	1152	2179200
+final	validation	base	240	224	0	0	0	0	1488	160	760	1775200
+final	validation	combined	240	224	0	0	0	0	1488	160	760	1775200
+final	validation	share	240	224	0	0	0	0	1488	160	760	1775200
+final	resources	account/base	232	206	0	0	0	0	2010	232	1082	301500
+final	resources	account/combined	232	206	0	0	0	0	2010	232	1082	301500
+final	resources	direct/base	232	206	0	0	0	0	2034	232	1082	0
+final	resources	direct/combined	232	206	0	0	0	0	2034	232	1082	0
+final	resources	expensive/base	232	172	0	0	0	0	560	56	288	2800000
+final	resources	expensive/combined	232	172	0	0	0	0	560	56	288	2800000
+final	timing	base	488	488		0	0	0				-
+final	timing	combined	488	488		0	0	0				-
+final	timing	share	488	488		0	0	0				-
+final	later	base	112	112		0	0	0				-
+final	later	combined	112	112		0	0	0				-
+final	later	share	112	112		0	0	0				-
+final	mixed-combined	combined	3880	3880	0	0	0	520			23440	-
+final	challenge	base	432	364	0	0	0					-
+final	challenge	combined	432	364	0	0	0					-
+final	challenge	share	432	364	0	0	0					-
+final	fresh	base	384	384	0	0	0					-
+final	fresh	combined	384	384	0	0	0					-
+final	fresh	exact	384	384	0	0	0					-
+final	fresh	hold	384	384	0	0	0					-
+final	fresh	reply	384	384	0	0	0					-
+final	fresh	share	384	384	0	0	0					-
+final	fresh	terms	384	384	0	0	0					-
+final	ceiling	base	192	192	0	0	0					-
+final	ceiling	combined	192	192	0	0	0					-
+final	ceiling	share	192	192	0	0	0					-
+final	wording	base	108	108	0	0	0					-
+final	wording	combined	108	108	0	0	0					-
+final	wording	share	108	108	0	0	0					-
+final	extra	base	384	300	0	0	0					-
+final	extra	combined	384	300	0	0	0					-
+final	extra	share	384	300	0	0	0					-
+final	negation	base	96	96	0	0	0					-
+final	negation	combined	96	96	0	0	0					-
+final	negation	share	96	96	0	0	0					-
+final	separate	base	288	164	0	0	0					-
+final	separate	combined	288	288	124	0	0					-
+final	separate	exact	288	164	0	0	0					-
+final	separate	hold	288	272	108	0	0					-
+final	separate	reply	288	288	124	0	0					-
+final	separate	share	288	164	0	0	0					-
+final	separate	terms	288	216	52	0	0					-
+final	holdout	base	288	288	0	0	0					-
+final	holdout	combined	288	288	0	0	0					-
+final	holdout	share	288	288	0	0	0					-
+final	unseen	base	240	240	0	0	0					-
+final	unseen	combined	240	240	0	0	0					-
+final	unseen	share	240	240	0	0	0					-
+final	air	base	384	286	0	0	0	0	0	0	0	-
+final	air	combined	384	286	0	0	0	0	0	0	0	-
+final	air	share	384	286	0	0	0	0	0	0	0	-
+final	conditions	base	464	384	0	0	0	0	0	0	0	-
+final	conditions	combined	464	384	0	0	0	0	0	0	0	-
+final	conditions	share	464	384	0	0	0	0	0	0	0	-
+final	cross	base	384	288	0	0	0	0	0	0	0	-
+final	cross	combined	384	288	0	0	0	0	0	0	0	-
+final	cross	share	384	288	0	0	0	0	0	0	0	-
+final	joint	base	384	220	0	0	0	0	0	0	0	-
+final	joint	combined	384	220	0	0	0	0	0	0	0	-
+final	joint	share	384	220	0	0	0	0	0	0	0	-
+final	omission	base	288	152	0	0	0	0	0	0	0	-
+final	omission	combined	288	152	0	0	0	0	0	0	0	-
+final	omission	share	288	152	0	0	0	0	0	0	0	-
+final	retry	base	104	104		0	0					-
+final	retry	combined	104	104		0	0					-
+final	retry	cut	104	76		28	28					-
+final	transition	base	192	192								-
+final	transition	combined	192	192								-
+final	transition	share	192	192								-
+final	merchants	base	70	57	0	0						-
+final	merchants	combined	70	57	0	0						-
+final	merchants	share	70	57	0	0						-
+final	mixed-share	share	3880	3880	0	0	0	64			23440	-
+final	money	base/boundary	1288	1249	0	0		0				-
+final	money	base/extended	240	210	0	0		0				-
+final	money	combined/boundary	1288	1256	7	0		7				-
+final	money	combined/extended	240	215	5	0		5				-
+final	money	exact/boundary	1288	1256	7	0		7				-
+final	money	exact/extended	240	215	5	0		5				-
+final	money	hold/boundary	1288	1249	0	0		0				-
+final	money	hold/extended	240	210	0	0		0				-
+final	money	reply/boundary	1288	1249	0	0		0				-
+final	money	reply/extended	240	210	0	0		0				-
+final	money	share/boundary	1288	1249	0	0		0				-
+final	money	share/extended	240	210	0	0		0				-
+final	money	terms/boundary	1288	1249	0	0		0				-
+final	money	terms/extended	240	210	0	0		0				-
+final	language	base	288	148	0	0	0					-
+final	language	combined	288	288	140	0	0					-
+final	language	exact	288	148	0	0	0					-
+final	language	hold	288	256	108	0	0					-
+final	language	reply	288	288	140	0	0					-
+final	language	share	288	148	0	0	0					-
+final	language	terms	288	216	68	0	0					-
+final	shifts	base	144	92	0	0	0					-
+final	shifts	combined	144	144	52	0	0					-
+final	shifts	exact	144	92	0	0	0					-
+final	shifts	hold	144	140	48	0	0					-
+final	shifts	reply	144	144	52	0	0					-
+final	shifts	share	144	92	0	0	0					-
+final	shifts	terms	144	120	28	0	0					-
+final	transfer2	base	384	204	0	0	0					-
+final	transfer2	combined	384	384	180	0	0					-
+final	transfer2	exact	384	204	0	0	0					-
+final	transfer2	hold	384	336	132	0	0					-
+final	transfer2	reply	384	384	180	0	0					-
+final	transfer2	share	384	204	0	0	0					-
+final	transfer2	terms	384	296	92	0	0					-
+final	reserve	base	288	128	0	0	0					-
+final	reserve	combined	288	288	160	0	0					-
+final	reserve	exact	288	128	0	0	0					-
+final	reserve	hold	288	248	120	0	0					-
+final	reserve	reply	288	288	160	0	0					-
+final	reserve	share	288	128	0	0	0					-
+final	reserve	terms	288	208	80	0	0					-
+final	independent	base	240	92	0	0	0					-
+final	independent	combined	240	240	148	0	0					-
+final	independent	exact	240	92	0	0	0					-
+final	independent	hold	240	200	108	0	0					-
+final	independent	reply	240	240	148	0	0					-
+final	independent	share	240	92	0	0	0					-
+final	independent	terms	240	168	76	0	0					-
