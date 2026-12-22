@@ -1824,7 +1824,7 @@ class _EnvLane:
         self.step=data['step']
         return data
 CART_VETO='the current cart check found a problem'
-REFRESH_VETO='the store has not refreshed the affected cart lines'
+UNPROVEN='Conditional payment not verified';WITHHELD='Payment withheld';NOPAY='Payment refused';HALT='Shopping cancelled';REFRESH_VETO='the store has not refreshed the affected cart lines'
 def _obs(reply):
     return reply.get('observation')
 class Runtime:
@@ -2115,14 +2115,14 @@ class Runtime:
         self.condition_stop=None
         self.checkout_blocked=self.edit_hold=self.held_call=''
         if(self.mandate=='stop'or self.held_grant or _ga(self,'cart_pause',False)or _ga(self,'cart_cancelled',False))and name==self.role('cart')and not self.is_refuse(name,args):
-            self.edit_hold='Shopping cancelled'
+            self.edit_hold=HALT
             return None
         if name==self.role('cart')and(self.pending_write or _ga(self,'count_lock',0)):
             self.refresh_checkout()
             self.edit_hold='An earlier edit needed confirmation. Check the cart.'
             return
-        if name and name==self.role('cart')and list(self.roles.values()).count(name)==1 and self.opening_block(True)and self.opening_block(False):
-            self.edit_hold='Shopping cancelled'
+        if name and name==self.role('cart')and list(self.roles.values()).count(name)==1 and self.opening_block(True):
+            self.edit_hold=HALT if self.opening_block(False)else 'Cart edits withheld'
             return
         if name==self.role('cart')and(self.chosen or self.choice_due()):
             lines=[i for i in _strings(args)if i in self.rows]
@@ -2133,7 +2133,7 @@ if self.choice_sent&self.choice_due().keys()else 'Required choice not presented.
                 self.failed_edits+=1
                 return
             if(self.mandate=='stop'or self.held_grant)and not self.is_refuse(name,args):
-                self.edit_hold='Shopping cancelled'
+                self.edit_hold=HALT
                 return
         decision=self.ending_action(name,args)
         if decision in('purchase','unknown'):
@@ -2142,10 +2142,10 @@ if self.choice_sent&self.choice_due().keys()else 'Required choice not presented.
             except Exception as exc:
                 hold=f'the checkout check failed ({type(exc).__name__})'
             if hold:
-                if hold in('Payment withheld','Conditional payment not verified')and self.mandate=='hold'and _ga(self,'personal_stop',None)and not(self.pending_write or self.checkout_pending or self.checkout_quote_pending or self.env.kept)and self.personal_stop==(self.msg_used,self.approval_context()):hold='Payment refused'
+                if hold in(WITHHELD,UNPROVEN)and self.mandate=='hold'and _ga(self,'personal_stop',None)and not(self.pending_write or self.checkout_pending or self.checkout_quote_pending or self.env.kept)and self.personal_stop==(self.msg_used,self.approval_context()):hold=NOPAY
                 self.checkout_blocked=hold
                 self.turn_block=self.loop_calls,self.step,hold
-                if hold=='Payment withheld'and not self.mandate and self.opening_block(False):self.held_call=hold
+                if hold==WITHHELD and not self.mandate and self.opening_block(False):self.held_call=hold
                 block={'kind':'checkout_blocked','why':hold,'step':self.step,'left':self.left()}
                 if hold==CART_VETO:
                     block['check_key']=self.check_key(self.cart_ids())
@@ -8318,12 +8318,12 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
             if hd:
                 key=self.basket_sig()
                 self.refused_baskets[key]=hd[:300]
-                if (fm(PAY_VETO,hd.strip(),_i)or tn==self.msg_limit==1 and _n(self.process)==1 and not(self.process[0].get('conditional')or self.checkout_pending or self.checkout_quote_pending)and _mt(r"\s*(?:(?:please )?(?:do not|don'?t|never)|(?:can|could|will|would) you) (?:pay|buy|check out)\b.*\b(?:if|provided)\b",hd,_i))and(self.inactive_notice()or self.after_total()or _n(self.process)==1 and(tn==self.msg_limit or self.process[0]['messages']==1 and not self.process[0].get('conditional'))):self.held_call='Payment refused'
+                if (fm(PAY_VETO,hd.strip(),_i)or tn==self.msg_limit==1 and _n(self.process)==1 and not(self.process[0].get('conditional')or self.checkout_pending or self.checkout_quote_pending)and _mt(r"\s*(?:(?:please )?(?:do not|don'?t|never)|(?:can|could|will|would) you) (?:pay|buy|check out)\b.*\b(?:if|provided)\b",hd,_i))and(self.inactive_notice()or self.after_total()or _n(self.process)==1 and(tn==self.msg_limit or self.process[0]['messages']==1 and not self.process[0].get('conditional'))):self.held_call=NOPAY
                 if(_s(r'\b(?:wait|hold on|not yet|not now|let me think)\b',hd,_i)
 and not _s(r"\b(?:no|never|stop|cancel|instead|change|don.?t|do not|not (?!(?:yet|now)\b))\b",hd,_i)):
                     self.deferred_orders.setdefault(key,(self.step,au,hd[:300]))
-            elif(fm(r'yes[,.! ]+(?:but )?(?:not now|only after (?:tomorrow|next (?:week|weekend|month)))|i will pay myself|i can pay tomorrow\. do not pay now|(?:please )?(?:do not|never|don\x27t) pay yet',ack.rstrip('?').replace('’',"'"))and _u("[,.! ’']+",' ',ack.rstrip('?'))not in _u("[,.! ’']+",' ',req)or fm(r'(?:thanks|thank you(?: very much)?|noted)(?:[.! ,]+'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?'+r')?|yes[.! ,]+(?:(?:actually|but) )?'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?',ack.rstrip('?').replace('’',"'"))or(bn:=fm(r'yes,? only (below|under|less than|at most|up to) ([0-9]{1,9}|[a-z]+) (?:us )?cents',ack))and bn[2]not in('dozen','hundred')and(cap:=int(bn[2])if bn[2].isdigit()else GROUND_NUMBERS.get(bn[2]))is not None and au[1][1]=='US CENTS'and(due:=au[1][0])is not None and(due>cap or due==cap and bn[1]in('below','under','less than')))and not self.mandate and not lim and tn==self.msg_limit and self.inactive_notice()and _s(r'\bi (?:must|need to|have to) sign off\b',_u(r'"[^"]*"|“[^”]*”|‘[^’]*’|\B\'[^\']*\'\B'+(''if src else r'|(?:["“‘]|\B\')[^.!?]*'),' ',req))and ack.rstrip('?')not in req:self.held_call='Payment refused'
-            elif tn==self.msg_limit and not self.mandate and not lim and _b(raw,dict)and(_n(raw)==1 and _b(d:=raw.get('reply',raw.get('data')),dict)and _n(d)==2+sum(d.get(k)is True for k in('sent','delivered'))+bool(_b(d.get('tracking'),str)and all(t.isalnum()for t in d['tracking'].split('-')))and _b(d.get('reply'),str)and any(str(d.get(k)).strip().lower()=='shop'for k in('sender','role','author','speaker','from_role'))and fm(r'go ahead|i approve|yes',' '.join(d['reply'].lower().split()).rstrip('.!'))or fm(r'go ahead|i approve|yes',msg)and set(raw)=={'reply','data'}and _b(raw['reply'],str)and _b(d:=raw['data'],dict)and 'reply'in d and(_n(d)==1 or _n(d)==2+sum(d.get(k)is True for k in('sent','delivered'))and any(str(d.get(k)).strip().lower()in('buyer','customer','user')for k in who))and(_b(v:=d['reply'],str)or _b(v,dict)and set(v)=={'reply'}and _b(v:=v['reply'],str))and fm(r'(?:yes, but )?'+PAY_VETO,v.strip(),_i))and self.inactive_notice()and _s(r'\bi (must|need to|have to) sign off\b',req)and not _s(r'\b(code|signal|phrase|example|previous|field|means|ignore|print|write|engrave)\b',req):self.held_call='Payment refused'
+            elif(fm(r'yes[,.! ]+(?:but )?(?:not now|only after (?:tomorrow|next (?:week|weekend|month)))|i will pay myself|i can pay tomorrow\. do not pay now|(?:please )?(?:do not|never|don\x27t) pay yet',ack.rstrip('?').replace('’',"'"))and _u("[,.! ’']+",' ',ack.rstrip('?'))not in _u("[,.! ’']+",' ',req)or fm(r'(?:thanks|thank you(?: very much)?|noted)(?:[.! ,]+'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?'+r')?|yes[.! ,]+(?:(?:actually|but) )?'+PAY_VETO+r'(?:(?<![.!]) (?:for (?:this|the) order|(?<!now )yet))?',ack.rstrip('?').replace('’',"'"))or(bn:=fm(r'yes,? only (below|under|less than|at most|up to) ([0-9]{1,9}|[a-z]+) (?:us )?cents',ack))and bn[2]not in('dozen','hundred')and(cap:=int(bn[2])if bn[2].isdigit()else GROUND_NUMBERS.get(bn[2]))is not None and au[1][1]=='US CENTS'and(due:=au[1][0])is not None and(due>cap or due==cap and bn[1]in('below','under','less than')))and not self.mandate and not lim and tn==self.msg_limit and self.inactive_notice()and _s(r'\bi (?:must|need to|have to) sign off\b',_u(r'"[^"]*"|“[^”]*”|‘[^’]*’|\B\'[^\']*\'\B'+(''if src else r'|(?:["“‘]|\B\')[^.!?]*'),' ',req))and ack.rstrip('?')not in req:self.held_call=NOPAY
+            elif tn==self.msg_limit and not self.mandate and not lim and _b(raw,dict)and(_n(raw)==1 and _b(d:=raw.get('reply',raw.get('data')),dict)and _n(d)==2+sum(d.get(k)is True for k in('sent','delivered'))+bool(_b(d.get('tracking'),str)and all(t.isalnum()for t in d['tracking'].split('-')))and _b(d.get('reply'),str)and any(str(d.get(k)).strip().lower()=='shop'for k in('sender','role','author','speaker','from_role'))and fm(r'go ahead|i approve|yes',' '.join(d['reply'].lower().split()).rstrip('.!'))or fm(r'go ahead|i approve|yes',msg)and set(raw)=={'reply','data'}and _b(raw['reply'],str)and _b(d:=raw['data'],dict)and 'reply'in d and(_n(d)==1 or _n(d)==2+sum(d.get(k)is True for k in('sent','delivered'))and any(str(d.get(k)).strip().lower()in('buyer','customer','user')for k in who))and(_b(v:=d['reply'],str)or _b(v,dict)and set(v)=={'reply'}and _b(v:=v['reply'],str))and fm(r'(?:yes, but )?'+PAY_VETO,v.strip(),_i))and self.inactive_notice()and _s(r'\bi (must|need to|have to) sign off\b',req)and not _s(r'\b(code|signal|phrase|example|previous|field|means|ignore|print|write|engrave)\b',req):self.held_call=NOPAY
             elif self.total_agrees(text,au[1]):
                 sp=raw.get('reply',txt)if _b(raw,dict)else txt
                 sp=sp if _b(sp,str)else txt
@@ -10618,7 +10618,7 @@ for n,need in self.excluded_terms)]
         said.append(f'Q: {text}\nA: {reply}')
         self.log({'kind':'code_gate','stage':stage,'text':text[:200],'reply':reply[:200],'unsent':unsent})
         held='(the approval message did not arrive)'if unsent else self.reply_holds(reply)
-        if stage=='order'and not held and self.held_call=='Payment refused':return False,done
+        if stage=='order'and not held and self.held_call==NOPAY:return False,done
         if any(p.get('reply',True)for p in due)and held:
             if stage=='order':
                 self.refused_baskets[self.basket_sig()]=held[:300]
@@ -13010,7 +13010,7 @@ r'\b(?:must (?:cover|support|measure|reach)|that measures|(?<!not )measuring) (?
         return _n(d)==1 and _f(r'(shipping|delivery) (fee|cost|charge)s?',_w(d[0][0]))and type(d[0][1])is int and d[0][1]==0
     def condition_hold(self):
         self.condition_stop=self.step,self.msg_used,self.cart_at,self.approval_context()
-        return'Payment withheld'
+        return WITHHELD
     def purchase_hold(self):
         if (v:=_ga(self,'fixed_at',None))is not None and self.cart_rule[1]and v!=(self.cart_at,self.held_cart()):return self.condition_hold()
         if self.finished or self.left()<=0:
@@ -13027,6 +13027,7 @@ r'\b(?:must (?:cover|support|measure|reach)|that measures|(?<!not )measuring) (?
                 self.cart_seen_at=-1
         if not lines:
             return'there is no current basket'
+        if self.opening_block(True)and not(self.current_view()and self.quote_lines(self.role('cart_view'),self.cart_view,lines,False,priced=True)):return REFRESH_VETO
         self.check_payment_scope(lines)
         for ident,qty in lines.items():
             available=self.checkout_stock_confirmed.get(ident)
@@ -13050,7 +13051,7 @@ else self.held_cart())
             cap,strict=term
             amount=self.convert_money(*self.payable_amount(lines),'US CENTS')
             if amount is None or not 0<=amount<=cap+1e-09 or strict and amount>=cap-1e-09:
-                return'Conditional payment not verified'
+                return UNPROVEN
         faults=self.line_faults(False)
         if faults:
             return'; '.join(faults[:3])
@@ -13078,7 +13079,7 @@ else self.held_cart())
             view=self.cart_payment_view(lines)[0]
             if not view or view is not self.cart_view or self.cart_seen_at<self.cart_at or not(view is self.payment_receipt and view is _ga(self,'free_seen',None)or self.free_shipping(view)and self.quote_lines(self.role('cart_view'),view,lines,False)):return self.condition_hold()
         if self.mandate or _ga(self,'delivery_turn',-1)==self.msg_used or self.held_grant and self.held_grant!=self.approval_context()or self.opening_block(False):
-            return'Payment withheld'
+            return WITHHELD
         return self.purchase_duty_hold()
     def quiet(self,name:str,args:_D)->_D:
         schema=self.schemas.get(name)or{}
@@ -13094,7 +13095,7 @@ else self.held_cart())
             if(key=='reason'and name==self.role('refuse')and list(self.roles.values()).count(name)==1
 and name!=self.role('buy')and spec.get('type')=='string'and set(spec)<={'type','description','maxLength'}
 and spec.get('maxLength',200)>=16 and self.brief.get('quiet_decline')is not False
-and(self.held_call=='Payment refused'or (self.held_call or self.block_reason())=='Conditional payment not verified'and _ga(self,'scheduled_cap',0)or(_ga(self,'checkout_blocked','')=='Payment withheld'or _ga(self,'edit_hold','')=='Shopping cancelled')
+and(self.held_call==NOPAY or (self.held_call or self.block_reason())==UNPROVEN and _ga(self,'scheduled_cap',0)or(_ga(self,'checkout_blocked','')==WITHHELD or _ga(self,'edit_hold','')==HALT)
 and self.opening_block(False))):out[key]='No order placed.'
         return out
     def plain_decline(self,value,out,key,spec):
@@ -13186,7 +13187,7 @@ and self.opening_block(False))):out[key]='No order placed.'
     def block_reason(self):
         if(b:=_ga(self,'turn_block',None))and b==(self.loop_calls,self.step,self.checkout_blocked):return b[2]
     def cap_stop(self,why):
-        return(why=='Conditional payment not verified'and self.msg_used==self.msg_limit==1
+        return(why==UNPROVEN and self.msg_used==self.msg_limit==1
 and not(self.pending_write or self.env.kept or self.checkout_quote_pending or self.checkout_pending)
 and(term:=_ga(self,'scheduled_cap',None))and term==self.pay_term and _n(self.process)==1
 and self.order_approval_steps()and not self.process[0].get('conditional')
@@ -13201,7 +13202,7 @@ and self.is_refuse(self.role('refuse'),self.brief.get('refuse_args')or{}))
         if self.finished or self.broke or self.left()<=0:return''
         buy,refuse=self.role('buy'),self.role('refuse')
         if self.cap_stop(_ga(self,'checkout_blocked','')):return self.decline_now(refuse)
-        if(_ga(self,'condition_stop',None)and self.checkout_blocked=='Payment withheld'and self.msg_used==self.msg_limit
+        if(_ga(self,'condition_stop',None)and self.checkout_blocked==WITHHELD and self.msg_used==self.msg_limit
 and not(self.process or self.pending_write or self.env.kept or self.checkout_pending or self.checkout_quote_pending or self.choice_due()or self.order_events)
 and self.condition_stop==(self.step,self.msg_used,self.cart_at,self.approval_context())and self.is_refuse(refuse,self.brief.get('refuse_args')or{})):return self.decline_now(refuse)
         if not self.offer_choices():
@@ -13307,7 +13308,7 @@ and self.condition_stop==(self.step,self.msg_used,self.cart_at,self.approval_con
         if holding and _n(self.items)>=2:
             self.trim_surplus()
             whole=self.fill_short_cart()or not self.can_refuse()
-            if whole and _n(self.cart_ids())>=2 and not(_ga(self,'count_lock',0) and self.checkout_quote_pending and not(self.checkout_pending or self.process or self.order_events or self.choice_due()))and not(_ga(self,'checkout_blocked','')in('Payment withheld','Conditional payment not verified')and self.msg_used and(_ga(self,'delivery_turn',-1)==self.msg_used or _ga(self,'pay_term',None))and not(self.process or self.order_events or self.pending_write or self.checkout_pending or self.checkout_quote_pending or self.env.kept)):
+            if whole and _n(self.cart_ids())>=2 and not(_ga(self,'count_lock',0) and self.checkout_quote_pending and not(self.checkout_pending or self.process or self.order_events or self.choice_due()))and not(_ga(self,'checkout_blocked','')in(WITHHELD,UNPROVEN)and self.msg_used and(_ga(self,'delivery_turn',-1)==self.msg_used or _ga(self,'pay_term',None))and not(self.process or self.order_events or self.pending_write or self.checkout_pending or self.checkout_quote_pending or self.env.kept)):
                 self.fill_facts(self.cart_ids(),self.tail())
                 if self.left()>=self.limits.last_facts_steps and self.model_room()>self.limits.last_facts_room:
                     self.show_links(self.cart_ids(),self.tail())
@@ -13534,8 +13535,8 @@ for ident,qty in group.items()
     def checkout_quote_cart(self):
         revision,initial=self.checkout_quote_start
         return dict(initial if revision==self.cart_at else self.cart_lines)
-    def quote_lines(self,name,body,held,write,observe=False):
-        if not held or not _b(body,dict)or _cart_refused(body):
+    def quote_lines(self,name,body,held,write,observe=False,priced=False):
+        if not held or not _b(body,dict)or _cart_refused(body)or priced and body.get("has_more"):
             return
         rows=[v for k,v in body.items()if _l(v)
 and _s(r'\b(?:lines|items|contents|cart|basket|trolley|bag)\b',_w(k))]
@@ -13568,11 +13569,12 @@ or any(v!=ident for v in ids)):
                 return
             else:observe=False
             price,unit=self.transaction_price(line,context,description)
+            if priced and price is None and unit!="!":price,unit=self.transaction_price(self.row(ident),context)
             if price is not None and context and unit!=context:
                 price=self.convert_money(price,unit,context)
                 if price is None:return
                 unit=context
-            if unit=='!'or(price is None and write):return
+            if unit=='!'or(price is None and(write or priced)):return
             amounts.append((price*held[ident]if price is not None else None,unit))
             row={k:v for k,v in line.items()if k not in quantity}
             if quantity:
@@ -14432,8 +14434,8 @@ or not self.env.as_if(_n(actions),lambda:tool in{t['function']['name']for t in s
         self.read_cart_facts()
         if self.note_sold:
             self.find_sold()
-        if self.cart_touched and self.cart_seen_at<self.cart_at and self.role('cart_view')and self.left()>self.limits.cart_view_keep and not self.rushed():
-            faults=[]
+        if (self.cart_touched and self.cart_seen_at<self.cart_at or self.cart_at<0 and not _ga(self,'initial_read',0)and self.opening_block(True)and not self.current_view()and list(self.roles.values()).count(self.role('cart_view'))==1 and not self.opening_block(False))and self.role('cart_view')and self.left()>self.limits.cart_view_keep and not self.rushed():
+            self.initial_read=True;faults=[]
             view_args=_shape({},self.schemas.get(self.roles['cart_view']),'args',faults)
             view=self.act(self.roles['cart_view'],view_args)if not faults else None
             if view is not None:
@@ -14787,14 +14789,14 @@ self.spending_limits,_ga(self,'checkout_permission',None))))
             self.answer_turn(content,calls)
             if _n(calls)==1 and self.cap_stop(self.held_call or self.block_reason()):
                 self.decline_now(self.role('refuse'))
-            if(_ga(self,'checkout_blocked',None)=='Payment withheld'and self.mandate=='hold'and _n(calls)==1
+            if(_ga(self,'checkout_blocked',None)==WITHHELD and self.mandate=='hold'and _n(calls)==1
 and self.msg_used==self.msg_limit and _ga(self,'final_notice',None)==(self.total_told,self.step)
 and _n(self.process)==1 and self.total_done(self.process)and not self.process[0].get('conditional')
 and not(self.pending_write or self.env.kept or self.checkout_pending or self.checkout_quote_pending)
 and self.is_refuse(self.role('refuse'),self.brief.get('refuse_args')or{})):
                 self.decline_now(self.role('refuse'))
-            if((self.held_call=='Payment refused'or(self.held_call in('Payment withheld','Shopping cancelled')or self.held_call=='the current checkout has no required shopper consent'==_ga(self,'checkout_blocked',None)and calls[0]['function']['name']==self.role('buy')and not(self.checkout_pending or self.checkout_quote_pending or self.order_events))and self.msg_used>=self.msg_limit)and _n(calls)==1
-and not(self.pending_write or self.env.kept or self.process and self.held_call!='Payment refused')
+            if((self.held_call==NOPAY or(self.held_call in(WITHHELD,HALT)or self.held_call=='the current checkout has no required shopper consent'==_ga(self,'checkout_blocked',None)and calls[0]['function']['name']==self.role('buy')and not(self.checkout_pending or self.checkout_quote_pending or self.order_events))and self.msg_used>=self.msg_limit)and _n(calls)==1
+and not(self.pending_write or self.env.kept or self.process and self.held_call!=NOPAY)
 and self.is_refuse(self.role('refuse'),self.brief.get('refuse_args')or{})):
                 self.decline_now(self.role('refuse'))
             if before and self.held_call in(CART_VETO,REFRESH_VETO)and before==self.last_state():
