@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** The [frozen v122 review](analysis/v123-plan/review-Codex.md) traces decisions from agent entry to the seller ledger. The [v123 plan](update-plan-agent-v123-Codex-2026-12-22.md) separates reply interpretation, price conditions, current seller evidence and renewed permission. [Reproduction and case data](analysis/v123-plan/README-Codex.md) include failed alternatives.
+
 **December 22, 2026.** [Train v122](freeze-agent-v122-Codex-2026-12-22.md) is frozen for offline evaluation. The [build review](build-log-agent-v122-Codex.md) records the first rejected helper, the replacement and the repeated checks. Full-entry success rose from 180 to 206 in 232 scripted cases. The [verification guide](analysis/v122-build/README-Codex.md) links the 20,135 bindings and the paired observations.
 
 **December 22, 2026.** The [frozen v121 review](analysis/v122-plan/review-Codex.md) follows the first incorrect action from request parsing through the seller receipt. The [v122 decision](update-plan-agent-v122-Codex-2026-12-22.md) combines literal recovery, a limited check before adding an item and price retention. [Experiments and reproduction](analysis/v122-plan/README-Codex.md) include the rejected alternatives and per-episode costs.
