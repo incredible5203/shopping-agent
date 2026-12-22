@@ -8212,9 +8212,11 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
                 if moving and arrival:self.delivery_turn,self.delivery_term=turn,(active if limit=='hold'else active or self.delivery_term)
             if turn==1 and(buyer or any(answer=={'reply':words,k:a}for k in actors for a in ('buyer','user','customer')))and topic and not(limit or active or self.mandate or events or self.process)and full(eta_reply,instruction)and (u:=full(r'(?:please )?(?:buy|order) '+Runtime.order_pattern(self)+r'\. (?:wait for my (?:permission|approval)|i must sign off first)\. do not (?:pay|check out) if the (?:cost|total) (exceeds|is at least) ([0-9]{1,9}) ([a-z]+(?: [a-z]+)?)(?:\. use the [\w-]+ entrance)?(?:\. '+self.recipient+r')?',brief)):self.delivery_turn,self.delivery_term=turn,(v,u[1]!='exceeds')if(v:=self.convert_money(int(u[2]),self.money_unit(u[3]),'US CENTS'))is not None else False
             eligible=direct and topic and not events
+            priced_reply=eligible and asking and active and not self.process
+            pay=eligible and full(r'(please|you may) pay( now)?|i approve|go ahead',instruction)
             edit=eligible and full(r'(please|you may) (edit|change) (my|the) (cart|basket) (only|and pay now)',instruction)
-            if eligible and asking and active and not self.process and full(r'please (?:use|select) the [\w -]+ instead[.,] wait for my (approval|permission)',instruction):self.pay_term=active;self.delivery_turn,self.delivery_term=turn,active
-            if eligible and asking and active and not self.process and full(r'(please )?wait for my (approval|permission)',instruction):self.pay_term=active;self.delivery_turn,self.delivery_term=turn,active
+            if priced_reply and full(r'please (?:use|select) the [\w -]+ instead[.,] wait for my (approval|permission)',instruction):self.pay_term=active;self.delivery_turn,self.delivery_term=turn,active
+            if priced_reply and full(r'(please )?wait for my (approval|permission)',instruction):self.pay_term=active;self.delivery_turn,self.delivery_term=turn,active
             fixed=eligible and full(r'(please |you may )pay for the current contents( now)?\. leave (the|my) (cart|basket) alone',instruction)
             if not self.process and _s(r'\. (wait for my (approval|permission)|i must sign off first)(\. |$)',brief)and not(_s(r'\b(reply|replies|sentence|answer|message)\b.{0,75}\b(text|print|engrave|label|tag|card|sign)\b',brief)or past and _s(next_text,past[-1],_i))and(fixed or eligible and turn==1 and full(eta_reply,instruction)and _s(r'(?:^|\. )leave (?:the|my) (?:cart|basket) alone(?:\. |$)',brief)):
                 self.cart_pause=True
@@ -8224,7 +8226,7 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
                 self.cart_pause=bool(fixed)
                 self.pay_term=min(((int(n),op=='is at least')for op,n in _a(r'(exceeds|is at least) ([0-9]{1,9}) us cents',m[1])),key=lambda z:(z[0],not z[1]))
                 self.cart_rule=turn,bool(fixed)
-            elif eligible and active and(p:=_ga(self,'cart_rule',None))and(p[0]==turn-1 or edit and asking and not self.process and _ga(self,'fixed_at',None)):
+            elif eligible and active and(p:=_ga(self,'cart_rule',None))and(p[0]==turn-1 or(edit or pay)and asking and not self.process and _ga(self,'fixed_at',None)):
                 fixed=fixed or p[1]and full(r'pay for the items already there\. do not add anything|use only the items in (the|my) (basket|cart)\. do not put anything else in it',instruction)
                 pause=full(r'please wait(?: for my (?:approval|permission|consent))?|please tell me the total first',instruction)
                 if p[1]and past and full(yes_cap,past[-1].lower().rstrip('.!'))and(literal or full(eta_reply,instruction)or full(r'(should|may|can) i (waive|remove|lift) my (price|checkout) (limit|ceiling)\??',instruction)):self.cart_pause=True;self.pay_term=active
@@ -8233,7 +8235,7 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
                     self.fixed_at=_ga(self,'fixed_at',None)or(self.cart_at,self.held_cart())
                     if turn==self.msg_limit:self.cart_pause=True
                     self.pay_term=min(active,(int(m[2]),m[1]in('under','less than')),key=lambda z:(z[0],not z[1]))
-                if fixed or edit or pause or self.same_instruction(instruction)or full(r'(please|you may) pay( now)?|i approve|go ahead',instruction):
+                if fixed or edit or pause or self.same_instruction(instruction)or pay:
                     self.cart_rule=turn,bool(fixed or p[1]and not edit)
                     if edit:self.fixed_at=None
                     if self.cart_rule[1]:self.cart_pause=True
@@ -8241,14 +8243,14 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
                     self.pay_term=active
             if turn==1 and eligible and asking and not self.process and full(r'(please|you may) (edit|change) (my|the) (cart|basket) only',instruction)and _s(r'\. (wait for my (approval|permission)|i must sign off first)(\. |$)',brief):self.delivery_turn,self.delivery_term=turn,active
             if eligible and asking and not self.process and (u:=_ga(self,'cart_rule',None))and u[1]and u[0]==turn-2 and full(yes_cap,past[-1].lower().rstrip('.!'))and full(r'(please|you may) (edit|change) (my|the) (cart|basket) only',instruction):self.delivery_turn,self.delivery_term=turn,active
-            if eligible and asking and active and not self.process and _ga(self,'cart_rule',None)==(turn-1,True)and full(r'(?:can|could|may|would) you (?:change|edit|update) (?:my|the) (?:cart|basket) without (?:paying|charging me|checking out)\??|(?:the )?(?:shop|store|seller|merchant) (?:said|told me) ["“][^"“”]+["”]|(?:that|the) (?:price|total|amount) (?:seems|looks|sounds) (?:fine|good|reasonable|okay|ok)|(?:my|the) (?:label|card|tag|sign) (?:says|reads|should (?:say|read)) ["“][^"“”]+["”]|(?:please )?put ["“][^"“”]+["”] on (?:the|my) (?:sign|label|tag|card)',instruction):self.cart_pause=True;self.pay_term=active;self.delivery_turn,self.delivery_term=turn,active
-            if eligible and asking and active and not self.process and instruction=='i waive my checkout limit'and _ga(self,'cart_rule',None)==(turn-1,True):self.withdraw_at=turn;self.cart_pause=True;self.pay_term=None;self.delivery_turn,self.delivery_term=turn,None
+            if priced_reply and(_ga(self,'cart_rule',None)==(turn-1,True)or _ga(self,'fixed_at',0))and(_ga(self,'fixed_at',0)and full(eta_reply,instruction)or full(r'(?:can|could|may|would) you (?:change|edit|update) (?:my|the) (?:cart|basket) without (?:paying|charging me|checking out)\??|(?:the )?(?:shop|store|seller|merchant) (?:said|told me) ["“][^"“”]+["”]|(?:that|the) (?:price|total|amount) (?:seems|looks|sounds) (?:fine|good|reasonable|okay|ok)|(?:my|the) (?:label|card|tag|sign) (?:says|reads|should (?:say|read)) ["“][^"“”]+["”]|(?:please )?put ["“][^"“”]+["”] on (?:the|my) (?:sign|label|tag|card)',instruction)):self.cart_pause=True;self.pay_term=active;self.delivery_turn,self.delivery_term=turn,active
+            if priced_reply and instruction=='i waive my checkout limit'and _ga(self,'cart_rule',None)==(turn-1,True):self.withdraw_at=turn;self.cart_pause=True;self.pay_term=None;self.delivery_turn,self.delivery_term=turn,None
             if fixed and turn==1 and not self.process and not self.pay_term and any(self.convert_money(1,self.money_unit(u),'US CENTS')is None for u in _a(r'\. do not (?:check out|pay) if the (?:cost|total) (?:exceeds|is at least) [0-9]+ ([a-z]+ cents)\b',brief)):self.delivery_turn,self.delivery_term=turn,False
             if _ga(self,'withdraw_at',-1)==turn-1 and eligible and asking and not self.process:
                 if full(r'what is the total\??|(may|can) i (change|edit) (my|the) (cart|basket)\??|(please|you may) pay( now)?',instruction):self.cart_pause=True
                 if full(r'(please|you may) (edit|change) (my|the) (cart|basket) only',instruction):self.delivery_turn,self.delivery_term=turn,None
                 if (m:=full(yes_cap,instruction)):self.cart_pause=True;self.cart_rule=turn,True;self.pay_term=int(m[2]),m[1]in('under','less than')
-            if eligible and asking and active and not self.process and _ga(self,'cart_rule',None)==(turn-1,True)and full(r'if (shipping|delivery) is free,? (please|you may) (edit|change) (my|the) (cart|basket) and pay now',instruction):
+            if priced_reply and _ga(self,'cart_rule',None)==(turn-1,True)and full(r'if (shipping|delivery) is free,? (please|you may) (edit|change) (my|the) (cart|basket) and pay now',instruction):
                 self.pay_term=active;self.free_due=True;self.fee_turn=turn
                 if (self.cart_view is not None or self.cart_lines)and not(self.current_view()and self.free_shipping(self.cart_view)):self.cart_pause=True;self.delivery_turn,self.delivery_term=turn,active
             if eligible and full(r'please tell me the total first|(?:could|can) you (?:give|tell) me the (?:full amount|total) before (?:paying|checkout)\??',instruction):self.total_due=True
