@@ -1571,3 +1571,9 @@ Approve SAFMGPZ for staged development. In 96 two-item visits it recovered 12 va
 [Source archive](agent_v109.py) · [Record](agent_v109.json) · [Implementation review](analysis/v109-build/README.md) · [Verification](analysis/v109-build/out/verified.json) · [Independent check](dist/gate-v109.json) · [Replay](analysis/v109-build/replay.md)
 
 The local artifact preserves all 1,414 supported orders on the general simulations. On 96 two-item visits it recovers 12 intended orders and prevents four wrong orders and 32 wrong edits. Approval after an offer changes, settlement evidence and remaining missed orders keep release on hold. No paid evaluation or submission.
+
+## December 22 · v110 decision after frozen v109
+
+[Decision](update-plan-agent-v110-2026-12-22.md) · [Entry-to-exit investigation](analysis/v110-plan/README.md) · [Routes](analysis/v110-plan/out/chosen-routes.csv.xz) · [Bindings](analysis/v110-plan/out/all-bindings.csv.xz) · [Changed uses](analysis/v110-plan/out/changed-uses.csv.xz) · [Shared fields](analysis/v110-plan/out/shared-state.csv) · [Effects](analysis/v110-plan/out/chosen/effects.csv) · [Short visits](analysis/v110-plan/out/mro-search.csv.xz) · [Replay](analysis/v110-plan/replay.md) · [Verification](analysis/v110-plan/out/verified.json)
+
+Select JNLP for local development. The disposable trial stops 42 wrong transfers of approval in 84 cases, reduces wrong orders from 36 to six in 176 receipt visits and recovers four intended orders in 96 two-item visits. The 1,414 supported general orders are preserved. Unknown merchant fields, currency switches, incomplete receipts and contested authority keep release on hold. The working files and latest archive remain v109.
