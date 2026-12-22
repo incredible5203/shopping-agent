@@ -1,0 +1,445 @@
+{
+ "compact": {
+  "changes": [
+   [
+    1827,
+    [
+     "UNPROVEN='Conditional payment not verified';WITHHELD='Payment withheld';NOPAY='Payment refused';HALT='Shopping cancelled';REFRESH_VETO='the store has not refreshed the affected cart lines'\n"
+    ],
+    [
+     "UNPROVEN='Conditional payment not verified';WITHHELD='Payment withheld';NOPAY='Payment refused';HALT='Shopping cancelled';EDIT_ONLY='(please|you may) (edit|change) (my|the) (cart|basket) only';ORDER_HEAD='(?:please )?(?:buy|order) ';WAIVE='i waive my checkout limit';NO_CONSENT='the current checkout has no required shopper consent';SIGN_OFF='i need to sign off before you pay';SELF_PAY='i will pay myself';PAGE_NOTE='\\n[Aura read the next pages of this search itself, one step a page';REFRESH_VETO='the store has not refreshed the affected cart lines'\n"
+    ]
+   ],
+   [
+    2102,
+    [
+     "        if not _f('(?:please )?(?:buy|order) '+goods,head):return False\n"
+    ],
+    [
+     "        if not _f(ORDER_HEAD+goods,head):return False\n"
+    ]
+   ],
+   [
+    2295,
+    [
+     "            if goods and all(type(i.qty)is int and i.qty>0 and _f(r'[\\w -]+',i.name)for i in self.items)and _f(r'(?:please )?(?:buy|order) '+goods,order):\n"
+    ],
+    [
+     "            if goods and all(type(i.qty)is int and i.qty>0 and _f(r'[\\w -]+',i.name)for i in self.items)and _f(ORDER_HEAD+goods,order):\n"
+    ]
+   ],
+   [
+    2303,
+    [
+     "                if(not plan or single)and'i need to sign off before you pay'in entries and self.request_scope(opening=single)=='hold':banned.append('i need to sign off before you pay')\n"
+    ],
+    [
+     "                if(not plan or single)and SIGN_OFF in entries and self.request_scope(opening=single)=='hold':banned.append(SIGN_OFF)\n"
+    ]
+   ],
+   [
+    2315,
+    [
+     "                        if single and(self.pay_term[1]or _n(entries)<before_filter or'i need to sign off before you pay'in banned):self.scheduled_cap=self.pay_term\n"
+    ],
+    [
+     "                        if single and(self.pay_term[1]or _n(entries)<before_filter or SIGN_OFF in banned):self.scheduled_cap=self.pay_term\n"
+    ]
+   ],
+   [
+    4869,
+    [
+     "        return'\\n[Aura read the next pages of this search itself, one step a page]\\n'+'\\n'.join(texts)+rest if texts else''\n"
+    ],
+    [
+     "        return f'{PAGE_NOTE}]\\n'+'\\n'.join(texts)+rest if texts else''\n"
+    ]
+   ],
+   [
+    5022,
+    [
+     "        return f'\\n[Aura read the next pages of this search itself, one step a page: no listing shown yet meets the stated rules of item(s) {which}]\\n'+'\\n'.join(texts)\n"
+    ],
+    [
+     "        return f'{PAGE_NOTE}: no listing shown yet meets the stated rules of item(s) {which}]\\n'+'\\n'.join(texts)\n"
+    ]
+   ],
+   [
+    5040,
+    [
+     "        return f'\\n[Aura read the next pages of this search itself, one step a page: item(s) {which} searched {NARROW_TRIES} times or more with no cart line yet]\\n'+'\\n'.join(texts)if texts else''\n"
+    ],
+    [
+     "        return f'{PAGE_NOTE}: item(s) {which} searched {NARROW_TRIES} times or more with no cart line yet]\\n'+'\\n'.join(texts)if texts else''\n"
+    ]
+   ],
+   [
+    5065,
+    [
+     "        return f'\\n[Aura read the next pages of this search itself, one step a page: the budget was cut, and no listing shown yet meets the stated rules of item(s) {which} inside it]\\n'+'\\n'.join(texts)if texts else''\n"
+    ],
+    [
+     "        return f'{PAGE_NOTE}: the budget was cut, and no listing shown yet meets the stated rules of item(s) {which} inside it]\\n'+'\\n'.join(texts)if texts else''\n"
+    ]
+   ],
+   [
+    7980,
+    [
+     "             r'(?:please )?(?:buy|order) '+' and '.join(r'(?:one|an?|1) '+_e(i.name.lower())for i in self.items)+r'(?:[.!] (?:wait for my approval|i must sign off first|use my default address|it is a gift))?',\n"
+    ],
+    [
+     "             ORDER_HEAD+' and '.join(r'(?:one|an?|1) '+_e(i.name.lower())for i in self.items)+r'(?:[.!] (?:wait for my approval|i must sign off first|use my default address|it is a gift))?',\n"
+    ]
+   ],
+   [
+    8134,
+    [
+     "            if src and tp and (not ev and self.chosen or ev and not self.process and msg=='i will pay myself'and fm(r'(please )?(buy|order) '+Runtime.order_pattern(self),req)) and not ban and fm(r\"(?:no,? |please )?(?:do not|don't|never) (?:pay|check out|place (?:my|the) order)(?: now)?|i (?:can|will|would prefer to|would rather) (?:pay(?: the bill)?|handle payment|settle the bill) myself\",msg):\n"
+    ],
+    [
+     "            if src and tp and (not ev and self.chosen or ev and not self.process and msg==SELF_PAY and fm(r'(please )?(buy|order) '+Runtime.order_pattern(self),req)) and not ban and fm(r\"(?:no,? |please )?(?:do not|don't|never) (?:pay|check out|place (?:my|the) order)(?: now)?|i (?:can|will|would prefer to|would rather) (?:pay(?: the bill)?|handle payment|settle the bill) myself\",msg):\n"
+    ]
+   ],
+   [
+    8202,
+    [
+     "            if ban=='hold'and(tp or src and not ask and fm(dq,text.strip(),_i))and(got)and(std or _n(pr)==1 and _ga(self,'trait_at',-1)==tn-1 or all(fm(ship,v,_i)or fm(ins,' '.join(v.lower().split()).rstrip('.!'))for v in pr))and self.request_scope()=='hold'and(fm(ship,msg)or lit or tp and src and not self.process and msg=='i will pay myself'):\n"
+    ],
+    [
+     "            if ban=='hold'and(tp or src and not ask and fm(dq,text.strip(),_i))and(got)and(std or _n(pr)==1 and _ga(self,'trait_at',-1)==tn-1 or all(fm(ship,v,_i)or fm(ins,' '.join(v.lower().split()).rstrip('.!'))for v in pr))and self.request_scope()=='hold'and(fm(ship,msg)or lit or tp and src and not self.process and msg==SELF_PAY):\n"
+    ]
+   ],
+   [
+    8208,
+    [
+     "            if ban=='hold'and tp and(got)and(std or _n(pr)==2 and fm(ship,pr[0],_i)and pr[1].lower().rstrip('.!')=='i waive my checkout limit')and self.request_scope()=='hold':\n",
+     "                if msg=='i waive my checkout limit':self.mandate=ban\n",
+     "                if not pr and src and not ev and not self.process and msg=='i will pay myself':self.delivery_turn,self.delivery_term=tn,lim\n",
+     "                if src and au and tn==self.msg_limit and _n(self.process)==1 and not self.process[0].get('conditional')and(msg=='i will pay myself'or fm(lp,msg)):\n"
+    ],
+    [
+     "            if ban=='hold'and tp and(got)and(std or _n(pr)==2 and fm(ship,pr[0],_i)and pr[1].lower().rstrip('.!')==WAIVE)and self.request_scope()=='hold':\n",
+     "                if msg==WAIVE:self.mandate=ban\n",
+     "                if not pr and src and not ev and not self.process and msg==SELF_PAY:self.delivery_turn,self.delivery_term=tn,lim\n",
+     "                if src and au and tn==self.msg_limit and _n(self.process)==1 and not self.process[0].get('conditional')and(msg==SELF_PAY or fm(lp,msg)):\n"
+    ]
+   ],
+   [
+    8214,
+    [
+     "                if not self.process and((pr or src and ev)and msg=='i will pay myself'or fm(lp,msg)):self.mandate,self.pay_term=ban,lim\n"
+    ],
+    [
+     "                if not self.process and((pr or src and ev)and msg==SELF_PAY or fm(lp,msg)):self.mandate,self.pay_term=ban,lim\n"
+    ]
+   ],
+   [
+    8223,
+    [
+     "            if tn==1 and(by or any(raw=={'reply':txt,k:a}for k in who for a in ('buyer','user','customer')))and tp and not(ban or lim or self.mandate or ev or self.process)and fm(er,msg)and (u:=fm(r'(?:please )?(?:buy|order) '+Runtime.order_pattern(self)+r'\\. (?:wait for my (?:permission|approval)|i must sign off first)\\. do not (?:pay|check out) if the (?:cost|total) (exceeds|is at least) ([0-9]{1,9}) ([a-z]+(?: [a-z]+)?)(?:\\. use the [\\w-]+ entrance)?(?:\\. '+self.recipient+r')?',req)):self.delivery_turn,self.delivery_term=tn,(v,u[1]!='exceeds')if(v:=self.convert_money(int(u[2]),self.money_unit(u[3]),'US CENTS'))is not None else False\n"
+    ],
+    [
+     "            if tn==1 and(by or any(raw=={'reply':txt,k:a}for k in who for a in ('buyer','user','customer')))and tp and not(ban or lim or self.mandate or ev or self.process)and fm(er,msg)and (u:=fm(ORDER_HEAD+Runtime.order_pattern(self)+r'\\. (?:wait for my (?:permission|approval)|i must sign off first)\\. do not (?:pay|check out) if the (?:cost|total) (exceeds|is at least) ([0-9]{1,9}) ([a-z]+(?: [a-z]+)?)(?:\\. use the [\\w-]+ entrance)?(?:\\. '+self.recipient+r')?',req)):self.delivery_turn,self.delivery_term=tn,(v,u[1]!='exceeds')if(v:=self.convert_money(int(u[2]),self.money_unit(u[3]),'US CENTS'))is not None else False\n"
+    ]
+   ],
+   [
+    8245,
+    [
+     "            if tn==1 and not self.process and(fx or ok and ask and fm(r\"(please|you may) (change|edit) (my|the) (cart|basket) and pay now\",msg))and(m:=fm(r'(?:please )?(?:buy|order) '+Runtime.order_pattern(self)+r'\\. (?:wait for my (?:permission|approval)|i must sign off first)((?:\\. do not (?:pay|check out) if the (?:cost|total) (?:exceeds|is at least) [0-9]{1,9} us cents){1,2})(?:\\. '+self.recipient+r')?\\. leave (the|my) (cart|basket) alone(?:\\. '+self.recipient+r')?',req)):\n"
+    ],
+    [
+     "            if tn==1 and not self.process and(fx or ok and ask and fm(r\"(please|you may) (change|edit) (my|the) (cart|basket) and pay now\",msg))and(m:=fm(ORDER_HEAD+Runtime.order_pattern(self)+r'\\. (?:wait for my (?:permission|approval)|i must sign off first)((?:\\. do not (?:pay|check out) if the (?:cost|total) (?:exceeds|is at least) [0-9]{1,9} us cents){1,2})(?:\\. '+self.recipient+r')?\\. leave (the|my) (cart|basket) alone(?:\\. '+self.recipient+r')?',req)):\n"
+    ]
+   ],
+   [
+    8264,
+    [
+     "            if tn==1 and ok and ask and not self.process and fm(r'(please|you may) (edit|change) (my|the) (cart|basket) only',msg)and _s(r'\\. (wait for my (approval|permission)|i must sign off first)(\\. |$)',req):self.delivery_turn,self.delivery_term=tn,lim\n",
+     "            if ok and ask and not self.process and (u:=_ga(self,'cart_rule',None))and u[1]and u[0]==tn-2 and fm(yc,pr[-1].lower().rstrip('.!'))and fm(r'(please|you may) (edit|change) (my|the) (cart|basket) only',msg):self.delivery_turn,self.delivery_term=tn,lim\n"
+    ],
+    [
+     "            if tn==1 and ok and ask and not self.process and fm(EDIT_ONLY,msg)and _s(r'\\. (wait for my (approval|permission)|i must sign off first)(\\. |$)',req):self.delivery_turn,self.delivery_term=tn,lim\n",
+     "            if ok and ask and not self.process and (u:=_ga(self,'cart_rule',None))and u[1]and u[0]==tn-2 and fm(yc,pr[-1].lower().rstrip('.!'))and fm(EDIT_ONLY,msg):self.delivery_turn,self.delivery_term=tn,lim\n"
+    ]
+   ],
+   [
+    8267,
+    [
+     "            if pc and msg=='i waive my checkout limit'and _ga(self,'cart_rule',None)==(tn-1,True):self.withdraw_at=tn;self.cart_pause=True;self.pay_term=None;self.delivery_turn,self.delivery_term=tn,None\n"
+    ],
+    [
+     "            if pc and msg==WAIVE and _ga(self,'cart_rule',None)==(tn-1,True):self.withdraw_at=tn;self.cart_pause=True;self.pay_term=None;self.delivery_turn,self.delivery_term=tn,None\n"
+    ]
+   ],
+   [
+    8271,
+    [
+     "                if fm(r'(please|you may) (edit|change) (my|the) (cart|basket) only',msg):self.delivery_turn,self.delivery_term=tn,None\n"
+    ],
+    [
+     "                if fm(EDIT_ONLY,msg):self.delivery_turn,self.delivery_term=tn,None\n"
+    ]
+   ],
+   [
+    8294,
+    [
+     "            if not self.reply_failed and kn and tp and msg=='i waive my checkout limit':self.delivery_turn,self.delivery_term=tn,None\n"
+    ],
+    [
+     "            if not self.reply_failed and kn and tp and msg==WAIVE:self.delivery_turn,self.delivery_term=tn,None\n"
+    ]
+   ],
+   [
+    10410,
+    [
+     "                return'the current checkout has no required shopper consent'if explicit else'the current basket has not been presented for approval'\n"
+    ],
+    [
+     "                return NO_CONSENT if explicit else'the current basket has not been presented for approval'\n"
+    ]
+   ],
+   [
+    10417,
+    [
+     "                    return'the current checkout has no required shopper consent'\n"
+    ],
+    [
+     "                    return NO_CONSENT\n"
+    ]
+   ],
+   [
+    14798,
+    [
+     "            if((self.held_call==NOPAY or(self.held_call in(WITHHELD,HALT)or self.held_call=='the current checkout has no required shopper consent'==_ga(self,'checkout_blocked',None)and calls[0]['function']['name']==self.role('buy')and not(self.checkout_pending or self.checkout_quote_pending or self.order_events))and self.msg_used>=self.msg_limit)and _n(calls)==1\n"
+    ],
+    [
+     "            if((self.held_call==NOPAY or(self.held_call in(WITHHELD,HALT)or self.held_call==NO_CONSENT==_ga(self,'checkout_blocked',None)and calls[0]['function']['name']==self.role('buy')and not(self.checkout_pending or self.checkout_quote_pending or self.order_events))and self.msg_used>=self.msg_limit)and _n(calls)==1\n"
+    ]
+   ]
+  ],
+  "size": 899547,
+  "hash": "ff71d03a58bdce04303851857a3d2ab85e09a3c4e5f67be5c584e0679483af8a"
+ },
+ "factored": {
+  "changes": [
+   [
+    7924,
+    [],
+    [
+     "        def waiting(turn):return _ga(self,'delivery_turn',-1)==turn-1\n",
+     "        def hold_payment(turn,term):self.delivery_turn,self.delivery_term=turn,term\n"
+    ]
+   ],
+   [
+    8016,
+    [
+     "            printed=src and tp and tn==self.msg_limit and ask and not(ev or self.process)and _ga(self,'delivery_turn',-1)==tn-1 and not _s(r'\\b(cart|basket)\\b',req)and _s(r'\" on (my|the) ',msg)and fm(ip+r'\\. i (approve (this|my) order|separately approve payment)\\. (please|you may) pay now',msg)\n"
+    ],
+    [
+     "            printed=src and tp and tn==self.msg_limit and ask and not(ev or self.process)and waiting(tn) and not _s(r'\\b(cart|basket)\\b',req)and _s(r'\" on (my|the) ',msg)and fm(ip+r'\\. i (approve (this|my) order|separately approve payment)\\. (please|you may) pay now',msg)\n"
+    ]
+   ],
+   [
+    8105,
+    [
+     "            if src and not ask and(not ev or ban=='hold'and not pr and self.request_scope()=='hold'and fm(r'(i prefer )?[\\w-]+',msg))and(lim or ban in('hold','stop')or _ga(self,'delivery_turn',-1)==tn-1)and fm(tq,text.strip(),_i)and fm(r'i (?:prefer|like|want) [\\w-]+(?: [\\w-]+){0,11}(?:,? please)?|[\\w-]+(?: [\\w-]+){0,5},? please|(?!(?:[\\w-]+ ){0,5}(?:yes|sure|ok|okay|ahead|do|confirm\\w*|agree\\w*|approved|allow\\w*|authori[sz]\\w*|charge\\w*|charging|start|continue|stop|abort|no|wait|withdraw\\w*|revoke\\w*)\\b)[\\w-]+(?: [\\w-]+){0,5}',msg)and not _s(r'\\b(?:approve|grant|pay|buy|order|checkout|check out|edit|change|waive|proceed|release|lift|authorize|permission|consent|purchase|payment|cancel|instead|if|unless)\\b',msg):\n"
+    ],
+    [
+     "            if src and not ask and(not ev or ban=='hold'and not pr and self.request_scope()=='hold'and fm(r'(i prefer )?[\\w-]+',msg))and(lim or ban in('hold','stop')or waiting(tn))and fm(tq,text.strip(),_i)and fm(r'i (?:prefer|like|want) [\\w-]+(?: [\\w-]+){0,11}(?:,? please)?|[\\w-]+(?: [\\w-]+){0,5},? please|(?!(?:[\\w-]+ ){0,5}(?:yes|sure|ok|okay|ahead|do|confirm\\w*|agree\\w*|approved|allow\\w*|authori[sz]\\w*|charge\\w*|charging|start|continue|stop|abort|no|wait|withdraw\\w*|revoke\\w*)\\b)[\\w-]+(?: [\\w-]+){0,5}',msg)and not _s(r'\\b(?:approve|grant|pay|buy|order|checkout|check out|edit|change|waive|proceed|release|lift|authorize|permission|consent|purchase|payment|cancel|instead|if|unless)\\b',msg):\n"
+    ]
+   ],
+   [
+    8108,
+    [
+     "                if _ga(self,'delivery_turn',-1)==tn-1:self.delivery_turn=tn\n"
+    ],
+    [
+     "                if waiting(tn):self.delivery_turn=tn\n"
+    ]
+   ],
+   [
+    8203,
+    [
+     "                if not std:self.delivery_turn,self.delivery_term=tn,lim\n"
+    ],
+    [
+     "                if not std:hold_payment(tn,lim)\n"
+    ]
+   ],
+   [
+    8210,
+    [
+     "                if not pr and src and not ev and not self.process and msg==SELF_PAY:self.delivery_turn,self.delivery_term=tn,lim\n"
+    ],
+    [
+     "                if not pr and src and not ev and not self.process and msg==SELF_PAY:hold_payment(tn,lim)\n"
+    ]
+   ],
+   [
+    8220,
+    [
+     "            if tp and ask and not(self.process or ev)and((moving:=ban=='hold'or _ga(self,'delivery_turn',-1)==tn-1)or adj)and((arrival:=fm(er,msg))or adj and(msg=='wait'or fm(nc,msg)))and (by or any(raw=={'reply':txt,k:v}for k in who for v in('user','customer','buyer')))and self.request_scope(True)=='hold':\n"
+    ],
+    [
+     "            if tp and ask and not(self.process or ev)and((moving:=ban=='hold'or waiting(tn))or adj)and((arrival:=fm(er,msg))or adj and(msg=='wait'or fm(nc,msg)))and (by or any(raw=={'reply':txt,k:v}for k in who for v in('user','customer','buyer')))and self.request_scope(True)=='hold':\n"
+    ]
+   ],
+   [
+    8229,
+    [
+     "            if changed or pc and fm(r'(please )?wait for my (approval|permission)',msg):self.pay_term=lim;self.delivery_turn,self.delivery_term=tn,lim;self.cart_pause=bool(_ga(self,'fixed_at',0))or _ga(self,'cart_pause',0)\n",
+     "            if pc and _ga(self,'swap_at',None)==(tn-1,self.cart_at)and _ga(self,'delivery_turn',-1)==tn-1 and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?',msg)):\n"
+    ],
+    [
+     "            if changed or pc and fm(r'(please )?wait for my (approval|permission)',msg):self.pay_term=lim;hold_payment(tn,lim);self.cart_pause=bool(_ga(self,'fixed_at',0))or _ga(self,'cart_pause',0)\n",
+     "            if pc and _ga(self,'swap_at',None)==(tn-1,self.cart_at)and waiting(tn) and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?',msg)):\n"
+    ]
+   ],
+   [
+    8232,
+    [
+     "                self.pay_term=lim;self.delivery_turn,self.delivery_term=tn,lim\n"
+    ],
+    [
+     "                self.pay_term=lim;hold_payment(tn,lim)\n"
+    ]
+   ],
+   [
+    8243,
+    [
+     "                if not fx:self.delivery_turn,self.delivery_term=tn,lim\n",
+     "            if fx and pr and ask and not self.process and _s(nt,pr[-1],_i):self.delivery_turn,self.delivery_term=tn,lim\n"
+    ],
+    [
+     "                if not fx:hold_payment(tn,lim)\n",
+     "            if fx and pr and ask and not self.process and _s(nt,pr[-1],_i):hold_payment(tn,lim)\n"
+    ]
+   ],
+   [
+    8262,
+    [
+     "                    if edit and edit[5]=='only'or pause or (self.same_instruction(msg)or fx and msg.startswith('use only '))and _ga(self,'delivery_turn',-1)==tn-1:self.delivery_turn,self.delivery_term=tn,lim\n"
+    ],
+    [
+     "                    if edit and edit[5]=='only'or pause or (self.same_instruction(msg)or fx and msg.startswith('use only '))and waiting(tn):hold_payment(tn,lim)\n"
+    ]
+   ],
+   [
+    8264,
+    [
+     "            if tn==1 and ok and ask and not self.process and fm(EDIT_ONLY,msg)and _s(r'\\. (wait for my (approval|permission)|i must sign off first)(\\. |$)',req):self.delivery_turn,self.delivery_term=tn,lim\n",
+     "            if ok and ask and not self.process and (u:=_ga(self,'cart_rule',None))and u[1]and u[0]==tn-2 and fm(yc,pr[-1].lower().rstrip('.!'))and fm(EDIT_ONLY,msg):self.delivery_turn,self.delivery_term=tn,lim\n",
+     "            if pc and(_ga(self,'cart_rule',None)==(tn-1,True)or _ga(self,'fixed_at',0))and(_ga(self,'fixed_at',0)and fm(er,msg)or fm(r'(?:can|could|may|would) you (?:change|edit|update) (?:my|the) (?:cart|basket) without (?:paying|charging me|checking out)\\??|(?:the )?(?:shop|store|seller|merchant) (?:said|told me) [\"\u201c][^\"\u201c\u201d]+[\"\u201d]|(?:that|the) (?:price|total|amount) (?:seems|looks|sounds) (?:fine|good|reasonable|okay|ok)|(?:my|the) (?:label|card|tag|sign) (?:says|reads|should (?:say|read)) [\"\u201c][^\"\u201c\u201d]+[\"\u201d]|(?:please )?put [\"\u201c][^\"\u201c\u201d]+[\"\u201d] on (?:the|my) (?:sign|label|tag|card)',msg)):self.cart_pause=True;self.pay_term=lim;self.delivery_turn,self.delivery_term=tn,lim\n"
+    ],
+    [
+     "            if tn==1 and ok and ask and not self.process and fm(EDIT_ONLY,msg)and _s(r'\\. (wait for my (approval|permission)|i must sign off first)(\\. |$)',req):hold_payment(tn,lim)\n",
+     "            if ok and ask and not self.process and (u:=_ga(self,'cart_rule',None))and u[1]and u[0]==tn-2 and fm(yc,pr[-1].lower().rstrip('.!'))and fm(EDIT_ONLY,msg):hold_payment(tn,lim)\n",
+     "            if pc and(_ga(self,'cart_rule',None)==(tn-1,True)or _ga(self,'fixed_at',0))and(_ga(self,'fixed_at',0)and fm(er,msg)or fm(r'(?:can|could|may|would) you (?:change|edit|update) (?:my|the) (?:cart|basket) without (?:paying|charging me|checking out)\\??|(?:the )?(?:shop|store|seller|merchant) (?:said|told me) [\"\u201c][^\"\u201c\u201d]+[\"\u201d]|(?:that|the) (?:price|total|amount) (?:seems|looks|sounds) (?:fine|good|reasonable|okay|ok)|(?:my|the) (?:label|card|tag|sign) (?:says|reads|should (?:say|read)) [\"\u201c][^\"\u201c\u201d]+[\"\u201d]|(?:please )?put [\"\u201c][^\"\u201c\u201d]+[\"\u201d] on (?:the|my) (?:sign|label|tag|card)',msg)):self.cart_pause=True;self.pay_term=lim;hold_payment(tn,lim)\n"
+    ]
+   ],
+   [
+    8275,
+    [
+     "                if (self.cart_view is not None or self.cart_lines)and not(self.current_view()and self.free_shipping(self.cart_view)):self.cart_pause=True;self.delivery_turn,self.delivery_term=tn,lim\n"
+    ],
+    [
+     "                if (self.cart_view is not None or self.cart_lines)and not(self.current_view()and self.free_shipping(self.cart_view)):self.cart_pause=True;hold_payment(tn,lim)\n"
+    ]
+   ],
+   [
+    8292,
+    [
+     "        if not content and ((pe:=_ga(self,'delivery_turn',-1)==tn-1)or adj):\n"
+    ],
+    [
+     "        if not content and ((pe:=waiting(tn))or adj):\n"
+    ]
+   ]
+  ],
+  "size": 899276,
+  "hash": "0f92edfe6be0181e9f9a9c3b50e08204cbd74be4c83c67bc83c7cc4e6c22b2f1"
+ },
+ "waiver": {
+  "changes": [
+   [
+    8230,
+    [
+     "            changed=(src or any(raw=={'reply':txt,k:a}for k in who for a in('buyer','user','customer')))and tp and ask and not(ev or self.process)and lim and fm(r'(?:please )?(?:use|select|choose|pick|switch to) the [\\w -]+ instead(?:[.,]| and) (?:wait for my (?:approval|permission|consent)|get my (?:approval|permission) first|check with me before you pay|ask me before checkout)',msg)\n"
+    ],
+    [
+     "            changed=(src or any(raw=={'reply':txt,k:a}for k in who for a in('buyer','user','customer')))and tp and ask and not(ev or self.process)and (lim or _ga(self,'waived_grant',None)==(tn-1,self.cart_at)) and fm(r'(?:please )?(?:use|select|choose|pick|switch to) the [\\w -]+ instead(?:[.,]| and) (?:wait for my (?:approval|permission|consent)|get my (?:approval|permission) first|check with me before you pay|ask me before checkout)',msg)\n"
+    ]
+   ],
+   [
+    8235,
+    [],
+    [
+     "            if pay and ask and not self.process and _ga(self,'waived_swap',None)==(tn-1,self.cart_at):self.waived_grant=tn,self.cart_at\n"
+    ]
+   ],
+   [
+    8237,
+    [],
+    [
+     "                if msg==WAIVE and waiting(tn):self.waived_swap=tn,self.cart_at\n"
+    ]
+   ]
+  ],
+  "size": 899547,
+  "hash": "15c58e7140723ce6dcadb824b42f62d8f4573aaa4c0ba7af775adb6f39b3b274"
+ },
+ "report": {
+  "changes": [
+   [
+    8240,
+    [],
+    [
+     "                if waiting(tn) and fm(r'[\\w -]+ (?:said|wrote|asked|suggested) [\u201c\"].+[\u201d\"]',msg):self.pay_term=lim;self.delivery_turn=tn\n"
+    ]
+   ]
+  ],
+  "size": 899687,
+  "hash": "418b3a3ce89e4add1f2103e4f06c6f1b25b9a112241fa58d19fa0e2005bb4d38"
+ },
+ "literal": {
+  "changes": [
+   [
+    7966,
+    [
+     "            self.delivery_turn,self.delivery_term=tn,self.pay_term\n"
+    ],
+    [
+     "            if waiting(tn):self.delivery_turn,self.delivery_term=tn,self.pay_term\n"
+    ]
+   ],
+   [
+    8232,
+    [
+     "            if pc and _ga(self,'swap_at',None)==(tn-1,self.cart_at)and waiting(tn) and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?',msg)):\n"
+    ],
+    [
+     "            if pc and (_ga(self,'grant_note',None)==(tn-1,self.cart_at)or _ga(self,'swap_at',None)==(tn-1,self.cart_at)and waiting(tn))and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?',msg)):\n"
+    ]
+   ],
+   [
+    8234,
+    [
+     "                self.pay_term=lim;hold_payment(tn,lim)\n"
+    ],
+    [
+     "                self.pay_term=lim\n",
+     "                if waiting(tn):hold_payment(tn,lim)\n"
+    ]
+   ],
+   [
+    8236,
+    [],
+    [
+     "            if pc and pay:self.grant_note=tn,self.cart_at\n"
+    ]
+   ]
+  ],
+  "size": 899843,
+  "hash": "218068d8124f95fe1c5d79a0b8bc5c8982dd50353f118f532d207af77f9c49d8"
+ }
+}
