@@ -112,8 +112,9 @@
 | [v95](agent_v95.py) · 2026-12-22 | `824ef24500189cceacb19e75c6535c4816fad822` · Keep separately requested products distinct and verify each line before ordering | 899,583 · `e3179b4170881e3ca7807e1e82e3154f91f9461dcc8390ff47d336b9e10d8603` | [Gate](dist/gate-v95.json) · [verification](analysis/v95-build/out/verified.json) · [build](analysis/v95-build/README.md) · [record](agent_v95.json) | **Frozen.** No evaluation or submission. Release on hold. |
 | [v96](agent_v96.py) · 2026-12-22 | `65fbee6c7c0c243696668b4632b02731f5de4839` · Respect explicit product purchase prohibitions on separate-item orders | 899,810 · `69baa6f65ae2c877a3ce9ca05f31f0fac9e89dfd45cd3bbb202066be7e56bb76` | [Gate](dist/gate-v96.json) · [verification](analysis/v96-build/out/verified.json) · [build](analysis/v96-build/README.md) · [record](agent_v96.json) | **Frozen.** No evaluation or submission. Release on hold. |
 | [v97](agent_v97.py) · 2026-12-22 | `e9de1355983bc6036a54aeb902e3f97891632d3b` · Respect both positive and negative purchase flags on separate items | 899,975 · `55e768f47c2845201a6b4631f341b808ba2f05f071e3d42353829c5f886082e2` | [Gate](dist/gate-v97.json) · [verification](analysis/v97-build/out/verified.json) · [build](analysis/v97-build/README.md) · [record](agent_v97.json) | **Frozen.** No evaluation or submission. Release on hold. |
+| [v98](agent_v98.py) · 2026-12-22 | `ee3e7587d2f0f2491f739d9d0717336df3542070` · Share ordered unit matching between linked row ranking and spelling expansion | 899,838 · `8616914d864ac4733ba40c0d7b8fac80e75adaf6d4753a7bc4d4292612a02909` | [Gate](dist/gate-v98.json) · [verification](analysis/v98-build/out/verified.json) · [build](analysis/v98-build/README.md) · [record](agent_v98.json) | **Frozen.** No evaluation or submission. Release on hold. |
 
-The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v97. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
+The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v98. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
 
 The internal limit is strictly below 900,000 bytes. The exact v0 copy needed at least 853 bytes removed. Its source and prompt comparisons both returned 1.0 against Hero. The builder's diagnostic similarity flag grants no originality clearance.
 
@@ -1415,3 +1416,15 @@ The two-owner order check recognizes additional positive and negative purchase f
 [Plan](update-plan-agent-v98-2026-12-22.md) · [Causal review](analysis/v98-plan/README.md) · [Coverage](analysis/v98-plan/out/coverage.csv) · [Functions and variables](analysis/v98-plan/out/mapping.json) · [Receipt comparison](analysis/v98-plan/out/receipt.csv) · [Reproduction](analysis/v98-plan/replay.md) · [Evidence](analysis/v98-plan/out/verified.json)
 
 Select only the shared amount comparison for a local build. It recovers 137 bytes and preserves 2,256 controlled visits with a small measured CPU cost. Adding permission names lost 18 supported orders when the offer and field changed together. A wider rule lost 42. Keep offer identity and customer authority under independent review. No paid run, qualification or submission.
+
+## December 22 · v98 local freeze
+
+[Archive](agent_v98.py) · [Record](agent_v98.json) · [Physical comparison](analysis/v98-build/README.md) · [Peer gate](dist/gate-v98.json) · [Verified evidence](analysis/v98-build/out/verified.json)
+
+The frozen change shares the ordered unit comparison across linked row ranking and spelling expansion. It recovers 137 bytes. Both physical files preserve 2,256 baseline visits and 144 additional journeys. The widest ranking and rendering pass costs an additional 3.75 ms on the source and 5.36 ms on the distribution in those runs. Twelve of the new journeys still buy after an explicit checkout stop. Local freeze only. Release remains on hold.
+
+## December 22 · v99 decision after the v98 freeze
+
+[Plan](update-plan-agent-v99-2026-12-22.md) · [Root causes](analysis/v99-plan/README.md) · [Coverage](analysis/v99-plan/out/coverage.csv) · [Dependency map](analysis/v99-plan/out/impact.csv) · [All variables](analysis/v99-plan/out/selected-map.json) · [Paired cases](analysis/v99-plan/out/transitions.csv) · [Reproduction](analysis/v99-plan/replay.md) · [Evidence](analysis/v99-plan/out/verified.json)
+
+Select AF for the next local build. A malformed field can crash search before the typed fallback. In 200 controlled visits AF eliminates all 80 exception-affected cases and restores 42 missing normal end records. It preserves the edits and terminal transmissions, with 60 additional simulated calls matching the same visits without a field hint. The ordered traversal saves ten bytes net. Customer stops, offer identity, missing requirements, cache revisions, conversions and payment retries remain unresolved. No paid run, qualification or submission.

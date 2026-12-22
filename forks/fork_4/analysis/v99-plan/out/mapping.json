@@ -1,0 +1,507 @@
+{
+ "A": {
+  "bytes": 899794,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -8060,4 +8060 @@",
+   "-    forms:Texts=[]",
+   "-    for text in texts:",
+   "-      forms+=[other for other,got in _amount_texts(text)if other!=written and _same_amount(amount,got) and(got[1]==amount[1] or _prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False)]",
+   "-    return forms",
+   "+    return[other for text in texts for other,got in _amount_texts(text)if other!=written and _same_amount(amount,got) and(got[1]==amount[1] or _prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False)]"
+  ],
+  "functions": [
+   "Chains.other_forms"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 1174,
+    "same": 1186
+   },
+   "sites": {
+    "added": 4,
+    "moved": 56496,
+    "removed": 10,
+    "same": 54564
+   },
+   "symbols": {
+    "moved": 16398,
+    "removed": 1,
+    "same": 15652
+   }
+  },
+  "names": 1441,
+  "sha": "8ff393c6fdb0ae81b1f401a288766ece586c1dbd770623aa4cb4b5acc7d57b42",
+  "size": {
+   "scopes": 2360,
+   "sites": 111064,
+   "symbols": 32050
+  }
+ },
+ "ABS": {
+  "bytes": 899505,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2593,0 +2594,2 @@",
+   "+  def search_terms(self):",
+   "+    return self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "@@ -4396 +4398 @@",
+   "-    lines=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    lines=self.held_ids()",
+   "@@ -5012 +5014 @@",
+   "-      told=self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "+      told=self.search_terms()",
+   "@@ -6740 +6742 @@",
+   "-    told=self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "+    told=self.search_terms()",
+   "@@ -6835 +6837 @@",
+   "-    told=self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "+    told=self.search_terms()",
+   "@@ -8060,4 +8062 @@",
+   "-    forms:Texts=[]",
+   "-    for text in texts:",
+   "-      forms+=[other for other,got in _amount_texts(text)if other!=written and _same_amount(amount,got) and(got[1]==amount[1] or _prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False)]",
+   "-    return forms",
+   "+    return[other for text in texts for other,got in _amount_texts(text)if other!=written and _same_amount(amount,got) and(got[1]==amount[1] or _prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False)]",
+   "@@ -10062 +10061 @@",
+   "-    ids=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    ids=self.held_ids()",
+   "@@ -10105,0 +10105,2 @@",
+   "+  def held_ids(self):",
+   "+    return[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "@@ -10922 +10923 @@",
+   "-    ids=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    ids=self.held_ids()",
+   "@@ -10976 +10977 @@",
+   "-    ids=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    ids=self.held_ids()",
+   "@@ -11999 +12000 @@",
+   "-    lines=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    lines=self.held_ids()",
+   "@@ -12711 +12712 @@",
+   "-    if len([i for i in self.cart_ids()if (self.held_units(i) or 0)>0])<len(self.items) or self.unheld_items():",
+   "+    if len(self.held_ids())<len(self.items) or self.unheld_items():",
+   "@@ -14536 +14537 @@",
+   "-    lines=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    lines=self.held_ids()"
+  ],
+  "functions": [
+   "CartFit.line_faults",
+   "CartFit.missing_items",
+   "CartLines.cart_account",
+   "CartLines.held_ids",
+   "Chains.other_forms",
+   "Ending.scoped_review",
+   "HrVeto.hr_sound_cart",
+   "HwEventKeep.hw_event_keep",
+   "Request.search_terms",
+   "SearchCaps.mode_by_use",
+   "SearchDepth.cart_stated",
+   "SearchQuery.search_template",
+   "SearchQuery.told_search"
+  ],
+  "mapping": {
+   "scopes": {
+    "added": 2,
+    "moved": 2041,
+    "same": 319
+   },
+   "sites": {
+    "added": 67,
+    "moved": 94862,
+    "removed": 125,
+    "same": 16083
+   },
+   "symbols": {
+    "added": 21,
+    "moved": 28127,
+    "removed": 20,
+    "same": 3904
+   }
+  },
+  "names": 1443,
+  "sha": "d6483db89d479d8c0f9417d233893a0b976dce813a5d3454fc3d5983881aa1dd",
+  "size": {
+   "scopes": 2362,
+   "sites": 111012,
+   "symbols": 32052
+  }
+ },
+ "ABSC": {
+  "bytes": 899994,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -1999 +1999 @@",
+   "-      if od and(self.stale_order==self.cart_lines or self.stopped() or not self.basket_ok() or not self.choice_ready() or self.gate_due('choose')):",
+   "+      if od and(self.stale_order==self.cart_lines or self.stopped() or not self.msg_used and len(self.items)==1 and rx(r\"[\\w -]+\",self.items[0].name) and rx(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) \"+esc(self.items[0].name)+r\"[.!] +(?:(?:put it in (?:the )?(?:cart|basket) only[.!] +)?(?:do not|don't|never) (?:place an order(?: until I answer)?|check out(?: or pay)?|buy it(?: after all)?)|(?:actually |please )?cancel (?:it|the (?:entire |whole )?(?:purchase|order))|stop(?: here)? and leave the (?:cart|basket) unpurchased)[.!]?\",self.request,re.I) or not self.basket_ok() or not self.choice_ready() or self.gate_due('choose')):",
+   "@@ -2593,0 +2594,2 @@",
+   "+  def search_terms(self):",
+   "+    return self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "@@ -4396 +4398 @@",
+   "-    lines=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    lines=self.held_ids()",
+   "@@ -5012 +5014 @@",
+   "-      told=self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "+      told=self.search_terms()",
+   "@@ -6740 +6742 @@",
+   "-    told=self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "+    told=self.search_terms()",
+   "@@ -6835 +6837 @@",
+   "-    told=self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "+    told=self.search_terms()",
+   "@@ -8060,4 +8062 @@",
+   "-    forms:Texts=[]",
+   "-    for text in texts:",
+   "-      forms+=[other for other,got in _amount_texts(text)if other!=written and _same_amount(amount,got) and(got[1]==amount[1] or _prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False)]",
+   "-    return forms",
+   "+    return[other for text in texts for other,got in _amount_texts(text)if other!=written and _same_amount(amount,got) and(got[1]==amount[1] or _prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False)]",
+   "@@ -10062 +10061 @@",
+   "-    ids=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    ids=self.held_ids()",
+   "@@ -10105,0 +10105,2 @@",
+   "+  def held_ids(self):",
+   "+    return[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "@@ -10922 +10923 @@",
+   "-    ids=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    ids=self.held_ids()",
+   "@@ -10976 +10977 @@",
+   "-    ids=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    ids=self.held_ids()",
+   "@@ -11999 +12000 @@",
+   "-    lines=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    lines=self.held_ids()",
+   "@@ -12711 +12712 @@",
+   "-    if len([i for i in self.cart_ids()if (self.held_units(i) or 0)>0])<len(self.items) or self.unheld_items():",
+   "+    if len(self.held_ids())<len(self.items) or self.unheld_items():",
+   "@@ -14536 +14537 @@",
+   "-    lines=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    lines=self.held_ids()"
+  ],
+  "functions": [
+   "CartFit.line_faults",
+   "CartFit.missing_items",
+   "CartLines.cart_account",
+   "CartLines.held_ids",
+   "Chains.other_forms",
+   "Ending.scoped_review",
+   "HrVeto.hr_sound_cart",
+   "HwEventKeep.hw_event_keep",
+   "Request.search_terms",
+   "Runtime.act",
+   "SearchCaps.mode_by_use",
+   "SearchDepth.cart_stated",
+   "SearchQuery.search_template",
+   "SearchQuery.told_search"
+  ],
+  "mapping": {
+   "scopes": {
+    "added": 2,
+    "moved": 2042,
+    "same": 318
+   },
+   "sites": {
+    "added": 91,
+    "moved": 95746,
+    "removed": 125,
+    "same": 15199
+   },
+   "symbols": {
+    "added": 22,
+    "moved": 28135,
+    "removed": 20,
+    "same": 3896
+   }
+  },
+  "names": 1443,
+  "sha": "b3dc16d6b2f75224b7f5f73af1437cbc7a56a07ab84555e81e3ade96476d4799",
+  "size": {
+   "scopes": 2362,
+   "sites": 111036,
+   "symbols": 32053
+  }
+ },
+ "ABSF": {
+  "bytes": 899539,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2593,0 +2594,2 @@",
+   "+  def search_terms(self):",
+   "+    return self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "@@ -4396 +4398 @@",
+   "-    lines=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    lines=self.held_ids()",
+   "@@ -5012 +5014 @@",
+   "-      told=self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "+      told=self.search_terms()",
+   "@@ -6740 +6742 @@",
+   "-    told=self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "+    told=self.search_terms()",
+   "@@ -6742 +6744 @@",
+   "-    if named and not proven and told.get('field') in props:",
+   "+    if named and not proven and isinstance(told.get('field'),str) and told['field'] in props:",
+   "@@ -6835 +6837 @@",
+   "-    told=self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "+    told=self.search_terms()",
+   "@@ -8060,4 +8062 @@",
+   "-    forms:Texts=[]",
+   "-    for text in texts:",
+   "-      forms+=[other for other,got in _amount_texts(text)if other!=written and _same_amount(amount,got) and(got[1]==amount[1] or _prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False)]",
+   "-    return forms",
+   "+    return[other for text in texts for other,got in _amount_texts(text)if other!=written and _same_amount(amount,got) and(got[1]==amount[1] or _prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False)]",
+   "@@ -10062 +10061 @@",
+   "-    ids=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    ids=self.held_ids()",
+   "@@ -10105,0 +10105,2 @@",
+   "+  def held_ids(self):",
+   "+    return[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "@@ -10922 +10923 @@",
+   "-    ids=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    ids=self.held_ids()",
+   "@@ -10976 +10977 @@",
+   "-    ids=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    ids=self.held_ids()",
+   "@@ -11999 +12000 @@",
+   "-    lines=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    lines=self.held_ids()",
+   "@@ -12711 +12712 @@",
+   "-    if len([i for i in self.cart_ids()if (self.held_units(i) or 0)>0])<len(self.items) or self.unheld_items():",
+   "+    if len(self.held_ids())<len(self.items) or self.unheld_items():",
+   "@@ -14536 +14537 @@",
+   "-    lines=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    lines=self.held_ids()"
+  ],
+  "functions": [
+   "CartFit.line_faults",
+   "CartFit.missing_items",
+   "CartLines.cart_account",
+   "CartLines.held_ids",
+   "Chains.other_forms",
+   "Ending.scoped_review",
+   "HrVeto.hr_sound_cart",
+   "HwEventKeep.hw_event_keep",
+   "Request.search_terms",
+   "SearchCaps.mode_by_use",
+   "SearchDepth.cart_stated",
+   "SearchQuery.search_template",
+   "SearchQuery.told_search"
+  ],
+  "mapping": {
+   "scopes": {
+    "added": 2,
+    "moved": 2041,
+    "same": 319
+   },
+   "sites": {
+    "added": 70,
+    "moved": 94864,
+    "removed": 123,
+    "same": 16083
+   },
+   "symbols": {
+    "added": 21,
+    "moved": 28127,
+    "removed": 20,
+    "same": 3904
+   }
+  },
+  "names": 1443,
+  "sha": "e00209576b1b34625914cd74d10b048d7884bb62a1ba92247bb0c9d5581be437",
+  "size": {
+   "scopes": 2362,
+   "sites": 111017,
+   "symbols": 32052
+  }
+ },
+ "B": {
+  "bytes": 899628,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -4396 +4396 @@",
+   "-    lines=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    lines=self.held_ids()",
+   "@@ -10062 +10062 @@",
+   "-    ids=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    ids=self.held_ids()",
+   "@@ -10105,0 +10106,2 @@",
+   "+  def held_ids(self):",
+   "+    return[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "@@ -10922 +10924 @@",
+   "-    ids=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    ids=self.held_ids()",
+   "@@ -10976 +10978 @@",
+   "-    ids=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    ids=self.held_ids()",
+   "@@ -11999 +12001 @@",
+   "-    lines=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    lines=self.held_ids()",
+   "@@ -12711 +12713 @@",
+   "-    if len([i for i in self.cart_ids()if (self.held_units(i) or 0)>0])<len(self.items) or self.unheld_items():",
+   "+    if len(self.held_ids())<len(self.items) or self.unheld_items():",
+   "@@ -14536 +14538 @@",
+   "-    lines=[i for i in self.cart_ids()if (self.held_units(i) or 0)>0]",
+   "+    lines=self.held_ids()"
+  ],
+  "functions": [
+   "CartFit.line_faults",
+   "CartFit.missing_items",
+   "CartLines.cart_account",
+   "CartLines.held_ids",
+   "Ending.scoped_review",
+   "HrVeto.hr_sound_cart",
+   "HwEventKeep.hw_event_keep",
+   "SearchDepth.cart_stated"
+  ],
+  "mapping": {
+   "scopes": {
+    "added": 1,
+    "moved": 888,
+    "same": 1472
+   },
+   "sites": {
+    "added": 39,
+    "moved": 41159,
+    "removed": 76,
+    "same": 69835
+   },
+   "symbols": {
+    "added": 12,
+    "moved": 12119,
+    "removed": 15,
+    "same": 19917
+   }
+  },
+  "names": 1442,
+  "sha": "f50bb8f7bb6dd03ff697012be004e3c6f149ea4f66049f212019788e33b339da",
+  "size": {
+   "scopes": 2361,
+   "sites": 111033,
+   "symbols": 32048
+  }
+ },
+ "C": {
+  "bytes": 900327,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -1999 +1999 @@",
+   "-      if od and(self.stale_order==self.cart_lines or self.stopped() or not self.basket_ok() or not self.choice_ready() or self.gate_due('choose')):",
+   "+      if od and(self.stale_order==self.cart_lines or self.stopped() or not self.msg_used and len(self.items)==1 and rx(r\"[\\w -]+\",self.items[0].name) and rx(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) \"+esc(self.items[0].name)+r\"[.!] +(?:(?:put it in (?:the )?(?:cart|basket) only[.!] +)?(?:do not|don't|never) (?:place an order(?: until I answer)?|check out(?: or pay)?|buy it(?: after all)?)|(?:actually |please )?cancel (?:it|the (?:entire |whole )?(?:purchase|order))|stop(?: here)? and leave the (?:cart|basket) unpurchased)[.!]?\",self.request,re.I) or not self.basket_ok() or not self.choice_ready() or self.gate_due('choose')):"
+  ],
+  "functions": [
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 1,
+    "same": 2359
+   },
+   "sites": {
+    "added": 24,
+    "moved": 884,
+    "same": 110186
+   },
+   "symbols": {
+    "added": 1,
+    "moved": 8,
+    "same": 32043
+   }
+  },
+  "names": 1441,
+  "sha": "bc9318377d6490cd5245402be233147d42db6ec69788e49c8451aa0a590f1b4c",
+  "size": {
+   "scopes": 2360,
+   "sites": 111094,
+   "symbols": 32052
+  }
+ },
+ "F": {
+  "bytes": 899872,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -6742 +6742 @@",
+   "-    if named and not proven and told.get('field') in props:",
+   "+    if named and not proven and isinstance(told.get('field'),str) and told['field'] in props:"
+  ],
+  "functions": [
+   "SearchQuery.search_template"
+  ],
+  "mapping": {
+   "scopes": {
+    "same": 2360
+   },
+   "sites": {
+    "added": 5,
+    "moved": 7,
+    "same": 111063
+   },
+   "symbols": {
+    "moved": 2,
+    "same": 32049
+   }
+  },
+  "names": 1441,
+  "sha": "9ffa0b0d8c880ca6652a8f2e0a09b448e2ed5fccd239a23b18a5326b480bdc00",
+  "size": {
+   "scopes": 2360,
+   "sites": 111075,
+   "symbols": 32051
+  }
+ },
+ "S": {
+  "bytes": 899759,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2593,0 +2594,2 @@",
+   "+  def search_terms(self):",
+   "+    return self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "@@ -5012 +5014 @@",
+   "-      told=self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "+      told=self.search_terms()",
+   "@@ -6740 +6742 @@",
+   "-    told=self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "+    told=self.search_terms()",
+   "@@ -6835 +6837 @@",
+   "-    told=self.brief.get('search_words')if isinstance(self.brief.get('search_words'),dict) else{}",
+   "+    told=self.search_terms()"
+  ],
+  "functions": [
+   "Request.search_terms",
+   "SearchCaps.mode_by_use",
+   "SearchQuery.search_template",
+   "SearchQuery.told_search"
+  ],
+  "mapping": {
+   "scopes": {
+    "added": 1,
+    "moved": 2041,
+    "same": 319
+   },
+   "sites": {
+    "added": 24,
+    "moved": 94948,
+    "removed": 39,
+    "same": 16083
+   },
+   "symbols": {
+    "added": 9,
+    "moved": 28143,
+    "removed": 4,
+    "same": 3904
+   }
+  },
+  "names": 1442,
+  "sha": "6ff26a2d38d887843c16f9923cdcc74b6246fd19b2188af2cbcaf9374284c3a7",
+  "size": {
+   "scopes": 2361,
+   "sites": 111055,
+   "symbols": 32056
+  }
+ }
+}
