@@ -123,8 +123,9 @@
 | [v106](agent_v106.py) · 2026-12-22 | `9bded05f240ae0caf97dbd589f468cdf8ea79356` · Honor scoped buyer instructions and verify cart quotes and approvals | 899,705 · `51f2701d82789be42c13d5477a7b0065db553a812fba24254a4508a702e4fa0e` | [Gate](dist/gate-v106.json) · [verification](analysis/v106-build/out/verified.json) · [build](analysis/v106-build/README.md) · [record](agent_v106.json) | **Frozen.** No paid evaluation or submission. Release on hold. |
 | [v107](agent_v107.py) · 2026-12-22 | `ffc86421a144738f20f0476604e1292e4f89ac2f` · Bind store permission and current quotes to the selected offer | 897,908 · `9006a8af9c561d9a6eb763fb0d1a632505666f1e86f421f47915d6c393e08b72` | [Gate](dist/gate-v107.json) · [verification](analysis/v107-build/out/verified.json) · [build](analysis/v107-build/README.md) · [record](agent_v107.json) | **Frozen.** No paid evaluation or submission. Release on hold. |
 | [v108](agent_v108.py) · 2026-12-22 | `414b9b743df1b322372a0c95bec2d41cfb2d3491` · Check requested attributes, cart quantities and store denials before sending | 899,893 · `46ca599cdc96fcd9f626a98177e7dc845fbc3280580404d42746243c11747c78` | [Gate](dist/gate-v108.json) · [verification](analysis/v108-build/out/verified.json) · [build](analysis/v108-build/README.md) · [record](agent_v108.json) | **Frozen.** No paid evaluation or submission. Release on hold. |
+| [v109](agent_v109.py) · 2026-12-22 | `04868656cef4b5d338a528403989c5df2e5a5d74` · Bind scoped offers and recover confirmed two-item purchases | 894,862 · `bbb8f7e02119815527ae42d9dd67b5cb6de0fb73f15249f8c632a045c9643437` | [Gate](dist/gate-v109.json) · [verification](analysis/v109-build/out/verified.json) · [build](analysis/v109-build/README.md) · [record](agent_v109.json) | **Frozen.** No paid evaluation or submission. Release on hold. |
 
-The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v108. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
+The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v109. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
 
 The internal limit is strictly below 900,000 bytes. The exact v0 copy needed at least 853 bytes removed. Its source and prompt comparisons both returned 1.0 against Hero. The builder's diagnostic similarity flag grants no originality clearance.
 
@@ -1564,3 +1565,9 @@ The local build tightened explicit item requirements, cart quantities and shop d
 [Plan](update-plan-agent-v109-2026-12-22.md) · [Investigation](analysis/v109-plan/README.md) · [Bindings](analysis/v109-plan/out/all-bindings.csv.xz) · [Consumers](analysis/v109-plan/out/dependents.csv.xz) · [Replay](analysis/v109-plan/replay.md) · [Verification](analysis/v109-plan/out/verified.json)
 
 Approve SAFMGPZ for staged development. In 96 two-item visits it recovered 12 valid purchases and prevented four wrong orders and 32 wrong edits. Twelve valid orders were still missed. All 3,512 general histories retained the same results. Settlement, scoped store authority, price arithmetic, cached evidence and dialogue require independent work. Release remains on hold.
+
+## December 22 · v109 local freeze
+
+[Source archive](agent_v109.py) · [Record](agent_v109.json) · [Implementation review](analysis/v109-build/README.md) · [Verification](analysis/v109-build/out/verified.json) · [Independent check](dist/gate-v109.json) · [Replay](analysis/v109-build/replay.md)
+
+The local artifact preserves all 1,414 supported orders on the general simulations. On 96 two-item visits it recovers 12 intended orders and prevents four wrong orders and 32 wrong edits. Approval after an offer changes, settlement evidence and remaining missed orders keep release on hold. No paid evaluation or submission.
