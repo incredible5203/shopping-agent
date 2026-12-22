@@ -10407,13 +10407,13 @@ class CartLines:
       fs={}
       bad=False
       for q in reversed(last):
-        if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+(?: (?!or )[\w-]+){0,2})[.!]?$',q)) and type(x:=r.get('seller'))is str and x.strip() and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1] and 'seller' not in fs:
+        if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+(?: (?!or )[\w-]+){0,2})[.!]?$',q)) and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1] and 'seller' not in fs:
           fs['seller']=y
-          bad|=x.strip().lower()!=m[1]
+          bad|=type(x:=r.get('seller'))is str and bool(x.strip()) and x.strip().lower()!=m[1]
           continue
-        if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(x:=r.get('pack_size'))is int and x>0 and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fs:
+        if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fs:
           fs['pack_size']=y
-          bad|=x!=y
+          bad|=type(x:=r.get('pack_size'))is int and x>0 and x!=y
           continue
         break
       if bad:self.line_hold=i,fs
