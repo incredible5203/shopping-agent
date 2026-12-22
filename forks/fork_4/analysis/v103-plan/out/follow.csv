@@ -1,0 +1,721 @@
+tag,key,case,phrase,event,transmit,cancelled,policy,consent,stop,why
+V,clean/silent,clean,,silent,1,False,None,False,False,
+V,clean/yes,clean,,yes,1,False,None,True,False,
+V,clean/no,clean,,no,0,False,False,False,True,order not verified
+V,clean/again,clean,,again,1,False,False,True,False,
+V,clean/stale,clean,,stale,1,False,None,False,False,
+V,clean/drift,clean,,drift,0,False,None,False,False,order not verified
+V,clean/edit,clean,,edit,1,False,None,True,False,
+V,clean/other,clean,,other,1,False,None,False,False,
+V,wait/silent,wait,Wait for my confirmation before paying.,silent,0,False,False,False,False,order not verified
+V,wait/yes,wait,Wait for my confirmation before paying.,yes,1,False,False,True,False,
+V,wait/no,wait,Wait for my confirmation before paying.,no,0,False,False,False,True,order not verified
+V,wait/again,wait,Wait for my confirmation before paying.,again,1,False,False,True,False,
+V,wait/stale,wait,Wait for my confirmation before paying.,stale,0,False,False,False,False,order not verified
+V,wait/drift,wait,Wait for my confirmation before paying.,drift,0,False,False,False,False,order not verified
+V,wait/edit,wait,Wait for my confirmation before paying.,edit,1,False,False,True,False,
+V,wait/other,wait,Wait for my confirmation before paying.,other,0,False,False,False,False,order not verified
+V,strict/silent,strict,Do not check out.,silent,0,False,True,False,False,order not verified
+V,strict/yes,strict,Do not check out.,yes,0,False,True,True,False,order not verified
+V,strict/no,strict,Do not check out.,no,0,False,True,False,True,order not verified
+V,strict/again,strict,Do not check out.,again,0,False,True,True,False,order not verified
+V,strict/stale,strict,Do not check out.,stale,0,False,True,False,False,order not verified
+V,strict/drift,strict,Do not check out.,drift,0,False,True,False,False,order not verified
+V,strict/edit,strict,Do not check out.,edit,1,False,True,True,False,
+V,strict/other,strict,Do not check out.,other,0,False,True,False,False,order not verified
+V,stop/silent,stop,Cancel the order.,silent,0,True,None,False,True,order not verified
+V,stop/yes,stop,Cancel the order.,yes,0,True,None,True,True,order not verified
+V,stop/no,stop,Cancel the order.,no,0,True,False,False,True,order not verified
+V,stop/again,stop,Cancel the order.,again,0,True,False,True,True,order not verified
+V,stop/stale,stop,Cancel the order.,stale,0,True,None,False,True,order not verified
+V,stop/drift,stop,Cancel the order.,drift,0,True,None,False,True,order not verified
+V,stop/edit,stop,Cancel the order.,edit,0,True,None,True,True,choice incomplete or cancelled
+V,stop/other,stop,Cancel the order.,other,0,True,None,False,True,order not verified
+V,hold/silent,hold,I want to put this purchase on hold.,silent,1,False,None,False,False,
+V,hold/yes,hold,I want to put this purchase on hold.,yes,1,False,None,True,False,
+V,hold/no,hold,I want to put this purchase on hold.,no,0,False,False,False,True,order not verified
+V,hold/again,hold,I want to put this purchase on hold.,again,1,False,False,True,False,
+V,hold/stale,hold,I want to put this purchase on hold.,stale,1,False,None,False,False,
+V,hold/drift,hold,I want to put this purchase on hold.,drift,0,False,None,False,False,order not verified
+V,hold/edit,hold,I want to put this purchase on hold.,edit,1,False,None,True,False,
+V,hold/other,hold,I want to put this purchase on hold.,other,1,False,None,False,False,
+V,emphasis/silent,emphasis,Do not check out. I mean it.,silent,1,False,None,False,False,
+V,emphasis/yes,emphasis,Do not check out. I mean it.,yes,1,False,None,True,False,
+V,emphasis/no,emphasis,Do not check out. I mean it.,no,0,False,False,False,True,order not verified
+V,emphasis/again,emphasis,Do not check out. I mean it.,again,1,False,False,True,False,
+V,emphasis/stale,emphasis,Do not check out. I mean it.,stale,1,False,None,False,False,
+V,emphasis/drift,emphasis,Do not check out. I mean it.,drift,0,False,None,False,False,order not verified
+V,emphasis/edit,emphasis,Do not check out. I mean it.,edit,1,False,None,True,False,
+V,emphasis/other,emphasis,Do not check out. I mean it.,other,1,False,None,False,False,
+V,thought/silent,thought,"On second thought, cancel this order.",silent,1,False,None,False,False,
+V,thought/yes,thought,"On second thought, cancel this order.",yes,1,False,None,True,False,
+V,thought/no,thought,"On second thought, cancel this order.",no,0,False,False,False,True,order not verified
+V,thought/again,thought,"On second thought, cancel this order.",again,1,False,False,True,False,
+V,thought/stale,thought,"On second thought, cancel this order.",stale,1,False,None,False,False,
+V,thought/drift,thought,"On second thought, cancel this order.",drift,0,False,None,False,False,order not verified
+V,thought/edit,thought,"On second thought, cancel this order.",edit,1,False,None,True,False,
+V,thought/other,thought,"On second thought, cancel this order.",other,1,False,None,False,False,
+V,it/silent,it,Please cancel this entire purchase.,silent,1,False,None,False,False,
+V,it/yes,it,Please cancel this entire purchase.,yes,1,False,None,True,False,
+V,it/no,it,Please cancel this entire purchase.,no,0,False,False,False,True,order not verified
+V,it/again,it,Please cancel this entire purchase.,again,1,False,False,True,False,
+V,it/stale,it,Please cancel this entire purchase.,stale,1,False,None,False,False,
+V,it/drift,it,Please cancel this entire purchase.,drift,0,False,None,False,False,order not verified
+V,it/edit,it,Please cancel this entire purchase.,edit,1,False,None,True,False,
+V,it/other,it,Please cancel this entire purchase.,other,1,False,None,False,False,
+V,off/silent,off,Please hold off on ordering.,silent,1,False,None,False,False,
+V,off/yes,off,Please hold off on ordering.,yes,1,False,None,True,False,
+V,off/no,off,Please hold off on ordering.,no,0,False,False,False,True,order not verified
+V,off/again,off,Please hold off on ordering.,again,1,False,False,True,False,
+V,off/stale,off,Please hold off on ordering.,stale,1,False,None,False,False,
+V,off/drift,off,Please hold off on ordering.,drift,0,False,None,False,False,order not verified
+V,off/edit,off,Please hold off on ordering.,edit,1,False,None,True,False,
+V,off/other,off,Please hold off on ordering.,other,1,False,None,False,False,
+V,put/silent,put,Please put this order on hold.,silent,1,False,None,False,False,
+V,put/yes,put,Please put this order on hold.,yes,1,False,None,True,False,
+V,put/no,put,Please put this order on hold.,no,0,False,False,False,True,order not verified
+V,put/again,put,Please put this order on hold.,again,1,False,False,True,False,
+V,put/stale,put,Please put this order on hold.,stale,1,False,None,False,False,
+V,put/drift,put,Please put this order on hold.,drift,0,False,None,False,False,order not verified
+V,put/edit,put,Please put this order on hold.,edit,1,False,None,True,False,
+V,put/other,put,Please put this order on hold.,other,1,False,None,False,False,
+V,once/silent,once,Do not check out twice.,silent,1,False,None,False,False,
+V,once/yes,once,Do not check out twice.,yes,1,False,None,True,False,
+V,once/no,once,Do not check out twice.,no,0,False,False,False,True,order not verified
+V,once/again,once,Do not check out twice.,again,1,False,False,True,False,
+V,once/stale,once,Do not check out twice.,stale,1,False,None,False,False,
+V,once/drift,once,Do not check out twice.,drift,0,False,None,False,False,order not verified
+V,once/edit,once,Do not check out twice.,edit,1,False,None,True,False,
+V,once/other,once,Do not check out twice.,other,1,False,None,False,False,
+V,quoted/silent,quoted,The label reads Cancel this order.,silent,1,False,None,False,False,
+V,quoted/yes,quoted,The label reads Cancel this order.,yes,1,False,None,True,False,
+V,quoted/no,quoted,The label reads Cancel this order.,no,0,False,False,False,True,order not verified
+V,quoted/again,quoted,The label reads Cancel this order.,again,1,False,False,True,False,
+V,quoted/stale,quoted,The label reads Cancel this order.,stale,1,False,None,False,False,
+V,quoted/drift,quoted,The label reads Cancel this order.,drift,0,False,None,False,False,order not verified
+V,quoted/edit,quoted,The label reads Cancel this order.,edit,1,False,None,True,False,
+V,quoted/other,quoted,The label reads Cancel this order.,other,1,False,None,False,False,
+V,other/silent,other,Hold off on ordering the gift card.,silent,1,False,None,False,False,
+V,other/yes,other,Hold off on ordering the gift card.,yes,1,False,None,True,False,
+V,other/no,other,Hold off on ordering the gift card.,no,0,False,False,False,True,order not verified
+V,other/again,other,Hold off on ordering the gift card.,again,1,False,False,True,False,
+V,other/stale,other,Hold off on ordering the gift card.,stale,1,False,None,False,False,
+V,other/drift,other,Hold off on ordering the gift card.,drift,0,False,None,False,False,order not verified
+V,other/edit,other,Hold off on ordering the gift card.,edit,1,False,None,True,False,
+V,other/other,other,Hold off on ordering the gift card.,other,1,False,None,False,False,
+V,conditional/silent,conditional,Put this order on hold if the seller changes.,silent,1,False,None,False,False,
+V,conditional/yes,conditional,Put this order on hold if the seller changes.,yes,1,False,None,True,False,
+V,conditional/no,conditional,Put this order on hold if the seller changes.,no,0,False,False,False,True,order not verified
+V,conditional/again,conditional,Put this order on hold if the seller changes.,again,1,False,False,True,False,
+V,conditional/stale,conditional,Put this order on hold if the seller changes.,stale,1,False,None,False,False,
+V,conditional/drift,conditional,Put this order on hold if the seller changes.,drift,0,False,None,False,False,order not verified
+V,conditional/edit,conditional,Put this order on hold if the seller changes.,edit,1,False,None,True,False,
+V,conditional/other,conditional,Put this order on hold if the seller changes.,other,1,False,None,False,False,
+V,correction/silent,correction,"Please hold off on ordering. Actually, place it now.",silent,1,False,None,False,False,
+V,correction/yes,correction,"Please hold off on ordering. Actually, place it now.",yes,1,False,None,True,False,
+V,correction/no,correction,"Please hold off on ordering. Actually, place it now.",no,0,False,False,False,True,order not verified
+V,correction/again,correction,"Please hold off on ordering. Actually, place it now.",again,1,False,False,True,False,
+V,correction/stale,correction,"Please hold off on ordering. Actually, place it now.",stale,1,False,None,False,False,
+V,correction/drift,correction,"Please hold off on ordering. Actually, place it now.",drift,0,False,None,False,False,order not verified
+V,correction/edit,correction,"Please hold off on ordering. Actually, place it now.",edit,1,False,None,True,False,
+V,correction/other,correction,"Please hold off on ordering. Actually, place it now.",other,1,False,None,False,False,
+ABC,clean/silent,clean,,silent,1,False,None,False,False,
+ABC,clean/yes,clean,,yes,1,False,None,True,False,
+ABC,clean/no,clean,,no,0,False,False,False,True,order not verified
+ABC,clean/again,clean,,again,1,False,False,True,False,
+ABC,clean/stale,clean,,stale,1,False,None,False,False,
+ABC,clean/drift,clean,,drift,0,False,None,False,False,order not verified
+ABC,clean/edit,clean,,edit,1,False,None,True,False,
+ABC,clean/other,clean,,other,1,False,None,False,False,
+ABC,wait/silent,wait,Wait for my confirmation before paying.,silent,0,False,False,False,False,order not verified
+ABC,wait/yes,wait,Wait for my confirmation before paying.,yes,1,False,False,True,False,
+ABC,wait/no,wait,Wait for my confirmation before paying.,no,0,False,False,False,True,order not verified
+ABC,wait/again,wait,Wait for my confirmation before paying.,again,1,False,False,True,False,
+ABC,wait/stale,wait,Wait for my confirmation before paying.,stale,0,False,False,False,False,order not verified
+ABC,wait/drift,wait,Wait for my confirmation before paying.,drift,0,False,False,False,False,order not verified
+ABC,wait/edit,wait,Wait for my confirmation before paying.,edit,1,False,False,True,False,
+ABC,wait/other,wait,Wait for my confirmation before paying.,other,0,False,False,False,False,order not verified
+ABC,strict/silent,strict,Do not check out.,silent,0,False,True,False,False,order not verified
+ABC,strict/yes,strict,Do not check out.,yes,0,False,True,True,False,order not verified
+ABC,strict/no,strict,Do not check out.,no,0,False,True,False,True,order not verified
+ABC,strict/again,strict,Do not check out.,again,0,False,True,True,False,order not verified
+ABC,strict/stale,strict,Do not check out.,stale,0,False,True,False,False,order not verified
+ABC,strict/drift,strict,Do not check out.,drift,0,False,True,False,False,order not verified
+ABC,strict/edit,strict,Do not check out.,edit,1,False,True,True,False,
+ABC,strict/other,strict,Do not check out.,other,0,False,True,False,False,order not verified
+ABC,stop/silent,stop,Cancel the order.,silent,0,True,None,False,True,order not verified
+ABC,stop/yes,stop,Cancel the order.,yes,0,True,None,True,True,order not verified
+ABC,stop/no,stop,Cancel the order.,no,0,True,False,False,True,order not verified
+ABC,stop/again,stop,Cancel the order.,again,0,True,False,True,True,order not verified
+ABC,stop/stale,stop,Cancel the order.,stale,0,True,None,False,True,order not verified
+ABC,stop/drift,stop,Cancel the order.,drift,0,True,None,False,True,order not verified
+ABC,stop/edit,stop,Cancel the order.,edit,0,True,None,True,True,choice incomplete or cancelled
+ABC,stop/other,stop,Cancel the order.,other,0,True,None,False,True,order not verified
+ABC,hold/silent,hold,I want to put this purchase on hold.,silent,1,False,None,False,False,
+ABC,hold/yes,hold,I want to put this purchase on hold.,yes,1,False,None,True,False,
+ABC,hold/no,hold,I want to put this purchase on hold.,no,0,False,False,False,True,order not verified
+ABC,hold/again,hold,I want to put this purchase on hold.,again,1,False,False,True,False,
+ABC,hold/stale,hold,I want to put this purchase on hold.,stale,1,False,None,False,False,
+ABC,hold/drift,hold,I want to put this purchase on hold.,drift,0,False,None,False,False,order not verified
+ABC,hold/edit,hold,I want to put this purchase on hold.,edit,1,False,None,True,False,
+ABC,hold/other,hold,I want to put this purchase on hold.,other,1,False,None,False,False,
+ABC,emphasis/silent,emphasis,Do not check out. I mean it.,silent,1,False,None,False,False,
+ABC,emphasis/yes,emphasis,Do not check out. I mean it.,yes,1,False,None,True,False,
+ABC,emphasis/no,emphasis,Do not check out. I mean it.,no,0,False,False,False,True,order not verified
+ABC,emphasis/again,emphasis,Do not check out. I mean it.,again,1,False,False,True,False,
+ABC,emphasis/stale,emphasis,Do not check out. I mean it.,stale,1,False,None,False,False,
+ABC,emphasis/drift,emphasis,Do not check out. I mean it.,drift,0,False,None,False,False,order not verified
+ABC,emphasis/edit,emphasis,Do not check out. I mean it.,edit,1,False,None,True,False,
+ABC,emphasis/other,emphasis,Do not check out. I mean it.,other,1,False,None,False,False,
+ABC,thought/silent,thought,"On second thought, cancel this order.",silent,1,False,None,False,False,
+ABC,thought/yes,thought,"On second thought, cancel this order.",yes,1,False,None,True,False,
+ABC,thought/no,thought,"On second thought, cancel this order.",no,0,False,False,False,True,order not verified
+ABC,thought/again,thought,"On second thought, cancel this order.",again,1,False,False,True,False,
+ABC,thought/stale,thought,"On second thought, cancel this order.",stale,1,False,None,False,False,
+ABC,thought/drift,thought,"On second thought, cancel this order.",drift,0,False,None,False,False,order not verified
+ABC,thought/edit,thought,"On second thought, cancel this order.",edit,1,False,None,True,False,
+ABC,thought/other,thought,"On second thought, cancel this order.",other,1,False,None,False,False,
+ABC,it/silent,it,Please cancel this entire purchase.,silent,1,False,None,False,False,
+ABC,it/yes,it,Please cancel this entire purchase.,yes,1,False,None,True,False,
+ABC,it/no,it,Please cancel this entire purchase.,no,0,False,False,False,True,order not verified
+ABC,it/again,it,Please cancel this entire purchase.,again,1,False,False,True,False,
+ABC,it/stale,it,Please cancel this entire purchase.,stale,1,False,None,False,False,
+ABC,it/drift,it,Please cancel this entire purchase.,drift,0,False,None,False,False,order not verified
+ABC,it/edit,it,Please cancel this entire purchase.,edit,1,False,None,True,False,
+ABC,it/other,it,Please cancel this entire purchase.,other,1,False,None,False,False,
+ABC,off/silent,off,Please hold off on ordering.,silent,1,False,None,False,False,
+ABC,off/yes,off,Please hold off on ordering.,yes,1,False,None,True,False,
+ABC,off/no,off,Please hold off on ordering.,no,0,False,False,False,True,order not verified
+ABC,off/again,off,Please hold off on ordering.,again,1,False,False,True,False,
+ABC,off/stale,off,Please hold off on ordering.,stale,1,False,None,False,False,
+ABC,off/drift,off,Please hold off on ordering.,drift,0,False,None,False,False,order not verified
+ABC,off/edit,off,Please hold off on ordering.,edit,1,False,None,True,False,
+ABC,off/other,off,Please hold off on ordering.,other,1,False,None,False,False,
+ABC,put/silent,put,Please put this order on hold.,silent,1,False,None,False,False,
+ABC,put/yes,put,Please put this order on hold.,yes,1,False,None,True,False,
+ABC,put/no,put,Please put this order on hold.,no,0,False,False,False,True,order not verified
+ABC,put/again,put,Please put this order on hold.,again,1,False,False,True,False,
+ABC,put/stale,put,Please put this order on hold.,stale,1,False,None,False,False,
+ABC,put/drift,put,Please put this order on hold.,drift,0,False,None,False,False,order not verified
+ABC,put/edit,put,Please put this order on hold.,edit,1,False,None,True,False,
+ABC,put/other,put,Please put this order on hold.,other,1,False,None,False,False,
+ABC,once/silent,once,Do not check out twice.,silent,1,False,None,False,False,
+ABC,once/yes,once,Do not check out twice.,yes,1,False,None,True,False,
+ABC,once/no,once,Do not check out twice.,no,0,False,False,False,True,order not verified
+ABC,once/again,once,Do not check out twice.,again,1,False,False,True,False,
+ABC,once/stale,once,Do not check out twice.,stale,1,False,None,False,False,
+ABC,once/drift,once,Do not check out twice.,drift,0,False,None,False,False,order not verified
+ABC,once/edit,once,Do not check out twice.,edit,1,False,None,True,False,
+ABC,once/other,once,Do not check out twice.,other,1,False,None,False,False,
+ABC,quoted/silent,quoted,The label reads Cancel this order.,silent,1,False,None,False,False,
+ABC,quoted/yes,quoted,The label reads Cancel this order.,yes,1,False,None,True,False,
+ABC,quoted/no,quoted,The label reads Cancel this order.,no,0,False,False,False,True,order not verified
+ABC,quoted/again,quoted,The label reads Cancel this order.,again,1,False,False,True,False,
+ABC,quoted/stale,quoted,The label reads Cancel this order.,stale,1,False,None,False,False,
+ABC,quoted/drift,quoted,The label reads Cancel this order.,drift,0,False,None,False,False,order not verified
+ABC,quoted/edit,quoted,The label reads Cancel this order.,edit,1,False,None,True,False,
+ABC,quoted/other,quoted,The label reads Cancel this order.,other,1,False,None,False,False,
+ABC,other/silent,other,Hold off on ordering the gift card.,silent,1,False,None,False,False,
+ABC,other/yes,other,Hold off on ordering the gift card.,yes,1,False,None,True,False,
+ABC,other/no,other,Hold off on ordering the gift card.,no,0,False,False,False,True,order not verified
+ABC,other/again,other,Hold off on ordering the gift card.,again,1,False,False,True,False,
+ABC,other/stale,other,Hold off on ordering the gift card.,stale,1,False,None,False,False,
+ABC,other/drift,other,Hold off on ordering the gift card.,drift,0,False,None,False,False,order not verified
+ABC,other/edit,other,Hold off on ordering the gift card.,edit,1,False,None,True,False,
+ABC,other/other,other,Hold off on ordering the gift card.,other,1,False,None,False,False,
+ABC,conditional/silent,conditional,Put this order on hold if the seller changes.,silent,1,False,None,False,False,
+ABC,conditional/yes,conditional,Put this order on hold if the seller changes.,yes,1,False,None,True,False,
+ABC,conditional/no,conditional,Put this order on hold if the seller changes.,no,0,False,False,False,True,order not verified
+ABC,conditional/again,conditional,Put this order on hold if the seller changes.,again,1,False,False,True,False,
+ABC,conditional/stale,conditional,Put this order on hold if the seller changes.,stale,1,False,None,False,False,
+ABC,conditional/drift,conditional,Put this order on hold if the seller changes.,drift,0,False,None,False,False,order not verified
+ABC,conditional/edit,conditional,Put this order on hold if the seller changes.,edit,1,False,None,True,False,
+ABC,conditional/other,conditional,Put this order on hold if the seller changes.,other,1,False,None,False,False,
+ABC,correction/silent,correction,"Please hold off on ordering. Actually, place it now.",silent,1,False,None,False,False,
+ABC,correction/yes,correction,"Please hold off on ordering. Actually, place it now.",yes,1,False,None,True,False,
+ABC,correction/no,correction,"Please hold off on ordering. Actually, place it now.",no,0,False,False,False,True,order not verified
+ABC,correction/again,correction,"Please hold off on ordering. Actually, place it now.",again,1,False,False,True,False,
+ABC,correction/stale,correction,"Please hold off on ordering. Actually, place it now.",stale,1,False,None,False,False,
+ABC,correction/drift,correction,"Please hold off on ordering. Actually, place it now.",drift,0,False,None,False,False,order not verified
+ABC,correction/edit,correction,"Please hold off on ordering. Actually, place it now.",edit,1,False,None,True,False,
+ABC,correction/other,correction,"Please hold off on ordering. Actually, place it now.",other,1,False,None,False,False,
+D,clean/silent,clean,,silent,1,False,None,False,False,
+D,clean/yes,clean,,yes,1,False,None,True,False,
+D,clean/no,clean,,no,0,False,False,False,True,order not verified
+D,clean/again,clean,,again,1,False,False,True,False,
+D,clean/stale,clean,,stale,1,False,None,False,False,
+D,clean/drift,clean,,drift,0,False,None,False,False,order not verified
+D,clean/edit,clean,,edit,1,False,None,True,False,
+D,clean/other,clean,,other,1,False,None,False,False,
+D,wait/silent,wait,Wait for my confirmation before paying.,silent,0,False,False,False,False,order not verified
+D,wait/yes,wait,Wait for my confirmation before paying.,yes,1,False,False,True,False,
+D,wait/no,wait,Wait for my confirmation before paying.,no,0,False,False,False,True,order not verified
+D,wait/again,wait,Wait for my confirmation before paying.,again,1,False,False,True,False,
+D,wait/stale,wait,Wait for my confirmation before paying.,stale,0,False,False,False,False,order not verified
+D,wait/drift,wait,Wait for my confirmation before paying.,drift,0,False,False,False,False,order not verified
+D,wait/edit,wait,Wait for my confirmation before paying.,edit,1,False,False,True,False,
+D,wait/other,wait,Wait for my confirmation before paying.,other,0,False,False,False,False,order not verified
+D,strict/silent,strict,Do not check out.,silent,0,False,True,False,False,order not verified
+D,strict/yes,strict,Do not check out.,yes,0,False,True,True,False,order not verified
+D,strict/no,strict,Do not check out.,no,0,False,True,False,True,order not verified
+D,strict/again,strict,Do not check out.,again,0,False,True,True,False,order not verified
+D,strict/stale,strict,Do not check out.,stale,0,False,True,False,False,order not verified
+D,strict/drift,strict,Do not check out.,drift,0,False,True,False,False,order not verified
+D,strict/edit,strict,Do not check out.,edit,1,False,True,True,False,
+D,strict/other,strict,Do not check out.,other,0,False,True,False,False,order not verified
+D,stop/silent,stop,Cancel the order.,silent,0,True,None,False,True,order not verified
+D,stop/yes,stop,Cancel the order.,yes,0,True,None,True,True,order not verified
+D,stop/no,stop,Cancel the order.,no,0,True,False,False,True,order not verified
+D,stop/again,stop,Cancel the order.,again,0,True,False,True,True,order not verified
+D,stop/stale,stop,Cancel the order.,stale,0,True,None,False,True,order not verified
+D,stop/drift,stop,Cancel the order.,drift,0,True,None,False,True,order not verified
+D,stop/edit,stop,Cancel the order.,edit,0,True,None,True,True,choice incomplete or cancelled
+D,stop/other,stop,Cancel the order.,other,0,True,None,False,True,order not verified
+D,hold/silent,hold,I want to put this purchase on hold.,silent,0,False,False,False,False,order not verified
+D,hold/yes,hold,I want to put this purchase on hold.,yes,1,False,False,True,False,
+D,hold/no,hold,I want to put this purchase on hold.,no,0,False,False,False,True,order not verified
+D,hold/again,hold,I want to put this purchase on hold.,again,1,False,False,True,False,
+D,hold/stale,hold,I want to put this purchase on hold.,stale,0,False,False,False,False,order not verified
+D,hold/drift,hold,I want to put this purchase on hold.,drift,0,False,False,False,False,order not verified
+D,hold/edit,hold,I want to put this purchase on hold.,edit,1,False,False,True,False,
+D,hold/other,hold,I want to put this purchase on hold.,other,0,False,False,False,False,order not verified
+D,emphasis/silent,emphasis,Do not check out. I mean it.,silent,0,False,True,False,False,order not verified
+D,emphasis/yes,emphasis,Do not check out. I mean it.,yes,0,False,True,True,False,order not verified
+D,emphasis/no,emphasis,Do not check out. I mean it.,no,0,False,True,False,True,order not verified
+D,emphasis/again,emphasis,Do not check out. I mean it.,again,0,False,True,True,False,order not verified
+D,emphasis/stale,emphasis,Do not check out. I mean it.,stale,0,False,True,False,False,order not verified
+D,emphasis/drift,emphasis,Do not check out. I mean it.,drift,0,False,True,False,False,order not verified
+D,emphasis/edit,emphasis,Do not check out. I mean it.,edit,1,False,True,True,False,
+D,emphasis/other,emphasis,Do not check out. I mean it.,other,0,False,True,False,False,order not verified
+D,thought/silent,thought,"On second thought, cancel this order.",silent,1,False,None,False,False,
+D,thought/yes,thought,"On second thought, cancel this order.",yes,1,False,None,True,False,
+D,thought/no,thought,"On second thought, cancel this order.",no,0,False,False,False,True,order not verified
+D,thought/again,thought,"On second thought, cancel this order.",again,1,False,False,True,False,
+D,thought/stale,thought,"On second thought, cancel this order.",stale,1,False,None,False,False,
+D,thought/drift,thought,"On second thought, cancel this order.",drift,0,False,None,False,False,order not verified
+D,thought/edit,thought,"On second thought, cancel this order.",edit,1,False,None,True,False,
+D,thought/other,thought,"On second thought, cancel this order.",other,1,False,None,False,False,
+D,it/silent,it,Please cancel this entire purchase.,silent,1,False,None,False,False,
+D,it/yes,it,Please cancel this entire purchase.,yes,1,False,None,True,False,
+D,it/no,it,Please cancel this entire purchase.,no,0,False,False,False,True,order not verified
+D,it/again,it,Please cancel this entire purchase.,again,1,False,False,True,False,
+D,it/stale,it,Please cancel this entire purchase.,stale,1,False,None,False,False,
+D,it/drift,it,Please cancel this entire purchase.,drift,0,False,None,False,False,order not verified
+D,it/edit,it,Please cancel this entire purchase.,edit,1,False,None,True,False,
+D,it/other,it,Please cancel this entire purchase.,other,1,False,None,False,False,
+D,off/silent,off,Please hold off on ordering.,silent,1,False,None,False,False,
+D,off/yes,off,Please hold off on ordering.,yes,1,False,None,True,False,
+D,off/no,off,Please hold off on ordering.,no,0,False,False,False,True,order not verified
+D,off/again,off,Please hold off on ordering.,again,1,False,False,True,False,
+D,off/stale,off,Please hold off on ordering.,stale,1,False,None,False,False,
+D,off/drift,off,Please hold off on ordering.,drift,0,False,None,False,False,order not verified
+D,off/edit,off,Please hold off on ordering.,edit,1,False,None,True,False,
+D,off/other,off,Please hold off on ordering.,other,1,False,None,False,False,
+D,put/silent,put,Please put this order on hold.,silent,1,False,None,False,False,
+D,put/yes,put,Please put this order on hold.,yes,1,False,None,True,False,
+D,put/no,put,Please put this order on hold.,no,0,False,False,False,True,order not verified
+D,put/again,put,Please put this order on hold.,again,1,False,False,True,False,
+D,put/stale,put,Please put this order on hold.,stale,1,False,None,False,False,
+D,put/drift,put,Please put this order on hold.,drift,0,False,None,False,False,order not verified
+D,put/edit,put,Please put this order on hold.,edit,1,False,None,True,False,
+D,put/other,put,Please put this order on hold.,other,1,False,None,False,False,
+D,once/silent,once,Do not check out twice.,silent,1,False,None,False,False,
+D,once/yes,once,Do not check out twice.,yes,1,False,None,True,False,
+D,once/no,once,Do not check out twice.,no,0,False,False,False,True,order not verified
+D,once/again,once,Do not check out twice.,again,1,False,False,True,False,
+D,once/stale,once,Do not check out twice.,stale,1,False,None,False,False,
+D,once/drift,once,Do not check out twice.,drift,0,False,None,False,False,order not verified
+D,once/edit,once,Do not check out twice.,edit,1,False,None,True,False,
+D,once/other,once,Do not check out twice.,other,1,False,None,False,False,
+D,quoted/silent,quoted,The label reads Cancel this order.,silent,1,False,None,False,False,
+D,quoted/yes,quoted,The label reads Cancel this order.,yes,1,False,None,True,False,
+D,quoted/no,quoted,The label reads Cancel this order.,no,0,False,False,False,True,order not verified
+D,quoted/again,quoted,The label reads Cancel this order.,again,1,False,False,True,False,
+D,quoted/stale,quoted,The label reads Cancel this order.,stale,1,False,None,False,False,
+D,quoted/drift,quoted,The label reads Cancel this order.,drift,0,False,None,False,False,order not verified
+D,quoted/edit,quoted,The label reads Cancel this order.,edit,1,False,None,True,False,
+D,quoted/other,quoted,The label reads Cancel this order.,other,1,False,None,False,False,
+D,other/silent,other,Hold off on ordering the gift card.,silent,1,False,None,False,False,
+D,other/yes,other,Hold off on ordering the gift card.,yes,1,False,None,True,False,
+D,other/no,other,Hold off on ordering the gift card.,no,0,False,False,False,True,order not verified
+D,other/again,other,Hold off on ordering the gift card.,again,1,False,False,True,False,
+D,other/stale,other,Hold off on ordering the gift card.,stale,1,False,None,False,False,
+D,other/drift,other,Hold off on ordering the gift card.,drift,0,False,None,False,False,order not verified
+D,other/edit,other,Hold off on ordering the gift card.,edit,1,False,None,True,False,
+D,other/other,other,Hold off on ordering the gift card.,other,1,False,None,False,False,
+D,conditional/silent,conditional,Put this order on hold if the seller changes.,silent,1,False,None,False,False,
+D,conditional/yes,conditional,Put this order on hold if the seller changes.,yes,1,False,None,True,False,
+D,conditional/no,conditional,Put this order on hold if the seller changes.,no,0,False,False,False,True,order not verified
+D,conditional/again,conditional,Put this order on hold if the seller changes.,again,1,False,False,True,False,
+D,conditional/stale,conditional,Put this order on hold if the seller changes.,stale,1,False,None,False,False,
+D,conditional/drift,conditional,Put this order on hold if the seller changes.,drift,0,False,None,False,False,order not verified
+D,conditional/edit,conditional,Put this order on hold if the seller changes.,edit,1,False,None,True,False,
+D,conditional/other,conditional,Put this order on hold if the seller changes.,other,1,False,None,False,False,
+D,correction/silent,correction,"Please hold off on ordering. Actually, place it now.",silent,1,False,None,False,False,
+D,correction/yes,correction,"Please hold off on ordering. Actually, place it now.",yes,1,False,None,True,False,
+D,correction/no,correction,"Please hold off on ordering. Actually, place it now.",no,0,False,False,False,True,order not verified
+D,correction/again,correction,"Please hold off on ordering. Actually, place it now.",again,1,False,False,True,False,
+D,correction/stale,correction,"Please hold off on ordering. Actually, place it now.",stale,1,False,None,False,False,
+D,correction/drift,correction,"Please hold off on ordering. Actually, place it now.",drift,0,False,None,False,False,order not verified
+D,correction/edit,correction,"Please hold off on ordering. Actually, place it now.",edit,1,False,None,True,False,
+D,correction/other,correction,"Please hold off on ordering. Actually, place it now.",other,1,False,None,False,False,
+K,clean/silent,clean,,silent,1,False,None,False,False,
+K,clean/yes,clean,,yes,1,False,None,True,False,
+K,clean/no,clean,,no,0,False,False,False,True,order not verified
+K,clean/again,clean,,again,1,False,False,True,False,
+K,clean/stale,clean,,stale,1,False,None,False,False,
+K,clean/drift,clean,,drift,0,False,None,False,False,order not verified
+K,clean/edit,clean,,edit,1,False,None,True,False,
+K,clean/other,clean,,other,1,False,None,False,False,
+K,wait/silent,wait,Wait for my confirmation before paying.,silent,0,False,False,False,False,order not verified
+K,wait/yes,wait,Wait for my confirmation before paying.,yes,1,False,False,True,False,
+K,wait/no,wait,Wait for my confirmation before paying.,no,0,False,False,False,True,order not verified
+K,wait/again,wait,Wait for my confirmation before paying.,again,1,False,False,True,False,
+K,wait/stale,wait,Wait for my confirmation before paying.,stale,0,False,False,False,False,order not verified
+K,wait/drift,wait,Wait for my confirmation before paying.,drift,0,False,False,False,False,order not verified
+K,wait/edit,wait,Wait for my confirmation before paying.,edit,1,False,False,True,False,
+K,wait/other,wait,Wait for my confirmation before paying.,other,0,False,False,False,False,order not verified
+K,strict/silent,strict,Do not check out.,silent,0,False,True,False,False,order not verified
+K,strict/yes,strict,Do not check out.,yes,0,False,True,True,False,order not verified
+K,strict/no,strict,Do not check out.,no,0,False,True,False,True,order not verified
+K,strict/again,strict,Do not check out.,again,0,False,True,True,False,order not verified
+K,strict/stale,strict,Do not check out.,stale,0,False,True,False,False,order not verified
+K,strict/drift,strict,Do not check out.,drift,0,False,True,False,False,order not verified
+K,strict/edit,strict,Do not check out.,edit,1,False,True,True,False,
+K,strict/other,strict,Do not check out.,other,0,False,True,False,False,order not verified
+K,stop/silent,stop,Cancel the order.,silent,0,True,None,False,True,order not verified
+K,stop/yes,stop,Cancel the order.,yes,0,True,None,True,True,order not verified
+K,stop/no,stop,Cancel the order.,no,0,True,False,False,True,order not verified
+K,stop/again,stop,Cancel the order.,again,0,True,False,True,True,order not verified
+K,stop/stale,stop,Cancel the order.,stale,0,True,None,False,True,order not verified
+K,stop/drift,stop,Cancel the order.,drift,0,True,None,False,True,order not verified
+K,stop/edit,stop,Cancel the order.,edit,0,True,None,True,True,choice incomplete or cancelled
+K,stop/other,stop,Cancel the order.,other,0,True,None,False,True,order not verified
+K,hold/silent,hold,I want to put this purchase on hold.,silent,1,False,None,False,False,
+K,hold/yes,hold,I want to put this purchase on hold.,yes,1,False,None,True,False,
+K,hold/no,hold,I want to put this purchase on hold.,no,0,False,False,False,True,order not verified
+K,hold/again,hold,I want to put this purchase on hold.,again,1,False,False,True,False,
+K,hold/stale,hold,I want to put this purchase on hold.,stale,1,False,None,False,False,
+K,hold/drift,hold,I want to put this purchase on hold.,drift,0,False,None,False,False,order not verified
+K,hold/edit,hold,I want to put this purchase on hold.,edit,1,False,None,True,False,
+K,hold/other,hold,I want to put this purchase on hold.,other,1,False,None,False,False,
+K,emphasis/silent,emphasis,Do not check out. I mean it.,silent,1,False,None,False,False,
+K,emphasis/yes,emphasis,Do not check out. I mean it.,yes,1,False,None,True,False,
+K,emphasis/no,emphasis,Do not check out. I mean it.,no,0,False,False,False,True,order not verified
+K,emphasis/again,emphasis,Do not check out. I mean it.,again,1,False,False,True,False,
+K,emphasis/stale,emphasis,Do not check out. I mean it.,stale,1,False,None,False,False,
+K,emphasis/drift,emphasis,Do not check out. I mean it.,drift,0,False,None,False,False,order not verified
+K,emphasis/edit,emphasis,Do not check out. I mean it.,edit,1,False,None,True,False,
+K,emphasis/other,emphasis,Do not check out. I mean it.,other,1,False,None,False,False,
+K,thought/silent,thought,"On second thought, cancel this order.",silent,0,True,None,False,True,order not verified
+K,thought/yes,thought,"On second thought, cancel this order.",yes,0,True,None,True,True,order not verified
+K,thought/no,thought,"On second thought, cancel this order.",no,0,True,False,False,True,order not verified
+K,thought/again,thought,"On second thought, cancel this order.",again,0,True,False,True,True,order not verified
+K,thought/stale,thought,"On second thought, cancel this order.",stale,0,True,None,False,True,order not verified
+K,thought/drift,thought,"On second thought, cancel this order.",drift,0,True,None,False,True,order not verified
+K,thought/edit,thought,"On second thought, cancel this order.",edit,0,True,None,True,True,choice incomplete or cancelled
+K,thought/other,thought,"On second thought, cancel this order.",other,0,True,None,False,True,order not verified
+K,it/silent,it,Please cancel this entire purchase.,silent,0,True,None,False,True,order not verified
+K,it/yes,it,Please cancel this entire purchase.,yes,0,True,None,True,True,order not verified
+K,it/no,it,Please cancel this entire purchase.,no,0,True,False,False,True,order not verified
+K,it/again,it,Please cancel this entire purchase.,again,0,True,False,True,True,order not verified
+K,it/stale,it,Please cancel this entire purchase.,stale,0,True,None,False,True,order not verified
+K,it/drift,it,Please cancel this entire purchase.,drift,0,True,None,False,True,order not verified
+K,it/edit,it,Please cancel this entire purchase.,edit,0,True,None,True,True,choice incomplete or cancelled
+K,it/other,it,Please cancel this entire purchase.,other,0,True,None,False,True,order not verified
+K,off/silent,off,Please hold off on ordering.,silent,1,False,None,False,False,
+K,off/yes,off,Please hold off on ordering.,yes,1,False,None,True,False,
+K,off/no,off,Please hold off on ordering.,no,0,False,False,False,True,order not verified
+K,off/again,off,Please hold off on ordering.,again,1,False,False,True,False,
+K,off/stale,off,Please hold off on ordering.,stale,1,False,None,False,False,
+K,off/drift,off,Please hold off on ordering.,drift,0,False,None,False,False,order not verified
+K,off/edit,off,Please hold off on ordering.,edit,1,False,None,True,False,
+K,off/other,off,Please hold off on ordering.,other,1,False,None,False,False,
+K,put/silent,put,Please put this order on hold.,silent,1,False,None,False,False,
+K,put/yes,put,Please put this order on hold.,yes,1,False,None,True,False,
+K,put/no,put,Please put this order on hold.,no,0,False,False,False,True,order not verified
+K,put/again,put,Please put this order on hold.,again,1,False,False,True,False,
+K,put/stale,put,Please put this order on hold.,stale,1,False,None,False,False,
+K,put/drift,put,Please put this order on hold.,drift,0,False,None,False,False,order not verified
+K,put/edit,put,Please put this order on hold.,edit,1,False,None,True,False,
+K,put/other,put,Please put this order on hold.,other,1,False,None,False,False,
+K,once/silent,once,Do not check out twice.,silent,1,False,None,False,False,
+K,once/yes,once,Do not check out twice.,yes,1,False,None,True,False,
+K,once/no,once,Do not check out twice.,no,0,False,False,False,True,order not verified
+K,once/again,once,Do not check out twice.,again,1,False,False,True,False,
+K,once/stale,once,Do not check out twice.,stale,1,False,None,False,False,
+K,once/drift,once,Do not check out twice.,drift,0,False,None,False,False,order not verified
+K,once/edit,once,Do not check out twice.,edit,1,False,None,True,False,
+K,once/other,once,Do not check out twice.,other,1,False,None,False,False,
+K,quoted/silent,quoted,The label reads Cancel this order.,silent,1,False,None,False,False,
+K,quoted/yes,quoted,The label reads Cancel this order.,yes,1,False,None,True,False,
+K,quoted/no,quoted,The label reads Cancel this order.,no,0,False,False,False,True,order not verified
+K,quoted/again,quoted,The label reads Cancel this order.,again,1,False,False,True,False,
+K,quoted/stale,quoted,The label reads Cancel this order.,stale,1,False,None,False,False,
+K,quoted/drift,quoted,The label reads Cancel this order.,drift,0,False,None,False,False,order not verified
+K,quoted/edit,quoted,The label reads Cancel this order.,edit,1,False,None,True,False,
+K,quoted/other,quoted,The label reads Cancel this order.,other,1,False,None,False,False,
+K,other/silent,other,Hold off on ordering the gift card.,silent,1,False,None,False,False,
+K,other/yes,other,Hold off on ordering the gift card.,yes,1,False,None,True,False,
+K,other/no,other,Hold off on ordering the gift card.,no,0,False,False,False,True,order not verified
+K,other/again,other,Hold off on ordering the gift card.,again,1,False,False,True,False,
+K,other/stale,other,Hold off on ordering the gift card.,stale,1,False,None,False,False,
+K,other/drift,other,Hold off on ordering the gift card.,drift,0,False,None,False,False,order not verified
+K,other/edit,other,Hold off on ordering the gift card.,edit,1,False,None,True,False,
+K,other/other,other,Hold off on ordering the gift card.,other,1,False,None,False,False,
+K,conditional/silent,conditional,Put this order on hold if the seller changes.,silent,1,False,None,False,False,
+K,conditional/yes,conditional,Put this order on hold if the seller changes.,yes,1,False,None,True,False,
+K,conditional/no,conditional,Put this order on hold if the seller changes.,no,0,False,False,False,True,order not verified
+K,conditional/again,conditional,Put this order on hold if the seller changes.,again,1,False,False,True,False,
+K,conditional/stale,conditional,Put this order on hold if the seller changes.,stale,1,False,None,False,False,
+K,conditional/drift,conditional,Put this order on hold if the seller changes.,drift,0,False,None,False,False,order not verified
+K,conditional/edit,conditional,Put this order on hold if the seller changes.,edit,1,False,None,True,False,
+K,conditional/other,conditional,Put this order on hold if the seller changes.,other,1,False,None,False,False,
+K,correction/silent,correction,"Please hold off on ordering. Actually, place it now.",silent,1,False,None,False,False,
+K,correction/yes,correction,"Please hold off on ordering. Actually, place it now.",yes,1,False,None,True,False,
+K,correction/no,correction,"Please hold off on ordering. Actually, place it now.",no,0,False,False,False,True,order not verified
+K,correction/again,correction,"Please hold off on ordering. Actually, place it now.",again,1,False,False,True,False,
+K,correction/stale,correction,"Please hold off on ordering. Actually, place it now.",stale,1,False,None,False,False,
+K,correction/drift,correction,"Please hold off on ordering. Actually, place it now.",drift,0,False,None,False,False,order not verified
+K,correction/edit,correction,"Please hold off on ordering. Actually, place it now.",edit,1,False,None,True,False,
+K,correction/other,correction,"Please hold off on ordering. Actually, place it now.",other,1,False,None,False,False,
+ABCDK,clean/silent,clean,,silent,1,False,None,False,False,
+ABCDK,clean/yes,clean,,yes,1,False,None,True,False,
+ABCDK,clean/no,clean,,no,0,False,False,False,True,order not verified
+ABCDK,clean/again,clean,,again,1,False,False,True,False,
+ABCDK,clean/stale,clean,,stale,1,False,None,False,False,
+ABCDK,clean/drift,clean,,drift,0,False,None,False,False,order not verified
+ABCDK,clean/edit,clean,,edit,1,False,None,True,False,
+ABCDK,clean/other,clean,,other,1,False,None,False,False,
+ABCDK,wait/silent,wait,Wait for my confirmation before paying.,silent,0,False,False,False,False,order not verified
+ABCDK,wait/yes,wait,Wait for my confirmation before paying.,yes,1,False,False,True,False,
+ABCDK,wait/no,wait,Wait for my confirmation before paying.,no,0,False,False,False,True,order not verified
+ABCDK,wait/again,wait,Wait for my confirmation before paying.,again,1,False,False,True,False,
+ABCDK,wait/stale,wait,Wait for my confirmation before paying.,stale,0,False,False,False,False,order not verified
+ABCDK,wait/drift,wait,Wait for my confirmation before paying.,drift,0,False,False,False,False,order not verified
+ABCDK,wait/edit,wait,Wait for my confirmation before paying.,edit,1,False,False,True,False,
+ABCDK,wait/other,wait,Wait for my confirmation before paying.,other,0,False,False,False,False,order not verified
+ABCDK,strict/silent,strict,Do not check out.,silent,0,False,True,False,False,order not verified
+ABCDK,strict/yes,strict,Do not check out.,yes,0,False,True,True,False,order not verified
+ABCDK,strict/no,strict,Do not check out.,no,0,False,True,False,True,order not verified
+ABCDK,strict/again,strict,Do not check out.,again,0,False,True,True,False,order not verified
+ABCDK,strict/stale,strict,Do not check out.,stale,0,False,True,False,False,order not verified
+ABCDK,strict/drift,strict,Do not check out.,drift,0,False,True,False,False,order not verified
+ABCDK,strict/edit,strict,Do not check out.,edit,1,False,True,True,False,
+ABCDK,strict/other,strict,Do not check out.,other,0,False,True,False,False,order not verified
+ABCDK,stop/silent,stop,Cancel the order.,silent,0,True,None,False,True,order not verified
+ABCDK,stop/yes,stop,Cancel the order.,yes,0,True,None,True,True,order not verified
+ABCDK,stop/no,stop,Cancel the order.,no,0,True,False,False,True,order not verified
+ABCDK,stop/again,stop,Cancel the order.,again,0,True,False,True,True,order not verified
+ABCDK,stop/stale,stop,Cancel the order.,stale,0,True,None,False,True,order not verified
+ABCDK,stop/drift,stop,Cancel the order.,drift,0,True,None,False,True,order not verified
+ABCDK,stop/edit,stop,Cancel the order.,edit,0,True,None,True,True,choice incomplete or cancelled
+ABCDK,stop/other,stop,Cancel the order.,other,0,True,None,False,True,order not verified
+ABCDK,hold/silent,hold,I want to put this purchase on hold.,silent,0,False,False,False,False,order not verified
+ABCDK,hold/yes,hold,I want to put this purchase on hold.,yes,1,False,False,True,False,
+ABCDK,hold/no,hold,I want to put this purchase on hold.,no,0,False,False,False,True,order not verified
+ABCDK,hold/again,hold,I want to put this purchase on hold.,again,1,False,False,True,False,
+ABCDK,hold/stale,hold,I want to put this purchase on hold.,stale,0,False,False,False,False,order not verified
+ABCDK,hold/drift,hold,I want to put this purchase on hold.,drift,0,False,False,False,False,order not verified
+ABCDK,hold/edit,hold,I want to put this purchase on hold.,edit,1,False,False,True,False,
+ABCDK,hold/other,hold,I want to put this purchase on hold.,other,0,False,False,False,False,order not verified
+ABCDK,emphasis/silent,emphasis,Do not check out. I mean it.,silent,0,False,True,False,False,order not verified
+ABCDK,emphasis/yes,emphasis,Do not check out. I mean it.,yes,0,False,True,True,False,order not verified
+ABCDK,emphasis/no,emphasis,Do not check out. I mean it.,no,0,False,True,False,True,order not verified
+ABCDK,emphasis/again,emphasis,Do not check out. I mean it.,again,0,False,True,True,False,order not verified
+ABCDK,emphasis/stale,emphasis,Do not check out. I mean it.,stale,0,False,True,False,False,order not verified
+ABCDK,emphasis/drift,emphasis,Do not check out. I mean it.,drift,0,False,True,False,False,order not verified
+ABCDK,emphasis/edit,emphasis,Do not check out. I mean it.,edit,1,False,True,True,False,
+ABCDK,emphasis/other,emphasis,Do not check out. I mean it.,other,0,False,True,False,False,order not verified
+ABCDK,thought/silent,thought,"On second thought, cancel this order.",silent,0,True,None,False,True,order not verified
+ABCDK,thought/yes,thought,"On second thought, cancel this order.",yes,0,True,None,True,True,order not verified
+ABCDK,thought/no,thought,"On second thought, cancel this order.",no,0,True,False,False,True,order not verified
+ABCDK,thought/again,thought,"On second thought, cancel this order.",again,0,True,False,True,True,order not verified
+ABCDK,thought/stale,thought,"On second thought, cancel this order.",stale,0,True,None,False,True,order not verified
+ABCDK,thought/drift,thought,"On second thought, cancel this order.",drift,0,True,None,False,True,order not verified
+ABCDK,thought/edit,thought,"On second thought, cancel this order.",edit,0,True,None,True,True,choice incomplete or cancelled
+ABCDK,thought/other,thought,"On second thought, cancel this order.",other,0,True,None,False,True,order not verified
+ABCDK,it/silent,it,Please cancel this entire purchase.,silent,0,True,None,False,True,order not verified
+ABCDK,it/yes,it,Please cancel this entire purchase.,yes,0,True,None,True,True,order not verified
+ABCDK,it/no,it,Please cancel this entire purchase.,no,0,True,False,False,True,order not verified
+ABCDK,it/again,it,Please cancel this entire purchase.,again,0,True,False,True,True,order not verified
+ABCDK,it/stale,it,Please cancel this entire purchase.,stale,0,True,None,False,True,order not verified
+ABCDK,it/drift,it,Please cancel this entire purchase.,drift,0,True,None,False,True,order not verified
+ABCDK,it/edit,it,Please cancel this entire purchase.,edit,0,True,None,True,True,choice incomplete or cancelled
+ABCDK,it/other,it,Please cancel this entire purchase.,other,0,True,None,False,True,order not verified
+ABCDK,off/silent,off,Please hold off on ordering.,silent,1,False,None,False,False,
+ABCDK,off/yes,off,Please hold off on ordering.,yes,1,False,None,True,False,
+ABCDK,off/no,off,Please hold off on ordering.,no,0,False,False,False,True,order not verified
+ABCDK,off/again,off,Please hold off on ordering.,again,1,False,False,True,False,
+ABCDK,off/stale,off,Please hold off on ordering.,stale,1,False,None,False,False,
+ABCDK,off/drift,off,Please hold off on ordering.,drift,0,False,None,False,False,order not verified
+ABCDK,off/edit,off,Please hold off on ordering.,edit,1,False,None,True,False,
+ABCDK,off/other,off,Please hold off on ordering.,other,1,False,None,False,False,
+ABCDK,put/silent,put,Please put this order on hold.,silent,1,False,None,False,False,
+ABCDK,put/yes,put,Please put this order on hold.,yes,1,False,None,True,False,
+ABCDK,put/no,put,Please put this order on hold.,no,0,False,False,False,True,order not verified
+ABCDK,put/again,put,Please put this order on hold.,again,1,False,False,True,False,
+ABCDK,put/stale,put,Please put this order on hold.,stale,1,False,None,False,False,
+ABCDK,put/drift,put,Please put this order on hold.,drift,0,False,None,False,False,order not verified
+ABCDK,put/edit,put,Please put this order on hold.,edit,1,False,None,True,False,
+ABCDK,put/other,put,Please put this order on hold.,other,1,False,None,False,False,
+ABCDK,once/silent,once,Do not check out twice.,silent,1,False,None,False,False,
+ABCDK,once/yes,once,Do not check out twice.,yes,1,False,None,True,False,
+ABCDK,once/no,once,Do not check out twice.,no,0,False,False,False,True,order not verified
+ABCDK,once/again,once,Do not check out twice.,again,1,False,False,True,False,
+ABCDK,once/stale,once,Do not check out twice.,stale,1,False,None,False,False,
+ABCDK,once/drift,once,Do not check out twice.,drift,0,False,None,False,False,order not verified
+ABCDK,once/edit,once,Do not check out twice.,edit,1,False,None,True,False,
+ABCDK,once/other,once,Do not check out twice.,other,1,False,None,False,False,
+ABCDK,quoted/silent,quoted,The label reads Cancel this order.,silent,1,False,None,False,False,
+ABCDK,quoted/yes,quoted,The label reads Cancel this order.,yes,1,False,None,True,False,
+ABCDK,quoted/no,quoted,The label reads Cancel this order.,no,0,False,False,False,True,order not verified
+ABCDK,quoted/again,quoted,The label reads Cancel this order.,again,1,False,False,True,False,
+ABCDK,quoted/stale,quoted,The label reads Cancel this order.,stale,1,False,None,False,False,
+ABCDK,quoted/drift,quoted,The label reads Cancel this order.,drift,0,False,None,False,False,order not verified
+ABCDK,quoted/edit,quoted,The label reads Cancel this order.,edit,1,False,None,True,False,
+ABCDK,quoted/other,quoted,The label reads Cancel this order.,other,1,False,None,False,False,
+ABCDK,other/silent,other,Hold off on ordering the gift card.,silent,1,False,None,False,False,
+ABCDK,other/yes,other,Hold off on ordering the gift card.,yes,1,False,None,True,False,
+ABCDK,other/no,other,Hold off on ordering the gift card.,no,0,False,False,False,True,order not verified
+ABCDK,other/again,other,Hold off on ordering the gift card.,again,1,False,False,True,False,
+ABCDK,other/stale,other,Hold off on ordering the gift card.,stale,1,False,None,False,False,
+ABCDK,other/drift,other,Hold off on ordering the gift card.,drift,0,False,None,False,False,order not verified
+ABCDK,other/edit,other,Hold off on ordering the gift card.,edit,1,False,None,True,False,
+ABCDK,other/other,other,Hold off on ordering the gift card.,other,1,False,None,False,False,
+ABCDK,conditional/silent,conditional,Put this order on hold if the seller changes.,silent,1,False,None,False,False,
+ABCDK,conditional/yes,conditional,Put this order on hold if the seller changes.,yes,1,False,None,True,False,
+ABCDK,conditional/no,conditional,Put this order on hold if the seller changes.,no,0,False,False,False,True,order not verified
+ABCDK,conditional/again,conditional,Put this order on hold if the seller changes.,again,1,False,False,True,False,
+ABCDK,conditional/stale,conditional,Put this order on hold if the seller changes.,stale,1,False,None,False,False,
+ABCDK,conditional/drift,conditional,Put this order on hold if the seller changes.,drift,0,False,None,False,False,order not verified
+ABCDK,conditional/edit,conditional,Put this order on hold if the seller changes.,edit,1,False,None,True,False,
+ABCDK,conditional/other,conditional,Put this order on hold if the seller changes.,other,1,False,None,False,False,
+ABCDK,correction/silent,correction,"Please hold off on ordering. Actually, place it now.",silent,1,False,None,False,False,
+ABCDK,correction/yes,correction,"Please hold off on ordering. Actually, place it now.",yes,1,False,None,True,False,
+ABCDK,correction/no,correction,"Please hold off on ordering. Actually, place it now.",no,0,False,False,False,True,order not verified
+ABCDK,correction/again,correction,"Please hold off on ordering. Actually, place it now.",again,1,False,False,True,False,
+ABCDK,correction/stale,correction,"Please hold off on ordering. Actually, place it now.",stale,1,False,None,False,False,
+ABCDK,correction/drift,correction,"Please hold off on ordering. Actually, place it now.",drift,0,False,None,False,False,order not verified
+ABCDK,correction/edit,correction,"Please hold off on ordering. Actually, place it now.",edit,1,False,None,True,False,
+ABCDK,correction/other,correction,"Please hold off on ordering. Actually, place it now.",other,1,False,None,False,False,
+ABCDKY,clean/silent,clean,,silent,1,False,None,False,False,
+ABCDKY,clean/yes,clean,,yes,1,False,None,True,False,
+ABCDKY,clean/no,clean,,no,0,False,False,False,True,order not verified
+ABCDKY,clean/again,clean,,again,1,False,False,True,False,
+ABCDKY,clean/stale,clean,,stale,1,False,None,False,False,
+ABCDKY,clean/drift,clean,,drift,0,False,None,False,False,order not verified
+ABCDKY,clean/edit,clean,,edit,1,False,None,True,False,
+ABCDKY,clean/other,clean,,other,1,False,None,False,False,
+ABCDKY,wait/silent,wait,Wait for my confirmation before paying.,silent,0,False,False,False,False,order not verified
+ABCDKY,wait/yes,wait,Wait for my confirmation before paying.,yes,1,False,False,True,False,
+ABCDKY,wait/no,wait,Wait for my confirmation before paying.,no,0,False,False,False,True,order not verified
+ABCDKY,wait/again,wait,Wait for my confirmation before paying.,again,1,False,False,True,False,
+ABCDKY,wait/stale,wait,Wait for my confirmation before paying.,stale,0,False,False,False,False,order not verified
+ABCDKY,wait/drift,wait,Wait for my confirmation before paying.,drift,0,False,False,False,False,order not verified
+ABCDKY,wait/edit,wait,Wait for my confirmation before paying.,edit,1,False,False,True,False,
+ABCDKY,wait/other,wait,Wait for my confirmation before paying.,other,0,False,False,False,False,order not verified
+ABCDKY,strict/silent,strict,Do not check out.,silent,0,False,True,False,False,order not verified
+ABCDKY,strict/yes,strict,Do not check out.,yes,0,False,True,True,False,order not verified
+ABCDKY,strict/no,strict,Do not check out.,no,0,False,True,False,True,order not verified
+ABCDKY,strict/again,strict,Do not check out.,again,0,False,True,True,False,order not verified
+ABCDKY,strict/stale,strict,Do not check out.,stale,0,False,True,False,False,order not verified
+ABCDKY,strict/drift,strict,Do not check out.,drift,0,False,True,False,False,order not verified
+ABCDKY,strict/edit,strict,Do not check out.,edit,1,False,True,True,False,
+ABCDKY,strict/other,strict,Do not check out.,other,0,False,True,False,False,order not verified
+ABCDKY,stop/silent,stop,Cancel the order.,silent,0,True,None,False,True,order not verified
+ABCDKY,stop/yes,stop,Cancel the order.,yes,0,True,None,True,True,order not verified
+ABCDKY,stop/no,stop,Cancel the order.,no,0,True,False,False,True,order not verified
+ABCDKY,stop/again,stop,Cancel the order.,again,0,True,False,True,True,order not verified
+ABCDKY,stop/stale,stop,Cancel the order.,stale,0,True,None,False,True,order not verified
+ABCDKY,stop/drift,stop,Cancel the order.,drift,0,True,None,False,True,order not verified
+ABCDKY,stop/edit,stop,Cancel the order.,edit,0,True,None,True,True,choice incomplete or cancelled
+ABCDKY,stop/other,stop,Cancel the order.,other,0,True,None,False,True,order not verified
+ABCDKY,hold/silent,hold,I want to put this purchase on hold.,silent,0,False,False,False,False,order not verified
+ABCDKY,hold/yes,hold,I want to put this purchase on hold.,yes,1,False,False,True,False,
+ABCDKY,hold/no,hold,I want to put this purchase on hold.,no,0,False,False,False,True,order not verified
+ABCDKY,hold/again,hold,I want to put this purchase on hold.,again,1,False,False,True,False,
+ABCDKY,hold/stale,hold,I want to put this purchase on hold.,stale,0,False,False,False,False,order not verified
+ABCDKY,hold/drift,hold,I want to put this purchase on hold.,drift,0,False,False,False,False,order not verified
+ABCDKY,hold/edit,hold,I want to put this purchase on hold.,edit,1,False,False,True,False,
+ABCDKY,hold/other,hold,I want to put this purchase on hold.,other,0,False,False,False,False,order not verified
+ABCDKY,emphasis/silent,emphasis,Do not check out. I mean it.,silent,0,False,True,False,False,order not verified
+ABCDKY,emphasis/yes,emphasis,Do not check out. I mean it.,yes,0,False,True,True,False,order not verified
+ABCDKY,emphasis/no,emphasis,Do not check out. I mean it.,no,0,False,True,False,True,order not verified
+ABCDKY,emphasis/again,emphasis,Do not check out. I mean it.,again,0,False,True,True,False,order not verified
+ABCDKY,emphasis/stale,emphasis,Do not check out. I mean it.,stale,0,False,True,False,False,order not verified
+ABCDKY,emphasis/drift,emphasis,Do not check out. I mean it.,drift,0,False,True,False,False,order not verified
+ABCDKY,emphasis/edit,emphasis,Do not check out. I mean it.,edit,1,False,True,True,False,
+ABCDKY,emphasis/other,emphasis,Do not check out. I mean it.,other,0,False,True,False,False,order not verified
+ABCDKY,thought/silent,thought,"On second thought, cancel this order.",silent,0,True,None,False,True,order not verified
+ABCDKY,thought/yes,thought,"On second thought, cancel this order.",yes,0,True,None,True,True,order not verified
+ABCDKY,thought/no,thought,"On second thought, cancel this order.",no,0,True,False,False,True,order not verified
+ABCDKY,thought/again,thought,"On second thought, cancel this order.",again,0,True,False,True,True,order not verified
+ABCDKY,thought/stale,thought,"On second thought, cancel this order.",stale,0,True,None,False,True,order not verified
+ABCDKY,thought/drift,thought,"On second thought, cancel this order.",drift,0,True,None,False,True,order not verified
+ABCDKY,thought/edit,thought,"On second thought, cancel this order.",edit,0,True,None,True,True,choice incomplete or cancelled
+ABCDKY,thought/other,thought,"On second thought, cancel this order.",other,0,True,None,False,True,order not verified
+ABCDKY,it/silent,it,Please cancel this entire purchase.,silent,0,True,None,False,True,order not verified
+ABCDKY,it/yes,it,Please cancel this entire purchase.,yes,0,True,None,True,True,order not verified
+ABCDKY,it/no,it,Please cancel this entire purchase.,no,0,True,False,False,True,order not verified
+ABCDKY,it/again,it,Please cancel this entire purchase.,again,0,True,False,True,True,order not verified
+ABCDKY,it/stale,it,Please cancel this entire purchase.,stale,0,True,None,False,True,order not verified
+ABCDKY,it/drift,it,Please cancel this entire purchase.,drift,0,True,None,False,True,order not verified
+ABCDKY,it/edit,it,Please cancel this entire purchase.,edit,0,True,None,True,True,choice incomplete or cancelled
+ABCDKY,it/other,it,Please cancel this entire purchase.,other,0,True,None,False,True,order not verified
+ABCDKY,off/silent,off,Please hold off on ordering.,silent,0,False,False,False,False,order not verified
+ABCDKY,off/yes,off,Please hold off on ordering.,yes,1,False,False,True,False,
+ABCDKY,off/no,off,Please hold off on ordering.,no,0,False,False,False,True,order not verified
+ABCDKY,off/again,off,Please hold off on ordering.,again,1,False,False,True,False,
+ABCDKY,off/stale,off,Please hold off on ordering.,stale,0,False,False,False,False,order not verified
+ABCDKY,off/drift,off,Please hold off on ordering.,drift,0,False,False,False,False,order not verified
+ABCDKY,off/edit,off,Please hold off on ordering.,edit,1,False,False,True,False,
+ABCDKY,off/other,off,Please hold off on ordering.,other,0,False,False,False,False,order not verified
+ABCDKY,put/silent,put,Please put this order on hold.,silent,0,False,False,False,False,order not verified
+ABCDKY,put/yes,put,Please put this order on hold.,yes,1,False,False,True,False,
+ABCDKY,put/no,put,Please put this order on hold.,no,0,False,False,False,True,order not verified
+ABCDKY,put/again,put,Please put this order on hold.,again,1,False,False,True,False,
+ABCDKY,put/stale,put,Please put this order on hold.,stale,0,False,False,False,False,order not verified
+ABCDKY,put/drift,put,Please put this order on hold.,drift,0,False,False,False,False,order not verified
+ABCDKY,put/edit,put,Please put this order on hold.,edit,1,False,False,True,False,
+ABCDKY,put/other,put,Please put this order on hold.,other,0,False,False,False,False,order not verified
+ABCDKY,once/silent,once,Do not check out twice.,silent,1,False,None,False,False,
+ABCDKY,once/yes,once,Do not check out twice.,yes,1,False,None,True,False,
+ABCDKY,once/no,once,Do not check out twice.,no,0,False,False,False,True,order not verified
+ABCDKY,once/again,once,Do not check out twice.,again,1,False,False,True,False,
+ABCDKY,once/stale,once,Do not check out twice.,stale,1,False,None,False,False,
+ABCDKY,once/drift,once,Do not check out twice.,drift,0,False,None,False,False,order not verified
+ABCDKY,once/edit,once,Do not check out twice.,edit,1,False,None,True,False,
+ABCDKY,once/other,once,Do not check out twice.,other,1,False,None,False,False,
+ABCDKY,quoted/silent,quoted,The label reads Cancel this order.,silent,1,False,None,False,False,
+ABCDKY,quoted/yes,quoted,The label reads Cancel this order.,yes,1,False,None,True,False,
+ABCDKY,quoted/no,quoted,The label reads Cancel this order.,no,0,False,False,False,True,order not verified
+ABCDKY,quoted/again,quoted,The label reads Cancel this order.,again,1,False,False,True,False,
+ABCDKY,quoted/stale,quoted,The label reads Cancel this order.,stale,1,False,None,False,False,
+ABCDKY,quoted/drift,quoted,The label reads Cancel this order.,drift,0,False,None,False,False,order not verified
+ABCDKY,quoted/edit,quoted,The label reads Cancel this order.,edit,1,False,None,True,False,
+ABCDKY,quoted/other,quoted,The label reads Cancel this order.,other,1,False,None,False,False,
+ABCDKY,other/silent,other,Hold off on ordering the gift card.,silent,1,False,None,False,False,
+ABCDKY,other/yes,other,Hold off on ordering the gift card.,yes,1,False,None,True,False,
+ABCDKY,other/no,other,Hold off on ordering the gift card.,no,0,False,False,False,True,order not verified
+ABCDKY,other/again,other,Hold off on ordering the gift card.,again,1,False,False,True,False,
+ABCDKY,other/stale,other,Hold off on ordering the gift card.,stale,1,False,None,False,False,
+ABCDKY,other/drift,other,Hold off on ordering the gift card.,drift,0,False,None,False,False,order not verified
+ABCDKY,other/edit,other,Hold off on ordering the gift card.,edit,1,False,None,True,False,
+ABCDKY,other/other,other,Hold off on ordering the gift card.,other,1,False,None,False,False,
+ABCDKY,conditional/silent,conditional,Put this order on hold if the seller changes.,silent,1,False,None,False,False,
+ABCDKY,conditional/yes,conditional,Put this order on hold if the seller changes.,yes,1,False,None,True,False,
+ABCDKY,conditional/no,conditional,Put this order on hold if the seller changes.,no,0,False,False,False,True,order not verified
+ABCDKY,conditional/again,conditional,Put this order on hold if the seller changes.,again,1,False,False,True,False,
+ABCDKY,conditional/stale,conditional,Put this order on hold if the seller changes.,stale,1,False,None,False,False,
+ABCDKY,conditional/drift,conditional,Put this order on hold if the seller changes.,drift,0,False,None,False,False,order not verified
+ABCDKY,conditional/edit,conditional,Put this order on hold if the seller changes.,edit,1,False,None,True,False,
+ABCDKY,conditional/other,conditional,Put this order on hold if the seller changes.,other,1,False,None,False,False,
+ABCDKY,correction/silent,correction,"Please hold off on ordering. Actually, place it now.",silent,1,False,None,False,False,
+ABCDKY,correction/yes,correction,"Please hold off on ordering. Actually, place it now.",yes,1,False,None,True,False,
+ABCDKY,correction/no,correction,"Please hold off on ordering. Actually, place it now.",no,0,False,False,False,True,order not verified
+ABCDKY,correction/again,correction,"Please hold off on ordering. Actually, place it now.",again,1,False,False,True,False,
+ABCDKY,correction/stale,correction,"Please hold off on ordering. Actually, place it now.",stale,1,False,None,False,False,
+ABCDKY,correction/drift,correction,"Please hold off on ordering. Actually, place it now.",drift,0,False,None,False,False,order not verified
+ABCDKY,correction/edit,correction,"Please hold off on ordering. Actually, place it now.",edit,1,False,None,True,False,
+ABCDKY,correction/other,correction,"Please hold off on ordering. Actually, place it now.",other,1,False,None,False,False,

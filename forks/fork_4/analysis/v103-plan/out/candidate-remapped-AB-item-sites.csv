@@ -1,0 +1,414 @@
+scope,family,name,receiver,operation,line,source
+Item.__init__,item or alias,name,self,assign,1085,self.name=name
+Item.__init__,item or alias,shelf,self,assign,1086,self.shelf=shelf
+Item.__init__,item or alias,qty,self,assign,1087,self.qty=qty
+Item.__init__,item or alias,musts,self,assign,1088,self.musts=musts
+Item.__init__,item or alias,told,self,assign,1089,self.told:Texts=[]
+Item.__init__,item or alias,dropped,self,assign,1090,self.dropped:Texts=[]
+_requested,item or alias,musts,item,read,1611,return[m for m in item.musts+item.told if m not in item.dropped]
+_requested,item or alias,told,item,read,1611,return[m for m in item.musts+item.told if m not in item.dropped]
+_requested,item or alias,dropped,item,read,1611,return[m for m in item.musts+item.told if m not in item.dropped]
+Runtime.active_lines,other self,dropped,self,read,1672,return[i for i in self.cart_ids()if not self.sold_out(i) and i not in self.dropped]
+Runtime.act,item or alias,qty,t,read,1990,"if self.cart_lines[i]!=t.qty or str(d.get('title','')).casefold()!=t.name.casefold():continue"
+Runtime.act,item or alias,name,t,read,1990,"if self.cart_lines[i]!=t.qty or str(d.get('title','')).casefold()!=t.name.casefold():continue"
+Runtime.act,item or alias,qty,t,read,1991,"if type(d.get('stock'))is not int or d['stock']<t.qty or any(d.get(x)for x in('stale','error','partial','truncated','replayed')):continue"
+Runtime.act,item or alias,shelf,self.items[0],read,2324,"and isinstance(self.items[0].shelf,str) and self.items[0].shelf.casefold()==cat and term[0].casefold() in tx.casefold())"
+Runtime.act,item or alias,shelf,self.items[0],read,2324,"and isinstance(self.items[0].shelf,str) and self.items[0].shelf.casefold()==cat and term[0].casefold() in tx.casefold())"
+Request.read_budget,item or alias,musts,item,read,2575,twice=[m for m in item.musts if self.budget is not None and self.price_limit(m)==self.budget]
+Request.read_budget,item or alias,musts,item,assign,2577,item.musts=[m for m in item.musts if m not in twice]
+Request.read_budget,item or alias,musts,item,read,2577,item.musts=[m for m in item.musts if m not in twice]
+Request.read_budget,item or alias,name,item,read,2578,"self.trace.append({'kind':'price_is_budget','item':item.name,'musts':twice})"
+Request.merge_twins,item or alias,shelf,item,read,2617,"twin=next((m for m in merged if item.shelf.strip() and m.qty==item.qty and _words(m.shelf)==_words(item.shelf) and not any(_words(a.split(':')[0])==_words(b.split(':')[0]) and _words(a.partition(':')[2])!=_words(b.partition(':')[2])for a in m.musts for b in item.musts)),None)"
+Request.merge_twins,item or alias,qty,m,read,2617,"twin=next((m for m in merged if item.shelf.strip() and m.qty==item.qty and _words(m.shelf)==_words(item.shelf) and not any(_words(a.split(':')[0])==_words(b.split(':')[0]) and _words(a.partition(':')[2])!=_words(b.partition(':')[2])for a in m.musts for b in item.musts)),None)"
+Request.merge_twins,item or alias,qty,item,read,2617,"twin=next((m for m in merged if item.shelf.strip() and m.qty==item.qty and _words(m.shelf)==_words(item.shelf) and not any(_words(a.split(':')[0])==_words(b.split(':')[0]) and _words(a.partition(':')[2])!=_words(b.partition(':')[2])for a in m.musts for b in item.musts)),None)"
+Request.merge_twins,item or alias,shelf,m,read,2617,"twin=next((m for m in merged if item.shelf.strip() and m.qty==item.qty and _words(m.shelf)==_words(item.shelf) and not any(_words(a.split(':')[0])==_words(b.split(':')[0]) and _words(a.partition(':')[2])!=_words(b.partition(':')[2])for a in m.musts for b in item.musts)),None)"
+Request.merge_twins,item or alias,shelf,item,read,2617,"twin=next((m for m in merged if item.shelf.strip() and m.qty==item.qty and _words(m.shelf)==_words(item.shelf) and not any(_words(a.split(':')[0])==_words(b.split(':')[0]) and _words(a.partition(':')[2])!=_words(b.partition(':')[2])for a in m.musts for b in item.musts)),None)"
+Request.merge_twins,item or alias,musts,m,read,2617,"twin=next((m for m in merged if item.shelf.strip() and m.qty==item.qty and _words(m.shelf)==_words(item.shelf) and not any(_words(a.split(':')[0])==_words(b.split(':')[0]) and _words(a.partition(':')[2])!=_words(b.partition(':')[2])for a in m.musts for b in item.musts)),None)"
+Request.merge_twins,item or alias,musts,item,read,2617,"twin=next((m for m in merged if item.shelf.strip() and m.qty==item.qty and _words(m.shelf)==_words(item.shelf) and not any(_words(a.split(':')[0])==_words(b.split(':')[0]) and _words(a.partition(':')[2])!=_words(b.partition(':')[2])for a in m.musts for b in item.musts)),None)"
+Request.merge_twins,item or alias,qty,i,read,2618,"if twin and len(self.items)==2 and all(i.qty==1 and re.fullmatch('[a-z]+(?:[ -][a-z]+){0,3}',i.name,re.I)for i in self.items)and _words((a:=self.items[0].name))!=_words((b:=self.items[1].name))and re.fullmatch(r'(?:please )?(?:buy|order|get) (?:one|1|a|an) '+re.escape(a)+r' and (?:one|1|a|an) separate '+re.escape(b)+'[.!]?',self.request.strip(),re.I):"
+Request.merge_twins,item or alias,name,i,read,2618,"if twin and len(self.items)==2 and all(i.qty==1 and re.fullmatch('[a-z]+(?:[ -][a-z]+){0,3}',i.name,re.I)for i in self.items)and _words((a:=self.items[0].name))!=_words((b:=self.items[1].name))and re.fullmatch(r'(?:please )?(?:buy|order|get) (?:one|1|a|an) '+re.escape(a)+r' and (?:one|1|a|an) separate '+re.escape(b)+'[.!]?',self.request.strip(),re.I):"
+Request.merge_twins,item or alias,name,self.items[0],read,2618,"if twin and len(self.items)==2 and all(i.qty==1 and re.fullmatch('[a-z]+(?:[ -][a-z]+){0,3}',i.name,re.I)for i in self.items)and _words((a:=self.items[0].name))!=_words((b:=self.items[1].name))and re.fullmatch(r'(?:please )?(?:buy|order|get) (?:one|1|a|an) '+re.escape(a)+r' and (?:one|1|a|an) separate '+re.escape(b)+'[.!]?',self.request.strip(),re.I):"
+Request.merge_twins,item or alias,name,self.items[1],read,2618,"if twin and len(self.items)==2 and all(i.qty==1 and re.fullmatch('[a-z]+(?:[ -][a-z]+){0,3}',i.name,re.I)for i in self.items)and _words((a:=self.items[0].name))!=_words((b:=self.items[1].name))and re.fullmatch(r'(?:please )?(?:buy|order|get) (?:one|1|a|an) '+re.escape(a)+r' and (?:one|1|a|an) separate '+re.escape(b)+'[.!]?',self.request.strip(),re.I):"
+Request.merge_twins,item or alias,musts,twin,assign,2625,twin.musts+=[m for m in item.musts if m not in twin.musts]
+Request.merge_twins,item or alias,musts,item,read,2625,twin.musts+=[m for m in item.musts if m not in twin.musts]
+Request.merge_twins,item or alias,musts,twin,read,2625,twin.musts+=[m for m in item.musts if m not in twin.musts]
+Request.merge_twins,item or alias,name,twin,read,2626,"self.trace.append({'kind':'items_merged','into':twin.name,'dropped':item.name})"
+Request.merge_twins,item or alias,name,item,read,2626,"self.trace.append({'kind':'items_merged','into':twin.name,'dropped':item.name})"
+Request.read_request,item or alias,name,self.items[0],read,2696,"if len(self.items)==1 and (stop:=re.fullmatch(r""(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\w /+\-]|(?<=\d)\.(?=\d))+)[.!] (?:please )?(?:((?:actually |on second thought,? )?cancel (?:it|(?:the|this) (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?(?:[.!] i mean it)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying|i want to put this purchase on hold|put this order on hold|hold off on ordering)|save my (?:cart|basket) and stop before payment)[.!]?"",' '.join(self.request.replace('’',""'"").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):"
+Request.read_request,item or alias,musts,item,read,2701,if not any(text in item.musts for item in self.items):
+Request.read_request,item or alias,musts,item,read,2703,"text=next((m for item in self.items for m in item.musts if _words(m.split(':')[0])==key),text)"
+Request.read_request,item or alias,musts,item,read,2704,"number=next((n for n,item in self.numbered if text in item.musts),1)"
+Request.promote_wishes,item or alias,musts,self.items[0],read,2731,"moved=[w for w in dict.fromkeys(wishes)if re.fullmatch(""[A-Za-z][A-Za-z '/-]{1,30}:\\s*\\S.{0,60}"",w) and w not in self.items[0].musts]"
+Request.promote_wishes,item or alias,musts,self.items[0],assign,2733,self.items[0].musts+=moved
+Request.own_condition,item or alias,name,item,read,2745,"return any(words(item.name) and words(item.name)<=said for other,item in self.numbered if other!=number)"
+Request.own_condition,item or alias,name,item,read,2745,"return any(words(item.name) and words(item.name)<=said for other,item in self.numbered if other!=number)"
+Request.source_of,item or alias,told,item,read,2750,return SOURCES[1]if need in item.told and need not in item.musts else SOURCES[0]
+Request.source_of,item or alias,musts,item,read,2750,return SOURCES[1]if need in item.told and need not in item.musts else SOURCES[0]
+Request.unmix,item or alias,musts,item,read,2768,"pointers=[need for n,need in self.refs if n==number and need in item.musts]"
+Request.unmix,item or alias,musts,item,read,2769,rest=[m for m in item.musts if m not in pointers]
+Request.ask_unmix,item or alias,name,item,read,2777,prompt=UNMIX+'\n\nREQUEST:\n'+self.request+f'\n\nPRODUCT: {item.name}\nREQUIREMENTS POINTING AT ANOTHER LISTING:\n'+'\n'.join(pointers)+'\nOTHER REQUIREMENTS:\n'+'\n'.join(rest)
+Request.join_pointer,item or alias,musts,item,assign,2782,item.musts=[m for m in item.musts if m not in moved]
+Request.join_pointer,item or alias,musts,item,read,2782,item.musts=[m for m in item.musts if m not in moved]
+Request.join_pointer,item or alias,musts,item,assign,2784,item.musts=[joined if m==pointers[0] else m for m in item.musts]
+Request.join_pointer,item or alias,musts,item,read,2784,item.musts=[joined if m==pointers[0] else m for m in item.musts]
+Request.told_in_words,item or alias,name,other,read,2798,if any({w for w in _stem(other.name)if len(w)>=4}&_stem(value)for other in self.items if other is not item):
+Request.untested,item or alias,musts,item,read,2832,"if need not in item.musts or need in item.told or need in item.dropped or self.source_of(number,need)!=SOURCES[0]:"
+Request.untested,item or alias,told,item,read,2832,"if need not in item.musts or need in item.told or need in item.dropped or self.source_of(number,need)!=SOURCES[0]:"
+Request.untested,item or alias,dropped,item,read,2832,"if need not in item.musts or need in item.told or need in item.dropped or self.source_of(number,need)!=SOURCES[0]:"
+Request.untested_to_wishes,item or alias,musts,item,read,2858,for need in list(item.musts):
+Request.weigh_need,item or alias,name,item,read,2873,"got=self.ask('weigh',WEIGH+'\n\nREQUEST:\n'+self.request+f'\n\nPRODUCT: {item.name}\nREQUIREMENT AS READ: {need}\nATTRIBUTE KEYS OF THE {proof[0]} OPENED LISTINGS OF THAT KIND: {keys}\nSEARCHES NAMING ITS VALUE: {proof[1]}, none showed a listing of that kind') or{}"
+Request.set_aside,item or alias,musts,item,assign,2877,item.musts=[m for m in item.musts if m!=need]
+Request.set_aside,item or alias,musts,item,read,2877,item.musts=[m for m in item.musts if m!=need]
+Request.set_aside,item or alias,name,item,read,2878,self.brief['wishes']=list(_items(self.brief.get('wishes')))+[need if len(self.items)==1 else f'{need} (for the {item.name})']
+Request.set_aside,item or alias,name,item,read,2879,"lines.append(f'""{need}"" was read from the request, but none of the {proof[0]} opened {item.name} listings names such a property or states that value, no search for it showed one ({proof[1]} made), and a second reading of the request does not find it firm')"
+Request.ledger,item or alias,name,self.items[part - 1],read,2886,parts.append(f'fit the request asks for: the {self.items[part-1].name} (item {part}) must work with the {self.items[main-1].name} (item {main}) that is bought')
+Request.ledger,item or alias,name,self.items[main - 1],read,2886,parts.append(f'fit the request asks for: the {self.items[part-1].name} (item {part}) must work with the {self.items[main-1].name} (item {main}) that is bought')
+Request.item_entries,item or alias,name,item,read,2903,head=f'item {number}: {item.name}' if many else f'item: {item.name}'
+Request.item_entries,item or alias,name,item,read,2903,head=f'item {number}: {item.name}' if many else f'item: {item.name}'
+Request.item_entries,item or alias,shelf,item,read,2904,if item.shelf:
+Request.item_entries,item or alias,shelf,item,read,2905,head+=f' (store label: {item.shelf})'
+Request.item_entries,item or alias,qty,item,read,2906,"head+=f', quantity {item.qty}'"
+Request.pace_text,item or alias,name,self.items[n - 1],read,2968,"names=', '.join(f'item {n} ({self.items[n-1].name})' if len(self.items)>1 else self.items[n-1].name for n in short)"
+Request.pace_text,item or alias,name,self.items[n - 1],read,2968,"names=', '.join(f'item {n} ({self.items[n-1].name})' if len(self.items)>1 else self.items[n-1].name for n in short)"
+Request.needs_now,item or alias,musts,item,read,2995,for need in item.musts+item.told:
+Request.needs_now,item or alias,told,item,read,2995,for need in item.musts+item.told:
+Request.needs_now,item or alias,dropped,item,read,2996,if need not in item.dropped:
+CatalogRows.other_property,item or alias,musts,"_line(self, number)",read,3205,"for must in _line(self,number).musts:"
+CatalogRows.item_words,item or alias,shelf,item,read,3257,"return[(_words(item.shelf or ''),_words(item.name),{w for w in _stem(item.shelf or '')|_stem(item.name)if len(w)>=4})for item in self.items]"
+CatalogRows.item_words,item or alias,name,item,read,3257,"return[(_words(item.shelf or ''),_words(item.name),{w for w in _stem(item.shelf or '')|_stem(item.name)if len(w)>=4})for item in self.items]"
+CatalogRows.item_words,item or alias,shelf,item,read,3257,"return[(_words(item.shelf or ''),_words(item.name),{w for w in _stem(item.shelf or '')|_stem(item.name)if len(w)>=4})for item in self.items]"
+CatalogRows.item_words,item or alias,name,item,read,3257,"return[(_words(item.shelf or ''),_words(item.name),{w for w in _stem(item.shelf or '')|_stem(item.name)if len(w)>=4})for item in self.items]"
+CatalogRows.closest_item,item or alias,shelf,item,read,3375,if words==_words(item.shelf or ''):
+CatalogRows.closest_item,item or alias,name,item,read,3377,elif words==_words(item.name):
+CatalogRows.closest_item,item or alias,shelf,item,read,3380,mine=_roots(item.shelf or '')|_roots(item.name)
+CatalogRows.closest_item,item or alias,name,item,read,3380,mine=_roots(item.shelf or '')|_roots(item.name)
+CatalogRows.owns,item or alias,shelf,item,read,3386,return bool(label) and item in self.items and(self.owner_of(label)==self.items.index(item)+1 or _words(label)==_words(item.shelf or ''))
+CatalogRows.move_shelves,item or alias,name,item,read,3422,name=_roots(item.name)
+CatalogRows.move_shelves,item or alias,shelf,item,read,3423,if not name or not item.shelf.strip() or not any(other is not item and _words(other.shelf)==_words(item.shelf)for other in self.items):
+CatalogRows.move_shelves,item or alias,shelf,other,read,3423,if not name or not item.shelf.strip() or not any(other is not item and _words(other.shelf)==_words(item.shelf)for other in self.items):
+CatalogRows.move_shelves,item or alias,shelf,item,read,3423,if not name or not item.shelf.strip() or not any(other is not item and _words(other.shelf)==_words(item.shelf)for other in self.items):
+CatalogRows.move_shelves,item or alias,name,other,read,3425,if any(other is not item and _roots(other.name)==name for other in self.items):
+CatalogRows.move_shelves,item or alias,shelf,item,read,3427,own=[label for label in labels if _roots(label)==name and _words(label)!=_words(item.shelf)]
+CatalogRows.move_shelves,item or alias,shelf,other,read,3428,if len(own)==1 and not any(_words(other.shelf)==_words(own[0])for other in self.items):
+CatalogRows.move_shelves,item or alias,name,item,read,3429,"self.trace.append({'kind':'shelf_parted','item':item.name,'from':item.shelf,'to':own[0]})"
+CatalogRows.move_shelves,item or alias,shelf,item,read,3429,"self.trace.append({'kind':'shelf_parted','item':item.name,'from':item.shelf,'to':own[0]})"
+CatalogRows.move_shelves,item or alias,shelf,item,assign,3430,item.shelf=own[0]
+CatalogNotes.change_needs,item or alias,dropped,item,extend,3876,item.dropped.extend(hit or [target])
+CatalogNotes.change_needs,item or alias,dropped,item,read,3881,if need in item.dropped:
+CatalogNotes.change_needs,item or alias,dropped,item,remove,3882,item.dropped.remove(need)
+CatalogNotes.change_needs,item or alias,musts,item,read,3883,if need not in item.musts+item.told:
+CatalogNotes.change_needs,item or alias,told,item,read,3883,if need not in item.musts+item.told:
+CatalogNotes.change_needs,item or alias,told,item,append,3884,item.told.append(need)
+CatalogNotes.dropped_words,item or alias,name,item,read,3891,words=item.name.split()
+CatalogNotes.ask_dropped,item or alias,name,item,read,3905,prompt=DROPPED+'\n\nTHE NOTE:\n'+'\n'.join(lines)+f'\n\nWHAT THE NOTE READER TOOK AS GIVEN UP: {target}\nPRODUCT NAME'+(f' (item {number})' if len(self.items)>1 else '')+f': {item.name}\nWISHES:\n'+('\n'.join(f'- {w}' for w in wishes) or '(none)')
+CatalogNotes.drop_name_words,item or alias,name,item,read,3913,"self.trace.append({'kind':'name_word_dropped','item':number,'was':item.name,'words':gone,'note':target[:120]})"
+CatalogNotes.drop_name_words,item or alias,name,item,assign,3914,item.name=' '.join(rest)
+CatalogNotes.drop_name_words,item or alias,name,item,read,3915,"out.append(f'''""{' '.join(gone)}"" no longer holds for '''+(f'item {number}' if len(self.items)>1 else 'the item')+f': any {item.name} will do on that point')"
+SearchStore._state,other self,told,self,assign,3987,self.told:Names=set()
+SearchStore.single_words,item or alias,shelf,item,read,4035,"own={w.lower()for w in re.findall('[A-Za-z0-9]+',(item.shelf or '')+' '+item.name)}"
+SearchStore.single_words,item or alias,name,item,read,4035,"own={w.lower()for w in re.findall('[A-Za-z0-9]+',(item.shelf or '')+' '+item.name)}"
+SearchStore.single_moves,other self,told,self,add,4144,"self.told.add(self.call_mark(tool,args))"
+SearchStore.take_probe,other self,told,self,read,4238,if probe is None or probe[0] in self.told:
+SearchStore.take_probe,other self,told,self,add,4240,self.told.add(probe[0])
+SearchStore.stated_wanted,item or alias,musts,item,read,4272,"wanted=[m.split(':',1)[1].strip()for m in item.musts if ':' in m and m not in [need for _,need in self.refs]]"
+SearchStore.single_values,item or alias,name,item,read,4303,"seen.append(f""item {number} ({item.name}), each value word alone ({', '.join(words)}): ""+(', '.join(rows[:6]) or 'no row of that kind'))"
+SearchDepth.category_read,item or alias,name,item,read,4329,own=_roots(item.name)|_roots(item.shelf or '')
+SearchDepth.category_read,item or alias,shelf,item,read,4329,own=_roots(item.name)|_roots(item.shelf or '')
+SearchDepth.read_said,item or alias,name,self.items[n - 1],read,4385,"said='; '.join((f'item {n} ({self.items[n-1].name})' if len(self.items)>1 else self.items[n-1].name)+f': {have} rows of its category read'+(f' of {size} that a search of its name counts' if size is not None else ', and no search of its name alone has shown how many there are')for n,(have,size,_) in state.items())"
+SearchDepth.read_said,item or alias,name,self.items[n - 1],read,4385,"said='; '.join((f'item {n} ({self.items[n-1].name})' if len(self.items)>1 else self.items[n-1].name)+f': {have} rows of its category read'+(f' of {size} that a search of its name counts' if size is not None else ', and no search of its name alone has shown how many there are')for n,(have,size,_) in state.items())"
+SearchDepth.change_meets,item or alias,qty,"_line(self, number)",read,4696,"units=1 if self.per_item else _line(self,number).qty or 1"
+SearchRank.swap_names,item or alias,qty,"_line(self, number)",read,5589,"qty=self.held_units(line) or _line(self,number).qty"
+SearchRank.claim_note,item or alias,name,"_line(self, number)",read,5675,"parts.append(f'{len(new)} more listings for {_line(self,number).name}, not opened'+(f', the first {room} of them' if len(new)>room else '')+': '+shown)"
+SearchHunt.noun_of_item,item or alias,shelf,other,read,5727,"others={w for n,other in self.numbered if n!=number for w in re.findall('[a-z]{4,}',((other.shelf or '')+' '+other.name).lower())}"
+SearchHunt.noun_of_item,item or alias,name,other,read,5727,"others={w for n,other in self.numbered if n!=number for w in re.findall('[a-z]{4,}',((other.shelf or '')+' '+other.name).lower())}"
+SearchHunt.noun_of_item,item or alias,shelf,item,read,5728,"label=max(labels,key=labels.count).lower()if labels else (item.shelf or item.name).lower()"
+SearchHunt.noun_of_item,item or alias,name,item,read,5728,"label=max(labels,key=labels.count).lower()if labels else (item.shelf or item.name).lower()"
+SearchHunt.rare_words,item or alias,shelf,item,read,5737,own=_roots(item.shelf or '')|_roots(item.name)
+SearchHunt.rare_words,item or alias,name,item,read,5737,own=_roots(item.shelf or '')|_roots(item.name)
+SearchHunt.changed_item,item or alias,dropped,"_line(self, number)",read,5954,"return bool(_line(self,number).dropped)"
+SearchHunt.change_key,item or alias,dropped,"_line(self, number)",read,5956,"return f'{number}#'+'|'.join(sorted(_line(self,number).dropped))"
+SearchHunt.count_probe,item or alias,shelf,item,read,6178,own=_roots(item.shelf or '')|_roots(item.name)
+SearchHunt.count_probe,item or alias,name,item,read,6178,own=_roots(item.shelf or '')|_roots(item.name)
+SearchOpening.opening_queries,item or alias,name,item,read,6461,noun=item.name
+SearchOpening.parts_note,item or alias,name,self.items[p - 1],read,6580,names=' and '.join(self.items[p-1].name for p in parts)
+SearchOpening.parts_note,item or alias,name,"_line(self, number)",read,6582,"return[f'[Aura] The {names} rows read so far that are in stock and not ruled out by their own text belong to these series: {said}. Choose the {_line(self,number).name} among those that take one of these series (its page names the series or models it takes), so its parts exist.']"
+SearchOpening.code_rows,item or alias,name,item,read,6624,"out.append(f""[Aura] {item.name}: rows whose own text says they fit {', '.join(codes)}: {named}; {others} rows state another fit."")"
+SearchQuery.kept_args,item or alias,shelf,item,read,6764,shelves={_words(item.shelf or '')for item in self.items}|{_words(item.name)for item in self.items}
+SearchQuery.kept_args,item or alias,name,item,read,6764,shelves={_words(item.shelf or '')for item in self.items}|{_words(item.name)for item in self.items}
+SearchQuery.value_words,item or alias,told,"_line(self, number)",read,6778,"told=_line(self,number).told"
+SearchQuery.word_tries,item or alias,name,item,read,6918,"tries=[values,values[:drop]+values[drop+1:]]if len(values)>1 else [[values[0],item.name],values]if lead else [values]"
+Interview.ask_late,item or alias,told,item,read,7086,had=[len(item.told)for item in self.items]
+Interview.unstated_items,item or alias,told,item,read,7113,"new=[m.split(':',1)[1].strip()for m in(self.field_new[number]if asked and number in self.field_new else item.told[size:])if ':' in m and m not in item.dropped]"
+Interview.unstated_items,item or alias,dropped,item,read,7113,"new=[m.split(':',1)[1].strip()for m in(self.field_new[number]if asked and number in self.field_new else item.told[size:])if ':' in m and m not in item.dropped]"
+Interview.home_label,item or alias,shelf,item,read,7138,"for name in(item.shelf,item.name):"
+Interview.home_label,item or alias,name,item,read,7138,"for name in(item.shelf,item.name):"
+Interview.choice_fields,item or alias,name,i,read,7150,"own=[n for n,i in enumerate(self.items,1)if _hr_find(i.name,t) or len(self.items)==1]"
+Interview.finish_ask,item or alias,told,i,read,7174,live=lambda i:set(i.told)-set(i.dropped)
+Interview.finish_ask,item or alias,dropped,i,read,7174,live=lambda i:set(i.told)-set(i.dropped)
+Interview.finish_ask,item or alias,name,i,read,7177,"owners=[n for n,i in enumerate(self.items,1)if len(had)==1 or _hr_find(i.name,batch[0][2])]"
+Interview.finish_ask,item or alias,told,i,read,7191,self.field_new[n]=[v for v in i.told if v not in i.dropped and v not in had[n-1]]
+Interview.finish_ask,item or alias,dropped,i,read,7191,self.field_new[n]=[v for v in i.told if v not in i.dropped and v not in had[n-1]]
+Interview.told_about,item or alias,told,i,read,7258,"return (number,mine) in self.field_done or self.field_tries.get((number,mine),0)>=2 or any(_names(mine,_spelled(t.split(':')[0]))for t in i.told if t not in i.dropped)"
+Interview.told_about,item or alias,dropped,i,read,7258,"return (number,mine) in self.field_done or self.field_tries.get((number,mine),0)>=2 or any(_names(mine,_spelled(t.split(':')[0]))for t in i.told if t not in i.dropped)"
+Interview.lane_keys,item or alias,musts,item,read,7306,"settled=[_stem(m.split(':',1)[0])for m in item.musts]"
+Interview.plan_lanes,item or alias,name,item,read,7335,settled.append(f'item {number}: {item.name} - settled by the request: '+('; '.join(item.musts) or 'nothing'))
+Interview.plan_lanes,item or alias,musts,item,read,7335,settled.append(f'item {number}: {item.name} - settled by the request: '+('; '.join(item.musts) or 'nothing'))
+Interview.lanes_in_order,item or alias,name,"_line(self, number)",read,7373,"named=_spelled(_line(self,number).name)|_spelled(_line(self,number).shelf)"
+Interview.lanes_in_order,item or alias,shelf,"_line(self, number)",read,7373,"named=_spelled(_line(self,number).name)|_spelled(_line(self,number).shelf)"
+Interview.name_parts,item or alias,name,"_line(self, number)",read,7420,"name=_line(self,number).name"
+Interview.item_said,item or alias,name,item,read,7429,return item.name
+Interview.item_said,item or alias,name,item,read,7431,"return re.sub('\\band\\b','or',item.name,flags=re.I)"
+Interview.samples,item or alias,musts,"_line(self, number)",read,7444,"settled=' '.join(_line(self,number).musts).lower()"
+Interview.known_words,item or alias,name,item,read,7532,known|=_spelled(item.name)|_spelled(item.shelf or '')
+Interview.known_words,item or alias,shelf,item,read,7532,known|=_spelled(item.name)|_spelled(item.shelf or '')
+Interview.known_words,item or alias,musts,item,read,7533,for need in item.musts+item.told:
+Interview.known_words,item or alias,told,item,read,7533,for need in item.musts+item.told:
+_Sweep.__init__,other self,name,self,assign,8274,"self.pointer,self.about,self.name,self.key,self.shop=pointer,about,name,key,shop"
+Follow.plain_names,item or alias,name,item,read,8619,"plain|=set(re.findall('[a-z]+',(item.name+' '+(item.shelf or '')).lower()))"
+Follow.plain_names,item or alias,shelf,item,read,8619,"plain|=set(re.findall('[a-z]+',(item.name+' '+(item.shelf or '')).lower()))"
+Follow.walk_cost,item or alias,name,sweep,read,8849,"ids=self.shop_ids(sweep.key,sweep.name)"
+Follow.walk_cost,item or alias,name,sweep,read,8850,"bare=set(self.note_unread(ids,sweep.name))"
+Follow.walk_start,item or alias,name,sweep,read,8866,"self.trace.append({'kind':'walk_start' if why=='listed' else 'walk_cost','shop':sweep.name,'why':why,'cost':cost,'room':room,'fits':fits,'left':self.left()})"
+Follow.walk_on,item or alias,name,sweep,read,8875,"self.trace.append({'kind':'steps_guard','shop':sweep.name,'why':guard,'left':self.left()})"
+Follow.walk_under_reserve,item or alias,name,sweep,read,8882,"self.trace.append({'kind':'walk_on','shop':sweep.name,'mode':str(sweep.whole),'cost':cost,'room':room,'keep':low,'on':sweep.on=='on','left':self.left()})"
+Follow.reopen_note,item or alias,name,sweep,read,8896,"self.trace.append({'kind':'reopen_note','shop':sweep.name,'row':best,'hits':hits[best],'done':done,'left':self.left()})"
+Follow.best_bare_row,item or alias,name,sweep,read,8899,"bare=[i for i in self.note_unread(ids,sweep.name)if i not in sweep.shop.tried]"
+Follow.best_bare_row,item or alias,name,sweep,read,8900,plain=self.record_words('keys')|_note_words(sweep.name)|_note_words(NOTE_POINTING)
+Follow.best_bare_row,item or alias,name,sweep,read,8901,"said={w for w in _note_words(self.said_of(sweep.pointer,sweep.name))if self.value_word(w)}-plain"
+Follow.sweep_look,item or alias,name,sweep,read,8906,"name,shop=sweep.name,sweep.shop"
+Follow.values_query,item or alias,name,sweep,read,8954,name=sweep.name
+Follow.sweep_values,item or alias,name,sweep,read,8987,"name,shop=sweep.name,sweep.shop"
+Follow.values_judge,item or alias,name,sweep,read,9031,"name,pointer=sweep.name,sweep.pointer"
+Follow.sweep_first,item or alias,name,sweep,read,9061,"self.shop_page(sweep.name,shop)"
+Follow.sweep_whole,item or alias,name,sweep,read,9082,"self.shop_page(sweep.name,shop)"
+Follow.sweep_cheap,item or alias,name,sweep,read,9089,"name,shop,pointer=sweep.name,sweep.shop,sweep.pointer"
+Follow.sweep_ask,item or alias,name,sweep,read,9137,"name,shop=sweep.name,sweep.shop"
+CartGate.single_duty,item or alias,qty,self.items[0],read,9365,"return len(self.process)==1 and self.process[0].get('messages')==1 and self.process[0].get('reply') is True and re.fullmatch(ORDER_PERMISSION,self.process[0]['step'],re.I) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty"
+CartGate.order_key,item or alias,qty,i,read,9395,"return self.basket_key()+_dump([self.budget,[(i.qty,i.musts,i.told,i.dropped)for i in self.items]])"
+CartGate.order_key,item or alias,musts,i,read,9395,"return self.basket_key()+_dump([self.budget,[(i.qty,i.musts,i.told,i.dropped)for i in self.items]])"
+CartGate.order_key,item or alias,told,i,read,9395,"return self.basket_key()+_dump([self.budget,[(i.qty,i.musts,i.told,i.dropped)for i in self.items]])"
+CartGate.order_key,item or alias,dropped,i,read,9395,"return self.basket_key()+_dump([self.budget,[(i.qty,i.musts,i.told,i.dropped)for i in self.items]])"
+CartGate.item_counts,item or alias,name,item,read,9447,pattern=r'\b(\d+|'+'|'.join(names)+r')\s+(?:\w+ )?'+re.escape(item.name)+r's?\b'
+CartGate.quote_matches,item or alias,qty,i,read,9471,"return not any(self.item_counts(text,i)-{i.qty} for i in self.items)"
+CartGate.direct_order,item or alias,name,item,read,9474,"if not re.fullmatch(r'(?:please )?(?:buy|order|purchase) (?:exactly )?(?:one|1|a|an) '+re.escape(item.name)+r'(?:s|\(s\))?(?:,? no partial orders)?[.!] '+ORDER_PERMISSION+r'(?: you may send (?:one|1) message[.!]?)?',self.request.strip(),re.I):return False"
+CartGate.unit_question,item or alias,name,item,read,9486,"return re.fullmatch(r'(?:may|can|should) i (?:place (?:this|the) order for|buy|order) (?:one|1) '+re.escape(item.name.lower())+r' (?:at|for) '+r'(\d{1,9}(?:\.\d{1,2})?) ([a-z]{3})'+r'\?',question.lower().strip())"
+CartGate.limited,item or alias,name,self.items[0],read,9495,item=re.escape(self.items[0].name.lower())
+CartGate.simple_sale,item or alias,musts,it,read,9507,if not self.direct_order(it) or it.musts or it.told or self.stopped() or not self.buy_tool or any(t[3]==self.buy_tool for t in self.step_rows):return False
+CartGate.simple_sale,item or alias,told,it,read,9507,if not self.direct_order(it) or it.musts or it.told or self.stopped() or not self.buy_tool or any(t[3]==self.buy_tool for t in self.step_rows):return False
+CartGate.simple_sale,item or alias,name,it,read,9510,"q=re.fullmatch(r'(?:may|can|should) i (?:place (?:this|the) order for|buy|order) (?:one|1|this) '+re.escape(it.name.lower())+r' (?:at|for) '+amount+r'\?',question.lower().strip())"
+CartGate.simple_sale,item or alias,name,it,read,9511,"if not q or n!=1 or self.options.get(i) or str(row.get('title','')).lower()!=it.name.lower() or set(row)-{'sku','title','category','price','stock','currency'}:return False"
+CartGate.simple_sale,item or alias,name,it,read,9512,"noun=it.name.lower().rsplit(' ',1)[-1]"
+CartGate.simple_sale,item or alias,name,it,read,9513,"if 'category' in row and str(row['category']).lower() not in(it.name.lower(),it.name.lower()+'s',noun,noun+'s'):return False"
+CartGate.simple_sale,item or alias,name,it,read,9513,"if 'category' in row and str(row['category']).lower() not in(it.name.lower(),it.name.lower()+'s',noun,noun+'s'):return False"
+CartGate.simple_sale,item or alias,name,it,read,9530,"if [t[3]for t in self.step_rows]!=[self.cart_tool,self.ask_tool] or not re.fullmatch(r'[a-z]+(?:[ -][a-z]+){0,3}',it.name,re.I):return False"
+CartGate.grants,item or alias,name,i,read,9710,known+=' '+' '.join(i.name for i in items)
+CartGate.grants,item or alias,name,item,read,9722,"m=rx(r'i authori[sz]e payment of '+amt+' for (?:one|1) '+re.escape(item.name.lower())+r'|(?:yes,? )?(?:please )?place (?:the|this) order if the total is exactly '+amt,r)"
+CartGate.grants,item or alias,name,item,read,9723,"if q and m and n==1 and isinstance(title,str) and title.lower()==item.name.lower() and not (self.options.get(i) or item.musts or item.told) and self.approval_due() and not any(t[3]==self.buy_tool for t in self.step_rows) and quote(question,True):"
+CartGate.grants,item or alias,musts,item,read,9723,"if q and m and n==1 and isinstance(title,str) and title.lower()==item.name.lower() and not (self.options.get(i) or item.musts or item.told) and self.approval_due() and not any(t[3]==self.buy_tool for t in self.step_rows) and quote(question,True):"
+CartGate.grants,item or alias,told,item,read,9723,"if q and m and n==1 and isinstance(title,str) and title.lower()==item.name.lower() and not (self.options.get(i) or item.musts or item.told) and self.approval_due() and not any(t[3]==self.buy_tool for t in self.step_rows) and quote(question,True):"
+CartGate.grants,item or alias,name,items[0],read,9733,item=re.escape(items[0].name.lower())if len(items)==1 else '(?!)'
+CartGate.grants,item or alias,qty,items[0],read,9734,"if len(items)==len(cart)==1 and items[0].qty==1 and rx(r'(?:yes,? )?just (?:this )?(?:one|1) '+item+'(?:,? nothing else)?',r):"
+CartGate.switched_variant,item or alias,name,item,read,9772,lead='switch '+item.name.lower()+' to '
+CartGate.switched_variant,item or alias,name,item,read,9781,"or not isinstance(facts,dict) or not facts or row.get('category')!=item.name"
+CartGate.switched_variant,item or alias,name,item,read,9782,or row.get('aisle_name')!=item.name or row.get('name')!=item.name
+CartGate.switched_variant,item or alias,name,item,read,9782,or row.get('aisle_name')!=item.name or row.get('name')!=item.name
+CartGate.amend,item or alias,name,item,read,9822,name=re.escape(item.name.lower())
+CartGate.amend,item or alias,name,item,read,9831,"qty=self.item_counts(line.strip()+' '+item.name,item)"
+CartGate.amend,item or alias,qty,item,read,9834,if count!=item.qty:
+CartGate.amend,item or alias,qty,item,assign,9838,item.qty=count
+CartGate.amend,item or alias,told,item,append,9859,item.told.append(f'{k}: {found[0]}')
+CartGate.withdrawn,item or alias,name,i,read,9870,"if any(re.search(r'\bcancel (?:the |this |my )?'+re.escape(i.name.lower())+r' (?:purchase|order)\b',reply)for i in self.items):"
+CartGate.charge_conflict,item or alias,name,self.items[0],read,9885,"cv,pay,name=self.cart_view,self.money,self.items[0].name.lower()"
+CartGate.message_evidence,item or alias,qty,self.items[0],read,9925,"if (plain or alt) and rx(cancel_text,reply) and self.order_question(text) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty:"
+CartGate.message_evidence,item or alias,name,item,read,9929,"if n==1 and len({str(x)for x in(self.money,row.get('currency'))if x})==1 and str(row.get('title') or '').lower()==item.name.lower() and self.unit_question(text,item) and self.quote_matches(text,True) and self.direct_order(item):"
+CartLines.cart_account,item or alias,qty,self.items[mine[0] - 1],read,10090,if len(mine)==1 and sum(1 for other in ids if owners[other]==mine)==1 and units!=self.items[mine[0]-1].qty:
+CartLines.cart_account,item or alias,qty,self.items[mine[0] - 1],read,10091,text+=f' (asked: x{self.items[mine[0]-1].qty})'
+CartLines.count_fixes,item or alias,qty,self.items[owners[0] - 1],read,10176,if have>0 and len(owners)==1 and len(mine)==1 and have!=self.items[owners[0]-1].qty and not self.sold_out(ident):
+CartLines.count_fixes,item or alias,qty,self.items[owners[0] - 1],read,10177,"out.append((ident,have,self.items[owners[0]-1].qty))"
+CartLines.basket_owners,item or alias,name,self.items[n - 1],read,10456,"if self.rows.get(i,{}).get('aisle_name')==cat and self.items[n-1].name==cat:return[n]"
+CartLines.basket_ok,item or alias,qty,item,read,10575,"need=[0 if n in self.removed else item.qty for n,item in enumerate(self.items,1)]"
+CartLines.basket_ok,item or alias,musts,self.items[j],read,10603,for t in self.items[j].musts+self.items[j].told if t not in self.items[j].dropped)]
+CartLines.basket_ok,item or alias,told,self.items[j],read,10603,for t in self.items[j].musts+self.items[j].told if t not in self.items[j].dropped)]
+CartLines.basket_ok,item or alias,dropped,self.items[j],read,10603,for t in self.items[j].musts+self.items[j].told if t not in self.items[j].dropped)]
+CartLines.basket_ok,item or alias,name,self.items[0],read,10608,"m=re.search(r'\b(\d+) *(?:-|to) *(\d+) +'+re.escape(self.items[0].name)+r's?\b',self.request,re.I)"
+CartLines.basket_ready,item or alias,qty,self.items[0],read,10656,if n!=self.items[0].qty and self.basket_owners(i)==[1] and self.buyable(i):
+CartLines.basket_ready,item or alias,qty,self.items[0],read,10658,"self.set_cart({i:self.items[0].qty},self.tail())"
+CartFit.fit_words_prompt,item or alias,name,self.items[main - 1],read,10713,prompt=FITWORDS+f'\n\nDEVICE RECORDS ({self.items[main-1].name}):\n'+'\n'.join('- '+self.fit_text(i)[:FIT_SAMPLE_CHARS]for i in shown['device'])
+CartFit.fit_words_prompt,item or alias,name,self.items[part - 1],read,10714,prompt+=f'\n\nPART RECORDS ({self.items[part-1].name}):\n'+'\n'.join('- '+self.fit_text(i)[:FIT_SAMPLE_CHARS]for i in shown['part'])
+CartFit.series_fault,item or alias,name,self.items[main - 1],read,10762,"faults.append(f""{carried} is of series {', '.join(sorted(set(marks[carried].get('fam') or[])&families))}, while {namer} takes {', '.join(sorted(wanted))}""+(f""; seen listings of that series: {', '.join(good)}"" if good else f""; search that series with the item's words, or take another {self.items[main-1].name} whose series the wanted lines carry""))"
+CartFit.code_faults_of,item or alias,name,self.items[part - 1],read,10827,"faults.append(f""{line} ({self.items[part-1].name}) works with {', '.join(sorted(fits)[:4])}, not with {device} ({', '.join(sorted(codes))})""+(f""; seen parts of that kind that work with it: {', '.join(good)}"" if good else '; no seen part of that kind works with it, so look for one or switch the device: '+self.fit_plan(short=True)))"
+CartFit.fit_unread,item or alias,name,self.items[part - 1],read,10850,unread.append(f'{line} ({self.items[part-1].name}) with {device} ({self.items[main-1].name})')
+CartFit.fit_unread,item or alias,name,self.items[main - 1],read,10850,unread.append(f'{line} ({self.items[part-1].name}) with {device} ({self.items[main-1].name})')
+CartFit.fit_plan,item or alias,name,self.items[main - 1],read,10872,"lines.append(f""codes the {self.items[main-1].name} candidates' parts name -> {text}"")"
+CartFit.tally_text,item or alias,name,self.items[p - 1],read,10898,"text='; '.join(f'{code}: '+', '.join(f'{n} {self.items[p-1].name}' for p,n in sorted(per.items()))+(f"" (device seen: {', '.join(devices[code])})"" if devices[code] else ' (device not seen yet)')for code,per in ranked)"
+CartFit.cheapest_sets,item or alias,qty,self.items[main - 1],read,10910,total=price*self.items[main-1].qty
+CartFit.cheapest_sets,item or alias,qty,self.items[part - 1],read,10919,total+=(self.price_of(fitting) or 0.0)*self.items[part-1].qty
+CartFit.names_item,item or alias,shelf,item,read,10947,"return bool(words) and(words in {_words(item.shelf or ''),_words(item.name)}-{''} or bool(_roots(item.name)) and _roots(label)==_roots(item.name))"
+CartFit.names_item,item or alias,name,item,read,10947,"return bool(words) and(words in {_words(item.shelf or ''),_words(item.name)}-{''} or bool(_roots(item.name)) and _roots(label)==_roots(item.name))"
+CartFit.names_item,item or alias,name,item,read,10947,"return bool(words) and(words in {_words(item.shelf or ''),_words(item.name)}-{''} or bool(_roots(item.name)) and _roots(label)==_roots(item.name))"
+CartFit.names_item,item or alias,name,item,read,10947,"return bool(words) and(words in {_words(item.shelf or ''),_words(item.name)}-{''} or bool(_roots(item.name)) and _roots(label)==_roots(item.name))"
+CartFit.fuller_label,item or alias,name,"_line(self, number)",read,10966,"mine=_roots(_line(self,number).name)"
+CartFit.fuller_label,item or alias,shelf,"_line(self, number)",read,10967,"if len(mine)<2 or mine<=_roots(label) or not cat_key or _line(self,number).shelf and _roots(label)==_roots(_line(self,number).shelf):"
+CartFit.fuller_label,item or alias,shelf,"_line(self, number)",read,10967,"if len(mine)<2 or mine<=_roots(label) or not cat_key or _line(self,number).shelf and _roots(label)==_roots(_line(self,number).shelf):"
+CartFit.named_label,item or alias,shelf,item,read,10975,wanted=_words(item.shelf or '')
+CartFit.named_label,item or alias,name,item,read,10976,mine=_roots(item.name)
+CartFit.line_faults,item or alias,name,item,read,10998,faults.append(f'item {n} ({item.name}) has no line in the cart')
+CartFit.line_faults,item or alias,name,item,read,11000,"faults.append(f""item {n} ({item.name}) has {len(lines)} lines ({', '.join(lines)}); keep one"")"
+CartFit.line_faults,item or alias,qty,item,read,11003,if owner[i]==[n] and have!=item.qty:
+CartFit.line_faults,item or alias,name,item,read,11004,faults.append(f'{i} is held at {have} unit(s); item {n} ({item.name}) wants {item.qty}')
+CartFit.line_faults,item or alias,qty,item,read,11004,faults.append(f'{i} is held at {have} unit(s); item {n} ({item.name}) wants {item.qty}')
+CartFit.line_faults,item or alias,name,item,read,11007,"faults.append(f'{i} is from {label[i]}, but the store has the label {fuller}, which names item {n} ({item.name}) in full: take the line from there')"
+CartFit.line_faults,item or alias,name,self.items[n - 1],read,11019,"faults.append(f'{i} states {prop} ""{value}"", the value the shopper rules out for item {n} ({self.items[n-1].name}): take a listing whose {prop} is another value')"
+CartFit.price_faults,item or alias,name,self.items[n - 1],read,11036,"faults.append(f'{i} costs {prices[i]:g}, over the limit of {cap:g} the request sets for one {self.items[n-1].name} (item {n}): take a listing of that kind at or under it')"
+CartFit.page_rule_faults,item or alias,name,self.items[n - 1],read,11063,"faults.append(f'{i} is a page the pointer chain went through, and its record does not state {prop.strip()} ""{value.strip()}"", which item {n} ({self.items[n-1].name}) needs: a pointer page is a line only when it meets the stated rules; take a listing that states it')"
+CartCheck.rule_needs,item or alias,name,item,read,11090,"names=[(n,{w for w in _spelled(item.name)if len(w)>=3})for n,item in self.numbered]"
+CartCheck.need_points,item or alias,musts,item,read,11125,for need in item.musts+item.told:
+CartCheck.need_points,item or alias,told,item,read,11125,for need in item.musts+item.told:
+CartCheck.need_points,item or alias,dropped,item,read,11128,if need in item.dropped or need in pointed or not prop.strip() or not wanted:
+CartCheck.changes_in_force,item or alias,name,item,read,11142,whose=f'item {number} ({item.name})' if many else item.name
+CartCheck.changes_in_force,item or alias,name,item,read,11142,whose=f'item {number} ({item.name})' if many else item.name
+CartCheck.dropped_changes,item or alias,dropped,item,read,11151,for need in dict.fromkeys(item.dropped):
+CartCheck.check_prompt,item or alias,qty,it,read,11202,"quantity='; '.join(f'item {n}: quantity {it.qty}' for n,it in self.numbered)"
+CartCheck.code_checks,item or alias,name,self.items[p - 1],read,11231,"pairs='; '.join(f'{self.items[p-1].name} with {self.items[m-1].name}' for p,m in self.bound)"
+CartCheck.code_checks,item or alias,name,self.items[m - 1],read,11231,"pairs='; '.join(f'{self.items[p-1].name} with {self.items[m-1].name}' for p,m in self.bound)"
+CartCheck.links_said,item or alias,name,self.items[p - 1],read,11247,"said+=('; ' if said else '')+'the code did not test '+'; '.join(f'{self.items[p-1].name} with {self.items[m-1].name}' for p,m in untested)+' (these lines do not hold one line of the device and a line of the part), so judge that fit from the records'"
+CartCheck.links_said,item or alias,name,self.items[m - 1],read,11247,"said+=('; ' if said else '')+'the code did not test '+'; '.join(f'{self.items[p-1].name} with {self.items[m-1].name}' for p,m in untested)+' (these lines do not hold one line of the device and a line of the part), so judge that fit from the records'"
+CartFill._state,other self,dropped,self,assign,11378,self.dropped:Names=set()
+CartFill.fill_short_cart,item or alias,qty,item,read,11389,"if not pick or not self.set_cart({**{i:self.cart_lines[i]for i in self.cart_ids()if i in self.cart_lines},pick:item.qty},1):"
+CartFill.affordable_pick,item or alias,qty,item,read,11396,cost=(self.price_of(pick) or 0.0)*(1 if each else item.qty)
+CartFill.cart_stated_fits,item or alias,qty,item,read,11413,picks[pick]=item.qty
+CartFill.cart_stated_fits,item or alias,qty,item,read,11414,cost=(self.price_of(pick) or 0.0)*(1 if each else item.qty)
+CartFill.early_line,item or alias,qty,item,read,11439,picks[pick]=item.qty
+CartFill.early_line,item or alias,qty,item,read,11440,cost=(self.price_of(pick) or 0.0)*(1 if each else item.qty)
+CartFill.review_entries,other self,dropped,self,read,11497,live=[i for i in ids if not self.sold_out(i) and i not in self.dropped]
+CartFill.complete_cart.build,item or alias,qty,self.items[index - 1],read,11554,plan[pick]=self.items[index-1].qty
+Ending.rescue_plan,item or alias,name,item,read,11696,or any(n<=0 for n in quantities.values()) or quantities!={item.name:item.qty for item in self.items}):return
+Ending.rescue_plan,item or alias,qty,item,read,11696,or any(n<=0 for n in quantities.values()) or quantities!={item.name:item.qty for item in self.items}):return
+Ending.rescue_plan.eligible,other self,dropped,self,read,11749,and not self.sold_out(i) and i not in self.dropped)
+Ending.late_review,other self,dropped,self,read,11951,"named={k:[i for i in v if i in self.full and i not in self.dropped]for k,v in self.audit_fits(got).items()}"
+Ending.scoped_review,item or alias,name,self.items[n - 1],read,12013,"head+=AUDIT_PART.replace('{names}',', '.join(f'item {n} ({self.items[n-1].name})' for n in scope))"
+Loom.late_fit,item or alias,name,"_line(self, number)",read,12446,"shown.append(f'- {sure[line]} in place of {line} at {price:g} ({_line(self,number).name}): an independent check of the cart with it says it meets every requirement now in force. '+record(sure[line]))"
+Loom.late_fit,item or alias,name,"_line(self, number)",read,12448,"shown.append(f'- instead of {line} at {price:g} ({_line(self,number).name}), to judge: '+' | '.join(record(i)for i in pool))"
+Loom.late_swap,item or alias,qty,"_line(self, number)",read,12485,"units=self.cart_lines.get(line) or(_line(self,number).qty if number else 1)"
+Loom.run,item or alias,shelf,self.items[0],read,12567,"and isinstance(self.items[0].shelf,str) and self.items[0].shelf.casefold()==cat"
+Loom.run,item or alias,shelf,self.items[0],read,12567,"and isinstance(self.items[0].shelf,str) and self.items[0].shelf.casefold()==cat"
+Loom.run,item or alias,told,self.items[0],read,12569,and not self.items[0].told and not self.items[0].musts and not self.asked
+Loom.run,item or alias,musts,self.items[0],read,12569,and not self.items[0].told and not self.items[0].musts and not self.asked
+HwLedger.hw_all_fit,other self,dropped,self,read,13134,"len(self.dropped),len(self.ref_values),tuple((len(i.musts),len(i.told),len(i.dropped),i.qty)for i in self.items),"
+HwLedger.hw_all_fit,item or alias,musts,i,read,13134,"len(self.dropped),len(self.ref_values),tuple((len(i.musts),len(i.told),len(i.dropped),i.qty)for i in self.items),"
+HwLedger.hw_all_fit,item or alias,told,i,read,13134,"len(self.dropped),len(self.ref_values),tuple((len(i.musts),len(i.told),len(i.dropped),i.qty)for i in self.items),"
+HwLedger.hw_all_fit,item or alias,dropped,i,read,13134,"len(self.dropped),len(self.ref_values),tuple((len(i.musts),len(i.told),len(i.dropped),i.qty)for i in self.items),"
+HwLedger.hw_all_fit,item or alias,qty,i,read,13134,"len(self.dropped),len(self.ref_values),tuple((len(i.musts),len(i.told),len(i.dropped),i.qty)for i in self.items),"
+HwLedger.hw_buyable,other self,dropped,self,read,13146,taken=set(self.gone)|set(self.unavailable)|set(self.dropped)
+HwLedger.hw_buyable,item or alias,qty,item,read,13154,cost=(self.price_of(pick) or 0.0)*(1 if each else item.qty)
+HxAnchor.hx_named,item or alias,name,item,read,13245,words=set(_hr_tokens(prop))-set(_hr_tokens(item.name))-set(_hr_tokens(item.shelf or ''))
+HxAnchor.hx_named,item or alias,shelf,item,read,13245,words=set(_hr_tokens(prop))-set(_hr_tokens(item.name))-set(_hr_tokens(item.shelf or ''))
+HeDropMap.he_drop_map,item or alias,dropped,item,extend,13349,item.dropped.extend(hit)
+HrTidy.hr_names_asked,item or alias,name,item,read,13765,asked-=set(_hr_tokens(item.name))|set(_hr_tokens(item.shelf or ''))
+HrTidy.hr_names_asked,item or alias,shelf,item,read,13765,asked-=set(_hr_tokens(item.name))|set(_hr_tokens(item.shelf or ''))
+HrTidy.hr_hear_tail,item or alias,name,it,read,13769,"items='\n'.join(f'item {n}: {it.name}' for n,it in self.numbered)"
+HrTidy.take_heard,item or alias,told,item,read,13814,if need not in item.told:
+HrTidy.take_heard,item or alias,told,item,append,13815,item.told.append(need)
+HrTidy.hr_fresh_need,item or alias,dropped,item,read,13823,if need in item.dropped:
+HrTidy.hr_fresh_need,item or alias,dropped,item,remove,13824,item.dropped.remove(need)
+HrTidy.hr_fresh_need,item or alias,told,item,read,13828,live=[t for t in item.told if t not in item.dropped]
+HrTidy.hr_fresh_need,item or alias,dropped,item,read,13828,live=[t for t in item.told if t not in item.dropped]
+HrTidy.hr_take_changes.let_go,item or alias,dropped,item,read,13836,"hit=[m for m in pool if m not in item.dropped and _same_property(m.split(':')[0],prop)]"
+HrTidy.hr_take_changes.let_go,item or alias,dropped,item,extend,13837,item.dropped.extend(hit)
+HrTidy.hr_take_changes,item or alias,musts,item,read,13842,"let_go(item,str(entry['property']).split(':')[0],item.musts+item.told)"
+HrTidy.hr_take_changes,item or alias,told,item,read,13842,"let_go(item,str(entry['property']).split(':')[0],item.musts+item.told)"
+HrTidy.hr_regroup,item or alias,told,item,read,13850,"for at,need in enumerate(list(item.told)):"
+HrTidy.hr_regroup,item or alias,dropped,item,read,13851,if need in item.dropped or need in refs or ':' not in need:
+HrTidy.hr_regroup,item or alias,told,item,indexed,13858,item.told[at]=f'{prop.strip()}: {bare}'
+HrTidy.hr_regroup,item or alias,told,item,read,13859,"changed.append((number,need,item.told[at]))"
+HwSame.hw_same_note,item or alias,name,job,read,13944,"name,args,seen=job.name,job.args,job.seen"
+HvHop.sweep_look,item or alias,name,sweep,read,14110,"self.shop_page(sweep.name,shop)"
+HvHop.sweep_look,item or alias,name,sweep,read,14111,"self.trace.append({'kind':'hv_hop_list','shop':sweep.name,'total':shop.total})"
+HvOwn.hv_own_shelf,item or alias,name,self.items[0],read,14175,"mark=self.items[0].name,self.rows_rev"
+HvOwn.hv_own_shelf,item or alias,name,self.items[0],read,14179,words=_words(self.items[0].name).split()
+HvOwn.hv_own_shelf,item or alias,name,self.items[0],read,14205,"self.trace.append({'kind':'hv_own','shelf':best[:60],'item':self.items[0].name[:60],'rows':rows,'named':named})"
+HrBriefWords.hr_brief_words,item or alias,musts,item,read,14219,"for at,need in enumerate(list(item.musts)):"
+HrBriefWords.hr_brief_words,item or alias,dropped,item,read,14220,"if (number,need) in done or need in item.dropped or need in refs or ':' not in need:"
+HrBriefWords.hr_brief_words,item or alias,musts,item,read,14241,if new in item.musts or new in item.told:
+HrBriefWords.hr_brief_words,item or alias,told,item,read,14241,if new in item.musts or new in item.told:
+HrBriefWords.hr_brief_words,item or alias,musts,item,indexed,14243,item.musts[at]=new
+HvBestEffort.hv_effort_fill,other self,dropped,self,read,14320,avoid=self.prior_edits|set(self.dropped)|set(self.gone)|set(self.unavailable)
+HvBestEffort.hv_effort_fill,item or alias,qty,item,read,14326,picks[best[1]]=item.qty
+HvBestEffort.hv_effort_fill,item or alias,qty,item,read,14327,spend+=best[0][1]*(1 if each else item.qty)
+HvBestEffort.hv_effort_veto,item or alias,qty,"_line(self, number)",read,14368,"if not number or self.hv_effort_rank(ident,number) is None or self.held_units(ident)!=_line(self,number).qty:"
+HwFacet.hw_facet_only,item or alias,name,item,read,14418,kinds=set().union(*(_spelled(item.name)|_spelled(item.shelf)for item in self.items))
+HwFacet.hw_facet_only,item or alias,shelf,item,read,14418,kinds=set().union(*(_spelled(item.name)|_spelled(item.shelf)for item in self.items))
+HrProof.hr_item_words,item or alias,name,item,read,14525,wanted=_hr_roots(item.name)|_hr_roots(item.shelf or '')
+HrProof.hr_item_words,item or alias,shelf,item,read,14525,wanted=_hr_roots(item.name)|_hr_roots(item.shelf or '')
+HrProof.hr_line_report,item or alias,told,"_line(self, number)",read,14536,"told=set(_line(self,number).told)if 1<=number<=len(self.items) else set()"
+HrVeto.hr_sound_cart,other self,dropped,self,read,14552,if not lines or any(self.sold_out(i) or i in self.dropped for i in lines):
+HrVeto.hr_sound_cart,item or alias,qty,"_line(self, number)",read,14563,"if self.held_units(ident)!=_line(self,number).qty:"
+HxOwnKey.hx_kinds,item or alias,name,item,read,14646,return frozenset().union(*(_spelled(item.name)|_spelled(item.shelf or '')for item in self.items))
+HxOwnKey.hx_kinds,item or alias,shelf,item,read,14646,return frozenset().union(*(_spelled(item.name)|_spelled(item.shelf or '')for item in self.items))
+HrUpgrade.hr_candidates,other self,dropped,self,read,14650,and not self.sold_out(i) and i not in self.dropped and self.price_of(i) is not None]
+HvRepick.hv_repick_unread,other self,dropped,self,read,14816,and i not in self.dropped and i not in self.gone and self.price_of(i) is not None and self.price_of(i)<price
+HvRepick.hv_repick,other self,dropped,self,read,14839,taken=set(owners)|set(self.gone)|set(self.unavailable)|set(self.dropped)|removed
+HxTwin.hx_twins,item or alias,qty,"_line(self, number)",read,15073,"qty=_line(self,number).qty"
+HxTwin.hx_twins,other self,dropped,self,read,15076,if other==ident or other in taken or other in held or other in self.dropped or not self.buyable(other):
+HrNotice.hr_cheaper_seen,other self,dropped,self,read,15126,or other in self.dropped or self.hr_owner(other)!=number):
+HrNotice.hr_sold_swap,other self,dropped,self,read,15160,taken=set(lines)|set(self.gone)|set(self.unavailable)|set(self.dropped)|removed
+HrNotice.hr_sold_swap,item or alias,qty,"_line(self, number)",read,15166,"plan[pick]=_line(self,number).qty"
+HxDeclineNote.hx_decline_picks,other self,dropped,self,read,15373,avoid=self.prior_edits|set(self.dropped)|set(self.gone)|set(self.unavailable)
+HxDeclineNote.hx_decline_picks,item or alias,qty,item,read,15386,cost=(self.price_of(pick) or 0.0)*(1 if each else item.qty)
+HxDeclineNote.hx_decline_picks,item or alias,qty,item,read,15389,picks[pick]=item.qty
+HxBelowFit.hx_below_fit,item or alias,name,"_line(self, number)",read,15434,"f'record states every requirement of the {_line(self,number).name}: {record}. Put {best} in place '"
+HxBelowFit.hx_below_ok,other self,dropped,self,read,15454,"if (ident in cart or fresh and ident in self.__dict__.get('hx_below_told',()) or ident in self.dropped"
+_HeNeedView.__init__,view,musts,self,assign,15467,"self.musts,self.told,self.dropped=musts,told,dropped"
+_HeNeedView.__init__,view,told,self,assign,15467,"self.musts,self.told,self.dropped=musts,told,dropped"
+_HeNeedView.__init__,view,dropped,self,assign,15467,"self.musts,self.told,self.dropped=musts,told,dropped"
+HeFair.he_fair_points,item or alias,musts,item,read,15504,musts=[n for n in dict.fromkeys(item.musts)if keep(n)]
+HeFair.he_fair_points,item or alias,told,item,read,15505,told=[n for n in dict.fromkeys(item.told)if keep(n) and n not in musts]
+HeFair.he_fair_points,item or alias,dropped,item,read,15506,"view=_HeNeedView(musts,told,item.dropped)"
+HeFair.he_fair_barred,item or alias,musts,view,read,15522,for need in dict.fromkeys(list(view.musts)+list(view.told)):
+HeFair.he_fair_barred,item or alias,told,view,read,15522,for need in dict.fromkeys(list(view.musts)+list(view.told)):
+HeFair.he_fair_barred,item or alias,dropped,view,read,15525,if not head or need in view.dropped or need in pointed or not prop.strip():
+HrEndgame.hr_fill_short,item or alias,qty,item,read,15628,"if not pick or not self.set_cart({**held,pick:item.qty},1):"
+HrEndgame.hr_complete_basket,other self,dropped,self,read,15653,avoid=(self.prior_edits-set(self.cart_ids()))|set(self.dropped)
+HrBoard.hr_board,item or alias,name,item,read,15817,head=f'item {number} ({item.name})' if len(self.items)>1 else item.name
+HrBoard.hr_board,item or alias,name,item,read,15817,head=f'item {number} ({item.name})' if len(self.items)>1 else item.name
+HrKeepTold.hr_turn_hold,item or alias,name,turn,read,15915,"held=self.hr_keep_told(turn.calls,turn.name)"
+_HrTurn.__init__,other self,name,self,assign,15951,self.name=self.raw=self.args=self.asked=self.many=self.target=self.mark=None
+_HrCarry.__init__,other self,name,self,assign,15963,"self.calls,self.index,self.name,self.args,self.mark=calls,index,name,args,mark"
+HrCore.call_reply,item or alias,name,turn,read,15977,"return self.carry_out(calls,index,turn.name,turn.args,turn.mark,turn.trimmed,turn.ending,turn.many,turn.fresh,"
+HrCore.hr_turn_entry,item or alias,name,turn,assign,15985,"turn.name,turn.raw=spec.get('name'),spec.get('arguments')"
+HrCore.hr_turn_entry,item or alias,name,turn,read,15990,if turn.name==self.ask_tool and self.message_args('x'*200) is not None:
+HrCore.hr_turn_entry,item or alias,name,turn,read,15992,if turn.name not in self.schemas:
+HrCore.hr_turn_entry,item or alias,name,turn,read,15994,if turn.name not in offered:
+HrCore.hr_turn_args,item or alias,name,turn,read,16007,"shaped=_shape(got,self.schemas[turn.name],'args',faults)"
+HrCore.hr_turn_args,item or alias,name,turn,read,16010,"shaped,wrong=self.resolve_ids(turn.name,shaped)"
+HrCore.hr_turn_args,item or alias,name,turn,read,16014,if turn.name==roles.get('ask'):
+HrCore.hr_turn_args,item or alias,name,turn,read,16020,if turn.name==roles.get('cart'):
+HrCore.hr_turn_args,item or alias,name,turn,read,16021,"shaped=self.whole_removal(turn.name,shaped)"
+HrCore.hr_turn_args,item or alias,name,turn,read,16023,"turn.trimmed=self.cut_note(turn.name,turn.asked,shaped)"
+HrCore.hr_turn_args,item or alias,name,turn,read,16024,turn.many=self.compare_target()if turn.name==roles.get('compare') else None
+HrCore.hr_turn_args,item or alias,name,turn,read,16031,turn.target=self.single_target(turn.name)
+HrCore.hr_turn_targets,item or alias,name,turn,read,16034,"roles,name,args,target=self.roles,turn.name,turn.args,turn.target"
+HrCore.hr_turn_reads,item or alias,name,turn,read,16055,"name,search=turn.name,self.roles.get('search')"
+HrCore.hr_turn_cache,item or alias,name,turn,read,16073,"name,args,roles=turn.name,turn.args,self.roles"
+HrCore.hr_turn_finish,item or alias,name,turn,read,16104,"name,limits=turn.name,self.limits"
+HrCore.hr_turn_late_decline,item or alias,name,turn,read,16147,"if not (self.is_refuse(turn.name,turn.args) and self.left()<=self.limits.late_refuse_steps and not self.late_held):"
+HrCore.hr_turn_late_decline,other self,dropped,self,read,16151,missing=[i for i in lines if i not in self.cart_ids() or i in self.dropped and not turn.fresh]
+HrCore.hr_carry_rows,item or alias,name,job,read,16324,"name,args,seen=job.name,job.args,job.seen"
+HrCore.hr_carry_pages,item or alias,name,job,read,16343,"name,args,seen=job.name,job.args,job.seen"
+HrCore.hr_carry_views,item or alias,name,job,read,16357,"name,seen,roles=job.name,job.seen,self.roles"
+HrCore.hr_carry_cart,item or alias,name,job,read,16378,"name,args,seen=job.name,job.args,job.seen"
+HrCore.hr_carry_cart,other self,dropped,self,add,16390,self.dropped.add(value)
+HrCore.hr_carry_cart,other self,dropped,self,discard,16392,self.dropped.discard(value)
+HrCore.hr_carry_books,item or alias,name,job,read,16397,"name,args,seen,roles=job.name,job.args,job.seen,self.roles"
+HrCore.hr_carry_text,item or alias,name,job,read,16411,"name,args,seen=job.name,job.args,job.seen"
+HrCore.hr_carry_notes,item or alias,name,job,read,16427,"name,args,seen,reply=job.name,job.args,job.seen,job.reply"
+HrCore.hr_carry_after,item or alias,name,job,read,16446,"name,reply=job.name,job.reply"
+HrCore.display_row,item or alias,qty,item,read,16536,if (item.qty!=1 or item.musts or item.told or p.get('when')!='choose' or p.get('messages')!=1
+HrCore.display_row,item or alias,musts,item,read,16536,if (item.qty!=1 or item.musts or item.told or p.get('when')!='choose' or p.get('messages')!=1
+HrCore.display_row,item or alias,told,item,read,16536,if (item.qty!=1 or item.musts or item.told or p.get('when')!='choose' or p.get('messages')!=1
+HrCore.display_row,item or alias,name,item,read,16537,"or p.get('reply') is not False or self.choice_fields(p) or not re.fullmatch(r'[a-zA-Z]+(?: [a-zA-Z]+){0,3}',item.name)"
+HrCore.display_row,item or alias,name,item,read,16538,"or not re.fullmatch(r'(?:please )?(?:show|display|describe|present) (?:me )?(?:the |an? )?(?:available |selected )?'+re.escape(item.name)+r' before (?:choosing|selecting|picking)[.!]?',p['step'],re.I)):return"
+HrCore.display_row,item or alias,name,item,read,16541,"or str(row.get('title','')).casefold()!=item.name.casefold() or type(row.get('stock')) is not int or row['stock']<1"
+HrCore.display_row,item or alias,name,item,read,16547,"or not re.fullmatch(r'(?:please )?(?:buy|order|purchase) (?:one|1|an?) '+re.escape(item.name)+r'[.!] '+re.escape(p['step'])+r'(?: you may send (?:[0-9]+|one|two|three) messages?[.!]?)?',self.request.strip(),re.I)):return"
+HrCore.send_cancel_notice,item or alias,name,self.items[0],read,16557,item=self.items[0].name
+HrCore.check_duties,item or alias,told,i,read,16602,had=[len(i.told)for i in self.items]

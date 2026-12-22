@@ -1,0 +1,1038 @@
+{
+ "A": {
+  "bytes": 899861,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -12213,0 +12214 @@",
+   "+    self.hw_pages=self.hw_holds=self.hw_peeking=0",
+   "@@ -13043 +13044 @@",
+   "-      self.hw_pages=getattr(self,'hw_pages',0)+1",
+   "+      self.hw_pages+=1",
+   "@@ -13057 +13058 @@",
+   "-    if not after or getattr(self,'hw_peeking',0):",
+   "+    if not after or self.hw_peeking:",
+   "@@ -13069 +13070 @@",
+   "-    self.hw_peeking=getattr(self,'hw_peeking',0)+1",
+   "+    self.hw_peeking+=1",
+   "@@ -13087 +13088 @@",
+   "-    before,holds=shop.next,getattr(self,'hw_holds',0)",
+   "+    before,holds=shop.next,self.hw_holds",
+   "@@ -13089 +13090 @@",
+   "-    if getattr(self,'hw_holds',0)>holds and before not in('',None) and shop.next is None:",
+   "+    if self.hw_holds>holds and before not in('',None) and shop.next is None:",
+   "@@ -13103 +13104 @@",
+   "-    self.hw_holds=getattr(self,'hw_holds',0)+1",
+   "+    self.hw_holds+=1",
+   "@@ -13106 +13107 @@",
+   "-      self.trace.append({'kind':'hw_ledger','pages':getattr(self,'hw_pages',0),'cap':self.hw_page_cap(),'left':self.left()})",
+   "+      self.trace.append({'kind':'hw_ledger','pages':self.hw_pages,'cap':self.hw_page_cap(),'left':self.left()})",
+   "@@ -13160 +13161 @@",
+   "-    if not reserve and getattr(self,'hw_pages',0)<self.hw_page_cap():",
+   "+    if not reserve and self.hw_pages<self.hw_page_cap():",
+   "@@ -13172 +13173 @@",
+   "-      room=min(room,self.hw_page_cap()-getattr(self,'hw_pages',0))",
+   "+      room=min(room,self.hw_page_cap()-self.hw_pages)"
+  ],
+  "functions": [
+   "HwLedger.act",
+   "HwLedger.hw_note_block",
+   "HwLedger.hw_page_block",
+   "HwLedger.hw_page_room",
+   "HwLedger.next_page",
+   "HwLedger.pages_seen",
+   "HwLedger.shop_page",
+   "Loom._state"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 580,
+    "same": 1781
+   },
+   "sites": {
+    "added": 22,
+    "moved": 26523,
+    "removed": 37,
+    "same": 84444
+   },
+   "symbols": {
+    "added": 8,
+    "moved": 8054,
+    "removed": 6,
+    "same": 24047
+   }
+  },
+  "names": 1442,
+  "sha": "426cbd26e3b1a201fe5e74d71fe7400352f88db1ff07a66d00a17811c7e63aed",
+  "size": {
+   "scopes": 2361,
+   "sites": 110989,
+   "symbols": 32109
+  }
+ },
+ "ABC": {
+  "bytes": 899743,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -9885 +9885 @@",
+   "-    cv,pay,name=getattr(self,'cart_view',None),self.money,self.items[0].name.lower()",
+   "+    cv,pay,name=self.cart_view,self.money,self.items[0].name.lower()",
+   "@@ -12213,0 +12214 @@",
+   "+    self.hw_pages=self.hw_holds=self.hw_peeking=0",
+   "@@ -12214,0 +12216,2 @@",
+   "+    self.hr_swaps=self.hr_told_turns=0",
+   "+    self.hr_out=set()",
+   "@@ -13043 +13046 @@",
+   "-      self.hw_pages=getattr(self,'hw_pages',0)+1",
+   "+      self.hw_pages+=1",
+   "@@ -13057 +13060 @@",
+   "-    if not after or getattr(self,'hw_peeking',0):",
+   "+    if not after or self.hw_peeking:",
+   "@@ -13069 +13072 @@",
+   "-    self.hw_peeking=getattr(self,'hw_peeking',0)+1",
+   "+    self.hw_peeking+=1",
+   "@@ -13087 +13090 @@",
+   "-    before,holds=shop.next,getattr(self,'hw_holds',0)",
+   "+    before,holds=shop.next,self.hw_holds",
+   "@@ -13089 +13092 @@",
+   "-    if getattr(self,'hw_holds',0)>holds and before not in('',None) and shop.next is None:",
+   "+    if self.hw_holds>holds and before not in('',None) and shop.next is None:",
+   "@@ -13103 +13106 @@",
+   "-    self.hw_holds=getattr(self,'hw_holds',0)+1",
+   "+    self.hw_holds+=1",
+   "@@ -13106 +13109 @@",
+   "-      self.trace.append({'kind':'hw_ledger','pages':getattr(self,'hw_pages',0),'cap':self.hw_page_cap(),'left':self.left()})",
+   "+      self.trace.append({'kind':'hw_ledger','pages':self.hw_pages,'cap':self.hw_page_cap(),'left':self.left()})",
+   "@@ -13160 +13163 @@",
+   "-    if not reserve and getattr(self,'hw_pages',0)<self.hw_page_cap():",
+   "+    if not reserve and self.hw_pages<self.hw_page_cap():",
+   "@@ -13172 +13175 @@",
+   "-      room=min(room,self.hw_page_cap()-getattr(self,'hw_pages',0))",
+   "+      room=min(room,self.hw_page_cap()-self.hw_pages)",
+   "@@ -14207 +14210 @@",
+   "-    text=str(getattr(self,'request','') or '')",
+   "+    text=str(self.request or '')",
+   "@@ -14665,2 +14668,2 @@",
+   "-    out=getattr(self,'hr_out',set())",
+   "-    if getattr(self,'hr_swaps',0)>=2 or ident in out or other in out:",
+   "+    out=self.hr_out",
+   "+    if self.hr_swaps>=2 or ident in out or other in out:",
+   "@@ -14702,2 +14705,2 @@",
+   "-    self.hr_swaps=getattr(self,'hr_swaps',0)+1",
+   "-    self.hr_out=getattr(self,'hr_out',set())|{ident}",
+   "+    self.hr_swaps+=1",
+   "+    self.hr_out=self.hr_out|{ident}",
+   "@@ -14986 +14989 @@",
+   "-    if (self.by_measure or getattr(self,'store_mode',None)=='single' or self.finished",
+   "+    if (self.by_measure or self.store_mode=='single' or self.finished",
+   "@@ -15500 +15503 @@",
+   "-      and need not in(getattr(self,'ref_values',None) or{}))",
+   "+      and need not in(self.ref_values or{}))",
+   "@@ -15930 +15933 @@",
+   "-    if getattr(self,'hr_told_turns',0)>=3:",
+   "+    if self.hr_told_turns>=3:",
+   "@@ -15942 +15945 @@",
+   "-    self.hr_told_turns=getattr(self,'hr_told_turns',0)+1",
+   "+    self.hr_told_turns+=1"
+  ],
+  "functions": [
+   "CartGate.charge_conflict",
+   "HeFair.he_fair_points",
+   "HrBriefWords.hr_brief_words",
+   "HrKeepTold.hr_keep_told",
+   "HrUpgrade.hr_do_swap",
+   "HrUpgrade.hr_swap_ok",
+   "HwLedger.act",
+   "HwLedger.hw_note_block",
+   "HwLedger.hw_page_block",
+   "HwLedger.hw_page_room",
+   "HwLedger.next_page",
+   "HwLedger.pages_seen",
+   "HwLedger.shop_page",
+   "HxTwin.hx_twin_search",
+   "Loom._state"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 581,
+    "same": 1780
+   },
+   "sites": {
+    "added": 48,
+    "moved": 26495,
+    "removed": 80,
+    "same": 84429
+   },
+   "symbols": {
+    "added": 18,
+    "moved": 8048,
+    "removed": 13,
+    "same": 24046
+   }
+  },
+  "names": 1442,
+  "sha": "1bbd816a3969a46d6a7a86f968489ce757bfec90215d89f1af9ed21c664dca3e",
+  "size": {
+   "scopes": 2361,
+   "sites": 110972,
+   "symbols": 32112
+  }
+ },
+ "ABCD": {
+  "bytes": 899798,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?(?:[.!] i mean it)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying|i want to put this purchase on hold)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "@@ -9885 +9885 @@",
+   "-    cv,pay,name=getattr(self,'cart_view',None),self.money,self.items[0].name.lower()",
+   "+    cv,pay,name=self.cart_view,self.money,self.items[0].name.lower()",
+   "@@ -12213,0 +12214 @@",
+   "+    self.hw_pages=self.hw_holds=self.hw_peeking=0",
+   "@@ -12214,0 +12216,2 @@",
+   "+    self.hr_swaps=self.hr_told_turns=0",
+   "+    self.hr_out=set()",
+   "@@ -13043 +13046 @@",
+   "-      self.hw_pages=getattr(self,'hw_pages',0)+1",
+   "+      self.hw_pages+=1",
+   "@@ -13057 +13060 @@",
+   "-    if not after or getattr(self,'hw_peeking',0):",
+   "+    if not after or self.hw_peeking:",
+   "@@ -13069 +13072 @@",
+   "-    self.hw_peeking=getattr(self,'hw_peeking',0)+1",
+   "+    self.hw_peeking+=1",
+   "@@ -13087 +13090 @@",
+   "-    before,holds=shop.next,getattr(self,'hw_holds',0)",
+   "+    before,holds=shop.next,self.hw_holds",
+   "@@ -13089 +13092 @@",
+   "-    if getattr(self,'hw_holds',0)>holds and before not in('',None) and shop.next is None:",
+   "+    if self.hw_holds>holds and before not in('',None) and shop.next is None:",
+   "@@ -13103 +13106 @@",
+   "-    self.hw_holds=getattr(self,'hw_holds',0)+1",
+   "+    self.hw_holds+=1",
+   "@@ -13106 +13109 @@",
+   "-      self.trace.append({'kind':'hw_ledger','pages':getattr(self,'hw_pages',0),'cap':self.hw_page_cap(),'left':self.left()})",
+   "+      self.trace.append({'kind':'hw_ledger','pages':self.hw_pages,'cap':self.hw_page_cap(),'left':self.left()})",
+   "@@ -13160 +13163 @@",
+   "-    if not reserve and getattr(self,'hw_pages',0)<self.hw_page_cap():",
+   "+    if not reserve and self.hw_pages<self.hw_page_cap():",
+   "@@ -13172 +13175 @@",
+   "-      room=min(room,self.hw_page_cap()-getattr(self,'hw_pages',0))",
+   "+      room=min(room,self.hw_page_cap()-self.hw_pages)",
+   "@@ -14207 +14210 @@",
+   "-    text=str(getattr(self,'request','') or '')",
+   "+    text=str(self.request or '')",
+   "@@ -14665,2 +14668,2 @@",
+   "-    out=getattr(self,'hr_out',set())",
+   "-    if getattr(self,'hr_swaps',0)>=2 or ident in out or other in out:",
+   "+    out=self.hr_out",
+   "+    if self.hr_swaps>=2 or ident in out or other in out:",
+   "@@ -14702,2 +14705,2 @@",
+   "-    self.hr_swaps=getattr(self,'hr_swaps',0)+1",
+   "-    self.hr_out=getattr(self,'hr_out',set())|{ident}",
+   "+    self.hr_swaps+=1",
+   "+    self.hr_out=self.hr_out|{ident}",
+   "@@ -14986 +14989 @@",
+   "-    if (self.by_measure or getattr(self,'store_mode',None)=='single' or self.finished",
+   "+    if (self.by_measure or self.store_mode=='single' or self.finished",
+   "@@ -15500 +15503 @@",
+   "-      and need not in(getattr(self,'ref_values',None) or{}))",
+   "+      and need not in(self.ref_values or{}))",
+   "@@ -15930 +15933 @@",
+   "-    if getattr(self,'hr_told_turns',0)>=3:",
+   "+    if self.hr_told_turns>=3:",
+   "@@ -15942 +15945 @@",
+   "-    self.hr_told_turns=getattr(self,'hr_told_turns',0)+1",
+   "+    self.hr_told_turns+=1"
+  ],
+  "functions": [
+   "CartGate.charge_conflict",
+   "HeFair.he_fair_points",
+   "HrBriefWords.hr_brief_words",
+   "HrKeepTold.hr_keep_told",
+   "HrUpgrade.hr_do_swap",
+   "HrUpgrade.hr_swap_ok",
+   "HwLedger.act",
+   "HwLedger.hw_note_block",
+   "HwLedger.hw_page_block",
+   "HwLedger.hw_page_room",
+   "HwLedger.next_page",
+   "HwLedger.pages_seen",
+   "HwLedger.shop_page",
+   "HxTwin.hx_twin_search",
+   "Loom._state",
+   "Request.read_request"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 581,
+    "same": 1780
+   },
+   "sites": {
+    "added": 48,
+    "moved": 26519,
+    "removed": 80,
+    "same": 84405
+   },
+   "symbols": {
+    "added": 18,
+    "moved": 8048,
+    "removed": 13,
+    "same": 24046
+   }
+  },
+  "names": 1442,
+  "sha": "6dc143c3058f2d84d94a66daf0b37afbfd1fa60f575a2b6725e0e72246e4559e",
+  "size": {
+   "scopes": 2361,
+   "sites": 110972,
+   "symbols": 32112
+  }
+ },
+ "ABCDG": {
+  "bytes": 899963,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?(?:[.!] i mean it)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying|i want to put this purchase on hold)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "@@ -9885 +9885 @@",
+   "-    cv,pay,name=getattr(self,'cart_view',None),self.money,self.items[0].name.lower()",
+   "+    cv,pay,name=self.cart_view,self.money,self.items[0].name.lower()",
+   "@@ -9933 +9933,2 @@",
+   "-    asked=fresh and self.gate_stage in ('','order') and rx('(?:may i place|do you approve) this order(?: now)?[?]',text,re.I)",
+   "+    asked=fresh and self.gate_stage in ('','order') and rx(r'(?:the order totals \\d{1,9}(?:\\.\\d{1,2})? ([a-z]{3})\\. )?(?:may i place|do you approve) this order(?: now)?[?]',text,re.I)",
+   "+    if asked and asked[1]and(asked[1].upper()!=self.money or not self.quote_matches(text,True)):asked=None",
+   "@@ -12213,0 +12215 @@",
+   "+    self.hw_pages=self.hw_holds=self.hw_peeking=0",
+   "@@ -12214,0 +12217,2 @@",
+   "+    self.hr_swaps=self.hr_told_turns=0",
+   "+    self.hr_out=set()",
+   "@@ -13043 +13047 @@",
+   "-      self.hw_pages=getattr(self,'hw_pages',0)+1",
+   "+      self.hw_pages+=1",
+   "@@ -13057 +13061 @@",
+   "-    if not after or getattr(self,'hw_peeking',0):",
+   "+    if not after or self.hw_peeking:",
+   "@@ -13069 +13073 @@",
+   "-    self.hw_peeking=getattr(self,'hw_peeking',0)+1",
+   "+    self.hw_peeking+=1",
+   "@@ -13087 +13091 @@",
+   "-    before,holds=shop.next,getattr(self,'hw_holds',0)",
+   "+    before,holds=shop.next,self.hw_holds",
+   "@@ -13089 +13093 @@",
+   "-    if getattr(self,'hw_holds',0)>holds and before not in('',None) and shop.next is None:",
+   "+    if self.hw_holds>holds and before not in('',None) and shop.next is None:",
+   "@@ -13103 +13107 @@",
+   "-    self.hw_holds=getattr(self,'hw_holds',0)+1",
+   "+    self.hw_holds+=1",
+   "@@ -13106 +13110 @@",
+   "-      self.trace.append({'kind':'hw_ledger','pages':getattr(self,'hw_pages',0),'cap':self.hw_page_cap(),'left':self.left()})",
+   "+      self.trace.append({'kind':'hw_ledger','pages':self.hw_pages,'cap':self.hw_page_cap(),'left':self.left()})",
+   "@@ -13160 +13164 @@",
+   "-    if not reserve and getattr(self,'hw_pages',0)<self.hw_page_cap():",
+   "+    if not reserve and self.hw_pages<self.hw_page_cap():",
+   "@@ -13172 +13176 @@",
+   "-      room=min(room,self.hw_page_cap()-getattr(self,'hw_pages',0))",
+   "+      room=min(room,self.hw_page_cap()-self.hw_pages)",
+   "@@ -14207 +14211 @@",
+   "-    text=str(getattr(self,'request','') or '')",
+   "+    text=str(self.request or '')",
+   "@@ -14665,2 +14669,2 @@",
+   "-    out=getattr(self,'hr_out',set())",
+   "-    if getattr(self,'hr_swaps',0)>=2 or ident in out or other in out:",
+   "+    out=self.hr_out",
+   "+    if self.hr_swaps>=2 or ident in out or other in out:",
+   "@@ -14702,2 +14706,2 @@",
+   "-    self.hr_swaps=getattr(self,'hr_swaps',0)+1",
+   "-    self.hr_out=getattr(self,'hr_out',set())|{ident}",
+   "+    self.hr_swaps+=1",
+   "+    self.hr_out=self.hr_out|{ident}",
+   "@@ -14986 +14990 @@",
+   "-    if (self.by_measure or getattr(self,'store_mode',None)=='single' or self.finished",
+   "+    if (self.by_measure or self.store_mode=='single' or self.finished",
+   "@@ -15500 +15504 @@",
+   "-      and need not in(getattr(self,'ref_values',None) or{}))",
+   "+      and need not in(self.ref_values or{}))",
+   "@@ -15930 +15934 @@",
+   "-    if getattr(self,'hr_told_turns',0)>=3:",
+   "+    if self.hr_told_turns>=3:",
+   "@@ -15942 +15946 @@",
+   "-    self.hr_told_turns=getattr(self,'hr_told_turns',0)+1",
+   "+    self.hr_told_turns+=1"
+  ],
+  "functions": [
+   "CartGate.charge_conflict",
+   "CartGate.message_evidence",
+   "HeFair.he_fair_points",
+   "HrBriefWords.hr_brief_words",
+   "HrKeepTold.hr_keep_told",
+   "HrUpgrade.hr_do_swap",
+   "HrUpgrade.hr_swap_ok",
+   "HwLedger.act",
+   "HwLedger.hw_note_block",
+   "HwLedger.hw_page_block",
+   "HwLedger.hw_page_room",
+   "HwLedger.next_page",
+   "HwLedger.pages_seen",
+   "HwLedger.shop_page",
+   "HxTwin.hx_twin_search",
+   "Loom._state",
+   "Request.read_request"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 919,
+    "same": 1442
+   },
+   "sites": {
+    "added": 64,
+    "moved": 42373,
+    "removed": 81,
+    "same": 68550
+   },
+   "symbols": {
+    "added": 19,
+    "moved": 12523,
+    "removed": 13,
+    "same": 19571
+   }
+  },
+  "names": 1442,
+  "sha": "dcfc7a3738783ffc370d50ae2e5e60ae8c2561993b43e29c9252090ceaccd374",
+  "size": {
+   "scopes": 2361,
+   "sites": 110987,
+   "symbols": 32113
+  }
+ },
+ "ABCDGK": {
+  "bytes": 899993,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually |on second thought,? )?cancel (?:it|(?:the|this) (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?(?:[.!] i mean it)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying|i want to put this purchase on hold)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "@@ -9885 +9885 @@",
+   "-    cv,pay,name=getattr(self,'cart_view',None),self.money,self.items[0].name.lower()",
+   "+    cv,pay,name=self.cart_view,self.money,self.items[0].name.lower()",
+   "@@ -9933 +9933,2 @@",
+   "-    asked=fresh and self.gate_stage in ('','order') and rx('(?:may i place|do you approve) this order(?: now)?[?]',text,re.I)",
+   "+    asked=fresh and self.gate_stage in ('','order') and rx(r'(?:the order totals \\d{1,9}(?:\\.\\d{1,2})? ([a-z]{3})\\. )?(?:may i place|do you approve) this order(?: now)?[?]',text,re.I)",
+   "+    if asked and asked[1]and(asked[1].upper()!=self.money or not self.quote_matches(text,True)):asked=None",
+   "@@ -12213,0 +12215 @@",
+   "+    self.hw_pages=self.hw_holds=self.hw_peeking=0",
+   "@@ -12214,0 +12217,2 @@",
+   "+    self.hr_swaps=self.hr_told_turns=0",
+   "+    self.hr_out=set()",
+   "@@ -13043 +13047 @@",
+   "-      self.hw_pages=getattr(self,'hw_pages',0)+1",
+   "+      self.hw_pages+=1",
+   "@@ -13057 +13061 @@",
+   "-    if not after or getattr(self,'hw_peeking',0):",
+   "+    if not after or self.hw_peeking:",
+   "@@ -13069 +13073 @@",
+   "-    self.hw_peeking=getattr(self,'hw_peeking',0)+1",
+   "+    self.hw_peeking+=1",
+   "@@ -13087 +13091 @@",
+   "-    before,holds=shop.next,getattr(self,'hw_holds',0)",
+   "+    before,holds=shop.next,self.hw_holds",
+   "@@ -13089 +13093 @@",
+   "-    if getattr(self,'hw_holds',0)>holds and before not in('',None) and shop.next is None:",
+   "+    if self.hw_holds>holds and before not in('',None) and shop.next is None:",
+   "@@ -13103 +13107 @@",
+   "-    self.hw_holds=getattr(self,'hw_holds',0)+1",
+   "+    self.hw_holds+=1",
+   "@@ -13106 +13110 @@",
+   "-      self.trace.append({'kind':'hw_ledger','pages':getattr(self,'hw_pages',0),'cap':self.hw_page_cap(),'left':self.left()})",
+   "+      self.trace.append({'kind':'hw_ledger','pages':self.hw_pages,'cap':self.hw_page_cap(),'left':self.left()})",
+   "@@ -13160 +13164 @@",
+   "-    if not reserve and getattr(self,'hw_pages',0)<self.hw_page_cap():",
+   "+    if not reserve and self.hw_pages<self.hw_page_cap():",
+   "@@ -13172 +13176 @@",
+   "-      room=min(room,self.hw_page_cap()-getattr(self,'hw_pages',0))",
+   "+      room=min(room,self.hw_page_cap()-self.hw_pages)",
+   "@@ -14207 +14211 @@",
+   "-    text=str(getattr(self,'request','') or '')",
+   "+    text=str(self.request or '')",
+   "@@ -14665,2 +14669,2 @@",
+   "-    out=getattr(self,'hr_out',set())",
+   "-    if getattr(self,'hr_swaps',0)>=2 or ident in out or other in out:",
+   "+    out=self.hr_out",
+   "+    if self.hr_swaps>=2 or ident in out or other in out:",
+   "@@ -14702,2 +14706,2 @@",
+   "-    self.hr_swaps=getattr(self,'hr_swaps',0)+1",
+   "-    self.hr_out=getattr(self,'hr_out',set())|{ident}",
+   "+    self.hr_swaps+=1",
+   "+    self.hr_out=self.hr_out|{ident}",
+   "@@ -14986 +14990 @@",
+   "-    if (self.by_measure or getattr(self,'store_mode',None)=='single' or self.finished",
+   "+    if (self.by_measure or self.store_mode=='single' or self.finished",
+   "@@ -15500 +15504 @@",
+   "-      and need not in(getattr(self,'ref_values',None) or{}))",
+   "+      and need not in(self.ref_values or{}))",
+   "@@ -15930 +15934 @@",
+   "-    if getattr(self,'hr_told_turns',0)>=3:",
+   "+    if self.hr_told_turns>=3:",
+   "@@ -15942 +15946 @@",
+   "-    self.hr_told_turns=getattr(self,'hr_told_turns',0)+1",
+   "+    self.hr_told_turns+=1"
+  ],
+  "functions": [
+   "CartGate.charge_conflict",
+   "CartGate.message_evidence",
+   "HeFair.he_fair_points",
+   "HrBriefWords.hr_brief_words",
+   "HrKeepTold.hr_keep_told",
+   "HrUpgrade.hr_do_swap",
+   "HrUpgrade.hr_swap_ok",
+   "HwLedger.act",
+   "HwLedger.hw_note_block",
+   "HwLedger.hw_page_block",
+   "HwLedger.hw_page_room",
+   "HwLedger.next_page",
+   "HwLedger.pages_seen",
+   "HwLedger.shop_page",
+   "HxTwin.hx_twin_search",
+   "Loom._state",
+   "Request.read_request"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 919,
+    "same": 1442
+   },
+   "sites": {
+    "added": 65,
+    "moved": 42373,
+    "removed": 82,
+    "same": 68549
+   },
+   "symbols": {
+    "added": 19,
+    "moved": 12523,
+    "removed": 13,
+    "same": 19571
+   }
+  },
+  "names": 1442,
+  "sha": "c543ade2a16d6d47249aedb45ce25efbe4bc102444cd63c5522e2c7693d64cad",
+  "size": {
+   "scopes": 2361,
+   "sites": 110987,
+   "symbols": 32113
+  }
+ },
+ "ABCDK": {
+  "bytes": 899828,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually |on second thought,? )?cancel (?:it|(?:the|this) (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?(?:[.!] i mean it)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying|i want to put this purchase on hold)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "@@ -9885 +9885 @@",
+   "-    cv,pay,name=getattr(self,'cart_view',None),self.money,self.items[0].name.lower()",
+   "+    cv,pay,name=self.cart_view,self.money,self.items[0].name.lower()",
+   "@@ -12213,0 +12214 @@",
+   "+    self.hw_pages=self.hw_holds=self.hw_peeking=0",
+   "@@ -12214,0 +12216,2 @@",
+   "+    self.hr_swaps=self.hr_told_turns=0",
+   "+    self.hr_out=set()",
+   "@@ -13043 +13046 @@",
+   "-      self.hw_pages=getattr(self,'hw_pages',0)+1",
+   "+      self.hw_pages+=1",
+   "@@ -13057 +13060 @@",
+   "-    if not after or getattr(self,'hw_peeking',0):",
+   "+    if not after or self.hw_peeking:",
+   "@@ -13069 +13072 @@",
+   "-    self.hw_peeking=getattr(self,'hw_peeking',0)+1",
+   "+    self.hw_peeking+=1",
+   "@@ -13087 +13090 @@",
+   "-    before,holds=shop.next,getattr(self,'hw_holds',0)",
+   "+    before,holds=shop.next,self.hw_holds",
+   "@@ -13089 +13092 @@",
+   "-    if getattr(self,'hw_holds',0)>holds and before not in('',None) and shop.next is None:",
+   "+    if self.hw_holds>holds and before not in('',None) and shop.next is None:",
+   "@@ -13103 +13106 @@",
+   "-    self.hw_holds=getattr(self,'hw_holds',0)+1",
+   "+    self.hw_holds+=1",
+   "@@ -13106 +13109 @@",
+   "-      self.trace.append({'kind':'hw_ledger','pages':getattr(self,'hw_pages',0),'cap':self.hw_page_cap(),'left':self.left()})",
+   "+      self.trace.append({'kind':'hw_ledger','pages':self.hw_pages,'cap':self.hw_page_cap(),'left':self.left()})",
+   "@@ -13160 +13163 @@",
+   "-    if not reserve and getattr(self,'hw_pages',0)<self.hw_page_cap():",
+   "+    if not reserve and self.hw_pages<self.hw_page_cap():",
+   "@@ -13172 +13175 @@",
+   "-      room=min(room,self.hw_page_cap()-getattr(self,'hw_pages',0))",
+   "+      room=min(room,self.hw_page_cap()-self.hw_pages)",
+   "@@ -14207 +14210 @@",
+   "-    text=str(getattr(self,'request','') or '')",
+   "+    text=str(self.request or '')",
+   "@@ -14665,2 +14668,2 @@",
+   "-    out=getattr(self,'hr_out',set())",
+   "-    if getattr(self,'hr_swaps',0)>=2 or ident in out or other in out:",
+   "+    out=self.hr_out",
+   "+    if self.hr_swaps>=2 or ident in out or other in out:",
+   "@@ -14702,2 +14705,2 @@",
+   "-    self.hr_swaps=getattr(self,'hr_swaps',0)+1",
+   "-    self.hr_out=getattr(self,'hr_out',set())|{ident}",
+   "+    self.hr_swaps+=1",
+   "+    self.hr_out=self.hr_out|{ident}",
+   "@@ -14986 +14989 @@",
+   "-    if (self.by_measure or getattr(self,'store_mode',None)=='single' or self.finished",
+   "+    if (self.by_measure or self.store_mode=='single' or self.finished",
+   "@@ -15500 +15503 @@",
+   "-      and need not in(getattr(self,'ref_values',None) or{}))",
+   "+      and need not in(self.ref_values or{}))",
+   "@@ -15930 +15933 @@",
+   "-    if getattr(self,'hr_told_turns',0)>=3:",
+   "+    if self.hr_told_turns>=3:",
+   "@@ -15942 +15945 @@",
+   "-    self.hr_told_turns=getattr(self,'hr_told_turns',0)+1",
+   "+    self.hr_told_turns+=1"
+  ],
+  "functions": [
+   "CartGate.charge_conflict",
+   "HeFair.he_fair_points",
+   "HrBriefWords.hr_brief_words",
+   "HrKeepTold.hr_keep_told",
+   "HrUpgrade.hr_do_swap",
+   "HrUpgrade.hr_swap_ok",
+   "HwLedger.act",
+   "HwLedger.hw_note_block",
+   "HwLedger.hw_page_block",
+   "HwLedger.hw_page_room",
+   "HwLedger.next_page",
+   "HwLedger.pages_seen",
+   "HwLedger.shop_page",
+   "HxTwin.hx_twin_search",
+   "Loom._state",
+   "Request.read_request"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 581,
+    "same": 1780
+   },
+   "sites": {
+    "added": 49,
+    "moved": 26519,
+    "removed": 81,
+    "same": 84404
+   },
+   "symbols": {
+    "added": 18,
+    "moved": 8048,
+    "removed": 13,
+    "same": 24046
+   }
+  },
+  "names": 1442,
+  "sha": "8c0bc1254066bfa5710bc4a5df523f46a72c5896cc57198b7f968a8f681f91e7",
+  "size": {
+   "scopes": 2361,
+   "sites": 110972,
+   "symbols": 32112
+  }
+ },
+ "ABCDKY": {
+  "bytes": 899872,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually |on second thought,? )?cancel (?:it|(?:the|this) (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?(?:[.!] i mean it)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying|i want to put this purchase on hold|put this order on hold|hold off on ordering)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "@@ -9885 +9885 @@",
+   "-    cv,pay,name=getattr(self,'cart_view',None),self.money,self.items[0].name.lower()",
+   "+    cv,pay,name=self.cart_view,self.money,self.items[0].name.lower()",
+   "@@ -12213,0 +12214 @@",
+   "+    self.hw_pages=self.hw_holds=self.hw_peeking=0",
+   "@@ -12214,0 +12216,2 @@",
+   "+    self.hr_swaps=self.hr_told_turns=0",
+   "+    self.hr_out=set()",
+   "@@ -13043 +13046 @@",
+   "-      self.hw_pages=getattr(self,'hw_pages',0)+1",
+   "+      self.hw_pages+=1",
+   "@@ -13057 +13060 @@",
+   "-    if not after or getattr(self,'hw_peeking',0):",
+   "+    if not after or self.hw_peeking:",
+   "@@ -13069 +13072 @@",
+   "-    self.hw_peeking=getattr(self,'hw_peeking',0)+1",
+   "+    self.hw_peeking+=1",
+   "@@ -13087 +13090 @@",
+   "-    before,holds=shop.next,getattr(self,'hw_holds',0)",
+   "+    before,holds=shop.next,self.hw_holds",
+   "@@ -13089 +13092 @@",
+   "-    if getattr(self,'hw_holds',0)>holds and before not in('',None) and shop.next is None:",
+   "+    if self.hw_holds>holds and before not in('',None) and shop.next is None:",
+   "@@ -13103 +13106 @@",
+   "-    self.hw_holds=getattr(self,'hw_holds',0)+1",
+   "+    self.hw_holds+=1",
+   "@@ -13106 +13109 @@",
+   "-      self.trace.append({'kind':'hw_ledger','pages':getattr(self,'hw_pages',0),'cap':self.hw_page_cap(),'left':self.left()})",
+   "+      self.trace.append({'kind':'hw_ledger','pages':self.hw_pages,'cap':self.hw_page_cap(),'left':self.left()})",
+   "@@ -13160 +13163 @@",
+   "-    if not reserve and getattr(self,'hw_pages',0)<self.hw_page_cap():",
+   "+    if not reserve and self.hw_pages<self.hw_page_cap():",
+   "@@ -13172 +13175 @@",
+   "-      room=min(room,self.hw_page_cap()-getattr(self,'hw_pages',0))",
+   "+      room=min(room,self.hw_page_cap()-self.hw_pages)",
+   "@@ -14207 +14210 @@",
+   "-    text=str(getattr(self,'request','') or '')",
+   "+    text=str(self.request or '')",
+   "@@ -14665,2 +14668,2 @@",
+   "-    out=getattr(self,'hr_out',set())",
+   "-    if getattr(self,'hr_swaps',0)>=2 or ident in out or other in out:",
+   "+    out=self.hr_out",
+   "+    if self.hr_swaps>=2 or ident in out or other in out:",
+   "@@ -14702,2 +14705,2 @@",
+   "-    self.hr_swaps=getattr(self,'hr_swaps',0)+1",
+   "-    self.hr_out=getattr(self,'hr_out',set())|{ident}",
+   "+    self.hr_swaps+=1",
+   "+    self.hr_out=self.hr_out|{ident}",
+   "@@ -14986 +14989 @@",
+   "-    if (self.by_measure or getattr(self,'store_mode',None)=='single' or self.finished",
+   "+    if (self.by_measure or self.store_mode=='single' or self.finished",
+   "@@ -15500 +15503 @@",
+   "-      and need not in(getattr(self,'ref_values',None) or{}))",
+   "+      and need not in(self.ref_values or{}))",
+   "@@ -15930 +15933 @@",
+   "-    if getattr(self,'hr_told_turns',0)>=3:",
+   "+    if self.hr_told_turns>=3:",
+   "@@ -15942 +15945 @@",
+   "-    self.hr_told_turns=getattr(self,'hr_told_turns',0)+1",
+   "+    self.hr_told_turns+=1"
+  ],
+  "functions": [
+   "CartGate.charge_conflict",
+   "HeFair.he_fair_points",
+   "HrBriefWords.hr_brief_words",
+   "HrKeepTold.hr_keep_told",
+   "HrUpgrade.hr_do_swap",
+   "HrUpgrade.hr_swap_ok",
+   "HwLedger.act",
+   "HwLedger.hw_note_block",
+   "HwLedger.hw_page_block",
+   "HwLedger.hw_page_room",
+   "HwLedger.next_page",
+   "HwLedger.pages_seen",
+   "HwLedger.shop_page",
+   "HxTwin.hx_twin_search",
+   "Loom._state",
+   "Request.read_request"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 581,
+    "same": 1780
+   },
+   "sites": {
+    "added": 49,
+    "moved": 26519,
+    "removed": 81,
+    "same": 84404
+   },
+   "symbols": {
+    "added": 18,
+    "moved": 8048,
+    "removed": 13,
+    "same": 24046
+   }
+  },
+  "names": 1442,
+  "sha": "789e0ab9266c13e922dfc69b8e175204215cd5dfc9f1576365f31df08453915d",
+  "size": {
+   "scopes": 2361,
+   "sites": 110972,
+   "symbols": 32112
+  }
+ },
+ "B": {
+  "bytes": 899913,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -12214,0 +12215,2 @@",
+   "+    self.hr_swaps=self.hr_told_turns=0",
+   "+    self.hr_out=set()",
+   "@@ -14665,2 +14667,2 @@",
+   "-    out=getattr(self,'hr_out',set())",
+   "-    if getattr(self,'hr_swaps',0)>=2 or ident in out or other in out:",
+   "+    out=self.hr_out",
+   "+    if self.hr_swaps>=2 or ident in out or other in out:",
+   "@@ -14702,2 +14704,2 @@",
+   "-    self.hr_swaps=getattr(self,'hr_swaps',0)+1",
+   "-    self.hr_out=getattr(self,'hr_out',set())|{ident}",
+   "+    self.hr_swaps+=1",
+   "+    self.hr_out=self.hr_out|{ident}",
+   "@@ -15930 +15932 @@",
+   "-    if getattr(self,'hr_told_turns',0)>=3:",
+   "+    if self.hr_told_turns>=3:",
+   "@@ -15942 +15944 @@",
+   "-    self.hr_told_turns=getattr(self,'hr_told_turns',0)+1",
+   "+    self.hr_told_turns+=1"
+  ],
+  "functions": [
+   "HrKeepTold.hr_keep_told",
+   "HrUpgrade.hr_do_swap",
+   "HrUpgrade.hr_swap_ok",
+   "Loom._state"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 580,
+    "same": 1781
+   },
+   "sites": {
+    "added": 19,
+    "moved": 26528,
+    "removed": 28,
+    "same": 84448
+   },
+   "symbols": {
+    "added": 6,
+    "moved": 8055,
+    "removed": 4,
+    "same": 24048
+   }
+  },
+  "names": 1442,
+  "sha": "55662007e9e6b7f93a1cbbd44c25eb17d88ae56e07eeb45d94973aba3af4d002",
+  "size": {
+   "scopes": 2361,
+   "sites": 110995,
+   "symbols": 32109
+  }
+ },
+ "C": {
+  "bytes": 899907,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -9885 +9885 @@",
+   "-    cv,pay,name=getattr(self,'cart_view',None),self.money,self.items[0].name.lower()",
+   "+    cv,pay,name=self.cart_view,self.money,self.items[0].name.lower()",
+   "@@ -14207 +14207 @@",
+   "-    text=str(getattr(self,'request','') or '')",
+   "+    text=str(self.request or '')",
+   "@@ -14986 +14986 @@",
+   "-    if (self.by_measure or getattr(self,'store_mode',None)=='single' or self.finished",
+   "+    if (self.by_measure or self.store_mode=='single' or self.finished",
+   "@@ -15500 +15500 @@",
+   "-      and need not in(getattr(self,'ref_values',None) or{}))",
+   "+      and need not in(self.ref_values or{}))"
+  ],
+  "functions": [
+   "CartGate.charge_conflict",
+   "HeFair.he_fair_points",
+   "HrBriefWords.hr_brief_words",
+   "HxTwin.hx_twin_search"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 1,
+    "same": 2360
+   },
+   "sites": {
+    "added": 7,
+    "moved": 16,
+    "removed": 15,
+    "same": 110973
+   },
+   "symbols": {
+    "added": 4,
+    "moved": 1,
+    "removed": 3,
+    "same": 32103
+   }
+  },
+  "names": 1442,
+  "sha": "8c508fdc56f49ed2f39399602b1a8678631f2c76fd23df82f644bfea780df095",
+  "size": {
+   "scopes": 2361,
+   "sites": 110996,
+   "symbols": 32108
+  }
+ },
+ "D": {
+  "bytes": 900024,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?(?:[.!] i mean it)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying|i want to put this purchase on hold)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):"
+  ],
+  "functions": [
+   "Request.read_request"
+  ],
+  "mapping": {
+   "scopes": {
+    "same": 2361
+   },
+   "sites": {
+    "moved": 24,
+    "same": 110980
+   },
+   "symbols": {
+    "same": 32107
+   }
+  },
+  "names": 1442,
+  "sha": "12974d42a74656fd521ae06af8b6369ea4088223b6e7cba55a7a694637ab76c3",
+  "size": {
+   "scopes": 2361,
+   "sites": 111004,
+   "symbols": 32107
+  }
+ },
+ "G": {
+  "bytes": 900134,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -9933 +9933,2 @@",
+   "-    asked=fresh and self.gate_stage in ('','order') and rx('(?:may i place|do you approve) this order(?: now)?[?]',text,re.I)",
+   "+    asked=fresh and self.gate_stage in ('','order') and rx(r'(?:the order totals \\d{1,9}(?:\\.\\d{1,2})? ([a-z]{3})\\. )?(?:may i place|do you approve) this order(?: now)?[?]',text,re.I)",
+   "+    if asked and asked[1]and(asked[1].upper()!=self.money or not self.quote_matches(text,True)):asked=None"
+  ],
+  "functions": [
+   "CartGate.message_evidence"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 918,
+    "same": 1443
+   },
+   "sites": {
+    "added": 16,
+    "moved": 42414,
+    "removed": 1,
+    "same": 68589
+   },
+   "symbols": {
+    "added": 1,
+    "moved": 12535,
+    "same": 19572
+   }
+  },
+  "names": 1442,
+  "sha": "b6e8a96989a857081205104f4f4451f9e9c4f3d4283804b74269a550278176b6",
+  "size": {
+   "scopes": 2361,
+   "sites": 111019,
+   "symbols": 32108
+  }
+ },
+ "J": {
+  "bytes": 900061,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -3100,0 +3101,2 @@",
+   "+    self.word_cache=self.unit_cache=(-1,None)",
+   "+    self.he_words_memo=self.he_band_memo=None"
+  ],
+  "functions": [
+   "CatalogRows.absorb"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 1963,
+    "same": 398
+   },
+   "sites": {
+    "added": 12,
+    "moved": 91616,
+    "same": 19388
+   },
+   "symbols": {
+    "added": 4,
+    "moved": 27172,
+    "same": 4935
+   }
+  },
+  "names": 1442,
+  "sha": "7fbbcbfef0d91a0e17a7e51a629e845fd45cda2960e1294eaf5d14cdd560a30f",
+  "size": {
+   "scopes": 2361,
+   "sites": 111016,
+   "symbols": 32111
+  }
+ },
+ "K": {
+  "bytes": 899999,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually |on second thought,? )?cancel (?:it|(?:the|this) (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):"
+  ],
+  "functions": [
+   "Request.read_request"
+  ],
+  "mapping": {
+   "scopes": {
+    "same": 2361
+   },
+   "sites": {
+    "added": 1,
+    "moved": 24,
+    "removed": 1,
+    "same": 110979
+   },
+   "symbols": {
+    "same": 32107
+   }
+  },
+  "names": 1442,
+  "sha": "7523877cda2485c27e1926d779c84cbbccb0390961f4ffa5b19a9c15e34c07c9",
+  "size": {
+   "scopes": 2361,
+   "sites": 111004,
+   "symbols": 32107
+  }
+ },
+ "R": {
+  "bytes": 900058,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -1996,0 +1997 @@",
+   "+        if self.consent!=self.order_key():self.cart_only=getattr(self,'cart_only',False)"
+  ],
+  "functions": [
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 2077,
+    "same": 284
+   },
+   "sites": {
+    "added": 12,
+    "moved": 100316,
+    "same": 10688
+   },
+   "symbols": {
+    "moved": 28885,
+    "same": 3222
+   }
+  },
+  "names": 1442,
+  "sha": "0bc9549581d13c47bf0bb9d14e1c7ebba6af4d6ab11693b1cc7b9e2a4cb1e79e",
+  "size": {
+   "scopes": 2361,
+   "sites": 111016,
+   "symbols": 32107
+  }
+ }
+}

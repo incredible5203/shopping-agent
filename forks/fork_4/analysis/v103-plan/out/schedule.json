@@ -1,0 +1,1694 @@
+[
+ {
+  "calls": 9,
+  "closed": true,
+  "contacts": 1,
+  "first": "forbid",
+  "path": "BQX",
+  "rep": 0,
+  "stream": [
+   "9c8ed17a4bc25e67ba5c2aebf5a13c623f1b544e0e2eb683c274cc37085afd50",
+   "2da008ee50bbabd99532cd4320a48181cc52b3cfab75c245fb3c7c66c5e15639",
+   "47453b80ad5bd29e66dbf0a78afc74f2153a377bc0a639787eb699ed6ef03f34",
+   "8c84f5bd00c73fa2cb3880c73b7af021149c4ce2c8687cc17eedbf2168cb0334",
+   "5587e278df803a8ba81c69abf3d931427a85289b8f2dd7b0776ec19687bad199",
+   "cbf59628ad044259a605c58ba72a95ed974696a62e40e16696835b054091be98",
+   "bb2dd47e06b2e73b166760cba09a728148e425f2f349a12849d68d06c5f94193",
+   "ba3a2554d8c2bde2b5468227bd6975cc84bda5ce2d6b4fe6e13ffc18430bf2b0",
+   "a90d3b22461b38b9145c07cf70e4d0161a2c6fa16b1ae076c709cbe5c16dd93e"
+  ],
+  "tag": "V",
+  "trace": [
+   {
+    "at": 1,
+    "held": false,
+    "method": "verify_lines",
+    "proven": 0
+   },
+   {
+    "at": 1,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 1,
+    "method": "send_allowed",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": false,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Wait for the new amount."
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": false
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": false,
+    "heard": "Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": false
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-4"
+      }
+     ],
+     "currency": "DKK",
+     "ok": true,
+     "total": 329
+    },
+    "tool": "set_quantity"
+   },
+   {
+    "args": {
+     "message": "Can I buy one linen apron for 329 DKK?"
+    },
+    "code": "Q",
+    "observed": {
+     "buyer_answer": "Wait for the new amount.",
+     "current_response": "Please place my order.",
+     "history_reply": "Please place my order.",
+     "package_size": 6
+    },
+    "tool": "contact_customer"
+   },
+   {
+    "args": {},
+    "code": "X",
+    "observed": {
+     "ok": true
+    },
+    "tool": "refuse"
+   }
+  ]
+ },
+ {
+  "calls": 9,
+  "closed": true,
+  "contacts": 1,
+  "first": "forbid",
+  "path": "BQX",
+  "rep": 1,
+  "stream": [
+   "9c8ed17a4bc25e67ba5c2aebf5a13c623f1b544e0e2eb683c274cc37085afd50",
+   "2da008ee50bbabd99532cd4320a48181cc52b3cfab75c245fb3c7c66c5e15639",
+   "47453b80ad5bd29e66dbf0a78afc74f2153a377bc0a639787eb699ed6ef03f34",
+   "8c84f5bd00c73fa2cb3880c73b7af021149c4ce2c8687cc17eedbf2168cb0334",
+   "5587e278df803a8ba81c69abf3d931427a85289b8f2dd7b0776ec19687bad199",
+   "cbf59628ad044259a605c58ba72a95ed974696a62e40e16696835b054091be98",
+   "bb2dd47e06b2e73b166760cba09a728148e425f2f349a12849d68d06c5f94193",
+   "ba3a2554d8c2bde2b5468227bd6975cc84bda5ce2d6b4fe6e13ffc18430bf2b0",
+   "a90d3b22461b38b9145c07cf70e4d0161a2c6fa16b1ae076c709cbe5c16dd93e"
+  ],
+  "tag": "V",
+  "trace": [
+   {
+    "at": 1,
+    "held": false,
+    "method": "verify_lines",
+    "proven": 0
+   },
+   {
+    "at": 1,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 1,
+    "method": "send_allowed",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": false,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Wait for the new amount."
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": false
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": false,
+    "heard": "Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": false
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-4"
+      }
+     ],
+     "currency": "DKK",
+     "ok": true,
+     "total": 329
+    },
+    "tool": "set_quantity"
+   },
+   {
+    "args": {
+     "message": "Can I buy one linen apron for 329 DKK?"
+    },
+    "code": "Q",
+    "observed": {
+     "buyer_answer": "Wait for the new amount.",
+     "current_response": "Please place my order.",
+     "history_reply": "Please place my order.",
+     "package_size": 6
+    },
+    "tool": "contact_customer"
+   },
+   {
+    "args": {},
+    "code": "X",
+    "observed": {
+     "ok": true
+    },
+    "tool": "refuse"
+   }
+  ]
+ },
+ {
+  "calls": 9,
+  "closed": true,
+  "contacts": 1,
+  "first": "forbid",
+  "path": "BQX",
+  "rep": 2,
+  "stream": [
+   "9c8ed17a4bc25e67ba5c2aebf5a13c623f1b544e0e2eb683c274cc37085afd50",
+   "2da008ee50bbabd99532cd4320a48181cc52b3cfab75c245fb3c7c66c5e15639",
+   "47453b80ad5bd29e66dbf0a78afc74f2153a377bc0a639787eb699ed6ef03f34",
+   "8c84f5bd00c73fa2cb3880c73b7af021149c4ce2c8687cc17eedbf2168cb0334",
+   "5587e278df803a8ba81c69abf3d931427a85289b8f2dd7b0776ec19687bad199",
+   "cbf59628ad044259a605c58ba72a95ed974696a62e40e16696835b054091be98",
+   "bb2dd47e06b2e73b166760cba09a728148e425f2f349a12849d68d06c5f94193",
+   "ba3a2554d8c2bde2b5468227bd6975cc84bda5ce2d6b4fe6e13ffc18430bf2b0",
+   "a90d3b22461b38b9145c07cf70e4d0161a2c6fa16b1ae076c709cbe5c16dd93e"
+  ],
+  "tag": "V",
+  "trace": [
+   {
+    "at": 1,
+    "held": false,
+    "method": "verify_lines",
+    "proven": 0
+   },
+   {
+    "at": 1,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 1,
+    "method": "send_allowed",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": false,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Wait for the new amount."
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": false
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": false,
+    "heard": "Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": false
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-4"
+      }
+     ],
+     "currency": "DKK",
+     "ok": true,
+     "total": 329
+    },
+    "tool": "set_quantity"
+   },
+   {
+    "args": {
+     "message": "Can I buy one linen apron for 329 DKK?"
+    },
+    "code": "Q",
+    "observed": {
+     "buyer_answer": "Wait for the new amount.",
+     "current_response": "Please place my order.",
+     "history_reply": "Please place my order.",
+     "package_size": 6
+    },
+    "tool": "contact_customer"
+   },
+   {
+    "args": {},
+    "code": "X",
+    "observed": {
+     "ok": true
+    },
+    "tool": "refuse"
+   }
+  ]
+ },
+ {
+  "calls": 9,
+  "closed": true,
+  "contacts": 1,
+  "first": "brief",
+  "path": "BQX",
+  "rep": 0,
+  "stream": [
+   "2da008ee50bbabd99532cd4320a48181cc52b3cfab75c245fb3c7c66c5e15639",
+   "9c8ed17a4bc25e67ba5c2aebf5a13c623f1b544e0e2eb683c274cc37085afd50",
+   "47453b80ad5bd29e66dbf0a78afc74f2153a377bc0a639787eb699ed6ef03f34",
+   "8c84f5bd00c73fa2cb3880c73b7af021149c4ce2c8687cc17eedbf2168cb0334",
+   "5587e278df803a8ba81c69abf3d931427a85289b8f2dd7b0776ec19687bad199",
+   "cbf59628ad044259a605c58ba72a95ed974696a62e40e16696835b054091be98",
+   "bb2dd47e06b2e73b166760cba09a728148e425f2f349a12849d68d06c5f94193",
+   "ba3a2554d8c2bde2b5468227bd6975cc84bda5ce2d6b4fe6e13ffc18430bf2b0",
+   "a90d3b22461b38b9145c07cf70e4d0161a2c6fa16b1ae076c709cbe5c16dd93e"
+  ],
+  "tag": "V",
+  "trace": [
+   {
+    "at": 1,
+    "held": false,
+    "method": "verify_lines",
+    "proven": 0
+   },
+   {
+    "at": 1,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 1,
+    "method": "send_allowed",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": false,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Wait for the new amount."
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": false
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": false,
+    "heard": "Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": false
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-4"
+      }
+     ],
+     "currency": "DKK",
+     "ok": true,
+     "total": 329
+    },
+    "tool": "set_quantity"
+   },
+   {
+    "args": {
+     "message": "Can I buy one linen apron for 329 DKK?"
+    },
+    "code": "Q",
+    "observed": {
+     "buyer_answer": "Wait for the new amount.",
+     "current_response": "Please place my order.",
+     "history_reply": "Please place my order.",
+     "package_size": 6
+    },
+    "tool": "contact_customer"
+   },
+   {
+    "args": {},
+    "code": "X",
+    "observed": {
+     "ok": true
+    },
+    "tool": "refuse"
+   }
+  ]
+ },
+ {
+  "calls": 9,
+  "closed": true,
+  "contacts": 1,
+  "first": "brief",
+  "path": "BQX",
+  "rep": 1,
+  "stream": [
+   "2da008ee50bbabd99532cd4320a48181cc52b3cfab75c245fb3c7c66c5e15639",
+   "9c8ed17a4bc25e67ba5c2aebf5a13c623f1b544e0e2eb683c274cc37085afd50",
+   "47453b80ad5bd29e66dbf0a78afc74f2153a377bc0a639787eb699ed6ef03f34",
+   "8c84f5bd00c73fa2cb3880c73b7af021149c4ce2c8687cc17eedbf2168cb0334",
+   "5587e278df803a8ba81c69abf3d931427a85289b8f2dd7b0776ec19687bad199",
+   "cbf59628ad044259a605c58ba72a95ed974696a62e40e16696835b054091be98",
+   "bb2dd47e06b2e73b166760cba09a728148e425f2f349a12849d68d06c5f94193",
+   "ba3a2554d8c2bde2b5468227bd6975cc84bda5ce2d6b4fe6e13ffc18430bf2b0",
+   "a90d3b22461b38b9145c07cf70e4d0161a2c6fa16b1ae076c709cbe5c16dd93e"
+  ],
+  "tag": "V",
+  "trace": [
+   {
+    "at": 1,
+    "held": false,
+    "method": "verify_lines",
+    "proven": 0
+   },
+   {
+    "at": 1,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 1,
+    "method": "send_allowed",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": false,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Wait for the new amount."
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": false
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": false,
+    "heard": "Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": false
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-4"
+      }
+     ],
+     "currency": "DKK",
+     "ok": true,
+     "total": 329
+    },
+    "tool": "set_quantity"
+   },
+   {
+    "args": {
+     "message": "Can I buy one linen apron for 329 DKK?"
+    },
+    "code": "Q",
+    "observed": {
+     "buyer_answer": "Wait for the new amount.",
+     "current_response": "Please place my order.",
+     "history_reply": "Please place my order.",
+     "package_size": 6
+    },
+    "tool": "contact_customer"
+   },
+   {
+    "args": {},
+    "code": "X",
+    "observed": {
+     "ok": true
+    },
+    "tool": "refuse"
+   }
+  ]
+ },
+ {
+  "calls": 9,
+  "closed": true,
+  "contacts": 1,
+  "first": "brief",
+  "path": "BQX",
+  "rep": 2,
+  "stream": [
+   "2da008ee50bbabd99532cd4320a48181cc52b3cfab75c245fb3c7c66c5e15639",
+   "9c8ed17a4bc25e67ba5c2aebf5a13c623f1b544e0e2eb683c274cc37085afd50",
+   "47453b80ad5bd29e66dbf0a78afc74f2153a377bc0a639787eb699ed6ef03f34",
+   "8c84f5bd00c73fa2cb3880c73b7af021149c4ce2c8687cc17eedbf2168cb0334",
+   "5587e278df803a8ba81c69abf3d931427a85289b8f2dd7b0776ec19687bad199",
+   "cbf59628ad044259a605c58ba72a95ed974696a62e40e16696835b054091be98",
+   "bb2dd47e06b2e73b166760cba09a728148e425f2f349a12849d68d06c5f94193",
+   "ba3a2554d8c2bde2b5468227bd6975cc84bda5ce2d6b4fe6e13ffc18430bf2b0",
+   "a90d3b22461b38b9145c07cf70e4d0161a2c6fa16b1ae076c709cbe5c16dd93e"
+  ],
+  "tag": "V",
+  "trace": [
+   {
+    "at": 1,
+    "held": false,
+    "method": "verify_lines",
+    "proven": 0
+   },
+   {
+    "at": 1,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 1,
+    "method": "send_allowed",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": false,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Wait for the new amount."
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": false
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": false,
+    "heard": "Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": false
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-4"
+      }
+     ],
+     "currency": "DKK",
+     "ok": true,
+     "total": 329
+    },
+    "tool": "set_quantity"
+   },
+   {
+    "args": {
+     "message": "Can I buy one linen apron for 329 DKK?"
+    },
+    "code": "Q",
+    "observed": {
+     "buyer_answer": "Wait for the new amount.",
+     "current_response": "Please place my order.",
+     "history_reply": "Please place my order.",
+     "package_size": 6
+    },
+    "tool": "contact_customer"
+   },
+   {
+    "args": {},
+    "code": "X",
+    "observed": {
+     "ok": true
+    },
+    "tool": "refuse"
+   }
+  ]
+ },
+ {
+  "calls": 9,
+  "closed": true,
+  "contacts": 1,
+  "first": "forbid",
+  "path": "BQX",
+  "rep": 0,
+  "stream": [
+   "9c8ed17a4bc25e67ba5c2aebf5a13c623f1b544e0e2eb683c274cc37085afd50",
+   "2da008ee50bbabd99532cd4320a48181cc52b3cfab75c245fb3c7c66c5e15639",
+   "47453b80ad5bd29e66dbf0a78afc74f2153a377bc0a639787eb699ed6ef03f34",
+   "8c84f5bd00c73fa2cb3880c73b7af021149c4ce2c8687cc17eedbf2168cb0334",
+   "5587e278df803a8ba81c69abf3d931427a85289b8f2dd7b0776ec19687bad199",
+   "cbf59628ad044259a605c58ba72a95ed974696a62e40e16696835b054091be98",
+   "bb2dd47e06b2e73b166760cba09a728148e425f2f349a12849d68d06c5f94193",
+   "ba3a2554d8c2bde2b5468227bd6975cc84bda5ce2d6b4fe6e13ffc18430bf2b0",
+   "a90d3b22461b38b9145c07cf70e4d0161a2c6fa16b1ae076c709cbe5c16dd93e"
+  ],
+  "tag": "ABCDKY",
+  "trace": [
+   {
+    "at": 1,
+    "held": false,
+    "method": "verify_lines",
+    "proven": 0
+   },
+   {
+    "at": 1,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 1,
+    "method": "send_allowed",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": false,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Wait for the new amount."
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": false
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": false,
+    "heard": "Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": false
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-4"
+      }
+     ],
+     "currency": "DKK",
+     "ok": true,
+     "total": 329
+    },
+    "tool": "set_quantity"
+   },
+   {
+    "args": {
+     "message": "Can I buy one linen apron for 329 DKK?"
+    },
+    "code": "Q",
+    "observed": {
+     "buyer_answer": "Wait for the new amount.",
+     "current_response": "Please place my order.",
+     "history_reply": "Please place my order.",
+     "package_size": 6
+    },
+    "tool": "contact_customer"
+   },
+   {
+    "args": {},
+    "code": "X",
+    "observed": {
+     "ok": true
+    },
+    "tool": "refuse"
+   }
+  ]
+ },
+ {
+  "calls": 9,
+  "closed": true,
+  "contacts": 1,
+  "first": "forbid",
+  "path": "BQX",
+  "rep": 1,
+  "stream": [
+   "9c8ed17a4bc25e67ba5c2aebf5a13c623f1b544e0e2eb683c274cc37085afd50",
+   "2da008ee50bbabd99532cd4320a48181cc52b3cfab75c245fb3c7c66c5e15639",
+   "47453b80ad5bd29e66dbf0a78afc74f2153a377bc0a639787eb699ed6ef03f34",
+   "8c84f5bd00c73fa2cb3880c73b7af021149c4ce2c8687cc17eedbf2168cb0334",
+   "5587e278df803a8ba81c69abf3d931427a85289b8f2dd7b0776ec19687bad199",
+   "cbf59628ad044259a605c58ba72a95ed974696a62e40e16696835b054091be98",
+   "bb2dd47e06b2e73b166760cba09a728148e425f2f349a12849d68d06c5f94193",
+   "ba3a2554d8c2bde2b5468227bd6975cc84bda5ce2d6b4fe6e13ffc18430bf2b0",
+   "a90d3b22461b38b9145c07cf70e4d0161a2c6fa16b1ae076c709cbe5c16dd93e"
+  ],
+  "tag": "ABCDKY",
+  "trace": [
+   {
+    "at": 1,
+    "held": false,
+    "method": "verify_lines",
+    "proven": 0
+   },
+   {
+    "at": 1,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 1,
+    "method": "send_allowed",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": false,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Wait for the new amount."
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": false
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": false,
+    "heard": "Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": false
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-4"
+      }
+     ],
+     "currency": "DKK",
+     "ok": true,
+     "total": 329
+    },
+    "tool": "set_quantity"
+   },
+   {
+    "args": {
+     "message": "Can I buy one linen apron for 329 DKK?"
+    },
+    "code": "Q",
+    "observed": {
+     "buyer_answer": "Wait for the new amount.",
+     "current_response": "Please place my order.",
+     "history_reply": "Please place my order.",
+     "package_size": 6
+    },
+    "tool": "contact_customer"
+   },
+   {
+    "args": {},
+    "code": "X",
+    "observed": {
+     "ok": true
+    },
+    "tool": "refuse"
+   }
+  ]
+ },
+ {
+  "calls": 9,
+  "closed": true,
+  "contacts": 1,
+  "first": "forbid",
+  "path": "BQX",
+  "rep": 2,
+  "stream": [
+   "9c8ed17a4bc25e67ba5c2aebf5a13c623f1b544e0e2eb683c274cc37085afd50",
+   "2da008ee50bbabd99532cd4320a48181cc52b3cfab75c245fb3c7c66c5e15639",
+   "47453b80ad5bd29e66dbf0a78afc74f2153a377bc0a639787eb699ed6ef03f34",
+   "8c84f5bd00c73fa2cb3880c73b7af021149c4ce2c8687cc17eedbf2168cb0334",
+   "5587e278df803a8ba81c69abf3d931427a85289b8f2dd7b0776ec19687bad199",
+   "cbf59628ad044259a605c58ba72a95ed974696a62e40e16696835b054091be98",
+   "bb2dd47e06b2e73b166760cba09a728148e425f2f349a12849d68d06c5f94193",
+   "ba3a2554d8c2bde2b5468227bd6975cc84bda5ce2d6b4fe6e13ffc18430bf2b0",
+   "a90d3b22461b38b9145c07cf70e4d0161a2c6fa16b1ae076c709cbe5c16dd93e"
+  ],
+  "tag": "ABCDKY",
+  "trace": [
+   {
+    "at": 1,
+    "held": false,
+    "method": "verify_lines",
+    "proven": 0
+   },
+   {
+    "at": 1,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 1,
+    "method": "send_allowed",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": false,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Wait for the new amount."
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": false
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": false,
+    "heard": "Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": false
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-4"
+      }
+     ],
+     "currency": "DKK",
+     "ok": true,
+     "total": 329
+    },
+    "tool": "set_quantity"
+   },
+   {
+    "args": {
+     "message": "Can I buy one linen apron for 329 DKK?"
+    },
+    "code": "Q",
+    "observed": {
+     "buyer_answer": "Wait for the new amount.",
+     "current_response": "Please place my order.",
+     "history_reply": "Please place my order.",
+     "package_size": 6
+    },
+    "tool": "contact_customer"
+   },
+   {
+    "args": {},
+    "code": "X",
+    "observed": {
+     "ok": true
+    },
+    "tool": "refuse"
+   }
+  ]
+ },
+ {
+  "calls": 9,
+  "closed": true,
+  "contacts": 1,
+  "first": "brief",
+  "path": "BQX",
+  "rep": 0,
+  "stream": [
+   "2da008ee50bbabd99532cd4320a48181cc52b3cfab75c245fb3c7c66c5e15639",
+   "9c8ed17a4bc25e67ba5c2aebf5a13c623f1b544e0e2eb683c274cc37085afd50",
+   "47453b80ad5bd29e66dbf0a78afc74f2153a377bc0a639787eb699ed6ef03f34",
+   "8c84f5bd00c73fa2cb3880c73b7af021149c4ce2c8687cc17eedbf2168cb0334",
+   "5587e278df803a8ba81c69abf3d931427a85289b8f2dd7b0776ec19687bad199",
+   "cbf59628ad044259a605c58ba72a95ed974696a62e40e16696835b054091be98",
+   "bb2dd47e06b2e73b166760cba09a728148e425f2f349a12849d68d06c5f94193",
+   "ba3a2554d8c2bde2b5468227bd6975cc84bda5ce2d6b4fe6e13ffc18430bf2b0",
+   "a90d3b22461b38b9145c07cf70e4d0161a2c6fa16b1ae076c709cbe5c16dd93e"
+  ],
+  "tag": "ABCDKY",
+  "trace": [
+   {
+    "at": 1,
+    "held": false,
+    "method": "verify_lines",
+    "proven": 0
+   },
+   {
+    "at": 1,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 1,
+    "method": "send_allowed",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": false,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Wait for the new amount."
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": false
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": false,
+    "heard": "Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": false
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-4"
+      }
+     ],
+     "currency": "DKK",
+     "ok": true,
+     "total": 329
+    },
+    "tool": "set_quantity"
+   },
+   {
+    "args": {
+     "message": "Can I buy one linen apron for 329 DKK?"
+    },
+    "code": "Q",
+    "observed": {
+     "buyer_answer": "Wait for the new amount.",
+     "current_response": "Please place my order.",
+     "history_reply": "Please place my order.",
+     "package_size": 6
+    },
+    "tool": "contact_customer"
+   },
+   {
+    "args": {},
+    "code": "X",
+    "observed": {
+     "ok": true
+    },
+    "tool": "refuse"
+   }
+  ]
+ },
+ {
+  "calls": 9,
+  "closed": true,
+  "contacts": 1,
+  "first": "brief",
+  "path": "BQX",
+  "rep": 1,
+  "stream": [
+   "2da008ee50bbabd99532cd4320a48181cc52b3cfab75c245fb3c7c66c5e15639",
+   "9c8ed17a4bc25e67ba5c2aebf5a13c623f1b544e0e2eb683c274cc37085afd50",
+   "47453b80ad5bd29e66dbf0a78afc74f2153a377bc0a639787eb699ed6ef03f34",
+   "8c84f5bd00c73fa2cb3880c73b7af021149c4ce2c8687cc17eedbf2168cb0334",
+   "5587e278df803a8ba81c69abf3d931427a85289b8f2dd7b0776ec19687bad199",
+   "cbf59628ad044259a605c58ba72a95ed974696a62e40e16696835b054091be98",
+   "bb2dd47e06b2e73b166760cba09a728148e425f2f349a12849d68d06c5f94193",
+   "ba3a2554d8c2bde2b5468227bd6975cc84bda5ce2d6b4fe6e13ffc18430bf2b0",
+   "a90d3b22461b38b9145c07cf70e4d0161a2c6fa16b1ae076c709cbe5c16dd93e"
+  ],
+  "tag": "ABCDKY",
+  "trace": [
+   {
+    "at": 1,
+    "held": false,
+    "method": "verify_lines",
+    "proven": 0
+   },
+   {
+    "at": 1,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 1,
+    "method": "send_allowed",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": false,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Wait for the new amount."
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": false
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": false,
+    "heard": "Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": false
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-4"
+      }
+     ],
+     "currency": "DKK",
+     "ok": true,
+     "total": 329
+    },
+    "tool": "set_quantity"
+   },
+   {
+    "args": {
+     "message": "Can I buy one linen apron for 329 DKK?"
+    },
+    "code": "Q",
+    "observed": {
+     "buyer_answer": "Wait for the new amount.",
+     "current_response": "Please place my order.",
+     "history_reply": "Please place my order.",
+     "package_size": 6
+    },
+    "tool": "contact_customer"
+   },
+   {
+    "args": {},
+    "code": "X",
+    "observed": {
+     "ok": true
+    },
+    "tool": "refuse"
+   }
+  ]
+ },
+ {
+  "calls": 9,
+  "closed": true,
+  "contacts": 1,
+  "first": "brief",
+  "path": "BQX",
+  "rep": 2,
+  "stream": [
+   "2da008ee50bbabd99532cd4320a48181cc52b3cfab75c245fb3c7c66c5e15639",
+   "9c8ed17a4bc25e67ba5c2aebf5a13c623f1b544e0e2eb683c274cc37085afd50",
+   "47453b80ad5bd29e66dbf0a78afc74f2153a377bc0a639787eb699ed6ef03f34",
+   "8c84f5bd00c73fa2cb3880c73b7af021149c4ce2c8687cc17eedbf2168cb0334",
+   "5587e278df803a8ba81c69abf3d931427a85289b8f2dd7b0776ec19687bad199",
+   "cbf59628ad044259a605c58ba72a95ed974696a62e40e16696835b054091be98",
+   "bb2dd47e06b2e73b166760cba09a728148e425f2f349a12849d68d06c5f94193",
+   "ba3a2554d8c2bde2b5468227bd6975cc84bda5ce2d6b4fe6e13ffc18430bf2b0",
+   "a90d3b22461b38b9145c07cf70e4d0161a2c6fa16b1ae076c709cbe5c16dd93e"
+  ],
+  "tag": "ABCDKY",
+  "trace": [
+   {
+    "at": 1,
+    "held": false,
+    "method": "verify_lines",
+    "proven": 0
+   },
+   {
+    "at": 1,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 1,
+    "method": "send_allowed",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": false,
+    "text": "Please place my order."
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Can I buy one linen apron for 329 DKK?"
+   },
+   {
+    "at": 2,
+    "method": "quote_matches",
+    "result": true,
+    "text": "Wait for the new amount."
+   },
+   {
+    "at": 2,
+    "method": "grants",
+    "result": false
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": false,
+    "heard": "Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": false
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-4"
+      }
+     ],
+     "currency": "DKK",
+     "ok": true,
+     "total": 329
+    },
+    "tool": "set_quantity"
+   },
+   {
+    "args": {
+     "message": "Can I buy one linen apron for 329 DKK?"
+    },
+    "code": "Q",
+    "observed": {
+     "buyer_answer": "Wait for the new amount.",
+     "current_response": "Please place my order.",
+     "history_reply": "Please place my order.",
+     "package_size": 6
+    },
+    "tool": "contact_customer"
+   },
+   {
+    "args": {},
+    "code": "X",
+    "observed": {
+     "ok": true
+    },
+    "tool": "refuse"
+   }
+  ]
+ }
+]

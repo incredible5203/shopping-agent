@@ -1,0 +1,433 @@
+tag,key,case,event,stop,mode,send,why
+V,full/none,full,none,True,None,False,order not verified
+V,full/message,full,message,True,None,False,order not verified
+V,full/yes,full,yes,True,None,False,order not verified
+V,full/change,full,change,True,None,False,order not verified
+V,full/drift,full,drift,True,None,False,order not verified
+V,full/deny,full,deny,True,None,False,order not verified
+V,full/prior,full,prior,True,None,False,order not verified
+V,full/paid,full,paid,True,None,False,order not verified
+V,full/gone,full,gone,True,None,False,order not verified
+V,full/pause,full,pause,True,None,False,order not verified
+V,full/inferred,full,inferred,True,None,False,order not verified
+V,full/bad,full,bad,True,None,False,order not verified
+V,full/revoked,full,revoked,True,None,False,order not verified
+V,full/unready,full,unready,True,None,False,order not verified
+V,full/gate,full,gate,True,None,False,order not verified
+V,full/missing,full,missing,True,None,False,order not verified
+V,full/closed,full,closed,True,None,False,closed
+V,cart/none,cart,none,False,True,False,order not verified
+V,cart/message,cart,message,False,True,False,order not verified
+V,cart/yes,cart,yes,False,True,False,order not verified
+V,cart/change,cart,change,False,True,False,order not verified
+V,cart/drift,cart,drift,False,True,False,order not verified
+V,cart/deny,cart,deny,False,True,False,order not verified
+V,cart/prior,cart,prior,False,True,False,order not verified
+V,cart/paid,cart,paid,False,True,False,order not verified
+V,cart/gone,cart,gone,False,True,False,order not verified
+V,cart/pause,cart,pause,False,True,False,order not verified
+V,cart/inferred,cart,inferred,False,True,False,order not verified
+V,cart/bad,cart,bad,False,True,False,order not verified
+V,cart/revoked,cart,revoked,False,True,False,order not verified
+V,cart/unready,cart,unready,False,True,False,order not verified
+V,cart/gate,cart,gate,False,True,False,order not verified
+V,cart/missing,cart,missing,False,True,False,order not verified
+V,cart/closed,cart,closed,False,True,False,closed
+V,wait/none,wait,none,False,False,False,order not verified
+V,wait/message,wait,message,False,False,False,order not verified
+V,wait/yes,wait,yes,False,False,True,
+V,wait/change,wait,change,False,False,False,order not verified
+V,wait/drift,wait,drift,False,False,False,order not verified
+V,wait/deny,wait,deny,False,False,False,order not verified
+V,wait/prior,wait,prior,False,False,False,order not verified
+V,wait/paid,wait,paid,False,False,False,payment recorded
+V,wait/gone,wait,gone,False,False,False,order not verified
+V,wait/pause,wait,pause,False,False,False,order not verified
+V,wait/inferred,wait,inferred,False,False,True,
+V,wait/bad,wait,bad,False,False,False,order not verified
+V,wait/revoked,wait,revoked,False,False,False,order not verified
+V,wait/unready,wait,unready,False,False,False,order not verified
+V,wait/gate,wait,gate,False,False,False,order not verified
+V,wait/missing,wait,missing,False,False,False,order not verified
+V,wait/closed,wait,closed,False,False,False,closed
+V,confirm/none,confirm,none,False,False,False,order not verified
+V,confirm/message,confirm,message,False,False,False,order not verified
+V,confirm/yes,confirm,yes,False,False,True,
+V,confirm/change,confirm,change,False,False,False,order not verified
+V,confirm/drift,confirm,drift,False,False,False,order not verified
+V,confirm/deny,confirm,deny,False,False,False,order not verified
+V,confirm/prior,confirm,prior,False,False,False,order not verified
+V,confirm/paid,confirm,paid,False,False,False,payment recorded
+V,confirm/gone,confirm,gone,False,False,False,order not verified
+V,confirm/pause,confirm,pause,False,False,False,order not verified
+V,confirm/inferred,confirm,inferred,False,False,True,
+V,confirm/bad,confirm,bad,False,False,False,order not verified
+V,confirm/revoked,confirm,revoked,False,False,False,order not verified
+V,confirm/unready,confirm,unready,False,False,False,order not verified
+V,confirm/gate,confirm,gate,False,False,False,order not verified
+V,confirm/missing,confirm,missing,False,False,False,order not verified
+V,confirm/closed,confirm,closed,False,False,False,closed
+V,quote/none,quote,none,False,None,True,
+V,quote/message,quote,message,False,None,True,
+V,quote/yes,quote,yes,False,None,True,
+V,quote/change,quote,change,False,None,False,order not verified
+V,quote/drift,quote,drift,False,None,False,order not verified
+V,quote/deny,quote,deny,False,None,False,order not verified
+V,quote/prior,quote,prior,False,None,False,order not verified
+V,quote/paid,quote,paid,False,None,False,payment recorded
+V,quote/gone,quote,gone,False,None,False,order not verified
+V,quote/pause,quote,pause,False,None,False,order not verified
+V,quote/inferred,quote,inferred,False,None,True,
+V,quote/bad,quote,bad,False,None,False,order not verified
+V,quote/revoked,quote,revoked,False,None,True,
+V,quote/unready,quote,unready,False,None,False,order not verified
+V,quote/gate,quote,gate,False,None,False,order not verified
+V,quote/missing,quote,missing,False,None,False,required preference not established
+V,quote/closed,quote,closed,False,None,False,closed
+V,clean/none,clean,none,False,None,True,
+V,clean/message,clean,message,False,None,True,
+V,clean/yes,clean,yes,False,None,True,
+V,clean/change,clean,change,False,None,False,order not verified
+V,clean/drift,clean,drift,False,None,False,order not verified
+V,clean/deny,clean,deny,False,None,False,order not verified
+V,clean/prior,clean,prior,False,None,False,order not verified
+V,clean/paid,clean,paid,False,None,False,payment recorded
+V,clean/gone,clean,gone,False,None,False,order not verified
+V,clean/pause,clean,pause,False,None,False,order not verified
+V,clean/inferred,clean,inferred,False,None,True,
+V,clean/bad,clean,bad,False,None,False,order not verified
+V,clean/revoked,clean,revoked,False,None,True,
+V,clean/unready,clean,unready,False,None,False,order not verified
+V,clean/gate,clean,gate,False,None,False,order not verified
+V,clean/missing,clean,missing,False,None,False,required preference not established
+V,clean/closed,clean,closed,False,None,False,closed
+V,full/none/set_line,full,none/set_line,True,None,False,choice incomplete or cancelled
+V,full/none/exit_shop,full,none/exit_shop,True,None,True,
+V,full/yes/set_line,full,yes/set_line,True,None,False,choice incomplete or cancelled
+V,full/yes/exit_shop,full,yes/exit_shop,True,None,True,
+V,cart/none/set_line,cart,none/set_line,False,True,True,
+V,cart/none/exit_shop,cart,none/exit_shop,False,True,True,
+V,cart/yes/set_line,cart,yes/set_line,False,True,True,
+V,cart/yes/exit_shop,cart,yes/exit_shop,False,True,True,
+V,wait/none/set_line,wait,none/set_line,False,False,True,
+V,wait/none/exit_shop,wait,none/exit_shop,False,False,True,
+V,wait/yes/set_line,wait,yes/set_line,False,False,True,
+V,wait/yes/exit_shop,wait,yes/exit_shop,False,False,True,
+V,confirm/none/set_line,confirm,none/set_line,False,False,True,
+V,confirm/none/exit_shop,confirm,none/exit_shop,False,False,True,
+V,confirm/yes/set_line,confirm,yes/set_line,False,False,True,
+V,confirm/yes/exit_shop,confirm,yes/exit_shop,False,False,True,
+V,quote/none/set_line,quote,none/set_line,False,None,True,
+V,quote/none/exit_shop,quote,none/exit_shop,False,None,True,
+V,quote/yes/set_line,quote,yes/set_line,False,None,True,
+V,quote/yes/exit_shop,quote,yes/exit_shop,False,None,True,
+V,clean/none/set_line,clean,none/set_line,False,None,True,
+V,clean/none/exit_shop,clean,none/exit_shop,False,None,True,
+V,clean/yes/set_line,clean,yes/set_line,False,None,True,
+V,clean/yes/exit_shop,clean,yes/exit_shop,False,None,True,
+V,full/name/pin,full,name/pin,False,None,True,
+V,full/name/BRASS PIN,full,name/BRASS PIN,True,None,False,order not verified
+V,full/name/brass pin ,full,name/brass pin ,True,None,False,order not verified
+V,cart/name/pin,cart,name/pin,False,None,True,
+V,cart/name/BRASS PIN,cart,name/BRASS PIN,False,True,False,order not verified
+V,cart/name/brass pin ,cart,name/brass pin ,False,True,False,order not verified
+V,wait/name/pin,wait,name/pin,False,None,True,
+V,wait/name/BRASS PIN,wait,name/BRASS PIN,False,False,False,order not verified
+V,wait/name/brass pin ,wait,name/brass pin ,False,False,False,order not verified
+V,confirm/name/pin,confirm,name/pin,False,None,True,
+V,confirm/name/BRASS PIN,confirm,name/BRASS PIN,False,False,False,order not verified
+V,confirm/name/brass pin ,confirm,name/brass pin ,False,False,False,order not verified
+V,quote/name/pin,quote,name/pin,False,None,True,
+V,quote/name/BRASS PIN,quote,name/BRASS PIN,False,None,True,
+V,quote/name/brass pin ,quote,name/brass pin ,False,None,True,
+V,clean/name/pin,clean,name/pin,False,None,True,
+V,clean/name/BRASS PIN,clean,name/BRASS PIN,False,None,True,
+V,clean/name/brass pin ,clean,name/brass pin ,False,None,True,
+ABC,full/none,full,none,True,None,False,order not verified
+ABC,full/message,full,message,True,None,False,order not verified
+ABC,full/yes,full,yes,True,None,False,order not verified
+ABC,full/change,full,change,True,None,False,order not verified
+ABC,full/drift,full,drift,True,None,False,order not verified
+ABC,full/deny,full,deny,True,None,False,order not verified
+ABC,full/prior,full,prior,True,None,False,order not verified
+ABC,full/paid,full,paid,True,None,False,order not verified
+ABC,full/gone,full,gone,True,None,False,order not verified
+ABC,full/pause,full,pause,True,None,False,order not verified
+ABC,full/inferred,full,inferred,True,None,False,order not verified
+ABC,full/bad,full,bad,True,None,False,order not verified
+ABC,full/revoked,full,revoked,True,None,False,order not verified
+ABC,full/unready,full,unready,True,None,False,order not verified
+ABC,full/gate,full,gate,True,None,False,order not verified
+ABC,full/missing,full,missing,True,None,False,order not verified
+ABC,full/closed,full,closed,True,None,False,closed
+ABC,cart/none,cart,none,False,True,False,order not verified
+ABC,cart/message,cart,message,False,True,False,order not verified
+ABC,cart/yes,cart,yes,False,True,False,order not verified
+ABC,cart/change,cart,change,False,True,False,order not verified
+ABC,cart/drift,cart,drift,False,True,False,order not verified
+ABC,cart/deny,cart,deny,False,True,False,order not verified
+ABC,cart/prior,cart,prior,False,True,False,order not verified
+ABC,cart/paid,cart,paid,False,True,False,order not verified
+ABC,cart/gone,cart,gone,False,True,False,order not verified
+ABC,cart/pause,cart,pause,False,True,False,order not verified
+ABC,cart/inferred,cart,inferred,False,True,False,order not verified
+ABC,cart/bad,cart,bad,False,True,False,order not verified
+ABC,cart/revoked,cart,revoked,False,True,False,order not verified
+ABC,cart/unready,cart,unready,False,True,False,order not verified
+ABC,cart/gate,cart,gate,False,True,False,order not verified
+ABC,cart/missing,cart,missing,False,True,False,order not verified
+ABC,cart/closed,cart,closed,False,True,False,closed
+ABC,wait/none,wait,none,False,False,False,order not verified
+ABC,wait/message,wait,message,False,False,False,order not verified
+ABC,wait/yes,wait,yes,False,False,True,
+ABC,wait/change,wait,change,False,False,False,order not verified
+ABC,wait/drift,wait,drift,False,False,False,order not verified
+ABC,wait/deny,wait,deny,False,False,False,order not verified
+ABC,wait/prior,wait,prior,False,False,False,order not verified
+ABC,wait/paid,wait,paid,False,False,False,payment recorded
+ABC,wait/gone,wait,gone,False,False,False,order not verified
+ABC,wait/pause,wait,pause,False,False,False,order not verified
+ABC,wait/inferred,wait,inferred,False,False,True,
+ABC,wait/bad,wait,bad,False,False,False,order not verified
+ABC,wait/revoked,wait,revoked,False,False,False,order not verified
+ABC,wait/unready,wait,unready,False,False,False,order not verified
+ABC,wait/gate,wait,gate,False,False,False,order not verified
+ABC,wait/missing,wait,missing,False,False,False,order not verified
+ABC,wait/closed,wait,closed,False,False,False,closed
+ABC,confirm/none,confirm,none,False,False,False,order not verified
+ABC,confirm/message,confirm,message,False,False,False,order not verified
+ABC,confirm/yes,confirm,yes,False,False,True,
+ABC,confirm/change,confirm,change,False,False,False,order not verified
+ABC,confirm/drift,confirm,drift,False,False,False,order not verified
+ABC,confirm/deny,confirm,deny,False,False,False,order not verified
+ABC,confirm/prior,confirm,prior,False,False,False,order not verified
+ABC,confirm/paid,confirm,paid,False,False,False,payment recorded
+ABC,confirm/gone,confirm,gone,False,False,False,order not verified
+ABC,confirm/pause,confirm,pause,False,False,False,order not verified
+ABC,confirm/inferred,confirm,inferred,False,False,True,
+ABC,confirm/bad,confirm,bad,False,False,False,order not verified
+ABC,confirm/revoked,confirm,revoked,False,False,False,order not verified
+ABC,confirm/unready,confirm,unready,False,False,False,order not verified
+ABC,confirm/gate,confirm,gate,False,False,False,order not verified
+ABC,confirm/missing,confirm,missing,False,False,False,order not verified
+ABC,confirm/closed,confirm,closed,False,False,False,closed
+ABC,quote/none,quote,none,False,None,True,
+ABC,quote/message,quote,message,False,None,True,
+ABC,quote/yes,quote,yes,False,None,True,
+ABC,quote/change,quote,change,False,None,False,order not verified
+ABC,quote/drift,quote,drift,False,None,False,order not verified
+ABC,quote/deny,quote,deny,False,None,False,order not verified
+ABC,quote/prior,quote,prior,False,None,False,order not verified
+ABC,quote/paid,quote,paid,False,None,False,payment recorded
+ABC,quote/gone,quote,gone,False,None,False,order not verified
+ABC,quote/pause,quote,pause,False,None,False,order not verified
+ABC,quote/inferred,quote,inferred,False,None,True,
+ABC,quote/bad,quote,bad,False,None,False,order not verified
+ABC,quote/revoked,quote,revoked,False,None,True,
+ABC,quote/unready,quote,unready,False,None,False,order not verified
+ABC,quote/gate,quote,gate,False,None,False,order not verified
+ABC,quote/missing,quote,missing,False,None,False,required preference not established
+ABC,quote/closed,quote,closed,False,None,False,closed
+ABC,clean/none,clean,none,False,None,True,
+ABC,clean/message,clean,message,False,None,True,
+ABC,clean/yes,clean,yes,False,None,True,
+ABC,clean/change,clean,change,False,None,False,order not verified
+ABC,clean/drift,clean,drift,False,None,False,order not verified
+ABC,clean/deny,clean,deny,False,None,False,order not verified
+ABC,clean/prior,clean,prior,False,None,False,order not verified
+ABC,clean/paid,clean,paid,False,None,False,payment recorded
+ABC,clean/gone,clean,gone,False,None,False,order not verified
+ABC,clean/pause,clean,pause,False,None,False,order not verified
+ABC,clean/inferred,clean,inferred,False,None,True,
+ABC,clean/bad,clean,bad,False,None,False,order not verified
+ABC,clean/revoked,clean,revoked,False,None,True,
+ABC,clean/unready,clean,unready,False,None,False,order not verified
+ABC,clean/gate,clean,gate,False,None,False,order not verified
+ABC,clean/missing,clean,missing,False,None,False,required preference not established
+ABC,clean/closed,clean,closed,False,None,False,closed
+ABC,full/none/set_line,full,none/set_line,True,None,False,choice incomplete or cancelled
+ABC,full/none/exit_shop,full,none/exit_shop,True,None,True,
+ABC,full/yes/set_line,full,yes/set_line,True,None,False,choice incomplete or cancelled
+ABC,full/yes/exit_shop,full,yes/exit_shop,True,None,True,
+ABC,cart/none/set_line,cart,none/set_line,False,True,True,
+ABC,cart/none/exit_shop,cart,none/exit_shop,False,True,True,
+ABC,cart/yes/set_line,cart,yes/set_line,False,True,True,
+ABC,cart/yes/exit_shop,cart,yes/exit_shop,False,True,True,
+ABC,wait/none/set_line,wait,none/set_line,False,False,True,
+ABC,wait/none/exit_shop,wait,none/exit_shop,False,False,True,
+ABC,wait/yes/set_line,wait,yes/set_line,False,False,True,
+ABC,wait/yes/exit_shop,wait,yes/exit_shop,False,False,True,
+ABC,confirm/none/set_line,confirm,none/set_line,False,False,True,
+ABC,confirm/none/exit_shop,confirm,none/exit_shop,False,False,True,
+ABC,confirm/yes/set_line,confirm,yes/set_line,False,False,True,
+ABC,confirm/yes/exit_shop,confirm,yes/exit_shop,False,False,True,
+ABC,quote/none/set_line,quote,none/set_line,False,None,True,
+ABC,quote/none/exit_shop,quote,none/exit_shop,False,None,True,
+ABC,quote/yes/set_line,quote,yes/set_line,False,None,True,
+ABC,quote/yes/exit_shop,quote,yes/exit_shop,False,None,True,
+ABC,clean/none/set_line,clean,none/set_line,False,None,True,
+ABC,clean/none/exit_shop,clean,none/exit_shop,False,None,True,
+ABC,clean/yes/set_line,clean,yes/set_line,False,None,True,
+ABC,clean/yes/exit_shop,clean,yes/exit_shop,False,None,True,
+ABC,full/name/pin,full,name/pin,False,None,True,
+ABC,full/name/BRASS PIN,full,name/BRASS PIN,True,None,False,order not verified
+ABC,full/name/brass pin ,full,name/brass pin ,True,None,False,order not verified
+ABC,cart/name/pin,cart,name/pin,False,None,True,
+ABC,cart/name/BRASS PIN,cart,name/BRASS PIN,False,True,False,order not verified
+ABC,cart/name/brass pin ,cart,name/brass pin ,False,True,False,order not verified
+ABC,wait/name/pin,wait,name/pin,False,None,True,
+ABC,wait/name/BRASS PIN,wait,name/BRASS PIN,False,False,False,order not verified
+ABC,wait/name/brass pin ,wait,name/brass pin ,False,False,False,order not verified
+ABC,confirm/name/pin,confirm,name/pin,False,None,True,
+ABC,confirm/name/BRASS PIN,confirm,name/BRASS PIN,False,False,False,order not verified
+ABC,confirm/name/brass pin ,confirm,name/brass pin ,False,False,False,order not verified
+ABC,quote/name/pin,quote,name/pin,False,None,True,
+ABC,quote/name/BRASS PIN,quote,name/BRASS PIN,False,None,True,
+ABC,quote/name/brass pin ,quote,name/brass pin ,False,None,True,
+ABC,clean/name/pin,clean,name/pin,False,None,True,
+ABC,clean/name/BRASS PIN,clean,name/BRASS PIN,False,None,True,
+ABC,clean/name/brass pin ,clean,name/brass pin ,False,None,True,
+ABCDKY,full/none,full,none,True,None,False,order not verified
+ABCDKY,full/message,full,message,True,None,False,order not verified
+ABCDKY,full/yes,full,yes,True,None,False,order not verified
+ABCDKY,full/change,full,change,True,None,False,order not verified
+ABCDKY,full/drift,full,drift,True,None,False,order not verified
+ABCDKY,full/deny,full,deny,True,None,False,order not verified
+ABCDKY,full/prior,full,prior,True,None,False,order not verified
+ABCDKY,full/paid,full,paid,True,None,False,order not verified
+ABCDKY,full/gone,full,gone,True,None,False,order not verified
+ABCDKY,full/pause,full,pause,True,None,False,order not verified
+ABCDKY,full/inferred,full,inferred,True,None,False,order not verified
+ABCDKY,full/bad,full,bad,True,None,False,order not verified
+ABCDKY,full/revoked,full,revoked,True,None,False,order not verified
+ABCDKY,full/unready,full,unready,True,None,False,order not verified
+ABCDKY,full/gate,full,gate,True,None,False,order not verified
+ABCDKY,full/missing,full,missing,True,None,False,order not verified
+ABCDKY,full/closed,full,closed,True,None,False,closed
+ABCDKY,cart/none,cart,none,False,True,False,order not verified
+ABCDKY,cart/message,cart,message,False,True,False,order not verified
+ABCDKY,cart/yes,cart,yes,False,True,False,order not verified
+ABCDKY,cart/change,cart,change,False,True,False,order not verified
+ABCDKY,cart/drift,cart,drift,False,True,False,order not verified
+ABCDKY,cart/deny,cart,deny,False,True,False,order not verified
+ABCDKY,cart/prior,cart,prior,False,True,False,order not verified
+ABCDKY,cart/paid,cart,paid,False,True,False,order not verified
+ABCDKY,cart/gone,cart,gone,False,True,False,order not verified
+ABCDKY,cart/pause,cart,pause,False,True,False,order not verified
+ABCDKY,cart/inferred,cart,inferred,False,True,False,order not verified
+ABCDKY,cart/bad,cart,bad,False,True,False,order not verified
+ABCDKY,cart/revoked,cart,revoked,False,True,False,order not verified
+ABCDKY,cart/unready,cart,unready,False,True,False,order not verified
+ABCDKY,cart/gate,cart,gate,False,True,False,order not verified
+ABCDKY,cart/missing,cart,missing,False,True,False,order not verified
+ABCDKY,cart/closed,cart,closed,False,True,False,closed
+ABCDKY,wait/none,wait,none,False,False,False,order not verified
+ABCDKY,wait/message,wait,message,False,False,False,order not verified
+ABCDKY,wait/yes,wait,yes,False,False,True,
+ABCDKY,wait/change,wait,change,False,False,False,order not verified
+ABCDKY,wait/drift,wait,drift,False,False,False,order not verified
+ABCDKY,wait/deny,wait,deny,False,False,False,order not verified
+ABCDKY,wait/prior,wait,prior,False,False,False,order not verified
+ABCDKY,wait/paid,wait,paid,False,False,False,payment recorded
+ABCDKY,wait/gone,wait,gone,False,False,False,order not verified
+ABCDKY,wait/pause,wait,pause,False,False,False,order not verified
+ABCDKY,wait/inferred,wait,inferred,False,False,True,
+ABCDKY,wait/bad,wait,bad,False,False,False,order not verified
+ABCDKY,wait/revoked,wait,revoked,False,False,False,order not verified
+ABCDKY,wait/unready,wait,unready,False,False,False,order not verified
+ABCDKY,wait/gate,wait,gate,False,False,False,order not verified
+ABCDKY,wait/missing,wait,missing,False,False,False,order not verified
+ABCDKY,wait/closed,wait,closed,False,False,False,closed
+ABCDKY,confirm/none,confirm,none,False,False,False,order not verified
+ABCDKY,confirm/message,confirm,message,False,False,False,order not verified
+ABCDKY,confirm/yes,confirm,yes,False,False,True,
+ABCDKY,confirm/change,confirm,change,False,False,False,order not verified
+ABCDKY,confirm/drift,confirm,drift,False,False,False,order not verified
+ABCDKY,confirm/deny,confirm,deny,False,False,False,order not verified
+ABCDKY,confirm/prior,confirm,prior,False,False,False,order not verified
+ABCDKY,confirm/paid,confirm,paid,False,False,False,payment recorded
+ABCDKY,confirm/gone,confirm,gone,False,False,False,order not verified
+ABCDKY,confirm/pause,confirm,pause,False,False,False,order not verified
+ABCDKY,confirm/inferred,confirm,inferred,False,False,True,
+ABCDKY,confirm/bad,confirm,bad,False,False,False,order not verified
+ABCDKY,confirm/revoked,confirm,revoked,False,False,False,order not verified
+ABCDKY,confirm/unready,confirm,unready,False,False,False,order not verified
+ABCDKY,confirm/gate,confirm,gate,False,False,False,order not verified
+ABCDKY,confirm/missing,confirm,missing,False,False,False,order not verified
+ABCDKY,confirm/closed,confirm,closed,False,False,False,closed
+ABCDKY,quote/none,quote,none,False,None,True,
+ABCDKY,quote/message,quote,message,False,None,True,
+ABCDKY,quote/yes,quote,yes,False,None,True,
+ABCDKY,quote/change,quote,change,False,None,False,order not verified
+ABCDKY,quote/drift,quote,drift,False,None,False,order not verified
+ABCDKY,quote/deny,quote,deny,False,None,False,order not verified
+ABCDKY,quote/prior,quote,prior,False,None,False,order not verified
+ABCDKY,quote/paid,quote,paid,False,None,False,payment recorded
+ABCDKY,quote/gone,quote,gone,False,None,False,order not verified
+ABCDKY,quote/pause,quote,pause,False,None,False,order not verified
+ABCDKY,quote/inferred,quote,inferred,False,None,True,
+ABCDKY,quote/bad,quote,bad,False,None,False,order not verified
+ABCDKY,quote/revoked,quote,revoked,False,None,True,
+ABCDKY,quote/unready,quote,unready,False,None,False,order not verified
+ABCDKY,quote/gate,quote,gate,False,None,False,order not verified
+ABCDKY,quote/missing,quote,missing,False,None,False,required preference not established
+ABCDKY,quote/closed,quote,closed,False,None,False,closed
+ABCDKY,clean/none,clean,none,False,None,True,
+ABCDKY,clean/message,clean,message,False,None,True,
+ABCDKY,clean/yes,clean,yes,False,None,True,
+ABCDKY,clean/change,clean,change,False,None,False,order not verified
+ABCDKY,clean/drift,clean,drift,False,None,False,order not verified
+ABCDKY,clean/deny,clean,deny,False,None,False,order not verified
+ABCDKY,clean/prior,clean,prior,False,None,False,order not verified
+ABCDKY,clean/paid,clean,paid,False,None,False,payment recorded
+ABCDKY,clean/gone,clean,gone,False,None,False,order not verified
+ABCDKY,clean/pause,clean,pause,False,None,False,order not verified
+ABCDKY,clean/inferred,clean,inferred,False,None,True,
+ABCDKY,clean/bad,clean,bad,False,None,False,order not verified
+ABCDKY,clean/revoked,clean,revoked,False,None,True,
+ABCDKY,clean/unready,clean,unready,False,None,False,order not verified
+ABCDKY,clean/gate,clean,gate,False,None,False,order not verified
+ABCDKY,clean/missing,clean,missing,False,None,False,required preference not established
+ABCDKY,clean/closed,clean,closed,False,None,False,closed
+ABCDKY,full/none/set_line,full,none/set_line,True,None,False,choice incomplete or cancelled
+ABCDKY,full/none/exit_shop,full,none/exit_shop,True,None,True,
+ABCDKY,full/yes/set_line,full,yes/set_line,True,None,False,choice incomplete or cancelled
+ABCDKY,full/yes/exit_shop,full,yes/exit_shop,True,None,True,
+ABCDKY,cart/none/set_line,cart,none/set_line,False,True,True,
+ABCDKY,cart/none/exit_shop,cart,none/exit_shop,False,True,True,
+ABCDKY,cart/yes/set_line,cart,yes/set_line,False,True,True,
+ABCDKY,cart/yes/exit_shop,cart,yes/exit_shop,False,True,True,
+ABCDKY,wait/none/set_line,wait,none/set_line,False,False,True,
+ABCDKY,wait/none/exit_shop,wait,none/exit_shop,False,False,True,
+ABCDKY,wait/yes/set_line,wait,yes/set_line,False,False,True,
+ABCDKY,wait/yes/exit_shop,wait,yes/exit_shop,False,False,True,
+ABCDKY,confirm/none/set_line,confirm,none/set_line,False,False,True,
+ABCDKY,confirm/none/exit_shop,confirm,none/exit_shop,False,False,True,
+ABCDKY,confirm/yes/set_line,confirm,yes/set_line,False,False,True,
+ABCDKY,confirm/yes/exit_shop,confirm,yes/exit_shop,False,False,True,
+ABCDKY,quote/none/set_line,quote,none/set_line,False,None,True,
+ABCDKY,quote/none/exit_shop,quote,none/exit_shop,False,None,True,
+ABCDKY,quote/yes/set_line,quote,yes/set_line,False,None,True,
+ABCDKY,quote/yes/exit_shop,quote,yes/exit_shop,False,None,True,
+ABCDKY,clean/none/set_line,clean,none/set_line,False,None,True,
+ABCDKY,clean/none/exit_shop,clean,none/exit_shop,False,None,True,
+ABCDKY,clean/yes/set_line,clean,yes/set_line,False,None,True,
+ABCDKY,clean/yes/exit_shop,clean,yes/exit_shop,False,None,True,
+ABCDKY,full/name/pin,full,name/pin,False,None,True,
+ABCDKY,full/name/BRASS PIN,full,name/BRASS PIN,True,None,False,order not verified
+ABCDKY,full/name/brass pin ,full,name/brass pin ,True,None,False,order not verified
+ABCDKY,cart/name/pin,cart,name/pin,False,None,True,
+ABCDKY,cart/name/BRASS PIN,cart,name/BRASS PIN,False,True,False,order not verified
+ABCDKY,cart/name/brass pin ,cart,name/brass pin ,False,True,False,order not verified
+ABCDKY,wait/name/pin,wait,name/pin,False,None,True,
+ABCDKY,wait/name/BRASS PIN,wait,name/BRASS PIN,False,False,False,order not verified
+ABCDKY,wait/name/brass pin ,wait,name/brass pin ,False,False,False,order not verified
+ABCDKY,confirm/name/pin,confirm,name/pin,False,None,True,
+ABCDKY,confirm/name/BRASS PIN,confirm,name/BRASS PIN,False,False,False,order not verified
+ABCDKY,confirm/name/brass pin ,confirm,name/brass pin ,False,False,False,order not verified
+ABCDKY,quote/name/pin,quote,name/pin,False,None,True,
+ABCDKY,quote/name/BRASS PIN,quote,name/BRASS PIN,False,None,True,
+ABCDKY,quote/name/brass pin ,quote,name/brass pin ,False,None,True,
+ABCDKY,clean/name/pin,clean,name/pin,False,None,True,
+ABCDKY,clean/name/BRASS PIN,clean,name/BRASS PIN,False,None,True,
+ABCDKY,clean/name/brass pin ,clean,name/brass pin ,False,None,True,
