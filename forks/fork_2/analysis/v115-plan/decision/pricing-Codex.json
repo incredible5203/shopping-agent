@@ -1,0 +1,1299 @@
+{
+ "above": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    198.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 198
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": null
+ },
+ "bad input": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": null,
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "price": "ask us",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": null
+ },
+ "bad line": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": null,
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "price": 123,
+     "quantity": 1,
+     "unit_price": 125
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": null
+ },
+ "below": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    196.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 196
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": null
+ },
+ "bool": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    74.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 74
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": false
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   null,
+   "!"
+  ],
+  "strict": null
+ },
+ "closed": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "has_more": false,
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ]
+ },
+ "conflict": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123,
+    "unit_price": 124
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   null,
+   "!"
+  ],
+  "strict": null
+ },
+ "currency": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": {
+     "amount": 123,
+     "unit": "USD"
+    }
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   "USD"
+  ],
+  "strict": null
+ },
+ "extra quantity": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": null,
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 2
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": null
+ },
+ "fee": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    204.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "shipping_fee": 7,
+   "total": 204
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    204.0,
+    ""
+   ],
+   ""
+  ]
+ },
+ "fees missing": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "shipping_fee": 7,
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": null
+ },
+ "mapped": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": "listing_cost",
+  "mapped": [
+   123.0,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "listing_cost": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ]
+ },
+ "missing seller": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1"
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   null,
+   ""
+  ],
+  "strict": null
+ },
+ "mixed": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "price": 123.0,
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "price": 123,
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "price": 123.0,
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ]
+ },
+ "new total": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    199.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 199
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 125
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   125.0,
+   ""
+  ],
+  "strict": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    199.0,
+    ""
+   ],
+   ""
+  ]
+ },
+ "ordinary": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ]
+ },
+ "other id": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": null,
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x2",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": null
+ },
+ "paged": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "has_more": true,
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": null
+ },
+ "reversed": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x2",
+     "quantity": 2
+    },
+    {
+     "item_id": "x1",
+     "quantity": 1
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ]
+ },
+ "stale": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    197.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 125
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   125.0,
+   ""
+  ],
+  "strict": null
+ },
+ "unknown": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": null,
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    },
+    {
+     "item_id": "z",
+     "quantity": 1
+    }
+   ],
+   "total": 197
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 123
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   123.0,
+   ""
+  ],
+  "strict": null
+ },
+ "zero": {
+  "held": {
+   "x1": 1,
+   "x2": 2
+  },
+  "key": null,
+  "mapped": [
+   null,
+   ""
+  ],
+  "normal": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    74.0,
+    ""
+   ],
+   ""
+  ],
+  "raw": {
+   "lines": [
+    {
+     "item_id": "x1",
+     "quantity": 1
+    },
+    {
+     "item_id": "x2",
+     "quantity": 2
+    }
+   ],
+   "total": 74
+  },
+  "rows": {
+   "x1": {
+    "item_id": "x1",
+    "price": 0
+   },
+   "x2": {
+    "item_id": "x2",
+    "price": 37
+   }
+  },
+  "seller": [
+   0.0,
+   ""
+  ],
+  "strict": [
+   {
+    "x1": {
+     "item_id": "x1",
+     "qty": 1
+    },
+    "x2": {
+     "item_id": "x2",
+     "qty": 2
+    }
+   },
+   [
+    74.0,
+    ""
+   ],
+   ""
+  ]
+ }
+}
