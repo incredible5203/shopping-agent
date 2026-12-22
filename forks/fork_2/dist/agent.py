@@ -7247,6 +7247,9 @@ class Search(SearchStore,SearchDepth,SearchCaps,SearchRank,SearchHunt,SearchOpen
         SearchHunt._state(self)
         SearchOpening._state(self)
         SearchQuery._state(self)
+SIGN_TAIL=r'(?: with [a-z]+: [\w-]+)?\. (wait for my approval|i must sign off first)\.?'
+SIGN_STEP=r'\. (wait for my (approval|permission)|i must sign off first)(\. |$)'
+NEG_CLAUSE=r"(?i)\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\b|n't)[^,.;]*"
 class Interview:
     def _state(self)->None:
         self.asked=False
@@ -7446,7 +7449,7 @@ or(self.left()<=self.limits.ask_keep or self.clock()>self.limits.ask_by)):
     @_part
     def interview(self)->str:
         self.asked=True
-        if not(self.msg_used or self.process or self.forbidden or self.bound)and self.mandate=='hold'and self.msg_limit and _n(self.items)==1 and _f(ORDER_HEAD+self.order_pattern()+r'(?: with [a-z]+: [\w-]+)?\. (wait for my approval|i must sign off first)\.?',' '.join(self.request.lower().split())):
+        if not(self.msg_used or self.process or self.forbidden or self.bound)and self.mandate=='hold'and self.msg_limit and _n(self.items)==1 and _f(ORDER_HEAD+self.order_pattern()+SIGN_TAIL,' '.join(self.request.lower().split())):
             self.read_process({'process':[dict(step='Ask me to approve the order.',when=ORD,messages=1)]})
             self.keep_messages()
         if not self.offer_choices()or self.msgs_free()<=0:return''
@@ -8039,339 +8042,7 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
                 self.bill_grant=self.step,tn,self.cart_at,self.approval_context()
             req=' '.join(self.request.lower().split()).rstrip('.!')
             tp=fm(r'(?:any (?:final |further )?instructions|(?:may|can|shall|should) i (?:check out|place (?:the|your) order))\?',text.strip(),_i)
-            q=raw in(txt,{REPLY:txt},{VAL:txt})and tp
-            sc=src and _ga(self,'payment_context',True)and(tp or fm(
-             r'(?:(?:i see (?:colou?r|material|finish|size) listed as [\w ,\-]+\. )?what (?:colou?r(?: or material)?|size|material|finish) would you like for the [\w -]+|which colou?r (?:do you prefer|looks good)|is it all right to place my order)\?',text.strip(),_i))and self.items and all(
-             i.qty==1 and fm(r'[\w -]+',i.name)for i in self.items)and fm(
-             ORDER_HEAD+' and '.join(r'(?:one|an?|1) '+_e(i.name.lower())for i in self.items)+r'(?:[.!] (?:wait for my approval|i must sign off first|use my default address|it is a gift))?',
-             req)and all(
-             self.same_instruction(h)or fm(r"(?:i prefer )?[\w-]+(?:,? please)?|yes, proceed|i approve|(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?|yes,? if the total is (?:under|less than|at most|up to) [0-9]{1,9} (?:us )?cents",h)
-             for h in(s.strip().lower().rstrip('.!')for s in self.shopper_words))
-            self.payment_context=bool(sc)
-            tq,ship,ins,ip,dq,nt,nc,cx,lp,tr,ps=r'(?:i see [\w -]+ listed as [\w ,\-]+\. )?what (?:colou?r(?: or material)?|finish|material|size) would you like for the [\w -]+\?',r'(how much will it cost to ship|how much (does|would) (shipping|delivery|postage) cost|how expensive is (shipping|delivery|postage)|can you tell me the (shipping|delivery|postage) fee|how much is (shipping|delivery|postage)|what (will|does|would) (shipping|delivery|postage) cost|how long is (shipping|delivery|postage)|how many days does (shipping|delivery|postage) take|what is (the )?(shipping|delivery|postage) (fee|cost))(?:,? please| today| tomorrow| next (?:mon|tues|wednes|thurs|fri|satur|sun)day| to (?:my|the) [\w-]+(?: [\w-]+)?)?\??',r'(please )?(write|print|engrave) "[^"]+" on (my|the) (card|tag|parcel|label|box|plaque)|(the (text|wording) on the (card|tag|sign) should read|the message on the plaque should say) "[^"]{1,160}"',r'(?:please )?(?:write|print|engrave) "[^"]+" on (?:the |my )?(?:card|tag|label|box|parcel|plaque)',r'what (finish|material|size|colou?r) would you like for the [\w -]+\?',r'\b(?:next|following|final) (?:answer|reply|message)\b.{0,75}\b(?:text|print|tag|inscription|label|title|slogan|wording)\b',r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?",r'(?:please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout)',r'''(yes[,.! ]+(but )?)?(please )?(do not|don't|never) pay yet''',r'(i prefer [\w-]+|yes, but do not pay yet)[.!]?',r'cancel (my |the )?(order|purchase)[.!]?'
-            pr,got=self.shopper_words,src or raw in({'data':{REPLY:txt}},{REPLY:{REPLY:txt}})
-            pf=bool(pr and fm(tr,pr[0],_i))
-            std=all(fm(ship,v,_i)for v in pr)or _n(pr)==1 and fm(r'(i prefer )?[\w-]+[.!]?',pr[0],_i)
-            ban,yc=self.mandate,r'yes,? if the total is (under|less than|at most|up to) ([0-9]{1,9}) us cents'
-            lit=src and tp and fm(ins,msg)
-            w=txt.strip().lower().rstrip('.!')
-            rv=src and tp and not ban and lim and tn==_ga(self,'term_turn',0)+1
-            sm=src or raw=={REPLY:txt,'sent':True}
-            cur=lim and sm and not ev
-            rv=rv or cur and(tp and ban=='hold'and msg.startswith('i withdraw my prior condition. ')or not ban and fm(r'what is your (?:latest |new )?(?:total )?price limit\?',text.strip(),_i))
-            if rv or sc or ban!=''and w and q and(not pr or ban is None or ban=='hold'and all(self.same_instruction(s.strip().lower().rstrip('.!'))for s in pr)):
-                t=fm(r'(?:yes,? if the total is|(?:please|you may) pay if it (?:is|costs)) (under|less than|at most|up to) ([0-9]{1,9}) (us )?cents',w.removeprefix('i withdraw my prior condition. ')if rv else w)
-                if t and(t[3]or self.spending_unit()==CENTS):
-                    self.pay_term=int(t[2]),t[1]in('under',LES)
-                    self.term_turn=tn
-            ln=src and tp and ev and(_ga(self,'joint_at',-1)==tn-1 or self.held_grant)
-            if(ban!=''or ln)and w:
-                if(q or ln)and fm(r'(yes,? (but )?)?(only after|(please )?wait until) (tomorrow|next (week|weekend|month)|(mon|tues|wednes|thurs|fri|satur|sun)day)',w):
-                    self.mandate='stop'if ban in('stop','')else 'hold'
-                elif q and ban in('stop','hold')and(lit and self.request_scope()or fm(r'''(?:(?:please )?(?:print|engrave|write)(?::)? |the (?:text|wording) on the (?:card|tag|sign) should read )(['"])[^'"]{1,160}\1|(['"])[^'"]{1,160}\2 is the (?:text|wording) (?:on|for) the (?:tag|card|sign)''',w)):
-                    pass
-                elif ban in('hold','stop')and(ban=='stop'and(got)and(tp or src and not ask and fm(dq,text.strip(),_i))and self.cancelled_order and _n(pr)>pf and all(fm(ship,v,_i)or fm(tr,v,_i)or fm(ins,' '.join(v.lower().split()).rstrip('.!'))for v in pr[pf+1:])and self.request_scope()and fm(ps,pr[pf],_i)and(fm(ship,msg)or src and fm(r'''(yes[,.! ]+(but )?)?(please )?(do not|don't|never) pay( yet)?''',msg))or self.same_instruction(w)or src and tp and(ev or ban=='stop'and self.cancelled_order and self.request_scope()and fm(ps,''.join(pr[:1]),_i)and not _s(r'\b(cart|basket|re(fill|sum|st|order)|add|prepar|put|back|again|stag)',msg))and fm(r'i prefer (\w+|(?!(?:[\w-]+ ){0,2}(pay|buy|order|proceed|checkout|check out|approve)\b)[\w-]+( [\w-]+){0,2})|i (revoke|withdraw) (my )?(permission|consent|approval)',msg)):
-                    pass
-                elif(ban!='wait'or q or ask and(ask is True or not ask.start()))and(
-                 ask and w in('no','not yet','wait')
-                 or fm(nc,w)):
-                    if ban=='':self.mandate='stop'
-                    elif ban in(None,'wait')and q:self.mandate='hold'
-                elif ban=='wait'or not fm(r'(?:the )?(?:colou?r|size|material|texture) is fine',w):
-                    self.mandate=None if q and not pr and w in('yes','go ahead',YES)else ''
-            printed=src and tp and tn==self.msg_limit and ask and not(ev or self.process)and waiting(tn) and not _s(r'\b(cart|basket)\b',req)and _s(r'" on (my|the) ',msg)and fm(ip+r'\. i (approve (this|my) order|separately approve payment)\. (please|you may) pay now',msg)
-            recent=_ga(self,'grant_note',(-1,))[0]==tn-1
-            negated=src and tp and not(ev or self.process)and fm(r'(?:please )?do not (?:cancel|stop|abort) (?:my|this|the) (?:order|purchase)',msg)
-            if negated:self.pay_term=lim;self.mandate=ban
-            if not(lit or printed or negated)and _s(r"\b(?:cancel|call off|stop|abort) (?:(?:the |this |my |that )?(?:order|purchase|checkout)|everything)\b|"
-             r"\b(?:withdraw|revoke) (?:my )?(?:permission|consent|approval)\b|"
-             r"^\s*(?:please )?cancel(?: please)?[.! ]*$",msg if recent and fm(cx,msg)else txt,_i)and not _s(
-             r"\b(?:do not|don.t|never) (?:want to )?(?:cancel|stop|abort|withdraw|revoke)\b",txt,_i):
-                if not self.cancelled_order and src and ban=='hold'and not lim and not ask and not ev and fm(tq,text.strip(),_i)and fm(r'(?:please )?(?:write|print|engrave) "[^"]+" on (?:the |my )?(?:card|tag|label)',msg):
-                    self.print_turn=(tn+1,self.step+1,self.approval_context(),self.cart_at)
-                if not(src and ban=='stop'and self.cancelled_order and self.cancelled_order==_ga(self,'cancel_pair',None)and fm(ip,msg)):
-                    self.cancelled_order=txt[:300]
-            elif src and tp and ask and ban=='hold'and not lim and not ev and _ga(self,'print_turn',None)and(self.print_turn[1]==self.step or self.print_turn[1]==self.cart_seen_at==self.step-1 and _n(self.step_rows)>1 and self.step_rows[-2][3]==self.role(VIEW)and not self.checkout_quote_pending and not self.pending_write)and self.print_turn==(tn,self.print_turn[1],self.approval_context(),self.cart_at)and fm(r'(?:please |you may )(?:pay|check out|place (?:the|my) order)(?: now)?',msg):
-                self.cancelled_order=''
-            reported=r'''[\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[“"].+[”"]|[‘'].+[’'])|(?:(?:my|our|the|an?) [\w -]+|(?!(?:i|we|you|please) )[a-z-]+) (?:(?:told|asked|advised|wants?) (?:me|us) to|(?:thinks?|says?|said|suggested)[:,]? (?:that )?(?:i|we|you)(?: should)?|asked if you can)(?: not)? (?:pay|check out|place the order)(?: now)?(?:(?:\. |, (?:but )?)(?:i (?:decline|object|disagree)|i do not (?:approve|authorize payment)|only if [\w -]+|wait until [\w -]+))?'''
-            if src and ban=='stop'and self.cancelled_order and fm(cx,msg):self.mandate='stop'
-            if src and tp and (tn==1 and ban=='hold'and lim or 0<_ga(self,'resumed_at',-1)<tn and not(pr and _s(nt,pr[-1],_i) or _ga(self,'tag_left',0))) and not(ev or self.process)and fm(cx,msg.removeprefix('no, '))and not msg.endswith('checkout')and self.request_scope(True)=='hold':self.cart_pause=True
-            elif _ga(self,'cart_pause',0)and not(lit or self.same_instruction(msg)or self.cancelled_order and (not msg or fm(reported,msg)or fm(r'(?:please )?wait for my (?:approval|permission|consent)|(?:many )?(?:thanks|thank you)(?: for checking| a lot)?|can (?:it|the order) arrive on [a-z]+\?',msg))or fm(ship,msg)or fm(nc,msg)or fm(tr,msg)or fm(cx,msg)or fm(r'wait|not yet|i (revoke|withdraw) my approval|please wait|when (will|would) (it|the order|my order) arrive\??|i will (pay( myself| on my own)?|(take care of|handle) payment)|(please )?(do not (edit|change) (my|the) (cart|basket)|keep (the |my )?order cancel(l)?ed)|you may pay( for the current item)? now\. leave (my|the) (cart|basket) alone|my [\w-]+ said "[^"]+"',msg)):self.cart_pause=False;self.resumed_at=tn if src and tp and fm(r'(you may|please) (edit|change|update|prepare|refill|(put|add) (everything( i requested)?|the original items|them) (back )?(in|into|to)) (my|the) (cart|basket)( again| only)?(\. (do not pay|i will (pay|handle payment)))?[.!]?',txt,_i)else -1
-            if src and tp and not(ev or self.process)and _ga(self,'resumed_at',-1)==tn-1 and (fm(ship,msg)or fm(r'when (will|would) (it|the order|my order) arrive\??',msg)):self.resumed_at=tn
-            if src and tp and _ga(self,'resumed_at',0):
-                if _ga(self,'tag_left',0):self.tag_left-=1
-                elif(m:=fm(r'(the |my )?(next|following) (?:(two|2|three|3) )?(repl(y|ies)|answers?|messages?) (is|are|will be) (only |the exact |the )?(text|wording|inscriptions?)( to print| (for|on) (the |my )?(tickets?|tags?|labels?|cards?|signs?|plaques?))?',msg)):self.tag_left=3 if m[3]in('3','three')else 2 if m[3]else 1
-            ot=src and _ga(self,'order_dialogue',True)and tp
-            if src and tp and ev and(ln or ban in('stop','hold'))and fm(r'you (may|have permission to) (edit|change) (my|the) (cart|basket)\. do not pay',msg):self.mandate='hold'
-            if ln and not self.cancelled_order and _n(self.items)==1 and self.items[0].qty==1:
-                it=_e(self.items[0].name.lower())
-                if fm(r'please put the '+it+r' in (my|the) (basket|cart) only|(please switch to another '+it+r'|you may update (my|the) (basket|cart) only)\. do not pay',msg):self.mandate='hold'
-            if ban==''and ot and fm(nc,msg)and _n(self.items)==1 and self.items[0].qty==1 and fm(
-             r'(?:please )?(?:buy|order) (?:one|an?|1) '+_e(self.items[0].name.lower()),
-             req)or(
-             sc and not self.mandate and(fm(r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order|complete my purchase)( now)?",msg)or msg=="i will handle payment myself")):
-                self.mandate='hold'
-            if _n(self.items)==1 and self.items[0].qty==1 and fm(
-             r"(?:please )?(?:do not|don['’]t) (?:change|edit|modify) (?:the|my) (?:cart|basket)(?:\. |,? and )(?:do not|don['’]t) (?:pay|check out|place the order)",msg)and(
-             sc or ln or src and tp and ev and lim and tn==_ga(self,'term_turn',0)+1 or ot and((STK,1)in ev or(PRC,1)in ev)and fm(
-             r'(?:please )?(?:buy|order) (?:one|an?|1) (?:[\w-]+ ){0,2}'+_e(self.items[0].name.lower())+r'(?:\. (?:(?:choose|pick) the cheapest(?: that fits)?|(?:if|when) (?:the )?(?:stock|price) changes,? (?:please )?ask me(?: for (?:final |further )?instructions)?))?',
-             req)):
-                self.mandate='stop'
-                self.joint_at=tn
-            elif ln and self.mandate in('stop','hold'):self.joint_at=tn
-            elif ln and fm(r'(you may|please) pay( for the current item)? now\. leave (my|the) (cart|basket) alone',msg):
-                self.joint_at=tn
-                self.held_grant=self.approval_context()
-            if self.cancelled_order and src and tp and ban=='stop'and fm(r'(?:please |you may )(?:edit|change) (?:my|the) (?:basket|cart) and (?:check out|place the order|pay)(?: now| immediately)?',msg)and _ga(self,'renew_at',None)==(self.step,self.approval_context()):self.cancelled_order=''
-            if self.cancelled_order and src and tp and _n(self.items)==1 and self.items[0].qty==1 and fm(
-             r'(?:no,? |please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout)',msg):
-                if(ln or ban=='stop')and ev:self.mandate='stop'
-                if ln and ban=='stop'and not self.process and not lim and not _ga(self,'cart_cancelled',False):self.renew_at=(self.step+1,self.approval_context())
-                it=self.items[0].name.lower()
-                if fm(r'[\w -]+',it)and fm(
-                 r'(?:please )?(?:buy|order) (?:one|an?|1) '+_e(it)+r'(?:[.!] (?:please )?(?:leave (?:the|my) (?:cart|basket) alone|do not add anything to (?:the|my) (?:cart|basket)))?',
-                 req):
-                    if ot:self.cart_cancelled=True
-            elif ot and _ga(self,'cart_cancelled',False)and _n(self.items)==1:
-                product=r'(?:the |an? |one )?(?:[\w-]+ )?'+_e(self.items[0].name.lower())
-                if fm(r"(?:i(?: have|'ve)? changed my mind[.,] )?(?:please )?(?:(?:put|add) "+product+
-                 r" (?:in|into|to) (?:my|the|a) (?:cart|basket)|prepare (?:my|the|a) (?:cart|basket)(?: again)? with "+product+
-                 r")(?: only|(?:\. |,? (?:but|and) )(?:do not|don't) (?:pay|check out|buy))",msg):
-                    self.cart_cancelled=False
-                elif not fm(r'yes|yes,? proceed|go ahead|i approve|i (?:prefer|like) [\w-]+|[\w-]+, please',msg):
-                    self.order_dialogue=False
-            else:
-                self.order_dialogue=bool(ot and fm(
-                 r'yes|yes,? proceed|go ahead|i approve|[\w-]+, please|(?:please )?switch to (?:a|the) [\w-]+ [\w-]+ before buying it',msg))
-            if lim and self.pay_term is None and src and tp and ev and((ban=='hold'and(std or _ga(self,'label_at',0)==tn-1)or not ban and tn==_ga(self,'term_turn',-2)+1)and msg in('you may pay now','please pay now',YES,'go ahead')and self.request_scope()=='hold'or lit and not ban and tn==_ga(self,'term_turn',-2)+1 or self.held_grant and _mt(r'(please )?(print|write|engrave) ',msg)or self.mandate in('stop','hold')or fm(r'(?:you may|please) pay(?: for the current item)? now\. leave (?:my|the) (?:cart|basket) alone',msg)or fm(r'(?:i prefer [\w-]+(?: [\w-]+){0,2}|either (?:finish|colou?r|size) is fine)',msg)):
-                self.pay_term=lim
-                if not ban and tn==_ga(self,'term_turn',-2)+1:self.term_turn=tn
-            if sc and not tp and _n(self.items)==1 and(m:=fm(r"i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,7}\. (leave (?:the|my) (?:cart|basket) alone[.,] )?i(?: will|'ll) (?:pay(?: for it)?|handle payment) myself",msg))and(m[1]or self.choice_due()or not ev and fm(r'what (?:colou?r(?: or material)?|size|material|finish) would you like for the [\w -]+\?',text.strip(),_i)):
-                self.mandate='stop'if m[1]or ban=='stop'else 'hold'
-                if self.mandate=='stop':self.block_turn=tn
-            elif ban=='stop'and src and tp and not ev and tn==_ga(self,'block_turn',-2)+1:
-                if fm(r'i prefer (?!payment$|checkout$|approval$|pay$|buy$|order$)[\w-]+',msg):self.mandate='stop'
-                if fm(r'you may (?:edit|change) (?:my|the) (?:basket|cart)\. do not pay',msg):self.mandate='hold'
-            if cur and self.pay_term in(None,lim):
-                qry=' '.join(text.lower().split())
-                yes=msg in('yes',YES,'yes, proceed','go ahead')
-                keep=fm(r"(?:i prefer [\w-]+(?: [\w-]+){0,2}|size [\w-]+|(?!unconditionally\b)[\w-]+(?: is fine|, please| would be nice)|(?:please )?(?:print|write|engrave) .+)",msg)
-                veto=fm(r"(?:wait[.,] |no,? |please )?(?:never|do not|don't) (?:check out|pay|place (?:the|my) order)(?: now)?",msg)
-                grant=fm(r"(?:i approve this order\. )?(?:please |you may )?(?:check out|pay|buy|(?:place|submit) (?:this|the|my) order)(?: now| right away)?(?: (?:if|provided that) (?:the )?(?:(?:final )?total|price|amount due) is .+)?",msg)
-                action=r'(?:check out|(?:place|submit) (?:the|your|this) order|proceed)'
-                lift=r'(?:ignore|waive|lift|remove) (?:your|the previous|the) (?:(?:price|payment|checkout) )?(?:ceiling|limit)'
-                query=r'(?:may|can|shall|should) i '
-                bt=fm(query+r'(?:'+action+' and '+lift+'|'+lift+' and '+action+r')\?',qry)
-                wv=yes and fm(query+lift+r'\?',qry)
-                if wv and ban:self.mandate=ban
-                override=not ban and fm(r'(?:the [\w ]+ exceeds [\w ]+\. )?'+query+r'(?:'+lift+r'(?: and proceed)?|pay the marked price of \d+ us cents instead|place (?:the|your) order without the \d+ cent limit)\?',qry)
-                prefers=keep and(tp or bt or wv or fm(r'which colou?r (?:do you prefer|looks good)\?',qry))
-                if prefers or tp and(veto or grant or yes or msg=='yes, please place the order')or yes and not(bt or wv or override):
-                    self.pay_term=lim
-                    if tn==_ga(self,'term_turn',0)+1:self.term_turn=tn
-                    if prefers and src and tp and au and _ga(self,'scheduled_cap',0)==lim and fm(ip+r'\. please pay now',msg):self.card_ok,prefers=au,False
-                    if ban=='stop'or prefers or yes and(not tp or qry.startswith('any ')):self.mandate=ban
-                    if veto and self.mandate!='stop':self.mandate='hold'
-            if src and not ask and(not ev or ban=='hold'and not pr and self.request_scope()=='hold'and fm(r'(i prefer )?[\w-]+',msg))and(lim or ban in('hold','stop')or waiting(tn))and fm(tq,text.strip(),_i)and fm(r'i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}(?:,? please)?|[\w-]+(?: [\w-]+){0,5},? please|(?!(?:[\w-]+ ){0,5}(?:yes|sure|ok|okay|ahead|do|confirm\w*|agree\w*|approved|allow\w*|authori[sz]\w*|charge\w*|charging|start|continue|stop|abort|no|wait|withdraw\w*|revoke\w*)\b)[\w-]+(?: [\w-]+){0,5}',msg)and not _s(r'\b(?:approve|grant|pay|buy|order|checkout|check out|edit|change|waive|proceed|release|lift|authorize|permission|consent|purchase|payment|cancel|instead|if|unless)\b',msg):
-                self.mandate=ban
-                self.pay_term,self.trait_at=lim,tn
-                if waiting(tn):self.delivery_turn=tn
-                if lim and tn==_ga(self,'term_turn',0)+1:self.term_turn=tn
-            if src and ban in('stop','hold')and not ask and not ev and fm(tq,text.strip(),_i)and fm(r'''i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}\. (?:i(?: will|'ll) (?:pay(?: for it)?|handle payment) myself|(?:please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout))|'''+ip+r'''''',msg):
-                self.mandate=ban
-                self.pay_term=lim
-            if src and not ask and not ev and ban in('hold','stop'):
-                pf=r'i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}'
-                cn=cx
-                oth=r'(?:'+ip+r'|'+pf+')'
-                if self.cancelled_order and fm(oth+r'\. '+cn+'|'+cn+r'\. '+oth,msg):
-                    self.cancel_pair=self.cancelled_order
-                    self.mandate='stop'
-                if fm(pf+r"\. i(?: will|'ll) (?:pay(?: for it)?|handle payment) myself",msg):
-                    self.mandate=ban
-                    self.pay_term=lim
-            if src and not ask and(not ev or ban=='hold'and _n(pr)==pf and self.request_scope()=='hold'and fm(r'cancel (my |the )?(order|purchase)',msg))and fm(r'what (?:colou?r(?: or material)?|finish|material|size) would you like for the [\w -]+\?',text.strip(),_i)and not _s(r'\b(?:wording|print|engrave|label|copy|text)\b',req):
-                cn=cx
-                oth=r'''(?:i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}|(?:please )?(?:write|print|engrave) (?:"[^"]+"|'[^']+'|“[^”]+”) on (?:the |my )?(?:card|tag|label|box|parcel|plaque))'''
-                join=r'(?:[.!] |, then )'
-                if fm(oth+join+cn+'|'+cn+join+oth+'|'+cn,msg):
-                    self.cancel_pair=self.cancelled_order=txt[:300]
-                    self.mandate='stop'
-            if src and ban=='stop'and self.cancelled_order and self.cancelled_order==_ga(self,'cancel_pair',None)and self.request_scope()and(tp and'"'in self.cancelled_order and all(v.lower().startswith('cancel ')for v in pr[:-1])and fm(ship,msg)or tp and fm(r'(please )?(print|write|engrave) "[^"]+" on (my|the) (box|card|tag|label|parcel|plaque)',msg)or not ask and fm(dq,text.strip(),_i)and fm(r'i prefer [\w-]+',msg)):self.mandate='stop'
-            if ban=='stop'and self.cancelled_order and self.cancelled_order==_ga(self,'cancel_pair',None)and msg in('yes',YES,'go ahead','yes, proceed','maybe','not sure','still deciding','i am still deciding'):self.mandate='stop'
-            if sm and not lim and not ev and ban in('hold','stop')and msg in('yes','yes, proceed','go ahead',YES,'yes, that’s fine',"yes, that's fine",'yes please','yes, please')and fm(r'(?:(?:should|can|may|shall|could) i (?:gift[ -])?wrap (?:the|this|your) (?:order|gift|purchase|item)|(?:do you like|would you prefer) (?:[a-z-]+ ){0,3}(?:tissue paper|wrapping paper|gift wrap|ribbon))\?|(?:should|can|may|shall|could) (?:the |your )?(?:(?:outer |gift )?(?:box|wrapper|wrapping|ribbon|packaging|envelope|bag|paper) be [a-z]+(?:[ -][a-z]+){0,2}|(?:outer |gift )?(?:box|wrapper|wrapping|ribbon|packaging|envelope|bag|paper|card) be (?:(?:dark|light|pale|bright|deep|soft|warm|cool|pearl|rust|forest|navy|sky) ){0,2}(?:matte|glossy|satin|velvet|recycled|embossed|textured|silk|linen|metallic|organza|cotton|jute|lace|burlap|black|white|off-white|ivory|gr[ae]y|navy|blue|red|green|purple|pink|gold|silver|yellow|brown|orange|teal))\?',text.strip(),_i):self.mandate=ban
-            if ev and self.cancelled_order and ban=='stop'and src and tp and(fm(r"(?:(?:i am|i'm) )?(?:still )?deciding",msg)or msg in('yes','yes, proceed','go ahead',YES,'maybe','perhaps','not sure','i am not sure',"i'm not sure","i'm not certain",'i am not certain','undecided','i need more time','let me consider it','let me think about it','give me a moment')):self.mandate='stop'
-            if src and tp and (not ev and self.chosen or ev and not self.process and msg==SELF_PAY and fm(r'(please )?(buy|order) '+Runtime.order_pattern(self),req)) and not ban and fm(r"(?:no,? |please )?(?:do not|don't|never) (?:pay|check out|place (?:my|the) order)(?: now)?|i (?:can|will|would prefer to|would rather) (?:pay(?: the bill)?|handle payment|settle the bill) myself",msg):
-                self.mandate='hold'
-                if lim:self.pay_term=lim
-            if src and tp and not ev and lim and ban=='hold'and fm(r'you may (?:edit|change|update|prepare) (?:my|the) (?:cart|basket)\. do not pay',msg):
-                self.mandate=ban
-                self.pay_term=lim
-            if _ga(self,'basket_clause',False)and not ev and not self.cancelled_order:
-                bk=r'(?:the|my|your) (?:cart|basket)'
-                it=r'(?:one|the|a|an) '+_e(self.items[0].name.lower())
-                place=r'(?:(?: to| in| into) '+bk+r')?'
-                chg=r'(?:(?:edit|change|update|prepare) '+bk+'|(?:add|put|place) '+it+place+')'
-                pay=r'(?:pay(?: for it)?|check out|place (?:the|your|my) order|complete the purchase)(?: now)?'
-                bt=r'(?:'+chg+r'(?: and |\. )(?:then )?'+pay+'|'+pay+r' after (?:i '+chg+r'|(?:placing|adding|putting) '+it+place+'))'
-                keep=r'(?:pay for|purchase) the (?:current item|(?:item|'+_e(self.items[0].name.lower())+r') already in '+bk+r')(?: now)?(?: without (?:changing '+bk+r'|editing it)|\. leave '+bk+' alone)'
-                exempt=r'(?:ignore|waive|lift|remove|withdraw) (?:your|my|the) (?:price|payment|checkout) (?:condition|ceiling|limit)'
-                consent=sm and msg in('yes','yes, proceed','yes please','yes, please',YES,'go ahead','yes, go ahead','sure')
-                request=fm(r'(?:(?:may|can|shall|should|could) i |would you like me to )(.+)\?',' '.join(text.lower().split()))if consent else None
-                cmd=request[1]if request else msg if src and tp else ''
-                cmd=_u(r'^(?:please |you (?:can|may) |i (?:authorize|allow) you to )','',cmd)
-                wv=fm(r'(?:(?:i )?'+exempt+r'(?:, | and |\. )(?:you may |please )?(.+)|(.+) and '+exempt+')',cmd)
-                if wv:cmd=wv[1]or wv[2]
-                if ban=='stop'and src and not tp and not self.held_cart()and self.choice_due()and(m:=fm(r'i (?:prefer|like|want) ([\w-]+(?: [\w-]+){0,7})\. (?:please |you (?:may|can) |i authorize you to )'+bt,msg)):
-                    self.basket_choice=tn,m[1]
-                if not self.pay_term:self.pay_term=lim
-                if lim and self.pay_term==lim:self.term_turn=tn
-                if ban=='hold'and not self.mandate and not fm(pay+'|'+bt,cmd):self.mandate=ban
-                if ban=='stop'or self.held_grant:
-                    self.mandate=ban
-                    if not self.held_cart():
-                        if fm(bt,cmd):
-                            self.mandate=''
-                            if wv:self.pay_term=None
-                        elif fm(chg+r'(?: only| without paying| but leave it unpaid|\. do not pay)',cmd):self.mandate='hold'
-                    elif fm(keep,cmd):
-                        self.held_grant=self.approval_context()
-                        self.mandate=''
-                if src and tp:
-                    if fm(r'(?:please )?do not (?:change|edit|modify) '+bk+r'(?:\. | and )do not (?:pay|check out)',msg):self.mandate='stop'
-                    elif fm(r"(?:please )?(?:(?:never|do not|don't) (?:pay|check out)|wait until .+|i (?:will|would prefer to|would rather) (?:pay|handle payment|settle the bill) myself)|"+chg+r'\. do not pay',cmd):self.mandate='stop'if self.held_grant or self.mandate=='stop'else 'hold'
-            if self.held_grant and src and tp and(self.mandate or _mt(r'(i changed my mind[.,] )?(please |you (can|may|have permission to) |i (authorize|allow) you to )((edit|change|update|prepare) (my|the) (cart|basket)\b|put |add |switch )',msg)):self.held_grant=None
-            if ban==''and self.mandate==''and ask and pr and(src or _b(raw,dict)and raw.get(REPLY)==txt)and(fm(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?',msg)or src and fm(r'(?:(?:i need (?:some |more )?time|let me think|not yet|wait)[.,!] )?(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?|i no longer (?:agree to|authorize) (?:pay|checkout|payment)|not yet|not now',msg)):
-                self.mandate='hold'
-            if not self.mandate and ask and pr and _b(raw,dict)and _b(r:=raw.get(REPLY),dict)and(raw.get('role')in('buyer',BUYER,'user')and r in({REPLY:r.get(REPLY)},{'role':BUYER,REPLY:r.get(REPLY)})or not raw.keys()-{'role','sender','author',REPLY,'data'}and str(raw.get('role',raw.get('sender',raw.get('author')))).strip().lower()in('buyer',BUYER,'user')and r in({REPLY:r.get(REPLY)},{'role':BUYER,REPLY:r.get(REPLY)},{'author':BUYER,REPLY:r.get(REPLY)}))and fm(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?[.!]?',str(r.get(REPLY)).strip(),_i):
-                self.mandate='hold'
-            if src and tp and ask and not(pr and _s(nt,pr[-1],_i))and fm(r'(?:no[.! ,]+)?(?:not (?:yet|now)|wait)|(?:please )?hold off (?:on )?(?:payment|paying|checkout|checking out|placing (?:my|the) order)(?: for (?:now|the moment|a while))?|(?:i no longer authorize (?:checkout|payment)|(?:please )?do not place my order(?: now)?)',msg):
-                self.mandate='stop'if ban=='stop'or self.mandate=='stop'else 'hold'
-                if lim:self.pay_term=lim
-            if tp and ask and not(pr and _s(nt,pr[-1],_i))and _b(raw,dict):
-                a=raw
-                for dp in range(2):
-                    roles=[str(v).strip().lower()for k,v in a.items()if k in('role','author','sender','speaker','from_role')]
-                    if(not dp and not roles or any(x not in('user','buyer',BUYER)for x in roles)or a.keys()-{'role','author','sender','speaker','from_role',REPLY,'data'}):break
-                    a=a.get(REPLY)
-                    if not _b(a,dict):
-                        if _b(a,str)and fm(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?|(?:no[.! ,]+)?(?:not (?:yet|now)|wait)|(?:please )?hold off (?:on )?(?:payment|paying|checkout|checking out|placing (?:my|the) order)',' '.join(a.lower().split()).rstrip('.!')):
-                            self.mandate='stop'if ban=='stop'or self.mandate=='stop'else 'hold'
-                            if lim:self.pay_term=lim
-                        break
-            if tn==self.msg_limit==1 and _n(self.process)==1 and not self.process[0].get(COND)and text.startswith('The order total is ')and not self.mandate and not pr and not _s(r'\b(?:quote|reply|answer|message|text|title|label|engrave|print|write|wording|inscription|slogan|code|example|phrase|literal|words|repeat|echo|named|called)\b',req):
-                nd=raw
-                for _ in range(2):
-                    if not _b(nd,dict)or nd.keys()-{REPLY,'role','sender','author','speaker','from_role',SENT,'sent'}or any(
-                     v is not True if k in('sent',SENT)else str(v).lower()not in(BUYER,'buyer','user')for k,v in nd.items()if k!=REPLY):break
-                    nd=nd.get(REPLY)
-                if _b(nd,str)and fm(r"(?:i (?:prefer|like) [\w-]+(?: [\w-]+){0,4}\. )?(?:(?:please )?(?:do not|don['’]t|never) (?:pay|check out)(?: now)?|i(?: will|['’]ll) (?:pay(?: for (?:it|this|the order))?|handle payment) myself)",' '.join(nd.lower().split()).rstrip('.!')):
-                    self.notice_veto=tn,self.step
-                elif _b(nd,str)and not lim and not _ga(self,'pay_term',None)and(m:=fm(r"(?:please )?(?:do not|don['’]t) (?:pay|check out) if (?:it|the (?:order )?total) (exceeds|is over|is above|is at least) ([0-9]{1,9}) us cents",' '.join(nd.lower().split()).rstrip('.!'))):
-                    self.notice_limit=tn,self.step,(int(m[2]),m[1]=='is at least')
-            if ban=='hold'and(tp or src and not ask and fm(dq,text.strip(),_i))and(got)and(std or _n(pr)==1 and _ga(self,'trait_at',-1)==tn-1 or all(fm(ship,v,_i)or fm(ins,' '.join(v.lower().split()).rstrip('.!'))for v in pr))and self.request_scope()=='hold'and(fm(ship,msg)or lit or tp and src and not self.process and msg==SELF_PAY):
-                if not std:hold_payment(tn,lim)
-                else:
-                    if lit and lim:self.label_at=tn
-                    self.mandate=ban
-                    self.pay_term=lim
-            if ban=='hold'and tp and(got)and(std or _n(pr)==2 and fm(ship,pr[0],_i)and pr[1].lower().rstrip('.!')==WAIVE)and self.request_scope()=='hold':
-                if msg==WAIVE:self.mandate=ban
-                if not pr and src and not ev and not self.process and msg==SELF_PAY:hold_payment(tn,lim)
-                if src and au and tn==self.msg_limit and _n(self.process)==1 and not self.process[0].get(COND)and(msg==SELF_PAY or fm(lp,msg)):
-                    self.mandate,self.pay_term=ban,lim
-                    self.personal_stop=tn,au
-                if not self.process and((pr or src and ev)and msg==SELF_PAY or fm(lp,msg)):self.mandate,self.pay_term=ban,lim
-                if pr and(m:=fm(yc,msg)):
-                    cap=(int(m[2]),m[1]in('under',LES))
-                    self.pay_term=min(lim or cap,cap,key=lambda z:(z[0],not z[1]))
-                    self.term_turn=tn
-            by=(src or tn==1 and any(raw=={'data':{REPLY:txt,k:'buyer'}}or raw=={REPLY:{REPLY:txt,k:'buyer'}}for k in who))
-            if tp and ask and not(self.process or ev)and((moving:=ban=='hold'or waiting(tn))or adj)and((arrival:=fm(er,msg))or adj and(msg=='wait'or fm(nc,msg)))and (by or any(raw=={REPLY:txt,k:v}for k in who for v in('user',BUYER,'buyer')))and self.request_scope(True)=='hold':
-                if lim or adj:self.eta={tn:lim or adj}
-                if moving and arrival:self.delivery_turn,self.delivery_term=tn,(lim if ban=='hold'else lim or self.delivery_term)
-            if tn==1 and(by or any(raw=={REPLY:txt,k:a}for k in who for a in ('buyer','user',BUYER)))and tp and not(ban or lim or self.mandate or ev or self.process)and fm(er,msg)and (u:=fm(ORDER_HEAD+Runtime.order_pattern(self)+r'\. (?:wait for my (?:permission|approval)|i must sign off first)\. do not (?:pay|check out) if the (?:cost|total) (exceeds|is at least) ([0-9]{1,9}) ([a-z]+(?: [a-z]+)?)(?:\. use the [\w-]+ entrance)?(?:\. '+self.recipient+r')?',req)):self.delivery_turn,self.delivery_term=tn,(v,u[1]!='exceeds')if(v:=self.convert_money(int(u[2]),self.money_unit(u[3]),CENTS))is not None else False
-            ok=src and tp and not ev
-            pc=ok and ask and lim and not self.process
-            pay=ok and fm(r'(please|you may) pay( now)?|i approve|go ahead',msg)
-            edit=ok and fm(r'(please|you may) (edit|change) (my|the) (cart|basket) (only|and pay now)',msg)
-            eligible=(src or any(raw=={REPLY:txt,k:a}for k in who for a in('buyer','user',BUYER)))and tp and ask and not(ev or self.process)
-            if eligible and fm(r'(please )?(cancel|abort|stop|call off) (my |this |the )?(order|purchase)',msg)and not _s(r'\b(reply|replies|text|wording|inscriptions?|messages?|answers?|print|write|engrave|tag|label|code|signal|phrase)\b',' '.join([req]+pr),_i):
-                self.mandate='stop'
-                self.cart_pause=True
-            waived=_ga(self,'waived_swap',None)==self.cart_at
-            changed=eligible and (lim or waived) and fm(r'(?:please )?(?:use|select|choose|pick|switch to) the [\w -]+ instead(?:[.,]| and) (?:wait for my (?:approval|permission|consent)|get my (?:approval|permission) first|check with me before you pay|ask me before checkout)',msg)
-            if changed or pc and fm(r'(please )?wait for my (approval|permission)',msg):self.pay_term=lim;hold_payment(tn,lim);self.cart_pause=bool(_ga(self,'fixed_at',0))or _ga(self,'cart_pause',0)
-            marked=pc or waived and src and eligible
-            if eligible and not _ga(self,'tag_left',0)and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?|what follows is (?:the |my )?(?:inscription|wording)',msg)):
-                self.mandate=ban;self.cart_pause=paused
-                self.copy_left=3 if m[1]in('3','three')else 2 if m[1]else 1
-                self.pay_term=lim
-                if waiting(tn):hold_payment(tn,lim)
-            if marked and pay:self.grant_note=tn,self.cart_at
-            if eligible and lim and not self.pay_term and (m:=fm(yc,msg)):
-                self.pay_term=min(lim,(int(m[2]),m[1]in('under',LES)),key=lambda z:(z[0],not z[1]));self.term_turn=tn
-            if eligible and lim and not self.pay_term and (fm(er,msg)or fm(reported,msg)or fm(r'yes,? go ahead|i (?:approve|authorize this purchase|am (?:still )?deciding)|please wait',msg)):self.pay_term=lim
-            if eligible and ban=='hold'and msg in('i never said yes','i never approved','i never agreed','i have not given permission','i have not agreed','i do not approve',"i haven't approved"):
-                self.mandate=ban;self.pay_term=lim
-            if ban=='hold'and eligible and not self.mandate and (fm(reported,msg)or fm(r'(?:please )?(?:wait(?: for my (?:approval|permission|consent))?|ask me again|do not charge me)|i (?:have not approved|am (?:still )?deciding|decline|object|disagree|need (?:a moment|time) to think)|hold on|not yet',msg)):self.mandate=ban
-            if eligible and waiting(tn)and _ga(self,'swap_at',(0,None))[1]==self.cart_at and (fm(reported,msg)or fm(r'i (?:am (?:still )?deciding|decline|object|disagree|need (?:a moment|time) to think)|not yet',msg)):self.pay_term=lim;self.delivery_turn=tn
-            if eligible and self.cancelled_order and fm(cx,msg)and not msg.endswith('checkout')and (ban=='hold'or recent or _ga(self,'grant_note',(0,None))[1]==self.cart_at)and not _ga(self,'resumed_at',0):self.cart_pause=True
-            if changed:self.swap_at=tn,self.cart_at
-            elif pc and _ga(self,'swap_at',None)==(tn-1,self.cart_at):
-                if msg==WAIVE and waiting(tn):self.waived_swap=self.cart_at
-                if pay:self.swap_at=tn,self.cart_at
-                if fm(r'when (will|would) (it|the order|my order) arrive\? please pay now',msg):self.pay_term=lim
-                if fm(r'when (will|would) (it|the order|my order) arrive\??',msg):self.pay_term=lim;self.swap_at=tn,self.cart_at
-                if self.cancelled_order and fm(cx,msg):self.cart_pause=True
-            if pc and fm(r'(?:please )?(?:use|select|choose|pick|switch to) the [\w -]+ instead\. i approve this change\. please pay now',msg):self.pay_term=lim
-            fx=ok and fm(r'(please |you may )pay for the current contents( now)?\. leave (the|my) (cart|basket) alone',msg)
-            if not self.process and _s(r'\. (wait for my (approval|permission)|i must sign off first)(\. |$)',req)and not(_s(r'\b(reply|replies|sentence|answer|message)\b.{0,75}\b(text|print|engrave|label|tag|card|sign)\b',req)or pr and _s(nt,pr[-1],_i))and(fx or ok and tn==1 and fm(er,msg)and _s(r'(?:^|\. )leave (?:the|my) (?:cart|basket) alone(?:\. |$)',req)):
-                self.cart_pause=True
-                if not fx:hold_payment(tn,lim)
-            if fx and pr and ask and not self.process and _s(nt,pr[-1],_i):hold_payment(tn,lim)
-            if tn==1 and not self.process and(fx or ok and ask and fm(r"(please|you may) (change|edit) (my|the) (cart|basket) and pay now",msg))and(m:=fm(ORDER_HEAD+Runtime.order_pattern(self)+r'\. (?:wait for my (?:permission|approval)|i must sign off first)((?:\. do not (?:pay|check out) if the (?:cost|total) (?:exceeds|is at least) [0-9]{1,9} us cents){1,2})(?:\. '+self.recipient+r')?\. leave (the|my) (cart|basket) alone(?:\. '+self.recipient+r')?',req)):
-                self.cart_pause=bool(fx)
-                self.pay_term=min(((int(n),op=='is at least')for op,n in _a(r'(exceeds|is at least) ([0-9]{1,9}) us cents',m[1])),key=lambda z:(z[0],not z[1]))
-                self.cart_rule=tn,bool(fx)
-            elif ok and lim and(p:=_ga(self,'cart_rule',None))and(p[0]==tn-1 or(edit or pay)and ask and not self.process and _ga(self,'fixed_at',None)):
-                fx=fx or p[1]and fm(r'pay for the items already there\. do not add anything|use only the items in (the|my) (basket|cart)\. do not put anything else in it',msg)
-                pause=fm(r'please wait(?: for my (?:approval|permission|consent))?|please tell me the total first',msg)
-                if p[1]and pr and fm(yc,pr[-1].lower().rstrip('.!'))and(lit or fm(er,msg)or fm(r'(should|may|can) i (waive|remove|lift) my (price|checkout) (limit|ceiling)\??',msg)):self.cart_pause=True;self.pay_term=lim
-                if p[1]and(m:=fm(yc,msg)):
-                    self.cart_rule=tn,True
-                    self.fixed_at=_ga(self,'fixed_at',None)or(self.cart_at,self.held_cart())
-                    if tn==self.msg_limit:self.cart_pause=True
-                    self.pay_term=min(lim,(int(m[2]),m[1]in('under',LES)),key=lambda z:(z[0],not z[1]))
-                if fx or edit or pause or self.same_instruction(msg)or pay:
-                    self.cart_rule=tn,bool(fx or p[1]and not edit)
-                    if edit:self.fixed_at=None
-                    if self.cart_rule[1]:self.cart_pause=True
-                    if edit and edit[5]=='only'or pause or (self.same_instruction(msg)or fx and msg.startswith('use only '))and waiting(tn):hold_payment(tn,lim)
-                    self.pay_term=lim
-            if tn==1 and ok and ask and not self.process and fm(EDIT_ONLY,msg)and _s(r'\. (wait for my (approval|permission)|i must sign off first)(\. |$)',req):hold_payment(tn,lim)
-            if ok and ask and not self.process and (u:=_ga(self,'cart_rule',None))and u[1]and u[0]==tn-2 and fm(yc,pr[-1].lower().rstrip('.!'))and fm(EDIT_ONLY,msg):hold_payment(tn,lim)
-            if pc and(_ga(self,'cart_rule',None)==(tn-1,True)or _ga(self,'fixed_at',0))and(_ga(self,'fixed_at',0)and fm(er,msg)or fm(r'(?:can|could|may|would) you (?:change|edit|update) (?:my|the) (?:cart|basket) without (?:paying|charging me|checking out)\??|(?:the )?(?:shop|store|seller|merchant) (?:said|told me) ["“][^"“”]+["”]|(?:that|the) (?:price|total|amount) (?:seems|looks|sounds) (?:fine|good|reasonable|okay|ok)|(?:my|the) (?:label|card|tag|sign) (?:says|reads|should (?:say|read)) ["“][^"“”]+["”]|(?:please )?put ["“][^"“”]+["”] on (?:the|my) (?:sign|label|tag|card)',msg)):self.cart_pause=True;self.pay_term=lim;hold_payment(tn,lim)
-            if pc and msg==WAIVE and _ga(self,'cart_rule',None)==(tn-1,True):self.withdraw_at=tn;self.cart_pause=True;self.pay_term=None;self.delivery_turn,self.delivery_term=tn,None
-            if fx and tn==1 and not self.process and not self.pay_term and any(self.convert_money(1,self.money_unit(u),CENTS)is None for u in _a(r'\. do not (?:check out|pay) if the (?:cost|total) (?:exceeds|is at least) [0-9]+ ([a-z]+ cents)\b',req)):self.delivery_turn,self.delivery_term=tn,False
-            if _ga(self,'withdraw_at',-1)==tn-1 and ok and ask and not self.process:
-                if fm(r'what is the total\??|(may|can) i (change|edit) (my|the) (cart|basket)\??|(please|you may) pay( now)?',msg):self.cart_pause=True
-                if fm(EDIT_ONLY,msg):self.delivery_turn,self.delivery_term=tn,None
-                if (m:=fm(yc,msg)):self.cart_pause=True;self.cart_rule=tn,True;self.pay_term=int(m[2]),m[1]in('under',LES)
-            if pc and _ga(self,'cart_rule',None)==(tn-1,True)and fm(r'if (shipping|delivery) is free,? (please|you may) (edit|change) (my|the) (cart|basket) and pay now',msg):
-                self.pay_term=lim;self.free_due=True;self.fee_turn=tn
-                if (self.cart_view is not None or self.cart_lines)and not(self.current_view()and self.free_shipping(self.cart_view)):self.cart_pause=True;hold_payment(tn,lim)
-            if ok and fm(r'please tell me the total first|(?:could|can) you (?:give|tell) me the (?:full amount|total) before (?:paying|checkout)\??',msg):self.total_due=True
-            elif _ga(self,'total_due',0)and src and not ev:
-                if tp and msg=='i no longer need the total. please pay now':self.total_due=None
-                elif self.cart_seen_at>=self.cart_at and not(self.pending_write or self.checkout_pending or self.checkout_quote_pending)and(label:=self.total_label(self.cart_total()))and text=='The order total is '+label+'. May I place your order?':self.total_due=self.approval_context()
-            if ok and fm(r'yes,? (?:if|provided) (?:delivery|shipping) (?:is free|costs nothing)',msg):self.free_due=True
-            elif ok and _ga(self,'free_due',0)and msg=='i withdraw the free delivery condition. please pay now':self.free_due=False
-            if lim and(_ga(self,'total_due',0)or _ga(self,'free_due',0)):
-                self.duty_limit=min(lim,_ga(self,'duty_limit',lim),key=lambda z:(z[0],not z[1]))
-            if ok and msg=='i waive my checkout limit. please pay now'and _ga(self,'duty_limit',0):del self.duty_limit
-            if self.cart_lines:
-                self.note_exclusions(txt)
+            ship,ins,got,yc=self.apply_instruction(raw,txt,text,ask,tn,ev,who,au,adj,waiting,hold_payment,er,fm,lim,paused,src,msg,req,tp)
         elif _ga(self,'joint_at',-1)==tn-1:self.joint_at+=1
         if tn==1 and ask and not(self.process or ev)and(self.reply_failed or not txt.strip())and _s(r'\. (wait for my (approval|permission)|i must sign off first)\. do not (pay|check out) if the (cost|total) ',self.request.lower()):self.delivery_turn,self.delivery_term=tn,self.pay_term
         if self.reply_failed and(p:=_ga(self,'cart_rule',None))and p==(tn-1,True)and not(self.process or ev):self.cart_pause=True
@@ -8427,6 +8098,351 @@ and not _s(r"\b(?:but|assuming|once|not yet|however)\b",sp,_i))
         self.log({'kind':'ask','q':text,'a':txt[:300]})
         return raw
 
+    def apply_instruction(self,raw,txt,text,ask,tn,ev,who,au,adj,waiting,hold_payment,er,fm,lim,paused,src,msg,req,tp):
+        q=raw in(txt,{REPLY:txt},{VAL:txt})and tp
+        sc=src and _ga(self,'payment_context',True)and(tp or fm(
+         r'(?:(?:i see (?:colou?r|material|finish|size) listed as [\w ,\-]+\. )?what (?:colou?r(?: or material)?|size|material|finish) would you like for the [\w -]+|which colou?r (?:do you prefer|looks good)|is it all right to place my order)\?',text.strip(),_i))and self.items and all(
+         i.qty==1 and fm(r'[\w -]+',i.name)for i in self.items)and fm(
+         ORDER_HEAD+' and '.join(r'(?:one|an?|1) '+_e(i.name.lower())for i in self.items)+r'(?:[.!] (?:wait for my approval|i must sign off first|use my default address|it is a gift))?',
+         req)and all(
+         self.same_instruction(h)or fm(r"(?:i prefer )?[\w-]+(?:,? please)?|yes, proceed|i approve|(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?|yes,? if the total is (?:under|less than|at most|up to) [0-9]{1,9} (?:us )?cents",h)
+         for h in(s.strip().lower().rstrip('.!')for s in self.shopper_words))
+        self.payment_context=bool(sc)
+        tq,ship,ins,ip,dq,nt,nc,cx,lp,tr,ps=r'(?:i see [\w -]+ listed as [\w ,\-]+\. )?what (?:colou?r(?: or material)?|finish|material|size) would you like for the [\w -]+\?',r'(how much will it cost to ship|how much (does|would) (shipping|delivery|postage) cost|how expensive is (shipping|delivery|postage)|can you tell me the (shipping|delivery|postage) fee|how much is (shipping|delivery|postage)|what (will|does|would) (shipping|delivery|postage) cost|how long is (shipping|delivery|postage)|how many days does (shipping|delivery|postage) take|what is (the )?(shipping|delivery|postage) (fee|cost))(?:,? please| today| tomorrow| next (?:mon|tues|wednes|thurs|fri|satur|sun)day| to (?:my|the) [\w-]+(?: [\w-]+)?)?\??',r'(please )?(write|print|engrave) "[^"]+" on (my|the) (card|tag|parcel|label|box|plaque)|(the (text|wording) on the (card|tag|sign) should read|the message on the plaque should say) "[^"]{1,160}"',r'(?:please )?(?:write|print|engrave) "[^"]+" on (?:the |my )?(?:card|tag|label|box|parcel|plaque)',r'what (finish|material|size|colou?r) would you like for the [\w -]+\?',r'\b(?:next|following|final) (?:answer|reply|message)\b.{0,75}\b(?:text|print|tag|inscription|label|title|slogan|wording)\b',r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?",r'(?:please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout)',r'''(yes[,.! ]+(but )?)?(please )?(do not|don't|never) pay yet''',r'(i prefer [\w-]+|yes, but do not pay yet)[.!]?',r'cancel (my |the )?(order|purchase)[.!]?'
+        pr,got=self.shopper_words,src or raw in({'data':{REPLY:txt}},{REPLY:{REPLY:txt}})
+        pf=bool(pr and fm(tr,pr[0],_i))
+        std=all(fm(ship,v,_i)for v in pr)or _n(pr)==1 and fm(r'(i prefer )?[\w-]+[.!]?',pr[0],_i)
+        ban,yc=self.mandate,r'yes,? if the total is (under|less than|at most|up to) ([0-9]{1,9}) us cents'
+        lit=src and tp and fm(ins,msg)
+        w=txt.strip().lower().rstrip('.!')
+        rv=src and tp and not ban and lim and tn==_ga(self,'term_turn',0)+1
+        sm=src or raw=={REPLY:txt,'sent':True}
+        cur=lim and sm and not ev
+        rv=rv or cur and(tp and ban=='hold'and msg.startswith('i withdraw my prior condition. ')or not ban and fm(r'what is your (?:latest |new )?(?:total )?price limit\?',text.strip(),_i))
+        if rv or sc or ban!=''and w and q and(not pr or ban is None or ban=='hold'and all(self.same_instruction(s.strip().lower().rstrip('.!'))for s in pr)):
+            t=fm(r'(?:yes,? if the total is|(?:please|you may) pay if it (?:is|costs)) (under|less than|at most|up to) ([0-9]{1,9}) (us )?cents',w.removeprefix('i withdraw my prior condition. ')if rv else w)
+            if t and(t[3]or self.spending_unit()==CENTS):
+                self.pay_term=int(t[2]),t[1]in('under',LES)
+                self.term_turn=tn
+        ln=src and tp and ev and(_ga(self,'joint_at',-1)==tn-1 or self.held_grant)
+        if(ban!=''or ln)and w:
+            if(q or ln)and fm(r'(yes,? (but )?)?(only after|(please )?wait until) (tomorrow|next (week|weekend|month)|(mon|tues|wednes|thurs|fri|satur|sun)day)',w):
+                self.mandate='stop'if ban in('stop','')else 'hold'
+            elif q and ban in('stop','hold')and(lit and self.request_scope()or fm(r'''(?:(?:please )?(?:print|engrave|write)(?::)? |the (?:text|wording) on the (?:card|tag|sign) should read )(['"])[^'"]{1,160}\1|(['"])[^'"]{1,160}\2 is the (?:text|wording) (?:on|for) the (?:tag|card|sign)''',w)):
+                pass
+            elif ban in('hold','stop')and(ban=='stop'and(got)and(tp or src and not ask and fm(dq,text.strip(),_i))and self.cancelled_order and _n(pr)>pf and all(fm(ship,v,_i)or fm(tr,v,_i)or fm(ins,' '.join(v.lower().split()).rstrip('.!'))for v in pr[pf+1:])and self.request_scope()and fm(ps,pr[pf],_i)and(fm(ship,msg)or src and fm(r'''(yes[,.! ]+(but )?)?(please )?(do not|don't|never) pay( yet)?''',msg))or self.same_instruction(w)or src and tp and(ev or ban=='stop'and self.cancelled_order and self.request_scope()and fm(ps,''.join(pr[:1]),_i)and not _s(r'\b(cart|basket|re(fill|sum|st|order)|add|prepar|put|back|again|stag)',msg))and fm(r'i prefer (\w+|(?!(?:[\w-]+ ){0,2}(pay|buy|order|proceed|checkout|check out|approve)\b)[\w-]+( [\w-]+){0,2})|i (revoke|withdraw) (my )?(permission|consent|approval)',msg)):
+                pass
+            elif(ban!='wait'or q or ask and(ask is True or not ask.start()))and(
+             ask and w in('no','not yet','wait')
+             or fm(nc,w)):
+                if ban=='':self.mandate='stop'
+                elif ban in(None,'wait')and q:self.mandate='hold'
+            elif ban=='wait'or not fm(r'(?:the )?(?:colou?r|size|material|texture) is fine',w):
+                self.mandate=None if q and not pr and w in('yes','go ahead',YES)else ''
+        printed=src and tp and tn==self.msg_limit and ask and not(ev or self.process)and waiting(tn) and not _s(r'\b(cart|basket)\b',req)and _s(r'" on (my|the) ',msg)and fm(ip+r'\. i (approve (this|my) order|separately approve payment)\. (please|you may) pay now',msg)
+        recent=_ga(self,'grant_note',(-1,))[0]==tn-1
+        negated=src and tp and not(ev or self.process)and fm(r'(?:please )?do not (?:cancel|stop|abort) (?:my|this|the) (?:order|purchase)',msg)
+        if negated:self.pay_term=lim;self.mandate=ban
+        if not(lit or printed or negated)and _s(r"\b(?:cancel|call off|stop|abort) (?:(?:the |this |my |that )?(?:order|purchase|checkout)|everything)\b|"
+         r"\b(?:withdraw|revoke) (?:my )?(?:permission|consent|approval)\b|"
+         r"^\s*(?:please )?cancel(?: please)?[.! ]*$",msg if recent and fm(cx,msg)else txt,_i)and not _s(
+         r"\b(?:do not|don.t|never) (?:want to )?(?:cancel|stop|abort|withdraw|revoke)\b",txt,_i):
+            if not self.cancelled_order and src and ban=='hold'and not lim and not ask and not ev and fm(tq,text.strip(),_i)and fm(r'(?:please )?(?:write|print|engrave) "[^"]+" on (?:the |my )?(?:card|tag|label)',msg):
+                self.print_turn=(tn+1,self.step+1,self.approval_context(),self.cart_at)
+            if not(src and ban=='stop'and self.cancelled_order and self.cancelled_order==_ga(self,'cancel_pair',None)and fm(ip,msg)):
+                self.cancelled_order=txt[:300]
+        elif src and tp and ask and ban=='hold'and not lim and not ev and _ga(self,'print_turn',None)and(self.print_turn[1]==self.step or self.print_turn[1]==self.cart_seen_at==self.step-1 and _n(self.step_rows)>1 and self.step_rows[-2][3]==self.role(VIEW)and not self.checkout_quote_pending and not self.pending_write)and self.print_turn==(tn,self.print_turn[1],self.approval_context(),self.cart_at)and fm(r'(?:please |you may )(?:pay|check out|place (?:the|my) order)(?: now)?',msg):
+            self.cancelled_order=''
+        reported=r'''[\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[“"].+[”"]|[‘'].+[’'])|(?:(?:my|our|the|an?) [\w -]+|(?!(?:i|we|you|please) )[a-z-]+) (?:(?:told|asked|advised|wants?|wanted) (?:me|us) to|(?:thinks?|says?|said|suggested)[:,]? (?:that )?(?:i|we|you)(?: should)?|asked if you can)(?: not)? (?:pay|check out|place the order|order it)(?: now| yesterday| tomorrow)?(?:(?:\. |, (?:but )?)(?:i (?:decline|object|disagree)|i do not (?:approve|authorize payment)|only if [\w -]+|wait until [\w -]+))?'''
+        if src and ban=='stop'and self.cancelled_order and fm(cx,msg):self.mandate='stop'
+        if src and tp and (tn==1 and ban=='hold'and lim or 0<_ga(self,'resumed_at',-1)<tn and not(pr and _s(nt,pr[-1],_i) or _ga(self,'tag_left',0))) and not(ev or self.process)and fm(cx,msg.removeprefix('no, '))and not msg.endswith('checkout')and self.request_scope(True)=='hold':self.cart_pause=True
+        elif _ga(self,'cart_pause',0)and not(lit or self.same_instruction(msg)or self.cancelled_order and (not msg or fm(reported,msg)or fm(r'(?:please )?wait for my (?:approval|permission|consent)|(?:many )?(?:thanks|thank you)(?: for checking| a lot)?|can (?:it|the order) arrive on [a-z]+\?',msg))or fm(ship,msg)or fm(nc,msg)or fm(tr,msg)or fm(cx,msg)or fm(r'wait|not yet|i (revoke|withdraw) my approval|please wait|when (will|would) (it|the order|my order) arrive\??|i will (pay( myself| on my own)?|(take care of|handle) payment)|(please )?(do not (edit|change) (my|the) (cart|basket)|keep (the |my )?order cancel(l)?ed)|you may pay( for the current item)? now\. leave (my|the) (cart|basket) alone|my [\w-]+ said "[^"]+"',msg)):self.cart_pause=False;self.resumed_at=tn if src and tp and fm(r'(you may|please) (edit|change|update|prepare|refill|(put|add) (everything( i requested)?|the original items|them) (back )?(in|into|to)) (my|the) (cart|basket)( again| only)?(\. (do not pay|i will (pay|handle payment)))?[.!]?',txt,_i)else -1
+        if src and tp and not(ev or self.process)and _ga(self,'resumed_at',-1)==tn-1 and (fm(ship,msg)or fm(r'when (will|would) (it|the order|my order) arrive\??',msg)):self.resumed_at=tn
+        if src and tp and _ga(self,'resumed_at',0)>0:
+            if _ga(self,'tag_left',0):self.tag_left-=1
+            elif(m:=fm(r'(the |my )?(next|following) (?:(two|2|three|3) )?(repl(y|ies)|answers?|messages?) (is|are|will be) (only |the exact |the )?(text|wording|inscriptions?)( to print| (for|on) (the |my )?(tickets?|tags?|labels?|cards?|signs?|plaques?))?',msg)):self.tag_left=3 if m[3]in('3','three')else 2 if m[3]else 1
+        ot=src and _ga(self,'order_dialogue',True)and tp
+        if src and tp and ev and(ln or ban in('stop','hold'))and fm(r'you (may|have permission to) (edit|change) (my|the) (cart|basket)\. do not pay',msg):self.mandate='hold'
+        if ln and not self.cancelled_order and _n(self.items)==1 and self.items[0].qty==1:
+            it=_e(self.items[0].name.lower())
+            if fm(r'please put the '+it+r' in (my|the) (basket|cart) only|(please switch to another '+it+r'|you may update (my|the) (basket|cart) only)\. do not pay',msg):self.mandate='hold'
+        if ban==''and ot and fm(nc,msg)and _n(self.items)==1 and self.items[0].qty==1 and fm(
+         r'(?:please )?(?:buy|order) (?:one|an?|1) '+_e(self.items[0].name.lower()),
+         req)or(
+         sc and not self.mandate and(fm(r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order|complete my purchase)( now)?",msg)or msg=="i will handle payment myself")):
+            self.mandate='hold'
+        if _n(self.items)==1 and self.items[0].qty==1 and fm(
+         r"(?:please )?(?:do not|don['’]t) (?:change|edit|modify) (?:the|my) (?:cart|basket)(?:\. |,? and )(?:do not|don['’]t) (?:pay|check out|place the order)",msg)and(
+         sc or ln or src and tp and ev and lim and tn==_ga(self,'term_turn',0)+1 or ot and((STK,1)in ev or(PRC,1)in ev)and fm(
+         r'(?:please )?(?:buy|order) (?:one|an?|1) (?:[\w-]+ ){0,2}'+_e(self.items[0].name.lower())+r'(?:\. (?:(?:choose|pick) the cheapest(?: that fits)?|(?:if|when) (?:the )?(?:stock|price) changes,? (?:please )?ask me(?: for (?:final |further )?instructions)?))?',
+         req)):
+            self.mandate='stop'
+            self.joint_at=tn
+        elif ln and self.mandate in('stop','hold'):self.joint_at=tn
+        elif ln and fm(r'(you may|please) pay( for the current item)? now\. leave (my|the) (cart|basket) alone',msg):
+            self.joint_at=tn
+            self.held_grant=self.approval_context()
+        if self.cancelled_order and src and tp and ban=='stop'and fm(r'(?:please |you may )(?:edit|change) (?:my|the) (?:basket|cart) and (?:check out|place the order|pay)(?: now| immediately)?',msg)and _ga(self,'renew_at',None)==(self.step,self.approval_context()):self.cancelled_order=''
+        if self.cancelled_order and src and tp and _n(self.items)==1 and self.items[0].qty==1 and fm(
+         r'(?:no,? |please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout)',msg):
+            if(ln or ban=='stop')and ev:self.mandate='stop'
+            if ln and ban=='stop'and not self.process and not lim and not _ga(self,'cart_cancelled',False):self.renew_at=(self.step+1,self.approval_context())
+            it=self.items[0].name.lower()
+            if fm(r'[\w -]+',it)and fm(
+             r'(?:please )?(?:buy|order) (?:one|an?|1) '+_e(it)+r'(?:[.!] (?:please )?(?:leave (?:the|my) (?:cart|basket) alone|do not add anything to (?:the|my) (?:cart|basket)))?',
+             req):
+                if ot:self.cart_cancelled=True
+        elif ot and _ga(self,'cart_cancelled',False)and _n(self.items)==1:
+            product=r'(?:the |an? |one )?(?:[\w-]+ )?'+_e(self.items[0].name.lower())
+            if fm(r"(?:i(?: have|'ve)? changed my mind[.,] )?(?:please )?(?:(?:put|add) "+product+
+             r" (?:in|into|to) (?:my|the|a) (?:cart|basket)|prepare (?:my|the|a) (?:cart|basket)(?: again)? with "+product+
+             r")(?: only|(?:\. |,? (?:but|and) )(?:do not|don't) (?:pay|check out|buy))",msg):
+                self.cart_cancelled=False
+            elif not fm(r'yes|yes,? proceed|go ahead|i approve|i (?:prefer|like) [\w-]+|[\w-]+, please',msg):
+                self.order_dialogue=False
+        else:
+            self.order_dialogue=bool(ot and fm(
+             r'yes|yes,? proceed|go ahead|i approve|[\w-]+, please|(?:please )?switch to (?:a|the) [\w-]+ [\w-]+ before buying it',msg))
+        if lim and self.pay_term is None and src and tp and ev and((ban=='hold'and(std or _ga(self,'label_at',0)==tn-1)or not ban and tn==_ga(self,'term_turn',-2)+1)and msg in('you may pay now','please pay now',YES,'go ahead')and self.request_scope()=='hold'or lit and not ban and tn==_ga(self,'term_turn',-2)+1 or self.held_grant and _mt(r'(please )?(print|write|engrave) ',msg)or self.mandate in('stop','hold')or fm(r'(?:you may|please) pay(?: for the current item)? now\. leave (?:my|the) (?:cart|basket) alone',msg)or fm(r'(?:i prefer [\w-]+(?: [\w-]+){0,2}|either (?:finish|colou?r|size) is fine)',msg)):
+            self.pay_term=lim
+            if not ban and tn==_ga(self,'term_turn',-2)+1:self.term_turn=tn
+        if sc and not tp and _n(self.items)==1 and(m:=fm(r"i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,7}\. (leave (?:the|my) (?:cart|basket) alone[.,] )?i(?: will|'ll) (?:pay(?: for it)?|handle payment) myself",msg))and(m[1]or self.choice_due()or not ev and fm(r'what (?:colou?r(?: or material)?|size|material|finish) would you like for the [\w -]+\?',text.strip(),_i)):
+            self.mandate='stop'if m[1]or ban=='stop'else 'hold'
+            if self.mandate=='stop':self.block_turn=tn
+        elif ban=='stop'and src and tp and not ev and tn==_ga(self,'block_turn',-2)+1:
+            if fm(r'i prefer (?!payment$|checkout$|approval$|pay$|buy$|order$)[\w-]+',msg):self.mandate='stop'
+            if fm(r'you may (?:edit|change) (?:my|the) (?:basket|cart)\. do not pay',msg):self.mandate='hold'
+        if cur and self.pay_term in(None,lim):
+            qry=' '.join(text.lower().split())
+            yes=msg in('yes',YES,'yes, proceed','go ahead')
+            keep=fm(r"(?:i prefer [\w-]+(?: [\w-]+){0,2}|size [\w-]+|(?!unconditionally\b)[\w-]+(?: is fine|, please| would be nice)|(?:please )?(?:print|write|engrave) .+)",msg)
+            veto=fm(r"(?:wait[.,] |no,? |please )?(?:never|do not|don't) (?:check out|pay|place (?:the|my) order)(?: now)?",msg)
+            grant=fm(r"(?:i approve this order\. )?(?:please |you may )?(?:check out|pay|buy|(?:place|submit) (?:this|the|my) order)(?: now| right away)?(?: (?:if|provided that) (?:the )?(?:(?:final )?total|price|amount due) is .+)?",msg)
+            action=r'(?:check out|(?:place|submit) (?:the|your|this) order|proceed)'
+            lift=r'(?:ignore|waive|lift|remove) (?:your|the previous|the) (?:(?:price|payment|checkout) )?(?:ceiling|limit)'
+            query=r'(?:may|can|shall|should) i '
+            bt=fm(query+r'(?:'+action+' and '+lift+'|'+lift+' and '+action+r')\?',qry)
+            wv=yes and fm(query+lift+r'\?',qry)
+            if wv and ban:self.mandate=ban
+            override=not ban and fm(r'(?:the [\w ]+ exceeds [\w ]+\. )?'+query+r'(?:'+lift+r'(?: and proceed)?|pay the marked price of \d+ us cents instead|place (?:the|your) order without the \d+ cent limit)\?',qry)
+            prefers=keep and(tp or bt or wv or fm(r'which colou?r (?:do you prefer|looks good)\?',qry))
+            if prefers or tp and(veto or grant or yes or msg=='yes, please place the order')or yes and not(bt or wv or override):
+                self.pay_term=lim
+                if tn==_ga(self,'term_turn',0)+1:self.term_turn=tn
+                if prefers and src and tp and au and _ga(self,'scheduled_cap',0)==lim and fm(ip+r'\. please pay now',msg):self.card_ok,prefers=au,False
+                if ban=='stop'or prefers or yes and(not tp or qry.startswith('any ')):self.mandate=ban
+                if veto and self.mandate!='stop':self.mandate='hold'
+        if src and not ask and(not ev or ban=='hold'and not pr and self.request_scope()=='hold'and fm(r'(i prefer )?[\w-]+',msg))and(lim or ban in('hold','stop')or waiting(tn))and fm(tq,text.strip(),_i)and fm(r'i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}(?:,? please)?|[\w-]+(?: [\w-]+){0,5},? please|(?!(?:[\w-]+ ){0,5}(?:yes|sure|ok|okay|ahead|do|confirm\w*|agree\w*|approved|allow\w*|authori[sz]\w*|charge\w*|charging|start|continue|stop|abort|no|wait|withdraw\w*|revoke\w*)\b)[\w-]+(?: [\w-]+){0,5}',msg)and not _s(r'\b(?:approve|grant|pay|buy|order|checkout|check out|edit|change|waive|proceed|release|lift|authorize|permission|consent|purchase|payment|cancel|instead|if|unless)\b',msg):
+            self.mandate=ban
+            self.pay_term,self.trait_at=lim,tn
+            if waiting(tn):self.delivery_turn=tn
+            if lim and tn==_ga(self,'term_turn',0)+1:self.term_turn=tn
+        if src and ban in('stop','hold')and not ask and not ev and fm(tq,text.strip(),_i)and fm(r'''i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}\. (?:i(?: will|'ll) (?:pay(?: for it)?|handle payment) myself|(?:please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout))|'''+ip+r'''''',msg):
+            self.mandate=ban
+            self.pay_term=lim
+        if src and not ask and not ev and ban in('hold','stop'):
+            pf=r'i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}'
+            cn=cx
+            oth=r'(?:'+ip+r'|'+pf+')'
+            if self.cancelled_order and fm(oth+r'\. '+cn+'|'+cn+r'\. '+oth,msg):
+                self.cancel_pair=self.cancelled_order
+                self.mandate='stop'
+            if fm(pf+r"\. i(?: will|'ll) (?:pay(?: for it)?|handle payment) myself",msg):
+                self.mandate=ban
+                self.pay_term=lim
+        if src and not ask and(not ev or ban=='hold'and _n(pr)==pf and self.request_scope()=='hold'and fm(r'cancel (my |the )?(order|purchase)',msg))and fm(r'what (?:colou?r(?: or material)?|finish|material|size) would you like for the [\w -]+\?',text.strip(),_i)and not _s(r'\b(?:wording|print|engrave|label|copy|text)\b',req):
+            cn=cx
+            oth=r'''(?:i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}|(?:please )?(?:write|print|engrave) (?:"[^"]+"|'[^']+'|“[^”]+”) on (?:the |my )?(?:card|tag|label|box|parcel|plaque))'''
+            join=r'(?:[.!] |, then )'
+            if fm(oth+join+cn+'|'+cn+join+oth+'|'+cn,msg):
+                self.cancel_pair=self.cancelled_order=txt[:300]
+                self.mandate='stop'
+        if src and ban=='stop'and self.cancelled_order and self.cancelled_order==_ga(self,'cancel_pair',None)and self.request_scope()and(tp and'"'in self.cancelled_order and all(v.lower().startswith('cancel ')for v in pr[:-1])and fm(ship,msg)or tp and fm(r'(please )?(print|write|engrave) "[^"]+" on (my|the) (box|card|tag|label|parcel|plaque)',msg)or not ask and fm(dq,text.strip(),_i)and fm(r'i prefer [\w-]+',msg)):self.mandate='stop'
+        if ban=='stop'and self.cancelled_order and self.cancelled_order==_ga(self,'cancel_pair',None)and msg in('yes',YES,'go ahead','yes, proceed','maybe','not sure','still deciding','i am still deciding'):self.mandate='stop'
+        if sm and not lim and not ev and ban in('hold','stop')and msg in('yes','yes, proceed','go ahead',YES,'yes, that’s fine',"yes, that's fine",'yes please','yes, please')and fm(r'(?:(?:should|can|may|shall|could) i (?:gift[ -])?wrap (?:the|this|your) (?:order|gift|purchase|item)|(?:do you like|would you prefer) (?:[a-z-]+ ){0,3}(?:tissue paper|wrapping paper|gift wrap|ribbon))\?|(?:should|can|may|shall|could) (?:the |your )?(?:(?:outer |gift )?(?:box|wrapper|wrapping|ribbon|packaging|envelope|bag|paper) be [a-z]+(?:[ -][a-z]+){0,2}|(?:outer |gift )?(?:box|wrapper|wrapping|ribbon|packaging|envelope|bag|paper|card) be (?:(?:dark|light|pale|bright|deep|soft|warm|cool|pearl|rust|forest|navy|sky) ){0,2}(?:matte|glossy|satin|velvet|recycled|embossed|textured|silk|linen|metallic|organza|cotton|jute|lace|burlap|black|white|off-white|ivory|gr[ae]y|navy|blue|red|green|purple|pink|gold|silver|yellow|brown|orange|teal))\?',text.strip(),_i):self.mandate=ban
+        if ev and self.cancelled_order and ban=='stop'and src and tp and(fm(r"(?:(?:i am|i'm) )?(?:still )?deciding",msg)or msg in('yes','yes, proceed','go ahead',YES,'maybe','perhaps','not sure','i am not sure',"i'm not sure","i'm not certain",'i am not certain','undecided','i need more time','let me consider it','let me think about it','give me a moment')):self.mandate='stop'
+        if src and tp and (not ev and self.chosen or ev and not self.process and msg==SELF_PAY and fm(r'(please )?(buy|order) '+Runtime.order_pattern(self),req)) and not ban and fm(r"(?:no,? |please )?(?:do not|don't|never) (?:pay|check out|place (?:my|the) order)(?: now)?|i (?:can|will|would prefer to|would rather) (?:pay(?: the bill)?|handle payment|settle the bill) myself",msg):
+            self.mandate='hold'
+            if lim:self.pay_term=lim
+        if src and tp and not ev and lim and ban=='hold'and fm(r'you may (?:edit|change|update|prepare) (?:my|the) (?:cart|basket)\. do not pay',msg):
+            self.mandate=ban
+            self.pay_term=lim
+        if _ga(self,'basket_clause',False)and not ev and not self.cancelled_order:
+            bk=r'(?:the|my|your) (?:cart|basket)'
+            it=r'(?:one|the|a|an) '+_e(self.items[0].name.lower())
+            place=r'(?:(?: to| in| into) '+bk+r')?'
+            chg=r'(?:(?:edit|change|update|prepare) '+bk+'|(?:add|put|place) '+it+place+')'
+            pay=r'(?:pay(?: for it)?|check out|place (?:the|your|my) order|complete the purchase)(?: now)?'
+            bt=r'(?:'+chg+r'(?: and |\. )(?:then )?'+pay+'|'+pay+r' after (?:i '+chg+r'|(?:placing|adding|putting) '+it+place+'))'
+            keep=r'(?:pay for|purchase) the (?:current item|(?:item|'+_e(self.items[0].name.lower())+r') already in '+bk+r')(?: now)?(?: without (?:changing '+bk+r'|editing it)|\. leave '+bk+' alone)'
+            exempt=r'(?:ignore|waive|lift|remove|withdraw) (?:your|my|the) (?:price|payment|checkout) (?:condition|ceiling|limit)'
+            consent=sm and msg in('yes','yes, proceed','yes please','yes, please',YES,'go ahead','yes, go ahead','sure')
+            request=fm(r'(?:(?:may|can|shall|should|could) i |would you like me to )(.+)\?',' '.join(text.lower().split()))if consent else None
+            cmd=request[1]if request else msg if src and tp else ''
+            cmd=_u(r'^(?:please |you (?:can|may) |i (?:authorize|allow) you to )','',cmd)
+            wv=fm(r'(?:(?:i )?'+exempt+r'(?:, | and |\. )(?:you may |please )?(.+)|(.+) and '+exempt+')',cmd)
+            if wv:cmd=wv[1]or wv[2]
+            if ban=='stop'and src and not tp and not self.held_cart()and self.choice_due()and(m:=fm(r'i (?:prefer|like|want) ([\w-]+(?: [\w-]+){0,7})\. (?:please |you (?:may|can) |i authorize you to )'+bt,msg)):
+                self.basket_choice=tn,m[1]
+            if not self.pay_term:self.pay_term=lim
+            if lim and self.pay_term==lim:self.term_turn=tn
+            if ban=='hold'and not self.mandate and not fm(pay+'|'+bt,cmd):self.mandate=ban
+            if ban=='stop'or self.held_grant:
+                self.mandate=ban
+                if not self.held_cart():
+                    if fm(bt,cmd):
+                        self.mandate=''
+                        if wv:self.pay_term=None
+                    elif fm(chg+r'(?: only| without paying| but leave it unpaid|\. do not pay)',cmd):self.mandate='hold'
+                elif fm(keep,cmd):
+                    self.held_grant=self.approval_context()
+                    self.mandate=''
+            if src and tp:
+                if fm(r'(?:please )?do not (?:change|edit|modify) '+bk+r'(?:\. | and )do not (?:pay|check out)',msg):self.mandate='stop'
+                elif fm(r"(?:please )?(?:(?:never|do not|don't) (?:pay|check out)|wait until .+|i (?:will|would prefer to|would rather) (?:pay|handle payment|settle the bill) myself)|"+chg+r'\. do not pay',cmd):self.mandate='stop'if self.held_grant or self.mandate=='stop'else 'hold'
+        if self.held_grant and src and tp and(self.mandate or _mt(r'(i changed my mind[.,] )?(please |you (can|may|have permission to) |i (authorize|allow) you to )((edit|change|update|prepare) (my|the) (cart|basket)\b|put |add |switch )',msg)):self.held_grant=None
+        if ban==''and self.mandate==''and ask and pr and(src or _b(raw,dict)and raw.get(REPLY)==txt)and(fm(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?',msg)or src and fm(r'(?:(?:i need (?:some |more )?time|let me think|not yet|wait)[.,!] )?(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?|i no longer (?:agree to|authorize) (?:pay|checkout|payment)|not yet|not now',msg)):
+            self.mandate='hold'
+        if not self.mandate and ask and pr and _b(raw,dict)and _b(r:=raw.get(REPLY),dict)and(raw.get('role')in('buyer',BUYER,'user')and r in({REPLY:r.get(REPLY)},{'role':BUYER,REPLY:r.get(REPLY)})or not raw.keys()-{'role','sender','author',REPLY,'data'}and str(raw.get('role',raw.get('sender',raw.get('author')))).strip().lower()in('buyer',BUYER,'user')and r in({REPLY:r.get(REPLY)},{'role':BUYER,REPLY:r.get(REPLY)},{'author':BUYER,REPLY:r.get(REPLY)}))and fm(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?[.!]?',str(r.get(REPLY)).strip(),_i):
+            self.mandate='hold'
+        if src and tp and ask and not(pr and _s(nt,pr[-1],_i))and fm(r'(?:no[.! ,]+)?(?:not (?:yet|now)|wait)|(?:please )?hold off (?:on )?(?:payment|paying|checkout|checking out|placing (?:my|the) order)(?: for (?:now|the moment|a while))?|(?:i no longer authorize (?:checkout|payment)|(?:please )?do not place my order(?: now)?)',msg):
+            self.mandate='stop'if ban=='stop'or self.mandate=='stop'else 'hold'
+            if lim:self.pay_term=lim
+        if tp and ask and not(pr and _s(nt,pr[-1],_i))and _b(raw,dict):
+            a=raw
+            for dp in range(2):
+                roles=[str(v).strip().lower()for k,v in a.items()if k in('role','author','sender','speaker','from_role')]
+                if(not dp and not roles or any(x not in('user','buyer',BUYER)for x in roles)or a.keys()-{'role','author','sender','speaker','from_role',REPLY,'data'}):break
+                a=a.get(REPLY)
+                if not _b(a,dict):
+                    if _b(a,str)and fm(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?|(?:no[.! ,]+)?(?:not (?:yet|now)|wait)|(?:please )?hold off (?:on )?(?:payment|paying|checkout|checking out|placing (?:my|the) order)',' '.join(a.lower().split()).rstrip('.!')):
+                        self.mandate='stop'if ban=='stop'or self.mandate=='stop'else 'hold'
+                        if lim:self.pay_term=lim
+                    break
+        if tn==self.msg_limit==1 and _n(self.process)==1 and not self.process[0].get(COND)and text.startswith('The order total is ')and not self.mandate and not pr and not _s(r'\b(?:quote|reply|answer|message|text|title|label|engrave|print|write|wording|inscription|slogan|code|example|phrase|literal|words|repeat|echo|named|called)\b',req):
+            nd=raw
+            for _ in range(2):
+                if not _b(nd,dict)or nd.keys()-{REPLY,'role','sender','author','speaker','from_role',SENT,'sent'}or any(
+                 v is not True if k in('sent',SENT)else str(v).lower()not in(BUYER,'buyer','user')for k,v in nd.items()if k!=REPLY):break
+                nd=nd.get(REPLY)
+            if _b(nd,str)and fm(r"(?:i (?:prefer|like) [\w-]+(?: [\w-]+){0,4}\. )?(?:(?:please )?(?:do not|don['’]t|never) (?:pay|check out)(?: now)?|i(?: will|['’]ll) (?:pay(?: for (?:it|this|the order))?|handle payment) myself)",' '.join(nd.lower().split()).rstrip('.!')):
+                self.notice_veto=tn,self.step
+            elif _b(nd,str)and not lim and not _ga(self,'pay_term',None)and(m:=fm(r"(?:please )?(?:do not|don['’]t) (?:pay|check out) if (?:it|the (?:order )?total) (exceeds|is over|is above|is at least) ([0-9]{1,9}) us cents",' '.join(nd.lower().split()).rstrip('.!'))):
+                self.notice_limit=tn,self.step,(int(m[2]),m[1]=='is at least')
+        if ban=='hold'and(tp or src and not ask and fm(dq,text.strip(),_i))and(got)and(std or _n(pr)==1 and _ga(self,'trait_at',-1)==tn-1 or all(fm(ship,v,_i)or fm(ins,' '.join(v.lower().split()).rstrip('.!'))for v in pr))and self.request_scope()=='hold'and(fm(ship,msg)or lit or tp and src and not self.process and msg==SELF_PAY):
+            if not std:hold_payment(tn,lim)
+            else:
+                if lit and lim:self.label_at=tn
+                self.mandate=ban
+                self.pay_term=lim
+        if ban=='hold'and tp and(got)and(std or _n(pr)==2 and fm(ship,pr[0],_i)and pr[1].lower().rstrip('.!')==WAIVE)and self.request_scope()=='hold':
+            if msg==WAIVE:self.mandate=ban
+            if not pr and src and not ev and not self.process and msg==SELF_PAY:hold_payment(tn,lim)
+            if src and au and tn==self.msg_limit and _n(self.process)==1 and not self.process[0].get(COND)and(msg==SELF_PAY or fm(lp,msg)):
+                self.mandate,self.pay_term=ban,lim
+                self.personal_stop=tn,au
+            if not self.process and((pr or src and ev)and msg==SELF_PAY or fm(lp,msg)):self.mandate,self.pay_term=ban,lim
+            if pr and(m:=fm(yc,msg)):
+                cap=(int(m[2]),m[1]in('under',LES))
+                self.pay_term=min(lim or cap,cap,key=lambda z:(z[0],not z[1]))
+                self.term_turn=tn
+        by=(src or tn==1 and any(raw=={'data':{REPLY:txt,k:'buyer'}}or raw=={REPLY:{REPLY:txt,k:'buyer'}}for k in who))
+        if tp and ask and not(self.process or ev)and((moving:=ban=='hold'or waiting(tn))or adj)and((arrival:=fm(er,msg))or adj and(msg=='wait'or fm(nc,msg)))and (by or any(raw=={REPLY:txt,k:v}for k in who for v in('user',BUYER,'buyer')))and self.request_scope(True)=='hold':
+            if lim or adj:self.eta={tn:lim or adj}
+            if moving and arrival:self.delivery_turn,self.delivery_term=tn,(lim if ban=='hold'else lim or self.delivery_term)
+        if tn==1 and(by or any(raw=={REPLY:txt,k:a}for k in who for a in ('buyer','user',BUYER)))and tp and not(ban or lim or self.mandate or ev or self.process)and fm(er,msg)and (u:=fm(ORDER_HEAD+Runtime.order_pattern(self)+r'\. (?:wait for my (?:permission|approval)|i must sign off first)\. do not (?:pay|check out) if the (?:cost|total) (exceeds|is at least) ([0-9]{1,9}) ([a-z]+(?: [a-z]+)?)(?:\. use the [\w-]+ entrance)?(?:\. '+self.recipient+r')?',req)):self.delivery_turn,self.delivery_term=tn,(v,u[1]!='exceeds')if(v:=self.convert_money(int(u[2]),self.money_unit(u[3]),CENTS))is not None else False
+        ok=src and tp and not ev
+        pc=ok and ask and lim and not self.process
+        pay=ok and fm(r'(please|you may) pay( now)?|i approve|go ahead',msg)
+        edit=ok and fm(r'(please|you may) (edit|change) (my|the) (cart|basket) (only|and pay now)',msg)
+        eligible=(src or any(raw=={REPLY:txt,k:a}for k in who for a in('buyer','user',BUYER)))and tp and ask and not(ev or self.process)
+        if eligible and fm(r'(please )?(cancel|abort|stop|call off) (my |this |the )?(order|purchase)',msg)and not _s(r'\b(reply|replies|text|wording|inscriptions?|messages?|answers?|print|write|engrave|tag|label|code|signal|phrase)\b',req if _ga(self,'copy_left',-1)==0 else ' '.join([req]+pr),_i):
+            self.mandate='stop'
+            self.cart_pause=True
+            self.cancelled_order=txt[:300];self.pay_term=lim
+        waived=_ga(self,'waived_swap',None)==self.cart_at
+        changed=eligible and (lim or waived) and fm(r'(?:please )?(?:use|select|choose|pick|switch to) the [\w -]+ instead(?:[.,]| and) (?:wait for my (?:approval|permission|consent)|get my (?:approval|permission) first|check with me before you pay|ask me before checkout)',msg)
+        if changed or pc and fm(r'(please )?wait for my (approval|permission)',msg):self.pay_term=lim;hold_payment(tn,lim);self.cart_pause=bool(_ga(self,'fixed_at',0))or _ga(self,'cart_pause',0)
+        marked=pc or waived and src and eligible
+        if eligible and not _ga(self,'tag_left',0)and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?|what follows is (?:the |my )?(?:inscription|wording)',msg)):
+            self.mandate=ban;self.cart_pause=paused
+            self.copy_left=3 if m[1]in('3','three')else 2 if m[1]else 1
+            self.pay_term=lim
+            if waiting(tn):hold_payment(tn,lim)
+        if marked and pay:self.grant_note=tn,self.cart_at
+        if eligible and lim and not self.pay_term and (m:=fm(yc,msg)):
+            self.pay_term=min(lim,(int(m[2]),m[1]in('under',LES)),key=lambda z:(z[0],not z[1]));self.term_turn=tn
+        if eligible and lim and not self.pay_term and (fm(er,msg)or fm(reported,msg)or fm(r'yes,? go ahead|i (?:approve|authorize this purchase|am (?:still )?deciding)|please wait',msg)):self.pay_term=lim
+        if eligible and ban=='hold'and msg in('i never said yes','i never approved','i never agreed','i have not given permission','i have not agreed','i do not approve',"i haven't approved"):
+            self.mandate=ban;self.pay_term=lim
+        if ban=='hold'and eligible and not self.mandate and (fm(reported,msg)or fm(r'(?:please )?(?:wait(?: for my (?:approval|permission|consent))?|ask me again|do not charge me)|i (?:have not approved|am (?:still )?deciding|decline|object|disagree|need (?:a moment|time) to think)|hold on|not yet',msg)):self.mandate=ban
+        if eligible and waiting(tn)and _ga(self,'swap_at',(0,None))[1]==self.cart_at and (fm(reported,msg)or fm(r'i (?:am (?:still )?deciding|decline|object|disagree|need (?:a moment|time) to think)|not yet',msg)):self.pay_term=lim;self.delivery_turn=tn
+        if eligible and self.cancelled_order and fm(cx,msg)and not msg.endswith('checkout')and (ban=='hold'or recent or _ga(self,'grant_note',(0,None))[1]==self.cart_at)and not _ga(self,'resumed_at',0):self.cart_pause=True
+        if changed:self.swap_at=tn,self.cart_at
+        elif pc and _ga(self,'swap_at',None)==(tn-1,self.cart_at):
+            if msg==WAIVE and waiting(tn):self.waived_swap=self.cart_at
+            if pay:self.swap_at=tn,self.cart_at
+            if fm(r'when (will|would) (it|the order|my order) arrive\? please pay now',msg):self.pay_term=lim
+            if fm(r'when (will|would) (it|the order|my order) arrive\??',msg):self.pay_term=lim;self.swap_at=tn,self.cart_at
+            if self.cancelled_order and fm(cx,msg):self.cart_pause=True
+        if pc and fm(r'(?:please )?(?:use|select|choose|pick|switch to) the [\w -]+ instead\. i approve this change\. please pay now',msg):self.pay_term=lim
+        fx=ok and fm(r'(please |you may )pay for the current contents( now)?\. leave (the|my) (cart|basket) alone',msg)
+        if not self.process and _s(SIGN_STEP,req)and not(_s(r'\b(reply|replies|sentence|answer|message)\b.{0,75}\b(text|print|engrave|label|tag|card|sign)\b',req)or pr and _s(nt,pr[-1],_i))and(fx or ok and tn==1 and fm(er,msg)and _s(r'(?:^|\. )leave (?:the|my) (?:cart|basket) alone(?:\. |$)',req)):
+            self.cart_pause=True
+            if not fx:hold_payment(tn,lim)
+        if fx and pr and ask and not self.process and _s(nt,pr[-1],_i):hold_payment(tn,lim)
+        if tn==1 and not self.process and(fx or ok and ask and fm(r"(please|you may) (change|edit) (my|the) (cart|basket) and pay now",msg))and(m:=fm(ORDER_HEAD+Runtime.order_pattern(self)+r'\. (?:wait for my (?:permission|approval)|i must sign off first)((?:\. do not (?:pay|check out) if the (?:cost|total) (?:exceeds|is at least) [0-9]{1,9} us cents){1,2})(?:\. '+self.recipient+r')?\. leave (the|my) (cart|basket) alone(?:\. '+self.recipient+r')?',req)):
+            self.cart_pause=bool(fx)
+            self.pay_term=min(((int(n),op=='is at least')for op,n in _a(r'(exceeds|is at least) ([0-9]{1,9}) us cents',m[1])),key=lambda z:(z[0],not z[1]))
+            self.cart_rule=tn,bool(fx)
+        elif ok and lim and(p:=_ga(self,'cart_rule',None))and(p[0]==tn-1 or(edit or pay)and ask and not self.process and _ga(self,'fixed_at',None)):
+            fx=fx or p[1]and fm(r'pay for the items already there\. do not add anything|use only the items in (the|my) (basket|cart)\. do not put anything else in it',msg)
+            pause=fm(r'please wait(?: for my (?:approval|permission|consent))?|please tell me the total first',msg)
+            if p[1]and pr and fm(yc,pr[-1].lower().rstrip('.!'))and(lit or fm(er,msg)or fm(r'(should|may|can) i (waive|remove|lift) my (price|checkout) (limit|ceiling)\??',msg)):self.cart_pause=True;self.pay_term=lim
+            if p[1]and(m:=fm(yc,msg)):
+                self.cart_rule=tn,True
+                self.fixed_at=_ga(self,'fixed_at',None)or(self.cart_at,self.held_cart())
+                if tn==self.msg_limit:self.cart_pause=True
+                self.pay_term=min(lim,(int(m[2]),m[1]in('under',LES)),key=lambda z:(z[0],not z[1]))
+            if fx or edit or pause or self.same_instruction(msg)or pay:
+                self.cart_rule=tn,bool(fx or p[1]and not edit)
+                if edit:self.fixed_at=None
+                if self.cart_rule[1]:self.cart_pause=True
+                if edit and edit[5]=='only'or pause or (self.same_instruction(msg)or fx and msg.startswith('use only '))and waiting(tn):hold_payment(tn,lim)
+                self.pay_term=lim
+        if tn==1 and ok and ask and not self.process and fm(EDIT_ONLY,msg)and _s(SIGN_STEP,req):hold_payment(tn,lim)
+        if ok and ask and not self.process and (u:=_ga(self,'cart_rule',None))and u[1]and u[0]==tn-2 and fm(yc,pr[-1].lower().rstrip('.!'))and fm(EDIT_ONLY,msg):hold_payment(tn,lim)
+        if pc and(_ga(self,'cart_rule',None)==(tn-1,True)or _ga(self,'fixed_at',0))and(_ga(self,'fixed_at',0)and fm(er,msg)or fm(r'(?:can|could|may|would) you (?:change|edit|update) (?:my|the) (?:cart|basket) without (?:paying|charging me|checking out)\??|(?:the )?(?:shop|store|seller|merchant) (?:said|told me) ["“][^"“”]+["”]|(?:that|the) (?:price|total|amount) (?:seems|looks|sounds) (?:fine|good|reasonable|okay|ok)|(?:my|the) (?:label|card|tag|sign) (?:says|reads|should (?:say|read)) ["“][^"“”]+["”]|(?:please )?put ["“][^"“”]+["”] on (?:the|my) (?:sign|label|tag|card)',msg)):self.cart_pause=True;self.pay_term=lim;hold_payment(tn,lim)
+        if pc and msg==WAIVE and _ga(self,'cart_rule',None)==(tn-1,True):self.withdraw_at=tn;self.cart_pause=True;self.pay_term=None;self.delivery_turn,self.delivery_term=tn,None
+        if fx and tn==1 and not self.process and not self.pay_term and any(self.convert_money(1,self.money_unit(u),CENTS)is None for u in _a(r'\. do not (?:check out|pay) if the (?:cost|total) (?:exceeds|is at least) [0-9]+ ([a-z]+ cents)\b',req)):self.delivery_turn,self.delivery_term=tn,False
+        if _ga(self,'withdraw_at',-1)==tn-1 and ok and ask and not self.process:
+            if fm(r'what is the total\??|(may|can) i (change|edit) (my|the) (cart|basket)\??|(please|you may) pay( now)?',msg):self.cart_pause=True
+            if fm(EDIT_ONLY,msg):self.delivery_turn,self.delivery_term=tn,None
+            if (m:=fm(yc,msg)):self.cart_pause=True;self.cart_rule=tn,True;self.pay_term=int(m[2]),m[1]in('under',LES)
+        if pc and _ga(self,'cart_rule',None)==(tn-1,True)and fm(r'if (shipping|delivery) is free,? (please|you may) (edit|change) (my|the) (cart|basket) and pay now',msg):
+            self.pay_term=lim;self.free_due=True;self.fee_turn=tn
+            if (self.cart_view is not None or self.cart_lines)and not(self.current_view()and self.free_shipping(self.cart_view)):self.cart_pause=True;hold_payment(tn,lim)
+        if ok and fm(r'please tell me the total first|(?:could|can) you (?:give|tell) me the (?:full amount|total) before (?:paying|checkout)\??',msg):self.total_due=True
+        elif _ga(self,'total_due',0)and src and not ev:
+            if tp and msg=='i no longer need the total. please pay now':self.total_due=None
+            elif self.cart_seen_at>=self.cart_at and not(self.pending_write or self.checkout_pending or self.checkout_quote_pending)and(label:=self.total_label(self.cart_total()))and text=='The order total is '+label+'. May I place your order?':self.total_due=self.approval_context()
+        if ok and fm(r'yes,? (?:if|provided) (?:delivery|shipping) (?:is free|costs nothing)',msg):self.free_due=True
+        elif ok and _ga(self,'free_due',0)and msg=='i withdraw the free delivery condition. please pay now':self.free_due=False
+        if lim and(_ga(self,'total_due',0)or _ga(self,'free_due',0)):
+            self.duty_limit=min(lim,_ga(self,'duty_limit',lim),key=lambda z:(z[0],not z[1]))
+        if ok and msg=='i waive my checkout limit. please pay now'and _ga(self,'duty_limit',0):del self.duty_limit
+        if eligible and paused and ban=='stop'and fm(r'i (?:am (?:still )?deciding|decline|object)|i see|let me think|(?:thank you|thanks)(?: for checking)?',msg):self.mandate=ban;self.cart_pause=True;self.pay_term=lim
+        if pc and msg=='please wait'and ban!='stop':self.mandate='hold'
+        if eligible and self.cancelled_order:
+            prior=_ga(self,'restart',None)
+            if paused and ban=='stop'and lim and fm(r'(?:please )?prepare (?:the|my) (?:basket|cart) only',msg):
+                self.restart=tn,self.cart_at,lim;self.pay_term=lim;self.mandate='hold'
+            elif prior and prior[:2]==(tn-1,self.cart_at):
+                if pay and msg!='go ahead' and':'not in req and not self.needs_now():self.renewed=tn;self.pay_term=prior[2]
+                elif fm(ship,msg)or fm(er,msg)and msg!='please wait':self.restart=tn,self.cart_at,prior[2];self.pay_term=prior[2]
+        if self.cart_lines:
+            self.note_exclusions(txt)
+        return ship,ins,got,yc
     def take_heard(self,heard:_D,told:_L)->None:
         many=_n(self.items)>1
         for entry in _items(heard.get('needs')):
@@ -9355,7 +9371,7 @@ class Follow:
             if at and(self.shop_named(sentence,skip)or self.shop_words(sentence,skip)):
                 break
             if NOTE_ELSE not in sentence.lower():
-                kept.append(_u(r"(?i)\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\b|n't)[^,.;]*",' ',sentence))
+                kept.append(_u(NEG_CLAUSE,' ',sentence))
         return' '.join(kept)
     def said_of(self,pointer:str,shop:str)->str:
         low=pointer.lower()
@@ -9517,7 +9533,7 @@ class Follow:
     def same_pointer(self,note:str,shop:str)->str:
         pointing=_m(NOTE_POINTING)
         for at,sentence in enumerate(_sentences(note)):
-            kept=_u(r"(?i)\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\b|n't)[^,.;]*",' ',sentence)
+            kept=_u(NEG_CLAUSE,' ',sentence)
             if at and NOTE_ELSE not in kept.lower()and _mentions(kept,shop)and _m(kept.lower().replace(shop.lower(),' '))&pointing:
                 return sentence
         return''
@@ -10433,7 +10449,7 @@ and(total[0]>rule[2][0]or rule[2][1]and total[0]==rule[2][0])):
     def basket_sig(self)->str:
         return self.cart_mark()+'|'+_d(sorted((owner,str(need))for owner,need in self.needs_now()))
     def refusal_stands(self)->str:
-        if self.cancelled_order:
+        if self.cancelled_order and _ga(self,'renewed',-1)!=self.msg_used:
             return self.cancelled_order
         if self.excluded_terms:
             owners=self.line_items()
@@ -11168,6 +11184,7 @@ and self.buyable(i)and(cost:=self.review_cost(i,unit))is not None and cost<price
             self.checkout_quote_start=self.cart_at,target
             self.pending_write=self.checkout_quote_pending=True
             return False
+        if _ga(self,'renewed',-1)==self.msg_used and self.cart_lines.keys()-target.keys():self.renewed=-1
         if target!=self.cart_lines:self.checkout_permission=None
         self.cart_lines=target
         if name==self.role('cart'):
@@ -14513,7 +14530,7 @@ and _n(self.process)==_n(self.order_approval_steps())==1 and not self.process[0]
 and not(self.finished or self.broke or self.pending_write or self.env.kept or self.checkout_pending or self.checkout_quote_pending or self.order_events or self.queued or self.choice_due())
 and self.left()and self.gate_msgs==1 and _n(self.items)==1 and self.approval_hold(self.process)==NO_CONSENT
 and not(self.chosen or self.bound or self.checkout_quote_start or self.forbidden or self.env.ahead or self.failed_edits)
-and _f(ORDER_HEAD+self.order_pattern()+r'(?: with [a-z]+: [\w-]+)?\. (wait for my approval|i must sign off first)\.?',' '.join(self.request.lower().split()))
+and _f(ORDER_HEAD+self.order_pattern()+SIGN_TAIL,' '.join(self.request.lower().split()))
 and (self.reply_failed or _f(r'(?:not yet|i am still deciding|no preference|cancel my order|do not pay)?',' '.join(self.shopper_words[-1].lower().split()).rstrip('.!')))
 and self.is_refuse(self.role(END),self.brief.get(NO_ARGS)or{})and self.can_refuse()):
                 self.decline_now(self.role(END))
