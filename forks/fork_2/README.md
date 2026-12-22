@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** The [frozen v121 review](analysis/v122-plan/review-Codex.md) follows the first incorrect action from request parsing through the seller receipt. The [v122 decision](update-plan-agent-v122-Codex-2026-12-22.md) combines literal recovery, a limited check before adding an item and price retention. [Experiments and reproduction](analysis/v122-plan/README-Codex.md) include the rejected alternatives and per-episode costs.
+
 **December 22, 2026.** [Train v121](freeze-agent-v121-Codex-2026-12-22.md) is frozen for offline evaluation. The [build review](build-log-agent-v121-Codex.md) explains the 176 recovered visits and why an accepted line removal ends renewed approval. [Reproduction and checks](analysis/v121-build/README-Codex.md).
 
 **December 22, 2026.** The [frozen v120 review](analysis/v121-plan/review-Codex.md) traces all 176 mixed failures. The [v121 decision](update-plan-agent-v121-Codex-2026-12-22.md) limits payment renewal after two earlier proposals introduced 40 and 32 improper charges in distinct material tests. The [offline evidence](analysis/v121-plan/README-Codex.md) also records 168 remaining unsuitable edits in 384 combined cases. The planning reference is uninstalled.
