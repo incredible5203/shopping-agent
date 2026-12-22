@@ -1,0 +1,12 @@
+method,before,after,added,removed
+CartGate._state,9465,9474,self.cart_review,
+CartLines.basket_effect,10398,10508,amounts|charges|checking|currency|currency.upper|ln.values|payable|s|self.basket_price|self.cart_review|self.confirmed_view|self.disputed|self.edit_pending|sum|zip,self.cart_total|self.money.upper
+CartLines.confirmed_view,,10483,"_dump|abs|at|bags|cost|d|d.get|dict|expected|expected.get|float|found|i|int|isinstance|k|len|list|n|offers|options|p|prices|prices.get|reply|reply.get|request|row|row.get|self|self.basket_price|self.cart_review|self.cart_tool|self.disputed|self.env|self.env.count|self.invalid_line|self.options|self.options.get|self.recorded|self.rows|self.rows.get|self.rows.get(i, {}).get|self.step|set|str|tool|type|unit",
+CartLines.disputed,,10472,_|any|denied|dict|isinstance|k|layer|layer.get|list|next|range|reply|snapshot,
+CartLines.edit_kind,10378,10452,dict|isinstance|list|p|p.get,"spec.get(k, {}).get"
+CartLines.edit_plan,,10388,_|_dump|_words|_words(t.name).split|_words(target).split|all|any|args|args.get|args.keys|batch|bounds|bounds.get|counts|counts.pop|dict|field|fields|fields.get|float|group|group.get|i|int|isinstance|iter|k|keys|keys.get|keys.keys|keys[k].get|kind|label|len|line|line.get|line.items|line.keys|lines|list|must|n|n.is_integer|n.isdecimal|name|next|old|part|positions|positions.get|projected|projected.get|projected.pop|quantities|re|re.I|re.escape|re.fullmatch|re.search|self|self.cart_lines|self.cart_lines.copy|self.cart_touched|self.edit_kind|self.id_key|self.invalid_line|self.items|self.items[0].name|self.line_owners|self.request|self.request.strip|self.rows|self.rows[i].get|self.schemas|self.schemas.get|set|set(title.split()).isdisjoint|sku|spec|spec.get|str|strict|t|t.name|target|title|title.split|token|top|top.keys|type|v,
+CartLines.invalid_line,10663,10786,x|z,
+Ending.finish,12276,12399,self.cart_review,
+Loom.turns,12769,12892,self.act|self.cart_review|self.schemas|self.schemas[view].get|view,
+Request.read_request,2752,2759,,
+Runtime.act,1959,1959,attempt|currencies|projection|self.basket_price|self.cart_review|self.checked_at|self.disputed|self.edit_plan|self.options,kind|line.get|old|self.cart_lines.get|self.edit_kind|self.invalid_line
