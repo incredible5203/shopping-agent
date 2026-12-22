@@ -1959,7 +1959,7 @@ class Runtime:
         reserve=max(self.reserve-self.gate_msgs+_n(self.choice_due()),self.tail()-1 if self.gate_msgs else 0)
         return max(0,self.msg_limit-self.msg_used-reserve-self.held)
     def tail(self)->int:
-        if not self.process or self.msg_used>=self.msg_limit:
+        if not self.process or self.at_limit():
             return 1
         return 1+self.order_reserve(self.order_steps(),self.checkout_quote_pending)+_n(self.choice_due())
     def heavy_guess(self,prompt:str,kind:str='') ->float:
@@ -2153,6 +2153,12 @@ class Runtime:
     def order_pattern(self):
         counts={v:k for k,v in GROUND_NUMBERS.items()if k!='dozen'};counts[1]='one|an?'
         return ' and '.join('(?:'+str(i.qty)+'|'+counts.get(i.qty,'(?!)')+') '+_e(i.name.lower())+('s?'if i.qty>1 else '')for i in self.items)
+    def at_limit(self):return self.msg_used>=self.msg_limit
+    def settling(self):return self.checkout_pending or self.checkout_quote_pending
+    def writing(self):return self.pending_write or self.env.kept
+    def signed_order(self):return _f(ORDER_HEAD+self.order_pattern()+SIGN_TAIL,' '.join(self.request.lower().split()))
+    def pay_cap(self):return _ga(self,'pay_term',None)
+    def cart_op(self):return self.role('cart')
     def clean_request(self):return ' '.join(self.request.lower().split()).rstrip('.!')
     def opening_block(self,edit):
         if self.msg_used or self.shopper_words:return False
@@ -2175,17 +2181,17 @@ class Runtime:
             return
         self.condition_stop=None
         self.checkout_blocked=self.edit_hold=self.held_call=''
-        if(self.mandate=='stop'or self.held_grant or _ga(self,'cart_pause',False)or _ga(self,'cart_cancelled',False))and name==self.role('cart')and not self.is_refuse(name,args):
+        if(self.mandate=='stop'or self.held_grant or _ga(self,'cart_pause',False)or _ga(self,'cart_cancelled',False))and name==self.cart_op()and not self.is_refuse(name,args):
             self.edit_hold=HALT
             return None
-        if name==self.role('cart')and(self.pending_write or _ga(self,'count_lock',0)):
+        if name==self.cart_op()and(self.pending_write or _ga(self,'count_lock',0)):
             self.refresh_checkout()
             self.edit_hold='An earlier edit needed confirmation. Check the cart.'
             return
-        if name and name==self.role('cart')and list(self.roles.values()).count(name)==1 and self.opening_block(True):
+        if name and name==self.cart_op()and list(self.roles.values()).count(name)==1 and self.opening_block(True):
             self.edit_hold=HALT if self.opening_block(False)else 'Cart edits withheld'
             return
-        if name==self.role('cart')and(self.chosen or self.choice_due()):
+        if name==self.cart_op()and(self.chosen or self.choice_due()):
             lines=[i for i in _strings(args)if i in self.rows]
             offered=self.offer_choices(lines)
             if not offered or self.choice_conflict(lines)and 0 not in args.values():
@@ -2196,7 +2202,7 @@ if self.choice_sent&self.choice_due().keys()else 'Required choice not presented.
             if(self.mandate=='stop'or self.held_grant)and not self.is_refuse(name,args):
                 self.edit_hold=HALT
                 return
-        if name and name==self.role('cart')and _n(self.items)==1 and list(self.roles.values()).count(name)==1 and any(args.get(k)=='add'and _b(p,dict)and _movement(p.get('enum'))==['add','remove']for k,p in (self.schemas.get(name,{}).get(PROPS)or{}).items()):
+        if name and name==self.cart_op()and _n(self.items)==1 and list(self.roles.values()).count(name)==1 and any(args.get(k)=='add'and _b(p,dict)and _movement(p.get('enum'))==['add','remove']for k,p in (self.schemas.get(name,{}).get(PROPS)or{}).items()):
             for i,off in self.cart_moves(name,args):
                 if not off and (a:=self.observed_attrs.get(i))and a==_g(self.record(i))and any(m.partition(':')[0]in a and m in self.request and _f(r'[a-z]+: [a-z]+',m,_i)and self.review_requirement(i,1,m,{},0)[STA]==CONFIRMED for m in [m for m in self.items[0].musts+self.items[0].told if m not in self.items[0].dropped]):
                     self.edit_hold=CART_VETO
@@ -2208,7 +2214,7 @@ if self.choice_sent&self.choice_due().keys()else 'Required choice not presented.
             except Exception as exc:
                 hold=f'the checkout check failed ({type(exc).__name__})'
             if hold:
-                if hold in(WITHHELD,UNPROVEN)and self.mandate=='hold'and _ga(self,'personal_stop',None)and not(self.pending_write or self.checkout_pending or self.checkout_quote_pending or self.env.kept)and self.personal_stop==(self.msg_used,self.approval_context()):hold=NOPAY
+                if hold in(WITHHELD,UNPROVEN)and self.mandate=='hold'and _ga(self,'personal_stop',None)and not(self.pending_write or self.settling() or self.env.kept)and self.personal_stop==(self.msg_used,self.approval_context()):hold=NOPAY
                 self.checkout_blocked=hold
                 self.turn_block=self.loop_calls,self.step,hold
                 if hold==WITHHELD and not self.mandate and self.opening_block(False):self.held_call=hold
@@ -2223,7 +2229,7 @@ if self.choice_sent&self.choice_due().keys()else 'Required choice not presented.
         if preview:
             return data
         if data is None:
-            if name==self.role('cart'):
+            if name==self.cart_op():
                 self.note_cart(name,args)
             elif decision=='purchase':
                 self.failed_edits+=1
@@ -2234,14 +2240,14 @@ if self.choice_sent&self.choice_due().keys()else 'Required choice not presented.
                 self.refused_at=self.step
                 self.refused_cart=self.held_cart()
                 self.checkout_refused(data,dispatched=True)
-        if name!=self.role('ask')and not(name in(self.role('cart'),self.role(VIEW))and _cart_refused(data.get(OBSV))):
+        if name!=self.role('ask')and not(name in(self.cart_op(),self.role(VIEW))and _cart_refused(data.get(OBSV))):
             data[OBSV]=self.unspelled(name,data.get(OBSV))
         detail=name in(self.role('open'),self.role(OFF))
         if detail and self.payment_receipt and not self.has_quote():
             self.check_offer_change(data.get(OBSV))
         checkout_read=self.checkout_pending and detail
         cart_read=name==self.role(VIEW)
-        if name!=self.role('cart')and(checkout_read or cart_read):
+        if name!=self.cart_op()and(checkout_read or cart_read):
             self.checkout_observed(name,data.get(OBSV))
         self.note_seen(data,name,args)
         return data
@@ -2461,7 +2467,7 @@ if _b(wanted.budget,(int,float))and not _b(wanted.budget,bool)]
     def same_instruction(self,w):
         return _f(r'(?:no (?:further )?changes(?:,? please)?|(?:my |the )?instructions (?:are |remain )?unchanged|(?:please )?keep (?:my |the )?instructions (?:unchanged|as they are)|nothing has changed)',w)
     def record_spending(self,text,channel):
-        if _ga(self,'pay_term',None)and channel!='brief'and(channel=='shopper reply'or _s(
+        if self.pay_cap()and channel!='brief'and(channel=='shopper reply'or _s(
 r'(?:^|[.!]\s+)(?:i (?:waive|withdraw|remove|lift) (?:my |the )?(?:payment|checkout|price) (?:condition|ceiling|limit)|(?:this|that|it) (?:replaces|supersedes) (?:the|my) (?:prior|earlier|original|previous) (?:price |payment |checkout )?(?:limit|condition|ceiling))\b',_u(r'''(?:["“‘]|(?<!\w)'(?=\w)).*''',' ',_u(r'''“[^”]*”|"[^"]*"|‘[^’]*’|(?<!\w)'[^']*'(?!\w)''',' ',_u(r'\b(?:(?:inscription|label|engraving) reads as follows|(?:vendor|seller) sent (?:this|an) example)\s*[.:!](?=[ \t]*\w).*',' ',text,flags=_i))),_i)):
             message=' '.join(text.lower().split()).rstrip('.!')
             if not(channel=='shopper reply'and self.same_instruction(text.strip().lower().rstrip('.!')))and not _f(r'(?:my (?:new )?total budget is [0-9]{1,9} us cents(?:\. keep my checkout condition)?|keep my checkout condition|i prefer [a-z]+|(?:the )?(?:colou?r|size|material) is fine|the price (?:changed|rose|fell))',message):
@@ -4659,7 +4665,7 @@ class SearchDepth:
         return closed,size
     @_soft('')
     def run_cart(self,lines:_Qty,drop:_L,keep:int)->bool:
-        cart=self.role('cart')or''
+        cart=self.cart_op()or''
         calls=self.cart_calls(lines,drop)if cart else None
         if calls is None or _n(calls)+keep>self.left():return False
         for args in calls:
@@ -4712,7 +4718,7 @@ class SearchDepth:
         return{}
     @_soft('')
     def refusal_repair(self)->str:
-        if((self.refusal_repaired or self.finished or self.refused_at<0 or not self.role('cart')or not self.role('buy')or self.bound)
+        if((self.refusal_repaired or self.finished or self.refused_at<0 or not self.cart_op()or not self.role('buy')or self.bound)
 or(self.clock()>=self.limits.last_turn-self.limits.time_margin or self.left()<=self.finish_keep()+2)):
             return''
         self.refusal_repaired=True
@@ -4739,7 +4745,7 @@ or(self.clock()>=self.limits.last_turn-self.limits.time_margin or self.left()<=s
         return f'{lead}, {how}, so "nothing fits" is not shown. Cart now: {self.cart_text()}. Check out with a call on its own; end without buying only if a record clearly breaks a requirement.'
     @_soft('')
     def refused_again(self)->str:
-        if self.finished or self.refused_at<0 or self.again_at==self.refused_at or not self.refused_cart or not self.role('cart'):
+        if self.finished or self.refused_at<0 or self.again_at==self.refused_at or not self.refused_cart or not self.cart_op():
             return''
         held=self.positive_cart()
         if held!=self.refused_cart or self.left()<=self.finish_keep()+2 or self.clock()>=self.limits.last_turn-self.limits.time_margin:
@@ -4827,7 +4833,7 @@ or(self.clock()>=self.limits.last_turn-self.limits.time_margin or self.left()<=s
         return sorted(dict.fromkeys(pool),key=lambda i:self.price_of(i)or 0.0)
     @_soft('')
     def judged_fill(self)->str:
-        if self.judged_filled or self.finished or _n(self.items)!=1 or self.cart_ids()or self.cart_lines or self.bound or not self.role('cart')or not self.know_prices():
+        if self.judged_filled or self.finished or _n(self.items)!=1 or self.cart_ids()or self.cart_lines or self.bound or not self.cart_op()or not self.know_prices():
             return''
         self.judged_filled=True
         qty=self.items[0].qty
@@ -7255,7 +7261,7 @@ class Search(SearchStore,SearchDepth,SearchCaps,SearchRank,SearchHunt,SearchOpen
         SearchHunt._state(self)
         SearchOpening._state(self)
         SearchQuery._state(self)
-SIGN_TAIL=r'(?: with [a-z]+: [\w-]+)?\. (wait for my approval|i must sign off first)\.?'
+SIGN_TAIL=r'(?: with [a-z]+: [\w-]+)?\. (wait for my approval|i must sign off first)(\. do not (pay|check out) if the (cost|total) exceeds [0-9]{1,9} us cents)?\.?'
 SIGN_STEP=r'\. (wait for my (approval|permission)|i must sign off first)(\. |$)'
 NEG_CLAUSE=r"(?i)\b(?:and |but )?(?:(?:is|are|was|does) ?)?(?:not\b|n't)[^,.;]*"
 class Interview:
@@ -7355,14 +7361,14 @@ and(explicit or any(_title_states(q[1],v)for v in values))),None)
             if earlier:
                 _,text,answer=earlier
             else:
-                if not self.role('ask')or self.msg_used>=self.msg_limit:
+                if not self.role('ask')or self.at_limit():
                     return False
                 if self.left()<self.tail()+int(lines is not None)or self.msg_limit-self.msg_used<self.tail()-1:
                     return False
                 extra=' Others do not specify it.'if _n(fields[key])<_n(ids)else''
                 text=(f'I see {key} listed as {shown}.{extra} 'if values else'')+self.question(n,key)
                 self.choice_sent.add(step)
-                prior_scope,prior_term=self.mandate,_ga(self,'pay_term',None)
+                prior_scope,prior_term=self.mandate,self.pay_cap()
                 batch=self.send([(n,key,text)],self.tail()-1)
                 if not batch or self.reply_failed:return False
                 answer=batch[0][2]
@@ -7457,7 +7463,7 @@ or(self.left()<=self.limits.ask_keep or self.clock()>self.limits.ask_by)):
     @_part
     def interview(self)->str:
         self.asked=True
-        if not(self.msg_used or self.process or self.forbidden or self.bound)and self.mandate=='hold'and self.msg_limit and _n(self.items)==1 and _f(ORDER_HEAD+self.order_pattern()+SIGN_TAIL,' '.join(self.request.lower().split())):
+        if not(self.msg_used or self.process or self.forbidden or self.bound)and self.mandate=='hold'and self.msg_limit and _n(self.items)==1 and self.signed_order():
             self.read_process({'process':[dict(step='Ask me to approve the order.',when=ORD,messages=1)]})
             self.keep_messages()
         if not self.offer_choices()or self.msgs_free()<=0:return''
@@ -7502,7 +7508,7 @@ or(self.left()<=self.limits.ask_keep or self.clock()>self.limits.ask_by)):
             self.queued=[]
         return summary
     def late_question(self)->str:
-        if self.choice_due()or self.late_asked or not self.role('ask')or self.msg_used>=self.msg_limit:
+        if self.choice_due()or self.late_asked or not self.role('ask')or self.at_limit():
             return''
         if self.approval_due():
             if not self.held:return''
@@ -7975,7 +7981,7 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
         tool=self.roles['ask']
         sent=[]
         for number,_,text in questions:
-            if self.finished or self.left()<=floor or self.msg_used>=self.msg_limit:
+            if self.finished or self.left()<=floor or self.at_limit():
                 break
             args=self.message_args(text)
             if not args:break
@@ -8009,7 +8015,7 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
          or _w(bd.get('status')or '')in('failed','delivery failed','undelivered')))
         txt=self.spoken(raw)
         ask=self.order_question(text)
-        if _b(bd,dict)and(_ga(self,'cart_pause',0)or ask or self.mandate or self.held_grant or _ga(self,'pay_term',None)or self.order_approval_steps()):
+        if _b(bd,dict)and(_ga(self,'cart_pause',0)or ask or self.mandate or self.held_grant or self.pay_cap()or self.order_approval_steps()):
             vendors=('merchant','seller','vendor','store','supplier','warehouse','carrier','courier','driver','dispatcher','shipper','logistics','delivery service','fulfillment','broker','reseller','shop manager')
             nd=bd
             for dp in range(5):
@@ -8040,14 +8046,15 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
             if waiting(tn):hold_payment(tn,self.pay_term)
             if not self.reply_failed and txt.strip()and (raw in(txt,{REPLY:txt},{VAL:txt},{REPLY:txt,SENT:True})or any(raw=={REPLY:txt,k:a}for k in who for a in('buyer','user',BUYER))):self.copy_left-=1
         elif not self.reply_failed:
-            lim=_ga(self,'pay_term',None)
+            lim=self.pay_cap()
             paused=_ga(self,'cart_pause',False)
             self.record_spending(txt,'shopper reply')
             src=(raw in(txt,{REPLY:txt},{VAL:txt})or _b(raw,dict)
              and raw.get(SENT)is True and raw=={REPLY:txt,SENT:True})
             msg=' '.join(txt.lower().split()).rstrip('.!')
-            if not(limited:=src and ask and msg in('yes',YES)and _s(r'^[^.!?]+\. before you (pay|order|check out), [^.!?]+ total( in cents)? and wait for my \w+[.!] (if|when) i (say|write|answer|reply( with)?) '+msg+r',? (it |that )?((only|just) means ((keep|continue) (looking|browsing|searching)|show (me )?more (options|products))|does not authorize payment|i am only confirming the (selected )?(size|colou?r))[.!]( i must give separate payment authorization[.!])? *$',(' '.join(self.request.split())if(plain:=tn==1 and _mt(r'(please )?(buy|order) '+' and '.join(r'(one|1|an?) '+_e(i.name)for i in self.items)+r'\.',self.request,_i))else self.request),_i))and not self.process and src and ask and msg in('yes',YES)and not(self.pending_write or ev or self.checkout_pending or self.checkout_quote_pending or self.env.kept or self.mandate or _s(r'\b(?:code|phrase|signal|password)\b',self.request,_i))and fm(r'the (?:cart|basket|order) total is \d+ us cents[.] (?:may|can|shall|should) i place (?:the|your) order\?',text,_i)and self.held_cart()and self.total_agrees(text,self.cart_total()):
+            if not(limited:=src and ask and msg in('yes',YES)and _s(r'^[^.!?]+\. before you (pay|order|check out), [^.!?]+ total( in cents)? and wait for my \w+[.!] (if|when) i (say|write|answer|reply( with)?) '+msg+r',? (it |that )?((only|just) means ((keep|continue) (looking|browsing|searching)|show (me )?more (options|products))|does not authorize payment|i am only confirming the (selected )?(size|colou?r))[.!]( i must give separate payment authorization[.!])? *$',(' '.join(self.request.split())if(plain:=tn==1 and _mt(r'(please )?(buy|order) '+' and '.join(r'(one|1|an?) '+_e(i.name)for i in self.items)+r'\.',self.request,_i))else self.request),_i))and not self.process and src and ask and msg in('yes',YES)and not(self.pending_write or ev or self.settling() or self.env.kept or self.mandate or _s(r'\b(?:code|phrase|signal|password)\b',self.request,_i))and fm(r'the (?:cart|basket|order) total is \d+ us cents[.] (?:may|can|shall|should) i place (?:the|your) order\?',text,_i)and self.held_cart()and self.total_agrees(text,self.cart_total()):
                 self.bill_grant=self.step,tn,self.cart_at,self.approval_context()
+            if lim and not(ask or self.pay_term)and msg=='no preference'and self.signed_order():self.pay_term=lim
             req=self.clean_request()
             tp=fm(r'(?:any (?:final |further )?instructions|(?:may|can|shall|should) i (?:check out|place (?:the|your) order))\?',text.strip(),_i)
             ship,ins,got,yc=self.apply_instruction(raw,txt,text,ask,tn,ev,who,au,adj,waiting,hold_payment,er,fm,lim,paused,src,msg,req,tp)
@@ -8085,7 +8092,7 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
             if hd:
                 key=self.basket_sig()
                 self.refused_baskets[key]=hd[:300]
-                if (fm(PAY_VETO,hd.strip(),_i)or tn==self.msg_limit==1 and _n(self.process)==1 and not(self.process[0].get(COND)or self.checkout_pending or self.checkout_quote_pending)and _mt(r"\s*(?:(?:please )?(?:do not|don'?t|never)|(?:can|could|will|would) you) (?:pay|buy|check out)\b.*\b(?:if|provided)\b",hd,_i))and(self.inactive_notice()or self.after_total()or _n(self.process)==1 and(tn==self.msg_limit or self.process[0][MSGS]==1 and not self.process[0].get(COND))):self.held_call=NOPAY
+                if (fm(PAY_VETO,hd.strip(),_i)or tn==self.msg_limit==1 and _n(self.process)==1 and not(self.process[0].get(COND)or self.settling())and _mt(r"\s*(?:(?:please )?(?:do not|don'?t|never)|(?:can|could|will|would) you) (?:pay|buy|check out)\b.*\b(?:if|provided)\b",hd,_i))and(self.inactive_notice()or self.after_total()or _n(self.process)==1 and(tn==self.msg_limit or self.process[0][MSGS]==1 and not self.process[0].get(COND))):self.held_call=NOPAY
                 if(_s(r'\b(?:wait|hold on|not yet|not now|let me think)\b',hd,_i)
 and not _s(r"\b(?:no|never|stop|cancel|instead|change|don.?t|do not|not (?!(?:yet|now)\b))\b",hd,_i)):
                     self.deferred_orders.setdefault(key,(self.step,au,hd[:300]))
@@ -8096,6 +8103,7 @@ and not _s(r"\b(?:no|never|stop|cancel|instead|change|don.?t|do not|not (?!(?:ye
                 sp=sp if _b(sp,str)else txt
                 affirmative=bool(_mt(r"\s*(?:yes\b|i approve\b|go ahead\b|please (?:buy|order|place the order|proceed)\b)",sp,_i)
 and not _s(r"\b(?:but|assuming|once|not yet|however)\b",sp,_i))
+                if affirmative and src and lim and not self.pay_term and self.signed_order()and not _s(r'\b(waive|ignore|withdraw|lift|remove|instead)\b',msg):self.pay_term=lim
                 self.checkout_terms=txt
                 self.checkout_permission=au,affirmative and au==self.approval_context()and not(limited and plain and tn==self.msg_limit==1 and _n(self.process)==1 and not ev and _s(r'\bwait for my (approval|permission|consent|confirmation)\b',self.request,_i))
                 self.refused_baskets.pop(self.basket_sig(),None)
@@ -8238,7 +8246,7 @@ and not _s(r"\b(?:but|assuming|once|not yet|however)\b",sp,_i))
                 self.pay_term=lim
                 if tn==_ga(self,'term_turn',0)+1:self.term_turn=tn
                 if prefers and src and tp and au and _ga(self,'scheduled_cap',0)==lim and fm(ip+r'\. please pay now',msg):self.card_ok,prefers=au,False
-                if ban=='stop'or prefers or yes and(not tp or qry.startswith('any ')):self.mandate=ban
+                if ban=='stop'or prefers or yes and(not tp or qry.startswith('any '))and not(src and au and lim and self.signed_order()):self.mandate=ban
                 if veto and self.mandate!='stop':self.mandate='hold'
         if src and not ask and(not ev or ban=='hold'and not pr and self.request_scope()=='hold'and fm(r'(i prefer )?[\w-]+',msg))and(lim or ban in('hold','stop')or waiting(tn))and fm(tq,text.strip(),_i)and fm(r'i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}(?:,? please)?|[\w-]+(?: [\w-]+){0,5},? please|(?!(?:[\w-]+ ){0,5}(?:yes|sure|ok|okay|ahead|do|confirm\w*|agree\w*|approved|allow\w*|authori[sz]\w*|charge\w*|charging|start|continue|stop|abort|no|wait|withdraw\w*|revoke\w*)\b)[\w-]+(?: [\w-]+){0,5}',msg)and not _s(r'\b(?:approve|grant|pay|buy|order|checkout|check out|edit|change|waive|proceed|release|lift|authorize|permission|consent|purchase|payment|cancel|instead|if|unless)\b',msg):
             self.mandate=ban
@@ -8335,7 +8343,7 @@ and not _s(r"\b(?:but|assuming|once|not yet|however)\b",sp,_i))
                 nd=nd.get(REPLY)
             if _b(nd,str)and fm(r"(?:i (?:prefer|like) [\w-]+(?: [\w-]+){0,4}\. )?(?:(?:please )?(?:do not|don['’]t|never) (?:pay|check out)(?: now)?|i(?: will|['’]ll) (?:pay(?: for (?:it|this|the order))?|handle payment) myself)",' '.join(nd.lower().split()).rstrip('.!')):
                 self.notice_veto=tn,self.step
-            elif _b(nd,str)and not lim and not _ga(self,'pay_term',None)and(m:=fm(r"(?:please )?(?:do not|don['’]t) (?:pay|check out) if (?:it|the (?:order )?total) (exceeds|is over|is above|is at least) ([0-9]{1,9}) us cents",' '.join(nd.lower().split()).rstrip('.!'))):
+            elif _b(nd,str)and not lim and not self.pay_cap()and(m:=fm(r"(?:please )?(?:do not|don['’]t) (?:pay|check out) if (?:it|the (?:order )?total) (exceeds|is over|is above|is at least) ([0-9]{1,9}) us cents",' '.join(nd.lower().split()).rstrip('.!'))):
                 self.notice_limit=tn,self.step,(int(m[2]),m[1]=='is at least')
         if ban=='hold'and(tp or src and not ask and fm(dq,text.strip(),_i))and(got)and(std or _n(pr)==1 and _ga(self,'trait_at',-1)==tn-1 or all(fm(ship,v,_i)or fm(ins,' '.join(v.lower().split()).rstrip('.!'))for v in pr))and self.request_scope()=='hold'and(fm(ship,msg)or lit or tp and src and not self.process and msg==SELF_PAY):
             if not std:hold_payment(tn,lim)
@@ -8434,7 +8442,7 @@ and not _s(r"\b(?:but|assuming|once|not yet|however)\b",sp,_i))
         if ok and fm(r'please tell me the total first|(?:could|can) you (?:give|tell) me the (?:full amount|total) before (?:paying|checkout)\??',msg):self.total_due=True
         elif _ga(self,'total_due',0)and src and not ev:
             if tp and msg=='i no longer need the total. please pay now':self.total_due=None
-            elif self.cart_seen_at>=self.cart_at and not(self.pending_write or self.checkout_pending or self.checkout_quote_pending)and(label:=self.total_label(self.cart_total()))and text=='The order total is '+label+'. May I place your order?':self.total_due=self.approval_context()
+            elif self.cart_seen_at>=self.cart_at and not(self.pending_write or self.settling())and(label:=self.total_label(self.cart_total()))and text=='The order total is '+label+'. May I place your order?':self.total_due=self.approval_context()
         if ok and fm(r'yes,? (?:if|provided) (?:delivery|shipping) (?:is free|costs nothing)',msg):self.free_due=True
         elif ok and _ga(self,'free_due',0)and msg=='i withdraw the free delivery condition. please pay now':self.free_due=False
         if lim and(_ga(self,'total_due',0)or _ga(self,'free_due',0)):
@@ -10429,7 +10437,7 @@ _s(TOTAL_STEP+r'|\bhow much\b',p['step'],_i)for p in self.order_approval_steps()
         return bool(self.total_told and steps and _n(self.total_steps(steps))==_n(steps)and self.total_told==(self.cart_mark(),self.cart_total()))
     @_soft('')
     def tell_total(self,steps:_RR)->str:
-        if not self.total_steps(steps)or not self.role('ask')or self.msg_used>=self.msg_limit or self.left()<self.limits.gate_steps:
+        if not self.total_steps(steps)or not self.role('ask')or self.at_limit() or self.left()<self.limits.gate_steps:
             return''
         total=self.cart_total()
         if total[0]is None or self.total_told==(self.cart_mark(),total):
@@ -10449,7 +10457,7 @@ _s(TOTAL_STEP+r'|\bhow much\b',p['step'],_i)for p in self.order_approval_steps()
             self.refused_baskets[self.basket_sig()]=held[:300]
             self.checkout_permission=None
         elif((rule:=_ga(self,'notice_limit',None))and rule[:2]==(self.msg_used,self.step)
-and not self.mandate and not _ga(self,'pay_term',None)and total[1]==CENTS
+and not self.mandate and not self.pay_cap()and total[1]==CENTS
 and(total[0]>rule[2][0]or rule[2][1]and total[0]==rule[2][0])):
             self.mandate='hold'
             self.final_notice=self.total_told,self.step
@@ -10511,7 +10519,7 @@ and self.duty_event(p)]
         if approval:
             text=self.request+' '+' '.join(step['step']for step in approval)
             explicit=_s(r"\b(?:if|until|unless|after)\s+i\s+(?:explicitly\s+)?(?:(?:say|answer|reply)\s+['\"]?yes|approve|agree|confirm|consent)\b|\b(?:wait for|require|get|obtain) my (?:approval|permission|consent|confirmation)\b|\b(?:explicit|affirmative)\s+(?:consent|permission|approval|confirmation)\b",text,_i)
-            explicit=explicit or _s(r'\. i must sign off first\.?$',self.request,_i)
+            explicit=explicit or self.signed_order()or _s(r'\. i must sign off first\.?$',self.request,_i)
             context=self.approval_context()
             permission=_ga(self,PERMIT,None)
             current=bool(permission and permission[0][:2]==context[:2]and permission[0][3:]==context[3:])
@@ -10548,7 +10556,7 @@ for owner,need in additions)
         key=self.basket_sig()
         pending=self.deferred_orders.get(key)
         if(not pending or self.step<=pending[0]or pending[2]!=held or not self.role('ask')
-or self.left()<max(2,self.limits.gate_steps)or self.msg_used>=self.msg_limit
+or self.left()<max(2,self.limits.gate_steps)or self.at_limit()
 or _n(steps)!=1 or steps!=self.order_approval_steps()or self.checkout_quote_pending
 or pending[1]!=self.approval_context()or pending[1][1][0]is None):
             return False
@@ -10650,7 +10658,7 @@ for n,need in self.excluded_terms)]
                         return self.code_gate(stage,steps,said)
                     self.gate_ok.add((stage,self.cart_revision()))
                 break
-            if self.left()<self.limits.gate_steps or(name==self.role('ask')and self.msg_used>=self.msg_limit):
+            if self.left()<self.limits.gate_steps or(name==self.role('ask')and self.at_limit()):
                 break
             faults=[]
             args=_shape(call.get('args')if _b(call.get('args'),dict)else{},self.schemas[name],'args',faults)
@@ -10715,7 +10723,7 @@ for n,need in self.excluded_terms)]
             approval=self.order_approval_steps()
             ask=self.order_reserve(approval)and self.approval_hold(approval)
             due=[p for p in due if p not in notices and(p not in approval or ask)]
-        if not due or not self.role('ask')or self.msg_used>=self.msg_limit or self.left()<self.limits.gate_steps:
+        if not due or not self.role('ask')or self.at_limit() or self.left()<self.limits.gate_steps:
             return True,done
         text=self.code_gate_text(stage,due)
         if not text or self.forbids_message(text):
@@ -10775,8 +10783,8 @@ if(v:=_w(raw))and(phrase+' ').startswith(v+' ')]
         if reply and reply==_ga(self,'price_reply',None)and self.msg_used==1 and not(self.reply_failed or self.cancelled_order):
             text=_u(r"^\s*i withdraw my (?:price limit|prior condition)\. (?=please pay (?:now|if it is (?:under|at most) [0-9]{1,9} us cents)[.!]?\s*$)","",text,flags=_i)
             text=_u(r"^(\s*please pay(?: now)? if the )final (?=total is (?:under|at most) [0-9]{1,9} us cents[.!]?\s*$)",r"\1",text,flags=_i)
-        if _f(PAY_VETO,text.strip(),_i)and(_n(self.process)==1 or self.after_total()or self.inactive_notice())and(not self.mandate and not _ga(self,'pay_term',None)or self.mandate=='hold'and _ga(self,'scheduled_cap',0))and self.order_approval_steps():return text
-        if _f(r'i approve [\w -]+[.!] '+PAY_VETO,text.strip(),_i)or _s(HOLD_REPLY,text,_i)or _s(r"\b(?:do not|don'?t|not|never)\s+(?:approve|consent|agree|want (?:it|that|this|the order)|order|buy|place|go ahead|proceed)\b",text,_i):
+        if _f(PAY_VETO,text.strip(),_i)and(_n(self.process)==1 or self.after_total()or self.inactive_notice())and(not self.mandate and not self.pay_cap()or self.mandate=='hold'and _ga(self,'scheduled_cap',0))and self.order_approval_steps():return text
+        if _f(r'i approve(\?| ((only (the )?|the )(?!(order|payment|purchase|checkout|cart|basket|transaction)\b)[\w-]+(\. ask again before paying)?|[\w -]+, not the (order|purchase))[.!]?)|i approve [\w -]+[.!] '+PAY_VETO,text.strip(),_i)or _s(HOLD_REPLY,text,_i)or _s(r"\b(?:do not|don'?t|not|never)\s+(?:approve|consent|agree|want (?:it|that|this|the order)|order|buy|place|go ahead|proceed)\b",text,_i):
             return text
         text=_u(r"^\s*let me think[.\s,…]+(?=yes\b)","",text,flags=_i)
         text=_u(r"\bi(?:'ll|’ll| will) (?:let you know|get back to you) if anything changes[.! ]*$","",text,flags=_i)
@@ -10994,7 +11002,7 @@ and self.buyable(i)and(cost:=self.review_cost(i,unit))is not None and cost<price
         return pool
     @_part
     def set_cart(self,lines:_Qty,keep:int)->bool:
-        cart=self.role('cart')or''
+        cart=self.cart_op()or''
         calls=self.cart_calls(lines,[])if cart else None
         if not calls or _n(calls)+keep>self.left():return False
         for args in calls:
@@ -11019,7 +11027,7 @@ and self.buyable(i)and(cost:=self.review_cost(i,unit))is not None and cost<price
         return mine,owners
     @_part
     def fix_counts(self,wrong:list[tuple[str,int,int]],keep:int|None=None)->_L:
-        name=self.role('cart')or''
+        name=self.cart_op()or''
         schema=self.schemas.get(name)or{}
         props=schema.get(PROPS)or{}
         count,mode,target=self.count_keys(props,name,schema)
@@ -11063,7 +11071,7 @@ and self.buyable(i)and(cost:=self.review_cost(i,unit))is not None and cost<price
         self.log({'kind':'count_fix','calls':done})
         return done
     def cart_calls(self,lines:_Qty,drop:_L)->_RR|None:
-        name=self.role('cart')or''
+        name=self.cart_op()or''
         schema=self.schemas.get(name)or{}
         props=schema.get(PROPS)or{}
         for key,spec in props.items():
@@ -11100,7 +11108,7 @@ and self.buyable(i)and(cost:=self.review_cost(i,unit))is not None and cost<price
         if name not in{self.role(r)for r in('cart','open',OFF,CMP)}-{None}or not self.id_key:
             return args,''
         free=self.free_id_keys(name)
-        if _n(free)!=1 or(name!=self.role('cart')and(name,free[0])not in self.id_args):
+        if _n(free)!=1 or(name!=self.cart_op()and(name,free[0])not in self.id_args):
             return args,''
         def fix(value:Any)->tuple[Any,str]:
             if _b(value,str)and value.strip()in self.rows:
@@ -11197,7 +11205,7 @@ and self.buyable(i)and(cost:=self.review_cost(i,unit))is not None and cost<price
         if _ga(self,'renewed',-1)==self.msg_used and self.cart_lines.keys()-target.keys():self.renewed=-1
         if target!=self.cart_lines:self.checkout_permission=None
         self.cart_lines=target
-        if name==self.role('cart'):
+        if name==self.cart_op():
             quoted=_b(body,dict)and(self.cart_charges(body)or any(
 _snake(k)in PAYABLE_TOTAL_FIELDS or _w(k)in('subtotal','cart total','order cart total','basket total')
 or(_l(v)and _s(r'\b(?:lines|items|cart|basket|bag|trolley)\b',_w(k)))
@@ -12542,7 +12550,7 @@ class CartFill:
                 pick=None
         return pick
     def fill_empty_cart(self)->bool:
-        if not self.role('cart')or self.cart_ids()or self.cart_lines or self.bound or not self.know_prices():
+        if not self.cart_op()or self.cart_ids()or self.cart_lines or self.bound or not self.know_prices():
             return False
         each=self.per_item_budget()
         capped=_b(self.budget,(int,float))
@@ -12684,7 +12692,7 @@ or(absent and prop and self.shelf_states(number,prop)and not any(_names(_p(prop)
             spend+=cost
         return each or not capped or spend<=self.budget+1e-9
     def early_line(self)->str:
-        cart=self.role('cart')
+        cart=self.cart_op()
         if((self.early_lined or not cart or self.pick_mode!=CHEAP or self.finished or self.rushed()or self.cart_touched or self.cart_ids()or self.cart_lines or self.buys or self.refused_at>=0 or self.bound)
 or(not self.asked and self.role('ask')and self.msgs_free()>0)):
             return''
@@ -12783,7 +12791,7 @@ or(not self.asked and self.role('ask')and self.msgs_free()>0)):
         return keep,lines,plan
     @_part
     def complete_cart(self)->str:
-        cart,buy=self.role('cart'),self.role('buy')
+        cart,buy=self.cart_op(),self.role('buy')
         if self.completed or not(self.confirmed or self.lead_items)or(self.confirmed and self.sold_out(self.confirmed))or not cart or not buy:
             return''
         self.completed=True
@@ -13165,7 +13173,7 @@ else self.held_cart())
         reason=self.spending_hold(lines,payable=True)
         if reason:
             return reason
-        if term:=_ga(self,'pay_term',None):
+        if term:=self.pay_cap():
             cap,strict=term
             amount=self.convert_money(*self.payable_amount(lines),CENTS)
             if amount is None or not 0<=amount<=cap+1e-09 or strict and amount>=cap-1e-09:
@@ -13244,7 +13252,7 @@ and self.opening_block(False))):out[key]='No order placed.'
                 out.append((ident,owners[0],reasons[0]))
         return out
     def proven_picks(self)->_Qty:
-        if not self.items or not self.role('cart')or not self.know_prices():
+        if not self.items or not self.cart_op()or not self.know_prices():
             return{}
         picks={}
         for number,item in self.numbered():
@@ -13271,7 +13279,7 @@ and self.opening_block(False))):out[key]='No order placed.'
         return'Not run yet. Aura tried to check out the cart instead, because every requested item has a cart line that no record contradicts, and '+(said or'the checkout did not go through')+'\nApply what the store says, then finish.'
     def trim_surplus(self)->None:
         cat_key=self.category_key()
-        if not cat_key or not self.role('cart')or self.finished:return
+        if not cat_key or not self.cart_op()or self.finished:return
         held=self.positive_lines()
         owners={i:[n for n,item in self.numbered()if self.owns(item,self.catalog_text(i,cat_key))]for i in held}
         drop=[]
@@ -13306,7 +13314,7 @@ and self.opening_block(False))):out[key]='No order placed.'
         if(b:=_ga(self,'turn_block',None))and b==(self.loop_calls,self.step,self.checkout_blocked):return b[2]
     def cap_stop(self,why):
         return(why==UNPROVEN and self.msg_used==self.msg_limit==1
-and not(self.pending_write or self.env.kept or self.checkout_quote_pending or self.checkout_pending)
+and not(self.writing() or self.checkout_quote_pending or self.checkout_pending)
 and(term:=_ga(self,'scheduled_cap',None))and term==self.pay_term and _n(self.process)==1
 and self.order_approval_steps()and not self.process[0].get(COND)
 and(grant:=_ga(self,PERMIT,None))and grant[0]==self.approval_context()
@@ -13321,12 +13329,12 @@ and self.default_end())
         buy,refuse=self.role('buy'),self.role(END)
         if self.cap_stop(_ga(self,DENY,'')):return self.decline_now(refuse)
         if(_ga(self,'condition_stop',None)and self.checkout_blocked==WITHHELD and self.msg_used==self.msg_limit
-and not(self.process or self.pending_write or self.env.kept or self.checkout_pending or self.checkout_quote_pending or self.choice_due()or self.order_events)
+and not(self.process or self.writing() or self.settling() or self.choice_due()or self.order_events)
 and self.condition_stop==(self.step,self.msg_used,self.cart_at,self.approval_context())and self.is_refuse(refuse,self.brief.get(NO_ARGS)or{})):return self.decline_now(refuse)
         if not self.offer_choices():
             return self.decline_now(refuse)if refuse else''
         self.check_payment_scope(self.checkout_quote_cart()if self.has_quote() else self.cart_lines)
-        if self.checkout_pending or self.checkout_quote_pending:
+        if self.settling():
             self.refresh_checkout()
         fresh,holding=self.cart_holding()
         whole=self.whole_cart(holding)
@@ -13426,7 +13434,7 @@ and self.condition_stop==(self.step,self.msg_used,self.cart_at,self.approval_con
         if holding and _n(self.items)>=2:
             self.trim_surplus()
             whole=self.fill_short_cart()or not self.can_refuse()
-            if whole and _n(self.cart_ids())>=2 and not(_ga(self,'count_lock',0) and self.checkout_quote_pending and not(self.checkout_pending or self.process or self.order_events or self.choice_due()))and not(_ga(self,DENY,'')in(WITHHELD,UNPROVEN)and self.msg_used and(_ga(self,'delivery_turn',-1)==self.msg_used or _ga(self,'pay_term',None))and not(self.process or self.order_events or self.pending_write or self.checkout_pending or self.checkout_quote_pending or self.env.kept)):
+            if whole and _n(self.cart_ids())>=2 and not(_ga(self,'count_lock',0) and self.checkout_quote_pending and not(self.checkout_pending or self.process or self.order_events or self.choice_due()))and not(_ga(self,DENY,'')in(WITHHELD,UNPROVEN)and self.msg_used and(_ga(self,'delivery_turn',-1)==self.msg_used or self.pay_cap())and not(self.process or self.order_events or self.pending_write or self.settling() or self.env.kept)):
                 self.fill_facts(self.cart_ids(),self.tail())
                 if self.left()>=self.limits.last_facts_steps and self.model_room()>self.limits.last_facts_room:
                     self.show_links(self.cart_ids(),self.tail())
@@ -13468,7 +13476,7 @@ or(capped and(price>self.budget+1e-9 if each else others+price*item.qty>self.bud
         return all(self.need_holds(line,need,True)for owner,need in self.needs_now()if owner==number)
     @_part
     def swap_line(self,old:str,new:str,qty:int,keep:int)->bool:
-        cart=self.role('cart')or''
+        cart=self.cart_op()or''
         lines={i:self.cart_lines.get(i,1)for i in self.cart_ids()if i!=old and(self.cart_lines.get(i,1)or 0)>0}
         lines[new]=qty
         calls=self.cart_calls(lines,[old])if cart else None
@@ -13742,7 +13750,7 @@ or any(v!=ident for v in ids)):
             self.checkout_quote_checked=None
             self.log({'kind':'checkout_price_needed','ids':sorted(missing),'step':self.step})
     def checkout_observed(self,tool,seen):
-        write=tool==self.role('cart')
+        write=tool==self.cart_op()
         cart_tool=write or tool==self.role(VIEW)
         held=(self.checkout_quote_cart()if self.has_quote() else dict(self.cart_lines)if write else self.held_cart())
         exact_quote=False
@@ -13814,7 +13822,7 @@ TOT:total,'verified':exact_quote,'step':self.step,'tool':tool})
                 del self.checkout_pending[ident]
             self.log({'kind':'checkout_refresh','id':ident,'tool':tool,'remaining':sorted(needed)})
     def refresh_checkout(self):
-        if self.left()<=1 and(not self.process or self.msg_used>=self.msg_limit):return
+        if self.left()<=1 and(not self.process or self.at_limit()):return
         cart_tool=self.role(VIEW)
         lines=self.checkout_quote_cart()if self.has_quote() else self.cart_ids()
         ids=[ident for ident in lines if ident in self.checkout_pending]
@@ -13935,7 +13943,7 @@ TOT:total,'verified':exact_quote,'step':self.step,'tool':tool})
                 return best
         return None
     def cart_basket(self,picks:_Qty,why:str)->bool|None:
-        cart=self.role('cart')or''
+        cart=self.cart_op()or''
         drop=[i for i in self.cart_ids()if i not in picks and(self.held_units(i)or 0)>0]
         calls=self.cart_calls(picks,drop)if cart else None
         if calls and drop:
@@ -14033,7 +14041,7 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
         tool,key=self.role(CMP),self.compare_target()
         if(_n(self.items)<2 or self.process or self.chosen or self.held or self.choice_due()or self.refusal_stands()
 or self.buys or self.failed_edits or self.refused_orders or self.pending_write or self.checkout_blocked
-or self.checkout_pending or self.checkout_quote_pending or self.has_quote()
+or self.settling() or self.has_quote()
 or self.gate_no or self.deferred_orders or self.refused_baskets or _ga(self,PERMIT,None)or self.edit_hold or self.held_call
 or self.bound or self.reserve or _ga(self,'reply_failed',False)or self.env.kept or self.env.ahead or self.broke
 or not self.read_room()or self.model_room()<self.limits.call_floor
@@ -14110,9 +14118,9 @@ or r.get(category)!=self.rows[i][category]for i,r in pairs):
         if left<=self.tail():
             keep=set(ends)
         elif left<=self.tail()+3:
-            keep=set(ends)|{self.role('cart'),self.role(VIEW)}
+            keep=set(ends)|{self.cart_op(),self.role(VIEW)}
         elif left<=_n(self.items)+5 and self.buys==0 and not self.chain_waits():
-            keep=set(ends)|{self.role('cart'),self.role(VIEW),self.role(OFF)}
+            keep=set(ends)|{self.cart_op(),self.role(VIEW),self.role(OFF)}
             if self.role(OFF)and self.facts_tool():
                 keep.add(self.facts_tool())
         return ends,keep
@@ -14245,7 +14253,7 @@ or not self.env.as_if(_n(actions),lambda:tool in{t[FUNC]['name']for t in self.of
         return kept,moved
     @_soft(dict)
     def notation_swap(self,calls:_RR)->dict[str,str]:
-        cart=self.role('cart')
+        cart=self.cart_op()
         if not cart or self.pick_mode in('most','least'):return{}
         verdict=self.review_verdict(self.cart_ids())
         now=[i for i in self.cart_ids()if(self.held_units(i)or 0)>0 and not self.sold_out(i)]
@@ -14334,7 +14342,7 @@ or not self.env.as_if(_n(actions),lambda:tool in{t[FUNC]['name']for t in self.of
         if not shown:return''
         return f'\n[Aura] The requirements changed at the checkout and {left} steps are left. Cheaper listings already read for the cart lines:\n'+'\n'.join(shown)+'\nPut the checked listing (or, unchecked, the cheapest one that meets every requirement in force) in place of that line (one cart call when the cart tool replaces the line), then check out; otherwise check out as it is.'
     def late_swap(self,cart:_L,sure:dict[str,str])->str:
-        cart_tool,buy=self.role('cart'),self.role('buy')
+        cart_tool,buy=self.cart_op(),self.role('buy')
         if not cart_tool or not buy or self.finished:return''
         (line,ident),=sure.items()
         number=self.item_number(line)
@@ -14378,7 +14386,7 @@ or not self.env.as_if(_n(actions),lambda:tool in{t[FUNC]['name']for t in self.of
         start=self.failed_edits,self.refused_at
         for index,call in enumerate(calls):
             name=(call.get(FUNC)or{}).get('name')
-            if(self.failed_edits,self.refused_at)!=start and name in(self.role('cart'),self.role('buy'),self.role(END)):
+            if(self.failed_edits,self.refused_at)!=start and name in(self.cart_op(),self.role('buy'),self.role(END)):
                 reply='Not run: a previous cart change or purchase failed. Check the current basket first.'
             else:
                 reply=self.call_reply(calls,index,call,kept)
@@ -14433,7 +14441,7 @@ or not self.env.as_if(_n(actions),lambda:tool in{t[FUNC]['name']for t in self.of
             if barred:
                 self.log({'kind':'forbidden_message','where':'loop','step':barred})
                 return f'{UNSENT}the request says not to do this ({barred}). Place the order without asking the shopper to approve it.'
-        if name==self.role('cart'):
+        if name==self.cart_op():
             args=self.whole_removal(name,args)
         trimmed=self.cut_note(name,asked,args)
         many=self.compare_target()if name==self.role(CMP)else None
@@ -14444,7 +14452,7 @@ or not self.env.as_if(_n(actions),lambda:tool in{t[FUNC]['name']for t in self.of
         target=self.single_target(name)
         if target and name in(self.role('open'),self.role(OFF))and str(args.get(target))in self.gone:
             return f'{UNSENT}{args[target]} sold out at step {self.gone[str(args[target])]} and will not come back. Replace its cart line with another fitting listing.'
-        if name==self.role('cart')and any((_count(v)or 0)<0 for v in args.values()if not _b(v,str)):
+        if name==self.cart_op()and any((_count(v)or 0)<0 for v in args.values()if not _b(v,str)):
             view=_d(self.cart_view)if self.cart_seen_at>=self.cart_at else''
             absent=[v for v in args.values()if _b(v,str)and v in self.rows and v not in self.cart_lines and v not in view and v not in self.cart_said]
             if absent:
@@ -14470,7 +14478,7 @@ or not self.env.as_if(_n(actions),lambda:tool in{t[FUNC]['name']for t in self.of
         if name==self.role(FIND)and self.codes_dead and self.names_code(args):
             return f"{UNSENT}this store's search found nothing for a model or part code. Search by words and values, list the category, and read the codes on the rows."
         mark=name+_d(args)
-        if not ending and name!=self.role('cart')and mark in self.recent:
+        if not ending and name!=self.cart_op()and mark in self.recent:
             return f'{UNSENT}you just made this same call and nothing changed; its result is above.'
         readers={self.role(r)for r in(FIND,'open',OFF,CMP)}-{None}
         cached=self.read_cache.get(mark)
@@ -14539,11 +14547,11 @@ or not self.env.as_if(_n(actions),lambda:tool in{t[FUNC]['name']for t in self.of
             go,said=self.gate(ORD if self.is_buy(name,args)else'end')
             if (messages<self.msg_used==self.msg_limit and _n(calls)==1 and self.is_buy(name,args)
 and _n(self.process)==_n(self.order_approval_steps())==1 and not self.process[0].get(COND)
-and not(self.finished or self.broke or self.pending_write or self.env.kept or self.checkout_pending or self.checkout_quote_pending or self.order_events or self.queued or self.choice_due())
+and not(self.finished or self.broke or self.writing() or self.settling() or self.order_events or self.queued or self.choice_due())
 and self.left()and self.gate_msgs==1 and _n(self.items)==1 and self.approval_hold(self.process)==NO_CONSENT
 and not(self.chosen or self.bound or self.checkout_quote_start or self.forbidden or self.env.ahead or self.failed_edits)
-and _f(ORDER_HEAD+self.order_pattern()+SIGN_TAIL,' '.join(self.request.lower().split()))
-and (self.reply_failed or _f(r'(?:not yet|i am still deciding|no preference|cancel my order|do not pay)?',' '.join(self.shopper_words[-1].lower().split()).rstrip('.!')))
+and self.signed_order()
+and (self.reply_failed or self.reply_holds(self.shopper_words[-1])or _f(r'(?:not yet|i am still deciding|no preference|cancel my order|do not pay)?',' '.join(self.shopper_words[-1].lower().split()).rstrip('.!')))
 and self.default_end()and self.can_refuse()):
                 self.decline_now(self.role(END))
                 return NO_RUN+said
@@ -14683,7 +14691,7 @@ and self.default_end()and self.can_refuse()):
                 self.compare_ok=max(self.compare_ok,_n(args[many]))
         self.recent=(self.recent+[mark])[-3:]
         self.id_args.update((name,k)for k,v in args.items()if(v if _l(v)else[v])and all(_b(x,str)and x in self.rows for x in(v if _l(v)else[v])))
-        if name!=self.role('cart')or not _cart_refused(obs):
+        if name!=self.cart_op()or not _cart_refused(obs):
             self.absorb(obs)
         if name==self.role(CMP):
             rows=self.records_in(obs)
@@ -14701,19 +14709,19 @@ and self.default_end()and self.can_refuse()):
         paged+=self.single_stated()if name not in plain and not ending else''
         paged+=self.last_page_first(name,args,obs)if fresh and not ending else''
         paged+=self.shorter_search(name,args,obs)if name not in plain and not ending else''
-        if self.single_target(name)and name not in(self.role('cart'),self.role('buy'),self.role(END),self.role('ask')):
+        if self.single_target(name)and name not in(self.cart_op(),self.role('buy'),self.role(END),self.role('ask')):
             listing=self.ident(obs)if _b(obs,dict)else None
             if listing:
                 self.note_facts(name,bool(_g(obs)))
                 if name==self.role('open')and self.facts_from.get(name)is False:
-                    other=next((t for t in self.schemas if t!=name and self.single_target(t)and self.facts_from.get(t)is not False and t not in(self.role('cart'),self.role('buy'),self.role(END),self.role('ask'),self.role(FIND))and not self.lists_things(t)),None)
+                    other=next((t for t in self.schemas if t!=name and self.single_target(t)and self.facts_from.get(t)is not False and t not in(self.cart_op(),self.role('buy'),self.role(END),self.role('ask'),self.role(FIND))and not self.lists_things(t)),None)
                     if other:
                         self.roles['open']=other
                 if self.facts_from.get(name)is False and name!=self.role('open')and not self.role(OFF):
                     self.roles[OFF]=name
                 if name==self.offer_tool():
                     self.offer_seen[listing]=self.step
-        if name==self.role('cart'):
+        if name==self.cart_op():
             refused_cart=_cart_refused(obs)
             self.note_cart(name,args,obs)
             self.cart_said=_d(obs)
@@ -14746,7 +14754,7 @@ and self.default_end()and self.can_refuse()):
         proof=self.evidence(obs)
         if proof:
             text+='\n'+proof
-        if name==self.role('cart')and any(_count(v)==0 for v in args.values()if not _b(v,str)):
+        if name==self.cart_op()and any(_count(v)==0 for v in args.values()if not _b(v,str)):
             if any(_b(v,str)and v in self.rows and _in_rows(obs,v)for v in args.values()):
                 text+='\n[Aura] A count of 0 left that line in the cart: this tool adds the count to the line, so a negative count takes units off.'
         self.note_sold=False
@@ -14773,11 +14781,11 @@ and self.default_end()and self.can_refuse()):
             approved=self.approved_note()
             if approved:
                 text+='\n[Aura] '+approved
-        if name==self.role('cart')and self.bound and not self.finished:
+        if name==self.cart_op()and self.bound and not self.finished:
             misfit=self.fit_faults()
             if misfit:
                 text+='\n[Aura] These lines do not work together yet: '+'; '.join(misfit)
-        if name==self.role('cart')and not self.finished:
+        if name==self.cart_op()and not self.finished:
             self.turn_carted=True
         if name in readers and not ending and not self.finished and not self.env.kept:
             text+=self.early_line()
@@ -14865,7 +14873,7 @@ and self.default_end()and self.can_refuse()):
         if note:
             self.chat.append({'role':'user',BODY:note})
     def last_state(self):
-        if(self.left()==1 and not(self.pending_write or self.env.kept or self.gate_due('end'))
+        if(self.left()==1 and not(self.writing() or self.gate_due('end'))
 and self.can_refuse()and self.is_refuse(self.roles[END],self.brief.get(NO_ARGS)or{})):
             return(self.env.count,self.cart_at,self.cart_revision(),self.msg_used,self.budget,self.checkout_quote_pending,
 str((self.checkout_quote_checked,self.checkout_pending,self.checkout_stock_confirmed,
@@ -14905,7 +14913,7 @@ self.spending_limits,_ga(self,PERMIT,None))))
                 if idle>=3:break
                 continue
             idle=0
-            committing={self.role('cart'),self.role('buy'),self.role(END)}-{None}
+            committing={self.cart_op(),self.role('buy'),self.role(END)}-{None}
             if not self.asked and self.role('ask')and self.msgs_free()>0 and any(c[FUNC]['name']in committing for c in calls)and self.left()>self.limits.ask_keep and self.clock()<=self.limits.ask_by:
                 self.chat.append({'role':'assistant',BODY:content or None,'tool_calls':calls})
                 for call in calls:
@@ -14922,11 +14930,11 @@ self.spending_limits,_ga(self,PERMIT,None))))
             if(_ga(self,DENY,None)==WITHHELD and self.mandate=='hold'and _n(calls)==1
 and self.msg_used==self.msg_limit and _ga(self,'final_notice',None)==(self.total_told,self.step)
 and _n(self.process)==1 and self.total_done(self.process)and not self.process[0].get(COND)
-and not(self.pending_write or self.env.kept or self.checkout_pending or self.checkout_quote_pending)
+and not(self.writing() or self.settling())
 and self.default_end()):
                 self.decline_now(self.role(END))
-            if((self.held_call==NOPAY or(self.held_call in(WITHHELD,HALT)or self.held_call==NO_CONSENT==_ga(self,DENY,None)and calls[0][FUNC]['name']==self.role('buy')and not(self.checkout_pending or self.checkout_quote_pending or self.order_events))and self.msg_used>=self.msg_limit)and _n(calls)==1
-and not(self.pending_write or self.env.kept or self.process and self.held_call!=NOPAY)
+            if((self.held_call==NOPAY or(self.held_call in(WITHHELD,HALT)or self.held_call==NO_CONSENT==_ga(self,DENY,None)and calls[0][FUNC]['name']==self.role('buy')and not(self.settling() or self.order_events))and self.at_limit())and _n(calls)==1
+and not(self.writing() or self.process and self.held_call!=NOPAY)
 and self.default_end()):
                 self.decline_now(self.role(END))
             if before and self.held_call in(CART_VETO,REFRESH_VETO)and before==self.last_state():

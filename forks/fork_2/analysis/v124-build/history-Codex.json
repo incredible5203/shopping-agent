@@ -1,0 +1,473 @@
+{
+ "independent": {
+  "bytes": 899992,
+  "current_passed": 49,
+  "duties": 67,
+  "historical": {
+   "approval_proof": [
+    0,
+    "passed 3 of 4"
+   ],
+   "interview": [
+    0,
+    "passed 1 of 4"
+   ],
+   "purchase_validation": [
+    0,
+    "passed 5 of 7"
+   ],
+   "review_v10_cases": [
+    0,
+    "passed 15 of 25"
+   ],
+   "v21_cases": [
+    1,
+    "passed 38 of 42"
+   ]
+  },
+  "holds": 56,
+  "independent_equal": true,
+  "pages": 21,
+  "recovery": {
+   "after_refusal_actions": 1855,
+   "cases": 672,
+   "changed_call_traces": 0,
+   "invalid_or_unfinished": 0,
+   "lost_orders": 0,
+   "min_steps_with_eligible_option": {
+    "joint": {
+     "none": 5,
+     "yes": 6
+    },
+    "reprice": {
+     "none": 4,
+     "yes": 5
+    },
+    "restock": {
+     "none": 3,
+     "yes": 3
+    },
+    "stock": {
+     "none": 5,
+     "yes": 6
+    },
+    "within": {
+     "none": 2,
+     "yes": 3
+    }
+   },
+   "new_orders": 0,
+   "orders": 156,
+   "over_cap_permission_requests": {
+    "joint": 54,
+    "reprice": 52
+   },
+   "stub_model_attempts_including_setup": 2462,
+   "switched_orders": 0
+  },
+  "resource_scenarios": 9,
+  "room": 7,
+  "sha256": "4adb786399735c7315838b9a1d3993125616cfe63e35d89f9c18682d5952b0a4",
+  "static_findings": [],
+  "team": [
+   "artifact 4adb786399735c7315838b9a1d3993125616cfe63e35d89f9c18682d5952b0a4 functions 1246 paragraphs 282 public functions 283 public paragraphs 165 valid/public 354 354",
+   "worst 0"
+  ],
+  "transport_equal": true
+ },
+ "programs": {
+  "base": {
+   "bytes": 899890,
+   "room": 109,
+   "sha256": "0db5081d4582d288d7199536aac25480148f7f64f59baf16e2337360092ad4a2"
+  },
+  "base110": {
+   "bytes": 899689,
+   "room": 310,
+   "sha256": "9be35dde69725042b2e8a665a91749a4b5bed3452a63072fb5c96023d3505b7f"
+  },
+  "selected": {
+   "bytes": 899992,
+   "room": 7,
+   "sha256": "4adb786399735c7315838b9a1d3993125616cfe63e35d89f9c18682d5952b0a4"
+  }
+ },
+ "repeat": {
+  "owner_read_shift": -435,
+  "sha256": "2661acec3682a9bd4f94be4fa092c6c2f4e9eed41d78dff1c902ead850ce159e"
+ },
+ "summary": {
+  "history/projected/approval-Codex": {
+   "archive": "e3edeed667b479adc6d8f2de17e4e391c9a8dd532c8fa3d90286da697f8ee091",
+   "card": "c1601612c2cdad7e960031ec29b77e0dd6debc726293defe29b70c08b9631b23"
+  },
+  "history/projected/constraints-Codex": {
+   "archive": "261d293fe7a9bdad36799820379a16a83b3b49db3231da9b5ca64b7d8933def5",
+   "card": "b259623c86084d787b19093217c8ad89dc2d4c59c5e5fb799193c0b498544422"
+  },
+  "history/projected/dialogue-Codex": {
+   "archive": "ffe16054f161d91612834e2ca3037c9274107d01593a021cc6fb99304378eaa6",
+   "card": "ea2250810c6c2be69ff2599dc9cc1c6773ba8a726dbcbe2e42aeff1f12502a1c"
+  },
+  "history/projected/full-selected-Codex": {
+   "archive": "f60e3fff30108817ab3c751a0e9c2f8e2709e9f16d535234a7934a7adb10f517",
+   "card": "0d83d073e79460a9d6c4adebd777d37687d64ca3a8d9784d55d3358710a0076b"
+  },
+  "history/projected/products-Codex": {
+   "archive": "a4586d2be83585a8d30ac91e81b985edbf4fefdac3f88c44b4a563c5253c0e5a",
+   "card": "936bb172b8c9b31c06dacff202044b25fe92730f46b6f2c4fd1911f59a08da83"
+  },
+  "history/projected/screen-selected-Codex": {
+   "archive": "c391e66c26bf6cfd0d21804a493d95190aeedd5ffff300a298ab52bcb7274be2",
+   "card": "5c118a9f59fc3d65b6a4f588acecb6f9f091997e3f9a9b7472afd9306295fc24"
+  },
+  "history/projected/selected-revisions-Codex": {
+   "archive": "fa083358e5d75ef15c10d3d8cd7781cb5281de1a11a262d5f0d8bfbda0d070d2",
+   "card": "9f89441ac9debb7c4ce7a255342c4b612e1dc701208cc28fc857b2f7b7b82d44"
+  },
+  "retest/air": {
+   "archive": "43782cc8a5de5fd3dbb7c760ae6072e421248166a2bcee94c9aaadd0f49c336c",
+   "card": "d2fa49c36fff0c9f133fff62dfeadb37a407e2714e5aa03b61c4bf452f89856a"
+  },
+  "retest/caps": {
+   "archive": "e795b44fedfcd4b7086f1d2c27fe98c42c5100e4b1cb6af1744fc195b7f5c90d",
+   "card": "48a33f32412acbc058bae50b63a5e18681f735bc555be9059e1838648c9c3765"
+  },
+  "retest/ceiling": {
+   "archive": "459f495514f6939db7ad49603b96a920647373c30c00bf0ac697b772d6345bd1",
+   "card": "e91127e5ba4ba75b4bb4e544c6824e7f57f15632638c83c852a34a9de6a85cba"
+  },
+  "retest/challenge": {
+   "archive": "36749863f4a07ccefd98ea81026012000fa42764e7ada9c93d74c907171c661d",
+   "card": "3b75050e2211cfb3b217636d5f91b0df69af12ab0628e5724e4aecbac1787a34"
+  },
+  "retest/conditions": {
+   "archive": "9255438a17361792690d92f16a55b385ecc03b7c808cee8b39e7cc1024b17d00",
+   "card": "73f2d576329796930fcf1b3a4100cd3a39792173a5df19af64f858e1b4222854"
+  },
+  "retest/cross": {
+   "archive": "8a40758522fd744092675a42862c894d0f0f1a4c34144520e30223cb6ad006dd",
+   "card": "284aa3b380a39443bd2c280833049f74b182a960af9c0cdbc1f41eca10b73250"
+  },
+  "retest/dispatch": {
+   "archive": "1f69f6b2872af7ded4479bdd09bd74ff18b22445642bf12fbd646025dd3e8695",
+   "card": "460a0b99412893cff95d754ab5e891258fd96ee4abd9b2fc21d0696300acfdf3"
+  },
+  "retest/edge": {
+   "archive": "52cecd1b0f317c74b384971c4d6dfcecf595c613994b6c108ac73b4dedbe440c",
+   "card": "1c3d5d5d0ac2cae9165720003a5a7d1bba8d89f46956b22235b11c851ce6458b"
+  },
+  "retest/entry": {
+   "archive": "72996702ce63a1e8005814987a0c89e2fe86f5199c4655bf41d037e42c8273ec",
+   "card": "b4067745db6aad31e0894121436e51042d96b8a3b79259b6d71b7d90be47cc8d"
+  },
+  "retest/expiry": {
+   "archive": "5bc8709471cbf79fe3c3bcc0d1d1adaecea7db98f582f77680f6ba6eb30e6dba",
+   "card": "1a93fd348313a2ced337c73297048d04d1770fd6e4591190812e688ff6219fc6"
+  },
+  "retest/extra": {
+   "archive": "21c96535779cda7506a5ca9fd0c4e666ac836072b5676910d408affb5686e932",
+   "card": "d6b75df92c8b2e52b665ad7bdf57950e4ab604ee2f73a9fa4f2a67f7bd0d8551"
+  },
+  "retest/fresh": {
+   "archive": "cbd1ba1f65ace37f9469220f57e5fc0e78ceb749e12b46bb4c12b6966269c100",
+   "card": "0a20106c83ab8e7840eab4c166c97c23f53722baa61fcc7afff187d66b877734"
+  },
+  "retest/holdout": {
+   "archive": "f8d6aae046c00ef5f0dc8903b8955e685f83be1cd057717b15a122550408ad4a",
+   "card": "cd60a0f4083a00979d76bdb3297881087d3cb2c0fd2dc8a85a26a65188ef7889"
+  },
+  "retest/isolated": {
+   "archive": "76c36d1a840faf67cbac91a1a2c117fec111877c570facfe7574ade557e39709",
+   "card": "635cb227635112079520069b5ce49ae048b65c12892de1a4720cde6f5e5d9aa1"
+  },
+  "retest/joint": {
+   "archive": "3b0133078d7ab99ed956f7df15f27ed1b89f1ebe3d8a5b4d34d4b0dfc65485f5",
+   "card": "663a0a76c221e2b0dc396783e45ef6361d2ed04fa28ba660a11862457ebeb60a"
+  },
+  "retest/later": {
+   "archive": "b893e8a5ff50a1e595648096e988e476f9efa4684a2be6d2a708bc20afc7ddda",
+   "card": "45c78926b2640cff3bbe1d763135c0a248e2dc288b122c4f40f2939332b54f51"
+  },
+  "retest/merchants": {
+   "archive": "32e2fa7a6169cad62652a6b301eba66ffb67bde0fde416287de70fae8d81d5e9",
+   "card": "a3c8aedcdc0f40483f8652679275e5e489542432e7aa159612b245204c25afc1"
+  },
+  "retest/mixed-combined": {
+   "archive": "6f3d317c56d67f55bd27093aad9e20fc2f2d0d62abbbc767f520f48d6aacfe80",
+   "card": "aea662a8f66e308cf896da3b5a2846a14034dddb472b570404cac96968bcfc53"
+  },
+  "retest/more": {
+   "archive": "8407f02019e3b730ba2a1badcb15dd3c3e2fcdd5d6faa963a0d2dc86d9bdc747",
+   "card": "ab1b6ef3b2f6b72e9119b077c79e8920837a0ba4e4e3162df1203d1627962b71"
+  },
+  "retest/negation": {
+   "archive": "fbfc5abe3d1612673ebca45e627e773b117e0d377668c4003dcb86a0d23201db",
+   "card": "45d00e3444c2e072ed5a33e3a7576ea0ed9029eeeecf169da6f2de302b0d1fb2"
+  },
+  "retest/omission": {
+   "archive": "bd36f6d886b5ffcd7104b2f8104828134bab2634c044b3ce8f54263c9e2a852a",
+   "card": "d73808627484f5874d929c85827771ed8b4aa35b528926c539babb599c60a200"
+  },
+  "retest/orders": {
+   "archive": "bc11e243f33373387d0a89448640c114761baaf19e49a39ff72880e49730c718",
+   "card": "2dd867b031ca229522c11387089a20977852f68754f50ce18576852a90bf1fab"
+  },
+  "retest/relations-combined": {
+   "archive": "312064f6d60c223b5035c4f660ab70d092bd967a8a3771974d0c392d6e6e7799",
+   "card": "e3978f742eee2f06aed823c44e5c40255d4a827c66476bbf4ef28c7f9848d719"
+  },
+  "retest/resources": {
+   "archive": "bed52fb5bcccf4112fe09a54c9b1c2bcc048145b7f5f22985268343ea8d5cab5",
+   "card": "aa174ed4f282504e7a817ceffda5c049a5dcea289f5e3ffbaa55372560665449"
+  },
+  "retest/retry": {
+   "archive": "826be667e078c5c1b2b4d8a381b6c4ec149c5bbe478bee4d7a39b91675150c1a",
+   "card": "6689e25b7b24ddf46a8bbde2980c39bccaaa42ea0347eb0d6004b53cc14c0cd3"
+  },
+  "retest/separate": {
+   "archive": "a97c0a8b1217c66e570d91386b1dd9bb2387498bc399babfacea8992a32e64cb",
+   "card": "0d9a6aba4a337f8b0d57f9b4899ebf6ee39c96f7c97aad0f3dc11a9d02f0d5c2"
+  },
+  "retest/stale": {
+   "archive": "ebdb67ffe14d7502fc8a3ea3a27dcf185660909113b41de7744e3cbf76fe217d",
+   "card": "ee8e78ec88d1aef9bf024b8411927e6f3b349fce4c3f652fb623f2774c3d8958"
+  },
+  "retest/tariffs": {
+   "archive": "0f3642fe5a02a6eaa9d43dcf4a0a956038b51e38ff96142c8f7f7f8aae156d31",
+   "card": "cdc67a5520f0641846eadb299d532ffe26798d2c4b552e4c08eb9f56040547c3"
+  },
+  "retest/timing": {
+   "archive": "166ec28ce08e37f1d82d10975efdad8cc3606e9d272011ac58fc7609e024e5fc",
+   "card": "ecc857f5de4780f741b4217bfc043a312cf6ffe23b9a607fad5aa3fa86a70390"
+  },
+  "retest/transfer": {
+   "archive": "6a9f403476cb6100c102cdcc9ac05d319c531e5c6080f0dac692a1cbd2697397",
+   "card": "54d1479d8554ffe516c1061ce2cfe33fda90f69874c3e2d74f44858cd827effe"
+  },
+  "retest/transition": {
+   "archive": "6f65fc284825e5907f4bd0dd1be5dfe51861dd8ddd4f428333f8040af5d895e1",
+   "card": "7490ffb97983f1a15af6031c1230254af2e8b47be9864cf0ac0c4ca493a12421"
+  },
+  "retest/unseen": {
+   "archive": "228574f37969c7fd2743f6ca4396fc1c3f39a38da618fea21f5e7abb5772ca6e",
+   "card": "fa305fe59220977415a03d43e1d06b35244bb2130311a0410d4ed8fc9f1128e1"
+  },
+  "retest/validation": {
+   "archive": "8d2b24757b6730d4aebada02984cdf57ca36a127f5091efb6270a9b420ff4cd3",
+   "card": "14afd1881f4ced7be9966f114011a129aff00e5fe9ca85001222e63be70a6017"
+  },
+  "retest/watch": {
+   "archive": "f1291decc010abda3cc9c8398a18fde943c8841f8a2f5954f2e48a1f22e7c04b",
+   "card": "73d2816a8f952a32a1e90f50fe4cddbbd8671457f6a993d0e4d1993e6eb7df6e"
+  },
+  "retest/wording": {
+   "archive": "88d14ef1a06cfd0c00620d2cc9d35cbf6f320e0e2d17d700fb17d6f09fa3aedc",
+   "card": "c4e1a156325971e1aa4e8ad09a6d28170465115e9eff8265244b4daf20387108"
+  }
+ },
+ "team": [
+  "artifact 4adb786399735c7315838b9a1d3993125616cfe63e35d89f9c18682d5952b0a4 functions 1246 paragraphs 282 public functions 283 public paragraphs 165 valid/public 354 354",
+  "forks/fork_1/agent_v0.py 0 0 0 0",
+  "forks/fork_1/agent_v1.py 0 0 0 0",
+  "forks/fork_1/agent_v2.py 0 0 0 0",
+  "forks/fork_1/agent_v3.py 0 0 0 0",
+  "forks/fork_1/agent_v4.py 0 0 0 0",
+  "forks/fork_1/agent_v5.py 0 0 0 0",
+  "forks/fork_1/agent_v6.py 0 0 0 0",
+  "forks/fork_1/agent_v7.py 0 0 0 0",
+  "forks/fork_1/agent_v8.py 0 0 0 0",
+  "forks/fork_1/dist/agent.py 0 0 0 0",
+  "forks/fork_3/agent.py 19 79 0 0",
+  "forks/fork_3/agent_v0.py 19 79 0 0",
+  "forks/fork_3/agent_v4.py 19 79 0 0",
+  "forks/fork_3/agent_v5.py 19 79 0 0",
+  "forks/fork_3/agent_v6.py 19 79 0 0",
+  "forks/fork_3/agent_v7.py 19 79 0 0",
+  "forks/fork_3/analysis/v4-build/agent_v4c.py 19 79 0 0",
+  "forks/fork_3/analysis/v5-build/agent_v5c.py 19 79 0 0",
+  "forks/fork_3/analysis/v6-build/agent_v6c.py 19 79 0 0",
+  "forks/fork_3/dist/agent.py 19 79 0 0",
+  "forks/fork_4/agent_v0.py 272 150 0 0",
+  "forks/fork_4/agent_v1.py 266 150 0 0",
+  "forks/fork_4/agent_v10.py 260 150 0 0",
+  "forks/fork_4/agent_v100.py 260 150 0 0",
+  "forks/fork_4/agent_v101.py 260 150 0 0",
+  "forks/fork_4/agent_v102.py 260 150 0 0",
+  "forks/fork_4/agent_v103.py 260 150 0 0",
+  "forks/fork_4/agent_v104.py 260 150 0 0",
+  "forks/fork_4/agent_v105.py 260 150 0 0",
+  "forks/fork_4/agent_v106.py 260 150 0 0",
+  "forks/fork_4/agent_v107.py 260 150 0 0",
+  "forks/fork_4/agent_v11.py 260 150 0 0",
+  "forks/fork_4/agent_v12.py 260 150 0 0",
+  "forks/fork_4/agent_v13.py 260 150 0 0",
+  "forks/fork_4/agent_v16.py 260 150 0 0",
+  "forks/fork_4/agent_v17.py 260 150 0 0",
+  "forks/fork_4/agent_v18.py 260 150 0 0",
+  "forks/fork_4/agent_v19.py 260 150 0 0",
+  "forks/fork_4/agent_v2.py 263 150 0 0",
+  "forks/fork_4/agent_v20.py 260 150 0 0",
+  "forks/fork_4/agent_v21.py 260 150 0 0",
+  "forks/fork_4/agent_v22.py 260 150 0 0",
+  "forks/fork_4/agent_v23.py 260 150 0 0",
+  "forks/fork_4/agent_v24.py 260 150 0 0",
+  "forks/fork_4/agent_v25.py 260 150 0 0",
+  "forks/fork_4/agent_v26.py 260 150 0 0",
+  "forks/fork_4/agent_v27.py 260 150 0 0",
+  "forks/fork_4/agent_v28.py 260 150 0 0",
+  "forks/fork_4/agent_v29.py 260 150 0 0",
+  "forks/fork_4/agent_v30.py 260 150 0 0",
+  "forks/fork_4/agent_v31.py 260 150 0 0",
+  "forks/fork_4/agent_v32.py 260 150 0 0",
+  "forks/fork_4/agent_v33.py 260 150 0 0",
+  "forks/fork_4/agent_v34.py 260 150 0 0",
+  "forks/fork_4/agent_v35.py 260 150 0 0",
+  "forks/fork_4/agent_v36.py 260 150 0 0",
+  "forks/fork_4/agent_v37.py 260 150 0 0",
+  "forks/fork_4/agent_v38.py 260 150 0 0",
+  "forks/fork_4/agent_v39.py 260 150 0 0",
+  "forks/fork_4/agent_v40.py 260 150 0 0",
+  "forks/fork_4/agent_v41.py 260 150 0 0",
+  "forks/fork_4/agent_v42.py 260 150 0 0",
+  "forks/fork_4/agent_v43.py 260 150 0 0",
+  "forks/fork_4/agent_v44.py 260 150 0 0",
+  "forks/fork_4/agent_v45.py 260 150 0 0",
+  "forks/fork_4/agent_v46.py 260 150 0 0",
+  "forks/fork_4/agent_v47.py 260 150 0 0",
+  "forks/fork_4/agent_v48.py 260 150 0 0",
+  "forks/fork_4/agent_v49.py 260 150 0 0",
+  "forks/fork_4/agent_v5.py 260 150 0 0",
+  "forks/fork_4/agent_v50.py 260 150 0 0",
+  "forks/fork_4/agent_v51.py 260 150 0 0",
+  "forks/fork_4/agent_v52.py 260 150 0 0",
+  "forks/fork_4/agent_v53.py 260 150 0 0",
+  "forks/fork_4/agent_v54.py 260 150 0 0",
+  "forks/fork_4/agent_v55.py 260 150 0 0",
+  "forks/fork_4/agent_v56.py 260 150 0 0",
+  "forks/fork_4/agent_v57.py 260 150 0 0",
+  "forks/fork_4/agent_v58.py 260 150 0 0",
+  "forks/fork_4/agent_v59.py 260 150 0 0",
+  "forks/fork_4/agent_v60.py 260 150 0 0",
+  "forks/fork_4/agent_v61.py 260 150 0 0",
+  "forks/fork_4/agent_v62.py 260 150 0 0",
+  "forks/fork_4/agent_v63.py 260 150 0 0",
+  "forks/fork_4/agent_v64.py 260 150 0 0",
+  "forks/fork_4/agent_v65.py 260 150 0 0",
+  "forks/fork_4/agent_v66.py 260 150 0 0",
+  "forks/fork_4/agent_v67.py 260 150 0 0",
+  "forks/fork_4/agent_v68.py 260 150 0 0",
+  "forks/fork_4/agent_v69.py 260 150 0 0",
+  "forks/fork_4/agent_v7.py 260 150 0 0",
+  "forks/fork_4/agent_v70.py 260 150 0 0",
+  "forks/fork_4/agent_v71.py 260 150 0 0",
+  "forks/fork_4/agent_v72.py 260 150 0 0",
+  "forks/fork_4/agent_v73.py 260 150 0 0",
+  "forks/fork_4/agent_v74.py 260 150 0 0",
+  "forks/fork_4/agent_v75.py 260 150 0 0",
+  "forks/fork_4/agent_v76.py 260 150 0 0",
+  "forks/fork_4/agent_v77.py 260 150 0 0",
+  "forks/fork_4/agent_v78.py 260 150 0 0",
+  "forks/fork_4/agent_v79.py 260 150 0 0",
+  "forks/fork_4/agent_v8.py 260 150 0 0",
+  "forks/fork_4/agent_v80.py 260 150 0 0",
+  "forks/fork_4/agent_v81.py 260 150 0 0",
+  "forks/fork_4/agent_v82.py 260 150 0 0",
+  "forks/fork_4/agent_v83.py 260 150 0 0",
+  "forks/fork_4/agent_v84.py 260 150 0 0",
+  "forks/fork_4/agent_v85.py 260 150 0 0",
+  "forks/fork_4/agent_v86.py 260 150 0 0",
+  "forks/fork_4/agent_v87.py 260 150 0 0",
+  "forks/fork_4/agent_v88.py 260 150 0 0",
+  "forks/fork_4/agent_v89.py 260 150 0 0",
+  "forks/fork_4/agent_v9.py 260 150 0 0",
+  "forks/fork_4/agent_v90.py 260 150 0 0",
+  "forks/fork_4/agent_v91.py 260 150 0 0",
+  "forks/fork_4/agent_v92.py 260 150 0 0",
+  "forks/fork_4/agent_v93.py 260 150 0 0",
+  "forks/fork_4/agent_v94.py 260 150 0 0",
+  "forks/fork_4/agent_v95.py 260 150 0 0",
+  "forks/fork_4/agent_v96.py 260 150 0 0",
+  "forks/fork_4/agent_v97.py 260 150 0 0",
+  "forks/fork_4/agent_v98.py 260 150 0 0",
+  "forks/fork_4/agent_v99.py 260 150 0 0",
+  "forks/fork_4/dist/agent.py 260 150 0 0",
+  "forks/fork_5/agent_v0.py 222 154 0 0",
+  "forks/fork_5/agent_v1.py 220 153 0 0",
+  "forks/fork_5/agent_v10.py 216 152 0 0",
+  "forks/fork_5/agent_v11.py 216 152 0 0",
+  "forks/fork_5/agent_v12.py 216 152 0 0",
+  "forks/fork_5/agent_v13.py 216 152 0 0",
+  "forks/fork_5/agent_v14.py 216 152 0 0",
+  "forks/fork_5/agent_v15.py 216 152 0 0",
+  "forks/fork_5/agent_v16.py 215 152 0 0",
+  "forks/fork_5/agent_v17.py 215 152 0 0",
+  "forks/fork_5/agent_v18.py 215 152 0 0",
+  "forks/fork_5/agent_v19.py 215 152 0 0",
+  "forks/fork_5/agent_v2.py 216 152 0 0",
+  "forks/fork_5/agent_v20.py 215 152 0 0",
+  "forks/fork_5/agent_v21.py 215 152 0 0",
+  "forks/fork_5/agent_v22.py 215 152 0 0",
+  "forks/fork_5/agent_v23.py 215 152 0 0",
+  "forks/fork_5/agent_v24.py 215 152 0 0",
+  "forks/fork_5/agent_v25.py 215 152 0 0",
+  "forks/fork_5/agent_v26.py 215 152 0 0",
+  "forks/fork_5/agent_v27.py 215 152 0 0",
+  "forks/fork_5/agent_v28.py 215 152 0 0",
+  "forks/fork_5/agent_v29.py 215 152 0 0",
+  "forks/fork_5/agent_v3.py 216 152 0 0",
+  "forks/fork_5/agent_v30.py 215 152 0 0",
+  "forks/fork_5/agent_v31.py 215 152 0 0",
+  "forks/fork_5/agent_v32.py 215 152 0 0",
+  "forks/fork_5/agent_v33.py 215 152 0 0",
+  "forks/fork_5/agent_v34.py 215 152 0 0",
+  "forks/fork_5/agent_v35.py 215 152 0 0",
+  "forks/fork_5/agent_v36.py 215 152 0 0",
+  "forks/fork_5/agent_v37.py 215 152 0 0",
+  "forks/fork_5/agent_v38.py 215 152 0 0",
+  "forks/fork_5/agent_v39.py 215 152 0 0",
+  "forks/fork_5/agent_v4.py 216 152 0 0",
+  "forks/fork_5/agent_v40.py 215 152 0 0",
+  "forks/fork_5/agent_v41.py 215 152 0 0",
+  "forks/fork_5/agent_v42.py 215 152 0 0",
+  "forks/fork_5/agent_v43.py 215 152 0 0",
+  "forks/fork_5/agent_v44.py 215 152 0 0",
+  "forks/fork_5/agent_v45.py 215 152 0 0",
+  "forks/fork_5/agent_v46.py 215 152 0 0",
+  "forks/fork_5/agent_v47.py 215 152 0 0",
+  "forks/fork_5/agent_v48.py 215 152 0 0",
+  "forks/fork_5/agent_v49.py 215 152 0 0",
+  "forks/fork_5/agent_v5.py 216 152 0 0",
+  "forks/fork_5/agent_v50.py 215 152 0 0",
+  "forks/fork_5/agent_v51.py 215 152 0 0",
+  "forks/fork_5/agent_v52.py 215 152 0 0",
+  "forks/fork_5/agent_v6.py 216 152 0 0",
+  "forks/fork_5/agent_v7.py 216 152 0 0",
+  "forks/fork_5/agent_v8.py 216 152 0 0",
+  "forks/fork_5/agent_v9.py 216 152 0 0",
+  "forks/fork_5/dist/agent.py 215 152 0 0",
+  "implementations/mixed_adaptive/agent.py 0 0 0 0",
+  "implementations/mixed_adaptive/alternate.py 0 0 0 0",
+  "implementations/mixed_adaptive/x2.py 0 0 0 0",
+  "implementations/multi_optimizer/agent.py 0 0 0 0",
+  "implementations/multi_optimizer/alternate.py 0 0 0 0",
+  "implementations/single_precision/agent.py 0 0 0 0",
+  "implementations/single_precision/alternate.py 0 0 0 0",
+  "miners/01_single_precision/agent.py 0 0 0 0",
+  "miners/01_single_precision/agent_v1.py 0 0 0 0",
+  "miners/02_multi_optimizer/agent.py 0 0 0 0",
+  "miners/02_multi_optimizer/agent_v1.py 0 0 0 0",
+  "miners/03_mixed_adaptive/agent.py 0 0 0 0",
+  "miners/03_mixed_adaptive/agent_v1.py 0 0 0 0",
+  "release/x0/agent.py 0 0 0 0",
+  "release/x2/agent.py 0 0 0 0",
+  "xfamily/X0/agent_v0.py 0 0 0 0",
+  "xfamily/X2/agent_v0.py 0 0 0 0",
+  "submitted/hot1-S0v19 (free) 0 0 0 0",
+  "submitted/hot2-M0v19 0 0 0 0",
+  "submitted/hot3-X0v19 (mind) 0 0 0 0",
+  "submitted/hot2-M0v21 0 0 0 0",
+  "submitted/hot3-X0v33 (find_goods) 0 0 0 0",
+  "worst 0"
+ ]
+}
