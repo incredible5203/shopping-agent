@@ -11,7 +11,8 @@ task's changes. Leave unrelated work from other sessions untouched.
 Every miner family must investigate weaknesses and dependencies across
 single, mixed and complex worlds and different product, request and race
 formats. Follow the [world and task coverage rules](#plan-every-update-across-worlds-and-task-formats)
-and verify regressions by format before finalizing each update plan.
+and the [function and variable review](#trace-functions-and-variables-for-every-update).
+Verify regressions by format before finalizing each update plan.
 
 The miner must initially inspect a few relevant products and infer the nature
 of the simulated store from those observations. Use that provisional profile
@@ -1289,6 +1290,51 @@ this requirement when looking for weaknesses and tracing dependencies.
    separately. Identify untested formats, their risks and the next checks.
    Limit conclusions to the tested scope. An aggregate improvement cannot
    excuse a regression in an individual world or format.
+
+### Trace functions and variables for every update
+
+The user's December 22, 2026 instruction applies to every current and future
+miner family and fork, including corrective, size-only and refactoring changes.
+Do this review when diagnosing and planning, check it against the implementation
+and repeat it on the actual build before freezing. Keep the evidence with the
+version and link it from the plan and the build review.
+
+1. Inventory the entire pinned source by module, class, base class, override,
+   method, function and nested scope. Account for **every variable**, including
+   constants, parameters and defaults, locals, temporaries, loop and exception
+   targets, comprehension and closure bindings, global and nonlocal names,
+   object fields, configuration, mapping keys and values crossing tool or model
+   boundaries. Record source locations and binding scope. Distinguish identical
+   names on different owners. Reuse an inventory only after verifying its source
+   identity and covering all changes since it was produced.
+2. For each variable record its origin, initial and missing values, type and
+   meaning, owner, lifetime, readers, writers, transformations and final uses.
+   Include aliases, shared mutable defaults, copies, indexed and in-place edits,
+   deletions, resets and invalidation. Identify which paths can leave a value
+   unset, stale, overwritten, misattributed or inconsistent with a related value.
+   Follow indirect writes through helpers, callbacks and returned objects.
+3. Join the variable records to callers, callees, actual method resolution,
+   shared helpers and affected capabilities in both directions. Follow each
+   changed or suspect value from input through decisions, retries, exceptions,
+   rollback and termination, including every other consumer of shared state.
+   Check reads before writes, updates within one step, same-size replacements,
+   reordered events, repeated actions and carryover between tasks and stores.
+   Check authorization before each external effect, verify product suitability
+   before cart edits and checkout, and reconcile each result before proceeding.
+4. Compare the inventory and affected paths on the baseline, isolated changes,
+   combinations and final artifact. Confirm static hypotheses with controlled
+   traces of intermediate values, actual arguments, effects, costs and outcomes.
+   Include an adverse control, known successes and fresh cases across the world
+   and task coverage matrix. Check caches against a fresh computation. Preserve
+   disagreements and separate unobserved, ambiguous and dynamic paths from
+   verified behavior. Counts of functions, tests or references alone do not
+   establish coverage.
+5. Record the first incorrect state transition, causal evidence, alternative
+   explanations, coupled and independent repairs, preservation tests and the
+   smallest rollback. List unresolved dependencies and untested formats. Do
+   not declare the review complete with unaccounted variables or promote a
+   change with an unresolved safety dependency, lost valid outcome or
+   unexplained regression. Reopen the review whenever the candidate changes.
 
 ### Test for regressions before finalizing every update plan (user, December 17, 2026)
 
