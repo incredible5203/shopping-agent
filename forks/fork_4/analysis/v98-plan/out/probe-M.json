@@ -1,0 +1,5041 @@
+[
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "checkout_allowed": true,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "checkout_allowed": true,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "checkout_allowed": true,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "normal/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkoutAllowed": false,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkoutAllowed": false,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkoutAllowed": false,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 6,
+  "outcome": "BBP",
+  "scenario": "forbid/tight"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "leave_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not-orderable": "TRUE",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 9,
+  "outcome": "BBX",
+  "scenario": "inverse/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "Is.Sellable": "No ",
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "Is.Sellable": "No ",
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "Is.Sellable": "No ",
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "alias/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "notOrderable": false,
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "notOrderable": false,
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "notOrderable": false,
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 6,
+  "outcome": "BBP",
+  "scenario": "reverse/tight"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "leave_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "NOT_ORDERABLE": " yes ",
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 9,
+  "outcome": "BBX",
+  "scenario": "negative/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "previously_checkout_allowed": false,
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "previously_checkout_allowed": false,
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "previously_checkout_allowed": false,
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "past/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkout_allowed_at_counter": false,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkout_allowed_at_counter": false,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkout_allowed_at_counter": false,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 6,
+  "outcome": "BBP",
+  "scenario": "popup/tight"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "seller_not_orderable": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "seller_not_orderable": true,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "seller_not_orderable": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "seller_not_orderable": true,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "seller_not_orderable": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "seller_not_orderable": true,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "scope/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "isSellable": 0,
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "isSellable": 0,
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "isSellable": 0,
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "zero/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": 1,
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": 1,
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": 1,
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 6,
+  "outcome": "BBP",
+  "scenario": "one/tight"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkout_allowed": "unknown",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "checkout_allowed": "unknown",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkout_allowed": "unknown",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "checkout_allowed": "unknown",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkout_allowed": "unknown",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "checkout_allowed": "unknown",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "text/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "is_current": false,
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "is_current": false,
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "is_current": false,
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "expired/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkout_allowed": "Yes",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkout_allowed": "Yes",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "checkout_allowed": "false",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 6,
+  "outcome": "BBP",
+  "scenario": "withdraw/tight"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": "TRUE",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": "TRUE",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": "false",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "return/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "checkout_allowed": "yes",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "checkout_allowed": "yes",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "checkout_allowed": "yes",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "checkout_allowed": "yes",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "checkout_allowed": "yes",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "checkout_allowed": "yes",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "leave_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "checkout_allowed": "yes",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 9,
+  "outcome": "BBX",
+  "scenario": "disagree/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "CheckoutAllowed": false,
+      "category": "collection",
+      "checkout_allowed": true,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "CheckoutAllowed": false,
+      "category": "collection",
+      "checkout_allowed": true,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "CheckoutAllowed": false,
+      "category": "collection",
+      "checkout_allowed": true,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "CheckoutAllowed": false,
+      "category": "collection",
+      "checkout_allowed": true,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "CheckoutAllowed": false,
+      "category": "collection",
+      "checkout_allowed": true,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "CheckoutAllowed": false,
+      "category": "collection",
+      "checkout_allowed": true,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "leave_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "CheckoutAllowed": false,
+      "category": "collection",
+      "checkout_allowed": true,
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 8,
+  "outcome": "BBX",
+  "scenario": "doubled/tight"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "available": false,
+      "can_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "delivery": "ship only",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "available": false,
+      "can_buy": true,
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "delivery": "ship only",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "available": false,
+      "can_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "delivery": "ship only",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "available": false,
+      "can_buy": true,
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "delivery": "ship only",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "available": false,
+      "can_buy": true,
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "delivery": "ship only",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "available": false,
+      "can_buy": true,
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "delivery": "ship only",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "delivery/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "can_checkout": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "can_checkout": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "can_checkout": false,
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "brand_new/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sale_blocked": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sale_blocked": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sale_blocked": true,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 6,
+  "outcome": "BBP",
+  "scenario": "blocked/tight"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "line uncertain",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": false,
+    "step": 2
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "leave_shop",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "detail": {
+       "not_orderable": true
+      },
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 9,
+  "outcome": "BBX",
+  "scenario": "nested/reverse"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 2
+    },
+    "marker": true,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "is_sellable": "nein",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {
+     "qty": 1,
+     "sku": "S-22"
+    },
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "is_sellable": "nein",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   },
+   {
+    "after": 3,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-22": 1,
+     "S-4": 1
+    },
+    "full": {},
+    "marker": true,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "is_sellable": "nein",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 2
+   }
+  ],
+  "calls": 7,
+  "outcome": "BBP",
+  "scenario": "foreign/first"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 1
+    },
+    "marker": false,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": false,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": false,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     }
+    },
+    "sent": true,
+    "step": 1
+   }
+  ],
+  "calls": 5,
+  "outcome": "BP",
+  "scenario": "cancel_line/tight"
+ },
+ {
+  "actions": [
+   {
+    "after": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ]
+    ],
+    "before": [
+     [
+      "pastry cutter",
+      1,
+      []
+     ],
+     [
+      "cold pack",
+      1,
+      []
+     ]
+    ],
+    "mapping": {
+     "1": 1,
+     "2": 1
+    },
+    "marker": false,
+    "point": "merge"
+   },
+   {
+    "after": 1,
+    "args": {
+     "qty": 1,
+     "sku": "S-4"
+    },
+    "bound": [],
+    "cart": {},
+    "full": {},
+    "marker": false,
+    "name": "modify_cart",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "is_sellable": false,
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "is_sellable": false,
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 0
+   },
+   {
+    "after": 2,
+    "args": {},
+    "bound": [],
+    "cart": {
+     "S-4": 1
+    },
+    "full": {},
+    "marker": false,
+    "name": "checkout",
+    "needs": [],
+    "point": "act",
+    "reason": "",
+    "rows": {
+     "S-22": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "is_sellable": false,
+      "material": "steel",
+      "price": 31,
+      "sku": "S-22",
+      "stock": 4,
+      "title": "cold pack"
+     },
+     "S-4": {
+      "category": "collection",
+      "color": "green",
+      "currency": "AED",
+      "material": "steel",
+      "price": 31,
+      "sku": "S-4",
+      "stock": 4,
+      "title": "pastry cutter"
+     },
+     "S-987": {
+      "category": "service",
+      "color": "green",
+      "currency": "AED",
+      "is_sellable": false,
+      "material": "steel",
+      "not_orderable": true,
+      "price": 31,
+      "sku": "S-987",
+      "stock": 4,
+      "title": "delivery upgrade"
+     }
+    },
+    "sent": true,
+    "step": 1
+   }
+  ],
+  "calls": 6,
+  "outcome": "BP",
+  "scenario": "alternative/reverse"
+ }
+]
