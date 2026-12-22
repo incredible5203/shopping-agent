@@ -10403,21 +10403,21 @@ class CartLines:
     if rc and wr and self.recorded(reply) and self.step==len(es)==1==len(self.items)==n:
       q=self.request.strip().lower()
       last=re.split(r'(?<=[.!?])\s+',q)[-2:]
-      fields={}
-      changed=False
+      fs={}
+      bad=False
       for q in reversed(last):
-        if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+(?: (?!or )[\w-]+){0,2})[.!]?$',q)) and type(x:=r.get('seller'))is str and x.strip() and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1] and 'seller' not in fields:
-          fields['seller']=y
-          changed|=x.strip().lower()!=m[1]
+        if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+(?: (?!or )[\w-]+){0,2})[.!]?$',q)) and type(x:=r.get('seller'))is str and x.strip() and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1] and 'seller' not in fs:
+          fs['seller']=y
+          bad|=x.strip().lower()!=m[1]
           continue
-        if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(x:=r.get('pack_size'))is int and x>0 and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fields:
-          fields['pack_size']=y
-          changed|=x!=y
+        if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(x:=r.get('pack_size'))is int and x>0 and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fs:
+          fs['pack_size']=y
+          bad|=x!=y
           continue
         break
-      if changed:self.line_hold=i,fields
+      if bad:self.line_hold=i,fs
     if (h:=getattr(self,'line_hold',None))and h[0]in ln:
-      if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold
+      if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold
       else:self.unclear=True
     if self.basket_key()!=od:
       self.cart_at=self.step
