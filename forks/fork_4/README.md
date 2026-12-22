@@ -114,8 +114,9 @@
 | [v97](agent_v97.py) · 2026-12-22 | `e9de1355983bc6036a54aeb902e3f97891632d3b` · Respect both positive and negative purchase flags on separate items | 899,975 · `55e768f47c2845201a6b4631f341b808ba2f05f071e3d42353829c5f886082e2` | [Gate](dist/gate-v97.json) · [verification](analysis/v97-build/out/verified.json) · [build](analysis/v97-build/README.md) · [record](agent_v97.json) | **Frozen.** No evaluation or submission. Release on hold. |
 | [v98](agent_v98.py) · 2026-12-22 | `ee3e7587d2f0f2491f739d9d0717336df3542070` · Share ordered unit matching between linked row ranking and spelling expansion | 899,838 · `8616914d864ac4733ba40c0d7b8fac80e75adaf6d4753a7bc4d4292612a02909` | [Gate](dist/gate-v98.json) · [verification](analysis/v98-build/out/verified.json) · [build](analysis/v98-build/README.md) · [record](agent_v98.json) | **Frozen.** No evaluation or submission. Release on hold. |
 | [v99](agent_v99.py) · 2026-12-22 | `de27281e76e417366c1acd838d4fadd44a8e89cb` · Validate search field names and preserve ordered unit forms | 899,828 · `d07b0da65c42230b5d6c72784a80d483987267d43007e3fda7f26a830ad37098` | [Gate](dist/gate-v99.json) · [verification](analysis/v99-build/out/verified.json) · [build](analysis/v99-build/README.md) · [record](agent_v99.json) | **Frozen.** No evaluation or submission. Release on hold. |
+| [v100](agent_v100.py) · 2026-12-22 | `03e5179a33a8029e4133efa4507ebcc6e8159822` · Honor initial order stops and preserve payment snapshots | 899,989 · `1f655f350b33e06d382224fb554d35808c2017bac78d63a770a533c4179b7daf` | [Gate](dist/gate-v100.json) · [verification](analysis/v100-build/out/verified.json) · [build](analysis/v100-build/README.md) · [record](agent_v100.json) | **Frozen.** No evaluation or submission. Release on hold. |
 
-The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v99. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
+The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution match the latest frozen version, v100. This update leaves the v11 submission record unchanged. V3, v4, v6, v14 and v15 remain historical working builds.
 
 The internal limit is strictly below 900,000 bytes. The exact v0 copy needed at least 853 bytes removed. Its source and prompt comparisons both returned 1.0 against Hero. The builder's diagnostic similarity flag grants no originality clearance.
 
@@ -1441,3 +1442,15 @@ The frozen source and distribution match at 899,828 bytes. v99 validates model s
 [Plan](update-plan-agent-v100-2026-12-22.md) · [Root causes](analysis/v100-plan/README.md) · [Coverage](analysis/v100-plan/out/coverage.csv) · [Dependencies](analysis/v100-plan/out/impact.csv.xz) · [Cases](analysis/v100-plan/out/transitions.csv) · [Replay](analysis/v100-plan/replay.md) · [Verification](analysis/v100-plan/out/verified.json)
 
 Select IJODP for a local implementation. Distinguish complete withdrawal, cart-only instructions and a conditional wait. Preserve payment snapshots and deferred-offer behavior. Across 3,128 paired fixtures the trial retained all 1,218 supported orders and reduced unsupported sends from 774 to 378, using 256 extra simulated calls. Later revocation, unrecognized stops, merchant eligibility and settlement still block release. No v100 production change, paid run or submission.
+
+## December 22 · v100 local freeze
+
+[Archive](agent_v100.py) · [Record](agent_v100.json) · [Physical comparison](analysis/v100-build/README.md) · [Peer gate](dist/gate-v100.json) · [Replay](analysis/v100-build/replay.md)
+
+The initial single-product stop rule separates cancellation, cart only and waiting for confirmation. Across 3,128 paired local visits each file preserved 1,218 supported orders and reduced unsupported sends from 774 to 378. Extra calls, missed restrictions, stale seller identity and ambiguous settlement keep release on hold.
+
+## December 22 · v101 decision after the v100 freeze
+
+[Decision](update-plan-agent-v101-2026-12-22.md) · [Failure analysis](analysis/v101-plan/README.md) · [Coverage](analysis/v101-plan/out/coverage.csv) · [Dependencies](analysis/v101-plan/out/impact.csv.xz) · [Reproduction](analysis/v101-plan/replay.md)
+
+Select ABDK for the next local build. Limit decimal punctuation to digits and honor a current, explicit withdrawal on the matching order. The earlier greedy period trial created 26 new unsupported orders. ABDK preserves all 1,218 supported results, reduces unsupported sends to 330 and adds 40 fixture calls. Subsequent changes after refusal and same-price seller drift remain open. No v101 artifact has been frozen.

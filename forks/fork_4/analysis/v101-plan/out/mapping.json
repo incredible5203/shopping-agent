@@ -1,0 +1,1235 @@
+{
+ "A": {
+  "bytes": 899941,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2005 +2005 @@",
+   "-        or getattr(self,'cart_seen_at',None)!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "+        or self.cart_seen_at!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "@@ -9513 +9513 @@",
+   "-    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and getattr(self,'cart_seen_at',None)==self.step-1):return False",
+   "+    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and self.cart_seen_at==self.step-1):return False",
+   "@@ -9877 +9877 @@",
+   "-    or type(at:=getattr(self,'cart_seen_at',None)) is not int or at!=1",
+   "+    or type(at:=self.cart_seen_at) is not int or at!=1"
+  ],
+  "functions": [
+   "CartGate.charge_conflict",
+   "CartGate.simple_sale",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 2,
+    "same": 2359
+   },
+   "sites": {
+    "added": 4,
+    "moved": 116,
+    "removed": 10,
+    "same": 110886
+   },
+   "symbols": {
+    "added": 2,
+    "moved": 4,
+    "same": 32077
+   }
+  },
+  "names": 1442,
+  "sha": "01f950b0c58833e35aafed3b81abebc01a2e5ece890c9e3f3234a2fb915e3d3e",
+  "size": {
+   "scopes": 2361,
+   "sites": 111006,
+   "symbols": 32083
+  }
+ },
+ "AB": {
+  "bytes": 899747,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2001 +2001 @@",
+   "-      if od and getattr(self,'free_delivery',None):",
+   "+      if od and self.free_delivery:",
+   "@@ -2005 +2005 @@",
+   "-        or getattr(self,'cart_seen_at',None)!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "+        or self.cart_seen_at!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "@@ -2013 +2013 @@",
+   "-      if od and getattr(self,'choice_ceiling',None):",
+   "+      if od and self.choice_ceiling:",
+   "@@ -2021 +2021 @@",
+   "-      if len(steps)==getattr(self,'delivery_stop',None) or len(steps)==getattr(self,'terminal_at',None) or decline and len(steps)==getattr(self,'decline_at',None):",
+   "+      if len(steps)==self.delivery_stop or len(steps)==self.terminal_at or decline and len(steps)==getattr(self,'decline_at',None):",
+   "@@ -2039 +2039 @@",
+   "-    if getattr(self,'_once',False):self._once,self.consent=False,''",
+   "+    if self._once:self._once,self.consent=False,''",
+   "@@ -2084 +2084 @@",
+   "-        and self.consent and self.consent==self.order_key()) or len(steps)==getattr(self,'terminal_at',None)",
+   "+        and self.consent and self.consent==self.order_key()) or len(steps)==self.terminal_at",
+   "@@ -2098 +2098 @@",
+   "-          if len(steps)==getattr(self,'terminal_at',None):self.terminal_at+=1",
+   "+          if len(steps)==self.terminal_at:self.terminal_at+=1",
+   "@@ -2100 +2100 @@",
+   "-      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or getattr(self,'delivery_stop',None)==ct)",
+   "+      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or self.delivery_stop==ct)",
+   "@@ -2111 +2111 @@",
+   "-        if getattr(self,'delivery_stop',None)==ct:self.delivery_stop=self.step",
+   "+        if self.delivery_stop==ct:self.delivery_stop=self.step",
+   "@@ -2246 +2246 @@",
+   "-      if (name==buy and len(steps)+1==getattr(self,'terminal_at',None)",
+   "+      if (name==buy and len(steps)+1==self.terminal_at",
+   "@@ -2376 +2376 @@",
+   "-          if self.gate_stage=='end' and self.step==2 and getattr(self,'notice_phase',None)=='sending' and self.received:",
+   "+          if self.gate_stage=='end' and self.step==2 and self.notice_phase=='sending' and self.received:",
+   "@@ -2387 +2387 @@",
+   "-        if name==ed and getattr(self,'free_delivery',None):",
+   "+        if name==ed and self.free_delivery:",
+   "@@ -9369 +9369,2 @@",
+   "-    self.offer_deferred=False",
+   "+    self.terminal_at=self.delivery_stop=self.notice_phase=self.free_delivery=self.choice_ceiling=None",
+   "+    self._once=self.offer_deferred=False",
+   "@@ -9408 +9409 @@",
+   "-    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and getattr(self,'notice_phase',None)=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "+    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and self.notice_phase=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "@@ -9513 +9514 @@",
+   "-    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and getattr(self,'cart_seen_at',None)==self.step-1):return False",
+   "+    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and self.cart_seen_at==self.step-1):return False",
+   "@@ -9877 +9878 @@",
+   "-    or type(at:=getattr(self,'cart_seen_at',None)) is not int or at!=1",
+   "+    or type(at:=self.cart_seen_at) is not int or at!=1",
+   "@@ -9974 +9975 @@",
+   "-          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not getattr(self,'_once',False)",
+   "+          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not self._once",
+   "@@ -9980 +9981 @@",
+   "-          elif not direct and plain and self.step==2 and 'finished'in self.view and not getattr(self,'_once',False) and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "+          elif not direct and plain and self.step==2 and 'finished'in self.view and not self._once and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "@@ -16508,2 +16509,2 @@",
+   "-    elif getattr(self,'free_delivery',None)==row['sku']:",
+   "-      bound=getattr(self,'choice_ceiling',None)",
+   "+    elif self.free_delivery==row['sku']:",
+   "+      bound=self.choice_ceiling",
+   "@@ -16518 +16519 @@",
+   "-    elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']",
+   "+    elif (self.choice_ceiling and self.choice_ceiling[0]==row['sku']",
+   "@@ -16565 +16566 @@",
+   "-    if stage=='end' and getattr(self,'notice_phase',None)=='due' and self.send_cancel_notice(steps):return True,''",
+   "+    if stage=='end' and self.notice_phase=='due' and self.send_cancel_notice(steps):return True,''"
+  ],
+  "functions": [
+   "CartGate._state",
+   "CartGate.charge_conflict",
+   "CartGate.forbids_message",
+   "CartGate.message_evidence",
+   "CartGate.simple_sale",
+   "HrCore.check_duties",
+   "HrCore.deferred_offer",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 984,
+    "same": 1377
+   },
+   "sites": {
+    "added": 42,
+    "moved": 46930,
+    "removed": 68,
+    "same": 64014
+   },
+   "symbols": {
+    "added": 11,
+    "moved": 13639,
+    "removed": 1,
+    "same": 18441
+   }
+  },
+  "names": 1442,
+  "sha": "de76e779a351b45d7439cb46d47af96618adf5ce01fc6758613a3eadbc1a1e75",
+  "size": {
+   "scopes": 2361,
+   "sites": 110986,
+   "symbols": 32091
+  }
+ },
+ "ABD": {
+  "bytes": 899808,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2001 +2001 @@",
+   "-      if od and getattr(self,'free_delivery',None):",
+   "+      if od and self.free_delivery:",
+   "@@ -2005 +2005 @@",
+   "-        or getattr(self,'cart_seen_at',None)!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "+        or self.cart_seen_at!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "@@ -2013 +2013 @@",
+   "-      if od and getattr(self,'choice_ceiling',None):",
+   "+      if od and self.choice_ceiling:",
+   "@@ -2021 +2021 @@",
+   "-      if len(steps)==getattr(self,'delivery_stop',None) or len(steps)==getattr(self,'terminal_at',None) or decline and len(steps)==getattr(self,'decline_at',None):",
+   "+      if len(steps)==self.delivery_stop or len(steps)==self.terminal_at or decline and len(steps)==getattr(self,'decline_at',None):",
+   "@@ -2039 +2039 @@",
+   "-    if getattr(self,'_once',False):self._once,self.consent=False,''",
+   "+    if self._once:self._once,self.consent=False,''",
+   "@@ -2084 +2084 @@",
+   "-        and self.consent and self.consent==self.order_key()) or len(steps)==getattr(self,'terminal_at',None)",
+   "+        and self.consent and self.consent==self.order_key()) or len(steps)==self.terminal_at",
+   "@@ -2098 +2098 @@",
+   "-          if len(steps)==getattr(self,'terminal_at',None):self.terminal_at+=1",
+   "+          if len(steps)==self.terminal_at:self.terminal_at+=1",
+   "@@ -2100 +2100 @@",
+   "-      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or getattr(self,'delivery_stop',None)==ct)",
+   "+      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or self.delivery_stop==ct)",
+   "@@ -2111 +2111 @@",
+   "-        if getattr(self,'delivery_stop',None)==ct:self.delivery_stop=self.step",
+   "+        if self.delivery_stop==ct:self.delivery_stop=self.step",
+   "@@ -2246 +2246 @@",
+   "-      if (name==buy and len(steps)+1==getattr(self,'terminal_at',None)",
+   "+      if (name==buy and len(steps)+1==self.terminal_at",
+   "@@ -2376 +2376 @@",
+   "-          if self.gate_stage=='end' and self.step==2 and getattr(self,'notice_phase',None)=='sending' and self.received:",
+   "+          if self.gate_stage=='end' and self.step==2 and self.notice_phase=='sending' and self.received:",
+   "@@ -2387 +2387 @@",
+   "-        if name==ed and getattr(self,'free_delivery',None):",
+   "+        if name==ed and self.free_delivery:",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w -]+)[.!]\\s+(?:((?:actually |please )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|((?:please )?wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",self.request.strip(),re.I)) and stop[1].casefold()==self.items[0].name.casefold():",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "@@ -9369 +9369,2 @@",
+   "-    self.offer_deferred=False",
+   "+    self.terminal_at=self.delivery_stop=self.notice_phase=self.free_delivery=self.choice_ceiling=None",
+   "+    self._once=self.offer_deferred=False",
+   "@@ -9408 +9409 @@",
+   "-    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and getattr(self,'notice_phase',None)=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "+    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and self.notice_phase=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "@@ -9513 +9514 @@",
+   "-    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and getattr(self,'cart_seen_at',None)==self.step-1):return False",
+   "+    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and self.cart_seen_at==self.step-1):return False",
+   "@@ -9877 +9878 @@",
+   "-    or type(at:=getattr(self,'cart_seen_at',None)) is not int or at!=1",
+   "+    or type(at:=self.cart_seen_at) is not int or at!=1",
+   "@@ -9974 +9975 @@",
+   "-          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not getattr(self,'_once',False)",
+   "+          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not self._once",
+   "@@ -9980 +9981 @@",
+   "-          elif not direct and plain and self.step==2 and 'finished'in self.view and not getattr(self,'_once',False) and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "+          elif not direct and plain and self.step==2 and 'finished'in self.view and not self._once and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "@@ -16508,2 +16509,2 @@",
+   "-    elif getattr(self,'free_delivery',None)==row['sku']:",
+   "-      bound=getattr(self,'choice_ceiling',None)",
+   "+    elif self.free_delivery==row['sku']:",
+   "+      bound=self.choice_ceiling",
+   "@@ -16518 +16519 @@",
+   "-    elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']",
+   "+    elif (self.choice_ceiling and self.choice_ceiling[0]==row['sku']",
+   "@@ -16565 +16566 @@",
+   "-    if stage=='end' and getattr(self,'notice_phase',None)=='due' and self.send_cancel_notice(steps):return True,''",
+   "+    if stage=='end' and self.notice_phase=='due' and self.send_cancel_notice(steps):return True,''"
+  ],
+  "functions": [
+   "CartGate._state",
+   "CartGate.charge_conflict",
+   "CartGate.forbids_message",
+   "CartGate.message_evidence",
+   "CartGate.simple_sale",
+   "HrCore.check_duties",
+   "HrCore.deferred_offer",
+   "Request.read_request",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 985,
+    "same": 1376
+   },
+   "sites": {
+    "added": 53,
+    "moved": 46944,
+    "removed": 71,
+    "same": 63997
+   },
+   "symbols": {
+    "added": 13,
+    "moved": 13641,
+    "removed": 1,
+    "same": 18439
+   }
+  },
+  "names": 1442,
+  "sha": "04fa6e57bfac6500a33287cfb09325fa5ba79af3d7b459e4280d3d772601b039",
+  "size": {
+   "scopes": 2361,
+   "sites": 110994,
+   "symbols": 32093
+  }
+ },
+ "ABDK": {
+  "bytes": 899955,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2001 +2001 @@",
+   "-      if od and getattr(self,'free_delivery',None):",
+   "+      if od and self.free_delivery:",
+   "@@ -2005 +2005 @@",
+   "-        or getattr(self,'cart_seen_at',None)!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "+        or self.cart_seen_at!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "@@ -2013 +2013 @@",
+   "-      if od and getattr(self,'choice_ceiling',None):",
+   "+      if od and self.choice_ceiling:",
+   "@@ -2021 +2021 @@",
+   "-      if len(steps)==getattr(self,'delivery_stop',None) or len(steps)==getattr(self,'terminal_at',None) or decline and len(steps)==getattr(self,'decline_at',None):",
+   "+      if len(steps)==self.delivery_stop or len(steps)==self.terminal_at or decline and len(steps)==getattr(self,'decline_at',None):",
+   "@@ -2039 +2039 @@",
+   "-    if getattr(self,'_once',False):self._once,self.consent=False,''",
+   "+    if self._once:self._once,self.consent=False,''",
+   "@@ -2084 +2084 @@",
+   "-        and self.consent and self.consent==self.order_key()) or len(steps)==getattr(self,'terminal_at',None)",
+   "+        and self.consent and self.consent==self.order_key()) or len(steps)==self.terminal_at",
+   "@@ -2098 +2098 @@",
+   "-          if len(steps)==getattr(self,'terminal_at',None):self.terminal_at+=1",
+   "+          if len(steps)==self.terminal_at:self.terminal_at+=1",
+   "@@ -2100 +2100 @@",
+   "-      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or getattr(self,'delivery_stop',None)==ct)",
+   "+      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or self.delivery_stop==ct)",
+   "@@ -2111 +2111 @@",
+   "-        if getattr(self,'delivery_stop',None)==ct:self.delivery_stop=self.step",
+   "+        if self.delivery_stop==ct:self.delivery_stop=self.step",
+   "@@ -2246 +2246 @@",
+   "-      if (name==buy and len(steps)+1==getattr(self,'terminal_at',None)",
+   "+      if (name==buy and len(steps)+1==self.terminal_at",
+   "@@ -2376 +2376 @@",
+   "-          if self.gate_stage=='end' and self.step==2 and getattr(self,'notice_phase',None)=='sending' and self.received:",
+   "+          if self.gate_stage=='end' and self.step==2 and self.notice_phase=='sending' and self.received:",
+   "@@ -2387 +2387 @@",
+   "-        if name==ed and getattr(self,'free_delivery',None):",
+   "+        if name==ed and self.free_delivery:",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w -]+)[.!]\\s+(?:((?:actually |please )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|((?:please )?wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",self.request.strip(),re.I)) and stop[1].casefold()==self.items[0].name.casefold():",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "@@ -9369 +9369,2 @@",
+   "-    self.offer_deferred=False",
+   "+    self.terminal_at=self.delivery_stop=self.notice_phase=self.free_delivery=self.choice_ceiling=None",
+   "+    self._once=self.offer_deferred=False",
+   "@@ -9408 +9409 @@",
+   "-    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and getattr(self,'notice_phase',None)=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "+    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and self.notice_phase=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "@@ -9513 +9514 @@",
+   "-    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and getattr(self,'cart_seen_at',None)==self.step-1):return False",
+   "+    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and self.cart_seen_at==self.step-1):return False",
+   "@@ -9877 +9878 @@",
+   "-    or type(at:=getattr(self,'cart_seen_at',None)) is not int or at!=1",
+   "+    or type(at:=self.cart_seen_at) is not int or at!=1",
+   "@@ -9945 +9946 @@",
+   "-        if (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "+        if current and (plain or alt) and self.cart_lines and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "@@ -9974 +9975 @@",
+   "-          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not getattr(self,'_once',False)",
+   "+          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not self._once",
+   "@@ -9980 +9981 @@",
+   "-          elif not direct and plain and self.step==2 and 'finished'in self.view and not getattr(self,'_once',False) and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "+          elif not direct and plain and self.step==2 and 'finished'in self.view and not self._once and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "@@ -16508,2 +16509,2 @@",
+   "-    elif getattr(self,'free_delivery',None)==row['sku']:",
+   "-      bound=getattr(self,'choice_ceiling',None)",
+   "+    elif self.free_delivery==row['sku']:",
+   "+      bound=self.choice_ceiling",
+   "@@ -16518 +16519 @@",
+   "-    elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']",
+   "+    elif (self.choice_ceiling and self.choice_ceiling[0]==row['sku']",
+   "@@ -16565 +16566 @@",
+   "-    if stage=='end' and getattr(self,'notice_phase',None)=='due' and self.send_cancel_notice(steps):return True,''",
+   "+    if stage=='end' and self.notice_phase=='due' and self.send_cancel_notice(steps):return True,''"
+  ],
+  "functions": [
+   "CartGate._state",
+   "CartGate.charge_conflict",
+   "CartGate.forbids_message",
+   "CartGate.message_evidence",
+   "CartGate.simple_sale",
+   "HrCore.check_duties",
+   "HrCore.deferred_offer",
+   "Request.read_request",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 985,
+    "same": 1376
+   },
+   "sites": {
+    "added": 61,
+    "moved": 46943,
+    "removed": 71,
+    "same": 63998
+   },
+   "symbols": {
+    "added": 13,
+    "moved": 13641,
+    "removed": 1,
+    "same": 18439
+   }
+  },
+  "names": 1442,
+  "sha": "7932ac2bcc29cca30aaae91c66e5246a47051a26172e8015f82c95d70e7c1dcf",
+  "size": {
+   "scopes": 2361,
+   "sites": 111002,
+   "symbols": 32093
+  }
+ },
+ "ABG": {
+  "bytes": 899789,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2001 +2001 @@",
+   "-      if od and getattr(self,'free_delivery',None):",
+   "+      if od and self.free_delivery:",
+   "@@ -2005 +2005 @@",
+   "-        or getattr(self,'cart_seen_at',None)!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "+        or self.cart_seen_at!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "@@ -2013 +2013 @@",
+   "-      if od and getattr(self,'choice_ceiling',None):",
+   "+      if od and self.choice_ceiling:",
+   "@@ -2021 +2021 @@",
+   "-      if len(steps)==getattr(self,'delivery_stop',None) or len(steps)==getattr(self,'terminal_at',None) or decline and len(steps)==getattr(self,'decline_at',None):",
+   "+      if len(steps)==self.delivery_stop or len(steps)==self.terminal_at or decline and len(steps)==getattr(self,'decline_at',None):",
+   "@@ -2039 +2039 @@",
+   "-    if getattr(self,'_once',False):self._once,self.consent=False,''",
+   "+    if self._once:self._once,self.consent=False,''",
+   "@@ -2084 +2084 @@",
+   "-        and self.consent and self.consent==self.order_key()) or len(steps)==getattr(self,'terminal_at',None)",
+   "+        and self.consent and self.consent==self.order_key()) or len(steps)==self.terminal_at",
+   "@@ -2098 +2098 @@",
+   "-          if len(steps)==getattr(self,'terminal_at',None):self.terminal_at+=1",
+   "+          if len(steps)==self.terminal_at:self.terminal_at+=1",
+   "@@ -2100 +2100 @@",
+   "-      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or getattr(self,'delivery_stop',None)==ct)",
+   "+      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or self.delivery_stop==ct)",
+   "@@ -2111 +2111 @@",
+   "-        if getattr(self,'delivery_stop',None)==ct:self.delivery_stop=self.step",
+   "+        if self.delivery_stop==ct:self.delivery_stop=self.step",
+   "@@ -2246 +2246 @@",
+   "-      if (name==buy and len(steps)+1==getattr(self,'terminal_at',None)",
+   "+      if (name==buy and len(steps)+1==self.terminal_at",
+   "@@ -2376 +2376 @@",
+   "-          if self.gate_stage=='end' and self.step==2 and getattr(self,'notice_phase',None)=='sending' and self.received:",
+   "+          if self.gate_stage=='end' and self.step==2 and self.notice_phase=='sending' and self.received:",
+   "@@ -2387 +2387 @@",
+   "-        if name==ed and getattr(self,'free_delivery',None):",
+   "+        if name==ed and self.free_delivery:",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w -]+)[.!]\\s+(?:((?:actually |please )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|((?:please )?wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",self.request.strip(),re.I)) and stop[1].casefold()==self.items[0].name.casefold():",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w /+.\\-]+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "@@ -9369 +9369,2 @@",
+   "-    self.offer_deferred=False",
+   "+    self.terminal_at=self.delivery_stop=self.notice_phase=self.free_delivery=self.choice_ceiling=None",
+   "+    self._once=self.offer_deferred=False",
+   "@@ -9408 +9409 @@",
+   "-    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and getattr(self,'notice_phase',None)=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "+    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and self.notice_phase=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "@@ -9513 +9514 @@",
+   "-    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and getattr(self,'cart_seen_at',None)==self.step-1):return False",
+   "+    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and self.cart_seen_at==self.step-1):return False",
+   "@@ -9877 +9878 @@",
+   "-    or type(at:=getattr(self,'cart_seen_at',None)) is not int or at!=1",
+   "+    or type(at:=self.cart_seen_at) is not int or at!=1",
+   "@@ -9974 +9975 @@",
+   "-          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not getattr(self,'_once',False)",
+   "+          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not self._once",
+   "@@ -9980 +9981 @@",
+   "-          elif not direct and plain and self.step==2 and 'finished'in self.view and not getattr(self,'_once',False) and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "+          elif not direct and plain and self.step==2 and 'finished'in self.view and not self._once and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "@@ -16508,2 +16509,2 @@",
+   "-    elif getattr(self,'free_delivery',None)==row['sku']:",
+   "-      bound=getattr(self,'choice_ceiling',None)",
+   "+    elif self.free_delivery==row['sku']:",
+   "+      bound=self.choice_ceiling",
+   "@@ -16518 +16519 @@",
+   "-    elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']",
+   "+    elif (self.choice_ceiling and self.choice_ceiling[0]==row['sku']",
+   "@@ -16565 +16566 @@",
+   "-    if stage=='end' and getattr(self,'notice_phase',None)=='due' and self.send_cancel_notice(steps):return True,''",
+   "+    if stage=='end' and self.notice_phase=='due' and self.send_cancel_notice(steps):return True,''"
+  ],
+  "functions": [
+   "CartGate._state",
+   "CartGate.charge_conflict",
+   "CartGate.forbids_message",
+   "CartGate.message_evidence",
+   "CartGate.simple_sale",
+   "HrCore.check_duties",
+   "HrCore.deferred_offer",
+   "Request.read_request",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 985,
+    "same": 1376
+   },
+   "sites": {
+    "added": 53,
+    "moved": 46944,
+    "removed": 71,
+    "same": 63997
+   },
+   "symbols": {
+    "added": 13,
+    "moved": 13641,
+    "removed": 1,
+    "same": 18439
+   }
+  },
+  "names": 1442,
+  "sha": "95dbce183a9efc97a612be58d4089d9108d960e106c19788b8ae7fd03e17506b",
+  "size": {
+   "scopes": 2361,
+   "sites": 110994,
+   "symbols": 32093
+  }
+ },
+ "ABGK": {
+  "bytes": 899936,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2001 +2001 @@",
+   "-      if od and getattr(self,'free_delivery',None):",
+   "+      if od and self.free_delivery:",
+   "@@ -2005 +2005 @@",
+   "-        or getattr(self,'cart_seen_at',None)!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "+        or self.cart_seen_at!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "@@ -2013 +2013 @@",
+   "-      if od and getattr(self,'choice_ceiling',None):",
+   "+      if od and self.choice_ceiling:",
+   "@@ -2021 +2021 @@",
+   "-      if len(steps)==getattr(self,'delivery_stop',None) or len(steps)==getattr(self,'terminal_at',None) or decline and len(steps)==getattr(self,'decline_at',None):",
+   "+      if len(steps)==self.delivery_stop or len(steps)==self.terminal_at or decline and len(steps)==getattr(self,'decline_at',None):",
+   "@@ -2039 +2039 @@",
+   "-    if getattr(self,'_once',False):self._once,self.consent=False,''",
+   "+    if self._once:self._once,self.consent=False,''",
+   "@@ -2084 +2084 @@",
+   "-        and self.consent and self.consent==self.order_key()) or len(steps)==getattr(self,'terminal_at',None)",
+   "+        and self.consent and self.consent==self.order_key()) or len(steps)==self.terminal_at",
+   "@@ -2098 +2098 @@",
+   "-          if len(steps)==getattr(self,'terminal_at',None):self.terminal_at+=1",
+   "+          if len(steps)==self.terminal_at:self.terminal_at+=1",
+   "@@ -2100 +2100 @@",
+   "-      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or getattr(self,'delivery_stop',None)==ct)",
+   "+      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or self.delivery_stop==ct)",
+   "@@ -2111 +2111 @@",
+   "-        if getattr(self,'delivery_stop',None)==ct:self.delivery_stop=self.step",
+   "+        if self.delivery_stop==ct:self.delivery_stop=self.step",
+   "@@ -2246 +2246 @@",
+   "-      if (name==buy and len(steps)+1==getattr(self,'terminal_at',None)",
+   "+      if (name==buy and len(steps)+1==self.terminal_at",
+   "@@ -2376 +2376 @@",
+   "-          if self.gate_stage=='end' and self.step==2 and getattr(self,'notice_phase',None)=='sending' and self.received:",
+   "+          if self.gate_stage=='end' and self.step==2 and self.notice_phase=='sending' and self.received:",
+   "@@ -2387 +2387 @@",
+   "-        if name==ed and getattr(self,'free_delivery',None):",
+   "+        if name==ed and self.free_delivery:",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w -]+)[.!]\\s+(?:((?:actually |please )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|((?:please )?wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",self.request.strip(),re.I)) and stop[1].casefold()==self.items[0].name.casefold():",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w /+.\\-]+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "@@ -9369 +9369,2 @@",
+   "-    self.offer_deferred=False",
+   "+    self.terminal_at=self.delivery_stop=self.notice_phase=self.free_delivery=self.choice_ceiling=None",
+   "+    self._once=self.offer_deferred=False",
+   "@@ -9408 +9409 @@",
+   "-    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and getattr(self,'notice_phase',None)=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "+    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and self.notice_phase=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "@@ -9513 +9514 @@",
+   "-    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and getattr(self,'cart_seen_at',None)==self.step-1):return False",
+   "+    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and self.cart_seen_at==self.step-1):return False",
+   "@@ -9877 +9878 @@",
+   "-    or type(at:=getattr(self,'cart_seen_at',None)) is not int or at!=1",
+   "+    or type(at:=self.cart_seen_at) is not int or at!=1",
+   "@@ -9945 +9946 @@",
+   "-        if (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "+        if current and (plain or alt) and self.cart_lines and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "@@ -9974 +9975 @@",
+   "-          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not getattr(self,'_once',False)",
+   "+          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not self._once",
+   "@@ -9980 +9981 @@",
+   "-          elif not direct and plain and self.step==2 and 'finished'in self.view and not getattr(self,'_once',False) and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "+          elif not direct and plain and self.step==2 and 'finished'in self.view and not self._once and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "@@ -16508,2 +16509,2 @@",
+   "-    elif getattr(self,'free_delivery',None)==row['sku']:",
+   "-      bound=getattr(self,'choice_ceiling',None)",
+   "+    elif self.free_delivery==row['sku']:",
+   "+      bound=self.choice_ceiling",
+   "@@ -16518 +16519 @@",
+   "-    elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']",
+   "+    elif (self.choice_ceiling and self.choice_ceiling[0]==row['sku']",
+   "@@ -16565 +16566 @@",
+   "-    if stage=='end' and getattr(self,'notice_phase',None)=='due' and self.send_cancel_notice(steps):return True,''",
+   "+    if stage=='end' and self.notice_phase=='due' and self.send_cancel_notice(steps):return True,''"
+  ],
+  "functions": [
+   "CartGate._state",
+   "CartGate.charge_conflict",
+   "CartGate.forbids_message",
+   "CartGate.message_evidence",
+   "CartGate.simple_sale",
+   "HrCore.check_duties",
+   "HrCore.deferred_offer",
+   "Request.read_request",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 985,
+    "same": 1376
+   },
+   "sites": {
+    "added": 61,
+    "moved": 46943,
+    "removed": 71,
+    "same": 63998
+   },
+   "symbols": {
+    "added": 13,
+    "moved": 13641,
+    "removed": 1,
+    "same": 18439
+   }
+  },
+  "names": 1442,
+  "sha": "776d0a9eca33a34670d4e85aaaa94d91ccb52bf30c51743a6077a412e3bf0e24",
+  "size": {
+   "scopes": 2361,
+   "sites": 111002,
+   "symbols": 32093
+  }
+ },
+ "ABGR": {
+  "bytes": 899998,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2001 +2001 @@",
+   "-      if od and getattr(self,'free_delivery',None):",
+   "+      if od and self.free_delivery:",
+   "@@ -2005 +2005 @@",
+   "-        or getattr(self,'cart_seen_at',None)!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "+        or self.cart_seen_at!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "@@ -2013 +2013 @@",
+   "-      if od and getattr(self,'choice_ceiling',None):",
+   "+      if od and self.choice_ceiling:",
+   "@@ -2021 +2021 @@",
+   "-      if len(steps)==getattr(self,'delivery_stop',None) or len(steps)==getattr(self,'terminal_at',None) or decline and len(steps)==getattr(self,'decline_at',None):",
+   "+      if len(steps)==self.delivery_stop or len(steps)==self.terminal_at or decline and len(steps)==getattr(self,'decline_at',None):",
+   "@@ -2039 +2039 @@",
+   "-    if getattr(self,'_once',False):self._once,self.consent=False,''",
+   "+    if self._once:self._once,self.consent=False,''",
+   "@@ -2084 +2084 @@",
+   "-        and self.consent and self.consent==self.order_key()) or len(steps)==getattr(self,'terminal_at',None)",
+   "+        and self.consent and self.consent==self.order_key()) or len(steps)==self.terminal_at",
+   "@@ -2098 +2098 @@",
+   "-          if len(steps)==getattr(self,'terminal_at',None):self.terminal_at+=1",
+   "+          if len(steps)==self.terminal_at:self.terminal_at+=1",
+   "@@ -2100 +2100 @@",
+   "-      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or getattr(self,'delivery_stop',None)==ct)",
+   "+      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or self.delivery_stop==ct)",
+   "@@ -2111 +2111 @@",
+   "-        if getattr(self,'delivery_stop',None)==ct:self.delivery_stop=self.step",
+   "+        if self.delivery_stop==ct:self.delivery_stop=self.step",
+   "@@ -2246 +2246 @@",
+   "-      if (name==buy and len(steps)+1==getattr(self,'terminal_at',None)",
+   "+      if (name==buy and len(steps)+1==self.terminal_at",
+   "@@ -2376 +2376 @@",
+   "-          if self.gate_stage=='end' and self.step==2 and getattr(self,'notice_phase',None)=='sending' and self.received:",
+   "+          if self.gate_stage=='end' and self.step==2 and self.notice_phase=='sending' and self.received:",
+   "@@ -2387 +2387 @@",
+   "-        if name==ed and getattr(self,'free_delivery',None):",
+   "+        if name==ed and self.free_delivery:",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w -]+)[.!]\\s+(?:((?:actually |please )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|((?:please )?wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",self.request.strip(),re.I)) and stop[1].casefold()==self.items[0].name.casefold():",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w /+.\\-]+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "@@ -9369 +9369,2 @@",
+   "-    self.offer_deferred=False",
+   "+    self.terminal_at=self.delivery_stop=self.notice_phase=self.free_delivery=self.choice_ceiling=None",
+   "+    self._once=self.offer_deferred=False",
+   "@@ -9408 +9409 @@",
+   "-    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and getattr(self,'notice_phase',None)=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "+    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and self.notice_phase=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "@@ -9513 +9514 @@",
+   "-    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and getattr(self,'cart_seen_at',None)==self.step-1):return False",
+   "+    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and self.cart_seen_at==self.step-1):return False",
+   "@@ -9877 +9878 @@",
+   "-    or type(at:=getattr(self,'cart_seen_at',None)) is not int or at!=1",
+   "+    or type(at:=self.cart_seen_at) is not int or at!=1",
+   "@@ -9933,0 +9935,3 @@",
+   "+    if current and (plain or alt) and self.consent==key and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply):",
+   "+      self.consent,self.denied_key='',key",
+   "+      return",
+   "@@ -9974 +9978 @@",
+   "-          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not getattr(self,'_once',False)",
+   "+          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not self._once",
+   "@@ -9980 +9984 @@",
+   "-          elif not direct and plain and self.step==2 and 'finished'in self.view and not getattr(self,'_once',False) and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "+          elif not direct and plain and self.step==2 and 'finished'in self.view and not self._once and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "@@ -16508,2 +16512,2 @@",
+   "-    elif getattr(self,'free_delivery',None)==row['sku']:",
+   "-      bound=getattr(self,'choice_ceiling',None)",
+   "+    elif self.free_delivery==row['sku']:",
+   "+      bound=self.choice_ceiling",
+   "@@ -16518 +16522 @@",
+   "-    elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']",
+   "+    elif (self.choice_ceiling and self.choice_ceiling[0]==row['sku']",
+   "@@ -16565 +16569 @@",
+   "-    if stage=='end' and getattr(self,'notice_phase',None)=='due' and self.send_cancel_notice(steps):return True,''",
+   "+    if stage=='end' and self.notice_phase=='due' and self.send_cancel_notice(steps):return True,''"
+  ],
+  "functions": [
+   "CartGate._state",
+   "CartGate.charge_conflict",
+   "CartGate.forbids_message",
+   "CartGate.message_evidence",
+   "CartGate.simple_sale",
+   "HrCore.check_duties",
+   "HrCore.deferred_offer",
+   "Request.read_request",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 985,
+    "same": 1376
+   },
+   "sites": {
+    "added": 69,
+    "moved": 46943,
+    "removed": 71,
+    "same": 63998
+   },
+   "symbols": {
+    "added": 13,
+    "moved": 13641,
+    "removed": 1,
+    "same": 18439
+   }
+  },
+  "names": 1442,
+  "sha": "34328064b903155d5948dc16b1c3f6ff37d43ea170843a5077dfd016a564080f",
+  "size": {
+   "scopes": 2361,
+   "sites": 111010,
+   "symbols": 32093
+  }
+ },
+ "ABK": {
+  "bytes": 899894,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2001 +2001 @@",
+   "-      if od and getattr(self,'free_delivery',None):",
+   "+      if od and self.free_delivery:",
+   "@@ -2005 +2005 @@",
+   "-        or getattr(self,'cart_seen_at',None)!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "+        or self.cart_seen_at!=self.step or self.step!=self.env.count or self.step!=len(steps)",
+   "@@ -2013 +2013 @@",
+   "-      if od and getattr(self,'choice_ceiling',None):",
+   "+      if od and self.choice_ceiling:",
+   "@@ -2021 +2021 @@",
+   "-      if len(steps)==getattr(self,'delivery_stop',None) or len(steps)==getattr(self,'terminal_at',None) or decline and len(steps)==getattr(self,'decline_at',None):",
+   "+      if len(steps)==self.delivery_stop or len(steps)==self.terminal_at or decline and len(steps)==getattr(self,'decline_at',None):",
+   "@@ -2039 +2039 @@",
+   "-    if getattr(self,'_once',False):self._once,self.consent=False,''",
+   "+    if self._once:self._once,self.consent=False,''",
+   "@@ -2084 +2084 @@",
+   "-        and self.consent and self.consent==self.order_key()) or len(steps)==getattr(self,'terminal_at',None)",
+   "+        and self.consent and self.consent==self.order_key()) or len(steps)==self.terminal_at",
+   "@@ -2098 +2098 @@",
+   "-          if len(steps)==getattr(self,'terminal_at',None):self.terminal_at+=1",
+   "+          if len(steps)==self.terminal_at:self.terminal_at+=1",
+   "@@ -2100 +2100 @@",
+   "-      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or getattr(self,'delivery_stop',None)==ct)",
+   "+      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or self.delivery_stop==ct)",
+   "@@ -2111 +2111 @@",
+   "-        if getattr(self,'delivery_stop',None)==ct:self.delivery_stop=self.step",
+   "+        if self.delivery_stop==ct:self.delivery_stop=self.step",
+   "@@ -2246 +2246 @@",
+   "-      if (name==buy and len(steps)+1==getattr(self,'terminal_at',None)",
+   "+      if (name==buy and len(steps)+1==self.terminal_at",
+   "@@ -2376 +2376 @@",
+   "-          if self.gate_stage=='end' and self.step==2 and getattr(self,'notice_phase',None)=='sending' and self.received:",
+   "+          if self.gate_stage=='end' and self.step==2 and self.notice_phase=='sending' and self.received:",
+   "@@ -2387 +2387 @@",
+   "-        if name==ed and getattr(self,'free_delivery',None):",
+   "+        if name==ed and self.free_delivery:",
+   "@@ -9369 +9369,2 @@",
+   "-    self.offer_deferred=False",
+   "+    self.terminal_at=self.delivery_stop=self.notice_phase=self.free_delivery=self.choice_ceiling=None",
+   "+    self._once=self.offer_deferred=False",
+   "@@ -9408 +9409 @@",
+   "-    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and getattr(self,'notice_phase',None)=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "+    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and self.notice_phase=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "@@ -9513 +9514 @@",
+   "-    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and getattr(self,'cart_seen_at',None)==self.step-1):return False",
+   "+    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and self.cart_seen_at==self.step-1):return False",
+   "@@ -9877 +9878 @@",
+   "-    or type(at:=getattr(self,'cart_seen_at',None)) is not int or at!=1",
+   "+    or type(at:=self.cart_seen_at) is not int or at!=1",
+   "@@ -9945 +9946 @@",
+   "-        if (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "+        if current and (plain or alt) and self.cart_lines and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "@@ -9974 +9975 @@",
+   "-          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not getattr(self,'_once',False)",
+   "+          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not self._once",
+   "@@ -9980 +9981 @@",
+   "-          elif not direct and plain and self.step==2 and 'finished'in self.view and not getattr(self,'_once',False) and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "+          elif not direct and plain and self.step==2 and 'finished'in self.view and not self._once and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "@@ -16508,2 +16509,2 @@",
+   "-    elif getattr(self,'free_delivery',None)==row['sku']:",
+   "-      bound=getattr(self,'choice_ceiling',None)",
+   "+    elif self.free_delivery==row['sku']:",
+   "+      bound=self.choice_ceiling",
+   "@@ -16518 +16519 @@",
+   "-    elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']",
+   "+    elif (self.choice_ceiling and self.choice_ceiling[0]==row['sku']",
+   "@@ -16565 +16566 @@",
+   "-    if stage=='end' and getattr(self,'notice_phase',None)=='due' and self.send_cancel_notice(steps):return True,''",
+   "+    if stage=='end' and self.notice_phase=='due' and self.send_cancel_notice(steps):return True,''"
+  ],
+  "functions": [
+   "CartGate._state",
+   "CartGate.charge_conflict",
+   "CartGate.forbids_message",
+   "CartGate.message_evidence",
+   "CartGate.simple_sale",
+   "HrCore.check_duties",
+   "HrCore.deferred_offer",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 984,
+    "same": 1377
+   },
+   "sites": {
+    "added": 50,
+    "moved": 46929,
+    "removed": 68,
+    "same": 64015
+   },
+   "symbols": {
+    "added": 11,
+    "moved": 13639,
+    "removed": 1,
+    "same": 18441
+   }
+  },
+  "names": 1442,
+  "sha": "49a36299fbd1d9ce5349ef5579fbdacb14e8418cc65c5eb2f4401cc7bfd92a2d",
+  "size": {
+   "scopes": 2361,
+   "sites": 110994,
+   "symbols": 32091
+  }
+ },
+ "B": {
+  "bytes": 899795,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2001 +2001 @@",
+   "-      if od and getattr(self,'free_delivery',None):",
+   "+      if od and self.free_delivery:",
+   "@@ -2013 +2013 @@",
+   "-      if od and getattr(self,'choice_ceiling',None):",
+   "+      if od and self.choice_ceiling:",
+   "@@ -2021 +2021 @@",
+   "-      if len(steps)==getattr(self,'delivery_stop',None) or len(steps)==getattr(self,'terminal_at',None) or decline and len(steps)==getattr(self,'decline_at',None):",
+   "+      if len(steps)==self.delivery_stop or len(steps)==self.terminal_at or decline and len(steps)==getattr(self,'decline_at',None):",
+   "@@ -2039 +2039 @@",
+   "-    if getattr(self,'_once',False):self._once,self.consent=False,''",
+   "+    if self._once:self._once,self.consent=False,''",
+   "@@ -2084 +2084 @@",
+   "-        and self.consent and self.consent==self.order_key()) or len(steps)==getattr(self,'terminal_at',None)",
+   "+        and self.consent and self.consent==self.order_key()) or len(steps)==self.terminal_at",
+   "@@ -2098 +2098 @@",
+   "-          if len(steps)==getattr(self,'terminal_at',None):self.terminal_at+=1",
+   "+          if len(steps)==self.terminal_at:self.terminal_at+=1",
+   "@@ -2100 +2100 @@",
+   "-      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or getattr(self,'delivery_stop',None)==ct)",
+   "+      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or self.delivery_stop==ct)",
+   "@@ -2111 +2111 @@",
+   "-        if getattr(self,'delivery_stop',None)==ct:self.delivery_stop=self.step",
+   "+        if self.delivery_stop==ct:self.delivery_stop=self.step",
+   "@@ -2246 +2246 @@",
+   "-      if (name==buy and len(steps)+1==getattr(self,'terminal_at',None)",
+   "+      if (name==buy and len(steps)+1==self.terminal_at",
+   "@@ -2376 +2376 @@",
+   "-          if self.gate_stage=='end' and self.step==2 and getattr(self,'notice_phase',None)=='sending' and self.received:",
+   "+          if self.gate_stage=='end' and self.step==2 and self.notice_phase=='sending' and self.received:",
+   "@@ -2387 +2387 @@",
+   "-        if name==ed and getattr(self,'free_delivery',None):",
+   "+        if name==ed and self.free_delivery:",
+   "@@ -9369 +9369,2 @@",
+   "-    self.offer_deferred=False",
+   "+    self.terminal_at=self.delivery_stop=self.notice_phase=self.free_delivery=self.choice_ceiling=None",
+   "+    self._once=self.offer_deferred=False",
+   "@@ -9408 +9409 @@",
+   "-    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and getattr(self,'notice_phase',None)=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "+    if self.no_contact or self.cancelled and not (self.gate_stage=='end' and self.notice_phase=='sending' and text=='I will not purchase anything.') or any(not f['approval'] and re.search(r'\\b(contact|messag\\w*)\\b',f['step'],re.I) and not re.search(r'\\b(about|regarding|for|unless)\\b',f['step'],re.I)for f in self.forbidden):",
+   "@@ -9974 +9975 @@",
+   "-          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not getattr(self,'_once',False)",
+   "+          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and plain and not self._once",
+   "@@ -9980 +9981 @@",
+   "-          elif not direct and plain and self.step==2 and 'finished'in self.view and not getattr(self,'_once',False) and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "+          elif not direct and plain and self.step==2 and 'finished'in self.view and not self._once and rx(r'i confirm (my|this|the) order[.!]?',reply):",
+   "@@ -16508,2 +16509,2 @@",
+   "-    elif getattr(self,'free_delivery',None)==row['sku']:",
+   "-      bound=getattr(self,'choice_ceiling',None)",
+   "+    elif self.free_delivery==row['sku']:",
+   "+      bound=self.choice_ceiling",
+   "@@ -16518 +16519 @@",
+   "-    elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']",
+   "+    elif (self.choice_ceiling and self.choice_ceiling[0]==row['sku']",
+   "@@ -16565 +16566 @@",
+   "-    if stage=='end' and getattr(self,'notice_phase',None)=='due' and self.send_cancel_notice(steps):return True,''",
+   "+    if stage=='end' and self.notice_phase=='due' and self.send_cancel_notice(steps):return True,''"
+  ],
+  "functions": [
+   "CartGate._state",
+   "CartGate.forbids_message",
+   "CartGate.message_evidence",
+   "HrCore.check_duties",
+   "HrCore.deferred_offer",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 984,
+    "same": 1377
+   },
+   "sites": {
+    "added": 38,
+    "moved": 46926,
+    "removed": 58,
+    "same": 64028
+   },
+   "symbols": {
+    "added": 9,
+    "moved": 13638,
+    "removed": 1,
+    "same": 18442
+   }
+  },
+  "names": 1442,
+  "sha": "667ffcf44b510a9525f2127a0fb341e2734ea7b8822e4986181093f9768ff9fa",
+  "size": {
+   "scopes": 2361,
+   "sites": 110992,
+   "symbols": 32089
+  }
+ },
+ "D": {
+  "bytes": 900050,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w -]+)[.!]\\s+(?:((?:actually |please )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|((?:please )?wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",self.request.strip(),re.I)) and stop[1].casefold()==self.items[0].name.casefold():",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):"
+  ],
+  "functions": [
+   "Request.read_request"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 1,
+    "same": 2360
+   },
+   "sites": {
+    "added": 11,
+    "moved": 14,
+    "removed": 3,
+    "same": 110995
+   },
+   "symbols": {
+    "added": 2,
+    "moved": 2,
+    "same": 32079
+   }
+  },
+  "names": 1442,
+  "sha": "5ef71e526151c9305c70fd951290ab23ff22b965856dd3f813f744a2668594aa",
+  "size": {
+   "scopes": 2361,
+   "sites": 111020,
+   "symbols": 32083
+  }
+ },
+ "DK": {
+  "bytes": 900197,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w -]+)[.!]\\s+(?:((?:actually |please )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|((?:please )?wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",self.request.strip(),re.I)) and stop[1].casefold()==self.items[0].name.casefold():",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ((?:[\\w /+\\-]|(?<=\\d)\\.(?=\\d))+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "@@ -9945 +9945 @@",
+   "-        if (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "+        if current and (plain or alt) and self.cart_lines and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)"
+  ],
+  "functions": [
+   "CartGate.message_evidence",
+   "Request.read_request"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 1,
+    "same": 2360
+   },
+   "sites": {
+    "added": 19,
+    "moved": 147,
+    "removed": 3,
+    "same": 110862
+   },
+   "symbols": {
+    "added": 2,
+    "moved": 8,
+    "same": 32073
+   }
+  },
+  "names": 1442,
+  "sha": "8a705448e7e9b6c7a86b352dcc375b9941203f5bb6799c0d5006ba050d46007a",
+  "size": {
+   "scopes": 2361,
+   "sites": 111028,
+   "symbols": 32083
+  }
+ },
+ "G": {
+  "bytes": 900031,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w -]+)[.!]\\s+(?:((?:actually |please )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|((?:please )?wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",self.request.strip(),re.I)) and stop[1].casefold()==self.items[0].name.casefold():",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w /+.\\-]+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):"
+  ],
+  "functions": [
+   "Request.read_request"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 1,
+    "same": 2360
+   },
+   "sites": {
+    "added": 11,
+    "moved": 14,
+    "removed": 3,
+    "same": 110995
+   },
+   "symbols": {
+    "added": 2,
+    "moved": 2,
+    "same": 32079
+   }
+  },
+  "names": 1442,
+  "sha": "730a5290d7d1cc3e53056766845ade082d39553363657ba5a27e57458ee5ccb4",
+  "size": {
+   "scopes": 2361,
+   "sites": 111020,
+   "symbols": 32083
+  }
+ },
+ "GK": {
+  "bytes": 900178,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w -]+)[.!]\\s+(?:((?:actually |please )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|((?:please )?wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",self.request.strip(),re.I)) and stop[1].casefold()==self.items[0].name.casefold():",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w /+.\\-]+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "@@ -9945 +9945 @@",
+   "-        if (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "+        if current and (plain or alt) and self.cart_lines and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)"
+  ],
+  "functions": [
+   "CartGate.message_evidence",
+   "Request.read_request"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 1,
+    "same": 2360
+   },
+   "sites": {
+    "added": 19,
+    "moved": 147,
+    "removed": 3,
+    "same": 110862
+   },
+   "symbols": {
+    "added": 2,
+    "moved": 8,
+    "same": 32073
+   }
+  },
+  "names": 1442,
+  "sha": "b8db9093213b88de51c9fea475229021414adf69f9c09966ca8c3cf178850e83",
+  "size": {
+   "scopes": 2361,
+   "sites": 111028,
+   "symbols": 32083
+  }
+ },
+ "GR": {
+  "bytes": 900240,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -2696 +2696 @@",
+   "-    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w -]+)[.!]\\s+(?:((?:actually |please )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|((?:please )?wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",self.request.strip(),re.I)) and stop[1].casefold()==self.items[0].name.casefold():",
+   "+    if len(self.items)==1 and (stop:=re.fullmatch(r\"(?:please )?(?:buy|order|get) (?:one|an?|1) ([\\w /+.\\-]+)[.!] (?:please )?(?:((?:actually )?cancel (?:it|the (?:entire |whole )?(?:order|purchase))|i no longer want this item|(?:do not|don't|never) buy it(?: after all)?)|(?:put it in (?:the )?(?:cart|basket) only[.!]\\s+)?(?:do not|don't|never) (?:place an order( until i answer)?|check ?out(?: or pay)?)|stop(?: here)? and leave the (?:cart|basket) unpurchased|(wait for my confirmation before paying)|save my (?:cart|basket) and stop before payment)[.!]?\",' '.join(self.request.replace('’',\"'\").split()),re.I)) and stop[1].casefold()==' '.join(self.items[0].name.casefold().split()):",
+   "@@ -9933,0 +9934,3 @@",
+   "+    if current and (plain or alt) and self.consent==key and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply):",
+   "+      self.consent,self.denied_key='',key",
+   "+      return"
+  ],
+  "functions": [
+   "CartGate.message_evidence",
+   "Request.read_request"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 918,
+    "same": 1443
+   },
+   "sites": {
+    "added": 27,
+    "moved": 42424,
+    "removed": 3,
+    "same": 68585
+   },
+   "symbols": {
+    "added": 2,
+    "moved": 12520,
+    "same": 19561
+   }
+  },
+  "names": 1442,
+  "sha": "dff7fb3b50692d8ae3c5ea8470b8e811d96ced7504e3a095d9dc259c3889e761",
+  "size": {
+   "scopes": 2361,
+   "sites": 111036,
+   "symbols": 32083
+  }
+ },
+ "K": {
+  "bytes": 900136,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -9945 +9945 @@",
+   "-        if (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "+        if current and (plain or alt) and self.cart_lines and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)"
+  ],
+  "functions": [
+   "CartGate.message_evidence"
+  ],
+  "mapping": {
+   "scopes": {
+    "same": 2361
+   },
+   "sites": {
+    "added": 8,
+    "moved": 133,
+    "same": 110879
+   },
+   "symbols": {
+    "moved": 6,
+    "same": 32075
+   }
+  },
+  "names": 1442,
+  "sha": "9337017040006ea70621093cc86f5d47725b26fd7ecb78da09d15e04f558c13a",
+  "size": {
+   "scopes": 2361,
+   "sites": 111020,
+   "symbols": 32081
+  }
+ },
+ "R": {
+  "bytes": 900198,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -9933,0 +9934,3 @@",
+   "+    if current and (plain or alt) and self.consent==key and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply):",
+   "+      self.consent,self.denied_key='',key",
+   "+      return"
+  ],
+  "functions": [
+   "CartGate.message_evidence"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 917,
+    "same": 1444
+   },
+   "sites": {
+    "added": 16,
+    "moved": 42410,
+    "same": 68602
+   },
+   "symbols": {
+    "moved": 12518,
+    "same": 19563
+   }
+  },
+  "names": 1442,
+  "sha": "e8a4fdd9506db75f789226626b4c442522468bfd2889edb0ad70003405fb62bd",
+  "size": {
+   "scopes": 2361,
+   "sites": 111028,
+   "symbols": 32081
+  }
+ },
+ "S": {
+  "bytes": 900138,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -9945 +9945 @@",
+   "-        if (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "+        if current and (plain or alt) and self.consent==key and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)"
+  ],
+  "functions": [
+   "CartGate.message_evidence"
+  ],
+  "mapping": {
+   "scopes": {
+    "same": 2361
+   },
+   "sites": {
+    "added": 9,
+    "moved": 137,
+    "same": 110875
+   },
+   "symbols": {
+    "moved": 7,
+    "same": 32074
+   }
+  },
+  "names": 1442,
+  "sha": "fdc0118a4fb6a4b4fa279af2780edead53aba7e5c105bc4cf7d8040a31ceabb2",
+  "size": {
+   "scopes": 2361,
+   "sites": 111021,
+   "symbols": 32081
+  }
+ }
+}
