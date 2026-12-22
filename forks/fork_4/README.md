@@ -1517,3 +1517,9 @@ Prioritize negative cart receipts, prohibited repeats and verified fresh reads a
 [Archive](agent_v105.py) · [Record](agent_v105.json) · [Build and controls](analysis/v105-build/README.md) · [Verification](analysis/v105-build/out/verified.json) · [Independent check](dist/gate-v105.json)
 
 The frozen source checks projected changes, handles disputed cart results through a fresh read, recognizes additional direct instructions and checks narrow nested contradictions. Focused errors dropped from 84 to 52 orders and 54 to 22 edits across 216 entry visits. All 3,512 general histories retained the same recorded actions. Missing facts, changes to price, identity and authority and multi-clause instructions remain open. Local freeze only. Release stays on hold.
+
+## December 22 · v106 plan after v105
+
+[Decision](update-plan-agent-v106-2026-12-22.md) · [Forward review](analysis/v106-plan/README.md) · [Function and state coverage](analysis/v106-plan/out/coverage.csv.xz) · [Field lineage](analysis/v106-plan/out/lineage.csv.xz) · [Focused trials](analysis/v106-plan/out/focused.csv) · [General visits](analysis/v106-plan/out/comparison.csv) · [Replay](analysis/v106-plan/replay.md) · [Verification](analysis/v106-plan/out/verified.json)
+
+Approve staged development of instruction and fact recovery, optional cart quantities, offer-bound approval and early quote reconciliation. The chosen experiment retained every recorded field on 3,512 general visits. On 216 targeted entries it reduced wrong orders from 52 to 24 and wrong edits from 22 to zero. A broader alternative with no wrong orders on those entries lost 134 valid general orders. Permission history, missing unit prices, changed identity and incomplete owner evidence require further work. Keep the v105 archive and the release hold.

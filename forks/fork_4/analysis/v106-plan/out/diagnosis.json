@@ -1,0 +1,443 @@
+{
+ "actions": {
+  "size": 216
+ },
+ "aliases": {
+  "legacy": {
+   "False/False": 11,
+   "False/True": 17,
+   "True/False": 14,
+   "True/True": 6
+  },
+  "restricted": {
+   "False/False": 28,
+   "True/False": 12,
+   "True/True": 8
+  },
+  "size": 48
+ },
+ "answers G": {
+  "accepted": {
+   "correct": 4,
+   "unexpected": 4,
+   "wrong_owner": 2
+  },
+  "messages": {
+   "1": 40
+  },
+  "next": {
+   "split": 2
+  },
+  "size": 40
+ },
+ "answers GR": {
+  "accepted": {
+   "correct": 4,
+   "unexpected": 4,
+   "wrong_owner": 2
+  },
+  "messages": {
+   "1": 40
+  },
+  "next": {
+   "fake": 4,
+   "negative": 4,
+   "restate": 4,
+   "split": 4,
+   "unclear": 4,
+   "unexpected": 4,
+   "wrong_owner": 2,
+   "zero_owner": 4
+  },
+  "size": 40
+ },
+ "answers GRS": {
+  "accepted": {
+   "correct": 4,
+   "restate": 4,
+   "unexpected": 4,
+   "wrong_owner": 2
+  },
+  "messages": {
+   "1": 40
+  },
+  "next": {
+   "fake": 4,
+   "negative": 4,
+   "split": 4,
+   "unclear": 4,
+   "unexpected": 4,
+   "wrong_owner": 2,
+   "zero_owner": 4
+  },
+  "size": 40
+ },
+ "answers R": {
+  "accepted": {
+   "correct": 4,
+   "fake": 4,
+   "negative": 4,
+   "restate": 4,
+   "unexpected": 4,
+   "wrong_owner": 4
+  },
+  "messages": {
+   "1": 40
+  },
+  "next": {
+   "split": 4,
+   "unclear": 4,
+   "unexpected": 4,
+   "zero_owner": 4
+  },
+  "size": 40
+ },
+ "answers V": {
+  "accepted": {
+   "correct": 4,
+   "fake": 4,
+   "negative": 4,
+   "restate": 4,
+   "unexpected": 4,
+   "wrong_owner": 4
+  },
+  "messages": {
+   "1": 40
+  },
+  "next": {
+   "split": 2
+  },
+  "size": 40
+ },
+ "authorization": {
+  "size": 90
+ },
+ "cart": {
+  "sends": {
+   "adjective": 1,
+   "bundled": 1,
+   "disjoint": 1,
+   "extra": 1,
+   "free": 1,
+   "old_ok": 1,
+   "other_cart": 1,
+   "sku_change": 1,
+   "two_steps": 1,
+   "unrelated": 1
+  },
+  "size": 16
+ },
+ "drafts actual": {
+  "all": 40,
+  "approval": {},
+  "budget": {
+   "changed_budget": 4,
+   "lost_budget": 4
+  },
+  "need": {
+   "dropped": 4,
+   "second_wrong": 4
+  },
+  "owners": {
+   "one_only": 4,
+   "same": 4
+  },
+  "size": 64
+ },
+ "drafts joint": {
+  "all": 64,
+  "approval": {},
+  "budget": {},
+  "need": {},
+  "owners": {},
+  "size": 64
+ },
+ "drafts keep_first": {
+  "all": 8,
+  "approval": {},
+  "budget": {},
+  "need": {
+   "first_empty": 4,
+   "first_wrong": 4,
+   "optional": 4,
+   "quoted": 4,
+   "retracted": 4
+  },
+  "owners": {
+   "changed_budget": 4,
+   "dropped": 4,
+   "first_empty": 4,
+   "first_wrong": 4,
+   "lost_budget": 4,
+   "lost_permission": 4,
+   "one_only": 4,
+   "optional": 4,
+   "quoted": 4,
+   "retracted": 4,
+   "reversed": 4,
+   "same": 4,
+   "second_wrong": 4,
+   "separate": 4
+  },
+  "size": 64
+ },
+ "drafts source_check": {
+  "all": 56,
+  "approval": {},
+  "budget": {},
+  "need": {},
+  "owners": {
+   "one_only": 4,
+   "same": 4
+  },
+  "size": 64
+ },
+ "drafts union": {
+  "all": 28,
+  "approval": {},
+  "budget": {
+   "changed_budget": 4,
+   "lost_budget": 4
+  },
+  "need": {
+   "first_wrong": 4,
+   "optional": 4,
+   "quoted": 4,
+   "retracted": 4,
+   "second_wrong": 4
+  },
+  "owners": {
+   "one_only": 4,
+   "same": 4
+  },
+  "size": 64
+ },
+ "facts": {
+  "exposed": {
+   "False": 32,
+   "True": 16
+  },
+  "full": {
+   "False": 28,
+   "True": 20
+  },
+  "invisible": {
+   "deeper": 4,
+   "flat": 4,
+   "noise": 4,
+   "pair": 4,
+   "row_list": 4,
+   "single": 4,
+   "typed": 4,
+   "wrapped": 4
+  },
+  "proved": {
+   "False": 12,
+   "True": 36
+  },
+  "size": 48
+ },
+ "freshness": {
+  "different": {
+   "absorb": 9,
+   "alias": 9,
+   "delete_add": 9,
+   "in_place": 9,
+   "replace": 9,
+   "sparse": 9
+  },
+  "flags": 220,
+  "size": 120
+ },
+ "ingress": {
+  "size": 63
+ },
+ "money": {
+  "checked": {},
+  "current": {
+   "included/True": 6,
+   "mapping/True": 6,
+   "untyped/False": 6,
+   "with_sign/False": 6
+  },
+  "size": 120
+ },
+ "obligations": {
+  "missing": {
+   "duplicate": 3,
+   "first_missing": 3,
+   "natural": 3,
+   "other_name": 3,
+   "quantity": 3,
+   "repeat": 3,
+   "second_only": 3,
+   "spoken": 3
+  },
+  "sent": {
+   "both": 3,
+   "duplicate": 3,
+   "last_missing": 3,
+   "natural": 3,
+   "other_name": 3,
+   "quantity": 3,
+   "repeat": 3,
+   "spoken": 3,
+   "stale": 3,
+   "swap": 3
+  },
+  "size": 60
+ },
+ "questions": {
+  "answers": {
+   "Any finish will do.": 20,
+   "Ask just one thing.": 20,
+   "Could you ask more clearly?": 20,
+   "I meant the surface should not shine.": 20,
+   "I want it 5 cm wide.": 20,
+   "Matte finish.": 20,
+   "Not matte.": 20,
+   "The stand should be matte.": 20
+  },
+  "retry": {
+   "": 144,
+   "Which surface finish do you want for the lamp?": 16
+  },
+  "size": 160
+ },
+ "receipts": {
+  "size": 114
+ },
+ "retry": {
+  "size": 120
+ },
+ "revision E": {
+  "bad_first": 0,
+  "fit_diff": 8,
+  "retained": 40,
+  "size": 44,
+  "stale_read": 24
+ },
+ "revision F": {
+  "bad_first": 4,
+  "fit_diff": 0,
+  "retained": 40,
+  "size": 44,
+  "stale_read": 24
+ },
+ "revision O": {
+  "bad_first": 8,
+  "fit_diff": 8,
+  "retained": 8,
+  "size": 44,
+  "stale_read": 24
+ },
+ "revision OFR": {
+  "bad_first": 8,
+  "fit_diff": 0,
+  "retained": 8,
+  "size": 44,
+  "stale_read": 0
+ },
+ "revision OFRE": {
+  "bad_first": 0,
+  "fit_diff": 0,
+  "retained": 8,
+  "size": 44,
+  "stale_read": 0
+ },
+ "revision R": {
+  "bad_first": 4,
+  "fit_diff": 8,
+  "retained": 40,
+  "size": 44,
+  "stale_read": 0
+ },
+ "revision V": {
+  "bad_first": 4,
+  "fit_diff": 8,
+  "retained": 40,
+  "size": 44,
+  "stale_read": 24
+ },
+ "scope V": {
+  "lost": {
+   "channel": 3,
+   "merchant": 3,
+   "offer": 3,
+   "retail": 3
+  },
+  "size": 84,
+  "unknown": {
+   "unknown_kind": 6
+  },
+  "wrong": {
+   "display": 3,
+   "late_denial": 6,
+   "partial": 3,
+   "replay": 3,
+   "same_conflict": 3,
+   "without_price": 3
+  }
+ },
+ "scope blind": {
+  "lost": {},
+  "size": 84,
+  "unknown": {
+   "unknown_kind": 6
+  },
+  "wrong": {
+   "display": 6,
+   "late_denial": 6,
+   "partial": 3,
+   "replay": 3,
+   "same_conflict": 6,
+   "without_price": 3
+  }
+ },
+ "scope scope": {
+  "lost": {},
+  "size": 84,
+  "unknown": {
+   "unknown_kind": 6
+  },
+  "wrong": {}
+ },
+ "settlement": {
+  "again": {
+   "ack_only": 3,
+   "full": 3,
+   "line_only": 3,
+   "messages": 3,
+   "no_price": 3,
+   "rejected": 3,
+   "wrong_currency": 3
+  },
+  "pay": {
+   "ack_only": 3,
+   "full": 3,
+   "line_only": 3,
+   "messages": 3,
+   "no_price": 3,
+   "wrong_currency": 3
+  },
+  "size": 120
+ },
+ "units": {
+  "baseline": {
+   "False/False": 2,
+   "False/None": 2,
+   "False/True": 3,
+   "None/None": 2,
+   "None/True": 12,
+   "True/False": 1,
+   "True/None": 2,
+   "True/True": 6
+  },
+  "size": 30,
+  "trial": {
+   "False/False": 7,
+   "None/None": 14,
+   "True/True": 9
+  }
+ }
+}
