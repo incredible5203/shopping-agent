@@ -1,0 +1,131 @@
+{
+ "names": {
+  "words": "txt",
+  "turn": "tn",
+  "topic": "tp",
+  "brief": "req",
+  "received": "got",
+  "actors": "who",
+  "literal": "lit",
+  "delivery": "ship",
+  "question": "qry",
+  "ordinary": "std",
+  "cancel_expr": "cx",
+  "preference": "prefers",
+  "inscription": "ins",
+  "past": "pr",
+  "node": "nd",
+  "fixed": "fx",
+  "linked": "ln",
+  "command": "cmd",
+  "item": "it",
+  "waive": "wv",
+  "depth": "dp",
+  "eta_reply": "er",
+  "yes_cap": "yc",
+  "order_turn": "ot",
+  "imprint": "ip",
+  "next_text": "nt",
+  "spoken_reply": "sp",
+  "no_charge": "nc",
+  "prior_eta": "pe",
+  "trait_query": "tq",
+  "detail_query": "dq",
+  "taste_rx": "tr",
+  "later_pay": "lp",
+  "past_stop": "ps",
+  "scoped": "sc",
+  "known": "kn",
+  "basket": "bk",
+  "cancel": "cn",
+  "other": "oth",
+  "held": "hd",
+  "auth": "au",
+  "body": "bd",
+  "priced": "pc",
+  "buyer": "by",
+  "bound": "bn",
+  "revise": "rv",
+  "change": "chg",
+  "simple": "sm",
+  "stack": "stk",
+  "both": "bt",
+  "pref": "pf",
+  "current": "cur"
+ },
+ "edits": [
+  [
+   2797,
+   [],
+   [
+    "        if _n(self.items)==1 and not(m:=self.items[0]).musts and m.name and not(brief.get('lookups')or brief.get('wishes')):\n",
+    "            if h:=_f(r'(?:please )?(?:buy|get|order|i need) (?:an? )?'+_e(m.name)+r'(?: with |\\. )([a-z]+)(?:: ([\\w-]+)| ((?:at most|at least|under|over) \\d+(?:\\.\\d+)? ?(?-i:GB|MB|gb|mb)))\\.?',self.request.strip(),_i):\n",
+    "                if not _s(r'\\b(any|optional|none|no|not|price|budget|quantity|qty|total|and|or|if|unless|prefer|without)\\b',h[0],_i):m.musts.append(h[1]+': '+(h[2]or h[3]))\n"
+   ]
+  ],
+  [
+   7956,
+   [
+    "        if not self.reply_failed:\n"
+   ],
+   [
+    "        content=_ga(self,'copy_left',0)and not(self.process or ev)\n",
+    "        if content:\n",
+    "            self.delivery_turn,self.delivery_term=tn,self.pay_term\n",
+    "            if not self.reply_failed and txt.strip()and (raw in(txt,{'reply':txt},{'value':txt},{'reply':txt,'delivered':True})or any(raw=={'reply':txt,k:a}for k in who for a in('buyer','user','customer'))):self.copy_left-=1\n",
+    "        elif not self.reply_failed:\n"
+   ]
+  ],
+  [
+   8089,
+   [
+    "                if prefers or tp and(veto or grant or yes)or yes and not(bt or wv or override):\n"
+   ],
+   [
+    "                if prefers or tp and(veto or grant or yes or msg=='yes, please place the order')or yes and not(bt or wv or override):\n"
+   ]
+  ],
+  [
+   8220,
+   [],
+   [
+    "            if pc and _ga(self,'swap_at',None)==(tn-1,self.cart_at)and _ga(self,'delivery_turn',-1)==tn-1 and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?',msg)):\n",
+    "                self.copy_left=3 if m[1]in('3','three')else 2 if m[1]else 1\n",
+    "                self.pay_term=lim;self.delivery_turn,self.delivery_term=tn,lim\n"
+   ]
+  ],
+  [
+   8223,
+   [],
+   [
+    "                if fm(r'when (will|would) (it|the order|my order) arrive\\? please pay now',msg):self.pay_term=lim\n"
+   ]
+  ],
+  [
+   8278,
+   [
+    "        if (pe:=_ga(self,'delivery_turn',-1)==tn-1)or adj:\n"
+   ],
+   [
+    "        if not content and ((pe:=_ga(self,'delivery_turn',-1)==tn-1)or adj):\n"
+   ]
+  ],
+  [
+   11398,
+   [],
+   [
+    "            if _n(pairs)==1 and _w(pairs[0][0])==_w(prop):\n",
+    "                u=r'(\\d{1,12})(\\.\\d{1,12})? ?(GB|MB|gb|mb)'\n",
+    "                a=_f('((?i:at least|at most|under|over)) '+u,value)\n",
+    "                z=pairs[0][1].strip()\n",
+    "                if a and _f(u+'/s',z):return False\n",
+    "                if a and(b:=_f(u,z)):\n",
+    "                    def v(i,f,k):\n",
+    "                        f=(f or'')[1:]\n",
+    "                        return int(i+f)*10**(12-_n(f)+3*(k[0].lower()=='g'))\n",
+    "                    x,y=v(*a.groups()[1:]),v(*b.groups())\n",
+    "                    return {'at least':y>=x,'at most':y<=x,'under':y<x,'over':y>x}[a[1].lower()]\n"
+   ]
+  ]
+ ]
+}
