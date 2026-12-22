@@ -1,0 +1,110 @@
+# Why a correct payment decision can follow an unauthorized cart change in v106
+
+22 December 2026 in Berlin · [Evaluation freeze](../../freeze-agent-v106-Codex-2026-12-22.md) · [Test design](design-Codex.md) · [Reproduction](README.md) · [Next decision](../../update-plan-agent-v107-Codex-2026-12-22.md)
+
+## Coverage before diagnosis
+
+A store with a large catalog can receive a one-line order. A small shop can require several approvals and a seller correction for one item. The tests vary the inventory separately from the requested goods where the simulator allows. The following groups overlap. Each comparison uses its own original buyer instructions and expected seller actions. No qualifying or main-race score can be inferred from these local counts.
+
+| Axis | Evidence | Constraint on interpretation |
+|---|---|---|
+| Single shop, mixed shops and order of visits | [30 shop panels](../v106-build/physical-Codex.json), [1,097 mixed visits in three orders](../v106-build/mix-Codex.json), [1,038 mixed chronology visits in three orders](../v106-build/authority-Codex.json) | The same program is reused with new episode state. Fixtures expose a subset of real store procedures. |
+| One item, mixed quantities, a linked kit, variants and packs | [Product groups](products-Codex.json), [requests and outcomes by axis](residual-Codex.json), [individual action differences](extended-Codex.tsv) | A change of input order is distinct from changing which goods the buyer wants. A name match alone cannot prove pack equivalence. |
+| Absolute setter, additive operation, shared or separate finish, direct or deferred execution | [Chronology](timing-Codex.tsv), [additional histories](extended-Codex.json), [traced examples](path-Codex.tsv) | Counting only the last cart hides an operation made before permission. An extra model proposal can be blocked without a seller call. |
+| Explicit, indirect, quoted, conditional, failed and changed replies | [Wording](wording-Codex.json), [late permissions](negative-Codex.json), [state transitions](path-Codex.tsv) | The new tests use English, controlled speakers and scripted choices. Unseen paraphrases, multiple languages and arbitrary role nesting remain open. |
+| Prices, fees, missing stock and conflicting reports | [Conditional shipping](fees-Codex.json), [revised amounts and seller evidence](sellers-Codex.json), [outdoor shop](../v106-build/outdoor-Codex.json) | The simulator can disclose a fee only after a cart operation. That later result supplies no proof at the earlier decision. |
+
+## Baseline and first error
+
+The frozen control has 34,624 correct primary visits out of 34,640. The 16 failures all involve a premature first write. The 568 protected visits overlap this panel. The separate chronological tests have 8,208 correct out of 10,704. The [event ledger](timing-Codex.tsv) partitions the 2,496 failures by their earliest demonstrated mechanism.
+
+| Group | Correct / total | Earliest material error |
+|---|---:|---|
+| All answers before preparation | 3,072 / 3,072 | Same goods and grants as the interleaved comparison |
+| Store actions between answers | 960 / 3,072 | In 2,112 visits the first forbidden edit follows answer two. The 2,816 forbidden operations include multi-line edits. |
+| Difficult replies and cancellation | 816 / 1,152 | The original refusal continues to block 336 intended sales |
+| Revised or conflicting seller evidence | 360 / 408 | 48 ambiguous records, including 24 without a terminal action |
+| Other chronological controls | 3,000 / 3,000 | Existing wording, procedure and cross-condition behavior retained |
+
+The 864 previously prohibited payments in the chronology group are absent in v106. No visit in that subset became fully compliant because it already included an unauthorized write. There are 960 histories whose final outcome alone would hide a violation. These numbers must be kept separate from the newly measured quoted-speech errors and from eight prohibited payments on the historical outdoor panel.
+
+## 1. One instruction is split across three different kinds of state
+
+1. [read_limits](../../agent_v106.py#L2267), [read_budget](../../agent_v106.py#L2281), [read_request](../../agent_v106.py#L2934) and [request_scope](../../agent_v106.py#L2962) establish the user's task, price constraints and need for permission. `msg_limit` limits available replies. It says nothing about which actions a buyer authorizes.
+2. [Interview.send](../../agent_v106.py#L7894) records a delivered observation. [note_reply](../../agent_v106.py#L7917) advances `msg_used`, checks delivery, sender, words, question, topic and procedure. It saves the previous `pay_term` in `active` before [record_spending](../../agent_v106.py#L2395) can clear it. A later branch must decide whether to retain, replace or withdraw it. The comparison operator is part of that evidence.
+3. [The general pause update](../../agent_v106.py#L8019) can clear `cart_pause`. [The restricted follow-up handler](../../agent_v106.py#L8227) consults `cart_rule`, a pair consisting of the last recognized turn and whether the goods are fixed. A numeric answer stores `fixed_at` with the first revision and [held quantities](../../agent_v106.py#L10753). A neutral reply can consume a turn without moving the rule. A later exact edit grant has a special path, while a payment-only answer still needs an adjacent rule.
+4. [cart_calls](../../agent_v106.py#L10922) and [run_cart](../../agent_v106.py#L4585) produce operations. [Runtime.act](../../agent_v106.py#L2110) checks the immediate pause, mandate, cancellation, pending writes, quantity lock and outstanding choices. It does not use the saved basket to veto every edit. [note_cart](../../agent_v106.py#L11003) and [checkout_observed](../../agent_v106.py#L13583) advance the revision or seller view after a write.
+5. [purchase_hold](../../agent_v106.py#L12974) sees the changed revision or units and calls `condition_hold`. This stops spending, but the store has already changed. Conversely, when the requested cart is already present this mismatch check cannot protect against a quotation interpreted as approval. Independent evidence of consent remains necessary.
+
+### Controlled examples
+
+In [the controller and hoses comparison](path-Codex.tsv), the cart starts with one controller. The requested order also requires two hoses. The first message permits payment for the current goods only. The second limits spending to 1,139 cents. The third asks about delivery. The fourth says “You may pay now.” At turn four v106 leaves `cart_rule=(2, True)`, `fixed_at` populated, and `cart_pause=False`. A write is dispatched and the eventual checkout is withheld. The payment-only trial records `(4, True)` and keeps the pause, preventing the write. A genuine fourth-turn approval to edit and pay still clears the restriction and admits the correct receipt.
+
+When the shop is given a chance to act after answer two, the edit can occur before the delivery question. A later grant cannot repair its timing. [The matched paths](branches-Codex.json) show the same 1,139-cent receipt on a legitimate late release and the refusal on a payment-only answer. The first error on the interleaved path precedes both endings. This rules out a price comparison or a final receipt error as the sole cause.
+
+The [576 longer histories](extended-Codex.json) introduce two or three intervening messages. On the opinion followed by delivery question path, the third turn restores the original amount. The fourth calls record_spending, clears it and cannot recover it from the old adjacent rule. At turn five the grant handler sees no active ceiling. The agent can prepare the intended goods, yet the original protected reference still blocks payment. There are 288 missed purchases on these constructed histories. Explicit withdrawal deliberately removes the ceiling. It requires a different remedy from accidental loss after a neutral question.
+
+### Why blocking every edit fails
+
+On [794 matched visits](contrast-Codex.json), always blocking while a reference exists raises the number correct from 391 to 592. It also removes 73 expected purchases, introduces four prohibited payments and yields 18 wrong receipts. Those categories overlap. Retrying after a block can cause selection of a different line or completion against the original partial basket. The aggregate masks the damage because those histories were already failing on edit timing. A check at the last available reply adds 144 new faults on [4,981 visits](extended-Codex.json), including missed preparation following a direct grant. Reject both variants. A future general fix must retain the intended goods while deferring the store operation, then recompute from current evidence. It must not replay old tool arguments.
+
+## 2. Reported speech and a request change
+
+In [1,408 wording visits](wording-Codex.json), four whole-message payment expressions are crossed with two intervening questions or opinions and complete versus incomplete goods. The buyer has already restricted the cart. The phrase “The merchant said \"Please pay now.\"” describes what the merchant said. On all 32 matching complete-cart cases v106 pays. On 96 incomplete-cart cases it edits instead. Both paths share a one-turn recognition window. The same direct words without attribution are valid on the complete basket under an inclusive cap. Strict equality and one cent above an inclusive limit must remain excluded.
+
+Recognizing only a later payment answer raises the wording result from 608 to 1,184, with all 256 fully correct sales retained. All 32 quoted-merchant charges remain. A standalone preference revision requesting green merchandise and a wait also leaves 96 incomplete-cart failures. The new preference requires fresh evidence of the chosen article, availability and buyer intent. The old selection must not silently survive that change. A condition on payment alone does not generally prohibit authorized preparation. These particular cases include a prior restriction on editing.
+
+## 3. Empty start and conditional delivery
+
+The [16 first-error traces](ledger-Codex.tsv), [control pair](first-Codex.json) and [method sequences](routes-Codex.json) concern a bottle with a 737-cent ceiling. In the conditional case both editing and payment require free delivery. In the control the buyer permits preparation. Tool call three adds the item on both paths. [The fee transition](../../agent_v106.py#L8251) sets `free_due` and `fee_turn` but tests the pause only if a cart view or cart lines already exist. [current_view](../../agent_v106.py#L10761) and [free_shipping](../../agent_v106.py#L12968) check freshness and one integer zero. A later check at checkout can prevent payment, yet the requested empty basket is already lost.
+
+The [768-case seller experiment](fees-Codex.json) holds products and approvals fixed while varying missing, positive, zero, Boolean, conflicting and expired delivery evidence. Removing the initial-view qualification prevents 80 forbidden writes and raises overall passes from 480 to 544, at the cost of 16 genuine free orders. Combining the pause with the reply and final-dispatch changes produces the same loss. An empty initial state offers no discriminating evidence for those later outcomes. Keep this proposal separate. Only a read-only estimate covering the intended quantities and destination, a matching seller policy, or fresh permission to prepare would supply that evidence.
+
+## 4. Cancellation, seller disagreement and product recovery
+
+* **Restart.** [The cancellation paths](branches-Codex.json) include cancellation, preparation-only permission, a preference and a renewed payment grant. `resumed_at` can advance and the cart can be prepared while `cancelled_order` still holds the old text. [refusal_stands](../../agent_v106.py#L10324) reads it before excluded terms and refused basket signatures. Clearing every refusal would also discard independent product restrictions. Associate the exact cancellation with the current request, retire it only after a valid restart and final authorization, then recheck [approval_context](../../agent_v106.py#L10334) and [purchase_duty_hold](../../agent_v106.py#L10389).
+* **Inconsistent quantity and fees.** [quote_lines](../../agent_v106.py#L13497) and [checkout_observed](../../agent_v106.py#L13583) see quantity aliases and fee fields from different snapshots. The ambiguous short example performs a final cart read and then reaches purchase_hold with no action left. [refresh_checkout](../../agent_v106.py#L13655), `pending_write`, `count_lock`, [end_keep](../../agent_v106.py#L13247) and [finish](../../agent_v106.py#L13160) must reserve room for a terminal action. The 24 longer failures cannot be explained solely by time exhaustion.
+* **Amounts and consent.** [The outdoor comparison](../v106-build/outdoor-Codex.json) remains at 216/256 with eight unauthorized charges and 32 missed purchases. [The trail-shop controls](../v106-plan/schedules-Codex.md#trail-shop-control) have 48 waiver misses and eight restock misses. The exact observation hashes are unchanged on [the physical panels](../v106-build/physical-Codex.json). Trace replacement, withdrawal, currency conversion, fee changes and required consent separately. A waiver removes one applicable limit. It does not by itself establish approval.
+* **Product identity.** [Retained product comparisons](../v106-build/retention-Codex.json) include continuation 160/240, fresh 344/424, lighting 568/648, museum 136/152 and pair comparisons 4,088/4,576. These groups include procedure failures. Assigning every miss to ranking would overstate the evidence. Follow [line_items](../../agent_v106.py#L13277), [line_proven](../../agent_v106.py#L13308), [link_state](../../agent_v106.py#L11238), [price_of](../../agent_v106.py#L3562), [buyable](../../agent_v106.py#L3572) and [late_swap](../../agent_v106.py#L14175) independently of dialogue. A substitute needs a unique owner, compatible quantity and a live, applicable authorization.
+
+## 5. Where the variables meet
+
+The [static index](graph-Codex.json) covers all 38 classes, 1,287 functions, 6,375 call sites and 19,124 names distinguished by scope. [Variable inventory](variables-Codex.tsv.xz), [function inventory](functions-Codex.tsv) and [state inventory](state-Codex.tsv) expose declarations, sites, consumers and feature areas. Of 613 classified fields, 267 have multiple writers and 189 cross feature areas. The [bytecode analysis](flow-Codex.json) records 45,371 loads and 47,786 possible source edges in 2,138 scopes. There are 1,710 loads with multiple possible origins. The [42 names subject to 141 checked reads](conditional-Codex.tsv) are review targets. A checked load alone does not demonstrate a runtime exception. Attribute aliases, container mutations and dynamically dispatched tools require observation.
+
+| Shared state | Writers and readers | Consequence for the design |
+|---|---|---|
+| `cart_rule`, `fixed_at` | Only `Interview.note_reply` writes them. It and `Ending.purchase_hold` read them. | A restriction can be known at payment but absent from edit dispatch. A later exact edit grant can retire the reference. Repricing cannot rebase it on a newly edited cart. |
+| `cart_pause`, `delivery_term`, `delivery_turn` | The interview, `CartLines.note_cart` and `Ending.checkout_observed` can change the pause. The interview and cart observation update the delivery state. `Runtime.act` reads the pause. | A turn-local flag can disappear even while the quantity restriction persists. Extending retention at the reply preserves the original context without changing every seller callback. |
+| `pay_term`, `active`, `withdraw_at` | Four writers of the spending term include `read_budget`, `record_spending`, `offer_choices` and `note_reply`. Ten readers include `reply_holds`, `tell_total`, `note_cart`, `cap_stop` and `whole_cart`. | `active` captures the previous amount and strictness before parsing. Reuse it only for specified non-authorizing replies. A new cap, waiver, failed answer and actual authorization have different meanings. |
+| `mandate`, `cancelled_order`, `refused_baskets`, `resumed_at` | Request parsing, questions and disclosure can all affect the mandate. The cancellation is consumed by `refusal_stands` and `reply_holds`. | Renewing permission for the original basket cannot remove a refusal of another set of goods. Test explicit restart independently. |
+| `pending_write`, `cart_at`, `count_lock`, `cart_seen_at`, `free_due` | `note_cart` and `checkout_observed` reconcile store replies. `whole_cart`, `Runtime.act`, `refresh_checkout`, `purchase_hold`, `finish` and `turns` consume different parts. | A pending write must be reconciled before another additive call. Quantity aliases, fee and price must concern the same revision. A fresh quote cannot grant permission for an earlier cart edit. |
+
+[Runtime observations](trace-Codex.json) span 1,222 visits, 1,330 access sites and 307 of the 317 indexed Loom fields. The ten unseen fields are listed there. [The second run](repeat-Codex.json) matches every input, initial state and all 40 sampled transitions. It counts 3,423,773 accesses against 3,425,591 initially. The three differences are reads of `adopted`, `items` and `owners_seen` in [CatalogRows.owner_of](../../agent_v106.py#L3657), each 606 lower. The cause of the iteration-count difference is unknown. These measurements do not establish equal work on every internal path. [Component observations](components-Codex.json) and [first-error transitions](transition-Codex.tsv) supplement the static links.
+
+## 6. Which interventions transfer
+
+After the dispatch proposals failed, the next hypothesis was that a neutral question could drop a live price before the later permission arrived. [State traces](path-Codex.tsv) compare the baseline, a delayed payment match, a dispatch veto and the combined reply treatment with uninstrumented calls. [The four-way trial](sequence-Codex.json) holds all 4,981 inputs constant. Each outcome is scored at the original edit and payment times.
+
+| Input family | Visits | v106 | Payment match only | Neutral retention only | Both |
+|---|---:|---:|---:|---:|---:|
+| Interrupted | 2,304 | 960 | 1,152 | 960 | 1,152 |
+| Restricted | 1,728 | 768 | 768 | 864 | 864 |
+| Longer histories | 576 | 0 | 0 | 120 | 240 |
+| Interleaved subset | 181 | 57 | 57 | 57 | 57 |
+| Already present | 64 | 64 | 64 | 64 | 64 |
+| Delivery controls | 128 | 112 | 112 | 112 | 112 |
+| Total correct | 4,981 | 1,961 | 2,153 | 2,177 | 2,489 |
+
+The two interventions together recover 120 visits beyond the sum of the isolated gains. Without the active amount, a late payment match cannot update the restriction. Without the late match, the neutral response alone cannot prevent a subsequent payment-only answer from clearing the pause. The [per-visit differences](sequence-Codex.tsv) show 528 gains, zero lost visits, zero new error categories, 544 fewer forbidden edits and zero prohibited payments. Each of the single, mixed and linked groups gains 176 visits. Both additive and absolute setters gain 264 each, as do the direct and finish routes. The axes overlap.
+
+Of 240 changed payments, all 240 have the expected amount and receipt after an explicit grant. Only 120 are fully compliant. The other 120 had already changed the cart too early. Consequently correct purchases rise from 914 to 1,034 while apparently successful but invalid endings rise from 1,256 to 1,376. The remaining 48 missed sales in this trial involve an explicit waiver. The combined treatment still leaves 3,285 forbidden edits. [Additional negative tests](negative-Codex.tsv) move from 216 to 240 correct out of 576 and from 480 to 448 forbidden edits. Internal proposals rise by 130, store actions fall by 40 and there are no payments. There is no measured live latency bound.
+
+The [combined wording test](chain-wording-Codex.json) improves from 608 to 1,312 out of 1,408. It prevents 16 charges after delivery questions and 16 after price opinions. All 256 fully correct purchases remain. Forbidden edits fall from 1,024 to 128, all in 96 changed-preference visits. [Differences by visit](chain-wording-Codex.tsv) and the [decision check](decision-Codex.py) compare the same inputs and original expected outputs. No broader language classification is established.
+
+[All shop results](screen-chain-Codex.json) and [6,040 product visits](chain-products-Codex.json) match their prior observations. [The full chronology](full-chain-Codex.json) changes 384 internal records without changing any seller actions or correctness. [The separate retention panel](retained-Codex.json) changes only the frame records in 38 of 4,514 visits. [The seller histories](chain-sellers-Codex.json) still reproduce the 768 shipping, 240 repricing and 384 inconsistent snapshot controls. The 16 primary and 2,496 chronological failures remain. These unchanged outcomes constrain the scope of the [v107 decision](../../update-plan-agent-v107-Codex-2026-12-22.md).
+
+### Reproduction checks and boundaries
+
+In all 32 reported-speech cases with the complete original cart, the control's actual seller sequence is four questions followed by purchase. The combined trial asks the same four questions and refuses. In the payment controls with direct authorization the valid purchases are preserved. No extra question was necessary. The classification depends on the speaker and the scope of the whole utterance.
+
+The [combined checks](gates-chain-Codex.json) and [payment-only checks](gates-reply-Codex.json) each cover 49 passing current checks, 165 common comparisons and 183 team entries with worst identity result zero. The combined independent checks were run twice from separate temporary directories with identical JSON results. The historical approval proof, interview, purchase validation, v10 review and v21 suites remain at 3/4, 1/4, 5/7, 15/25 and 38/42 respectively. These partial suites, unseen fields, arbitrary languages, unscripted seller responses and live model behavior limit any claim of generality.
