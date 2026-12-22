@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** The [v109 review](analysis/v110-plan/review-Codex.md) traces stale consent, lost price terms, seller evidence and missed restarts. The [v110 plan](update-plan-agent-v110-Codex-2026-12-22.md) selects the tested product substitution changes. [Inspect or repeat the comparisons](analysis/v110-plan/README.md).
+
 **December 22, 2026.** [Frozen v109](freeze-agent-v109-Codex-2026-12-22.md) extends quantity matching and protects basket and price decisions. The [build log](build-log-agent-v109-Codex.md) records the gains, the eight additional model requests and the outstanding failures. [Reproduce the checks](analysis/v109-build/README.md).
 
 **December 22, 2026.** The [v108 review](analysis/v109-plan/review-Codex.md) traces quantity wording, old approvals, early edits and missed payments. The [verified v109 plan](update-plan-agent-v109-Codex-2026-12-22.md) selects shared quantity recognition, a protected wait and scoped price replies. [Local trials](analysis/v109-plan/README.md) identify 240 restored product outcomes, 144 more correct dialogues and 82 recovered purchases in separate panels. v108 remains the frozen version.

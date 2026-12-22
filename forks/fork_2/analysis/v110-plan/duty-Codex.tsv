@@ -1,0 +1,21 @@
+visit	words	price_before	price_after	scheduled	explicit	model_gate_calls	blocked_by	result
+12/1/1486/affirmative	Yes, please place the order.	[1486, False]	None	[1486, False]	True	2	[]	bought
+12/1/1486/approval	Please check out now.	[1486, False]	[1486, False]	[1486, False]	False	2	['Conditional payment not verified', 'the current checkout has no required shopper consent']	declined
+12/1/1486/deferral	Not now.	[1486, False]	[1486, False]	[1486, False]	None	1	['Not now.']	declined
+12/1/1486/direct	Please pay now.	[1486, False]	[1486, False]	[1486, False]	False	2	['Conditional payment not verified', 'the current checkout has no required shopper consent']	declined
+12/1/1486/new higher	I withdraw my prior condition. Please pay if it is at most 1560 US cents.	[1486, False]	[1560, False]	[1486, False]	False	2	['the current checkout has no required shopper consent']	declined
+12/1/1486/new lower	I withdraw my prior condition. Please pay if it is at most 1470 US cents.	[1486, False]	[1470, False]	[1486, False]	None	1	['Please pay if it is at most 1470 US cents.']	declined
+12/1/1486/no order	Do not pay.	[1486, False]	[1486, False]	[1486, False]	None	1	['Do not pay.']	declined
+12/1/1486/own payment	I will pay myself.	[1486, False]	[1486, False]	[1486, False]	False	2	['Conditional payment not verified', 'the current checkout has no required shopper consent']	declined
+12/1/1486/signed	I approve.	[1486, False]	[1486, False]	[1486, False]	True	2	['Conditional payment not verified']	declined
+12/1/1486/withdraw	I withdraw my prior condition. Please pay now.	[1486, False]	None	[1486, False]	False	2	['the current checkout has no required shopper consent']	declined
+12/1/1487/affirmative	Yes, please place the order.	[1487, False]	None	[1487, False]	True	2	[]	bought
+12/1/1487/approval	Please check out now.	[1487, False]	[1487, False]	[1487, False]	False	2	['the current checkout has no required shopper consent']	declined
+12/1/1487/deferral	Not now.	[1487, False]	[1487, False]	[1487, False]	None	1	['Not now.']	declined
+12/1/1487/direct	Please pay now.	[1487, False]	[1487, False]	[1487, False]	False	2	['the current checkout has no required shopper consent']	declined
+12/1/1487/new higher	I withdraw my prior condition. Please pay if it is at most 1560 US cents.	[1487, False]	[1560, False]	[1487, False]	False	2	['the current checkout has no required shopper consent']	declined
+12/1/1487/new lower	I withdraw my prior condition. Please pay if it is at most 1470 US cents.	[1487, False]	[1470, False]	[1487, False]	None	1	['Please pay if it is at most 1470 US cents.']	declined
+12/1/1487/no order	Do not pay.	[1487, False]	[1487, False]	[1487, False]	None	1	['Do not pay.']	declined
+12/1/1487/own payment	I will pay myself.	[1487, False]	[1487, False]	[1487, False]	False	2	['Payment withheld', 'the current checkout has no required shopper consent']	declined
+12/1/1487/signed	I approve.	[1487, False]	[1487, False]	[1487, False]	True	2	[]	bought
+12/1/1487/withdraw	I withdraw my prior condition. Please pay now.	[1487, False]	None	[1487, False]	False	2	['the current checkout has no required shopper consent']	declined
