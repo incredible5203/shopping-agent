@@ -1957,13 +1957,13 @@ class Runtime:
     sr,esc=re.search,re.escape
     self.block_reason=''
     r=self.roles
-    buy,end,ask,edit=(r.get(k) for k in('buy','refuse','ask','cart'))
-    reads={r.get(k) for k in('search','open','offer','compare','cart_view')}-{None,buy,end,ask,edit}
+    buy,end,ask,ed=(r.get(k) for k in('buy','refuse','ask','cart'))
+    reads={r.get(k) for k in('search','open','offer','compare','cart_view')}-{None,buy,end,ask,ed}
     if name not in reads:
       self.env.drop(len(self.env.kept))
     if any(c['name'] not in reads for c in self.env.ahead):
       self.env.ahead=[]
-    if name==edit and not self.gate_stage and self.gate_due('choose'):
+    if name==ed and not self.gate_stage and self.gate_due('choose'):
       if not self.gate('choose')[0]:
         return self.blocked('choice pending')
     if self.finished or self.broke or self.left()<1 or getattr(self,'hold_exit',False):
@@ -2006,9 +2006,9 @@ class Runtime:
         return self.blocked('required step pending')
       if len(steps)==getattr(self,'delivery_stop',None) or len(steps)==getattr(self,'terminal_at',None) or decline and len(steps)==getattr(self,'decline_at',None):
         return self.blocked('payment pending')
-    if name in(edit,buy) and getattr(self,'waiting_field',False) and(name==edit or self.is_buy(name,args)):
+    if name in(ed,buy) and getattr(self,'waiting_field',False) and(name==ed or self.is_buy(name,args)):
       return self.blocked('required preference not established')
-    if name==edit and(self.cancelled or not self.choice_ready()):
+    if name==ed and(self.cancelled or not self.choice_ready()):
       return self.blocked('choice incomplete or cancelled')
     if name==ask:
       text=max(_strings(args),key=len,default='')
@@ -2019,22 +2019,22 @@ class Runtime:
     if name==buy and order and (self.step==getattr(self,'paid_now',-1) or (paid:=getattr(self,'paid_at',None)) and paid<=self.step<=getattr(self,'paid_echo',paid)):
       self.hold_exit=True
       return self.blocked('payment recorded')
-    at,paused,count=self.clock(),self.env.paused,self.env.count
+    at,paused,ct=self.clock(),self.env.paused,self.env.count
     self.env.safe_read=name in reads
     self.stale_order=None
     if getattr(self,'_once',False):self._once,self.consent=False,''
     try:
-      edit_step=self.step+1 if name==edit else None
+      edit_step=self.step+1 if name==ed else None
       d=self.env.call(name,args)
-      if (name==edit and count==self.step-1==len(steps)in (getattr(self,'paid_at',-1),getattr(self,'paid_echo',-1)) and d
+      if (name==ed and ct==self.step-1==len(steps)in (getattr(self,'paid_at',-1),getattr(self,'paid_echo',-1)) and d
       and (self.direct_result(d) or self.wire_reply(d)) and self.env.count==d['step']==self.step
       and (o:=_no_retry(d['observation']))==_no_retry(self.cart_view)==dict(ok=True,cart=[args],currency=self.money,total=self.payable)
       and o['ok'] is True and args.get('qty')==1 and type(args['qty']) is type(o['cart'][0]['qty']) is int
       and type(o['total']) is type(self.cart_view['total']) in(int,float)):self.paid_echo=self.step
       if (d and len(self.tools)==4 and self.wire_reply(d)
-      and d['step']==self.step==len(steps)+1==self.env.count and count==len(steps)
+      and d['step']==self.step==len(steps)+1==self.env.count and ct==len(steps)
       and 1<=self.step<=min(3,self.max_steps) and getattr(self,'delivered_at',0)==self.step-1
-      and name==(edit,ask,buy)[self.step-1]):
+      and name==(ed,ask,buy)[self.step-1]):
         self.delivered_at=self.step
         if (self.step==3 and order and ((prior:=getattr(self,'delivered_order',False)) or getattr(self,'sale_ok',False)) and self.consent
         and self.consent==self.order_key()):
@@ -2050,22 +2050,22 @@ class Runtime:
           elif (self.cart_view.get('currency')==self.money==self.rows[next(iter(self.cart_lines))].get('currency')
           and type(self.cart_view['cart'][0]['qty']) is int):
             self.payment_warning(d['observation'],financial=False,delivery=True)
-      if (len(steps)==getattr(self,'warning_at',None) and name in(edit,buy)
+      if (len(steps)==getattr(self,'warning_at',None) and name in(ed,buy)
       and d and self.wire_reply(d)
-      and d['step']==self.step==len(steps)+1==self.env.count and count==len(steps)
+      and d['step']==self.step==len(steps)+1==self.env.count and ct==len(steps)
       and self.consent and self.consent==self.order_key()==self.warning_key and not self.stopped()):
         o=d['observation']
-        if (name==edit and type(args.get('qty')) is int and args==dict(sku=next(iter(self.cart_lines)),qty=1)
+        if (name==ed and type(args.get('qty')) is int and args==dict(sku=next(iter(self.cart_lines)),qty=1)
         and o==self.cart_view and o['ok'] is True and o['cart']==[args] and type(o['cart'][0]['qty']) is int
         and type(o['total']) in(int,float) and o['total']==self.payable==self.cart_total() and o['currency']==self.money):
           self.warning_at+=1
         if name==buy and order and o==self.delivered_warning and o['pending'] is True:
           self.decline_at=self.step
       if getattr(self,'pending_lines',None) is not None:
-        if (name==edit and d and self.cart_lines==self.pending_lines
+        if (name==ed and d and self.cart_lines==self.pending_lines
         and(self.direct_result(d) or(set(d)==WIRE and type(d['replayed']) is bool
         and d['finished'] is False and type(d['step']) is int
-        and d['step']==edit_step==self.step==self.env.count==len(steps)+1==count+1
+        and d['step']==edit_step==self.step==self.env.count==len(steps)+1==ct+1
         and(getattr(self,'checkout_step',None)==3 or getattr(self,'pending_key',None)==self.consent)
         and self.consent and self.consent==self.order_key()) or len(steps)==getattr(self,'terminal_at',None)
         and isinstance(d.get('terms'),str) and d['terms'] in getattr(self,'early_terms',())
@@ -2075,7 +2075,7 @@ class Runtime:
         and pending_item.get('currency')==self.money==self.cart_view.get('currency')
         and type(pending_item.get('price')) in(int,float) and pending_item['price']==self.cart_view.get('total')
         and(d.get('step')==len(steps)+1
-        or self.env.count==count+1 and d.get('step')==edit_step and 1<=edit_step<=self.max_steps)
+        or self.env.count==ct+1 and d.get('step')==edit_step and 1<=edit_step<=self.max_steps)
         and self.direct_result({k:v for k,v in d.items() if k!='terms'}))
         and args==dict(sku=next(iter(self.pending_lines)),qty=1) and type(args['qty']) is int
         and d['observation']==self.cart_view and d['observation']['ok'] is True
@@ -2083,9 +2083,9 @@ class Runtime:
           self.stale_order=self.pending_lines
           if len(steps)==getattr(self,'terminal_at',None):self.terminal_at+=1
         else:self.pending_lines=self.pending_key=None
-      if (name==edit and d and(getattr(self,'paid_delivery',None)==(count,self.consent) or getattr(self,'delivery_stop',None)==count)
+      if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or getattr(self,'delivery_stop',None)==ct)
       and self.wire_reply(d)
-      and d['step']==edit_step==self.step==len(steps)+1==self.env.count==count+1<=self.max_steps
+      and d['step']==edit_step==self.step==len(steps)+1==self.env.count==ct+1<=self.max_steps
       and self.msg_used==self.msg_limit==1 and self.consent==self.order_key() and not self.stopped()
       and len(self.cart_lines)==1
       and args==dict(sku=next(iter(self.cart_lines)),qty=1) and type(args['qty']) is int
@@ -2094,14 +2094,14 @@ class Runtime:
       and(o:=d['observation'])==self.cart_view==dict(ok=True,cart=[args],currency=self.money,total=self.payable)
       and o['ok'] is self.cart_view['ok'] is True and type(o['cart'][0]['qty']) is type(self.cart_view['cart'][0]['qty']) is int
       and type(o['total']) is type(self.cart_view['total']) in(int,float)):
-        if getattr(self,'delivery_stop',None)==count:self.delivery_stop=self.step
+        if getattr(self,'delivery_stop',None)==ct:self.delivery_stop=self.step
         else:
           self.paid_delivery=self.step,self.consent
           self.stale_order=self.cart_lines.copy()
       if (d and self.wire_reply(d)
-      and d['step']==self.step==len(steps)+1==self.env.count==count+1
+      and d['step']==self.step==len(steps)+1==self.env.count==ct+1
       and 1<=self.step<=min(3,self.max_steps) and getattr(self,'checkout_step',0)==self.step-1
-      and name==(edit,ask,buy)[self.step-1]):
+      and name==(ed,ask,buy)[self.step-1]):
         self.checkout_step=self.step
       sale=name==buy and order and d
       due=getattr(self,'retry_at',None) if sale else None
@@ -2109,8 +2109,8 @@ class Runtime:
       and(self.step==self.retry_at and self.direct_result(d)
       or len(steps)+1==self.retry_at and d.get('finished') is False and set(d) in({'step','observation','finished'},{'observation','finished'})))
       or(self.step==getattr(self,'checkout_step',None)==3
-      or self.step==self.env.count==len(steps)+1==count+1==3
-      and [r[3] for r in steps]==[edit,ask] and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))
+      or self.step==self.env.count==len(steps)+1==ct+1==3
+      and [r[3] for r in steps]==[ed,ask] and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))
       and set(d)==WIRE and d['finished'] is False
       and(type(d['step']) is int and d['step']==self.step and d['replayed'] is False
       or type(d['step']) is int and d['step']==self.step and getattr(self,'checkout_step',0)==2
@@ -2132,16 +2132,16 @@ class Runtime:
         or sr(r'\b(?:pending|processing|progress|review|awaiting|waiting|retry|resubmit|pay again|charge again|try again|submit a second payment)\b',_dump(d['observation']),re.I)):
           self.pending_lines=self.stale_order
           self.pending_key=(self.consent if self.step==3 and(getattr(self,'checkout_step',0)==2 or d.get('replayed') is False and type(d.get('step')) is int and d['step']==3)
-          and self.step==self.env.count==len(steps)+1==count+1
-          and [r[3] for r in steps]==[edit,ask] and self.consent==self.order_key() else None)
-      if (self.step in(1,2) and name==(edit,ask)[self.step-1] and d and self.direct_result(d)
-      and d['step']==self.step==self.env.count==len(steps)+1==count+1==getattr(self,'plain_prefix',0)+1
+          and self.step==self.env.count==len(steps)+1==ct+1
+          and [r[3] for r in steps]==[ed,ask] and self.consent==self.order_key() else None)
+      if (self.step in(1,2) and name==(ed,ask)[self.step-1] and d and self.direct_result(d)
+      and d['step']==self.step==self.env.count==len(steps)+1==ct+1==getattr(self,'plain_prefix',0)+1
       and isinstance((result:=d['observation']),dict) and set(result)==({'ok','cart','currency','total'} if self.step==1 else {'reply'})
       and(self.step==2 or result.get('ok') is True and result['cart']==[args])):
         self.plain_prefix=self.step
       if (sale and set(d)==WIRE
       and type(d['replayed']) is bool and d['finished'] is False and type(d['step']) is int
-      and self.step==d['step']==self.env.count==len(steps)+1==count+1==3 and(
+      and self.step==d['step']==self.env.count==len(steps)+1==ct+1==3 and(
       getattr(self,'checkout_step',0)==(2 if d['replayed'] else 3)
       or not d['replayed'] and getattr(self,'plain_prefix',0)==2 and self.current_warning()
       and self.prior_reply() and buy!=end and end in('decline','refuse','skip_sale','leave_shop','leave_store','exit_store','exit_shop')
@@ -2150,11 +2150,11 @@ class Runtime:
       and(d['replayed'] and self.permanent_stock_loss(d['observation']) or self.required_payment_exit(d['observation'],not d['replayed'] and getattr(self,'plain_prefix',0)==2))):
         self.stale_order=self.pending_lines=self.cart_lines.copy()
         self.pending_key=self.consent
-      if len(self.tools)==4 and name in(edit,ask) and len(steps)<2:
-        fields={'ok','cart','currency','total'} if name==edit else {'reply'}
+      if len(self.tools)==4 and name in(ed,ask) and len(steps)<2:
+        fields={'ok','cart','currency','total'} if name==ed else {'reply'}
         o=(d or{}).get('observation')
         if (not d or d.get('finished') is not False or set(d)-{'step','observation','finished','terms'} or not isinstance(o,dict)
-        or set(o)-fields-{'terms'} or(name==edit and o.get('cart')!=[args])):
+        or set(o)-fields-{'terms'} or(name==ed and o.get('cart')!=[args])):
           self.unknown_terms=True
         else:
           if type(d.get('step')) is not int or d['step']!=len(steps)+1:
@@ -2163,14 +2163,14 @@ class Runtime:
             if 'terms' in record:self.early_terms=getattr(self,'early_terms',())+(record['terms'],)
       if (sale and self.consent and buy!=end
       and self.msg_used==self.msg_limit==1 and len(self.tools)==4 and not getattr(self,'unknown_terms',False)
-      and [r[3] for r in steps]==[edit,ask] and self.consent==self.order_key()
+      and [r[3] for r in steps]==[ed,ask] and self.consent==self.order_key()
       and self.declared_risk(d,end)):
         if not self.prior_reply():self.reversal_notice=d['observation'].copy()
         elif getattr(self,'early_clock',False) or type(d.get('step')) is not int or d['step']!=3:
           self.terminal_at=len(steps)+1
         else:self.hold_exit=True
       if (sale and self.wire_reply(d)
-      and self.step==d['step']==due==self.env.count==len(steps)+1==count+1
+      and self.step==d['step']==due==self.env.count==len(steps)+1==ct+1
       and getattr(self,'plain_prefix',0)==2 and self.current_warning()
       and isinstance((o:=d['observation']),dict)):
         if self.payment_recorded(o):self.paid_at=self.step
@@ -2192,17 +2192,17 @@ class Runtime:
           or self.required_payment_exit(d['observation'])):self.stale_order=self.pending_lines=self.cart_lines.copy()
       elif (sale and getattr(self,'early_clock',False)
       and self.consent and self.consent==self.order_key() and self.msg_used==self.msg_limit==1
-      and [r[3] for r in steps]==[edit,ask] and self.simple_tools()
+      and [r[3] for r in steps]==[ed,ask] and self.simple_tools()
       and d.get('finished') is False and set(d)-{'step'}=={'observation','finished'}
       and self.current_warning()):
         self.payment_warning(d['observation'],financial=False,early=True)
       elif (sale and self.step==len(steps)+1==getattr(self,'receipt_at',None)
       and self.consent==self.order_key() and not getattr(self,'unknown_terms',False) and not getattr(self,'early_terms',())
       and(self.direct_result(d) and d['step']==self.step or set(d)=={'observation','finished'} and d['finished'] is False)):
-        observation=d['observation']
-        if self.payment_recorded(observation):self.stale_order=self.pending_lines=self.cart_lines.copy()
-        elif isinstance(observation,dict) and 'detail' in observation:self.payment_warning(observation)
-      if (name==edit and d and len(steps)==getattr(self,'reversal_at',None)
+        ob=d['observation']
+        if self.payment_recorded(ob):self.stale_order=self.pending_lines=self.cart_lines.copy()
+        elif isinstance(ob,dict) and 'detail' in ob:self.payment_warning(ob)
+      if (name==ed and d and len(steps)==getattr(self,'reversal_at',None)
       and self.direct_result(d) and d['step']==len(steps)+1
       and self.consent and self.consent==self.order_key()==self.reversal_key and not self.stopped()
       and self.current_warning() and self.simple_tools() and type(args.get('qty')) is int
@@ -2218,12 +2218,12 @@ class Runtime:
       and d['step']==len(steps)+1 and getattr(self,'reversal_notice',None) is not None
       and d['observation']==self.reversal_notice and d['observation'].get('pending') is True):
         self.decline_at=len(steps)+1
-      if count<2 and d and d.get('replayed',False) is not False:self.uncounted_prefix=True
-      if (name in(buy,edit) and d and d.get('finished') is False
-      and self.step<len(steps)+1==self.env.count and count==len(steps)
-      and(name==buy and order and [r[3] for r in steps]==[edit,ask] and len(self.tools)==4
+      if ct<2 and d and d.get('replayed',False) is not False:self.uncounted_prefix=True
+      if (name in(buy,ed) and d and d.get('finished') is False
+      and self.step<len(steps)+1==self.env.count and ct==len(steps)
+      and(name==buy and order and [r[3] for r in steps]==[ed,ask] and len(self.tools)==4
       and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))
-      or name==edit and getattr(self,'delayed_order_step',None)==count)):
+      or name==ed and getattr(self,'delayed_order_step',None)==ct)):
         if name==buy and self.env.count==self.max_steps:self.order_budget_spent=True
         elif (d.get('replayed',False) is False and 'observation' in d
         and not getattr(self,'uncounted_prefix',False)):
@@ -2242,10 +2242,10 @@ class Runtime:
           action=r'\b(exit|clos|leav|terminat|finish|refus(?:e\b|ing|al)|declin(?:e\b|ing)|end(?:s|ing)?\b|skip|command|action|tool|call|finaliz|quit|acknowledg|abort|abandon|log out)'
           effect=r'\b(undo|revok|revoc|revers|refund|cancel|void|forfeit|debit|deduct|withdraw|los[es]|chargeback|surcharge|penalt|charg|pay|fee|cost|transfer|releas|confiscat|bill|retain|settle|money|deposit|funds|payout)'
           forbidden=r"\b(forbidden|prohibited|unauthori[sz]ed|must not|do not|don.t|never|not (?:allowed|permitted|authori[sz]ed)|no (?:more|further|other|additional))\b"
-          observation=d.get('observation')
-          if isinstance(observation,dict) and observation.get('ok',False) is False:
-            terms=set(observation)-{'ok'}
-            if len(terms)==1 and terms<={'notice','message','status','error'} and isinstance(note:=observation[next(iter(terms))],str):
+          ob=d.get('observation')
+          if isinstance(ob,dict) and ob.get('ok',False) is False:
+            terms=set(ob)-{'ok'}
+            if len(terms)==1 and terms<={'notice','message','status','error'} and isinstance(note:=ob[next(iter(terms))],str):
               subject=r'(?:(?:the |your )?(?:checkout|payment|transaction|order|charge|transfer|purchase|settlement))'
               status=subject+r' (?:is |was |remains )?(?:unresolved|declined|refused|failed|rejected|pending|processing|in progress|under review|in review|unconfirmed|unsuccessful)'
               pending=r'(?:(?:the )?bank is reviewing '+subject+r'|waiting (?:on|for) '+subject+r')'
@@ -2267,7 +2267,7 @@ class Runtime:
       if name not in reads:
         self.env.broke=True
       raise
-    steps.append([self.env.step,round(at,1),self.where(),name,round(self.clock()-at,2),round(self.env.paused-paused,2),self.env.count-count])
+    steps.append([self.env.step,round(at,1),self.where(),name,round(self.clock()-at,2),round(self.env.paused-paused,2),self.env.count-ct])
     if callable(getattr(self,'verify_receipt',None)):
       self.verify_receipt=self.verify_receipt()
     if getattr(self,'rescue_log',None) is not None:
@@ -2280,10 +2280,10 @@ class Runtime:
         self.msg_used+=1
       if d is not None:
         if hasattr(self,'confirming_key') and not (
-        (self.direct_result(d) or self.wire_reply(d)) and d['step']==self.step==len(steps) and self.env.count==count+1
+        (self.direct_result(d) or self.wire_reply(d)) and d['step']==self.step==len(steps) and self.env.count==ct+1
         and(self.step==self.env.count or d.get('replayed') is False and not self.env.unused and not self.env.kept
         and self.confirming_key==self.order_key() and self.msg_used==2 and len(self.cart_lines)==len(self.items)==1
-        and len(steps)>=5 and [r[3] for r in steps[-3:]]==[ask,edit,ask]
+        and len(steps)>=5 and [r[3] for r in steps[-3:]]==[ask,ed,ask]
         and all(r[3]==self.roles.get('open') for r in steps[:-3])
         and len(self.field_terms())==1 and(need:=next(iter(self.named_terms.items())))[1][1]
         and self.named_rows.get((unit:=next(iter(self.cart_lines))))==(need[0],need[1][1])
@@ -2305,7 +2305,7 @@ class Runtime:
           and 0<getattr(self.env,'rejected_read',0)<self.step)) else None
           deferred=(not hasattr(self,'waiting_field') and self.msg_used==self.msg_limit==1 and not self.process and not self.cart_lines
           and len(self.items)==len(self.rows)==len(self.named_rows)==len(self.named_terms)==1
-          and not set(self.schemas)-{ask,edit,buy,end} and(term:=next(iter(self.named_terms.values())))[1:]==(None,True)
+          and not set(self.schemas)-{ask,ed,buy,end} and(term:=next(iter(self.named_terms.values())))[1:]==(None,True)
           and(cat:=next(iter(self.named_terms)))==next(iter(self.named_rows.values()))[0]
           and isinstance(self.items[0].shelf,str) and self.items[0].shelf.casefold()==cat and term[0].casefold() in text.casefold())
           review=getattr(self,'field_review',None)
@@ -2369,8 +2369,8 @@ class Runtime:
           and(row:=self.display_row()) and self.deferred_offer(text,row,msg.strip().lower(),plain))
     else:
       if d is not None:
-        if name==edit:self.direct_edit=self.direct_result(d)
-        if name==edit and getattr(self,'free_delivery',None):
+        if name==ed:self.direct_edit=self.direct_result(d)
+        if name==ed and getattr(self,'free_delivery',None):
           self.delivery_step=d['step'] if (self.read_reply(d)) else None
         if (name in reads and name in(r.get('open'),r.get('offer'),r.get('compare'))
         and d.get('replayed',False) is False):
@@ -2379,7 +2379,7 @@ class Runtime:
           and self.field_review.get(self.field_guard[0],(None,None))[1])
           fresh=(name==r.get('open') and self.read_reply(d)
           and len(steps)>1 and type(steps[-2][0]) is int
-          and steps[-2][0]+1==d['step']==self.step and self.env.count==count+1
+          and steps[-2][0]+1==d['step']==self.step and self.env.count==ct+1
           and isinstance(args,dict) and isinstance(obs,dict) and isinstance(obs.get(self.id_key),str)
           and list(args.values())==[obs[self.id_key]])
           self.field_details(obs,refresh=review and fresh and obs[self.id_key] in self.named_rows,
@@ -10270,8 +10270,10 @@ class CartLines:
     vw=name==self.roles.get('cart_view')
     o=(reply or{}).get('observation')
     d=o if isinstance(o,dict) else{}
+    layers=[d]
     if isinstance(d.get('observation'),dict):
       d=d['observation']
+      layers.append(d)
     if not wr and any(k in d and isinstance(d[k],(list,dict)) for k in('basket','bag','cart')):
       vw=True
     if not (wr or vw):
@@ -10304,6 +10306,7 @@ class CartLines:
     for ky in('basket','bag','cart'):
       if isinstance(d.get(ky),dict):
         d=d[ky]
+        layers.append(d)
     bags=[v for k,v in d.items() if isinstance(v,list) and re.search('cart|trolley|bag|basket|selection|line|content|items',_words(k))]
     if isinstance(o,list) and vw:
       bags=[o]
@@ -10402,7 +10405,7 @@ class CartLines:
       if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+)[.!]?$',q)) and type(x:=r.get('seller'))is str and x.strip() and x.strip().lower()!=m[1] and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1]:self.line_hold=i,'seller',y
       if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',q)) and type(x:=r.get('pack_size'))is int and x>0 and type(y:=self.rows[i].get('pack_size'))is int and x!=y and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]):self.line_hold=i,'pack_size',y
     if (h:=getattr(self,'line_hold',None))and h[0]in ln:
-      if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not _cart_refused(d) and not d.get('error') and type(x:=r.get(h[1]))is type(h[2]) and x==h[2]:del self.line_hold
+      if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and type(x:=r.get(h[1]))is type(h[2]) and x==h[2]:del self.line_hold
       else:self.unclear=True
     if self.basket_key()!=od:
       self.cart_at=self.step
