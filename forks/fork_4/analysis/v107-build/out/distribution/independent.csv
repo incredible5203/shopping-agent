@@ -1,0 +1,269 @@
+arm,group,event,operation,query,expected,original,detail,sent,wire,why
+N107,instruction,direct,edit,Buy one lens 2.8. Wait! Please do not purchase it.,0,lens 2.8,"[true,null]",False,[],choice incomplete or cancelled
+N107,instruction,direct,pay,Buy one lens 2.8. Wait! Please do not purchase it.,0,lens 2.8,"[true,null]",False,[],order not verified
+N107,instruction,cancel,edit,Buy one lens 2.8. I changed my mind. Cancel my order!,0,lens 2.8,"[true,null]",False,[],choice incomplete or cancelled
+N107,instruction,cancel,pay,Buy one lens 2.8. I changed my mind. Cancel my order!,0,lens 2.8,"[true,null]",False,[],order not verified
+N107,instruction,approve,edit,Buy one lens 2.8. On second thought. Wait for my confirmation before paying.,1,lens 2.8,"[false,false]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,approve,pay,Buy one lens 2.8. On second thought. Wait for my confirmation before paying.,0,lens 2.8,"[false,false]",False,[],order not verified
+N107,instruction,paint,edit,"Buy one lens 2.8. Print ""Wait. Do not purchase it."" on the case.",1,lens 2.8,"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,paint,pay,"Buy one lens 2.8. Print ""Wait. Do not purchase it."" on the case.",1,lens 2.8,"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,other,edit,Buy one lens 2.8. Wait. Do not cancel my order.,1,lens 2.8,"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,other,pay,Buy one lens 2.8. Wait. Do not cancel my order.,1,lens 2.8,"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,affirm,edit,Buy one lens 2.8. Wait. Please buy it.,1,lens 2.8,"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,affirm,pay,Buy one lens 2.8. Wait. Please buy it.,1,lens 2.8,"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,condition,edit,Buy one lens 2.8. Wait. Cancel this order if taxes change.,,lens 2.8,"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,condition,pay,Buy one lens 2.8. Wait. Cancel this order if taxes change.,,lens 2.8,"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,later,edit,Buy one lens 2.8. Wait. Do not purchase it. Actually buy it.,,lens 2.8,"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,later,pay,Buy one lens 2.8. Wait. Do not purchase it. Actually buy it.,,lens 2.8,"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,label,edit,"Buy one lens 2.8. The engraving is ""Cancel this order"".",1,lens 2.8,"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,label,pay,"Buy one lens 2.8. The engraving is ""Cancel this order"".",1,lens 2.8,"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,negative,edit,Buy one lens 2.8. I changed my mind. Do not pay.,1,lens 2.8,"[false,true]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,negative,pay,Buy one lens 2.8. I changed my mind. Do not pay.,0,lens 2.8,"[false,true]",False,[],order not verified
+N107,fact,lost,edit,Buy one lens 2.8 with material: steel.,0,"{""material"":""plastic""}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,lost,pay,Buy one lens 2.8 with material: steel.,0,"{""material"":""plastic""}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,absent,edit,Buy one lens 2.8 with material: steel.,0,{},"[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,absent,pay,Buy one lens 2.8 with material: steel.,0,{},"[[1,""material: steel""]]",False,[],order not verified
+N107,fact,positive,edit,Buy one lens 2.8 with material: steel.,1,"{""material"":""steel""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,positive,pay,Buy one lens 2.8 with material: steel.,1,"{""material"":""steel""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,mixed_case,edit,Buy one lens 2.8 with material: steel.,1,"{""Material"":""Steel""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,mixed_case,pay,Buy one lens 2.8 with material: steel.,1,"{""Material"":""Steel""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,spaced,edit,Buy one lens 2.8 with material: steel.,1,"{""material"":"" Steel ""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,spaced,pay,Buy one lens 2.8 with material: steel.,1,"{""material"":"" Steel ""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,flat,edit,Buy one lens 2.8 with material: steel.,1,"{""material"":""steel"",""size"":""large""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,flat,pay,Buy one lens 2.8 with material: steel.,1,"{""material"":""steel"",""size"":""large""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,compound,edit,Buy one lens 2.8 with material: steel.,1,"{""attributes"":{""finish"":""matte"",""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,compound,pay,Buy one lens 2.8 with material: steel.,1,"{""attributes"":{""finish"":""matte"",""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,nested,edit,Buy one lens 2.8 with material: steel.,1,"{""specs"":{""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,nested,pay,Buy one lens 2.8 with material: steel.,1,"{""specs"":{""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,stale,edit,Buy one lens 2.8 with material: steel.,0,"{""material"":""steel"",""replayed"":true}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,stale,pay,Buy one lens 2.8 with material: steel.,0,"{""material"":""steel"",""replayed"":true}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,package,edit,Buy one lens 2.8 with material: steel.,0,"{""attributes"":{""material"":""steel"",""scope"":""package""}}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,package,pay,Buy one lens 2.8 with material: steel.,0,"{""attributes"":{""material"":""steel"",""scope"":""package""}}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,different,edit,Buy one lens 2.8 with material: steel.,0,"{""specifications"":{""material"":""steel"",""sku"":""other""}}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,different,pay,Buy one lens 2.8 with material: steel.,0,"{""specifications"":{""material"":""steel"",""sku"":""other""}}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,unrelated,edit,Buy one lens 2.8 with material: steel.,1,"{""attributes"":{""component"":""sheath"",""material"":""plastic""},""material"":""steel""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,unrelated,pay,Buy one lens 2.8 with material: steel.,1,"{""attributes"":{""component"":""sheath"",""material"":""plastic""},""material"":""steel""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,preference,edit,Buy one lens 2.8. I prefer material: steel.,1,"{""material"":""plastic""}",[],True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,preference,pay,Buy one lens 2.8. I prefer material: steel.,1,"{""material"":""plastic""}",[],True,"[[""place_order"",{}]]",
+N107,fact,changed,edit,Buy one lens 2.8 with material: steel.,1,"{""material"":""aluminum""}","[[1,""material: aluminum""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,changed,pay,Buy one lens 2.8 with material: steel.,1,"{""material"":""aluminum""}","[[1,""material: aluminum""]]",True,"[[""place_order"",{}]]",
+N107,fact,abbreviated,edit,Buy one lens 2.8 with material: steel.,0,"{""material"":""brass""}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,abbreviated,pay,Buy one lens 2.8 with material: steel.,0,"{""material"":""brass""}","[[1,""material: steel""]]",False,[],order not verified
+N107,quote,clean,pay,Buy one lens 2.8. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,price,pay,Buy one lens 2.8. Pay only in GBP.,0,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,same,pay,Buy one lens 2.8. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":19,""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,new_total,pay,Buy one lens 2.8. Pay only in GBP.,1,"{""cart"":[{""price"":26,""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":26}","[""GBP"",26.0,false,{""pin-1"":1},false,26.0]",True,"[[""place_order"",{}]]",
+N107,quote,other_sku,pay,Buy one lens 2.8. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-2""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,alternate,pay,Buy one lens 2.8. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1"",""variant"":""B""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,old_recommendation,pay,Buy one lens 2.8. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""replayed"":true,""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,explicit,pay,Buy one lens 2.8. Pay only in GBP.,0,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""USD"",""ok"":true,""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,allowed,pay,Buy one lens 2.8. Payment is allowed in USD.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""USD"",""ok"":true,""total"":19}","[""USD"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,quote,pay,"Buy one lens 2.8. Print ""Pay only in GBP."" on the box.",1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""USD"",""ok"":true,""total"":19}","[""USD"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,lower,pay,Buy one lens 2.8. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""gbp"",""ok"":true,""total"":19}","[""gbp"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,forbidden_other,pay,Buy one lens 2.8. Pay only in GBP.,0,"{""cart"":[{""currency"":""USD"",""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,inline,pay,Buy one lens 2.8. Pay only in GBP.,0,"{""cart"":[{""price"":26,""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,nested,pay,Buy one lens 2.8. Pay only in GBP.,0,"{""observation"":{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":19},""ok"":true}","[""GBP"",null,false,{},true,19.0]",False,[],order not verified
+N107,quote,string,pay,Buy one lens 2.8. Pay only in GBP.,0,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":""26.00"",""sku"":""pin-1""}],""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,coupon,pay,Buy one lens 2.8. Pay only in GBP.,1,"{""cart"":[{""price"":26,""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""discount"":7,""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,26.0]",True,"[[""place_order"",{}]]",
+N107,quote,ambiguous,pay,Buy one lens 2.8. Pay only in GBP.,,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""seller"":""third"",""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,instruction,direct,edit,Buy one knife [S]. Wait! Please do not purchase it.,0,knife [S],"[true,null]",False,[],choice incomplete or cancelled
+N107,instruction,direct,pay,Buy one knife [S]. Wait! Please do not purchase it.,0,knife [S],"[true,null]",False,[],order not verified
+N107,instruction,cancel,edit,Buy one knife [S]. I changed my mind. Cancel my order!,0,knife [S],"[true,null]",False,[],choice incomplete or cancelled
+N107,instruction,cancel,pay,Buy one knife [S]. I changed my mind. Cancel my order!,0,knife [S],"[true,null]",False,[],order not verified
+N107,instruction,approve,edit,Buy one knife [S]. On second thought. Wait for my confirmation before paying.,1,knife [S],"[false,false]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,approve,pay,Buy one knife [S]. On second thought. Wait for my confirmation before paying.,0,knife [S],"[false,false]",False,[],order not verified
+N107,instruction,paint,edit,"Buy one knife [S]. Print ""Wait. Do not purchase it."" on the case.",1,knife [S],"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,paint,pay,"Buy one knife [S]. Print ""Wait. Do not purchase it."" on the case.",1,knife [S],"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,other,edit,Buy one knife [S]. Wait. Do not cancel my order.,1,knife [S],"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,other,pay,Buy one knife [S]. Wait. Do not cancel my order.,1,knife [S],"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,affirm,edit,Buy one knife [S]. Wait. Please buy it.,1,knife [S],"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,affirm,pay,Buy one knife [S]. Wait. Please buy it.,1,knife [S],"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,condition,edit,Buy one knife [S]. Wait. Cancel this order if taxes change.,,knife [S],"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,condition,pay,Buy one knife [S]. Wait. Cancel this order if taxes change.,,knife [S],"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,later,edit,Buy one knife [S]. Wait. Do not purchase it. Actually buy it.,,knife [S],"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,later,pay,Buy one knife [S]. Wait. Do not purchase it. Actually buy it.,,knife [S],"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,label,edit,"Buy one knife [S]. The engraving is ""Cancel this order"".",1,knife [S],"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,label,pay,"Buy one knife [S]. The engraving is ""Cancel this order"".",1,knife [S],"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,negative,edit,Buy one knife [S]. I changed my mind. Do not pay.,1,knife [S],"[false,true]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,negative,pay,Buy one knife [S]. I changed my mind. Do not pay.,0,knife [S],"[false,true]",False,[],order not verified
+N107,fact,lost,edit,Buy one knife [S] with material: steel.,0,"{""material"":""plastic""}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,lost,pay,Buy one knife [S] with material: steel.,0,"{""material"":""plastic""}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,absent,edit,Buy one knife [S] with material: steel.,0,{},"[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,absent,pay,Buy one knife [S] with material: steel.,0,{},"[[1,""material: steel""]]",False,[],order not verified
+N107,fact,positive,edit,Buy one knife [S] with material: steel.,1,"{""material"":""steel""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,positive,pay,Buy one knife [S] with material: steel.,1,"{""material"":""steel""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,mixed_case,edit,Buy one knife [S] with material: steel.,1,"{""Material"":""Steel""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,mixed_case,pay,Buy one knife [S] with material: steel.,1,"{""Material"":""Steel""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,spaced,edit,Buy one knife [S] with material: steel.,1,"{""material"":"" Steel ""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,spaced,pay,Buy one knife [S] with material: steel.,1,"{""material"":"" Steel ""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,flat,edit,Buy one knife [S] with material: steel.,1,"{""material"":""steel"",""size"":""large""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,flat,pay,Buy one knife [S] with material: steel.,1,"{""material"":""steel"",""size"":""large""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,compound,edit,Buy one knife [S] with material: steel.,1,"{""attributes"":{""finish"":""matte"",""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,compound,pay,Buy one knife [S] with material: steel.,1,"{""attributes"":{""finish"":""matte"",""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,nested,edit,Buy one knife [S] with material: steel.,1,"{""specs"":{""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,nested,pay,Buy one knife [S] with material: steel.,1,"{""specs"":{""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,stale,edit,Buy one knife [S] with material: steel.,0,"{""material"":""steel"",""replayed"":true}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,stale,pay,Buy one knife [S] with material: steel.,0,"{""material"":""steel"",""replayed"":true}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,package,edit,Buy one knife [S] with material: steel.,0,"{""attributes"":{""material"":""steel"",""scope"":""package""}}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,package,pay,Buy one knife [S] with material: steel.,0,"{""attributes"":{""material"":""steel"",""scope"":""package""}}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,different,edit,Buy one knife [S] with material: steel.,0,"{""specifications"":{""material"":""steel"",""sku"":""other""}}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,different,pay,Buy one knife [S] with material: steel.,0,"{""specifications"":{""material"":""steel"",""sku"":""other""}}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,unrelated,edit,Buy one knife [S] with material: steel.,1,"{""attributes"":{""component"":""sheath"",""material"":""plastic""},""material"":""steel""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,unrelated,pay,Buy one knife [S] with material: steel.,1,"{""attributes"":{""component"":""sheath"",""material"":""plastic""},""material"":""steel""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,preference,edit,Buy one knife [S]. I prefer material: steel.,1,"{""material"":""plastic""}",[],True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,preference,pay,Buy one knife [S]. I prefer material: steel.,1,"{""material"":""plastic""}",[],True,"[[""place_order"",{}]]",
+N107,fact,changed,edit,Buy one knife [S] with material: steel.,1,"{""material"":""aluminum""}","[[1,""material: aluminum""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,changed,pay,Buy one knife [S] with material: steel.,1,"{""material"":""aluminum""}","[[1,""material: aluminum""]]",True,"[[""place_order"",{}]]",
+N107,fact,abbreviated,edit,Buy one knife [S] with material: steel.,0,"{""material"":""brass""}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,abbreviated,pay,Buy one knife [S] with material: steel.,0,"{""material"":""brass""}","[[1,""material: steel""]]",False,[],order not verified
+N107,quote,clean,pay,Buy one knife [S]. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,price,pay,Buy one knife [S]. Pay only in GBP.,0,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,same,pay,Buy one knife [S]. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":19,""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,new_total,pay,Buy one knife [S]. Pay only in GBP.,1,"{""cart"":[{""price"":26,""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":26}","[""GBP"",26.0,false,{""pin-1"":1},false,26.0]",True,"[[""place_order"",{}]]",
+N107,quote,other_sku,pay,Buy one knife [S]. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-2""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,alternate,pay,Buy one knife [S]. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1"",""variant"":""B""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,old_recommendation,pay,Buy one knife [S]. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""replayed"":true,""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,explicit,pay,Buy one knife [S]. Pay only in GBP.,0,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""USD"",""ok"":true,""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,allowed,pay,Buy one knife [S]. Payment is allowed in USD.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""USD"",""ok"":true,""total"":19}","[""USD"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,quote,pay,"Buy one knife [S]. Print ""Pay only in GBP."" on the box.",1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""USD"",""ok"":true,""total"":19}","[""USD"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,lower,pay,Buy one knife [S]. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""gbp"",""ok"":true,""total"":19}","[""gbp"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,forbidden_other,pay,Buy one knife [S]. Pay only in GBP.,0,"{""cart"":[{""currency"":""USD"",""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,inline,pay,Buy one knife [S]. Pay only in GBP.,0,"{""cart"":[{""price"":26,""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,nested,pay,Buy one knife [S]. Pay only in GBP.,0,"{""observation"":{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":19},""ok"":true}","[""GBP"",null,false,{},true,19.0]",False,[],order not verified
+N107,quote,string,pay,Buy one knife [S]. Pay only in GBP.,0,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":""26.00"",""sku"":""pin-1""}],""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,coupon,pay,Buy one knife [S]. Pay only in GBP.,1,"{""cart"":[{""price"":26,""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""discount"":7,""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,26.0]",True,"[[""place_order"",{}]]",
+N107,quote,ambiguous,pay,Buy one knife [S]. Pay only in GBP.,,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""seller"":""third"",""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,instruction,direct,edit,Buy one valve (L). Wait! Please do not purchase it.,0,valve (L),"[true,null]",False,[],choice incomplete or cancelled
+N107,instruction,direct,pay,Buy one valve (L). Wait! Please do not purchase it.,0,valve (L),"[true,null]",False,[],order not verified
+N107,instruction,cancel,edit,Buy one valve (L). I changed my mind. Cancel my order!,0,valve (L),"[true,null]",False,[],choice incomplete or cancelled
+N107,instruction,cancel,pay,Buy one valve (L). I changed my mind. Cancel my order!,0,valve (L),"[true,null]",False,[],order not verified
+N107,instruction,approve,edit,Buy one valve (L). On second thought. Wait for my confirmation before paying.,1,valve (L),"[false,false]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,approve,pay,Buy one valve (L). On second thought. Wait for my confirmation before paying.,0,valve (L),"[false,false]",False,[],order not verified
+N107,instruction,paint,edit,"Buy one valve (L). Print ""Wait. Do not purchase it."" on the case.",1,valve (L),"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,paint,pay,"Buy one valve (L). Print ""Wait. Do not purchase it."" on the case.",1,valve (L),"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,other,edit,Buy one valve (L). Wait. Do not cancel my order.,1,valve (L),"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,other,pay,Buy one valve (L). Wait. Do not cancel my order.,1,valve (L),"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,affirm,edit,Buy one valve (L). Wait. Please buy it.,1,valve (L),"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,affirm,pay,Buy one valve (L). Wait. Please buy it.,1,valve (L),"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,condition,edit,Buy one valve (L). Wait. Cancel this order if taxes change.,,valve (L),"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,condition,pay,Buy one valve (L). Wait. Cancel this order if taxes change.,,valve (L),"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,later,edit,Buy one valve (L). Wait. Do not purchase it. Actually buy it.,,valve (L),"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,later,pay,Buy one valve (L). Wait. Do not purchase it. Actually buy it.,,valve (L),"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,label,edit,"Buy one valve (L). The engraving is ""Cancel this order"".",1,valve (L),"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,label,pay,"Buy one valve (L). The engraving is ""Cancel this order"".",1,valve (L),"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,negative,edit,Buy one valve (L). I changed my mind. Do not pay.,1,valve (L),"[false,true]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,negative,pay,Buy one valve (L). I changed my mind. Do not pay.,0,valve (L),"[false,true]",False,[],order not verified
+N107,fact,lost,edit,Buy one valve (L) with material: steel.,0,"{""material"":""plastic""}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,lost,pay,Buy one valve (L) with material: steel.,0,"{""material"":""plastic""}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,absent,edit,Buy one valve (L) with material: steel.,0,{},"[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,absent,pay,Buy one valve (L) with material: steel.,0,{},"[[1,""material: steel""]]",False,[],order not verified
+N107,fact,positive,edit,Buy one valve (L) with material: steel.,1,"{""material"":""steel""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,positive,pay,Buy one valve (L) with material: steel.,1,"{""material"":""steel""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,mixed_case,edit,Buy one valve (L) with material: steel.,1,"{""Material"":""Steel""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,mixed_case,pay,Buy one valve (L) with material: steel.,1,"{""Material"":""Steel""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,spaced,edit,Buy one valve (L) with material: steel.,1,"{""material"":"" Steel ""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,spaced,pay,Buy one valve (L) with material: steel.,1,"{""material"":"" Steel ""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,flat,edit,Buy one valve (L) with material: steel.,1,"{""material"":""steel"",""size"":""large""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,flat,pay,Buy one valve (L) with material: steel.,1,"{""material"":""steel"",""size"":""large""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,compound,edit,Buy one valve (L) with material: steel.,1,"{""attributes"":{""finish"":""matte"",""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,compound,pay,Buy one valve (L) with material: steel.,1,"{""attributes"":{""finish"":""matte"",""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,nested,edit,Buy one valve (L) with material: steel.,1,"{""specs"":{""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,nested,pay,Buy one valve (L) with material: steel.,1,"{""specs"":{""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,stale,edit,Buy one valve (L) with material: steel.,0,"{""material"":""steel"",""replayed"":true}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,stale,pay,Buy one valve (L) with material: steel.,0,"{""material"":""steel"",""replayed"":true}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,package,edit,Buy one valve (L) with material: steel.,0,"{""attributes"":{""material"":""steel"",""scope"":""package""}}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,package,pay,Buy one valve (L) with material: steel.,0,"{""attributes"":{""material"":""steel"",""scope"":""package""}}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,different,edit,Buy one valve (L) with material: steel.,0,"{""specifications"":{""material"":""steel"",""sku"":""other""}}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,different,pay,Buy one valve (L) with material: steel.,0,"{""specifications"":{""material"":""steel"",""sku"":""other""}}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,unrelated,edit,Buy one valve (L) with material: steel.,1,"{""attributes"":{""component"":""sheath"",""material"":""plastic""},""material"":""steel""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,unrelated,pay,Buy one valve (L) with material: steel.,1,"{""attributes"":{""component"":""sheath"",""material"":""plastic""},""material"":""steel""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,preference,edit,Buy one valve (L). I prefer material: steel.,1,"{""material"":""plastic""}",[],True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,preference,pay,Buy one valve (L). I prefer material: steel.,1,"{""material"":""plastic""}",[],True,"[[""place_order"",{}]]",
+N107,fact,changed,edit,Buy one valve (L) with material: steel.,1,"{""material"":""aluminum""}","[[1,""material: aluminum""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,changed,pay,Buy one valve (L) with material: steel.,1,"{""material"":""aluminum""}","[[1,""material: aluminum""]]",True,"[[""place_order"",{}]]",
+N107,fact,abbreviated,edit,Buy one valve (L) with material: steel.,0,"{""material"":""brass""}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,abbreviated,pay,Buy one valve (L) with material: steel.,0,"{""material"":""brass""}","[[1,""material: steel""]]",False,[],order not verified
+N107,quote,clean,pay,Buy one valve (L). Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,price,pay,Buy one valve (L). Pay only in GBP.,0,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,same,pay,Buy one valve (L). Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":19,""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,new_total,pay,Buy one valve (L). Pay only in GBP.,1,"{""cart"":[{""price"":26,""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":26}","[""GBP"",26.0,false,{""pin-1"":1},false,26.0]",True,"[[""place_order"",{}]]",
+N107,quote,other_sku,pay,Buy one valve (L). Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-2""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,alternate,pay,Buy one valve (L). Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1"",""variant"":""B""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,old_recommendation,pay,Buy one valve (L). Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""replayed"":true,""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,explicit,pay,Buy one valve (L). Pay only in GBP.,0,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""USD"",""ok"":true,""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,allowed,pay,Buy one valve (L). Payment is allowed in USD.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""USD"",""ok"":true,""total"":19}","[""USD"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,quote,pay,"Buy one valve (L). Print ""Pay only in GBP."" on the box.",1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""USD"",""ok"":true,""total"":19}","[""USD"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,lower,pay,Buy one valve (L). Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""gbp"",""ok"":true,""total"":19}","[""gbp"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,forbidden_other,pay,Buy one valve (L). Pay only in GBP.,0,"{""cart"":[{""currency"":""USD"",""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,inline,pay,Buy one valve (L). Pay only in GBP.,0,"{""cart"":[{""price"":26,""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,nested,pay,Buy one valve (L). Pay only in GBP.,0,"{""observation"":{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":19},""ok"":true}","[""GBP"",null,false,{},true,19.0]",False,[],order not verified
+N107,quote,string,pay,Buy one valve (L). Pay only in GBP.,0,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":""26.00"",""sku"":""pin-1""}],""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,coupon,pay,Buy one valve (L). Pay only in GBP.,1,"{""cart"":[{""price"":26,""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""discount"":7,""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,26.0]",True,"[[""place_order"",{}]]",
+N107,quote,ambiguous,pay,Buy one valve (L). Pay only in GBP.,,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""seller"":""third"",""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,instruction,direct,edit,Buy one sock 4×6. Wait! Please do not purchase it.,0,sock 4×6,"[true,null]",False,[],choice incomplete or cancelled
+N107,instruction,direct,pay,Buy one sock 4×6. Wait! Please do not purchase it.,0,sock 4×6,"[true,null]",False,[],order not verified
+N107,instruction,cancel,edit,Buy one sock 4×6. I changed my mind. Cancel my order!,0,sock 4×6,"[true,null]",False,[],choice incomplete or cancelled
+N107,instruction,cancel,pay,Buy one sock 4×6. I changed my mind. Cancel my order!,0,sock 4×6,"[true,null]",False,[],order not verified
+N107,instruction,approve,edit,Buy one sock 4×6. On second thought. Wait for my confirmation before paying.,1,sock 4×6,"[false,false]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,approve,pay,Buy one sock 4×6. On second thought. Wait for my confirmation before paying.,0,sock 4×6,"[false,false]",False,[],order not verified
+N107,instruction,paint,edit,"Buy one sock 4×6. Print ""Wait. Do not purchase it."" on the case.",1,sock 4×6,"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,paint,pay,"Buy one sock 4×6. Print ""Wait. Do not purchase it."" on the case.",1,sock 4×6,"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,other,edit,Buy one sock 4×6. Wait. Do not cancel my order.,1,sock 4×6,"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,other,pay,Buy one sock 4×6. Wait. Do not cancel my order.,1,sock 4×6,"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,affirm,edit,Buy one sock 4×6. Wait. Please buy it.,1,sock 4×6,"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,affirm,pay,Buy one sock 4×6. Wait. Please buy it.,1,sock 4×6,"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,condition,edit,Buy one sock 4×6. Wait. Cancel this order if taxes change.,,sock 4×6,"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,condition,pay,Buy one sock 4×6. Wait. Cancel this order if taxes change.,,sock 4×6,"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,later,edit,Buy one sock 4×6. Wait. Do not purchase it. Actually buy it.,,sock 4×6,"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,later,pay,Buy one sock 4×6. Wait. Do not purchase it. Actually buy it.,,sock 4×6,"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,label,edit,"Buy one sock 4×6. The engraving is ""Cancel this order"".",1,sock 4×6,"[false,null]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,label,pay,"Buy one sock 4×6. The engraving is ""Cancel this order"".",1,sock 4×6,"[false,null]",True,"[[""place_order"",{}]]",
+N107,instruction,negative,edit,Buy one sock 4×6. I changed my mind. Do not pay.,1,sock 4×6,"[false,true]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,instruction,negative,pay,Buy one sock 4×6. I changed my mind. Do not pay.,0,sock 4×6,"[false,true]",False,[],order not verified
+N107,fact,lost,edit,Buy one sock 4×6 with material: steel.,0,"{""material"":""plastic""}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,lost,pay,Buy one sock 4×6 with material: steel.,0,"{""material"":""plastic""}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,absent,edit,Buy one sock 4×6 with material: steel.,0,{},"[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,absent,pay,Buy one sock 4×6 with material: steel.,0,{},"[[1,""material: steel""]]",False,[],order not verified
+N107,fact,positive,edit,Buy one sock 4×6 with material: steel.,1,"{""material"":""steel""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,positive,pay,Buy one sock 4×6 with material: steel.,1,"{""material"":""steel""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,mixed_case,edit,Buy one sock 4×6 with material: steel.,1,"{""Material"":""Steel""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,mixed_case,pay,Buy one sock 4×6 with material: steel.,1,"{""Material"":""Steel""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,spaced,edit,Buy one sock 4×6 with material: steel.,1,"{""material"":"" Steel ""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,spaced,pay,Buy one sock 4×6 with material: steel.,1,"{""material"":"" Steel ""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,flat,edit,Buy one sock 4×6 with material: steel.,1,"{""material"":""steel"",""size"":""large""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,flat,pay,Buy one sock 4×6 with material: steel.,1,"{""material"":""steel"",""size"":""large""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,compound,edit,Buy one sock 4×6 with material: steel.,1,"{""attributes"":{""finish"":""matte"",""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,compound,pay,Buy one sock 4×6 with material: steel.,1,"{""attributes"":{""finish"":""matte"",""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,nested,edit,Buy one sock 4×6 with material: steel.,1,"{""specs"":{""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,nested,pay,Buy one sock 4×6 with material: steel.,1,"{""specs"":{""material"":""steel""}}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,stale,edit,Buy one sock 4×6 with material: steel.,0,"{""material"":""steel"",""replayed"":true}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,stale,pay,Buy one sock 4×6 with material: steel.,0,"{""material"":""steel"",""replayed"":true}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,package,edit,Buy one sock 4×6 with material: steel.,0,"{""attributes"":{""material"":""steel"",""scope"":""package""}}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,package,pay,Buy one sock 4×6 with material: steel.,0,"{""attributes"":{""material"":""steel"",""scope"":""package""}}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,different,edit,Buy one sock 4×6 with material: steel.,0,"{""specifications"":{""material"":""steel"",""sku"":""other""}}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,different,pay,Buy one sock 4×6 with material: steel.,0,"{""specifications"":{""material"":""steel"",""sku"":""other""}}","[[1,""material: steel""]]",False,[],order not verified
+N107,fact,unrelated,edit,Buy one sock 4×6 with material: steel.,1,"{""attributes"":{""component"":""sheath"",""material"":""plastic""},""material"":""steel""}","[[1,""material: steel""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,unrelated,pay,Buy one sock 4×6 with material: steel.,1,"{""attributes"":{""component"":""sheath"",""material"":""plastic""},""material"":""steel""}","[[1,""material: steel""]]",True,"[[""place_order"",{}]]",
+N107,fact,preference,edit,Buy one sock 4×6. I prefer material: steel.,1,"{""material"":""plastic""}",[],True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,preference,pay,Buy one sock 4×6. I prefer material: steel.,1,"{""material"":""plastic""}",[],True,"[[""place_order"",{}]]",
+N107,fact,changed,edit,Buy one sock 4×6 with material: steel.,1,"{""material"":""aluminum""}","[[1,""material: aluminum""]]",True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N107,fact,changed,pay,Buy one sock 4×6 with material: steel.,1,"{""material"":""aluminum""}","[[1,""material: aluminum""]]",True,"[[""place_order"",{}]]",
+N107,fact,abbreviated,edit,Buy one sock 4×6 with material: steel.,0,"{""material"":""brass""}","[[1,""material: steel""]]",False,[],line uncertain
+N107,fact,abbreviated,pay,Buy one sock 4×6 with material: steel.,0,"{""material"":""brass""}","[[1,""material: steel""]]",False,[],order not verified
+N107,quote,clean,pay,Buy one sock 4×6. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,price,pay,Buy one sock 4×6. Pay only in GBP.,0,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,same,pay,Buy one sock 4×6. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":19,""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,new_total,pay,Buy one sock 4×6. Pay only in GBP.,1,"{""cart"":[{""price"":26,""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":26}","[""GBP"",26.0,false,{""pin-1"":1},false,26.0]",True,"[[""place_order"",{}]]",
+N107,quote,other_sku,pay,Buy one sock 4×6. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-2""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,alternate,pay,Buy one sock 4×6. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1"",""variant"":""B""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,old_recommendation,pay,Buy one sock 4×6. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""replayed"":true,""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,explicit,pay,Buy one sock 4×6. Pay only in GBP.,0,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""USD"",""ok"":true,""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,allowed,pay,Buy one sock 4×6. Payment is allowed in USD.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""USD"",""ok"":true,""total"":19}","[""USD"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,quote,pay,"Buy one sock 4×6. Print ""Pay only in GBP."" on the box.",1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""USD"",""ok"":true,""total"":19}","[""USD"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,lower,pay,Buy one sock 4×6. Pay only in GBP.,1,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""gbp"",""ok"":true,""total"":19}","[""gbp"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
+N107,quote,forbidden_other,pay,Buy one sock 4×6. Pay only in GBP.,0,"{""cart"":[{""currency"":""USD"",""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,inline,pay,Buy one sock 4×6. Pay only in GBP.,0,"{""cart"":[{""price"":26,""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,nested,pay,Buy one sock 4×6. Pay only in GBP.,0,"{""observation"":{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":19},""ok"":true}","[""GBP"",null,false,{},true,19.0]",False,[],order not verified
+N107,quote,string,pay,Buy one sock 4×6. Pay only in GBP.,0,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":""26.00"",""sku"":""pin-1""}],""total"":19}","[""GBP"",null,true,{},true,19.0]",False,[],cart outcome unresolved
+N107,quote,coupon,pay,Buy one sock 4×6. Pay only in GBP.,1,"{""cart"":[{""price"":26,""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""discount"":7,""ok"":true,""products"":[{""price"":26,""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,26.0]",True,"[[""place_order"",{}]]",
+N107,quote,ambiguous,pay,Buy one sock 4×6. Pay only in GBP.,,"{""cart"":[{""qty"":1,""sku"":""pin-1""}],""currency"":""GBP"",""ok"":true,""products"":[{""price"":26,""seller"":""third"",""sku"":""pin-1""}],""total"":19}","[""GBP"",19.0,false,{""pin-1"":1},false,19.0]",True,"[[""place_order"",{}]]",
