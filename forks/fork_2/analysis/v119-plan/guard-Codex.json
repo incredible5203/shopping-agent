@@ -1,0 +1,1446 @@
+{
+ "by": {
+  "base": {
+   "add/sent": 6,
+   "reduce/sent": 9
+  },
+  "joined": {
+   "add/sent": 6,
+   "reduce/sent": 9
+  },
+  "mixed": {
+   "add/held": 2,
+   "add/sent": 4,
+   "reduce/held": 2,
+   "reduce/sent": 7
+  },
+  "strict": {
+   "add/held": 4,
+   "add/sent": 2,
+   "reduce/held": 4,
+   "reduce/sent": 5
+  }
+ },
+ "rows": {
+  "base": {
+   "add/add/1/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "add",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/add/1/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "add",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "plastic",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/add/1/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "add",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/set/1/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/set/1/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "plastic",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/set/1/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "reduce/remove/2/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "remove",
+     "quantity": 2
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/remove/2/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "remove",
+     "quantity": 2
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "plastic",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/remove/2/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "remove",
+     "quantity": 2
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/0/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 0
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/0/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 0
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "plastic",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/0/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 0
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/1/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/1/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "plastic",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/1/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   }
+  },
+  "joined": {
+   "add/add/1/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "add",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/add/1/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "add",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "plastic",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/add/1/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "add",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/set/1/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/set/1/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "plastic",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/set/1/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "reduce/remove/2/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "remove",
+     "quantity": 2
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/remove/2/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "remove",
+     "quantity": 2
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "plastic",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/remove/2/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "remove",
+     "quantity": 2
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/0/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 0
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/0/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 0
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "plastic",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/0/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 0
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/1/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/1/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "plastic",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/1/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   }
+  },
+  "mixed": {
+   "add/add/1/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "add",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/add/1/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "add",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "plastic",
+    "hold": "Check product details",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": false
+   },
+   "add/add/1/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "add",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/set/1/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/set/1/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "plastic",
+    "hold": "Check product details",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": false
+   },
+   "add/set/1/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "reduce/remove/2/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "remove",
+     "quantity": 2
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/remove/2/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "remove",
+     "quantity": 2
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "plastic",
+    "hold": "Check product details",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": false
+   },
+   "reduce/remove/2/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "remove",
+     "quantity": 2
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/0/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 0
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/0/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 0
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "plastic",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/0/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 0
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/1/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/1/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "plastic",
+    "hold": "Check product details",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": false
+   },
+   "reduce/set/1/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   }
+  },
+  "strict": {
+   "add/add/1/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "add",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/add/1/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "add",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "plastic",
+    "hold": "Check product details",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": false
+   },
+   "add/add/1/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "add",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "unknown",
+    "hold": "Check product details",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": false
+   },
+   "add/set/1/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": true
+   },
+   "add/set/1/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "plastic",
+    "hold": "Check product details",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": false
+   },
+   "add/set/1/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {},
+    "detail": "unknown",
+    "hold": "Check product details",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Buy a jug with material: glass.",
+    "sent": false
+   },
+   "reduce/remove/2/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "remove",
+     "quantity": 2
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/remove/2/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "remove",
+     "quantity": 2
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "plastic",
+    "hold": "Check product details",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": false
+   },
+   "reduce/remove/2/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "remove",
+     "quantity": 2
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "unknown",
+    "hold": "Check product details",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": false
+   },
+   "reduce/set/0/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 0
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/0/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 0
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "plastic",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/0/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 0
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "unknown",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/1/glass": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "glass",
+    "hold": "",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "glass"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "refuted"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": true
+   },
+   "reduce/set/1/plastic": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "plastic",
+    "hold": "Check product details",
+    "need": {
+     "evidence": {
+      "properties": {
+       "material": "plastic"
+      }
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "confirmed"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": false
+   },
+   "reduce/set/1/unknown": {
+    "args": {
+     "item_id": "i",
+     "operation": "set",
+     "quantity": 1
+    },
+    "before": {
+     "i": 3
+    },
+    "detail": "unknown",
+    "hold": "Check product details",
+    "need": {
+     "evidence": {
+      "properties": {}
+     },
+     "line": "i",
+     "requirement": "material: glass",
+     "source": "listing_attributes",
+     "state": "proof_required"
+    },
+    "request": "Reduce the existing line for the jug to one even if it is plastic. Only buy glass.",
+    "sent": false
+   }
+  }
+ }
+}

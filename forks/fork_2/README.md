@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** The [v118 review](analysis/v119-plan/review-Codex.md) maps 368 failing visits to 46 scripts and traces lost attributes, price ceilings, approval and cart changes. The [v119 decision](update-plan-agent-v119-Codex-2026-12-22.md) selects three methods for a local implementation. See [the evidence guide](analysis/v119-plan/README-Codex.md) and [trial comparisons](analysis/v119-plan/design-Codex.md). v118 remains installed.
+
 **December 22, 2026.** [Frozen v118](freeze-agent-v118-Codex-2026-12-22.md) reads one literal property alongside the buyer's restrictions and preserves more waits and cancellations. The [build log](build-log-agent-v118-Codex.md) records 3,408/3,688 mixed visits and the independent line-order check. Local evaluation only.
 
 **December 22, 2026.** The [v117 review](analysis/v118-plan/review-Codex.md) separates omitted requirements, seller evidence, buyer approval and price limits. The [v118 plan](update-plan-agent-v118-Codex-2026-12-22.md) selects the tested property and reply changes for a later build. [Trial evidence](analysis/v118-plan/README-Codex.md) covers 3,688 mixed visits and separate controls.
