@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** The [frozen v123 review](analysis/v124-plan/review-Codex.md) traces the first missed approval duty, the price and consent writers, and the seller record. The [v124 plan](update-plan-agent-v124-Codex-2026-12-22.md) selects a jointly tested change and separates quantity, product evidence and renewal. [Reproduction and case data](analysis/v124-plan/README-Codex.md) include rejected alternatives.
+
 **December 22, 2026.** [Train v123](freeze-agent-v123-Codex-2026-12-22.md) is frozen for offline evaluation. The [build review](build-log-agent-v123-Codex.md) documents 140 correct results in 192 agent-entry tasks and audits the 24 shorter refusals. The [verification guide](analysis/v123-build/README-Codex.md) links case evidence and the full binding inventory.
 
 **December 22, 2026.** The [frozen v122 review](analysis/v123-plan/review-Codex.md) traces decisions from agent entry to the seller ledger. The [v123 plan](update-plan-agent-v123-Codex-2026-12-22.md) separates reply interpretation, price conditions, current seller evidence and renewed permission. [Reproduction and case data](analysis/v123-plan/README-Codex.md) include failed alternatives.
