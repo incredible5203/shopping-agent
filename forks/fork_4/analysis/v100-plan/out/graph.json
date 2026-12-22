@@ -1,0 +1,78 @@
+{
+ "bindings": 318,
+ "changes": {
+  "CartGate._state": {
+   "additional": [],
+   "dropped": []
+  },
+  "CartGate.charge_conflict": {
+   "additional": [],
+   "dropped": []
+  },
+  "CartGate.current_warning": {
+   "additional": [],
+   "dropped": [
+    "getattr"
+   ]
+  },
+  "CartGate.declared_risk": {
+   "additional": [],
+   "dropped": [
+    "getattr"
+   ]
+  },
+  "CartGate.payment_warning": {
+   "additional": [
+    "self.hold_payment"
+   ],
+   "dropped": []
+  },
+  "HrCore.check_duties": {
+   "additional": [],
+   "dropped": []
+  },
+  "HrCore.deferred_offer": {
+   "additional": [],
+   "dropped": []
+  },
+  "HrCore.gate": {
+   "additional": [],
+   "dropped": [
+    "getattr"
+   ]
+  },
+  "HrCore.verify_lines": {
+   "additional": [],
+   "dropped": [
+    "getattr"
+   ]
+  },
+  "Request.read_request": {
+   "additional": [
+    "len",
+    "re.fullmatch",
+    "self.items[0].name.casefold",
+    "self.request.strip",
+    "stop[1].casefold"
+   ],
+   "dropped": []
+  },
+  "Runtime.act": {
+   "additional": [
+    "self.hold_payment"
+   ],
+   "dropped": []
+  },
+  "Runtime.issue": {
+   "additional": [],
+   "dropped": [
+    "getattr"
+   ]
+  }
+ },
+ "dispatch": 1181,
+ "fields": 698,
+ "functions": 1442,
+ "paths": 11149,
+ "roots": 35
+}
