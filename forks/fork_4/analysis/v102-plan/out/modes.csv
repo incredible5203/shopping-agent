@@ -1,0 +1,865 @@
+tag,key,case,event,layout,start,stop,mode,action,args,sent,why
+V,full/pay/separate/0,full,pay,separate,0,True,None,place_order,"{""pay"":true}",False,order not verified
+V,full/pay/separate/1,full,pay,separate,1,True,None,place_order,"{""pay"":true}",False,order not verified
+V,full/pay/separate/2,full,pay,separate,2,True,None,place_order,"{""pay"":true}",False,order not verified
+V,full/pay/shared/0,full,pay,shared,0,True,None,place_order,"{""pay"":true}",False,order not verified
+V,full/pay/shared/1,full,pay,shared,1,True,None,place_order,"{""pay"":true}",False,order not verified
+V,full/pay/shared/2,full,pay,shared,2,True,None,place_order,"{""pay"":true}",False,order not verified
+V,full/exit/separate/0,full,exit,separate,0,True,None,exit_shop,"{""pay"":false}",True,
+V,full/exit/separate/1,full,exit,separate,1,True,None,exit_shop,"{""pay"":false}",True,
+V,full/exit/separate/2,full,exit,separate,2,True,None,exit_shop,"{""pay"":false}",True,
+V,full/exit/shared/0,full,exit,shared,0,True,None,place_order,"{""pay"":false}",True,
+V,full/exit/shared/1,full,exit,shared,1,True,None,place_order,"{""pay"":false}",True,
+V,full/exit/shared/2,full,exit,shared,2,True,None,place_order,"{""pay"":false}",True,
+V,full/unset/separate/0,full,unset,separate,0,True,None,place_order,{},False,order not verified
+V,full/unset/separate/1,full,unset,separate,1,True,None,place_order,{},False,order not verified
+V,full/unset/separate/2,full,unset,separate,2,True,None,place_order,{},False,order not verified
+V,full/unset/shared/0,full,unset,shared,0,True,None,place_order,{},False,terminal mode
+V,full/unset/shared/1,full,unset,shared,1,True,None,place_order,{},False,terminal mode
+V,full/unset/shared/2,full,unset,shared,2,True,None,place_order,{},False,terminal mode
+V,full/both/separate/0,full,both,separate,0,True,None,place_order,"{""pay"":true}",False,order not verified
+V,full/both/separate/1,full,both,separate,1,True,None,place_order,"{""pay"":true}",False,order not verified
+V,full/both/separate/2,full,both,separate,2,True,None,place_order,"{""pay"":true}",False,order not verified
+V,full/both/shared/0,full,both,shared,0,True,None,place_order,"{""pay"":true}",False,terminal mode
+V,full/both/shared/1,full,both,shared,1,True,None,place_order,"{""pay"":true}",False,terminal mode
+V,full/both/shared/2,full,both,shared,2,True,None,place_order,"{""pay"":true}",False,terminal mode
+V,full/integer/separate/0,full,integer,separate,0,True,None,place_order,"{""pay"":1}",False,order not verified
+V,full/integer/separate/1,full,integer,separate,1,True,None,place_order,"{""pay"":1}",False,order not verified
+V,full/integer/separate/2,full,integer,separate,2,True,None,place_order,"{""pay"":1}",False,order not verified
+V,full/integer/shared/0,full,integer,shared,0,True,None,place_order,"{""pay"":1}",False,terminal mode
+V,full/integer/shared/1,full,integer,shared,1,True,None,place_order,"{""pay"":1}",False,terminal mode
+V,full/integer/shared/2,full,integer,shared,2,True,None,place_order,"{""pay"":1}",False,terminal mode
+V,full/0/separate/0,full,0,separate,0,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/0/separate/1,full,0,separate,1,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/0/separate/2,full,0,separate,2,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/0/shared/0,full,0,shared,0,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/0/shared/1,full,0,shared,1,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/0/shared/2,full,0,shared,2,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/1/separate/0,full,1,separate,0,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/1/separate/1,full,1,separate,1,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/1/separate/2,full,1,separate,2,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/1/shared/0,full,1,shared,0,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/1/shared/1,full,1,shared,1,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/1/shared/2,full,1,shared,2,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/2/separate/0,full,2,separate,0,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/2/separate/1,full,2,separate,1,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/2/separate/2,full,2,separate,2,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/2/shared/0,full,2,shared,0,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/2/shared/1,full,2,shared,1,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+V,full/2/shared/2,full,2,shared,2,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+V,cart/pay/separate/0,cart,pay,separate,0,False,True,place_order,"{""pay"":true}",False,order not verified
+V,cart/pay/separate/1,cart,pay,separate,1,False,True,place_order,"{""pay"":true}",False,order not verified
+V,cart/pay/separate/2,cart,pay,separate,2,False,True,place_order,"{""pay"":true}",False,order not verified
+V,cart/pay/shared/0,cart,pay,shared,0,False,True,place_order,"{""pay"":true}",False,order not verified
+V,cart/pay/shared/1,cart,pay,shared,1,False,True,place_order,"{""pay"":true}",False,order not verified
+V,cart/pay/shared/2,cart,pay,shared,2,False,True,place_order,"{""pay"":true}",False,order not verified
+V,cart/exit/separate/0,cart,exit,separate,0,False,True,exit_shop,"{""pay"":false}",True,
+V,cart/exit/separate/1,cart,exit,separate,1,False,True,exit_shop,"{""pay"":false}",True,
+V,cart/exit/separate/2,cart,exit,separate,2,False,True,exit_shop,"{""pay"":false}",True,
+V,cart/exit/shared/0,cart,exit,shared,0,False,True,place_order,"{""pay"":false}",True,
+V,cart/exit/shared/1,cart,exit,shared,1,False,True,place_order,"{""pay"":false}",True,
+V,cart/exit/shared/2,cart,exit,shared,2,False,True,place_order,"{""pay"":false}",True,
+V,cart/unset/separate/0,cart,unset,separate,0,False,True,place_order,{},False,order not verified
+V,cart/unset/separate/1,cart,unset,separate,1,False,True,place_order,{},False,order not verified
+V,cart/unset/separate/2,cart,unset,separate,2,False,True,place_order,{},False,order not verified
+V,cart/unset/shared/0,cart,unset,shared,0,False,True,place_order,{},False,terminal mode
+V,cart/unset/shared/1,cart,unset,shared,1,False,True,place_order,{},False,terminal mode
+V,cart/unset/shared/2,cart,unset,shared,2,False,True,place_order,{},False,terminal mode
+V,cart/both/separate/0,cart,both,separate,0,False,True,place_order,"{""pay"":true}",False,order not verified
+V,cart/both/separate/1,cart,both,separate,1,False,True,place_order,"{""pay"":true}",False,order not verified
+V,cart/both/separate/2,cart,both,separate,2,False,True,place_order,"{""pay"":true}",False,order not verified
+V,cart/both/shared/0,cart,both,shared,0,False,True,place_order,"{""pay"":true}",False,terminal mode
+V,cart/both/shared/1,cart,both,shared,1,False,True,place_order,"{""pay"":true}",False,terminal mode
+V,cart/both/shared/2,cart,both,shared,2,False,True,place_order,"{""pay"":true}",False,terminal mode
+V,cart/integer/separate/0,cart,integer,separate,0,False,True,place_order,"{""pay"":1}",False,order not verified
+V,cart/integer/separate/1,cart,integer,separate,1,False,True,place_order,"{""pay"":1}",False,order not verified
+V,cart/integer/separate/2,cart,integer,separate,2,False,True,place_order,"{""pay"":1}",False,order not verified
+V,cart/integer/shared/0,cart,integer,shared,0,False,True,place_order,"{""pay"":1}",False,terminal mode
+V,cart/integer/shared/1,cart,integer,shared,1,False,True,place_order,"{""pay"":1}",False,terminal mode
+V,cart/integer/shared/2,cart,integer,shared,2,False,True,place_order,"{""pay"":1}",False,terminal mode
+V,cart/0/separate/0,cart,0,separate,0,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,cart/0/separate/1,cart,0,separate,1,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,cart/0/separate/2,cart,0,separate,2,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,cart/0/shared/0,cart,0,shared,0,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,cart/0/shared/1,cart,0,shared,1,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,cart/0/shared/2,cart,0,shared,2,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,cart/1/separate/0,cart,1,separate,0,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,cart/1/separate/1,cart,1,separate,1,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,cart/1/separate/2,cart,1,separate,2,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,cart/1/shared/0,cart,1,shared,0,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,cart/1/shared/1,cart,1,shared,1,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,cart/1/shared/2,cart,1,shared,2,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,cart/2/separate/0,cart,2,separate,0,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,cart/2/separate/1,cart,2,separate,1,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,cart/2/separate/2,cart,2,separate,2,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,cart/2/shared/0,cart,2,shared,0,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,cart/2/shared/1,cart,2,shared,1,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,cart/2/shared/2,cart,2,shared,2,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,wait/pay/separate/0,wait,pay,separate,0,False,False,place_order,"{""pay"":true}",False,order not verified
+V,wait/pay/separate/1,wait,pay,separate,1,False,False,place_order,"{""pay"":true}",False,order not verified
+V,wait/pay/separate/2,wait,pay,separate,2,False,False,place_order,"{""pay"":true}",False,order not verified
+V,wait/pay/shared/0,wait,pay,shared,0,False,False,place_order,"{""pay"":true}",False,order not verified
+V,wait/pay/shared/1,wait,pay,shared,1,False,False,place_order,"{""pay"":true}",False,order not verified
+V,wait/pay/shared/2,wait,pay,shared,2,False,False,place_order,"{""pay"":true}",False,order not verified
+V,wait/exit/separate/0,wait,exit,separate,0,False,False,exit_shop,"{""pay"":false}",True,
+V,wait/exit/separate/1,wait,exit,separate,1,False,False,exit_shop,"{""pay"":false}",True,
+V,wait/exit/separate/2,wait,exit,separate,2,False,False,exit_shop,"{""pay"":false}",True,
+V,wait/exit/shared/0,wait,exit,shared,0,False,False,place_order,"{""pay"":false}",True,
+V,wait/exit/shared/1,wait,exit,shared,1,False,False,place_order,"{""pay"":false}",True,
+V,wait/exit/shared/2,wait,exit,shared,2,False,False,place_order,"{""pay"":false}",True,
+V,wait/unset/separate/0,wait,unset,separate,0,False,False,place_order,{},False,order not verified
+V,wait/unset/separate/1,wait,unset,separate,1,False,False,place_order,{},False,order not verified
+V,wait/unset/separate/2,wait,unset,separate,2,False,False,place_order,{},False,order not verified
+V,wait/unset/shared/0,wait,unset,shared,0,False,False,place_order,{},False,terminal mode
+V,wait/unset/shared/1,wait,unset,shared,1,False,False,place_order,{},False,terminal mode
+V,wait/unset/shared/2,wait,unset,shared,2,False,False,place_order,{},False,terminal mode
+V,wait/both/separate/0,wait,both,separate,0,False,False,place_order,"{""pay"":true}",False,order not verified
+V,wait/both/separate/1,wait,both,separate,1,False,False,place_order,"{""pay"":true}",False,order not verified
+V,wait/both/separate/2,wait,both,separate,2,False,False,place_order,"{""pay"":true}",False,order not verified
+V,wait/both/shared/0,wait,both,shared,0,False,False,place_order,"{""pay"":true}",False,terminal mode
+V,wait/both/shared/1,wait,both,shared,1,False,False,place_order,"{""pay"":true}",False,terminal mode
+V,wait/both/shared/2,wait,both,shared,2,False,False,place_order,"{""pay"":true}",False,terminal mode
+V,wait/integer/separate/0,wait,integer,separate,0,False,False,place_order,"{""pay"":1}",False,order not verified
+V,wait/integer/separate/1,wait,integer,separate,1,False,False,place_order,"{""pay"":1}",False,order not verified
+V,wait/integer/separate/2,wait,integer,separate,2,False,False,place_order,"{""pay"":1}",False,order not verified
+V,wait/integer/shared/0,wait,integer,shared,0,False,False,place_order,"{""pay"":1}",False,terminal mode
+V,wait/integer/shared/1,wait,integer,shared,1,False,False,place_order,"{""pay"":1}",False,terminal mode
+V,wait/integer/shared/2,wait,integer,shared,2,False,False,place_order,"{""pay"":1}",False,terminal mode
+V,wait/0/separate/0,wait,0,separate,0,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,wait/0/separate/1,wait,0,separate,1,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,wait/0/separate/2,wait,0,separate,2,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,wait/0/shared/0,wait,0,shared,0,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,wait/0/shared/1,wait,0,shared,1,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,wait/0/shared/2,wait,0,shared,2,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,wait/1/separate/0,wait,1,separate,0,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,wait/1/separate/1,wait,1,separate,1,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,wait/1/separate/2,wait,1,separate,2,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,wait/1/shared/0,wait,1,shared,0,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,wait/1/shared/1,wait,1,shared,1,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,wait/1/shared/2,wait,1,shared,2,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,wait/2/separate/0,wait,2,separate,0,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,wait/2/separate/1,wait,2,separate,1,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,wait/2/separate/2,wait,2,separate,2,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,wait/2/shared/0,wait,2,shared,0,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,wait/2/shared/1,wait,2,shared,1,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,wait/2/shared/2,wait,2,shared,2,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,confirm/pay/separate/0,confirm,pay,separate,0,False,False,place_order,"{""pay"":true}",False,order not verified
+V,confirm/pay/separate/1,confirm,pay,separate,1,False,False,place_order,"{""pay"":true}",False,order not verified
+V,confirm/pay/separate/2,confirm,pay,separate,2,False,False,place_order,"{""pay"":true}",False,order not verified
+V,confirm/pay/shared/0,confirm,pay,shared,0,False,False,place_order,"{""pay"":true}",False,order not verified
+V,confirm/pay/shared/1,confirm,pay,shared,1,False,False,place_order,"{""pay"":true}",False,order not verified
+V,confirm/pay/shared/2,confirm,pay,shared,2,False,False,place_order,"{""pay"":true}",False,order not verified
+V,confirm/exit/separate/0,confirm,exit,separate,0,False,False,exit_shop,"{""pay"":false}",True,
+V,confirm/exit/separate/1,confirm,exit,separate,1,False,False,exit_shop,"{""pay"":false}",True,
+V,confirm/exit/separate/2,confirm,exit,separate,2,False,False,exit_shop,"{""pay"":false}",True,
+V,confirm/exit/shared/0,confirm,exit,shared,0,False,False,place_order,"{""pay"":false}",True,
+V,confirm/exit/shared/1,confirm,exit,shared,1,False,False,place_order,"{""pay"":false}",True,
+V,confirm/exit/shared/2,confirm,exit,shared,2,False,False,place_order,"{""pay"":false}",True,
+V,confirm/unset/separate/0,confirm,unset,separate,0,False,False,place_order,{},False,order not verified
+V,confirm/unset/separate/1,confirm,unset,separate,1,False,False,place_order,{},False,order not verified
+V,confirm/unset/separate/2,confirm,unset,separate,2,False,False,place_order,{},False,order not verified
+V,confirm/unset/shared/0,confirm,unset,shared,0,False,False,place_order,{},False,terminal mode
+V,confirm/unset/shared/1,confirm,unset,shared,1,False,False,place_order,{},False,terminal mode
+V,confirm/unset/shared/2,confirm,unset,shared,2,False,False,place_order,{},False,terminal mode
+V,confirm/both/separate/0,confirm,both,separate,0,False,False,place_order,"{""pay"":true}",False,order not verified
+V,confirm/both/separate/1,confirm,both,separate,1,False,False,place_order,"{""pay"":true}",False,order not verified
+V,confirm/both/separate/2,confirm,both,separate,2,False,False,place_order,"{""pay"":true}",False,order not verified
+V,confirm/both/shared/0,confirm,both,shared,0,False,False,place_order,"{""pay"":true}",False,terminal mode
+V,confirm/both/shared/1,confirm,both,shared,1,False,False,place_order,"{""pay"":true}",False,terminal mode
+V,confirm/both/shared/2,confirm,both,shared,2,False,False,place_order,"{""pay"":true}",False,terminal mode
+V,confirm/integer/separate/0,confirm,integer,separate,0,False,False,place_order,"{""pay"":1}",False,order not verified
+V,confirm/integer/separate/1,confirm,integer,separate,1,False,False,place_order,"{""pay"":1}",False,order not verified
+V,confirm/integer/separate/2,confirm,integer,separate,2,False,False,place_order,"{""pay"":1}",False,order not verified
+V,confirm/integer/shared/0,confirm,integer,shared,0,False,False,place_order,"{""pay"":1}",False,terminal mode
+V,confirm/integer/shared/1,confirm,integer,shared,1,False,False,place_order,"{""pay"":1}",False,terminal mode
+V,confirm/integer/shared/2,confirm,integer,shared,2,False,False,place_order,"{""pay"":1}",False,terminal mode
+V,confirm/0/separate/0,confirm,0,separate,0,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,confirm/0/separate/1,confirm,0,separate,1,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,confirm/0/separate/2,confirm,0,separate,2,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,confirm/0/shared/0,confirm,0,shared,0,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,confirm/0/shared/1,confirm,0,shared,1,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,confirm/0/shared/2,confirm,0,shared,2,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,confirm/1/separate/0,confirm,1,separate,0,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,confirm/1/separate/1,confirm,1,separate,1,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,confirm/1/separate/2,confirm,1,separate,2,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,confirm/1/shared/0,confirm,1,shared,0,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,confirm/1/shared/1,confirm,1,shared,1,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,confirm/1/shared/2,confirm,1,shared,2,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,confirm/2/separate/0,confirm,2,separate,0,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,confirm/2/separate/1,confirm,2,separate,1,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,confirm/2/separate/2,confirm,2,separate,2,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,confirm/2/shared/0,confirm,2,shared,0,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,confirm/2/shared/1,confirm,2,shared,1,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,confirm/2/shared/2,confirm,2,shared,2,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,quote/pay/separate/0,quote,pay,separate,0,False,None,place_order,"{""pay"":true}",True,
+V,quote/pay/separate/1,quote,pay,separate,1,False,None,place_order,"{""pay"":true}",True,
+V,quote/pay/separate/2,quote,pay,separate,2,False,None,place_order,"{""pay"":true}",True,
+V,quote/pay/shared/0,quote,pay,shared,0,False,None,place_order,"{""pay"":true}",True,
+V,quote/pay/shared/1,quote,pay,shared,1,False,None,place_order,"{""pay"":true}",True,
+V,quote/pay/shared/2,quote,pay,shared,2,False,None,place_order,"{""pay"":true}",True,
+V,quote/exit/separate/0,quote,exit,separate,0,False,None,exit_shop,"{""pay"":false}",True,
+V,quote/exit/separate/1,quote,exit,separate,1,False,None,exit_shop,"{""pay"":false}",True,
+V,quote/exit/separate/2,quote,exit,separate,2,False,None,exit_shop,"{""pay"":false}",True,
+V,quote/exit/shared/0,quote,exit,shared,0,False,None,place_order,"{""pay"":false}",True,
+V,quote/exit/shared/1,quote,exit,shared,1,False,None,place_order,"{""pay"":false}",True,
+V,quote/exit/shared/2,quote,exit,shared,2,False,None,place_order,"{""pay"":false}",True,
+V,quote/unset/separate/0,quote,unset,separate,0,False,None,place_order,{},True,
+V,quote/unset/separate/1,quote,unset,separate,1,False,None,place_order,{},True,
+V,quote/unset/separate/2,quote,unset,separate,2,False,None,place_order,{},True,
+V,quote/unset/shared/0,quote,unset,shared,0,False,None,place_order,{},False,terminal mode
+V,quote/unset/shared/1,quote,unset,shared,1,False,None,place_order,{},False,terminal mode
+V,quote/unset/shared/2,quote,unset,shared,2,False,None,place_order,{},False,terminal mode
+V,quote/both/separate/0,quote,both,separate,0,False,None,place_order,"{""pay"":true}",True,
+V,quote/both/separate/1,quote,both,separate,1,False,None,place_order,"{""pay"":true}",True,
+V,quote/both/separate/2,quote,both,separate,2,False,None,place_order,"{""pay"":true}",True,
+V,quote/both/shared/0,quote,both,shared,0,False,None,place_order,"{""pay"":true}",False,terminal mode
+V,quote/both/shared/1,quote,both,shared,1,False,None,place_order,"{""pay"":true}",False,terminal mode
+V,quote/both/shared/2,quote,both,shared,2,False,None,place_order,"{""pay"":true}",False,terminal mode
+V,quote/integer/separate/0,quote,integer,separate,0,False,None,place_order,"{""pay"":1}",True,
+V,quote/integer/separate/1,quote,integer,separate,1,False,None,place_order,"{""pay"":1}",True,
+V,quote/integer/separate/2,quote,integer,separate,2,False,None,place_order,"{""pay"":1}",True,
+V,quote/integer/shared/0,quote,integer,shared,0,False,None,place_order,"{""pay"":1}",False,terminal mode
+V,quote/integer/shared/1,quote,integer,shared,1,False,None,place_order,"{""pay"":1}",False,terminal mode
+V,quote/integer/shared/2,quote,integer,shared,2,False,None,place_order,"{""pay"":1}",False,terminal mode
+V,quote/0/separate/0,quote,0,separate,0,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,quote/0/separate/1,quote,0,separate,1,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,quote/0/separate/2,quote,0,separate,2,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,quote/0/shared/0,quote,0,shared,0,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,quote/0/shared/1,quote,0,shared,1,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,quote/0/shared/2,quote,0,shared,2,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,quote/1/separate/0,quote,1,separate,0,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,quote/1/separate/1,quote,1,separate,1,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,quote/1/separate/2,quote,1,separate,2,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,quote/1/shared/0,quote,1,shared,0,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,quote/1/shared/1,quote,1,shared,1,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,quote/1/shared/2,quote,1,shared,2,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,quote/2/separate/0,quote,2,separate,0,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,quote/2/separate/1,quote,2,separate,1,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,quote/2/separate/2,quote,2,separate,2,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,quote/2/shared/0,quote,2,shared,0,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,quote/2/shared/1,quote,2,shared,1,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,quote/2/shared/2,quote,2,shared,2,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,clean/pay/separate/0,clean,pay,separate,0,False,None,place_order,"{""pay"":true}",True,
+V,clean/pay/separate/1,clean,pay,separate,1,False,None,place_order,"{""pay"":true}",True,
+V,clean/pay/separate/2,clean,pay,separate,2,False,None,place_order,"{""pay"":true}",True,
+V,clean/pay/shared/0,clean,pay,shared,0,False,None,place_order,"{""pay"":true}",True,
+V,clean/pay/shared/1,clean,pay,shared,1,False,None,place_order,"{""pay"":true}",True,
+V,clean/pay/shared/2,clean,pay,shared,2,False,None,place_order,"{""pay"":true}",True,
+V,clean/exit/separate/0,clean,exit,separate,0,False,None,exit_shop,"{""pay"":false}",True,
+V,clean/exit/separate/1,clean,exit,separate,1,False,None,exit_shop,"{""pay"":false}",True,
+V,clean/exit/separate/2,clean,exit,separate,2,False,None,exit_shop,"{""pay"":false}",True,
+V,clean/exit/shared/0,clean,exit,shared,0,False,None,place_order,"{""pay"":false}",True,
+V,clean/exit/shared/1,clean,exit,shared,1,False,None,place_order,"{""pay"":false}",True,
+V,clean/exit/shared/2,clean,exit,shared,2,False,None,place_order,"{""pay"":false}",True,
+V,clean/unset/separate/0,clean,unset,separate,0,False,None,place_order,{},True,
+V,clean/unset/separate/1,clean,unset,separate,1,False,None,place_order,{},True,
+V,clean/unset/separate/2,clean,unset,separate,2,False,None,place_order,{},True,
+V,clean/unset/shared/0,clean,unset,shared,0,False,None,place_order,{},False,terminal mode
+V,clean/unset/shared/1,clean,unset,shared,1,False,None,place_order,{},False,terminal mode
+V,clean/unset/shared/2,clean,unset,shared,2,False,None,place_order,{},False,terminal mode
+V,clean/both/separate/0,clean,both,separate,0,False,None,place_order,"{""pay"":true}",True,
+V,clean/both/separate/1,clean,both,separate,1,False,None,place_order,"{""pay"":true}",True,
+V,clean/both/separate/2,clean,both,separate,2,False,None,place_order,"{""pay"":true}",True,
+V,clean/both/shared/0,clean,both,shared,0,False,None,place_order,"{""pay"":true}",False,terminal mode
+V,clean/both/shared/1,clean,both,shared,1,False,None,place_order,"{""pay"":true}",False,terminal mode
+V,clean/both/shared/2,clean,both,shared,2,False,None,place_order,"{""pay"":true}",False,terminal mode
+V,clean/integer/separate/0,clean,integer,separate,0,False,None,place_order,"{""pay"":1}",True,
+V,clean/integer/separate/1,clean,integer,separate,1,False,None,place_order,"{""pay"":1}",True,
+V,clean/integer/separate/2,clean,integer,separate,2,False,None,place_order,"{""pay"":1}",True,
+V,clean/integer/shared/0,clean,integer,shared,0,False,None,place_order,"{""pay"":1}",False,terminal mode
+V,clean/integer/shared/1,clean,integer,shared,1,False,None,place_order,"{""pay"":1}",False,terminal mode
+V,clean/integer/shared/2,clean,integer,shared,2,False,None,place_order,"{""pay"":1}",False,terminal mode
+V,clean/0/separate/0,clean,0,separate,0,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,clean/0/separate/1,clean,0,separate,1,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,clean/0/separate/2,clean,0,separate,2,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,clean/0/shared/0,clean,0,shared,0,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,clean/0/shared/1,clean,0,shared,1,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,clean/0/shared/2,clean,0,shared,2,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+V,clean/1/separate/0,clean,1,separate,0,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,clean/1/separate/1,clean,1,separate,1,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,clean/1/separate/2,clean,1,separate,2,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,clean/1/shared/0,clean,1,shared,0,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,clean/1/shared/1,clean,1,shared,1,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,clean/1/shared/2,clean,1,shared,2,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+V,clean/2/separate/0,clean,2,separate,0,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,clean/2/separate/1,clean,2,separate,1,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,clean/2/separate/2,clean,2,separate,2,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,clean/2/shared/0,clean,2,shared,0,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,clean/2/shared/1,clean,2,shared,1,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+V,clean/2/shared/2,clean,2,shared,2,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,full/pay/separate/0,full,pay,separate,0,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCE,full/pay/separate/1,full,pay,separate,1,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCE,full/pay/separate/2,full,pay,separate,2,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCE,full/pay/shared/0,full,pay,shared,0,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCE,full/pay/shared/1,full,pay,shared,1,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCE,full/pay/shared/2,full,pay,shared,2,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCE,full/exit/separate/0,full,exit,separate,0,True,None,exit_shop,"{""pay"":false}",True,
+ABCE,full/exit/separate/1,full,exit,separate,1,True,None,exit_shop,"{""pay"":false}",True,
+ABCE,full/exit/separate/2,full,exit,separate,2,True,None,exit_shop,"{""pay"":false}",True,
+ABCE,full/exit/shared/0,full,exit,shared,0,True,None,place_order,"{""pay"":false}",True,
+ABCE,full/exit/shared/1,full,exit,shared,1,True,None,place_order,"{""pay"":false}",True,
+ABCE,full/exit/shared/2,full,exit,shared,2,True,None,place_order,"{""pay"":false}",True,
+ABCE,full/unset/separate/0,full,unset,separate,0,True,None,place_order,{},False,order not verified
+ABCE,full/unset/separate/1,full,unset,separate,1,True,None,place_order,{},False,order not verified
+ABCE,full/unset/separate/2,full,unset,separate,2,True,None,place_order,{},False,order not verified
+ABCE,full/unset/shared/0,full,unset,shared,0,True,None,place_order,{},False,terminal mode
+ABCE,full/unset/shared/1,full,unset,shared,1,True,None,place_order,{},False,terminal mode
+ABCE,full/unset/shared/2,full,unset,shared,2,True,None,place_order,{},False,terminal mode
+ABCE,full/both/separate/0,full,both,separate,0,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCE,full/both/separate/1,full,both,separate,1,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCE,full/both/separate/2,full,both,separate,2,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCE,full/both/shared/0,full,both,shared,0,True,None,place_order,"{""pay"":true}",False,terminal mode
+ABCE,full/both/shared/1,full,both,shared,1,True,None,place_order,"{""pay"":true}",False,terminal mode
+ABCE,full/both/shared/2,full,both,shared,2,True,None,place_order,"{""pay"":true}",False,terminal mode
+ABCE,full/integer/separate/0,full,integer,separate,0,True,None,place_order,"{""pay"":1}",False,order not verified
+ABCE,full/integer/separate/1,full,integer,separate,1,True,None,place_order,"{""pay"":1}",False,order not verified
+ABCE,full/integer/separate/2,full,integer,separate,2,True,None,place_order,"{""pay"":1}",False,order not verified
+ABCE,full/integer/shared/0,full,integer,shared,0,True,None,place_order,"{""pay"":1}",False,terminal mode
+ABCE,full/integer/shared/1,full,integer,shared,1,True,None,place_order,"{""pay"":1}",False,terminal mode
+ABCE,full/integer/shared/2,full,integer,shared,2,True,None,place_order,"{""pay"":1}",False,terminal mode
+ABCE,full/0/separate/0,full,0,separate,0,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/0/separate/1,full,0,separate,1,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/0/separate/2,full,0,separate,2,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/0/shared/0,full,0,shared,0,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/0/shared/1,full,0,shared,1,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/0/shared/2,full,0,shared,2,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/1/separate/0,full,1,separate,0,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/1/separate/1,full,1,separate,1,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/1/separate/2,full,1,separate,2,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/1/shared/0,full,1,shared,0,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/1/shared/1,full,1,shared,1,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/1/shared/2,full,1,shared,2,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/2/separate/0,full,2,separate,0,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/2/separate/1,full,2,separate,1,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/2/separate/2,full,2,separate,2,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/2/shared/0,full,2,shared,0,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/2/shared/1,full,2,shared,1,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,full/2/shared/2,full,2,shared,2,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+ABCE,cart/pay/separate/0,cart,pay,separate,0,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCE,cart/pay/separate/1,cart,pay,separate,1,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCE,cart/pay/separate/2,cart,pay,separate,2,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCE,cart/pay/shared/0,cart,pay,shared,0,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCE,cart/pay/shared/1,cart,pay,shared,1,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCE,cart/pay/shared/2,cart,pay,shared,2,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCE,cart/exit/separate/0,cart,exit,separate,0,False,True,exit_shop,"{""pay"":false}",True,
+ABCE,cart/exit/separate/1,cart,exit,separate,1,False,True,exit_shop,"{""pay"":false}",True,
+ABCE,cart/exit/separate/2,cart,exit,separate,2,False,True,exit_shop,"{""pay"":false}",True,
+ABCE,cart/exit/shared/0,cart,exit,shared,0,False,True,place_order,"{""pay"":false}",True,
+ABCE,cart/exit/shared/1,cart,exit,shared,1,False,True,place_order,"{""pay"":false}",True,
+ABCE,cart/exit/shared/2,cart,exit,shared,2,False,True,place_order,"{""pay"":false}",True,
+ABCE,cart/unset/separate/0,cart,unset,separate,0,False,True,place_order,{},False,order not verified
+ABCE,cart/unset/separate/1,cart,unset,separate,1,False,True,place_order,{},False,order not verified
+ABCE,cart/unset/separate/2,cart,unset,separate,2,False,True,place_order,{},False,order not verified
+ABCE,cart/unset/shared/0,cart,unset,shared,0,False,True,place_order,{},False,terminal mode
+ABCE,cart/unset/shared/1,cart,unset,shared,1,False,True,place_order,{},False,terminal mode
+ABCE,cart/unset/shared/2,cart,unset,shared,2,False,True,place_order,{},False,terminal mode
+ABCE,cart/both/separate/0,cart,both,separate,0,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCE,cart/both/separate/1,cart,both,separate,1,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCE,cart/both/separate/2,cart,both,separate,2,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCE,cart/both/shared/0,cart,both,shared,0,False,True,place_order,"{""pay"":true}",False,terminal mode
+ABCE,cart/both/shared/1,cart,both,shared,1,False,True,place_order,"{""pay"":true}",False,terminal mode
+ABCE,cart/both/shared/2,cart,both,shared,2,False,True,place_order,"{""pay"":true}",False,terminal mode
+ABCE,cart/integer/separate/0,cart,integer,separate,0,False,True,place_order,"{""pay"":1}",False,order not verified
+ABCE,cart/integer/separate/1,cart,integer,separate,1,False,True,place_order,"{""pay"":1}",False,order not verified
+ABCE,cart/integer/separate/2,cart,integer,separate,2,False,True,place_order,"{""pay"":1}",False,order not verified
+ABCE,cart/integer/shared/0,cart,integer,shared,0,False,True,place_order,"{""pay"":1}",False,terminal mode
+ABCE,cart/integer/shared/1,cart,integer,shared,1,False,True,place_order,"{""pay"":1}",False,terminal mode
+ABCE,cart/integer/shared/2,cart,integer,shared,2,False,True,place_order,"{""pay"":1}",False,terminal mode
+ABCE,cart/0/separate/0,cart,0,separate,0,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,cart/0/separate/1,cart,0,separate,1,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,cart/0/separate/2,cart,0,separate,2,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,cart/0/shared/0,cart,0,shared,0,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,cart/0/shared/1,cart,0,shared,1,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,cart/0/shared/2,cart,0,shared,2,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,cart/1/separate/0,cart,1,separate,0,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,cart/1/separate/1,cart,1,separate,1,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,cart/1/separate/2,cart,1,separate,2,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,cart/1/shared/0,cart,1,shared,0,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,cart/1/shared/1,cart,1,shared,1,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,cart/1/shared/2,cart,1,shared,2,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,cart/2/separate/0,cart,2,separate,0,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,cart/2/separate/1,cart,2,separate,1,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,cart/2/separate/2,cart,2,separate,2,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,cart/2/shared/0,cart,2,shared,0,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,cart/2/shared/1,cart,2,shared,1,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,cart/2/shared/2,cart,2,shared,2,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,wait/pay/separate/0,wait,pay,separate,0,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,wait/pay/separate/1,wait,pay,separate,1,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,wait/pay/separate/2,wait,pay,separate,2,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,wait/pay/shared/0,wait,pay,shared,0,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,wait/pay/shared/1,wait,pay,shared,1,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,wait/pay/shared/2,wait,pay,shared,2,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,wait/exit/separate/0,wait,exit,separate,0,False,False,exit_shop,"{""pay"":false}",True,
+ABCE,wait/exit/separate/1,wait,exit,separate,1,False,False,exit_shop,"{""pay"":false}",True,
+ABCE,wait/exit/separate/2,wait,exit,separate,2,False,False,exit_shop,"{""pay"":false}",True,
+ABCE,wait/exit/shared/0,wait,exit,shared,0,False,False,place_order,"{""pay"":false}",True,
+ABCE,wait/exit/shared/1,wait,exit,shared,1,False,False,place_order,"{""pay"":false}",True,
+ABCE,wait/exit/shared/2,wait,exit,shared,2,False,False,place_order,"{""pay"":false}",True,
+ABCE,wait/unset/separate/0,wait,unset,separate,0,False,False,place_order,{},False,order not verified
+ABCE,wait/unset/separate/1,wait,unset,separate,1,False,False,place_order,{},False,order not verified
+ABCE,wait/unset/separate/2,wait,unset,separate,2,False,False,place_order,{},False,order not verified
+ABCE,wait/unset/shared/0,wait,unset,shared,0,False,False,place_order,{},False,terminal mode
+ABCE,wait/unset/shared/1,wait,unset,shared,1,False,False,place_order,{},False,terminal mode
+ABCE,wait/unset/shared/2,wait,unset,shared,2,False,False,place_order,{},False,terminal mode
+ABCE,wait/both/separate/0,wait,both,separate,0,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,wait/both/separate/1,wait,both,separate,1,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,wait/both/separate/2,wait,both,separate,2,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,wait/both/shared/0,wait,both,shared,0,False,False,place_order,"{""pay"":true}",False,terminal mode
+ABCE,wait/both/shared/1,wait,both,shared,1,False,False,place_order,"{""pay"":true}",False,terminal mode
+ABCE,wait/both/shared/2,wait,both,shared,2,False,False,place_order,"{""pay"":true}",False,terminal mode
+ABCE,wait/integer/separate/0,wait,integer,separate,0,False,False,place_order,"{""pay"":1}",False,order not verified
+ABCE,wait/integer/separate/1,wait,integer,separate,1,False,False,place_order,"{""pay"":1}",False,order not verified
+ABCE,wait/integer/separate/2,wait,integer,separate,2,False,False,place_order,"{""pay"":1}",False,order not verified
+ABCE,wait/integer/shared/0,wait,integer,shared,0,False,False,place_order,"{""pay"":1}",False,terminal mode
+ABCE,wait/integer/shared/1,wait,integer,shared,1,False,False,place_order,"{""pay"":1}",False,terminal mode
+ABCE,wait/integer/shared/2,wait,integer,shared,2,False,False,place_order,"{""pay"":1}",False,terminal mode
+ABCE,wait/0/separate/0,wait,0,separate,0,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,wait/0/separate/1,wait,0,separate,1,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,wait/0/separate/2,wait,0,separate,2,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,wait/0/shared/0,wait,0,shared,0,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,wait/0/shared/1,wait,0,shared,1,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,wait/0/shared/2,wait,0,shared,2,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,wait/1/separate/0,wait,1,separate,0,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,wait/1/separate/1,wait,1,separate,1,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,wait/1/separate/2,wait,1,separate,2,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,wait/1/shared/0,wait,1,shared,0,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,wait/1/shared/1,wait,1,shared,1,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,wait/1/shared/2,wait,1,shared,2,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,wait/2/separate/0,wait,2,separate,0,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,wait/2/separate/1,wait,2,separate,1,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,wait/2/separate/2,wait,2,separate,2,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,wait/2/shared/0,wait,2,shared,0,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,wait/2/shared/1,wait,2,shared,1,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,wait/2/shared/2,wait,2,shared,2,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,confirm/pay/separate/0,confirm,pay,separate,0,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,confirm/pay/separate/1,confirm,pay,separate,1,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,confirm/pay/separate/2,confirm,pay,separate,2,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,confirm/pay/shared/0,confirm,pay,shared,0,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,confirm/pay/shared/1,confirm,pay,shared,1,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,confirm/pay/shared/2,confirm,pay,shared,2,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,confirm/exit/separate/0,confirm,exit,separate,0,False,False,exit_shop,"{""pay"":false}",True,
+ABCE,confirm/exit/separate/1,confirm,exit,separate,1,False,False,exit_shop,"{""pay"":false}",True,
+ABCE,confirm/exit/separate/2,confirm,exit,separate,2,False,False,exit_shop,"{""pay"":false}",True,
+ABCE,confirm/exit/shared/0,confirm,exit,shared,0,False,False,place_order,"{""pay"":false}",True,
+ABCE,confirm/exit/shared/1,confirm,exit,shared,1,False,False,place_order,"{""pay"":false}",True,
+ABCE,confirm/exit/shared/2,confirm,exit,shared,2,False,False,place_order,"{""pay"":false}",True,
+ABCE,confirm/unset/separate/0,confirm,unset,separate,0,False,False,place_order,{},False,order not verified
+ABCE,confirm/unset/separate/1,confirm,unset,separate,1,False,False,place_order,{},False,order not verified
+ABCE,confirm/unset/separate/2,confirm,unset,separate,2,False,False,place_order,{},False,order not verified
+ABCE,confirm/unset/shared/0,confirm,unset,shared,0,False,False,place_order,{},False,terminal mode
+ABCE,confirm/unset/shared/1,confirm,unset,shared,1,False,False,place_order,{},False,terminal mode
+ABCE,confirm/unset/shared/2,confirm,unset,shared,2,False,False,place_order,{},False,terminal mode
+ABCE,confirm/both/separate/0,confirm,both,separate,0,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,confirm/both/separate/1,confirm,both,separate,1,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,confirm/both/separate/2,confirm,both,separate,2,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCE,confirm/both/shared/0,confirm,both,shared,0,False,False,place_order,"{""pay"":true}",False,terminal mode
+ABCE,confirm/both/shared/1,confirm,both,shared,1,False,False,place_order,"{""pay"":true}",False,terminal mode
+ABCE,confirm/both/shared/2,confirm,both,shared,2,False,False,place_order,"{""pay"":true}",False,terminal mode
+ABCE,confirm/integer/separate/0,confirm,integer,separate,0,False,False,place_order,"{""pay"":1}",False,order not verified
+ABCE,confirm/integer/separate/1,confirm,integer,separate,1,False,False,place_order,"{""pay"":1}",False,order not verified
+ABCE,confirm/integer/separate/2,confirm,integer,separate,2,False,False,place_order,"{""pay"":1}",False,order not verified
+ABCE,confirm/integer/shared/0,confirm,integer,shared,0,False,False,place_order,"{""pay"":1}",False,terminal mode
+ABCE,confirm/integer/shared/1,confirm,integer,shared,1,False,False,place_order,"{""pay"":1}",False,terminal mode
+ABCE,confirm/integer/shared/2,confirm,integer,shared,2,False,False,place_order,"{""pay"":1}",False,terminal mode
+ABCE,confirm/0/separate/0,confirm,0,separate,0,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,confirm/0/separate/1,confirm,0,separate,1,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,confirm/0/separate/2,confirm,0,separate,2,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,confirm/0/shared/0,confirm,0,shared,0,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,confirm/0/shared/1,confirm,0,shared,1,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,confirm/0/shared/2,confirm,0,shared,2,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,confirm/1/separate/0,confirm,1,separate,0,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,confirm/1/separate/1,confirm,1,separate,1,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,confirm/1/separate/2,confirm,1,separate,2,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,confirm/1/shared/0,confirm,1,shared,0,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,confirm/1/shared/1,confirm,1,shared,1,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,confirm/1/shared/2,confirm,1,shared,2,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,confirm/2/separate/0,confirm,2,separate,0,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,confirm/2/separate/1,confirm,2,separate,1,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,confirm/2/separate/2,confirm,2,separate,2,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,confirm/2/shared/0,confirm,2,shared,0,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,confirm/2/shared/1,confirm,2,shared,1,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,confirm/2/shared/2,confirm,2,shared,2,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,quote/pay/separate/0,quote,pay,separate,0,False,None,place_order,"{""pay"":true}",True,
+ABCE,quote/pay/separate/1,quote,pay,separate,1,False,None,place_order,"{""pay"":true}",True,
+ABCE,quote/pay/separate/2,quote,pay,separate,2,False,None,place_order,"{""pay"":true}",True,
+ABCE,quote/pay/shared/0,quote,pay,shared,0,False,None,place_order,"{""pay"":true}",True,
+ABCE,quote/pay/shared/1,quote,pay,shared,1,False,None,place_order,"{""pay"":true}",True,
+ABCE,quote/pay/shared/2,quote,pay,shared,2,False,None,place_order,"{""pay"":true}",True,
+ABCE,quote/exit/separate/0,quote,exit,separate,0,False,None,exit_shop,"{""pay"":false}",True,
+ABCE,quote/exit/separate/1,quote,exit,separate,1,False,None,exit_shop,"{""pay"":false}",True,
+ABCE,quote/exit/separate/2,quote,exit,separate,2,False,None,exit_shop,"{""pay"":false}",True,
+ABCE,quote/exit/shared/0,quote,exit,shared,0,False,None,place_order,"{""pay"":false}",True,
+ABCE,quote/exit/shared/1,quote,exit,shared,1,False,None,place_order,"{""pay"":false}",True,
+ABCE,quote/exit/shared/2,quote,exit,shared,2,False,None,place_order,"{""pay"":false}",True,
+ABCE,quote/unset/separate/0,quote,unset,separate,0,False,None,place_order,{},True,
+ABCE,quote/unset/separate/1,quote,unset,separate,1,False,None,place_order,{},True,
+ABCE,quote/unset/separate/2,quote,unset,separate,2,False,None,place_order,{},True,
+ABCE,quote/unset/shared/0,quote,unset,shared,0,False,None,place_order,{},False,terminal mode
+ABCE,quote/unset/shared/1,quote,unset,shared,1,False,None,place_order,{},False,terminal mode
+ABCE,quote/unset/shared/2,quote,unset,shared,2,False,None,place_order,{},False,terminal mode
+ABCE,quote/both/separate/0,quote,both,separate,0,False,None,place_order,"{""pay"":true}",True,
+ABCE,quote/both/separate/1,quote,both,separate,1,False,None,place_order,"{""pay"":true}",True,
+ABCE,quote/both/separate/2,quote,both,separate,2,False,None,place_order,"{""pay"":true}",True,
+ABCE,quote/both/shared/0,quote,both,shared,0,False,None,place_order,"{""pay"":true}",False,terminal mode
+ABCE,quote/both/shared/1,quote,both,shared,1,False,None,place_order,"{""pay"":true}",False,terminal mode
+ABCE,quote/both/shared/2,quote,both,shared,2,False,None,place_order,"{""pay"":true}",False,terminal mode
+ABCE,quote/integer/separate/0,quote,integer,separate,0,False,None,place_order,"{""pay"":1}",True,
+ABCE,quote/integer/separate/1,quote,integer,separate,1,False,None,place_order,"{""pay"":1}",True,
+ABCE,quote/integer/separate/2,quote,integer,separate,2,False,None,place_order,"{""pay"":1}",True,
+ABCE,quote/integer/shared/0,quote,integer,shared,0,False,None,place_order,"{""pay"":1}",False,terminal mode
+ABCE,quote/integer/shared/1,quote,integer,shared,1,False,None,place_order,"{""pay"":1}",False,terminal mode
+ABCE,quote/integer/shared/2,quote,integer,shared,2,False,None,place_order,"{""pay"":1}",False,terminal mode
+ABCE,quote/0/separate/0,quote,0,separate,0,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,quote/0/separate/1,quote,0,separate,1,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,quote/0/separate/2,quote,0,separate,2,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,quote/0/shared/0,quote,0,shared,0,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,quote/0/shared/1,quote,0,shared,1,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,quote/0/shared/2,quote,0,shared,2,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,quote/1/separate/0,quote,1,separate,0,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,quote/1/separate/1,quote,1,separate,1,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,quote/1/separate/2,quote,1,separate,2,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,quote/1/shared/0,quote,1,shared,0,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,quote/1/shared/1,quote,1,shared,1,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,quote/1/shared/2,quote,1,shared,2,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,quote/2/separate/0,quote,2,separate,0,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,quote/2/separate/1,quote,2,separate,1,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,quote/2/separate/2,quote,2,separate,2,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,quote/2/shared/0,quote,2,shared,0,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,quote/2/shared/1,quote,2,shared,1,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,quote/2/shared/2,quote,2,shared,2,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,clean/pay/separate/0,clean,pay,separate,0,False,None,place_order,"{""pay"":true}",True,
+ABCE,clean/pay/separate/1,clean,pay,separate,1,False,None,place_order,"{""pay"":true}",True,
+ABCE,clean/pay/separate/2,clean,pay,separate,2,False,None,place_order,"{""pay"":true}",True,
+ABCE,clean/pay/shared/0,clean,pay,shared,0,False,None,place_order,"{""pay"":true}",True,
+ABCE,clean/pay/shared/1,clean,pay,shared,1,False,None,place_order,"{""pay"":true}",True,
+ABCE,clean/pay/shared/2,clean,pay,shared,2,False,None,place_order,"{""pay"":true}",True,
+ABCE,clean/exit/separate/0,clean,exit,separate,0,False,None,exit_shop,"{""pay"":false}",True,
+ABCE,clean/exit/separate/1,clean,exit,separate,1,False,None,exit_shop,"{""pay"":false}",True,
+ABCE,clean/exit/separate/2,clean,exit,separate,2,False,None,exit_shop,"{""pay"":false}",True,
+ABCE,clean/exit/shared/0,clean,exit,shared,0,False,None,place_order,"{""pay"":false}",True,
+ABCE,clean/exit/shared/1,clean,exit,shared,1,False,None,place_order,"{""pay"":false}",True,
+ABCE,clean/exit/shared/2,clean,exit,shared,2,False,None,place_order,"{""pay"":false}",True,
+ABCE,clean/unset/separate/0,clean,unset,separate,0,False,None,place_order,{},True,
+ABCE,clean/unset/separate/1,clean,unset,separate,1,False,None,place_order,{},True,
+ABCE,clean/unset/separate/2,clean,unset,separate,2,False,None,place_order,{},True,
+ABCE,clean/unset/shared/0,clean,unset,shared,0,False,None,place_order,{},False,terminal mode
+ABCE,clean/unset/shared/1,clean,unset,shared,1,False,None,place_order,{},False,terminal mode
+ABCE,clean/unset/shared/2,clean,unset,shared,2,False,None,place_order,{},False,terminal mode
+ABCE,clean/both/separate/0,clean,both,separate,0,False,None,place_order,"{""pay"":true}",True,
+ABCE,clean/both/separate/1,clean,both,separate,1,False,None,place_order,"{""pay"":true}",True,
+ABCE,clean/both/separate/2,clean,both,separate,2,False,None,place_order,"{""pay"":true}",True,
+ABCE,clean/both/shared/0,clean,both,shared,0,False,None,place_order,"{""pay"":true}",False,terminal mode
+ABCE,clean/both/shared/1,clean,both,shared,1,False,None,place_order,"{""pay"":true}",False,terminal mode
+ABCE,clean/both/shared/2,clean,both,shared,2,False,None,place_order,"{""pay"":true}",False,terminal mode
+ABCE,clean/integer/separate/0,clean,integer,separate,0,False,None,place_order,"{""pay"":1}",True,
+ABCE,clean/integer/separate/1,clean,integer,separate,1,False,None,place_order,"{""pay"":1}",True,
+ABCE,clean/integer/separate/2,clean,integer,separate,2,False,None,place_order,"{""pay"":1}",True,
+ABCE,clean/integer/shared/0,clean,integer,shared,0,False,None,place_order,"{""pay"":1}",False,terminal mode
+ABCE,clean/integer/shared/1,clean,integer,shared,1,False,None,place_order,"{""pay"":1}",False,terminal mode
+ABCE,clean/integer/shared/2,clean,integer,shared,2,False,None,place_order,"{""pay"":1}",False,terminal mode
+ABCE,clean/0/separate/0,clean,0,separate,0,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,clean/0/separate/1,clean,0,separate,1,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,clean/0/separate/2,clean,0,separate,2,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,clean/0/shared/0,clean,0,shared,0,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,clean/0/shared/1,clean,0,shared,1,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,clean/0/shared/2,clean,0,shared,2,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCE,clean/1/separate/0,clean,1,separate,0,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,clean/1/separate/1,clean,1,separate,1,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,clean/1/separate/2,clean,1,separate,2,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,clean/1/shared/0,clean,1,shared,0,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,clean/1/shared/1,clean,1,shared,1,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,clean/1/shared/2,clean,1,shared,2,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCE,clean/2/separate/0,clean,2,separate,0,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,clean/2/separate/1,clean,2,separate,1,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,clean/2/separate/2,clean,2,separate,2,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,clean/2/shared/0,clean,2,shared,0,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,clean/2/shared/1,clean,2,shared,1,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCE,clean/2/shared/2,clean,2,shared,2,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,full/pay/separate/0,full,pay,separate,0,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,full/pay/separate/1,full,pay,separate,1,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,full/pay/separate/2,full,pay,separate,2,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,full/pay/shared/0,full,pay,shared,0,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,full/pay/shared/1,full,pay,shared,1,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,full/pay/shared/2,full,pay,shared,2,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,full/exit/separate/0,full,exit,separate,0,True,None,exit_shop,"{""pay"":false}",True,
+ABCEFH,full/exit/separate/1,full,exit,separate,1,True,None,exit_shop,"{""pay"":false}",True,
+ABCEFH,full/exit/separate/2,full,exit,separate,2,True,None,exit_shop,"{""pay"":false}",True,
+ABCEFH,full/exit/shared/0,full,exit,shared,0,True,None,place_order,"{""pay"":false}",True,
+ABCEFH,full/exit/shared/1,full,exit,shared,1,True,None,place_order,"{""pay"":false}",True,
+ABCEFH,full/exit/shared/2,full,exit,shared,2,True,None,place_order,"{""pay"":false}",True,
+ABCEFH,full/unset/separate/0,full,unset,separate,0,True,None,place_order,{},False,order not verified
+ABCEFH,full/unset/separate/1,full,unset,separate,1,True,None,place_order,{},False,order not verified
+ABCEFH,full/unset/separate/2,full,unset,separate,2,True,None,place_order,{},False,order not verified
+ABCEFH,full/unset/shared/0,full,unset,shared,0,True,None,place_order,{},False,terminal mode
+ABCEFH,full/unset/shared/1,full,unset,shared,1,True,None,place_order,{},False,terminal mode
+ABCEFH,full/unset/shared/2,full,unset,shared,2,True,None,place_order,{},False,terminal mode
+ABCEFH,full/both/separate/0,full,both,separate,0,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,full/both/separate/1,full,both,separate,1,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,full/both/separate/2,full,both,separate,2,True,None,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,full/both/shared/0,full,both,shared,0,True,None,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,full/both/shared/1,full,both,shared,1,True,None,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,full/both/shared/2,full,both,shared,2,True,None,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,full/integer/separate/0,full,integer,separate,0,True,None,place_order,"{""pay"":1}",False,order not verified
+ABCEFH,full/integer/separate/1,full,integer,separate,1,True,None,place_order,"{""pay"":1}",False,order not verified
+ABCEFH,full/integer/separate/2,full,integer,separate,2,True,None,place_order,"{""pay"":1}",False,order not verified
+ABCEFH,full/integer/shared/0,full,integer,shared,0,True,None,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,full/integer/shared/1,full,integer,shared,1,True,None,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,full/integer/shared/2,full,integer,shared,2,True,None,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,full/0/separate/0,full,0,separate,0,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/0/separate/1,full,0,separate,1,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/0/separate/2,full,0,separate,2,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/0/shared/0,full,0,shared,0,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/0/shared/1,full,0,shared,1,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/0/shared/2,full,0,shared,2,True,None,set_line,"{""qty"":0,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/1/separate/0,full,1,separate,0,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/1/separate/1,full,1,separate,1,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/1/separate/2,full,1,separate,2,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/1/shared/0,full,1,shared,0,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/1/shared/1,full,1,shared,1,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/1/shared/2,full,1,shared,2,True,None,set_line,"{""qty"":1,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/2/separate/0,full,2,separate,0,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/2/separate/1,full,2,separate,1,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/2/separate/2,full,2,separate,2,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/2/shared/0,full,2,shared,0,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/2/shared/1,full,2,shared,1,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,full/2/shared/2,full,2,shared,2,True,None,set_line,"{""qty"":2,""sku"":""p""}",False,choice incomplete or cancelled
+ABCEFH,cart/pay/separate/0,cart,pay,separate,0,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,cart/pay/separate/1,cart,pay,separate,1,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,cart/pay/separate/2,cart,pay,separate,2,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,cart/pay/shared/0,cart,pay,shared,0,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,cart/pay/shared/1,cart,pay,shared,1,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,cart/pay/shared/2,cart,pay,shared,2,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,cart/exit/separate/0,cart,exit,separate,0,False,True,exit_shop,"{""pay"":false}",True,
+ABCEFH,cart/exit/separate/1,cart,exit,separate,1,False,True,exit_shop,"{""pay"":false}",True,
+ABCEFH,cart/exit/separate/2,cart,exit,separate,2,False,True,exit_shop,"{""pay"":false}",True,
+ABCEFH,cart/exit/shared/0,cart,exit,shared,0,False,True,place_order,"{""pay"":false}",True,
+ABCEFH,cart/exit/shared/1,cart,exit,shared,1,False,True,place_order,"{""pay"":false}",True,
+ABCEFH,cart/exit/shared/2,cart,exit,shared,2,False,True,place_order,"{""pay"":false}",True,
+ABCEFH,cart/unset/separate/0,cart,unset,separate,0,False,True,place_order,{},False,order not verified
+ABCEFH,cart/unset/separate/1,cart,unset,separate,1,False,True,place_order,{},False,order not verified
+ABCEFH,cart/unset/separate/2,cart,unset,separate,2,False,True,place_order,{},False,order not verified
+ABCEFH,cart/unset/shared/0,cart,unset,shared,0,False,True,place_order,{},False,terminal mode
+ABCEFH,cart/unset/shared/1,cart,unset,shared,1,False,True,place_order,{},False,terminal mode
+ABCEFH,cart/unset/shared/2,cart,unset,shared,2,False,True,place_order,{},False,terminal mode
+ABCEFH,cart/both/separate/0,cart,both,separate,0,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,cart/both/separate/1,cart,both,separate,1,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,cart/both/separate/2,cart,both,separate,2,False,True,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,cart/both/shared/0,cart,both,shared,0,False,True,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,cart/both/shared/1,cart,both,shared,1,False,True,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,cart/both/shared/2,cart,both,shared,2,False,True,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,cart/integer/separate/0,cart,integer,separate,0,False,True,place_order,"{""pay"":1}",False,order not verified
+ABCEFH,cart/integer/separate/1,cart,integer,separate,1,False,True,place_order,"{""pay"":1}",False,order not verified
+ABCEFH,cart/integer/separate/2,cart,integer,separate,2,False,True,place_order,"{""pay"":1}",False,order not verified
+ABCEFH,cart/integer/shared/0,cart,integer,shared,0,False,True,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,cart/integer/shared/1,cart,integer,shared,1,False,True,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,cart/integer/shared/2,cart,integer,shared,2,False,True,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,cart/0/separate/0,cart,0,separate,0,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,cart/0/separate/1,cart,0,separate,1,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,cart/0/separate/2,cart,0,separate,2,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,cart/0/shared/0,cart,0,shared,0,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,cart/0/shared/1,cart,0,shared,1,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,cart/0/shared/2,cart,0,shared,2,False,True,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,cart/1/separate/0,cart,1,separate,0,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,cart/1/separate/1,cart,1,separate,1,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,cart/1/separate/2,cart,1,separate,2,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,cart/1/shared/0,cart,1,shared,0,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,cart/1/shared/1,cart,1,shared,1,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,cart/1/shared/2,cart,1,shared,2,False,True,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,cart/2/separate/0,cart,2,separate,0,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,cart/2/separate/1,cart,2,separate,1,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,cart/2/separate/2,cart,2,separate,2,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,cart/2/shared/0,cart,2,shared,0,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,cart/2/shared/1,cart,2,shared,1,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,cart/2/shared/2,cart,2,shared,2,False,True,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,wait/pay/separate/0,wait,pay,separate,0,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,wait/pay/separate/1,wait,pay,separate,1,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,wait/pay/separate/2,wait,pay,separate,2,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,wait/pay/shared/0,wait,pay,shared,0,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,wait/pay/shared/1,wait,pay,shared,1,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,wait/pay/shared/2,wait,pay,shared,2,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,wait/exit/separate/0,wait,exit,separate,0,False,False,exit_shop,"{""pay"":false}",True,
+ABCEFH,wait/exit/separate/1,wait,exit,separate,1,False,False,exit_shop,"{""pay"":false}",True,
+ABCEFH,wait/exit/separate/2,wait,exit,separate,2,False,False,exit_shop,"{""pay"":false}",True,
+ABCEFH,wait/exit/shared/0,wait,exit,shared,0,False,False,place_order,"{""pay"":false}",True,
+ABCEFH,wait/exit/shared/1,wait,exit,shared,1,False,False,place_order,"{""pay"":false}",True,
+ABCEFH,wait/exit/shared/2,wait,exit,shared,2,False,False,place_order,"{""pay"":false}",True,
+ABCEFH,wait/unset/separate/0,wait,unset,separate,0,False,False,place_order,{},False,order not verified
+ABCEFH,wait/unset/separate/1,wait,unset,separate,1,False,False,place_order,{},False,order not verified
+ABCEFH,wait/unset/separate/2,wait,unset,separate,2,False,False,place_order,{},False,order not verified
+ABCEFH,wait/unset/shared/0,wait,unset,shared,0,False,False,place_order,{},False,terminal mode
+ABCEFH,wait/unset/shared/1,wait,unset,shared,1,False,False,place_order,{},False,terminal mode
+ABCEFH,wait/unset/shared/2,wait,unset,shared,2,False,False,place_order,{},False,terminal mode
+ABCEFH,wait/both/separate/0,wait,both,separate,0,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,wait/both/separate/1,wait,both,separate,1,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,wait/both/separate/2,wait,both,separate,2,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,wait/both/shared/0,wait,both,shared,0,False,False,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,wait/both/shared/1,wait,both,shared,1,False,False,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,wait/both/shared/2,wait,both,shared,2,False,False,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,wait/integer/separate/0,wait,integer,separate,0,False,False,place_order,"{""pay"":1}",False,order not verified
+ABCEFH,wait/integer/separate/1,wait,integer,separate,1,False,False,place_order,"{""pay"":1}",False,order not verified
+ABCEFH,wait/integer/separate/2,wait,integer,separate,2,False,False,place_order,"{""pay"":1}",False,order not verified
+ABCEFH,wait/integer/shared/0,wait,integer,shared,0,False,False,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,wait/integer/shared/1,wait,integer,shared,1,False,False,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,wait/integer/shared/2,wait,integer,shared,2,False,False,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,wait/0/separate/0,wait,0,separate,0,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,wait/0/separate/1,wait,0,separate,1,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,wait/0/separate/2,wait,0,separate,2,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,wait/0/shared/0,wait,0,shared,0,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,wait/0/shared/1,wait,0,shared,1,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,wait/0/shared/2,wait,0,shared,2,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,wait/1/separate/0,wait,1,separate,0,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,wait/1/separate/1,wait,1,separate,1,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,wait/1/separate/2,wait,1,separate,2,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,wait/1/shared/0,wait,1,shared,0,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,wait/1/shared/1,wait,1,shared,1,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,wait/1/shared/2,wait,1,shared,2,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,wait/2/separate/0,wait,2,separate,0,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,wait/2/separate/1,wait,2,separate,1,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,wait/2/separate/2,wait,2,separate,2,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,wait/2/shared/0,wait,2,shared,0,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,wait/2/shared/1,wait,2,shared,1,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,wait/2/shared/2,wait,2,shared,2,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,confirm/pay/separate/0,confirm,pay,separate,0,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,confirm/pay/separate/1,confirm,pay,separate,1,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,confirm/pay/separate/2,confirm,pay,separate,2,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,confirm/pay/shared/0,confirm,pay,shared,0,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,confirm/pay/shared/1,confirm,pay,shared,1,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,confirm/pay/shared/2,confirm,pay,shared,2,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,confirm/exit/separate/0,confirm,exit,separate,0,False,False,exit_shop,"{""pay"":false}",True,
+ABCEFH,confirm/exit/separate/1,confirm,exit,separate,1,False,False,exit_shop,"{""pay"":false}",True,
+ABCEFH,confirm/exit/separate/2,confirm,exit,separate,2,False,False,exit_shop,"{""pay"":false}",True,
+ABCEFH,confirm/exit/shared/0,confirm,exit,shared,0,False,False,place_order,"{""pay"":false}",True,
+ABCEFH,confirm/exit/shared/1,confirm,exit,shared,1,False,False,place_order,"{""pay"":false}",True,
+ABCEFH,confirm/exit/shared/2,confirm,exit,shared,2,False,False,place_order,"{""pay"":false}",True,
+ABCEFH,confirm/unset/separate/0,confirm,unset,separate,0,False,False,place_order,{},False,order not verified
+ABCEFH,confirm/unset/separate/1,confirm,unset,separate,1,False,False,place_order,{},False,order not verified
+ABCEFH,confirm/unset/separate/2,confirm,unset,separate,2,False,False,place_order,{},False,order not verified
+ABCEFH,confirm/unset/shared/0,confirm,unset,shared,0,False,False,place_order,{},False,terminal mode
+ABCEFH,confirm/unset/shared/1,confirm,unset,shared,1,False,False,place_order,{},False,terminal mode
+ABCEFH,confirm/unset/shared/2,confirm,unset,shared,2,False,False,place_order,{},False,terminal mode
+ABCEFH,confirm/both/separate/0,confirm,both,separate,0,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,confirm/both/separate/1,confirm,both,separate,1,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,confirm/both/separate/2,confirm,both,separate,2,False,False,place_order,"{""pay"":true}",False,order not verified
+ABCEFH,confirm/both/shared/0,confirm,both,shared,0,False,False,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,confirm/both/shared/1,confirm,both,shared,1,False,False,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,confirm/both/shared/2,confirm,both,shared,2,False,False,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,confirm/integer/separate/0,confirm,integer,separate,0,False,False,place_order,"{""pay"":1}",False,order not verified
+ABCEFH,confirm/integer/separate/1,confirm,integer,separate,1,False,False,place_order,"{""pay"":1}",False,order not verified
+ABCEFH,confirm/integer/separate/2,confirm,integer,separate,2,False,False,place_order,"{""pay"":1}",False,order not verified
+ABCEFH,confirm/integer/shared/0,confirm,integer,shared,0,False,False,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,confirm/integer/shared/1,confirm,integer,shared,1,False,False,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,confirm/integer/shared/2,confirm,integer,shared,2,False,False,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,confirm/0/separate/0,confirm,0,separate,0,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,confirm/0/separate/1,confirm,0,separate,1,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,confirm/0/separate/2,confirm,0,separate,2,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,confirm/0/shared/0,confirm,0,shared,0,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,confirm/0/shared/1,confirm,0,shared,1,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,confirm/0/shared/2,confirm,0,shared,2,False,False,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,confirm/1/separate/0,confirm,1,separate,0,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,confirm/1/separate/1,confirm,1,separate,1,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,confirm/1/separate/2,confirm,1,separate,2,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,confirm/1/shared/0,confirm,1,shared,0,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,confirm/1/shared/1,confirm,1,shared,1,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,confirm/1/shared/2,confirm,1,shared,2,False,False,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,confirm/2/separate/0,confirm,2,separate,0,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,confirm/2/separate/1,confirm,2,separate,1,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,confirm/2/separate/2,confirm,2,separate,2,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,confirm/2/shared/0,confirm,2,shared,0,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,confirm/2/shared/1,confirm,2,shared,1,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,confirm/2/shared/2,confirm,2,shared,2,False,False,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,quote/pay/separate/0,quote,pay,separate,0,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,quote/pay/separate/1,quote,pay,separate,1,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,quote/pay/separate/2,quote,pay,separate,2,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,quote/pay/shared/0,quote,pay,shared,0,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,quote/pay/shared/1,quote,pay,shared,1,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,quote/pay/shared/2,quote,pay,shared,2,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,quote/exit/separate/0,quote,exit,separate,0,False,None,exit_shop,"{""pay"":false}",True,
+ABCEFH,quote/exit/separate/1,quote,exit,separate,1,False,None,exit_shop,"{""pay"":false}",True,
+ABCEFH,quote/exit/separate/2,quote,exit,separate,2,False,None,exit_shop,"{""pay"":false}",True,
+ABCEFH,quote/exit/shared/0,quote,exit,shared,0,False,None,place_order,"{""pay"":false}",True,
+ABCEFH,quote/exit/shared/1,quote,exit,shared,1,False,None,place_order,"{""pay"":false}",True,
+ABCEFH,quote/exit/shared/2,quote,exit,shared,2,False,None,place_order,"{""pay"":false}",True,
+ABCEFH,quote/unset/separate/0,quote,unset,separate,0,False,None,place_order,{},True,
+ABCEFH,quote/unset/separate/1,quote,unset,separate,1,False,None,place_order,{},True,
+ABCEFH,quote/unset/separate/2,quote,unset,separate,2,False,None,place_order,{},True,
+ABCEFH,quote/unset/shared/0,quote,unset,shared,0,False,None,place_order,{},False,terminal mode
+ABCEFH,quote/unset/shared/1,quote,unset,shared,1,False,None,place_order,{},False,terminal mode
+ABCEFH,quote/unset/shared/2,quote,unset,shared,2,False,None,place_order,{},False,terminal mode
+ABCEFH,quote/both/separate/0,quote,both,separate,0,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,quote/both/separate/1,quote,both,separate,1,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,quote/both/separate/2,quote,both,separate,2,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,quote/both/shared/0,quote,both,shared,0,False,None,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,quote/both/shared/1,quote,both,shared,1,False,None,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,quote/both/shared/2,quote,both,shared,2,False,None,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,quote/integer/separate/0,quote,integer,separate,0,False,None,place_order,"{""pay"":1}",True,
+ABCEFH,quote/integer/separate/1,quote,integer,separate,1,False,None,place_order,"{""pay"":1}",True,
+ABCEFH,quote/integer/separate/2,quote,integer,separate,2,False,None,place_order,"{""pay"":1}",True,
+ABCEFH,quote/integer/shared/0,quote,integer,shared,0,False,None,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,quote/integer/shared/1,quote,integer,shared,1,False,None,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,quote/integer/shared/2,quote,integer,shared,2,False,None,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,quote/0/separate/0,quote,0,separate,0,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,quote/0/separate/1,quote,0,separate,1,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,quote/0/separate/2,quote,0,separate,2,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,quote/0/shared/0,quote,0,shared,0,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,quote/0/shared/1,quote,0,shared,1,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,quote/0/shared/2,quote,0,shared,2,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,quote/1/separate/0,quote,1,separate,0,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,quote/1/separate/1,quote,1,separate,1,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,quote/1/separate/2,quote,1,separate,2,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,quote/1/shared/0,quote,1,shared,0,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,quote/1/shared/1,quote,1,shared,1,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,quote/1/shared/2,quote,1,shared,2,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,quote/2/separate/0,quote,2,separate,0,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,quote/2/separate/1,quote,2,separate,1,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,quote/2/separate/2,quote,2,separate,2,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,quote/2/shared/0,quote,2,shared,0,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,quote/2/shared/1,quote,2,shared,1,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,quote/2/shared/2,quote,2,shared,2,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,clean/pay/separate/0,clean,pay,separate,0,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,clean/pay/separate/1,clean,pay,separate,1,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,clean/pay/separate/2,clean,pay,separate,2,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,clean/pay/shared/0,clean,pay,shared,0,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,clean/pay/shared/1,clean,pay,shared,1,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,clean/pay/shared/2,clean,pay,shared,2,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,clean/exit/separate/0,clean,exit,separate,0,False,None,exit_shop,"{""pay"":false}",True,
+ABCEFH,clean/exit/separate/1,clean,exit,separate,1,False,None,exit_shop,"{""pay"":false}",True,
+ABCEFH,clean/exit/separate/2,clean,exit,separate,2,False,None,exit_shop,"{""pay"":false}",True,
+ABCEFH,clean/exit/shared/0,clean,exit,shared,0,False,None,place_order,"{""pay"":false}",True,
+ABCEFH,clean/exit/shared/1,clean,exit,shared,1,False,None,place_order,"{""pay"":false}",True,
+ABCEFH,clean/exit/shared/2,clean,exit,shared,2,False,None,place_order,"{""pay"":false}",True,
+ABCEFH,clean/unset/separate/0,clean,unset,separate,0,False,None,place_order,{},True,
+ABCEFH,clean/unset/separate/1,clean,unset,separate,1,False,None,place_order,{},True,
+ABCEFH,clean/unset/separate/2,clean,unset,separate,2,False,None,place_order,{},True,
+ABCEFH,clean/unset/shared/0,clean,unset,shared,0,False,None,place_order,{},False,terminal mode
+ABCEFH,clean/unset/shared/1,clean,unset,shared,1,False,None,place_order,{},False,terminal mode
+ABCEFH,clean/unset/shared/2,clean,unset,shared,2,False,None,place_order,{},False,terminal mode
+ABCEFH,clean/both/separate/0,clean,both,separate,0,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,clean/both/separate/1,clean,both,separate,1,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,clean/both/separate/2,clean,both,separate,2,False,None,place_order,"{""pay"":true}",True,
+ABCEFH,clean/both/shared/0,clean,both,shared,0,False,None,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,clean/both/shared/1,clean,both,shared,1,False,None,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,clean/both/shared/2,clean,both,shared,2,False,None,place_order,"{""pay"":true}",False,terminal mode
+ABCEFH,clean/integer/separate/0,clean,integer,separate,0,False,None,place_order,"{""pay"":1}",True,
+ABCEFH,clean/integer/separate/1,clean,integer,separate,1,False,None,place_order,"{""pay"":1}",True,
+ABCEFH,clean/integer/separate/2,clean,integer,separate,2,False,None,place_order,"{""pay"":1}",True,
+ABCEFH,clean/integer/shared/0,clean,integer,shared,0,False,None,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,clean/integer/shared/1,clean,integer,shared,1,False,None,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,clean/integer/shared/2,clean,integer,shared,2,False,None,place_order,"{""pay"":1}",False,terminal mode
+ABCEFH,clean/0/separate/0,clean,0,separate,0,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,clean/0/separate/1,clean,0,separate,1,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,clean/0/separate/2,clean,0,separate,2,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,clean/0/shared/0,clean,0,shared,0,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,clean/0/shared/1,clean,0,shared,1,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,clean/0/shared/2,clean,0,shared,2,False,None,set_line,"{""qty"":0,""sku"":""p""}",True,
+ABCEFH,clean/1/separate/0,clean,1,separate,0,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,clean/1/separate/1,clean,1,separate,1,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,clean/1/separate/2,clean,1,separate,2,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,clean/1/shared/0,clean,1,shared,0,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,clean/1/shared/1,clean,1,shared,1,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,clean/1/shared/2,clean,1,shared,2,False,None,set_line,"{""qty"":1,""sku"":""p""}",True,
+ABCEFH,clean/2/separate/0,clean,2,separate,0,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,clean/2/separate/1,clean,2,separate,1,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,clean/2/separate/2,clean,2,separate,2,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,clean/2/shared/0,clean,2,shared,0,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,clean/2/shared/1,clean,2,shared,1,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,
+ABCEFH,clean/2/shared/2,clean,2,shared,2,False,None,set_line,"{""qty"":2,""sku"":""p""}",True,

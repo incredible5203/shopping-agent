@@ -1,0 +1,881 @@
+{
+ "A": {
+  "bytes": 899841,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -13349 +13349 @@",
+   "-    stamp=len(getattr(self,'full',{}) or{})",
+   "+    stamp=len(self.full)",
+   "@@ -13354 +13354 @@",
+   "-    for record in list((getattr(self,'full',{}) or{}).values()):",
+   "+    for record in list((self.full).values()):",
+   "@@ -13477 +13477 @@",
+   "-    stamp=need,len(getattr(self,'full',{}) or{}),len(getattr(self,'rows',{}) or{})",
+   "+    stamp=need,len(self.full),len(self.rows)",
+   "@@ -13483 +13483 @@",
+   "-    for source in(getattr(self,'full',{}) or{},getattr(self,'rows',{}) or{}):",
+   "+    for source in(self.full,self.rows):"
+  ],
+  "functions": [
+   "HeBand.he_band_label",
+   "HeDropMap.he_store_words"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 2,
+    "same": 2359
+   },
+   "sites": {
+    "added": 12,
+    "moved": 10,
+    "removed": 24,
+    "same": 110968
+   },
+   "symbols": {
+    "added": 3,
+    "moved": 2,
+    "same": 32091
+   }
+  },
+  "names": 1442,
+  "sha": "a2c827d260e47ff87e40d8fa98221358148e459240908f4b7ddf7933ec84725c",
+  "size": {
+   "scopes": 2361,
+   "sites": 110990,
+   "symbols": 32096
+  }
+ },
+ "ABCE": {
+  "bytes": 899667,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -1975 +1975 @@",
+   "-      if decline and getattr(self,'rescue_log',None) and not self.gate_due('end'):",
+   "+      if decline and self.rescue_log and not self.gate_due('end'):",
+   "@@ -2287 +2287 @@",
+   "-    if getattr(self,'rescue_log',None) is not None:",
+   "+    if self.rescue_log is not None:",
+   "@@ -9370,0 +9371 @@",
+   "+    self.hx_twin_said=self.hr_sold_swap_at=None",
+   "@@ -13349 +13350 @@",
+   "-    stamp=len(getattr(self,'full',{}) or{})",
+   "+    stamp=len(self.full)",
+   "@@ -13354 +13355 @@",
+   "-    for record in list((getattr(self,'full',{}) or{}).values()):",
+   "+    for record in list((self.full).values()):",
+   "@@ -13477 +13478 @@",
+   "-    stamp=need,len(getattr(self,'full',{}) or{}),len(getattr(self,'rows',{}) or{})",
+   "+    stamp=need,len(self.full),len(self.rows)",
+   "@@ -13483 +13484 @@",
+   "-    for source in(getattr(self,'full',{}) or{},getattr(self,'rows',{}) or{}):",
+   "+    for source in(self.full,self.rows):",
+   "@@ -14914 +14915 @@",
+   "-    prior=getattr(self,'hx_twin_said',None)",
+   "+    prior=self.hx_twin_said",
+   "@@ -14916 +14917 @@",
+   "-    said=getattr(self,'hx_twin_said',None)",
+   "+    said=self.hx_twin_said",
+   "@@ -14925 +14926 @@",
+   "-        prior=getattr(self,'hx_twin_said',None)",
+   "+        prior=self.hx_twin_said",
+   "@@ -14927 +14928 @@",
+   "-        said=getattr(self,'hx_twin_said',None)",
+   "+        said=self.hx_twin_said",
+   "@@ -14967 +14968 @@",
+   "-    said=getattr(self,'hx_twin_said',None)",
+   "+    said=self.hx_twin_said",
+   "@@ -15103 +15104 @@",
+   "-      mark=getattr(self,'hr_sold_swap_at',None)",
+   "+      mark=self.hr_sold_swap_at",
+   "@@ -15105 +15106 @@",
+   "-      if again and getattr(self,'hr_sold_swap_at',None) is not None and getattr(self,'hr_sold_swap_at',None)!=mark:",
+   "+      if again and self.hr_sold_swap_at is not None and self.hr_sold_swap_at!=mark:",
+   "@@ -15594 +15595 @@",
+   "-    if (self.chain_waits() or self.by_measure or getattr(self,'turn_carted',False)",
+   "+    if (self.chain_waits() or self.by_measure or self.turn_carted",
+   "@@ -15633 +15634 @@",
+   "-    if self.by_measure or getattr(self,'turn_carted',False):",
+   "+    if self.by_measure or self.turn_carted:",
+   "@@ -16614 +16615 @@",
+   "-        if (stage=='end' and getattr(self,'rejected_variant',{}) and len(steps)==1 and steps[0]['messages']==1",
+   "+        if (stage=='end' and self.rejected_variant and len(steps)==1 and steps[0]['messages']==1",
+   "@@ -16667 +16668 @@",
+   "-    switched=(stage=='end' and not valid and getattr(self,'rejected_variant',{}) and any(",
+   "+    switched=(stage=='end' and not valid and self.rejected_variant and any("
+  ],
+  "functions": [
+   "CartGate._state",
+   "HeBand.he_band_label",
+   "HeDropMap.he_store_words",
+   "HrCore.check_duties",
+   "HrEndgame.hr_complete_basket",
+   "HrEndgame.hr_endgame",
+   "HrNotice.carry_out",
+   "HxTwin.hr_hold_sold",
+   "HxTwin.hx_twin_words",
+   "HxTwin.run_calls",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 984,
+    "same": 1377
+   },
+   "sites": {
+    "added": 39,
+    "moved": 46831,
+    "removed": 73,
+    "same": 64098
+   },
+   "symbols": {
+    "added": 12,
+    "moved": 13632,
+    "removed": 5,
+    "same": 18456
+   }
+  },
+  "names": 1442,
+  "sha": "eff94c871137bae1ad2c1bc4898cb243409a3193888380874761130df72d91a3",
+  "size": {
+   "scopes": 2361,
+   "sites": 110968,
+   "symbols": 32100
+  }
+ },
+ "ABCEF": {
+  "bytes": 899931,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -1975 +1975 @@",
+   "-      if decline and getattr(self,'rescue_log',None) and not self.gate_due('end'):",
+   "+      if decline and self.rescue_log and not self.gate_due('end'):",
+   "@@ -2287 +2287 @@",
+   "-    if getattr(self,'rescue_log',None) is not None:",
+   "+    if self.rescue_log is not None:",
+   "@@ -9370,0 +9371 @@",
+   "+    self.hx_twin_said=self.hr_sold_swap_at=None",
+   "@@ -9930,0 +9932,4 @@",
+   "+    fresh=current and (plain or alt) and bool(self.cart_lines)",
+   "+    asked=fresh and self.gate_stage in ('','order') and text=='May I place this order?'",
+   "+    revoked=fresh and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',' '.join(reply.split())if asked else reply)",
+   "+    if asked and (revoked or rx('no[.!]?',reply)):self.cart_only=getattr(self,'cart_only',False)",
+   "@@ -9946 +9951 @@",
+   "-        if current and (plain or alt) and self.cart_lines and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "+        if revoked or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "@@ -13349 +13354 @@",
+   "-    stamp=len(getattr(self,'full',{}) or{})",
+   "+    stamp=len(self.full)",
+   "@@ -13354 +13359 @@",
+   "-    for record in list((getattr(self,'full',{}) or{}).values()):",
+   "+    for record in list((self.full).values()):",
+   "@@ -13477 +13482 @@",
+   "-    stamp=need,len(getattr(self,'full',{}) or{}),len(getattr(self,'rows',{}) or{})",
+   "+    stamp=need,len(self.full),len(self.rows)",
+   "@@ -13483 +13488 @@",
+   "-    for source in(getattr(self,'full',{}) or{},getattr(self,'rows',{}) or{}):",
+   "+    for source in(self.full,self.rows):",
+   "@@ -14914 +14919 @@",
+   "-    prior=getattr(self,'hx_twin_said',None)",
+   "+    prior=self.hx_twin_said",
+   "@@ -14916 +14921 @@",
+   "-    said=getattr(self,'hx_twin_said',None)",
+   "+    said=self.hx_twin_said",
+   "@@ -14925 +14930 @@",
+   "-        prior=getattr(self,'hx_twin_said',None)",
+   "+        prior=self.hx_twin_said",
+   "@@ -14927 +14932 @@",
+   "-        said=getattr(self,'hx_twin_said',None)",
+   "+        said=self.hx_twin_said",
+   "@@ -14967 +14972 @@",
+   "-    said=getattr(self,'hx_twin_said',None)",
+   "+    said=self.hx_twin_said",
+   "@@ -15103 +15108 @@",
+   "-      mark=getattr(self,'hr_sold_swap_at',None)",
+   "+      mark=self.hr_sold_swap_at",
+   "@@ -15105 +15110 @@",
+   "-      if again and getattr(self,'hr_sold_swap_at',None) is not None and getattr(self,'hr_sold_swap_at',None)!=mark:",
+   "+      if again and self.hr_sold_swap_at is not None and self.hr_sold_swap_at!=mark:",
+   "@@ -15594 +15599 @@",
+   "-    if (self.chain_waits() or self.by_measure or getattr(self,'turn_carted',False)",
+   "+    if (self.chain_waits() or self.by_measure or self.turn_carted",
+   "@@ -15633 +15638 @@",
+   "-    if self.by_measure or getattr(self,'turn_carted',False):",
+   "+    if self.by_measure or self.turn_carted:",
+   "@@ -16614 +16619 @@",
+   "-        if (stage=='end' and getattr(self,'rejected_variant',{}) and len(steps)==1 and steps[0]['messages']==1",
+   "+        if (stage=='end' and self.rejected_variant and len(steps)==1 and steps[0]['messages']==1",
+   "@@ -16667 +16672 @@",
+   "-    switched=(stage=='end' and not valid and getattr(self,'rejected_variant',{}) and any(",
+   "+    switched=(stage=='end' and not valid and self.rejected_variant and any("
+  ],
+  "functions": [
+   "CartGate._state",
+   "CartGate.message_evidence",
+   "HeBand.he_band_label",
+   "HeDropMap.he_store_words",
+   "HrCore.check_duties",
+   "HrEndgame.hr_complete_basket",
+   "HrEndgame.hr_endgame",
+   "HrNotice.carry_out",
+   "HxTwin.hr_hold_sold",
+   "HxTwin.hx_twin_words",
+   "HxTwin.run_calls",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 984,
+    "same": 1377
+   },
+   "sites": {
+    "added": 71,
+    "moved": 46831,
+    "removed": 73,
+    "same": 64098
+   },
+   "symbols": {
+    "added": 19,
+    "moved": 13632,
+    "removed": 5,
+    "same": 18456
+   }
+  },
+  "names": 1442,
+  "sha": "f88d9e78d6cf30544a8d9c7b78206c05f295e6a7a94435efc82370cadfa0ddaa",
+  "size": {
+   "scopes": 2361,
+   "sites": 111000,
+   "symbols": 32107
+  }
+ },
+ "ABCEFH": {
+  "bytes": 899969,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -1975 +1975 @@",
+   "-      if decline and getattr(self,'rescue_log',None) and not self.gate_due('end'):",
+   "+      if decline and self.rescue_log and not self.gate_due('end'):",
+   "@@ -2287 +2287 @@",
+   "-    if getattr(self,'rescue_log',None) is not None:",
+   "+    if self.rescue_log is not None:",
+   "@@ -9370,0 +9371 @@",
+   "+    self.hx_twin_said=self.hr_sold_swap_at=None",
+   "@@ -9930,0 +9932,4 @@",
+   "+    fresh=current and (plain or alt) and bool(self.cart_lines)",
+   "+    asked=fresh and self.gate_stage in ('','order') and rx('(?:may i place|do you approve) this order(?: now)?[?]',text,re.I)",
+   "+    revoked=fresh and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',' '.join(reply.split())if asked else reply)",
+   "+    if asked and (revoked or rx('no[.!]?',reply)):self.cart_only=getattr(self,'cart_only',False)",
+   "@@ -9946 +9951 @@",
+   "-        if current and (plain or alt) and self.cart_lines and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "+        if revoked or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "@@ -13349 +13354 @@",
+   "-    stamp=len(getattr(self,'full',{}) or{})",
+   "+    stamp=len(self.full)",
+   "@@ -13354 +13359 @@",
+   "-    for record in list((getattr(self,'full',{}) or{}).values()):",
+   "+    for record in list((self.full).values()):",
+   "@@ -13477 +13482 @@",
+   "-    stamp=need,len(getattr(self,'full',{}) or{}),len(getattr(self,'rows',{}) or{})",
+   "+    stamp=need,len(self.full),len(self.rows)",
+   "@@ -13483 +13488 @@",
+   "-    for source in(getattr(self,'full',{}) or{},getattr(self,'rows',{}) or{}):",
+   "+    for source in(self.full,self.rows):",
+   "@@ -14914 +14919 @@",
+   "-    prior=getattr(self,'hx_twin_said',None)",
+   "+    prior=self.hx_twin_said",
+   "@@ -14916 +14921 @@",
+   "-    said=getattr(self,'hx_twin_said',None)",
+   "+    said=self.hx_twin_said",
+   "@@ -14925 +14930 @@",
+   "-        prior=getattr(self,'hx_twin_said',None)",
+   "+        prior=self.hx_twin_said",
+   "@@ -14927 +14932 @@",
+   "-        said=getattr(self,'hx_twin_said',None)",
+   "+        said=self.hx_twin_said",
+   "@@ -14967 +14972 @@",
+   "-    said=getattr(self,'hx_twin_said',None)",
+   "+    said=self.hx_twin_said",
+   "@@ -15103 +15108 @@",
+   "-      mark=getattr(self,'hr_sold_swap_at',None)",
+   "+      mark=self.hr_sold_swap_at",
+   "@@ -15105 +15110 @@",
+   "-      if again and getattr(self,'hr_sold_swap_at',None) is not None and getattr(self,'hr_sold_swap_at',None)!=mark:",
+   "+      if again and self.hr_sold_swap_at is not None and self.hr_sold_swap_at!=mark:",
+   "@@ -15594 +15599 @@",
+   "-    if (self.chain_waits() or self.by_measure or getattr(self,'turn_carted',False)",
+   "+    if (self.chain_waits() or self.by_measure or self.turn_carted",
+   "@@ -15633 +15638 @@",
+   "-    if self.by_measure or getattr(self,'turn_carted',False):",
+   "+    if self.by_measure or self.turn_carted:",
+   "@@ -16614 +16619 @@",
+   "-        if (stage=='end' and getattr(self,'rejected_variant',{}) and len(steps)==1 and steps[0]['messages']==1",
+   "+        if (stage=='end' and self.rejected_variant and len(steps)==1 and steps[0]['messages']==1",
+   "@@ -16667 +16672 @@",
+   "-    switched=(stage=='end' and not valid and getattr(self,'rejected_variant',{}) and any(",
+   "+    switched=(stage=='end' and not valid and self.rejected_variant and any("
+  ],
+  "functions": [
+   "CartGate._state",
+   "CartGate.message_evidence",
+   "HeBand.he_band_label",
+   "HeDropMap.he_store_words",
+   "HrCore.check_duties",
+   "HrEndgame.hr_complete_basket",
+   "HrEndgame.hr_endgame",
+   "HrNotice.carry_out",
+   "HxTwin.hr_hold_sold",
+   "HxTwin.hx_twin_words",
+   "HxTwin.run_calls",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 984,
+    "same": 1377
+   },
+   "sites": {
+    "added": 75,
+    "moved": 46831,
+    "removed": 73,
+    "same": 64098
+   },
+   "symbols": {
+    "added": 19,
+    "moved": 13632,
+    "removed": 5,
+    "same": 18456
+   }
+  },
+  "names": 1442,
+  "sha": "a7634636c3c69f6b7f15c1027e626145aed00c32e47d005e70612be950079c1f",
+  "size": {
+   "scopes": 2361,
+   "sites": 111004,
+   "symbols": 32107
+  }
+ },
+ "ABCEFT": {
+  "bytes": 899986,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -1975 +1975 @@",
+   "-      if decline and getattr(self,'rescue_log',None) and not self.gate_due('end'):",
+   "+      if decline and self.rescue_log and not self.gate_due('end'):",
+   "@@ -1996,0 +1997 @@",
+   "+        self.cart_only=getattr(self,'cart_only',False)",
+   "@@ -2287 +2288 @@",
+   "-    if getattr(self,'rescue_log',None) is not None:",
+   "+    if self.rescue_log is not None:",
+   "@@ -9370,0 +9372 @@",
+   "+    self.hx_twin_said=self.hr_sold_swap_at=None",
+   "@@ -9930,0 +9933,4 @@",
+   "+    fresh=current and (plain or alt) and bool(self.cart_lines)",
+   "+    asked=fresh and self.gate_stage in ('','order') and text=='May I place this order?'",
+   "+    revoked=fresh and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',' '.join(reply.split())if asked else reply)",
+   "+    if asked and (revoked or rx('no[.!]?',reply)):self.cart_only=getattr(self,'cart_only',False)",
+   "@@ -9946 +9952 @@",
+   "-        if current and (plain or alt) and self.cart_lines and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "+        if revoked or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "@@ -13349 +13355 @@",
+   "-    stamp=len(getattr(self,'full',{}) or{})",
+   "+    stamp=len(self.full)",
+   "@@ -13354 +13360 @@",
+   "-    for record in list((getattr(self,'full',{}) or{}).values()):",
+   "+    for record in list((self.full).values()):",
+   "@@ -13477 +13483 @@",
+   "-    stamp=need,len(getattr(self,'full',{}) or{}),len(getattr(self,'rows',{}) or{})",
+   "+    stamp=need,len(self.full),len(self.rows)",
+   "@@ -13483 +13489 @@",
+   "-    for source in(getattr(self,'full',{}) or{},getattr(self,'rows',{}) or{}):",
+   "+    for source in(self.full,self.rows):",
+   "@@ -14914 +14920 @@",
+   "-    prior=getattr(self,'hx_twin_said',None)",
+   "+    prior=self.hx_twin_said",
+   "@@ -14916 +14922 @@",
+   "-    said=getattr(self,'hx_twin_said',None)",
+   "+    said=self.hx_twin_said",
+   "@@ -14925 +14931 @@",
+   "-        prior=getattr(self,'hx_twin_said',None)",
+   "+        prior=self.hx_twin_said",
+   "@@ -14927 +14933 @@",
+   "-        said=getattr(self,'hx_twin_said',None)",
+   "+        said=self.hx_twin_said",
+   "@@ -14967 +14973 @@",
+   "-    said=getattr(self,'hx_twin_said',None)",
+   "+    said=self.hx_twin_said",
+   "@@ -15103 +15109 @@",
+   "-      mark=getattr(self,'hr_sold_swap_at',None)",
+   "+      mark=self.hr_sold_swap_at",
+   "@@ -15105 +15111 @@",
+   "-      if again and getattr(self,'hr_sold_swap_at',None) is not None and getattr(self,'hr_sold_swap_at',None)!=mark:",
+   "+      if again and self.hr_sold_swap_at is not None and self.hr_sold_swap_at!=mark:",
+   "@@ -15594 +15600 @@",
+   "-    if (self.chain_waits() or self.by_measure or getattr(self,'turn_carted',False)",
+   "+    if (self.chain_waits() or self.by_measure or self.turn_carted",
+   "@@ -15633 +15639 @@",
+   "-    if self.by_measure or getattr(self,'turn_carted',False):",
+   "+    if self.by_measure or self.turn_carted:",
+   "@@ -16614 +16620 @@",
+   "-        if (stage=='end' and getattr(self,'rejected_variant',{}) and len(steps)==1 and steps[0]['messages']==1",
+   "+        if (stage=='end' and self.rejected_variant and len(steps)==1 and steps[0]['messages']==1",
+   "@@ -16667 +16673 @@",
+   "-    switched=(stage=='end' and not valid and getattr(self,'rejected_variant',{}) and any(",
+   "+    switched=(stage=='end' and not valid and self.rejected_variant and any("
+  ],
+  "functions": [
+   "CartGate._state",
+   "CartGate.message_evidence",
+   "HeBand.he_band_label",
+   "HeDropMap.he_store_words",
+   "HrCore.check_duties",
+   "HrEndgame.hr_complete_basket",
+   "HrEndgame.hr_endgame",
+   "HrNotice.carry_out",
+   "HxTwin.hr_hold_sold",
+   "HxTwin.hx_twin_words",
+   "HxTwin.run_calls",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 2077,
+    "same": 284
+   },
+   "sites": {
+    "added": 76,
+    "moved": 100233,
+    "removed": 71,
+    "same": 10698
+   },
+   "symbols": {
+    "added": 19,
+    "moved": 28866,
+    "removed": 5,
+    "same": 3222
+   }
+  },
+  "names": 1442,
+  "sha": "f27512d18d671dd24a2fc07ec79b05f68adb5f3ca534db5df4f4d5c65e4c0ebb",
+  "size": {
+   "scopes": 2361,
+   "sites": 111007,
+   "symbols": 32107
+  }
+ },
+ "ABCET": {
+  "bytes": 899722,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -1975 +1975 @@",
+   "-      if decline and getattr(self,'rescue_log',None) and not self.gate_due('end'):",
+   "+      if decline and self.rescue_log and not self.gate_due('end'):",
+   "@@ -1996,0 +1997 @@",
+   "+        self.cart_only=getattr(self,'cart_only',False)",
+   "@@ -2287 +2288 @@",
+   "-    if getattr(self,'rescue_log',None) is not None:",
+   "+    if self.rescue_log is not None:",
+   "@@ -9370,0 +9372 @@",
+   "+    self.hx_twin_said=self.hr_sold_swap_at=None",
+   "@@ -13349 +13351 @@",
+   "-    stamp=len(getattr(self,'full',{}) or{})",
+   "+    stamp=len(self.full)",
+   "@@ -13354 +13356 @@",
+   "-    for record in list((getattr(self,'full',{}) or{}).values()):",
+   "+    for record in list((self.full).values()):",
+   "@@ -13477 +13479 @@",
+   "-    stamp=need,len(getattr(self,'full',{}) or{}),len(getattr(self,'rows',{}) or{})",
+   "+    stamp=need,len(self.full),len(self.rows)",
+   "@@ -13483 +13485 @@",
+   "-    for source in(getattr(self,'full',{}) or{},getattr(self,'rows',{}) or{}):",
+   "+    for source in(self.full,self.rows):",
+   "@@ -14914 +14916 @@",
+   "-    prior=getattr(self,'hx_twin_said',None)",
+   "+    prior=self.hx_twin_said",
+   "@@ -14916 +14918 @@",
+   "-    said=getattr(self,'hx_twin_said',None)",
+   "+    said=self.hx_twin_said",
+   "@@ -14925 +14927 @@",
+   "-        prior=getattr(self,'hx_twin_said',None)",
+   "+        prior=self.hx_twin_said",
+   "@@ -14927 +14929 @@",
+   "-        said=getattr(self,'hx_twin_said',None)",
+   "+        said=self.hx_twin_said",
+   "@@ -14967 +14969 @@",
+   "-    said=getattr(self,'hx_twin_said',None)",
+   "+    said=self.hx_twin_said",
+   "@@ -15103 +15105 @@",
+   "-      mark=getattr(self,'hr_sold_swap_at',None)",
+   "+      mark=self.hr_sold_swap_at",
+   "@@ -15105 +15107 @@",
+   "-      if again and getattr(self,'hr_sold_swap_at',None) is not None and getattr(self,'hr_sold_swap_at',None)!=mark:",
+   "+      if again and self.hr_sold_swap_at is not None and self.hr_sold_swap_at!=mark:",
+   "@@ -15594 +15596 @@",
+   "-    if (self.chain_waits() or self.by_measure or getattr(self,'turn_carted',False)",
+   "+    if (self.chain_waits() or self.by_measure or self.turn_carted",
+   "@@ -15633 +15635 @@",
+   "-    if self.by_measure or getattr(self,'turn_carted',False):",
+   "+    if self.by_measure or self.turn_carted:",
+   "@@ -16614 +16616 @@",
+   "-        if (stage=='end' and getattr(self,'rejected_variant',{}) and len(steps)==1 and steps[0]['messages']==1",
+   "+        if (stage=='end' and self.rejected_variant and len(steps)==1 and steps[0]['messages']==1",
+   "@@ -16667 +16669 @@",
+   "-    switched=(stage=='end' and not valid and getattr(self,'rejected_variant',{}) and any(",
+   "+    switched=(stage=='end' and not valid and self.rejected_variant and any("
+  ],
+  "functions": [
+   "CartGate._state",
+   "HeBand.he_band_label",
+   "HeDropMap.he_store_words",
+   "HrCore.check_duties",
+   "HrEndgame.hr_complete_basket",
+   "HrEndgame.hr_endgame",
+   "HrNotice.carry_out",
+   "HxTwin.hr_hold_sold",
+   "HxTwin.hx_twin_words",
+   "HxTwin.run_calls",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 2077,
+    "same": 284
+   },
+   "sites": {
+    "added": 44,
+    "moved": 100233,
+    "removed": 71,
+    "same": 10698
+   },
+   "symbols": {
+    "added": 12,
+    "moved": 28866,
+    "removed": 5,
+    "same": 3222
+   }
+  },
+  "names": 1442,
+  "sha": "5405e322cfb73934a31514c9b33df151d73b1d2ca1734c670f64ec819500722b",
+  "size": {
+   "scopes": 2361,
+   "sites": 110975,
+   "symbols": 32100
+  }
+ },
+ "B": {
+  "bytes": 899895,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -1975 +1975 @@",
+   "-      if decline and getattr(self,'rescue_log',None) and not self.gate_due('end'):",
+   "+      if decline and self.rescue_log and not self.gate_due('end'):",
+   "@@ -2287 +2287 @@",
+   "-    if getattr(self,'rescue_log',None) is not None:",
+   "+    if self.rescue_log is not None:",
+   "@@ -16614 +16614 @@",
+   "-        if (stage=='end' and getattr(self,'rejected_variant',{}) and len(steps)==1 and steps[0]['messages']==1",
+   "+        if (stage=='end' and self.rejected_variant and len(steps)==1 and steps[0]['messages']==1",
+   "@@ -16667 +16667 @@",
+   "-    switched=(stage=='end' and not valid and getattr(self,'rejected_variant',{}) and any(",
+   "+    switched=(stage=='end' and not valid and self.rejected_variant and any("
+  ],
+  "functions": [
+   "HrCore.check_duties",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 1,
+    "same": 2360
+   },
+   "sites": {
+    "added": 5,
+    "moved": 107,
+    "removed": 13,
+    "same": 110882
+   },
+   "symbols": {
+    "added": 1,
+    "moved": 3,
+    "same": 32090
+   }
+  },
+  "names": 1442,
+  "sha": "4b5d45f84dc9cb07eb1818a3d15773f039689bbc0c935ebd6ff9ef6d4f8e38db",
+  "size": {
+   "scopes": 2361,
+   "sites": 110994,
+   "symbols": 32094
+  }
+ },
+ "C": {
+  "bytes": 899875,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -9370,0 +9371 @@",
+   "+    self.hx_twin_said=self.hr_sold_swap_at=None",
+   "@@ -14914 +14915 @@",
+   "-    prior=getattr(self,'hx_twin_said',None)",
+   "+    prior=self.hx_twin_said",
+   "@@ -14916 +14917 @@",
+   "-    said=getattr(self,'hx_twin_said',None)",
+   "+    said=self.hx_twin_said",
+   "@@ -14925 +14926 @@",
+   "-        prior=getattr(self,'hx_twin_said',None)",
+   "+        prior=self.hx_twin_said",
+   "@@ -14927 +14928 @@",
+   "-        said=getattr(self,'hx_twin_said',None)",
+   "+        said=self.hx_twin_said",
+   "@@ -14967 +14968 @@",
+   "-    said=getattr(self,'hx_twin_said',None)",
+   "+    said=self.hx_twin_said",
+   "@@ -15103 +15104 @@",
+   "-      mark=getattr(self,'hr_sold_swap_at',None)",
+   "+      mark=self.hr_sold_swap_at",
+   "@@ -15105 +15106 @@",
+   "-      if again and getattr(self,'hr_sold_swap_at',None) is not None and getattr(self,'hr_sold_swap_at',None)!=mark:",
+   "+      if again and self.hr_sold_swap_at is not None and self.hr_sold_swap_at!=mark:"
+  ],
+  "functions": [
+   "CartGate._state",
+   "HrNotice.carry_out",
+   "HxTwin.hr_hold_sold",
+   "HxTwin.hx_twin_words",
+   "HxTwin.run_calls"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 984,
+    "same": 1377
+   },
+   "sites": {
+    "added": 20,
+    "moved": 46788,
+    "removed": 30,
+    "same": 64184
+   },
+   "symbols": {
+    "added": 6,
+    "moved": 13631,
+    "removed": 4,
+    "same": 18458
+   }
+  },
+  "names": 1442,
+  "sha": "e9911c07a34a71f3afa45f912097d0f9ab36801963b74f405c68ee9ebd0c230d",
+  "size": {
+   "scopes": 2361,
+   "sites": 110992,
+   "symbols": 32095
+  }
+ },
+ "E": {
+  "bytes": 899921,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -15594 +15594 @@",
+   "-    if (self.chain_waits() or self.by_measure or getattr(self,'turn_carted',False)",
+   "+    if (self.chain_waits() or self.by_measure or self.turn_carted",
+   "@@ -15633 +15633 @@",
+   "-    if self.by_measure or getattr(self,'turn_carted',False):",
+   "+    if self.by_measure or self.turn_carted:"
+  ],
+  "functions": [
+   "HrEndgame.hr_complete_basket",
+   "HrEndgame.hr_endgame"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 1,
+    "same": 2360
+   },
+   "sites": {
+    "added": 2,
+    "moved": 2,
+    "removed": 6,
+    "same": 110994
+   },
+   "symbols": {
+    "added": 2,
+    "moved": 1,
+    "removed": 1,
+    "same": 32091
+   }
+  },
+  "names": 1442,
+  "sha": "13dd3f3b7a9025f6c4bb711fc70cb8a32d77f084e1383ce707ed61228dbf613a",
+  "size": {
+   "scopes": 2361,
+   "sites": 110998,
+   "symbols": 32094
+  }
+ },
+ "F": {
+  "bytes": 900219,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -9930,0 +9931,4 @@",
+   "+    fresh=current and (plain or alt) and bool(self.cart_lines)",
+   "+    asked=fresh and self.gate_stage in ('','order') and text=='May I place this order?'",
+   "+    revoked=fresh and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',' '.join(reply.split())if asked else reply)",
+   "+    if asked and (revoked or rx('no[.!]?',reply)):self.cart_only=getattr(self,'cart_only',False)",
+   "@@ -9946 +9950 @@",
+   "-        if current and (plain or alt) and self.cart_lines and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "+        if revoked or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)"
+  ],
+  "functions": [
+   "CartGate.message_evidence"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 918,
+    "same": 1443
+   },
+   "sites": {
+    "added": 32,
+    "moved": 42431,
+    "same": 68571
+   },
+   "symbols": {
+    "added": 7,
+    "moved": 12523,
+    "same": 19570
+   }
+  },
+  "names": 1442,
+  "sha": "9d350bdbec633a7d7dee632a7311a0035cbc8dab532246674c5e119f222f816b",
+  "size": {
+   "scopes": 2361,
+   "sites": 111034,
+   "symbols": 32100
+  }
+ },
+ "FH": {
+  "bytes": 900257,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -9930,0 +9931,4 @@",
+   "+    fresh=current and (plain or alt) and bool(self.cart_lines)",
+   "+    asked=fresh and self.gate_stage in ('','order') and rx('(?:may i place|do you approve) this order(?: now)?[?]',text,re.I)",
+   "+    revoked=fresh and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',' '.join(reply.split())if asked else reply)",
+   "+    if asked and (revoked or rx('no[.!]?',reply)):self.cart_only=getattr(self,'cart_only',False)",
+   "@@ -9946 +9950 @@",
+   "-        if current and (plain or alt) and self.cart_lines and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "+        if revoked or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)"
+  ],
+  "functions": [
+   "CartGate.message_evidence"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 918,
+    "same": 1443
+   },
+   "sites": {
+    "added": 36,
+    "moved": 42431,
+    "same": 68571
+   },
+   "symbols": {
+    "added": 7,
+    "moved": 12523,
+    "same": 19570
+   }
+  },
+  "names": 1442,
+  "sha": "08880b0bbc2df765b6767bda81331bca0c0533bd9425a5de5bfbbfcdbdeaabe4",
+  "size": {
+   "scopes": 2361,
+   "sites": 111038,
+   "symbols": 32100
+  }
+ },
+ "FT": {
+  "bytes": 900274,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -1996,0 +1997 @@",
+   "+        self.cart_only=getattr(self,'cart_only',False)",
+   "@@ -9930,0 +9932,4 @@",
+   "+    fresh=current and (plain or alt) and bool(self.cart_lines)",
+   "+    asked=fresh and self.gate_stage in ('','order') and text=='May I place this order?'",
+   "+    revoked=fresh and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',' '.join(reply.split())if asked else reply)",
+   "+    if asked and (revoked or rx('no[.!]?',reply)):self.cart_only=getattr(self,'cart_only',False)",
+   "@@ -9946 +9951 @@",
+   "-        if current and (plain or alt) and self.cart_lines and rx(r'i (?:withdraw|revoke|rescind|take back) my (?:approval|permission|consent)[.!]?',reply) or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)",
+   "+        if revoked or (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)"
+  ],
+  "functions": [
+   "CartGate.message_evidence",
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 2077,
+    "same": 284
+   },
+   "sites": {
+    "added": 39,
+    "moved": 100303,
+    "same": 10699
+   },
+   "symbols": {
+    "added": 7,
+    "moved": 28871,
+    "same": 3222
+   }
+  },
+  "names": 1442,
+  "sha": "fc2b0838625dd813dd10a13646842ee522d5b0612d1c9c603e032a93f2466a0a",
+  "size": {
+   "scopes": 2361,
+   "sites": 111041,
+   "symbols": 32100
+  }
+ },
+ "T": {
+  "bytes": 900010,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -1996,0 +1997 @@",
+   "+        self.cart_only=getattr(self,'cart_only',False)"
+  ],
+  "functions": [
+   "Runtime.act"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 2077,
+    "same": 284
+   },
+   "sites": {
+    "added": 7,
+    "moved": 100303,
+    "same": 10699
+   },
+   "symbols": {
+    "moved": 28871,
+    "same": 3222
+   }
+  },
+  "names": 1442,
+  "sha": "8a3bd9ba95aa2fb5513b07cb0adf347be13a4dcf8c75584690989068f18768ed",
+  "size": {
+   "scopes": 2361,
+   "sites": 111009,
+   "symbols": 32093
+  }
+ }
+}
