@@ -1,0 +1,265 @@
+{
+ "added_loads": 865,
+ "after": {
+  "counts": {
+   "LOAD_CLOSURE": 937,
+   "LOAD_DEREF": 5336,
+   "LOAD_FAST": 30071,
+   "LOAD_FAST_AND_CLEAR": 1523,
+   "LOAD_FAST_CHECK": 164,
+   "LOAD_GLOBAL": 8601,
+   "LOAD_NAME": 386,
+   "arcs": 49483,
+   "loads": 47018,
+   "multiple_origins": 1734
+  },
+  "scopes": 2144,
+  "sha256": "f8e65946a087caab3c38386106fe61bff02ddc020af9ae66d4b367fcdd8f2c1b"
+ },
+ "archive": "b5dde12c58c525af491235bf521c4e070f13795d82eab13b37de61c1d85760a1",
+ "before": {
+  "counts": {
+   "LOAD_CLOSURE": 937,
+   "LOAD_DEREF": 5290,
+   "LOAD_FAST": 30043,
+   "LOAD_FAST_AND_CLEAR": 1523,
+   "LOAD_FAST_CHECK": 162,
+   "LOAD_GLOBAL": 7830,
+   "LOAD_NAME": 372,
+   "arcs": 48619,
+   "loads": 46157,
+   "multiple_origins": 1733
+  },
+  "scopes": 2144,
+  "sha256": "4ccdf4029b91dd4433ba1ebf9b040ca5be1e7ff93cd9e1d06d573fa28e266b81"
+ },
+ "current": {
+  "aliases": 47,
+  "attribute_sites": 13933,
+  "bytecode_scopes": 2144,
+  "calls": 6405,
+  "checked_reads": 164,
+  "classes": 38,
+  "cross_area": 192,
+  "field_sites": 4735,
+  "fields": 619,
+  "functions": 1290,
+  "lambda_scopes": 130,
+  "local_slots": 11287,
+  "loom": 323,
+  "multi_writer": 267,
+  "name_slots": 20049,
+  "sites": 58284,
+  "source": "4387252547d3c2ce372137ecd7965df316f33390f2c238fad9070e891d696fc2",
+  "top": [
+   "Loom.version",
+   "Loom.chat",
+   "Loom.cart_seen_at",
+   "Loom.checkout_quote_pending",
+   "Loom.items",
+   "Loom.checkout_quote_start",
+   "Loom.refused_baskets",
+   "Loom.compare_ok",
+   "Loom.queued",
+   "Loom.checkout_quote_checked",
+   "Loom.checkout_pending",
+   "Loom.mandate",
+   "Loom.compare_bad",
+   "Loom.gate_msgs",
+   "Loom.held_call",
+   "Loom.link_notes",
+   "Loom.lane_used",
+   "Loom.leads",
+   "Loom.payment_receipt",
+   "Loom.follow_up",
+   "Loom.budget",
+   "Loom.brief",
+   "Loom.env",
+   "Loom.facts_from",
+   "Loom.pay_term"
+  ],
+  "unresolved": []
+ },
+ "extra_check": [
+  "Interview.note_reply@7986",
+  "eligible",
+  "8300 LOAD_FAST",
+  [
+   "8295 STORE_FAST"
+  ]
+ ],
+ "groups": {
+  "amount": {
+   "fields": 33,
+   "roots": 11
+  },
+  "authority": {
+   "fields": 75,
+   "roots": 19
+  },
+  "brief": {
+   "fields": 9,
+   "roots": 9
+  },
+  "dimensions": {
+   "fields": 1,
+   "roots": 12
+  },
+  "edits": {
+   "fields": 65,
+   "roots": 10
+  },
+  "effects": {
+   "fields": 83,
+   "roots": 10
+  },
+  "entry": {
+   "fields": 83,
+   "roots": 11
+  },
+  "evidence": {
+   "fields": 7,
+   "roots": 12
+  },
+  "exit": {
+   "fields": 75,
+   "roots": 11
+  },
+  "identity": {
+   "fields": 15,
+   "roots": 7
+  },
+  "parse": {
+   "fields": 22,
+   "roots": 9
+  },
+  "pricing": {
+   "fields": 51,
+   "roots": 8
+  },
+  "questions": {
+   "fields": 114,
+   "roots": 24
+  },
+  "supply": {
+   "fields": 70,
+   "roots": 19
+  }
+ },
+ "matched": 46153,
+ "old": {
+  "aliases": 46,
+  "attribute_sites": 13864,
+  "bytecode_scopes": 2144,
+  "calls": 6389,
+  "checked_reads": 162,
+  "classes": 38,
+  "cross_area": 192,
+  "field_sites": 4695,
+  "fields": 619,
+  "functions": 1290,
+  "lambda_scopes": 130,
+  "local_slots": 11286,
+  "loom": 323,
+  "multi_writer": 267,
+  "name_slots": 19486,
+  "sites": 57376,
+  "source": "940d252555b1a8d006c096ba86ba24e77bfa61db6336894da53b67ed5abc70a6",
+  "top": [
+   "Loom.version",
+   "Loom.chat",
+   "Loom.cart_seen_at",
+   "Loom.checkout_quote_pending",
+   "Loom.items",
+   "Loom.checkout_quote_start",
+   "Loom.refused_baskets",
+   "Loom.compare_ok",
+   "Loom.queued",
+   "Loom.checkout_quote_checked",
+   "Loom.checkout_pending",
+   "Loom.mandate",
+   "Loom.compare_bad",
+   "Loom.held_call",
+   "Loom.link_notes",
+   "Loom.gate_msgs",
+   "Loom.lane_used",
+   "Loom.leads",
+   "Loom.payment_receipt",
+   "Loom.follow_up",
+   "Loom.budget",
+   "Loom.brief",
+   "Loom.env",
+   "Loom.facts_from",
+   "Loom.pay_term"
+  ],
+  "unresolved": []
+ },
+ "original": {
+  "Del": 9,
+  "Load": 2547,
+  "Store": 243,
+  "add": 108,
+  "append": 332,
+  "clear": 3,
+  "constant": 13680,
+  "default": 143,
+  "discard": 11,
+  "extend": 13,
+  "get": 1094,
+  "insert": 4,
+  "keyword": 258,
+  "mapping": 1518,
+  "parameter": 3787,
+  "pop": 29,
+  "remove": 5,
+  "setdefault": 45,
+  "update": 41
+ },
+ "rerouted": [
+  [
+   "CartGate.approval_hold@10475",
+   "explicit",
+   "10486 LOAD_FAST",
+   [
+    "10478 STORE_FAST"
+   ]
+  ],
+  [
+   "CartGate.approval_hold@10475",
+   "explicit",
+   "10489 LOAD_FAST",
+   [
+    "10478 STORE_FAST"
+   ]
+  ],
+  [
+   "CartGate.approval_hold@10475",
+   "explicit",
+   "10490 LOAD_FAST",
+   [
+    "10478 STORE_FAST"
+   ]
+  ]
+ ],
+ "trial": {
+  "Del": 9,
+  "Load": 2549,
+  "Store": 243,
+  "add": 108,
+  "append": 332,
+  "clear": 3,
+  "constant": 12996,
+  "default": 143,
+  "discard": 11,
+  "extend": 13,
+  "get": 1096,
+  "insert": 4,
+  "keyword": 261,
+  "mapping": 1519,
+  "parameter": 3787,
+  "pop": 29,
+  "remove": 5,
+  "setdefault": 45,
+  "update": 41
+ }
+}

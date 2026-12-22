@@ -1,0 +1,4531 @@
+{
+ "archive": "a64b313d7da5aad415d7ee63da6e93e4dbbd444d401284b22dfec3921409ae44",
+ "graph": "fbd1ab2e82e875b5fcd700bfa14e4c513d129c681ad44ba35bc6a2fa5917db13",
+ "programs": {
+  "base": {
+   "bytes": 899708,
+   "room": 291,
+   "sha256": "940d252555b1a8d006c096ba86ba24e77bfa61db6336894da53b67ed5abc70a6"
+  },
+  "base110": {
+   "bytes": 899689,
+   "room": 310,
+   "sha256": "9be35dde69725042b2e8a665a91749a4b5bed3452a63072fb5c96023d3505b7f"
+  },
+  "blind": {
+   "bytes": 897961,
+   "room": 2038,
+   "sha256": "0b68b923648ed36e716ce4285d0f061e0e156d43962fdca1e0492de17d38af00"
+  },
+  "compact": {
+   "bytes": 898758,
+   "room": 1241,
+   "sha256": "2edbda786bc75d96c897335cc8787596588b350815f21b9be0c7128f7a7ec995"
+  },
+  "joined": {
+   "bytes": 899258,
+   "room": 741,
+   "sha256": "0b482f28a37aa5acd7f6376bc27bf75a45fdae06440b840b73baf774f37534ef"
+  },
+  "reference": {
+   "bytes": 899315,
+   "room": 684,
+   "sha256": "632a168245f37aa160f11db0cdead1961d0e1e9155629b210b51e2b3aa20994c"
+  },
+  "selected": {
+   "bytes": 898914,
+   "room": 1085,
+   "sha256": "4387252547d3c2ce372137ecd7965df316f33390f2c238fad9070e891d696fc2"
+  }
+ },
+ "summary": {
+  "blind": {
+   "added": 557,
+   "changed": 928,
+   "changed_scopes": [
+    "<module>@1",
+    "CartCheck.active_review.<locals>.<genexpr>@11781",
+    "CartCheck.active_review@11774",
+    "CartCheck.check_cart.<locals>.<genexpr>@12013",
+    "CartCheck.check_cart@11959",
+    "CartCheck.check_overruled@12036",
+    "CartCheck.check_prompt@12228",
+    "CartCheck.named_improves@11854",
+    "CartCheck.need_points@11918",
+    "CartCheck.offer_tool@12361",
+    "CartCheck.remember_review@11788",
+    "CartCheck.review_facts@11735",
+    "CartCheck.review_listing@12146",
+    "CartCheck.review_objective@12198",
+    "CartCheck.review_price@12108",
+    "CartCheck.review_problem.<locals>.<genexpr>@12072",
+    "CartCheck.review_problem@12046",
+    "CartCheck.review_requirement@12075",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11835",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11845",
+    "CartCheck.review_verdict@11801",
+    "CartCheck.take_fit@12460",
+    "CartFill.carry_plan@12799",
+    "CartFill.cart_early_lines@12664",
+    "CartFill.complete_cart@12747",
+    "CartFill.fill_empty_cart@12507",
+    "CartFit.bound_key@11518",
+    "CartFit.cheapest_sets@11411",
+    "CartFit.code_faults_of.<locals>.<lambda>@11336",
+    "CartFit.code_tally@11391",
+    "CartFit.fit_index@11190",
+    "CartFit.fit_set@11245",
+    "CartFit.link_holds@11261",
+    "CartFit.pair_links@11317",
+    "CartFit.priced_shelves.<locals>.<genexpr>@11437",
+    "CartFit.priced_shelves.<locals>.<lambda>@11437",
+    "CartFit.priced_shelves@11436",
+    "CartFit.tally_text.<locals>.<genexpr>@11408",
+    "CartFit.tally_text@11406",
+    "CartGate.after_total.<locals>.<genexpr>@10727",
+    "CartGate.after_total@10726",
+    "CartGate.approval_context.<locals>.<genexpr>@10437",
+    "CartGate.approval_due.<locals>.<genexpr>@10331",
+    "CartGate.approval_due@10330",
+    "CartGate.approval_hold@10475",
+    "CartGate.approved_note.<locals>.<genexpr>@10809",
+    "CartGate.approved_note@10808",
+    "CartGate.code_gate@10671",
+    "CartGate.confirm_later@10509",
+    "CartGate.due_steps@10780",
+    "CartGate.gate@10533",
+    "CartGate.gate_prompt.<locals>.<genexpr>@10799",
+    "CartGate.gate_prompt.<locals>.<genexpr>@10799+",
+    "CartGate.gate_prompt.<locals>.<genexpr>@10799++",
+    "CartGate.gate_prompt@10798",
+    "CartGate.inactive_notice.<locals>.<genexpr>@10730",
+    "CartGate.inactive_notice.<locals>.<genexpr>@10730+",
+    "CartGate.inactive_notice@10728",
+    "CartGate.order_args@10308",
+    "CartGate.order_reserve@10461",
+    "CartGate.tell_total@10396",
+    "CartGate.unproven_steps.<locals>.<genexpr>@10803",
+    "CartGate.unproven_steps@10801",
+    "CartLines.cart_calls.<locals>.<genexpr>@11038",
+    "CartLines.cart_calls@11029",
+    "CartLines.cart_sets.<locals>.<genexpr>@11100",
+    "CartLines.cart_sets@11096",
+    "CartLines.count_keys.<locals>.<genexpr>@11007+",
+    "CartLines.count_keys.<locals>.<genexpr>@11008",
+    "CartLines.count_keys@11005",
+    "CartLines.count_line.<locals>.<genexpr>@11175",
+    "CartLines.count_line@11172",
+    "CartLines.resolve_ids@11063",
+    "CartLines.whole_removal.<locals>.<genexpr>@11103",
+    "CartLines.whole_removal@11101",
+    "CatalogOpens.compare_room@4131",
+    "CatalogOpens.compare_said.<locals>.<genexpr>@4128",
+    "CatalogOpens.compare_said@4126",
+    "CatalogOpens.page_tools@3976",
+    "CatalogPages.opens_paging@3927",
+    "CatalogPages.page_figures@3853",
+    "CatalogPages.paging@3848",
+    "CatalogPages.shape_named@3839",
+    "CatalogPages.told_count@3943",
+    "CatalogRows.key_table@3512",
+    "CatalogRows.row_ids@3391",
+    "CatalogRows.single_target.<locals>.<genexpr>@3610",
+    "CatalogRows.single_target@3606",
+    "CatalogRows.table_of@3535",
+    "CatalogRows.twins@3583",
+    "Chains.early_trail@8620",
+    "Chains.find_link@9132",
+    "Chains.last_page_value@8767",
+    "Chains.read_further@9109",
+    "Chains.read_shop_on@9101",
+    "Chains.rows_block@9221",
+    "Chains.shop_of_dead_end@9190",
+    "Chains.trail@8855",
+    "Chains.trail_chains@8670",
+    "Chains.trail_prompt@8820",
+    "Ending.aside_breaks.<locals>.<genexpr>@13012",
+    "Ending.aside_breaks@12996",
+    "Ending.audit_call@12966",
+    "Ending.bare_finish@13255",
+    "Ending.cap_stop@13269",
+    "Ending.checkout_note_stock@13575",
+    "Ending.checkout_observed.<locals>.<genexpr>@13725",
+    "Ending.checkout_observed@13705",
+    "Ending.checkout_refused@13496",
+    "Ending.finish@13280",
+    "Ending.order_proven@13922",
+    "Ending.planned_fits@13359",
+    "Ending.purchase_hold@13094",
+    "Ending.quiet@13164",
+    "Ending.quote_lines.<locals>.<genexpr>@13626",
+    "Ending.quote_lines@13618",
+    "Ending.refresh_checkout@13777",
+    "Ending.sound_end@13217",
+    "Ending.stated_limit_hold.<locals>.<genexpr>@13373",
+    "Ending.stated_limit_hold@13371",
+    "Ending.whole_cart@13386",
+    "Follow.chain_line@10238",
+    "Follow.facts_view@9669",
+    "Follow.first_mode@9899",
+    "Follow.fix_sweep@10301",
+    "Follow.follow_chains@10132",
+    "Follow.link_fix@10250",
+    "Follow.mode_by_cost@9906",
+    "Follow.note_unread@9805",
+    "Follow.page_view@9664",
+    "Follow.same_link@9515",
+    "Follow.shop_sweep@9755",
+    "Follow.side_room@9647",
+    "Follow.sweep_look@9867",
+    "Follow.union_store@10123",
+    "Follow.values_page@9970",
+    "Follow.view_batch@9677",
+    "Interview.finish_ask@7580",
+    "Interview.interview@7446",
+    "Interview.late_value_search@7542",
+    "Interview.message_args@7417",
+    "Interview.note_reply.<locals>.<genexpr>@8023+++",
+    "Interview.note_reply.<locals>.<genexpr>@8024",
+    "Interview.note_reply.<locals>.<genexpr>@8030",
+    "Interview.note_reply.<locals>.<genexpr>@8037",
+    "Interview.note_reply.<locals>.<genexpr>@8252",
+    "Interview.note_reply.<locals>.<genexpr>@8262",
+    "Interview.note_reply.<locals>.<genexpr>@8372",
+    "Interview.note_reply.<locals>.<genexpr>@8395",
+    "Interview.note_reply.<locals>.<genexpr>@8405+",
+    "Interview.note_reply.<locals>.<genexpr>@8405++",
+    "Interview.note_reply.<locals>.<genexpr>@8405+++",
+    "Interview.note_reply.<locals>.<genexpr>@8405++++",
+    "Interview.note_reply.<locals>.<lambda>@8336",
+    "Interview.note_reply@7986",
+    "Loom.buy_holds@14508",
+    "Loom.call_reply@14360",
+    "Loom.carry_out.<locals>.<genexpr>@14662",
+    "Loom.carry_out@14620",
+    "Loom.clean_call@14889",
+    "Loom.gap_state@13993",
+    "Loom.join_opens@14092",
+    "Loom.joined_calls@14106",
+    "Loom.last_state@14820",
+    "Loom.run@14747",
+    "Loom.scale_calls@14765",
+    "Loom.swap_checkout@14322",
+    "Loom.tools_kept@14068",
+    "Loom.turns@14826",
+    "Loom.views_ahead@14118",
+    "Request.brief_conflicts@2963",
+    "Request.brief_prompt@2913",
+    "Request.budget_fields@2935",
+    "Request.checked_brief@2922",
+    "Request.counts_only.<locals>.<genexpr>@2610",
+    "Request.counts_only@2609",
+    "Request.facts_entry.<locals>.<genexpr>@3290",
+    "Request.item_limits.<locals>.<genexpr>@2787",
+    "Request.item_limits@2780",
+    "Request.keep_messages.<locals>.<genexpr>@2854",
+    "Request.keep_messages@2849",
+    "Request.ledger@3223",
+    "Request.price_limit@3163",
+    "Request.read_budget@2343",
+    "Request.read_forbidden@2990",
+    "Request.read_items@2857",
+    "Request.read_request@2998",
+    "Request.record_spending@2457",
+    "Request.reported_payable@2685",
+    "Request.reread_brief@2975",
+    "Request.shared_shelf@3109",
+    "Request.split_ends@3059",
+    "Request.tool_text.<locals>.<genexpr>@3336",
+    "Request.tool_text@3332",
+    "Request.transaction_price@2645",
+    "Request.unspelled@2307",
+    "Request.untested@3174",
+    "Runtime.__init__@1898",
+    "Runtime.act@2172",
+    "SearchCaps.cap_group@5439",
+    "SearchCaps.cap_ignored.<locals>.priced@5314",
+    "SearchCaps.cap_keys@5435",
+    "SearchCaps.cover_of_call@5530",
+    "SearchCaps.hold_low_cap@5636",
+    "SearchCaps.reach_rows@5564",
+    "SearchCaps.unsaid_args@5454",
+    "SearchCaps.unsaid_hold@5619",
+    "SearchDepth.can_open@5169",
+    "SearchDepth.change_any@5116",
+    "SearchDepth.change_cut@5126",
+    "SearchDepth.deep_on@5012",
+    "SearchDepth.deep_several@5083",
+    "SearchDepth.fill_at_decline@4851",
+    "SearchDepth.judged_cart_hold@4796",
+    "SearchDepth.more_pages@4903",
+    "SearchDepth.note_read_on@5213",
+    "SearchDepth.page_top@4969",
+    "SearchDepth.sets_to_read@5210",
+    "SearchDepth.walk_below@5218",
+    "SearchDepth.walk_deeper@5269",
+    "SearchHunt.cap_by_count@6071",
+    "SearchHunt.cut_args@6126",
+    "SearchHunt.hunt_cheaper@6264",
+    "SearchHunt.hunt_item@6377",
+    "SearchHunt.hunt_single_words@6394",
+    "SearchHunt.probe_counts@6524",
+    "SearchHunt.query_limit@6108",
+    "SearchHunt.read_before_note@6215",
+    "SearchHunt.read_covers_on@6422",
+    "SearchHunt.run_hunts@6288",
+    "SearchOpening.edge_pages@6807",
+    "SearchOpening.first_look@6681",
+    "SearchOpening.last_page_first@6646",
+    "SearchOpening.page_number_args@6662",
+    "SearchOpening.parts_order@6853",
+    "SearchOpening.reread_first_page@6666",
+    "SearchOpening.series_tally@6872",
+    "SearchOpening.widen@6928",
+    "SearchQuery.kept_args.<locals>.<genexpr>@7061",
+    "SearchQuery.kept_args@7056",
+    "SearchQuery.several_words@7234",
+    "SearchQuery.trail_glued@7102",
+    "SearchRank.change_walk@5693",
+    "SearchRank.open_near_pool@5922",
+    "SearchRank.open_unfit_rows@5832",
+    "SearchRank.open_unstated@5992",
+    "SearchStore.deepen_result@4489",
+    "SearchStore.judge_store@4360",
+    "SearchStore.page_reach@4323",
+    "SearchStore.single_stated@4548",
+    "SearchStore.single_values@4598",
+    "SearchStore.tally_order@4333",
+    "_EnvLane.drop.<locals>.<genexpr>@1807",
+    "_EnvLane.drop@1801",
+    "_EnvLane.keep_group@1879",
+    "_brief_limits@1021",
+    "_coerced@1346",
+    "_filler@1483",
+    "_merged@1262",
+    "_resolved@1228",
+    "_shape@1311",
+    "_shape_inside@1365",
+    "agent_main@14902"
+   ],
+   "existing_uses": 64835,
+   "indirect_added": 350,
+   "indirect_removed": 350,
+   "introduced": {
+    "<module>@1": [
+     "ABT",
+     "ARG",
+     "BID",
+     "BUD",
+     "BUYER",
+     "CMP",
+     "CNT",
+     "COND",
+     "DENY",
+     "DESC",
+     "DONE",
+     "END",
+     "FACT",
+     "FIND",
+     "INT",
+     "ITM",
+     "LES",
+     "LNS",
+     "MAX",
+     "MAXLEN",
+     "MIN",
+     "MRK",
+     "NEED",
+     "NEXT",
+     "OBSV",
+     "OFF",
+     "ONE",
+     "ORD",
+     "PERMIT",
+     "PRC",
+     "RANK",
+     "REASON",
+     "REQ",
+     "SCOPE",
+     "SENT",
+     "SRC",
+     "STA",
+     "STK",
+     "STP",
+     "TOT",
+     "UNCLEAR",
+     "UNK",
+     "VAL",
+     "VIEW",
+     "VLS",
+     "YES"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11781": [
+     "FACT",
+     "NEED",
+     "SRC",
+     "STA"
+    ],
+    "CartCheck.active_review@11774": [
+     "STA"
+    ],
+    "CartCheck.budget_change@11952": [
+     "BUD"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@12013": [
+     "STA"
+    ],
+    "CartCheck.check_cart@11959": [
+     "ABT",
+     "STA",
+     "UNCLEAR"
+    ],
+    "CartCheck.check_overruled@12036": [
+     "ABT",
+     "STA"
+    ],
+    "CartCheck.check_prompt@12228": [
+     "LNS",
+     "PRC"
+    ],
+    "CartCheck.named_improves@11854": [
+     "STA"
+    ],
+    "CartCheck.need_points@11918": [
+     "PRC"
+    ],
+    "CartCheck.offer_tool@12361": [
+     "OFF"
+    ],
+    "CartCheck.remember_review@11788": [
+     "FACT"
+    ],
+    "CartCheck.review_facts@11735": [
+     "ABT",
+     "STA",
+     "STK"
+    ],
+    "CartCheck.review_listing@12146": [
+     "STK"
+    ],
+    "CartCheck.review_objective@12198": [
+     "FACT",
+     "NEED",
+     "RANK",
+     "SRC",
+     "STA",
+     "UNCLEAR",
+     "VLS"
+    ],
+    "CartCheck.review_price@12108": [
+     "FACT",
+     "LES",
+     "NEED",
+     "SRC",
+     "STA",
+     "UNCLEAR",
+     "UNK"
+    ],
+    "CartCheck.review_problem.<locals>.<genexpr>@12072": [
+     "STA"
+    ],
+    "CartCheck.review_problem@12046": [
+     "FACT",
+     "SRC",
+     "STA",
+     "STK",
+     "UNCLEAR"
+    ],
+    "CartCheck.review_requirement@12075": [
+     "FACT",
+     "NEED",
+     "PRC",
+     "SRC",
+     "STA",
+     "UNCLEAR"
+    ],
+    "CartCheck.review_stamp@11769": [
+     "RANK"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11835": [
+     "STA"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11845": [
+     "STA"
+    ],
+    "CartCheck.review_verdict@11801": [
+     "ABT",
+     "FACT"
+    ],
+    "CartCheck.take_fit@12460": [
+     "PRC"
+    ],
+    "CartFill.carry_plan@12799": [
+     "LNS",
+     "ORD"
+    ],
+    "CartFill.cart_early_lines@12664": [
+     "LNS"
+    ],
+    "CartFill.complete_cart@12747": [
+     "LNS"
+    ],
+    "CartFill.fill_empty_cart@12507": [
+     "LNS"
+    ],
+    "CartFill.short_pairs@12609": [
+     "DESC"
+    ],
+    "CartFit.bound_key@11518": [
+     "MAX",
+     "MIN",
+     "VAL"
+    ],
+    "CartFit.cheapest_sets@11411": [
+     "MRK"
+    ],
+    "CartFit.code_faults_of.<locals>.<lambda>@11336": [
+     "MRK"
+    ],
+    "CartFit.code_faults_of@11335": [
+     "UNK"
+    ],
+    "CartFit.code_tally@11391": [
+     "MRK"
+    ],
+    "CartFit.fit_index@11190": [
+     "MRK"
+    ],
+    "CartFit.fit_set@11245": [
+     "MRK"
+    ],
+    "CartFit.fit_unread@11350": [
+     "MRK"
+    ],
+    "CartFit.learn_fit_words@11209": [
+     "MRK"
+    ],
+    "CartFit.link_faults@11265": [
+     "MRK"
+    ],
+    "CartFit.link_holds@11261": [
+     "MRK"
+    ],
+    "CartFit.link_system@11251": [
+     "MRK"
+    ],
+    "CartFit.need_stated@11482": [
+     "MAX",
+     "MIN"
+    ],
+    "CartFit.pair_links@11317": [
+     "MRK",
+     "UNK"
+    ],
+    "CartFit.priced_shelves.<locals>.<genexpr>@11437": [
+     "MRK"
+    ],
+    "CartFit.series_for@11281": [
+     "MRK"
+    ],
+    "CartFit.tally_text@11406": [
+     "MRK"
+    ],
+    "CartGate.after_total.<locals>.<genexpr>@10727": [
+     "COND",
+     "ORD"
+    ],
+    "CartGate.approval_context.<locals>.<genexpr>@10437": [
+     "COND",
+     "ORD"
+    ],
+    "CartGate.approval_due.<locals>.<genexpr>@10331": [
+     "ORD"
+    ],
+    "CartGate.approval_hold@10475": [
+     "PERMIT"
+    ],
+    "CartGate.approved_note.<locals>.<genexpr>@10809": [
+     "ORD"
+    ],
+    "CartGate.code_gate@10671": [
+     "ORD"
+    ],
+    "CartGate.code_gate_text@10787": [
+     "ORD"
+    ],
+    "CartGate.confirm_later@10509": [
+     "ORD",
+     "PERMIT"
+    ],
+    "CartGate.due_steps@10780": [
+     "STP"
+    ],
+    "CartGate.duty_event@10445": [
+     "BUD",
+     "COND",
+     "PRC",
+     "STK"
+    ],
+    "CartGate.gate@10533": [
+     "DESC",
+     "END",
+     "ORD",
+     "STP"
+    ],
+    "CartGate.gate_prompt@10798": [
+     "ORD"
+    ],
+    "CartGate.inactive_notice.<locals>.<genexpr>@10730": [
+     "ORD"
+    ],
+    "CartGate.inactive_notice.<locals>.<genexpr>@10730+": [
+     "COND"
+    ],
+    "CartGate.inactive_notice@10728": [
+     "COND"
+    ],
+    "CartGate.order_args@10308": [
+     "BID"
+    ],
+    "CartGate.order_reserve@10461": [
+     "ORD",
+     "PERMIT"
+    ],
+    "CartGate.order_steps@10456": [
+     "ORD"
+    ],
+    "CartGate.purchase_duty_hold@10492": [
+     "ORD"
+    ],
+    "CartGate.tell_total@10396": [
+     "TOT"
+    ],
+    "CartGate.unproven_steps@10801": [
+     "LNS",
+     "ORD",
+     "STP"
+    ],
+    "CartLines.cart_account@10884": [
+     "SCOPE"
+    ],
+    "CartLines.cart_calls.<locals>.<genexpr>@11038": [
+     "INT"
+    ],
+    "CartLines.cart_calls@11029": [
+     "ITM",
+     "MIN"
+    ],
+    "CartLines.cart_sets.<locals>.<genexpr>@11100": [
+     "INT",
+     "MIN"
+    ],
+    "CartLines.count_keys.<locals>.<genexpr>@11008": [
+     "INT"
+    ],
+    "CartLines.count_keys@11005": [
+     "REQ"
+    ],
+    "CartLines.count_line.<locals>.<genexpr>@11175": [
+     "INT"
+    ],
+    "CartLines.note_cart@11110": [
+     "ITM"
+    ],
+    "CartLines.resolve_ids@11063": [
+     "CMP",
+     "OFF"
+    ],
+    "CartLines.whole_removal.<locals>.<genexpr>@11103": [
+     "INT"
+    ],
+    "CartLines.whole_removal@11101": [
+     "MAX"
+    ],
+    "CatalogOpens.compare_bare@3987": [
+     "OFF"
+    ],
+    "CatalogOpens.compare_batches@4073": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_facts@3985": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_room@4131": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_said.<locals>.<genexpr>@4128": [
+     "DESC"
+    ],
+    "CatalogOpens.compare_said@4126": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_target@4119": [
+     "CMP",
+     "REQ"
+    ],
+    "CatalogOpens.page_tools@3976": [
+     "CMP",
+     "OFF"
+    ],
+    "CatalogPages.call_mark@3917": [
+     "NEXT"
+    ],
+    "CatalogPages.note_read@3931": [
+     "END",
+     "VIEW"
+    ],
+    "CatalogPages.opens_paging@3927": [
+     "MIN"
+    ],
+    "CatalogPages.page_figures@3853": [
+     "CNT",
+     "NEXT"
+    ],
+    "CatalogPages.page_read@3964": [
+     "CMP",
+     "OFF"
+    ],
+    "CatalogPages.paging@3848": [
+     "CNT",
+     "NEXT"
+    ],
+    "CatalogPages.read_shape@3817": [
+     "PRC",
+     "STK"
+    ],
+    "CatalogPages.shape_named@3839": [
+     "CNT",
+     "NEXT",
+     "PRC",
+     "STK"
+    ],
+    "CatalogPages.told_count@3943": [
+     "CNT"
+    ],
+    "CatalogRows.key_table@3512": [
+     "VLS"
+    ],
+    "CatalogRows.row_ids@3391": [
+     "CMP",
+     "OFF"
+    ],
+    "CatalogRows.single_target@3606": [
+     "REQ"
+    ],
+    "CatalogRows.table_of@3535": [
+     "VLS"
+    ],
+    "CatalogRows.twins@3583": [
+     "VLS"
+    ],
+    "Chains.chain_ending@8735": [
+     "VAL"
+    ],
+    "Chains.chain_hole@8729": [
+     "ABT"
+    ],
+    "Chains.doubt_wording@8739": [
+     "ABT"
+    ],
+    "Chains.early_trail@8620": [
+     "VLS"
+    ],
+    "Chains.fill_shown@8604": [
+     "MRK"
+    ],
+    "Chains.find_link@9132": [
+     "ABT"
+    ],
+    "Chains.last_page_value@8767": [
+     "VAL"
+    ],
+    "Chains.read_further@9109": [
+     "CNT"
+    ],
+    "Chains.read_shop_on@9101": [
+     "CNT"
+    ],
+    "Chains.rows_block@9221": [
+     "ABT"
+    ],
+    "Chains.shop_of_dead_end@9190": [
+     "ABT"
+    ],
+    "Chains.show_links@8588": [
+     "MRK"
+    ],
+    "Chains.trail@8855": [
+     "OFF"
+    ],
+    "Chains.trail_chains@8670": [
+     "ABT",
+     "VAL"
+    ],
+    "Chains.trail_prompt@8820": [
+     "LNS"
+    ],
+    "Chains.walk_kept@8752": [
+     "VAL"
+    ],
+    "Chains.weigh_links@8984": [
+     "ABT"
+    ],
+    "Ending.aside_breaks@12996": [
+     "ITM",
+     "NEED"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@13048": [
+     "STA"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@13060": [
+     "STA"
+    ],
+    "Ending.audit_call@12966": [
+     "ABT"
+    ],
+    "Ending.bare_finish@13255": [
+     "BID",
+     "END"
+    ],
+    "Ending.can_refuse@13249": [
+     "END"
+    ],
+    "Ending.cap_stop@13269": [
+     "COND",
+     "END",
+     "PERMIT"
+    ],
+    "Ending.checkout_note_stock@13575": [
+     "STK"
+    ],
+    "Ending.checkout_observed@13705": [
+     "LNS",
+     "PRC",
+     "STK",
+     "TOT",
+     "VIEW"
+    ],
+    "Ending.checkout_refused@13496": [
+     "BUD",
+     "PRC",
+     "STK"
+    ],
+    "Ending.ending_action@13028": [
+     "BID",
+     "END",
+     "UNK"
+    ],
+    "Ending.finish@13280": [
+     "DENY",
+     "END",
+     "ORD"
+    ],
+    "Ending.order_proven@13922": [
+     "FACT",
+     "NEED",
+     "ORD",
+     "SRC",
+     "VLS"
+    ],
+    "Ending.plain_decline@13181": [
+     "MAXLEN"
+    ],
+    "Ending.planned_fits@13359": [
+     "TOT"
+    ],
+    "Ending.proven_basket@13801": [
+     "SCOPE"
+    ],
+    "Ending.purchase_hold@13094": [
+     "STK",
+     "VIEW"
+    ],
+    "Ending.quiet@13164": [
+     "DENY",
+     "DESC",
+     "END",
+     "MAXLEN",
+     "REQ"
+    ],
+    "Ending.quote_lines.<locals>.<genexpr>@13626": [
+     "DESC"
+    ],
+    "Ending.quote_lines@13618": [
+     "CNT",
+     "PRC"
+    ],
+    "Ending.refresh_checkout@13777": [
+     "OFF",
+     "VIEW"
+    ],
+    "Ending.sound_end@13217": [
+     "DONE",
+     "LNS"
+    ],
+    "Ending.stated_limit_hold.<locals>.<genexpr>@13373": [
+     "PRC"
+    ],
+    "Ending.whole_cart@13386": [
+     "DENY",
+     "LNS"
+    ],
+    "Follow.chain_line@10238": [
+     "STP"
+    ],
+    "Follow.facts_view@9669": [
+     "OFF"
+    ],
+    "Follow.first_mode@9899": [
+     "TOT",
+     "VLS"
+    ],
+    "Follow.fix_sweep@10301": [
+     "STP"
+    ],
+    "Follow.follow_chains@10132": [
+     "STP"
+    ],
+    "Follow.link_fix@10250": [
+     "ABT",
+     "STP"
+    ],
+    "Follow.link_pick@9452": [
+     "VAL"
+    ],
+    "Follow.mode_by_cost@9906": [
+     "ONE"
+    ],
+    "Follow.note_unread@9805": [
+     "CMP",
+     "OFF"
+    ],
+    "Follow.page_view@9664": [
+     "OFF"
+    ],
+    "Follow.same_link@9515": [
+     "STP"
+    ],
+    "Follow.shop_sweep@9755": [
+     "STP",
+     "TOT"
+    ],
+    "Follow.side_room@9647": [
+     "CMP",
+     "OFF"
+    ],
+    "Follow.sweep_look@9867": [
+     "ONE",
+     "TOT",
+     "VLS"
+    ],
+    "Follow.sweep_values@9947": [
+     "ONE"
+    ],
+    "Follow.union_store@10123": [
+     "CNT",
+     "TOT"
+    ],
+    "Follow.values_page@9970": [
+     "CNT",
+     "TOT"
+    ],
+    "Follow.view_batch@9677": [
+     "CMP"
+    ],
+    "Interview.finish_ask@7580": [
+     "END"
+    ],
+    "Interview.interview@7446": [
+     "ORD",
+     "ORDER_HEAD",
+     "_f",
+     "_n",
+     "dict"
+    ],
+    "Interview.late_value_search@7542": [
+     "ITM"
+    ],
+    "Interview.listing@7609": [
+     "ONE"
+    ],
+    "Interview.lists_off@7612": [
+     "ONE"
+    ],
+    "Interview.message_args.<locals>.<lambda>@7426": [
+     "MAXLEN"
+    ],
+    "Interview.message_args@7417": [
+     "REQ"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8024": [
+     "VAL"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8030": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8252": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8262": [
+     "BUYER",
+     "SENT"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8287": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8290": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8295": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8372": [
+     "BUYER",
+     "SENT"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8395": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8405++++": [
+     "BUYER"
+    ],
+    "Interview.note_reply@7986": [
+     "BUYER",
+     "COND",
+     "LES",
+     "PRC",
+     "SENT",
+     "STK",
+     "VAL",
+     "VIEW",
+     "YES"
+    ],
+    "Loom.buy_holds@14508": [
+     "OBSV",
+     "VIEW"
+    ],
+    "Loom.call_reply@14360": [
+     "ARG",
+     "CMP",
+     "END",
+     "FIND",
+     "LNS",
+     "OFF",
+     "ORD"
+    ],
+    "Loom.carry_out.<locals>.<genexpr>@14662": [
+     "END",
+     "FIND"
+    ],
+    "Loom.carry_out@14620": [
+     "CMP",
+     "DONE",
+     "END",
+     "FIND",
+     "OFF",
+     "VIEW"
+    ],
+    "Loom.clean_call@14889": [
+     "ARG"
+    ],
+    "Loom.gap_state@13993": [
+     "CMP",
+     "PERMIT"
+    ],
+    "Loom.join_opens@14092": [
+     "ARG",
+     "CMP"
+    ],
+    "Loom.joined_calls@14106": [
+     "ARG"
+    ],
+    "Loom.last_state@14820": [
+     "END",
+     "PERMIT"
+    ],
+    "Loom.reply_moves@14221": [
+     "ARG"
+    ],
+    "Loom.run@14747": [
+     "DONE",
+     "STP"
+    ],
+    "Loom.run_calls@14333": [
+     "END"
+    ],
+    "Loom.scale_calls@14765": [
+     "ITM"
+    ],
+    "Loom.swap_checkout@14322": [
+     "ORD"
+    ],
+    "Loom.tools_kept@14068": [
+     "END",
+     "OFF",
+     "VIEW"
+    ],
+    "Loom.turns@14826": [
+     "COND",
+     "DENY",
+     "END"
+    ],
+    "Loom.views_ahead@14118": [
+     "ARG",
+     "OFF"
+    ],
+    "Request.brief_conflicts@2963": [
+     "ITM",
+     "SCOPE"
+    ],
+    "Request.brief_entries@3266": [
+     "RANK"
+    ],
+    "Request.brief_prompt@2913": [
+     "DESC"
+    ],
+    "Request.budget_fields@2935": [
+     "BUD",
+     "ITM",
+     "SCOPE"
+    ],
+    "Request.checked_brief@2922": [
+     "BUD",
+     "SCOPE"
+    ],
+    "Request.choice_steps.<locals>.<genexpr>@2802": [
+     "ORD"
+    ],
+    "Request.choice_steps@2795": [
+     "OFF"
+    ],
+    "Request.counts_only@2609": [
+     "LNS"
+    ],
+    "Request.facts_entry@3287": [
+     "OFF"
+    ],
+    "Request.item_limits@2780": [
+     "BUD",
+     "SCOPE",
+     "TOT"
+    ],
+    "Request.items_of_brief@2867": [
+     "BUD",
+     "ITM"
+    ],
+    "Request.keep_messages.<locals>.<genexpr>@2854": [
+     "ORD"
+    ],
+    "Request.keep_messages@2849": [
+     "ORD"
+    ],
+    "Request.ledger@3223": [
+     "ORD"
+    ],
+    "Request.money_reading@2569": [
+     "PRC",
+     "TOT",
+     "VAL"
+    ],
+    "Request.per_item_budget@2287": [
+     "SCOPE"
+    ],
+    "Request.pick_text@3260": [
+     "RANK"
+    ],
+    "Request.price_limit@3163": [
+     "PRC"
+    ],
+    "Request.read_budget@2343": [
+     "BUD",
+     "ORD",
+     "UNK"
+    ],
+    "Request.read_forbidden@2990": [
+     "STP"
+    ],
+    "Request.read_limits@2329": [
+     "STP"
+    ],
+    "Request.read_process@2831": [
+     "ORD"
+    ],
+    "Request.read_request@2998": [
+     "BID",
+     "RANK"
+    ],
+    "Request.receipt_cost.<locals>.<genexpr>@2717": [
+     "TOT"
+    ],
+    "Request.receipt_cost@2713": [
+     "TOT"
+    ],
+    "Request.record_spending@2457": [
+     "LES",
+     "TOT",
+     "UNK"
+    ],
+    "Request.reported_payable@2685": [
+     "TOT"
+    ],
+    "Request.reread_brief@2975": [
+     "ITM"
+    ],
+    "Request.shared_shelf@3109": [
+     "ITM"
+    ],
+    "Request.spending_hold@2747": [
+     "TOT",
+     "UNK"
+    ],
+    "Request.spending_scope@2439": [
+     "TOT",
+     "UNK"
+    ],
+    "Request.split_ends@3059": [
+     "BID",
+     "END"
+    ],
+    "Request.status@3297": [
+     "ONE"
+    ],
+    "Request.tool_text@3332": [
+     "FIND",
+     "REQ"
+    ],
+    "Request.transaction_price@2645": [
+     "PRC"
+    ],
+    "Request.unspelled@2307": [
+     "CMP",
+     "FIND",
+     "OFF"
+    ],
+    "Request.untested@3174": [
+     "PRC"
+    ],
+    "Runtime.__init__@1898": [
+     "DONE"
+    ],
+    "Runtime.act@2172": [
+     "CMP",
+     "DENY",
+     "DONE",
+     "OBSV",
+     "OFF",
+     "UNK",
+     "VIEW"
+    ],
+    "Runtime.note_seen@2242": [
+     "OBSV"
+    ],
+    "SearchCaps.cap_group@5439": [
+     "DESC"
+    ],
+    "SearchCaps.cap_ignored.<locals>.priced@5314": [
+     "DESC"
+    ],
+    "SearchCaps.cap_keys@5435": [
+     "INT"
+    ],
+    "SearchCaps.cap_template@5396": [
+     "REQ"
+    ],
+    "SearchCaps.cover_of_call@5530": [
+     "NEXT"
+    ],
+    "SearchCaps.hold_low_cap@5636": [
+     "VAL"
+    ],
+    "SearchCaps.reach_rows@5564": [
+     "MAX",
+     "NEXT"
+    ],
+    "SearchCaps.shelf_by_use@5345": [
+     "NEXT"
+    ],
+    "SearchCaps.unsaid_args@5454": [
+     "DESC",
+     "INT",
+     "NEXT"
+    ],
+    "SearchCaps.unsaid_hold@5619": [
+     "REQ",
+     "VAL"
+    ],
+    "SearchDepth.can_open@5169": [
+     "CMP",
+     "OFF"
+    ],
+    "SearchDepth.can_search_on@4878": [
+     "FIND"
+    ],
+    "SearchDepth.category_size@4632": [
+     "FIND"
+    ],
+    "SearchDepth.change_any@5116": [
+     "ONE"
+    ],
+    "SearchDepth.change_cut@5126": [
+     "BUD"
+    ],
+    "SearchDepth.decline_hold@4762": [
+     "ONE"
+    ],
+    "SearchDepth.deep_on@5012": [
+     "CNT",
+     "ITM"
+    ],
+    "SearchDepth.deep_several@5083": [
+     "ONE"
+    ],
+    "SearchDepth.fill_at_decline@4851": [
+     "LNS"
+    ],
+    "SearchDepth.judged_cart_hold@4796": [
+     "LNS"
+    ],
+    "SearchDepth.more_pages@4903": [
+     "CNT",
+     "ONE"
+    ],
+    "SearchDepth.note_read_on@5213": [
+     "STP"
+    ],
+    "SearchDepth.open_hits@4835": [
+     "ONE"
+    ],
+    "SearchDepth.page_top@4969": [
+     "MAX"
+    ],
+    "SearchDepth.sets_to_read@5210": [
+     "ONE"
+    ],
+    "SearchDepth.unread_pages@5196": [
+     "ONE"
+    ],
+    "SearchDepth.value_hits@4882": [
+     "ONE"
+    ],
+    "SearchDepth.walk_below@5218": [
+     "PRC"
+    ],
+    "SearchDepth.walk_deeper@5269": [
+     "CNT"
+    ],
+    "SearchHunt.cap_by_count@6071": [
+     "CNT"
+    ],
+    "SearchHunt.cut_args@6126": [
+     "MAXLEN"
+    ],
+    "SearchHunt.fit_queries@6601": [
+     "ONE"
+    ],
+    "SearchHunt.hunt_cheaper@6264": [
+     "ITM"
+    ],
+    "SearchHunt.hunt_item@6377": [
+     "ONE",
+     "STP"
+    ],
+    "SearchHunt.hunt_single_words@6394": [
+     "STP"
+    ],
+    "SearchHunt.maker_misuse@6188": [
+     "FIND"
+    ],
+    "SearchHunt.names_code@6634": [
+     "MRK"
+    ],
+    "SearchHunt.probe_counts@6524": [
+     "CNT"
+    ],
+    "SearchHunt.query_limit@6108": [
+     "MAXLEN"
+    ],
+    "SearchHunt.read_before_note@6215": [
+     "NEXT"
+    ],
+    "SearchHunt.read_covers_on@6422": [
+     "STP"
+    ],
+    "SearchHunt.run_hunts@6288": [
+     "STP"
+    ],
+    "SearchOpening.edge_pages@6807": [
+     "BUD",
+     "VAL"
+    ],
+    "SearchOpening.first_look@6681": [
+     "MIN"
+    ],
+    "SearchOpening.first_moves@6717": [
+     "ONE"
+    ],
+    "SearchOpening.last_page_first@6646": [
+     "CNT"
+    ],
+    "SearchOpening.open_rows@7005": [
+     "CMP"
+    ],
+    "SearchOpening.page_number_args@6662": [
+     "MIN"
+    ],
+    "SearchOpening.parts_order@6853": [
+     "ORD"
+    ],
+    "SearchOpening.reread_first_page@6666": [
+     "MIN"
+    ],
+    "SearchOpening.series_tally@6872": [
+     "MRK"
+    ],
+    "SearchOpening.widen@6928": [
+     "CMP",
+     "REQ"
+    ],
+    "SearchQuery.kept_args@7056": [
+     "REQ"
+    ],
+    "SearchQuery.search_template@7032": [
+     "FIND",
+     "NEXT"
+    ],
+    "SearchQuery.several_words@7234": [
+     "ONE"
+    ],
+    "SearchQuery.trail_glued@7102": [
+     "VAL"
+    ],
+    "SearchQuery.value_search@7154": [
+     "ONE"
+    ],
+    "SearchQuery.value_template@7115": [
+     "FIND",
+     "REQ"
+    ],
+    "SearchRank.change_walk@5693": [
+     "LNS",
+     "STP"
+    ],
+    "SearchRank.open_near_pool@5922": [
+     "CMP"
+    ],
+    "SearchRank.open_unfit_rows@5832": [
+     "ITM"
+    ],
+    "SearchRank.open_unstated@5992": [
+     "ITM",
+     "LNS"
+    ],
+    "SearchStore.deepen_result@4489": [
+     "ONE"
+    ],
+    "SearchStore.judge_store@4360": [
+     "CNT",
+     "NEXT",
+     "ONE"
+    ],
+    "SearchStore.mode_verdict@4403": [
+     "ONE"
+    ],
+    "SearchStore.page_reach@4323": [
+     "MAX"
+    ],
+    "SearchStore.single_stated@4548": [
+     "ITM",
+     "ONE",
+     "STP"
+    ],
+    "SearchStore.single_values@4598": [
+     "STP"
+    ],
+    "SearchStore.tally_order@4333": [
+     "FIND",
+     "ONE"
+    ],
+    "_EnvLane.call@1809": [
+     "DONE"
+    ],
+    "_EnvLane.drop.<locals>.<genexpr>@1807": [
+     "DONE"
+    ],
+    "_EnvLane.drop@1801": [
+     "STP"
+    ],
+    "_EnvLane.keep_group@1879": [
+     "DONE",
+     "OBSV"
+    ],
+    "_branch@1286": [
+     "REQ"
+    ],
+    "_brief_limits@1021": [
+     "BUD",
+     "ITM"
+    ],
+    "_coerced@1346": [
+     "INT"
+    ],
+    "_filled@1301": [
+     "REQ"
+    ],
+    "_filler@1483": [
+     "INT",
+     "MAXLEN",
+     "MIN"
+    ],
+    "_fits_kind@1099": [
+     "INT"
+    ],
+    "_merged@1262": [
+     "INT",
+     "MAX",
+     "MAXLEN",
+     "MIN",
+     "REQ"
+    ],
+    "_near_within@1010": [
+     "MIN"
+    ],
+    "_obs@1888": [
+     "OBSV"
+    ],
+    "_resolved@1228": [
+     "ITM",
+     "REQ"
+    ],
+    "_shape@1311": [
+     "MAX",
+     "MAXLEN",
+     "MIN"
+    ],
+    "_shape_inside@1365": [
+     "ITM",
+     "REQ"
+    ],
+    "agent_main@14902": [
+     "STP"
+    ]
+   },
+   "matched": 18558,
+   "new_uses": 812,
+   "unmatched": 0
+  },
+  "compact": {
+   "added": 128,
+   "changed": 249,
+   "changed_scopes": [
+    "<module>@1",
+    "CartCheck.review_objective@12157",
+    "CartCheck.review_price@12067",
+    "CartCheck.review_requirement@12034",
+    "CartGate.after_total.<locals>.<genexpr>@10686",
+    "CartGate.after_total@10685",
+    "CartGate.gate@10492",
+    "CartGate.inactive_notice.<locals>.<genexpr>@10689+",
+    "CartGate.inactive_notice@10687",
+    "CartLines.cart_calls@10988",
+    "CartLines.cart_sets.<locals>.<genexpr>@11059",
+    "CartLines.cart_sets@11055",
+    "CartLines.count_keys.<locals>.<genexpr>@10966+",
+    "CartLines.count_keys@10964",
+    "CartLines.resolve_ids@11022",
+    "CatalogOpens.compare_room@4098",
+    "CatalogOpens.compare_said.<locals>.<genexpr>@4095",
+    "CatalogOpens.compare_said@4093",
+    "CatalogOpens.page_tools@3943",
+    "CatalogPages.opens_paging@3894",
+    "CatalogRows.row_ids@3358",
+    "CatalogRows.single_target.<locals>.<genexpr>@3577",
+    "CatalogRows.single_target@3573",
+    "Ending.cap_stop@13228",
+    "Ending.finish@13239",
+    "Ending.purchase_hold@13053",
+    "Ending.quiet@13123",
+    "Ending.quote_lines.<locals>.<genexpr>@13585",
+    "Ending.quote_lines@13577",
+    "Ending.whole_cart@13345",
+    "Follow.note_unread@9765",
+    "Follow.side_room@9607",
+    "Follow.view_batch@9637",
+    "Interview.message_args@7384",
+    "Interview.note_reply.<locals>.<genexpr>@8216",
+    "Interview.note_reply.<locals>.<genexpr>@8226",
+    "Interview.note_reply.<locals>.<genexpr>@8332",
+    "Interview.note_reply.<locals>.<genexpr>@8355",
+    "Interview.note_reply.<locals>.<genexpr>@8365++++",
+    "Interview.note_reply@7950",
+    "Loom.buy_holds@14464",
+    "Loom.call_reply@14319",
+    "Loom.carry_out@14576",
+    "Loom.gap_state@13952",
+    "Loom.join_opens@14051",
+    "Loom.tools_kept@14027",
+    "Loom.turns@14782",
+    "Request.brief_prompt@2880",
+    "Request.tool_text.<locals>.<genexpr>@3303",
+    "Request.tool_text@3299",
+    "Runtime.act@2139",
+    "SearchCaps.cap_group@5406",
+    "SearchCaps.cap_ignored.<locals>.priced@5281",
+    "SearchCaps.unsaid_args@5421",
+    "SearchHunt.cut_args@6093",
+    "SearchHunt.query_limit@6075",
+    "SearchOpening.first_look@6648",
+    "SearchOpening.page_number_args@6629",
+    "SearchOpening.reread_first_page@6633",
+    "SearchOpening.widen@6895",
+    "SearchQuery.kept_args.<locals>.<genexpr>@7028",
+    "SearchQuery.kept_args@7023",
+    "SearchRank.open_near_pool@5889",
+    "_EnvLane.keep_group@1846",
+    "_filler@1450",
+    "_merged@1229",
+    "_resolved@1195",
+    "_shape@1278"
+   ],
+   "existing_uses": 64782,
+   "indirect_added": 96,
+   "indirect_removed": 96,
+   "introduced": {
+    "<module>@1": [
+     "BUYER",
+     "CMP",
+     "COND",
+     "DENY",
+     "DESC",
+     "MAXLEN",
+     "MIN",
+     "OBSV",
+     "PERMIT",
+     "REASON",
+     "REQ",
+     "UNCLEAR",
+     "VIEW"
+    ],
+    "CartCheck.check_cart@11918": [
+     "UNCLEAR"
+    ],
+    "CartCheck.review_objective@12157": [
+     "UNCLEAR"
+    ],
+    "CartCheck.review_price@12067": [
+     "UNCLEAR"
+    ],
+    "CartCheck.review_problem@12005": [
+     "UNCLEAR"
+    ],
+    "CartCheck.review_requirement@12034": [
+     "UNCLEAR"
+    ],
+    "CartFill.short_pairs@12568": [
+     "DESC"
+    ],
+    "CartFit.bound_key@11477": [
+     "MIN"
+    ],
+    "CartFit.need_stated@11441": [
+     "MIN"
+    ],
+    "CartGate.after_total.<locals>.<genexpr>@10686": [
+     "COND"
+    ],
+    "CartGate.approval_context.<locals>.<genexpr>@10397": [
+     "COND"
+    ],
+    "CartGate.approval_hold@10435": [
+     "PERMIT"
+    ],
+    "CartGate.confirm_later@10468": [
+     "PERMIT"
+    ],
+    "CartGate.duty_event@10405": [
+     "COND"
+    ],
+    "CartGate.gate@10492": [
+     "DESC"
+    ],
+    "CartGate.inactive_notice.<locals>.<genexpr>@10689+": [
+     "COND"
+    ],
+    "CartGate.inactive_notice@10687": [
+     "COND"
+    ],
+    "CartGate.order_reserve@10421": [
+     "PERMIT"
+    ],
+    "CartLines.cart_calls@10988": [
+     "MIN"
+    ],
+    "CartLines.cart_sets.<locals>.<genexpr>@11059": [
+     "MIN"
+    ],
+    "CartLines.count_keys@10964": [
+     "REQ"
+    ],
+    "CartLines.resolve_ids@11022": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_batches@4040": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_facts@3952": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_room@4098": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_said.<locals>.<genexpr>@4095": [
+     "DESC"
+    ],
+    "CatalogOpens.compare_said@4093": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_target@4086": [
+     "CMP",
+     "REQ"
+    ],
+    "CatalogOpens.page_tools@3943": [
+     "CMP"
+    ],
+    "CatalogPages.note_read@3898": [
+     "VIEW"
+    ],
+    "CatalogPages.opens_paging@3894": [
+     "MIN"
+    ],
+    "CatalogPages.page_read@3931": [
+     "CMP"
+    ],
+    "CatalogRows.row_ids@3358": [
+     "CMP"
+    ],
+    "CatalogRows.single_target@3573": [
+     "REQ"
+    ],
+    "Ending.cap_stop@13228": [
+     "COND",
+     "PERMIT"
+    ],
+    "Ending.checkout_observed@13664": [
+     "VIEW"
+    ],
+    "Ending.finish@13239": [
+     "DENY"
+    ],
+    "Ending.plain_decline@13140": [
+     "MAXLEN"
+    ],
+    "Ending.purchase_hold@13053": [
+     "VIEW"
+    ],
+    "Ending.quiet@13123": [
+     "DENY",
+     "DESC",
+     "MAXLEN",
+     "REQ"
+    ],
+    "Ending.quote_lines.<locals>.<genexpr>@13585": [
+     "DESC"
+    ],
+    "Ending.refresh_checkout@13736": [
+     "VIEW"
+    ],
+    "Ending.whole_cart@13345": [
+     "DENY"
+    ],
+    "Follow.note_unread@9765": [
+     "CMP"
+    ],
+    "Follow.side_room@9607": [
+     "CMP"
+    ],
+    "Follow.view_batch@9637": [
+     "CMP"
+    ],
+    "Interview.message_args.<locals>.<lambda>@7393": [
+     "MAXLEN"
+    ],
+    "Interview.message_args@7384": [
+     "REQ"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@7994": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8216": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8226": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8251": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8254": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8259": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8332": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8355": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8365++++": [
+     "BUYER"
+    ],
+    "Interview.note_reply@7950": [
+     "BUYER",
+     "COND",
+     "VIEW"
+    ],
+    "Loom.buy_holds@14464": [
+     "OBSV",
+     "VIEW"
+    ],
+    "Loom.call_reply@14319": [
+     "CMP"
+    ],
+    "Loom.carry_out@14576": [
+     "CMP",
+     "VIEW"
+    ],
+    "Loom.gap_state@13952": [
+     "CMP",
+     "PERMIT"
+    ],
+    "Loom.join_opens@14051": [
+     "CMP"
+    ],
+    "Loom.last_state@14776": [
+     "PERMIT"
+    ],
+    "Loom.tools_kept@14027": [
+     "VIEW"
+    ],
+    "Loom.turns@14782": [
+     "COND",
+     "DENY"
+    ],
+    "Request.brief_prompt@2880": [
+     "DESC"
+    ],
+    "Request.tool_text@3299": [
+     "REQ"
+    ],
+    "Request.unspelled@2274": [
+     "CMP"
+    ],
+    "Runtime.act@2139": [
+     "CMP",
+     "DENY",
+     "OBSV",
+     "VIEW"
+    ],
+    "Runtime.note_seen@2209": [
+     "OBSV"
+    ],
+    "SearchCaps.cap_group@5406": [
+     "DESC"
+    ],
+    "SearchCaps.cap_ignored.<locals>.priced@5281": [
+     "DESC"
+    ],
+    "SearchCaps.cap_template@5363": [
+     "REQ"
+    ],
+    "SearchCaps.unsaid_args@5421": [
+     "DESC"
+    ],
+    "SearchCaps.unsaid_hold@5586": [
+     "REQ"
+    ],
+    "SearchDepth.can_open@5136": [
+     "CMP"
+    ],
+    "SearchHunt.cut_args@6093": [
+     "MAXLEN"
+    ],
+    "SearchHunt.query_limit@6075": [
+     "MAXLEN"
+    ],
+    "SearchOpening.first_look@6648": [
+     "MIN"
+    ],
+    "SearchOpening.open_rows@6972": [
+     "CMP"
+    ],
+    "SearchOpening.page_number_args@6629": [
+     "MIN"
+    ],
+    "SearchOpening.reread_first_page@6633": [
+     "MIN"
+    ],
+    "SearchOpening.widen@6895": [
+     "CMP",
+     "REQ"
+    ],
+    "SearchQuery.kept_args@7023": [
+     "REQ"
+    ],
+    "SearchQuery.value_template@7082": [
+     "REQ"
+    ],
+    "SearchRank.open_near_pool@5889": [
+     "CMP"
+    ],
+    "_EnvLane.keep_group@1846": [
+     "OBSV"
+    ],
+    "_branch@1253": [
+     "REQ"
+    ],
+    "_filled@1268": [
+     "REQ"
+    ],
+    "_filler@1450": [
+     "MAXLEN",
+     "MIN"
+    ],
+    "_merged@1229": [
+     "MAXLEN",
+     "MIN",
+     "REQ"
+    ],
+    "_near_within@977": [
+     "MIN"
+    ],
+    "_obs@1855": [
+     "OBSV"
+    ],
+    "_resolved@1195": [
+     "REQ"
+    ],
+    "_shape@1278": [
+     "MAXLEN",
+     "MIN"
+    ],
+    "_shape_inside@1332": [
+     "REQ"
+    ]
+   },
+   "matched": 19237,
+   "new_uses": 184,
+   "unmatched": 0
+  },
+  "joined": {
+   "added": 128,
+   "changed": 261,
+   "changed_scopes": [
+    "<module>@1",
+    "CartCheck.review_objective@12158",
+    "CartCheck.review_price@12068",
+    "CartCheck.review_requirement@12035",
+    "CartGate.after_total.<locals>.<genexpr>@10687",
+    "CartGate.after_total@10686",
+    "CartGate.gate@10493",
+    "CartGate.inactive_notice.<locals>.<genexpr>@10690+",
+    "CartGate.inactive_notice@10688",
+    "CartLines.cart_calls@10989",
+    "CartLines.cart_sets.<locals>.<genexpr>@11060",
+    "CartLines.cart_sets@11056",
+    "CartLines.count_keys.<locals>.<genexpr>@10967+",
+    "CartLines.count_keys@10965",
+    "CartLines.resolve_ids@11023",
+    "CatalogOpens.compare_room@4098",
+    "CatalogOpens.compare_said.<locals>.<genexpr>@4095",
+    "CatalogOpens.compare_said@4093",
+    "CatalogOpens.page_tools@3943",
+    "CatalogPages.opens_paging@3894",
+    "CatalogRows.row_ids@3358",
+    "CatalogRows.single_target.<locals>.<genexpr>@3577",
+    "CatalogRows.single_target@3573",
+    "Ending.cap_stop@13229",
+    "Ending.finish@13240",
+    "Ending.purchase_hold@13054",
+    "Ending.quiet@13124",
+    "Ending.quote_lines.<locals>.<genexpr>@13586",
+    "Ending.quote_lines@13578",
+    "Ending.whole_cart@13346",
+    "Follow.note_unread@9766",
+    "Follow.side_room@9608",
+    "Follow.view_batch@9638",
+    "Interview.message_args@7384",
+    "Interview.note_reply.<locals>.<genexpr>@8216",
+    "Interview.note_reply.<locals>.<genexpr>@8226",
+    "Interview.note_reply.<locals>.<genexpr>@8333",
+    "Interview.note_reply.<locals>.<genexpr>@8356",
+    "Interview.note_reply.<locals>.<genexpr>@8366++++",
+    "Interview.note_reply@7950",
+    "Loom.buy_holds@14465",
+    "Loom.call_reply@14320",
+    "Loom.carry_out@14577",
+    "Loom.gap_state@13953",
+    "Loom.join_opens@14052",
+    "Loom.tools_kept@14028",
+    "Loom.turns@14783",
+    "Request.brief_prompt@2880",
+    "Request.read_budget@2310",
+    "Request.read_items@2824",
+    "Request.tool_text.<locals>.<genexpr>@3303",
+    "Request.tool_text@3299",
+    "Runtime.act@2139",
+    "SearchCaps.cap_group@5406",
+    "SearchCaps.cap_ignored.<locals>.priced@5281",
+    "SearchCaps.unsaid_args@5421",
+    "SearchHunt.cut_args@6093",
+    "SearchHunt.query_limit@6075",
+    "SearchOpening.first_look@6648",
+    "SearchOpening.page_number_args@6629",
+    "SearchOpening.reread_first_page@6633",
+    "SearchOpening.widen@6895",
+    "SearchQuery.kept_args.<locals>.<genexpr>@7028",
+    "SearchQuery.kept_args@7023",
+    "SearchRank.open_near_pool@5889",
+    "_EnvLane.keep_group@1846",
+    "_filler@1450",
+    "_merged@1229",
+    "_resolved@1195",
+    "_shape@1278"
+   ],
+   "existing_uses": 64799,
+   "indirect_added": 96,
+   "indirect_removed": 96,
+   "introduced": {
+    "<module>@1": [
+     "BUYER",
+     "CMP",
+     "COND",
+     "DENY",
+     "DESC",
+     "MAXLEN",
+     "MIN",
+     "OBSV",
+     "PERMIT",
+     "REASON",
+     "REQ",
+     "UNCLEAR",
+     "VIEW"
+    ],
+    "CartCheck.check_cart@11919": [
+     "UNCLEAR"
+    ],
+    "CartCheck.review_objective@12158": [
+     "UNCLEAR"
+    ],
+    "CartCheck.review_price@12068": [
+     "UNCLEAR"
+    ],
+    "CartCheck.review_problem@12006": [
+     "UNCLEAR"
+    ],
+    "CartCheck.review_requirement@12035": [
+     "UNCLEAR"
+    ],
+    "CartFill.short_pairs@12569": [
+     "DESC"
+    ],
+    "CartFit.bound_key@11478": [
+     "MIN"
+    ],
+    "CartFit.need_stated@11442": [
+     "MIN"
+    ],
+    "CartGate.after_total.<locals>.<genexpr>@10687": [
+     "COND"
+    ],
+    "CartGate.approval_context.<locals>.<genexpr>@10398": [
+     "COND"
+    ],
+    "CartGate.approval_hold@10436": [
+     "PERMIT"
+    ],
+    "CartGate.confirm_later@10469": [
+     "PERMIT"
+    ],
+    "CartGate.duty_event@10406": [
+     "COND"
+    ],
+    "CartGate.gate@10493": [
+     "DESC"
+    ],
+    "CartGate.inactive_notice.<locals>.<genexpr>@10690+": [
+     "COND"
+    ],
+    "CartGate.inactive_notice@10688": [
+     "COND"
+    ],
+    "CartGate.order_reserve@10422": [
+     "PERMIT"
+    ],
+    "CartLines.cart_calls@10989": [
+     "MIN"
+    ],
+    "CartLines.cart_sets.<locals>.<genexpr>@11060": [
+     "MIN"
+    ],
+    "CartLines.count_keys@10965": [
+     "REQ"
+    ],
+    "CartLines.resolve_ids@11023": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_batches@4040": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_facts@3952": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_room@4098": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_said.<locals>.<genexpr>@4095": [
+     "DESC"
+    ],
+    "CatalogOpens.compare_said@4093": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_target@4086": [
+     "CMP",
+     "REQ"
+    ],
+    "CatalogOpens.page_tools@3943": [
+     "CMP"
+    ],
+    "CatalogPages.note_read@3898": [
+     "VIEW"
+    ],
+    "CatalogPages.opens_paging@3894": [
+     "MIN"
+    ],
+    "CatalogPages.page_read@3931": [
+     "CMP"
+    ],
+    "CatalogRows.row_ids@3358": [
+     "CMP"
+    ],
+    "CatalogRows.single_target@3573": [
+     "REQ"
+    ],
+    "Ending.cap_stop@13229": [
+     "COND",
+     "PERMIT"
+    ],
+    "Ending.checkout_observed@13665": [
+     "VIEW"
+    ],
+    "Ending.finish@13240": [
+     "DENY"
+    ],
+    "Ending.plain_decline@13141": [
+     "MAXLEN"
+    ],
+    "Ending.purchase_hold@13054": [
+     "VIEW"
+    ],
+    "Ending.quiet@13124": [
+     "DENY",
+     "DESC",
+     "MAXLEN",
+     "REQ"
+    ],
+    "Ending.quote_lines.<locals>.<genexpr>@13586": [
+     "DESC"
+    ],
+    "Ending.refresh_checkout@13737": [
+     "VIEW"
+    ],
+    "Ending.whole_cart@13346": [
+     "DENY"
+    ],
+    "Follow.note_unread@9766": [
+     "CMP"
+    ],
+    "Follow.side_room@9608": [
+     "CMP"
+    ],
+    "Follow.view_batch@9638": [
+     "CMP"
+    ],
+    "Interview.message_args.<locals>.<lambda>@7393": [
+     "MAXLEN"
+    ],
+    "Interview.message_args@7384": [
+     "REQ"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@7994": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8216": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8226": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8251": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8254": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8259": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8333": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8356": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8366++++": [
+     "BUYER"
+    ],
+    "Interview.note_reply@7950": [
+     "BUYER",
+     "COND",
+     "VIEW"
+    ],
+    "Loom.buy_holds@14465": [
+     "OBSV",
+     "VIEW"
+    ],
+    "Loom.call_reply@14320": [
+     "CMP"
+    ],
+    "Loom.carry_out@14577": [
+     "CMP",
+     "VIEW"
+    ],
+    "Loom.gap_state@13953": [
+     "CMP",
+     "PERMIT"
+    ],
+    "Loom.join_opens@14052": [
+     "CMP"
+    ],
+    "Loom.last_state@14777": [
+     "PERMIT"
+    ],
+    "Loom.tools_kept@14028": [
+     "VIEW"
+    ],
+    "Loom.turns@14783": [
+     "COND",
+     "DENY"
+    ],
+    "Request.brief_prompt@2880": [
+     "DESC"
+    ],
+    "Request.tool_text@3299": [
+     "REQ"
+    ],
+    "Request.unspelled@2274": [
+     "CMP"
+    ],
+    "Runtime.act@2139": [
+     "CMP",
+     "DENY",
+     "OBSV",
+     "VIEW"
+    ],
+    "Runtime.note_seen@2209": [
+     "OBSV"
+    ],
+    "SearchCaps.cap_group@5406": [
+     "DESC"
+    ],
+    "SearchCaps.cap_ignored.<locals>.priced@5281": [
+     "DESC"
+    ],
+    "SearchCaps.cap_template@5363": [
+     "REQ"
+    ],
+    "SearchCaps.unsaid_args@5421": [
+     "DESC"
+    ],
+    "SearchCaps.unsaid_hold@5586": [
+     "REQ"
+    ],
+    "SearchDepth.can_open@5136": [
+     "CMP"
+    ],
+    "SearchHunt.cut_args@6093": [
+     "MAXLEN"
+    ],
+    "SearchHunt.query_limit@6075": [
+     "MAXLEN"
+    ],
+    "SearchOpening.first_look@6648": [
+     "MIN"
+    ],
+    "SearchOpening.open_rows@6972": [
+     "CMP"
+    ],
+    "SearchOpening.page_number_args@6629": [
+     "MIN"
+    ],
+    "SearchOpening.reread_first_page@6633": [
+     "MIN"
+    ],
+    "SearchOpening.widen@6895": [
+     "CMP",
+     "REQ"
+    ],
+    "SearchQuery.kept_args@7023": [
+     "REQ"
+    ],
+    "SearchQuery.value_template@7082": [
+     "REQ"
+    ],
+    "SearchRank.open_near_pool@5889": [
+     "CMP"
+    ],
+    "_EnvLane.keep_group@1846": [
+     "OBSV"
+    ],
+    "_branch@1253": [
+     "REQ"
+    ],
+    "_filled@1268": [
+     "REQ"
+    ],
+    "_filler@1450": [
+     "MAXLEN",
+     "MIN"
+    ],
+    "_merged@1229": [
+     "MAXLEN",
+     "MIN",
+     "REQ"
+    ],
+    "_near_within@977": [
+     "MIN"
+    ],
+    "_obs@1855": [
+     "OBSV"
+    ],
+    "_resolved@1195": [
+     "REQ"
+    ],
+    "_shape@1278": [
+     "MAXLEN",
+     "MIN"
+    ],
+    "_shape_inside@1332": [
+     "REQ"
+    ]
+   },
+   "matched": 19225,
+   "new_uses": 184,
+   "unmatched": 0
+  },
+  "reference": {
+   "added": 256,
+   "changed": 427,
+   "changed_scopes": [
+    "<module>@1",
+    "CartCheck.active_review.<locals>.<genexpr>@11760",
+    "CartCheck.remember_review@11767",
+    "CartCheck.review_objective@12177",
+    "CartCheck.review_price@12087",
+    "CartCheck.review_problem@12025",
+    "CartCheck.review_requirement@12054",
+    "CartCheck.review_verdict@11780",
+    "CartGate.after_total.<locals>.<genexpr>@10706",
+    "CartGate.after_total@10705",
+    "CartGate.approval_hold@10454",
+    "CartGate.gate@10512",
+    "CartGate.inactive_notice.<locals>.<genexpr>@10709+",
+    "CartGate.inactive_notice@10707",
+    "CartLines.cart_calls.<locals>.<genexpr>@11017",
+    "CartLines.cart_calls@11008",
+    "CartLines.cart_sets.<locals>.<genexpr>@11079",
+    "CartLines.cart_sets@11075",
+    "CartLines.count_keys.<locals>.<genexpr>@10986+",
+    "CartLines.count_keys.<locals>.<genexpr>@10987",
+    "CartLines.count_keys@10984",
+    "CartLines.count_line.<locals>.<genexpr>@11154",
+    "CartLines.count_line@11151",
+    "CartLines.resolve_ids@11042",
+    "CartLines.whole_removal.<locals>.<genexpr>@11082",
+    "CatalogOpens.compare_room@4110",
+    "CatalogOpens.compare_said.<locals>.<genexpr>@4107",
+    "CatalogOpens.compare_said@4105",
+    "CatalogOpens.page_tools@3955",
+    "CatalogPages.opens_paging@3906",
+    "CatalogPages.page_figures@3832",
+    "CatalogPages.paging@3827",
+    "CatalogPages.shape_named@3818",
+    "CatalogRows.row_ids@3370",
+    "CatalogRows.single_target.<locals>.<genexpr>@3589",
+    "CatalogRows.single_target@3585",
+    "Ending.cap_stop@13248",
+    "Ending.finish@13259",
+    "Ending.purchase_hold@13073",
+    "Ending.quiet@13143",
+    "Ending.quote_lines.<locals>.<genexpr>@13605",
+    "Ending.quote_lines@13597",
+    "Ending.sound_end@13196",
+    "Ending.whole_cart@13365",
+    "Follow.mode_by_cost@9885",
+    "Follow.note_unread@9784",
+    "Follow.side_room@9626",
+    "Follow.sweep_look@9846",
+    "Follow.view_batch@9656",
+    "Interview.finish_ask@7559",
+    "Interview.interview@7425",
+    "Interview.message_args@7396",
+    "Interview.note_reply.<locals>.<genexpr>@8002+++",
+    "Interview.note_reply.<locals>.<genexpr>@8009",
+    "Interview.note_reply.<locals>.<genexpr>@8016",
+    "Interview.note_reply.<locals>.<genexpr>@8231",
+    "Interview.note_reply.<locals>.<genexpr>@8241",
+    "Interview.note_reply.<locals>.<genexpr>@8351",
+    "Interview.note_reply.<locals>.<genexpr>@8374",
+    "Interview.note_reply.<locals>.<genexpr>@8384+",
+    "Interview.note_reply.<locals>.<genexpr>@8384++",
+    "Interview.note_reply.<locals>.<genexpr>@8384+++",
+    "Interview.note_reply.<locals>.<genexpr>@8384++++",
+    "Interview.note_reply@7965",
+    "Loom.buy_holds@14484",
+    "Loom.call_reply@14339",
+    "Loom.carry_out.<locals>.<genexpr>@14638",
+    "Loom.carry_out@14596",
+    "Loom.gap_state@13972",
+    "Loom.join_opens@14071",
+    "Loom.last_state@14796",
+    "Loom.run@14723",
+    "Loom.tools_kept@14047",
+    "Loom.turns@14802",
+    "Request.brief_prompt@2892",
+    "Request.budget_fields@2914",
+    "Request.item_limits.<locals>.<genexpr>@2766",
+    "Request.item_limits@2759",
+    "Request.read_budget@2322",
+    "Request.read_items@2836",
+    "Request.read_request@2977",
+    "Request.tool_text.<locals>.<genexpr>@3315",
+    "Request.tool_text@3311",
+    "Runtime.__init__@1877",
+    "Runtime.act@2151",
+    "SearchCaps.cap_group@5418",
+    "SearchCaps.cap_ignored.<locals>.priced@5293",
+    "SearchCaps.cap_keys@5414",
+    "SearchCaps.cover_of_call@5509",
+    "SearchCaps.unsaid_args@5433",
+    "SearchDepth.change_any@5095",
+    "SearchDepth.deep_several@5062",
+    "SearchDepth.more_pages@4882",
+    "SearchDepth.sets_to_read@5189",
+    "SearchHunt.cut_args@6105",
+    "SearchHunt.query_limit@6087",
+    "SearchHunt.read_before_note@6194",
+    "SearchOpening.first_look@6660",
+    "SearchOpening.page_number_args@6641",
+    "SearchOpening.reread_first_page@6645",
+    "SearchOpening.widen@6907",
+    "SearchQuery.kept_args.<locals>.<genexpr>@7040",
+    "SearchQuery.kept_args@7035",
+    "SearchQuery.several_words@7213",
+    "SearchRank.open_near_pool@5901",
+    "SearchStore.deepen_result@4468",
+    "SearchStore.single_stated@4527",
+    "SearchStore.tally_order@4312",
+    "_EnvLane.drop.<locals>.<genexpr>@1786",
+    "_EnvLane.drop@1780",
+    "_EnvLane.keep_group@1858",
+    "_coerced@1325",
+    "_filler@1462",
+    "_merged@1241",
+    "_resolved@1207",
+    "_shape@1290"
+   ],
+   "existing_uses": 64824,
+   "indirect_added": 151,
+   "indirect_removed": 151,
+   "introduced": {
+    "<module>@1": [
+     "BUYER",
+     "CMP",
+     "COND",
+     "DENY",
+     "DESC",
+     "DONE",
+     "END",
+     "FACT",
+     "FIND",
+     "INT",
+     "MAXLEN",
+     "MIN",
+     "NEED",
+     "NEXT",
+     "OBSV",
+     "ONE",
+     "PERMIT",
+     "RANK",
+     "REASON",
+     "REQ",
+     "SCOPE",
+     "SENT",
+     "UNCLEAR",
+     "VIEW",
+     "YES"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11760": [
+     "FACT",
+     "NEED"
+    ],
+    "CartCheck.check_cart@11938": [
+     "UNCLEAR"
+    ],
+    "CartCheck.remember_review@11767": [
+     "FACT"
+    ],
+    "CartCheck.review_objective@12177": [
+     "FACT",
+     "NEED",
+     "RANK",
+     "UNCLEAR"
+    ],
+    "CartCheck.review_price@12087": [
+     "FACT",
+     "NEED",
+     "UNCLEAR"
+    ],
+    "CartCheck.review_problem@12025": [
+     "FACT",
+     "UNCLEAR"
+    ],
+    "CartCheck.review_requirement@12054": [
+     "FACT",
+     "NEED",
+     "UNCLEAR"
+    ],
+    "CartCheck.review_stamp@11748": [
+     "RANK"
+    ],
+    "CartCheck.review_verdict@11780": [
+     "FACT"
+    ],
+    "CartFill.short_pairs@12588": [
+     "DESC"
+    ],
+    "CartFit.bound_key@11497": [
+     "MIN"
+    ],
+    "CartFit.need_stated@11461": [
+     "MIN"
+    ],
+    "CartGate.after_total.<locals>.<genexpr>@10706": [
+     "COND"
+    ],
+    "CartGate.approval_context.<locals>.<genexpr>@10416": [
+     "COND"
+    ],
+    "CartGate.approval_hold@10454": [
+     "PERMIT"
+    ],
+    "CartGate.confirm_later@10488": [
+     "PERMIT"
+    ],
+    "CartGate.duty_event@10424": [
+     "COND"
+    ],
+    "CartGate.gate@10512": [
+     "DESC",
+     "END"
+    ],
+    "CartGate.inactive_notice.<locals>.<genexpr>@10709+": [
+     "COND"
+    ],
+    "CartGate.inactive_notice@10707": [
+     "COND"
+    ],
+    "CartGate.order_reserve@10440": [
+     "PERMIT"
+    ],
+    "CartLines.cart_account@10863": [
+     "SCOPE"
+    ],
+    "CartLines.cart_calls.<locals>.<genexpr>@11017": [
+     "INT"
+    ],
+    "CartLines.cart_calls@11008": [
+     "MIN"
+    ],
+    "CartLines.cart_sets.<locals>.<genexpr>@11079": [
+     "INT",
+     "MIN"
+    ],
+    "CartLines.count_keys.<locals>.<genexpr>@10987": [
+     "INT"
+    ],
+    "CartLines.count_keys@10984": [
+     "REQ"
+    ],
+    "CartLines.count_line.<locals>.<genexpr>@11154": [
+     "INT"
+    ],
+    "CartLines.resolve_ids@11042": [
+     "CMP"
+    ],
+    "CartLines.whole_removal.<locals>.<genexpr>@11082": [
+     "INT"
+    ],
+    "CatalogOpens.compare_batches@4052": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_facts@3964": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_room@4110": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_said.<locals>.<genexpr>@4107": [
+     "DESC"
+    ],
+    "CatalogOpens.compare_said@4105": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_target@4098": [
+     "CMP",
+     "REQ"
+    ],
+    "CatalogOpens.page_tools@3955": [
+     "CMP"
+    ],
+    "CatalogPages.call_mark@3896": [
+     "NEXT"
+    ],
+    "CatalogPages.note_read@3910": [
+     "END",
+     "VIEW"
+    ],
+    "CatalogPages.opens_paging@3906": [
+     "MIN"
+    ],
+    "CatalogPages.page_figures@3832": [
+     "NEXT"
+    ],
+    "CatalogPages.page_read@3943": [
+     "CMP"
+    ],
+    "CatalogPages.paging@3827": [
+     "NEXT"
+    ],
+    "CatalogPages.shape_named@3818": [
+     "NEXT"
+    ],
+    "CatalogRows.row_ids@3370": [
+     "CMP"
+    ],
+    "CatalogRows.single_target@3585": [
+     "REQ"
+    ],
+    "Ending.aside_breaks@12975": [
+     "NEED"
+    ],
+    "Ending.bare_finish@13234": [
+     "END"
+    ],
+    "Ending.can_refuse@13228": [
+     "END"
+    ],
+    "Ending.cap_stop@13248": [
+     "COND",
+     "END",
+     "PERMIT"
+    ],
+    "Ending.checkout_observed@13684": [
+     "VIEW"
+    ],
+    "Ending.ending_action@13007": [
+     "END"
+    ],
+    "Ending.finish@13259": [
+     "DENY",
+     "END"
+    ],
+    "Ending.order_proven@13901": [
+     "FACT",
+     "NEED"
+    ],
+    "Ending.plain_decline@13160": [
+     "MAXLEN"
+    ],
+    "Ending.proven_basket@13780": [
+     "SCOPE"
+    ],
+    "Ending.purchase_hold@13073": [
+     "VIEW"
+    ],
+    "Ending.quiet@13143": [
+     "DENY",
+     "DESC",
+     "END",
+     "MAXLEN",
+     "REQ"
+    ],
+    "Ending.quote_lines.<locals>.<genexpr>@13605": [
+     "DESC"
+    ],
+    "Ending.refresh_checkout@13756": [
+     "VIEW"
+    ],
+    "Ending.sound_end@13196": [
+     "DONE"
+    ],
+    "Ending.whole_cart@13365": [
+     "DENY"
+    ],
+    "Follow.mode_by_cost@9885": [
+     "ONE"
+    ],
+    "Follow.note_unread@9784": [
+     "CMP"
+    ],
+    "Follow.side_room@9626": [
+     "CMP"
+    ],
+    "Follow.sweep_look@9846": [
+     "ONE"
+    ],
+    "Follow.sweep_values@9926": [
+     "ONE"
+    ],
+    "Follow.view_batch@9656": [
+     "CMP"
+    ],
+    "Interview.finish_ask@7559": [
+     "END"
+    ],
+    "Interview.interview@7425": [
+     "ORDER_HEAD",
+     "_f",
+     "_n",
+     "dict"
+    ],
+    "Interview.listing@7588": [
+     "ONE"
+    ],
+    "Interview.lists_off@7591": [
+     "ONE"
+    ],
+    "Interview.message_args.<locals>.<lambda>@7405": [
+     "MAXLEN"
+    ],
+    "Interview.message_args@7396": [
+     "REQ"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8009": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8231": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8241": [
+     "BUYER",
+     "SENT"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8266": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8269": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8274": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8351": [
+     "BUYER",
+     "SENT"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8374": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8384++++": [
+     "BUYER"
+    ],
+    "Interview.note_reply@7965": [
+     "BUYER",
+     "COND",
+     "SENT",
+     "VIEW",
+     "YES"
+    ],
+    "Loom.buy_holds@14484": [
+     "OBSV",
+     "VIEW"
+    ],
+    "Loom.call_reply@14339": [
+     "CMP",
+     "END",
+     "FIND"
+    ],
+    "Loom.carry_out.<locals>.<genexpr>@14638": [
+     "END",
+     "FIND"
+    ],
+    "Loom.carry_out@14596": [
+     "CMP",
+     "DONE",
+     "END",
+     "FIND",
+     "VIEW"
+    ],
+    "Loom.gap_state@13972": [
+     "CMP",
+     "PERMIT"
+    ],
+    "Loom.join_opens@14071": [
+     "CMP"
+    ],
+    "Loom.last_state@14796": [
+     "END",
+     "PERMIT"
+    ],
+    "Loom.run@14723": [
+     "DONE"
+    ],
+    "Loom.run_calls@14312": [
+     "END"
+    ],
+    "Loom.tools_kept@14047": [
+     "END",
+     "VIEW"
+    ],
+    "Loom.turns@14802": [
+     "COND",
+     "DENY",
+     "END"
+    ],
+    "Request.brief_conflicts@2942": [
+     "SCOPE"
+    ],
+    "Request.brief_entries@3245": [
+     "RANK"
+    ],
+    "Request.brief_prompt@2892": [
+     "DESC"
+    ],
+    "Request.budget_fields@2914": [
+     "SCOPE"
+    ],
+    "Request.checked_brief@2901": [
+     "SCOPE"
+    ],
+    "Request.item_limits@2759": [
+     "SCOPE"
+    ],
+    "Request.per_item_budget@2266": [
+     "SCOPE"
+    ],
+    "Request.pick_text@3239": [
+     "RANK"
+    ],
+    "Request.read_request@2977": [
+     "RANK"
+    ],
+    "Request.split_ends@3038": [
+     "END"
+    ],
+    "Request.status@3276": [
+     "ONE"
+    ],
+    "Request.tool_text@3311": [
+     "FIND",
+     "REQ"
+    ],
+    "Request.unspelled@2286": [
+     "CMP",
+     "FIND"
+    ],
+    "Runtime.__init__@1877": [
+     "DONE"
+    ],
+    "Runtime.act@2151": [
+     "CMP",
+     "DENY",
+     "DONE",
+     "OBSV",
+     "VIEW"
+    ],
+    "Runtime.note_seen@2221": [
+     "OBSV"
+    ],
+    "SearchCaps.cap_group@5418": [
+     "DESC"
+    ],
+    "SearchCaps.cap_ignored.<locals>.priced@5293": [
+     "DESC"
+    ],
+    "SearchCaps.cap_keys@5414": [
+     "INT"
+    ],
+    "SearchCaps.cap_template@5375": [
+     "REQ"
+    ],
+    "SearchCaps.cover_of_call@5509": [
+     "NEXT"
+    ],
+    "SearchCaps.reach_rows@5543": [
+     "NEXT"
+    ],
+    "SearchCaps.shelf_by_use@5324": [
+     "NEXT"
+    ],
+    "SearchCaps.unsaid_args@5433": [
+     "DESC",
+     "INT",
+     "NEXT"
+    ],
+    "SearchCaps.unsaid_hold@5598": [
+     "REQ"
+    ],
+    "SearchDepth.can_open@5148": [
+     "CMP"
+    ],
+    "SearchDepth.can_search_on@4857": [
+     "FIND"
+    ],
+    "SearchDepth.category_size@4611": [
+     "FIND"
+    ],
+    "SearchDepth.change_any@5095": [
+     "ONE"
+    ],
+    "SearchDepth.decline_hold@4741": [
+     "ONE"
+    ],
+    "SearchDepth.deep_several@5062": [
+     "ONE"
+    ],
+    "SearchDepth.more_pages@4882": [
+     "ONE"
+    ],
+    "SearchDepth.open_hits@4814": [
+     "ONE"
+    ],
+    "SearchDepth.sets_to_read@5189": [
+     "ONE"
+    ],
+    "SearchDepth.unread_pages@5175": [
+     "ONE"
+    ],
+    "SearchDepth.value_hits@4861": [
+     "ONE"
+    ],
+    "SearchHunt.cut_args@6105": [
+     "MAXLEN"
+    ],
+    "SearchHunt.fit_queries@6580": [
+     "ONE"
+    ],
+    "SearchHunt.hunt_item@6356": [
+     "ONE"
+    ],
+    "SearchHunt.maker_misuse@6167": [
+     "FIND"
+    ],
+    "SearchHunt.query_limit@6087": [
+     "MAXLEN"
+    ],
+    "SearchHunt.read_before_note@6194": [
+     "NEXT"
+    ],
+    "SearchOpening.first_look@6660": [
+     "MIN"
+    ],
+    "SearchOpening.first_moves@6696": [
+     "ONE"
+    ],
+    "SearchOpening.open_rows@6984": [
+     "CMP"
+    ],
+    "SearchOpening.page_number_args@6641": [
+     "MIN"
+    ],
+    "SearchOpening.reread_first_page@6645": [
+     "MIN"
+    ],
+    "SearchOpening.widen@6907": [
+     "CMP",
+     "REQ"
+    ],
+    "SearchQuery.kept_args@7035": [
+     "REQ"
+    ],
+    "SearchQuery.search_template@7011": [
+     "FIND",
+     "NEXT"
+    ],
+    "SearchQuery.several_words@7213": [
+     "ONE"
+    ],
+    "SearchQuery.value_search@7133": [
+     "ONE"
+    ],
+    "SearchQuery.value_template@7094": [
+     "FIND",
+     "REQ"
+    ],
+    "SearchRank.open_near_pool@5901": [
+     "CMP"
+    ],
+    "SearchStore.deepen_result@4468": [
+     "ONE"
+    ],
+    "SearchStore.judge_store@4339": [
+     "NEXT",
+     "ONE"
+    ],
+    "SearchStore.mode_verdict@4382": [
+     "ONE"
+    ],
+    "SearchStore.single_stated@4527": [
+     "ONE"
+    ],
+    "SearchStore.tally_order@4312": [
+     "FIND",
+     "ONE"
+    ],
+    "_EnvLane.call@1788": [
+     "DONE"
+    ],
+    "_EnvLane.drop.<locals>.<genexpr>@1786": [
+     "DONE"
+    ],
+    "_EnvLane.keep_group@1858": [
+     "DONE",
+     "OBSV"
+    ],
+    "_branch@1265": [
+     "REQ"
+    ],
+    "_coerced@1325": [
+     "INT"
+    ],
+    "_filled@1280": [
+     "REQ"
+    ],
+    "_filler@1462": [
+     "INT",
+     "MAXLEN",
+     "MIN"
+    ],
+    "_fits_kind@1078": [
+     "INT"
+    ],
+    "_merged@1241": [
+     "INT",
+     "MAXLEN",
+     "MIN",
+     "REQ"
+    ],
+    "_near_within@989": [
+     "MIN"
+    ],
+    "_obs@1867": [
+     "OBSV"
+    ],
+    "_resolved@1207": [
+     "REQ"
+    ],
+    "_shape@1290": [
+     "MAXLEN",
+     "MIN"
+    ],
+    "_shape_inside@1344": [
+     "REQ"
+    ]
+   },
+   "matched": 19059,
+   "new_uses": 370,
+   "unmatched": 0
+  },
+  "selected": {
+   "added": 563,
+   "changed": 930,
+   "changed_scopes": [
+    "<module>@1",
+    "CartCheck.active_review.<locals>.<genexpr>@11781",
+    "CartCheck.active_review@11774",
+    "CartCheck.check_cart.<locals>.<genexpr>@12013",
+    "CartCheck.check_cart@11959",
+    "CartCheck.check_overruled@12036",
+    "CartCheck.check_prompt@12228",
+    "CartCheck.named_improves@11854",
+    "CartCheck.need_points@11918",
+    "CartCheck.offer_tool@12361",
+    "CartCheck.remember_review@11788",
+    "CartCheck.review_facts@11735",
+    "CartCheck.review_listing@12146",
+    "CartCheck.review_objective@12198",
+    "CartCheck.review_price@12108",
+    "CartCheck.review_problem.<locals>.<genexpr>@12072",
+    "CartCheck.review_problem@12046",
+    "CartCheck.review_requirement@12075",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11835",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11845",
+    "CartCheck.review_verdict@11801",
+    "CartCheck.take_fit@12460",
+    "CartFill.carry_plan@12799",
+    "CartFill.cart_early_lines@12664",
+    "CartFill.complete_cart@12747",
+    "CartFill.fill_empty_cart@12507",
+    "CartFit.bound_key@11518",
+    "CartFit.cheapest_sets@11411",
+    "CartFit.code_faults_of.<locals>.<lambda>@11336",
+    "CartFit.code_tally@11391",
+    "CartFit.fit_index@11190",
+    "CartFit.fit_set@11245",
+    "CartFit.link_holds@11261",
+    "CartFit.pair_links@11317",
+    "CartFit.priced_shelves.<locals>.<genexpr>@11437",
+    "CartFit.priced_shelves.<locals>.<lambda>@11437",
+    "CartFit.priced_shelves@11436",
+    "CartFit.tally_text.<locals>.<genexpr>@11408",
+    "CartFit.tally_text@11406",
+    "CartGate.after_total.<locals>.<genexpr>@10727",
+    "CartGate.after_total@10726",
+    "CartGate.approval_context.<locals>.<genexpr>@10437",
+    "CartGate.approval_due.<locals>.<genexpr>@10331",
+    "CartGate.approval_due@10330",
+    "CartGate.approval_hold@10475",
+    "CartGate.approved_note.<locals>.<genexpr>@10809",
+    "CartGate.approved_note@10808",
+    "CartGate.code_gate@10671",
+    "CartGate.confirm_later@10509",
+    "CartGate.due_steps@10780",
+    "CartGate.gate@10533",
+    "CartGate.gate_prompt.<locals>.<genexpr>@10799",
+    "CartGate.gate_prompt.<locals>.<genexpr>@10799+",
+    "CartGate.gate_prompt.<locals>.<genexpr>@10799++",
+    "CartGate.gate_prompt@10798",
+    "CartGate.inactive_notice.<locals>.<genexpr>@10730",
+    "CartGate.inactive_notice.<locals>.<genexpr>@10730+",
+    "CartGate.inactive_notice@10728",
+    "CartGate.order_args@10308",
+    "CartGate.order_reserve@10461",
+    "CartGate.tell_total@10396",
+    "CartGate.unproven_steps.<locals>.<genexpr>@10803",
+    "CartGate.unproven_steps@10801",
+    "CartLines.cart_calls.<locals>.<genexpr>@11038",
+    "CartLines.cart_calls@11029",
+    "CartLines.cart_sets.<locals>.<genexpr>@11100",
+    "CartLines.cart_sets@11096",
+    "CartLines.count_keys.<locals>.<genexpr>@11007+",
+    "CartLines.count_keys.<locals>.<genexpr>@11008",
+    "CartLines.count_keys@11005",
+    "CartLines.count_line.<locals>.<genexpr>@11175",
+    "CartLines.count_line@11172",
+    "CartLines.resolve_ids@11063",
+    "CartLines.whole_removal.<locals>.<genexpr>@11103",
+    "CartLines.whole_removal@11101",
+    "CatalogOpens.compare_room@4131",
+    "CatalogOpens.compare_said.<locals>.<genexpr>@4128",
+    "CatalogOpens.compare_said@4126",
+    "CatalogOpens.page_tools@3976",
+    "CatalogPages.opens_paging@3927",
+    "CatalogPages.page_figures@3853",
+    "CatalogPages.paging@3848",
+    "CatalogPages.shape_named@3839",
+    "CatalogPages.told_count@3943",
+    "CatalogRows.key_table@3512",
+    "CatalogRows.row_ids@3391",
+    "CatalogRows.single_target.<locals>.<genexpr>@3610",
+    "CatalogRows.single_target@3606",
+    "CatalogRows.table_of@3535",
+    "CatalogRows.twins@3583",
+    "Chains.early_trail@8620",
+    "Chains.find_link@9132",
+    "Chains.last_page_value@8767",
+    "Chains.read_further@9109",
+    "Chains.read_shop_on@9101",
+    "Chains.rows_block@9221",
+    "Chains.shop_of_dead_end@9190",
+    "Chains.trail@8855",
+    "Chains.trail_chains@8670",
+    "Chains.trail_prompt@8820",
+    "Ending.aside_breaks.<locals>.<genexpr>@13012",
+    "Ending.aside_breaks@12996",
+    "Ending.audit_call@12966",
+    "Ending.bare_finish@13255",
+    "Ending.cap_stop@13269",
+    "Ending.checkout_note_stock@13575",
+    "Ending.checkout_observed.<locals>.<genexpr>@13725",
+    "Ending.checkout_observed@13705",
+    "Ending.checkout_refused@13496",
+    "Ending.finish@13280",
+    "Ending.order_proven@13922",
+    "Ending.planned_fits@13359",
+    "Ending.purchase_hold@13094",
+    "Ending.quiet@13164",
+    "Ending.quote_lines.<locals>.<genexpr>@13626",
+    "Ending.quote_lines@13618",
+    "Ending.refresh_checkout@13777",
+    "Ending.sound_end@13217",
+    "Ending.stated_limit_hold.<locals>.<genexpr>@13373",
+    "Ending.stated_limit_hold@13371",
+    "Ending.whole_cart@13386",
+    "Follow.chain_line@10238",
+    "Follow.facts_view@9669",
+    "Follow.first_mode@9899",
+    "Follow.fix_sweep@10301",
+    "Follow.follow_chains@10132",
+    "Follow.link_fix@10250",
+    "Follow.mode_by_cost@9906",
+    "Follow.note_unread@9805",
+    "Follow.page_view@9664",
+    "Follow.same_link@9515",
+    "Follow.shop_sweep@9755",
+    "Follow.side_room@9647",
+    "Follow.sweep_look@9867",
+    "Follow.union_store@10123",
+    "Follow.values_page@9970",
+    "Follow.view_batch@9677",
+    "Interview.finish_ask@7580",
+    "Interview.interview@7446",
+    "Interview.late_value_search@7542",
+    "Interview.message_args@7417",
+    "Interview.note_reply.<locals>.<genexpr>@8023+++",
+    "Interview.note_reply.<locals>.<genexpr>@8024",
+    "Interview.note_reply.<locals>.<genexpr>@8030",
+    "Interview.note_reply.<locals>.<genexpr>@8037",
+    "Interview.note_reply.<locals>.<genexpr>@8252",
+    "Interview.note_reply.<locals>.<genexpr>@8262",
+    "Interview.note_reply.<locals>.<genexpr>@8372",
+    "Interview.note_reply.<locals>.<genexpr>@8395",
+    "Interview.note_reply.<locals>.<genexpr>@8405+",
+    "Interview.note_reply.<locals>.<genexpr>@8405++",
+    "Interview.note_reply.<locals>.<genexpr>@8405+++",
+    "Interview.note_reply.<locals>.<genexpr>@8405++++",
+    "Interview.note_reply.<locals>.<lambda>@8336",
+    "Interview.note_reply@7986",
+    "Loom.buy_holds@14516",
+    "Loom.call_reply@14360",
+    "Loom.carry_out.<locals>.<genexpr>@14670",
+    "Loom.carry_out@14628",
+    "Loom.clean_call@14897",
+    "Loom.gap_state@13993",
+    "Loom.join_opens@14092",
+    "Loom.joined_calls@14106",
+    "Loom.last_state@14828",
+    "Loom.run@14755",
+    "Loom.scale_calls@14773",
+    "Loom.swap_checkout@14322",
+    "Loom.tools_kept@14068",
+    "Loom.turns@14834",
+    "Loom.views_ahead@14118",
+    "Request.brief_conflicts@2963",
+    "Request.brief_prompt@2913",
+    "Request.budget_fields@2935",
+    "Request.checked_brief@2922",
+    "Request.counts_only.<locals>.<genexpr>@2610",
+    "Request.counts_only@2609",
+    "Request.facts_entry.<locals>.<genexpr>@3290",
+    "Request.item_limits.<locals>.<genexpr>@2787",
+    "Request.item_limits@2780",
+    "Request.keep_messages.<locals>.<genexpr>@2854",
+    "Request.keep_messages@2849",
+    "Request.ledger@3223",
+    "Request.price_limit@3163",
+    "Request.read_budget@2343",
+    "Request.read_forbidden@2990",
+    "Request.read_items@2857",
+    "Request.read_request@2998",
+    "Request.record_spending@2457",
+    "Request.reported_payable@2685",
+    "Request.reread_brief@2975",
+    "Request.shared_shelf@3109",
+    "Request.split_ends@3059",
+    "Request.tool_text.<locals>.<genexpr>@3336",
+    "Request.tool_text@3332",
+    "Request.transaction_price@2645",
+    "Request.unspelled@2307",
+    "Request.untested@3174",
+    "Runtime.__init__@1898",
+    "Runtime.act@2172",
+    "SearchCaps.cap_group@5439",
+    "SearchCaps.cap_ignored.<locals>.priced@5314",
+    "SearchCaps.cap_keys@5435",
+    "SearchCaps.cover_of_call@5530",
+    "SearchCaps.hold_low_cap@5636",
+    "SearchCaps.reach_rows@5564",
+    "SearchCaps.unsaid_args@5454",
+    "SearchCaps.unsaid_hold@5619",
+    "SearchDepth.can_open@5169",
+    "SearchDepth.change_any@5116",
+    "SearchDepth.change_cut@5126",
+    "SearchDepth.deep_on@5012",
+    "SearchDepth.deep_several@5083",
+    "SearchDepth.fill_at_decline@4851",
+    "SearchDepth.judged_cart_hold@4796",
+    "SearchDepth.more_pages@4903",
+    "SearchDepth.note_read_on@5213",
+    "SearchDepth.page_top@4969",
+    "SearchDepth.sets_to_read@5210",
+    "SearchDepth.walk_below@5218",
+    "SearchDepth.walk_deeper@5269",
+    "SearchHunt.cap_by_count@6071",
+    "SearchHunt.cut_args@6126",
+    "SearchHunt.hunt_cheaper@6264",
+    "SearchHunt.hunt_item@6377",
+    "SearchHunt.hunt_single_words@6394",
+    "SearchHunt.probe_counts@6524",
+    "SearchHunt.query_limit@6108",
+    "SearchHunt.read_before_note@6215",
+    "SearchHunt.read_covers_on@6422",
+    "SearchHunt.run_hunts@6288",
+    "SearchOpening.edge_pages@6807",
+    "SearchOpening.first_look@6681",
+    "SearchOpening.last_page_first@6646",
+    "SearchOpening.page_number_args@6662",
+    "SearchOpening.parts_order@6853",
+    "SearchOpening.reread_first_page@6666",
+    "SearchOpening.series_tally@6872",
+    "SearchOpening.widen@6928",
+    "SearchQuery.kept_args.<locals>.<genexpr>@7061",
+    "SearchQuery.kept_args@7056",
+    "SearchQuery.several_words@7234",
+    "SearchQuery.trail_glued@7102",
+    "SearchRank.change_walk@5693",
+    "SearchRank.open_near_pool@5922",
+    "SearchRank.open_unfit_rows@5832",
+    "SearchRank.open_unstated@5992",
+    "SearchStore.deepen_result@4489",
+    "SearchStore.judge_store@4360",
+    "SearchStore.page_reach@4323",
+    "SearchStore.single_stated@4548",
+    "SearchStore.single_values@4598",
+    "SearchStore.tally_order@4333",
+    "_EnvLane.drop.<locals>.<genexpr>@1807",
+    "_EnvLane.drop@1801",
+    "_EnvLane.keep_group@1879",
+    "_brief_limits@1021",
+    "_coerced@1346",
+    "_filler@1483",
+    "_merged@1262",
+    "_resolved@1228",
+    "_shape@1311",
+    "_shape_inside@1365",
+    "agent_main@14910"
+   ],
+   "existing_uses": 64870,
+   "indirect_added": 354,
+   "indirect_removed": 350,
+   "introduced": {
+    "<module>@1": [
+     "ABT",
+     "ARG",
+     "BID",
+     "BUD",
+     "BUYER",
+     "CMP",
+     "CNT",
+     "COND",
+     "DENY",
+     "DESC",
+     "DONE",
+     "END",
+     "FACT",
+     "FIND",
+     "INT",
+     "ITM",
+     "LES",
+     "LNS",
+     "MAX",
+     "MAXLEN",
+     "MIN",
+     "MRK",
+     "NEED",
+     "NEXT",
+     "OBSV",
+     "OFF",
+     "ONE",
+     "ORD",
+     "PERMIT",
+     "PRC",
+     "RANK",
+     "REASON",
+     "REQ",
+     "SCOPE",
+     "SENT",
+     "SRC",
+     "STA",
+     "STK",
+     "STP",
+     "TOT",
+     "UNCLEAR",
+     "UNK",
+     "VAL",
+     "VIEW",
+     "VLS",
+     "YES"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11781": [
+     "FACT",
+     "NEED",
+     "SRC",
+     "STA"
+    ],
+    "CartCheck.active_review@11774": [
+     "STA"
+    ],
+    "CartCheck.budget_change@11952": [
+     "BUD"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@12013": [
+     "STA"
+    ],
+    "CartCheck.check_cart@11959": [
+     "ABT",
+     "STA",
+     "UNCLEAR"
+    ],
+    "CartCheck.check_overruled@12036": [
+     "ABT",
+     "STA"
+    ],
+    "CartCheck.check_prompt@12228": [
+     "LNS",
+     "PRC"
+    ],
+    "CartCheck.named_improves@11854": [
+     "STA"
+    ],
+    "CartCheck.need_points@11918": [
+     "PRC"
+    ],
+    "CartCheck.offer_tool@12361": [
+     "OFF"
+    ],
+    "CartCheck.remember_review@11788": [
+     "FACT"
+    ],
+    "CartCheck.review_facts@11735": [
+     "ABT",
+     "STA",
+     "STK"
+    ],
+    "CartCheck.review_listing@12146": [
+     "STK"
+    ],
+    "CartCheck.review_objective@12198": [
+     "FACT",
+     "NEED",
+     "RANK",
+     "SRC",
+     "STA",
+     "UNCLEAR",
+     "VLS"
+    ],
+    "CartCheck.review_price@12108": [
+     "FACT",
+     "LES",
+     "NEED",
+     "SRC",
+     "STA",
+     "UNCLEAR",
+     "UNK"
+    ],
+    "CartCheck.review_problem.<locals>.<genexpr>@12072": [
+     "STA"
+    ],
+    "CartCheck.review_problem@12046": [
+     "FACT",
+     "SRC",
+     "STA",
+     "STK",
+     "UNCLEAR"
+    ],
+    "CartCheck.review_requirement@12075": [
+     "FACT",
+     "NEED",
+     "PRC",
+     "SRC",
+     "STA",
+     "UNCLEAR"
+    ],
+    "CartCheck.review_stamp@11769": [
+     "RANK"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11835": [
+     "STA"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11845": [
+     "STA"
+    ],
+    "CartCheck.review_verdict@11801": [
+     "ABT",
+     "FACT"
+    ],
+    "CartCheck.take_fit@12460": [
+     "PRC"
+    ],
+    "CartFill.carry_plan@12799": [
+     "LNS",
+     "ORD"
+    ],
+    "CartFill.cart_early_lines@12664": [
+     "LNS"
+    ],
+    "CartFill.complete_cart@12747": [
+     "LNS"
+    ],
+    "CartFill.fill_empty_cart@12507": [
+     "LNS"
+    ],
+    "CartFill.short_pairs@12609": [
+     "DESC"
+    ],
+    "CartFit.bound_key@11518": [
+     "MAX",
+     "MIN",
+     "VAL"
+    ],
+    "CartFit.cheapest_sets@11411": [
+     "MRK"
+    ],
+    "CartFit.code_faults_of.<locals>.<lambda>@11336": [
+     "MRK"
+    ],
+    "CartFit.code_faults_of@11335": [
+     "UNK"
+    ],
+    "CartFit.code_tally@11391": [
+     "MRK"
+    ],
+    "CartFit.fit_index@11190": [
+     "MRK"
+    ],
+    "CartFit.fit_set@11245": [
+     "MRK"
+    ],
+    "CartFit.fit_unread@11350": [
+     "MRK"
+    ],
+    "CartFit.learn_fit_words@11209": [
+     "MRK"
+    ],
+    "CartFit.link_faults@11265": [
+     "MRK"
+    ],
+    "CartFit.link_holds@11261": [
+     "MRK"
+    ],
+    "CartFit.link_system@11251": [
+     "MRK"
+    ],
+    "CartFit.need_stated@11482": [
+     "MAX",
+     "MIN"
+    ],
+    "CartFit.pair_links@11317": [
+     "MRK",
+     "UNK"
+    ],
+    "CartFit.priced_shelves.<locals>.<genexpr>@11437": [
+     "MRK"
+    ],
+    "CartFit.series_for@11281": [
+     "MRK"
+    ],
+    "CartFit.tally_text@11406": [
+     "MRK"
+    ],
+    "CartGate.after_total.<locals>.<genexpr>@10727": [
+     "COND",
+     "ORD"
+    ],
+    "CartGate.approval_context.<locals>.<genexpr>@10437": [
+     "COND",
+     "ORD"
+    ],
+    "CartGate.approval_due.<locals>.<genexpr>@10331": [
+     "ORD"
+    ],
+    "CartGate.approval_hold@10475": [
+     "PERMIT"
+    ],
+    "CartGate.approved_note.<locals>.<genexpr>@10809": [
+     "ORD"
+    ],
+    "CartGate.code_gate@10671": [
+     "ORD"
+    ],
+    "CartGate.code_gate_text@10787": [
+     "ORD"
+    ],
+    "CartGate.confirm_later@10509": [
+     "ORD",
+     "PERMIT"
+    ],
+    "CartGate.due_steps@10780": [
+     "STP"
+    ],
+    "CartGate.duty_event@10445": [
+     "BUD",
+     "COND",
+     "PRC",
+     "STK"
+    ],
+    "CartGate.gate@10533": [
+     "DESC",
+     "END",
+     "ORD",
+     "STP"
+    ],
+    "CartGate.gate_prompt@10798": [
+     "ORD"
+    ],
+    "CartGate.inactive_notice.<locals>.<genexpr>@10730": [
+     "ORD"
+    ],
+    "CartGate.inactive_notice.<locals>.<genexpr>@10730+": [
+     "COND"
+    ],
+    "CartGate.inactive_notice@10728": [
+     "COND"
+    ],
+    "CartGate.order_args@10308": [
+     "BID"
+    ],
+    "CartGate.order_reserve@10461": [
+     "ORD",
+     "PERMIT"
+    ],
+    "CartGate.order_steps@10456": [
+     "ORD"
+    ],
+    "CartGate.purchase_duty_hold@10492": [
+     "ORD"
+    ],
+    "CartGate.tell_total@10396": [
+     "TOT"
+    ],
+    "CartGate.unproven_steps@10801": [
+     "LNS",
+     "ORD",
+     "STP"
+    ],
+    "CartLines.cart_account@10884": [
+     "SCOPE"
+    ],
+    "CartLines.cart_calls.<locals>.<genexpr>@11038": [
+     "INT"
+    ],
+    "CartLines.cart_calls@11029": [
+     "ITM",
+     "MIN"
+    ],
+    "CartLines.cart_sets.<locals>.<genexpr>@11100": [
+     "INT",
+     "MIN"
+    ],
+    "CartLines.count_keys.<locals>.<genexpr>@11008": [
+     "INT"
+    ],
+    "CartLines.count_keys@11005": [
+     "REQ"
+    ],
+    "CartLines.count_line.<locals>.<genexpr>@11175": [
+     "INT"
+    ],
+    "CartLines.note_cart@11110": [
+     "ITM"
+    ],
+    "CartLines.resolve_ids@11063": [
+     "CMP",
+     "OFF"
+    ],
+    "CartLines.whole_removal.<locals>.<genexpr>@11103": [
+     "INT"
+    ],
+    "CartLines.whole_removal@11101": [
+     "MAX"
+    ],
+    "CatalogOpens.compare_bare@3987": [
+     "OFF"
+    ],
+    "CatalogOpens.compare_batches@4073": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_facts@3985": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_room@4131": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_said.<locals>.<genexpr>@4128": [
+     "DESC"
+    ],
+    "CatalogOpens.compare_said@4126": [
+     "CMP"
+    ],
+    "CatalogOpens.compare_target@4119": [
+     "CMP",
+     "REQ"
+    ],
+    "CatalogOpens.page_tools@3976": [
+     "CMP",
+     "OFF"
+    ],
+    "CatalogPages.call_mark@3917": [
+     "NEXT"
+    ],
+    "CatalogPages.note_read@3931": [
+     "END",
+     "VIEW"
+    ],
+    "CatalogPages.opens_paging@3927": [
+     "MIN"
+    ],
+    "CatalogPages.page_figures@3853": [
+     "CNT",
+     "NEXT"
+    ],
+    "CatalogPages.page_read@3964": [
+     "CMP",
+     "OFF"
+    ],
+    "CatalogPages.paging@3848": [
+     "CNT",
+     "NEXT"
+    ],
+    "CatalogPages.read_shape@3817": [
+     "PRC",
+     "STK"
+    ],
+    "CatalogPages.shape_named@3839": [
+     "CNT",
+     "NEXT",
+     "PRC",
+     "STK"
+    ],
+    "CatalogPages.told_count@3943": [
+     "CNT"
+    ],
+    "CatalogRows.key_table@3512": [
+     "VLS"
+    ],
+    "CatalogRows.row_ids@3391": [
+     "CMP",
+     "OFF"
+    ],
+    "CatalogRows.single_target@3606": [
+     "REQ"
+    ],
+    "CatalogRows.table_of@3535": [
+     "VLS"
+    ],
+    "CatalogRows.twins@3583": [
+     "VLS"
+    ],
+    "Chains.chain_ending@8735": [
+     "VAL"
+    ],
+    "Chains.chain_hole@8729": [
+     "ABT"
+    ],
+    "Chains.doubt_wording@8739": [
+     "ABT"
+    ],
+    "Chains.early_trail@8620": [
+     "VLS"
+    ],
+    "Chains.fill_shown@8604": [
+     "MRK"
+    ],
+    "Chains.find_link@9132": [
+     "ABT"
+    ],
+    "Chains.last_page_value@8767": [
+     "VAL"
+    ],
+    "Chains.read_further@9109": [
+     "CNT"
+    ],
+    "Chains.read_shop_on@9101": [
+     "CNT"
+    ],
+    "Chains.rows_block@9221": [
+     "ABT"
+    ],
+    "Chains.shop_of_dead_end@9190": [
+     "ABT"
+    ],
+    "Chains.show_links@8588": [
+     "MRK"
+    ],
+    "Chains.trail@8855": [
+     "OFF"
+    ],
+    "Chains.trail_chains@8670": [
+     "ABT",
+     "VAL"
+    ],
+    "Chains.trail_prompt@8820": [
+     "LNS"
+    ],
+    "Chains.walk_kept@8752": [
+     "VAL"
+    ],
+    "Chains.weigh_links@8984": [
+     "ABT"
+    ],
+    "Ending.aside_breaks@12996": [
+     "ITM",
+     "NEED"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@13048": [
+     "STA"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@13060": [
+     "STA"
+    ],
+    "Ending.audit_call@12966": [
+     "ABT"
+    ],
+    "Ending.bare_finish@13255": [
+     "BID",
+     "END"
+    ],
+    "Ending.can_refuse@13249": [
+     "END"
+    ],
+    "Ending.cap_stop@13269": [
+     "COND",
+     "END",
+     "PERMIT"
+    ],
+    "Ending.checkout_note_stock@13575": [
+     "STK"
+    ],
+    "Ending.checkout_observed@13705": [
+     "LNS",
+     "PRC",
+     "STK",
+     "TOT",
+     "VIEW"
+    ],
+    "Ending.checkout_refused@13496": [
+     "BUD",
+     "PRC",
+     "STK"
+    ],
+    "Ending.ending_action@13028": [
+     "BID",
+     "END",
+     "UNK"
+    ],
+    "Ending.finish@13280": [
+     "DENY",
+     "END",
+     "ORD"
+    ],
+    "Ending.order_proven@13922": [
+     "FACT",
+     "NEED",
+     "ORD",
+     "SRC",
+     "VLS"
+    ],
+    "Ending.plain_decline@13181": [
+     "MAXLEN"
+    ],
+    "Ending.planned_fits@13359": [
+     "TOT"
+    ],
+    "Ending.proven_basket@13801": [
+     "SCOPE"
+    ],
+    "Ending.purchase_hold@13094": [
+     "STK",
+     "VIEW"
+    ],
+    "Ending.quiet@13164": [
+     "DENY",
+     "DESC",
+     "END",
+     "MAXLEN",
+     "REQ"
+    ],
+    "Ending.quote_lines.<locals>.<genexpr>@13626": [
+     "DESC"
+    ],
+    "Ending.quote_lines@13618": [
+     "CNT",
+     "PRC"
+    ],
+    "Ending.refresh_checkout@13777": [
+     "OFF",
+     "VIEW"
+    ],
+    "Ending.sound_end@13217": [
+     "DONE",
+     "LNS"
+    ],
+    "Ending.stated_limit_hold.<locals>.<genexpr>@13373": [
+     "PRC"
+    ],
+    "Ending.whole_cart@13386": [
+     "DENY",
+     "LNS"
+    ],
+    "Follow.chain_line@10238": [
+     "STP"
+    ],
+    "Follow.facts_view@9669": [
+     "OFF"
+    ],
+    "Follow.first_mode@9899": [
+     "TOT",
+     "VLS"
+    ],
+    "Follow.fix_sweep@10301": [
+     "STP"
+    ],
+    "Follow.follow_chains@10132": [
+     "STP"
+    ],
+    "Follow.link_fix@10250": [
+     "ABT",
+     "STP"
+    ],
+    "Follow.link_pick@9452": [
+     "VAL"
+    ],
+    "Follow.mode_by_cost@9906": [
+     "ONE"
+    ],
+    "Follow.note_unread@9805": [
+     "CMP",
+     "OFF"
+    ],
+    "Follow.page_view@9664": [
+     "OFF"
+    ],
+    "Follow.same_link@9515": [
+     "STP"
+    ],
+    "Follow.shop_sweep@9755": [
+     "STP",
+     "TOT"
+    ],
+    "Follow.side_room@9647": [
+     "CMP",
+     "OFF"
+    ],
+    "Follow.sweep_look@9867": [
+     "ONE",
+     "TOT",
+     "VLS"
+    ],
+    "Follow.sweep_values@9947": [
+     "ONE"
+    ],
+    "Follow.union_store@10123": [
+     "CNT",
+     "TOT"
+    ],
+    "Follow.values_page@9970": [
+     "CNT",
+     "TOT"
+    ],
+    "Follow.view_batch@9677": [
+     "CMP"
+    ],
+    "Interview.finish_ask@7580": [
+     "END"
+    ],
+    "Interview.interview@7446": [
+     "ORD",
+     "ORDER_HEAD",
+     "_f",
+     "_n",
+     "dict"
+    ],
+    "Interview.late_value_search@7542": [
+     "ITM"
+    ],
+    "Interview.listing@7609": [
+     "ONE"
+    ],
+    "Interview.lists_off@7612": [
+     "ONE"
+    ],
+    "Interview.message_args.<locals>.<lambda>@7426": [
+     "MAXLEN"
+    ],
+    "Interview.message_args@7417": [
+     "REQ"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8024": [
+     "VAL"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8030": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8252": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8262": [
+     "BUYER",
+     "SENT"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8287": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8290": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8295": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8372": [
+     "BUYER",
+     "SENT"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8395": [
+     "BUYER"
+    ],
+    "Interview.note_reply.<locals>.<genexpr>@8405++++": [
+     "BUYER"
+    ],
+    "Interview.note_reply@7986": [
+     "BUYER",
+     "COND",
+     "LES",
+     "PRC",
+     "SENT",
+     "STK",
+     "VAL",
+     "VIEW",
+     "YES"
+    ],
+    "Loom.buy_holds@14516": [
+     "OBSV",
+     "VIEW"
+    ],
+    "Loom.call_reply@14360": [
+     "ARG",
+     "CMP",
+     "COND",
+     "END",
+     "FIND",
+     "LNS",
+     "NO_ARGS",
+     "NO_CONSENT",
+     "OFF",
+     "ORD",
+     "ORDER_HEAD",
+     "_f",
+     "messages"
+    ],
+    "Loom.carry_out.<locals>.<genexpr>@14670": [
+     "END",
+     "FIND"
+    ],
+    "Loom.carry_out@14628": [
+     "CMP",
+     "DONE",
+     "END",
+     "FIND",
+     "OFF",
+     "VIEW"
+    ],
+    "Loom.clean_call@14897": [
+     "ARG"
+    ],
+    "Loom.gap_state@13993": [
+     "CMP",
+     "PERMIT"
+    ],
+    "Loom.join_opens@14092": [
+     "ARG",
+     "CMP"
+    ],
+    "Loom.joined_calls@14106": [
+     "ARG"
+    ],
+    "Loom.last_state@14828": [
+     "END",
+     "PERMIT"
+    ],
+    "Loom.reply_moves@14221": [
+     "ARG"
+    ],
+    "Loom.run@14755": [
+     "DONE",
+     "STP"
+    ],
+    "Loom.run_calls@14333": [
+     "END"
+    ],
+    "Loom.scale_calls@14773": [
+     "ITM"
+    ],
+    "Loom.swap_checkout@14322": [
+     "ORD"
+    ],
+    "Loom.tools_kept@14068": [
+     "END",
+     "OFF",
+     "VIEW"
+    ],
+    "Loom.turns@14834": [
+     "COND",
+     "DENY",
+     "END"
+    ],
+    "Loom.views_ahead@14118": [
+     "ARG",
+     "OFF"
+    ],
+    "Request.brief_conflicts@2963": [
+     "ITM",
+     "SCOPE"
+    ],
+    "Request.brief_entries@3266": [
+     "RANK"
+    ],
+    "Request.brief_prompt@2913": [
+     "DESC"
+    ],
+    "Request.budget_fields@2935": [
+     "BUD",
+     "ITM",
+     "SCOPE"
+    ],
+    "Request.checked_brief@2922": [
+     "BUD",
+     "SCOPE"
+    ],
+    "Request.choice_steps.<locals>.<genexpr>@2802": [
+     "ORD"
+    ],
+    "Request.choice_steps@2795": [
+     "OFF"
+    ],
+    "Request.counts_only@2609": [
+     "LNS"
+    ],
+    "Request.facts_entry@3287": [
+     "OFF"
+    ],
+    "Request.item_limits@2780": [
+     "BUD",
+     "SCOPE",
+     "TOT"
+    ],
+    "Request.items_of_brief@2867": [
+     "BUD",
+     "ITM"
+    ],
+    "Request.keep_messages.<locals>.<genexpr>@2854": [
+     "ORD"
+    ],
+    "Request.keep_messages@2849": [
+     "ORD"
+    ],
+    "Request.ledger@3223": [
+     "ORD"
+    ],
+    "Request.money_reading@2569": [
+     "PRC",
+     "TOT",
+     "VAL"
+    ],
+    "Request.per_item_budget@2287": [
+     "SCOPE"
+    ],
+    "Request.pick_text@3260": [
+     "RANK"
+    ],
+    "Request.price_limit@3163": [
+     "PRC"
+    ],
+    "Request.read_budget@2343": [
+     "BUD",
+     "ORD",
+     "UNK"
+    ],
+    "Request.read_forbidden@2990": [
+     "STP"
+    ],
+    "Request.read_limits@2329": [
+     "STP"
+    ],
+    "Request.read_process@2831": [
+     "ORD"
+    ],
+    "Request.read_request@2998": [
+     "BID",
+     "RANK"
+    ],
+    "Request.receipt_cost.<locals>.<genexpr>@2717": [
+     "TOT"
+    ],
+    "Request.receipt_cost@2713": [
+     "TOT"
+    ],
+    "Request.record_spending@2457": [
+     "LES",
+     "TOT",
+     "UNK"
+    ],
+    "Request.reported_payable@2685": [
+     "TOT"
+    ],
+    "Request.reread_brief@2975": [
+     "ITM"
+    ],
+    "Request.shared_shelf@3109": [
+     "ITM"
+    ],
+    "Request.spending_hold@2747": [
+     "TOT",
+     "UNK"
+    ],
+    "Request.spending_scope@2439": [
+     "TOT",
+     "UNK"
+    ],
+    "Request.split_ends@3059": [
+     "BID",
+     "END"
+    ],
+    "Request.status@3297": [
+     "ONE"
+    ],
+    "Request.tool_text@3332": [
+     "FIND",
+     "REQ"
+    ],
+    "Request.transaction_price@2645": [
+     "PRC"
+    ],
+    "Request.unspelled@2307": [
+     "CMP",
+     "FIND",
+     "OFF"
+    ],
+    "Request.untested@3174": [
+     "PRC"
+    ],
+    "Runtime.__init__@1898": [
+     "DONE"
+    ],
+    "Runtime.act@2172": [
+     "CMP",
+     "DENY",
+     "DONE",
+     "OBSV",
+     "OFF",
+     "UNK",
+     "VIEW"
+    ],
+    "Runtime.note_seen@2242": [
+     "OBSV"
+    ],
+    "SearchCaps.cap_group@5439": [
+     "DESC"
+    ],
+    "SearchCaps.cap_ignored.<locals>.priced@5314": [
+     "DESC"
+    ],
+    "SearchCaps.cap_keys@5435": [
+     "INT"
+    ],
+    "SearchCaps.cap_template@5396": [
+     "REQ"
+    ],
+    "SearchCaps.cover_of_call@5530": [
+     "NEXT"
+    ],
+    "SearchCaps.hold_low_cap@5636": [
+     "VAL"
+    ],
+    "SearchCaps.reach_rows@5564": [
+     "MAX",
+     "NEXT"
+    ],
+    "SearchCaps.shelf_by_use@5345": [
+     "NEXT"
+    ],
+    "SearchCaps.unsaid_args@5454": [
+     "DESC",
+     "INT",
+     "NEXT"
+    ],
+    "SearchCaps.unsaid_hold@5619": [
+     "REQ",
+     "VAL"
+    ],
+    "SearchDepth.can_open@5169": [
+     "CMP",
+     "OFF"
+    ],
+    "SearchDepth.can_search_on@4878": [
+     "FIND"
+    ],
+    "SearchDepth.category_size@4632": [
+     "FIND"
+    ],
+    "SearchDepth.change_any@5116": [
+     "ONE"
+    ],
+    "SearchDepth.change_cut@5126": [
+     "BUD"
+    ],
+    "SearchDepth.decline_hold@4762": [
+     "ONE"
+    ],
+    "SearchDepth.deep_on@5012": [
+     "CNT",
+     "ITM"
+    ],
+    "SearchDepth.deep_several@5083": [
+     "ONE"
+    ],
+    "SearchDepth.fill_at_decline@4851": [
+     "LNS"
+    ],
+    "SearchDepth.judged_cart_hold@4796": [
+     "LNS"
+    ],
+    "SearchDepth.more_pages@4903": [
+     "CNT",
+     "ONE"
+    ],
+    "SearchDepth.note_read_on@5213": [
+     "STP"
+    ],
+    "SearchDepth.open_hits@4835": [
+     "ONE"
+    ],
+    "SearchDepth.page_top@4969": [
+     "MAX"
+    ],
+    "SearchDepth.sets_to_read@5210": [
+     "ONE"
+    ],
+    "SearchDepth.unread_pages@5196": [
+     "ONE"
+    ],
+    "SearchDepth.value_hits@4882": [
+     "ONE"
+    ],
+    "SearchDepth.walk_below@5218": [
+     "PRC"
+    ],
+    "SearchDepth.walk_deeper@5269": [
+     "CNT"
+    ],
+    "SearchHunt.cap_by_count@6071": [
+     "CNT"
+    ],
+    "SearchHunt.cut_args@6126": [
+     "MAXLEN"
+    ],
+    "SearchHunt.fit_queries@6601": [
+     "ONE"
+    ],
+    "SearchHunt.hunt_cheaper@6264": [
+     "ITM"
+    ],
+    "SearchHunt.hunt_item@6377": [
+     "ONE",
+     "STP"
+    ],
+    "SearchHunt.hunt_single_words@6394": [
+     "STP"
+    ],
+    "SearchHunt.maker_misuse@6188": [
+     "FIND"
+    ],
+    "SearchHunt.names_code@6634": [
+     "MRK"
+    ],
+    "SearchHunt.probe_counts@6524": [
+     "CNT"
+    ],
+    "SearchHunt.query_limit@6108": [
+     "MAXLEN"
+    ],
+    "SearchHunt.read_before_note@6215": [
+     "NEXT"
+    ],
+    "SearchHunt.read_covers_on@6422": [
+     "STP"
+    ],
+    "SearchHunt.run_hunts@6288": [
+     "STP"
+    ],
+    "SearchOpening.edge_pages@6807": [
+     "BUD",
+     "VAL"
+    ],
+    "SearchOpening.first_look@6681": [
+     "MIN"
+    ],
+    "SearchOpening.first_moves@6717": [
+     "ONE"
+    ],
+    "SearchOpening.last_page_first@6646": [
+     "CNT"
+    ],
+    "SearchOpening.open_rows@7005": [
+     "CMP"
+    ],
+    "SearchOpening.page_number_args@6662": [
+     "MIN"
+    ],
+    "SearchOpening.parts_order@6853": [
+     "ORD"
+    ],
+    "SearchOpening.reread_first_page@6666": [
+     "MIN"
+    ],
+    "SearchOpening.series_tally@6872": [
+     "MRK"
+    ],
+    "SearchOpening.widen@6928": [
+     "CMP",
+     "REQ"
+    ],
+    "SearchQuery.kept_args@7056": [
+     "REQ"
+    ],
+    "SearchQuery.search_template@7032": [
+     "FIND",
+     "NEXT"
+    ],
+    "SearchQuery.several_words@7234": [
+     "ONE"
+    ],
+    "SearchQuery.trail_glued@7102": [
+     "VAL"
+    ],
+    "SearchQuery.value_search@7154": [
+     "ONE"
+    ],
+    "SearchQuery.value_template@7115": [
+     "FIND",
+     "REQ"
+    ],
+    "SearchRank.change_walk@5693": [
+     "LNS",
+     "STP"
+    ],
+    "SearchRank.open_near_pool@5922": [
+     "CMP"
+    ],
+    "SearchRank.open_unfit_rows@5832": [
+     "ITM"
+    ],
+    "SearchRank.open_unstated@5992": [
+     "ITM",
+     "LNS"
+    ],
+    "SearchStore.deepen_result@4489": [
+     "ONE"
+    ],
+    "SearchStore.judge_store@4360": [
+     "CNT",
+     "NEXT",
+     "ONE"
+    ],
+    "SearchStore.mode_verdict@4403": [
+     "ONE"
+    ],
+    "SearchStore.page_reach@4323": [
+     "MAX"
+    ],
+    "SearchStore.single_stated@4548": [
+     "ITM",
+     "ONE",
+     "STP"
+    ],
+    "SearchStore.single_values@4598": [
+     "STP"
+    ],
+    "SearchStore.tally_order@4333": [
+     "FIND",
+     "ONE"
+    ],
+    "_EnvLane.call@1809": [
+     "DONE"
+    ],
+    "_EnvLane.drop.<locals>.<genexpr>@1807": [
+     "DONE"
+    ],
+    "_EnvLane.drop@1801": [
+     "STP"
+    ],
+    "_EnvLane.keep_group@1879": [
+     "DONE",
+     "OBSV"
+    ],
+    "_branch@1286": [
+     "REQ"
+    ],
+    "_brief_limits@1021": [
+     "BUD",
+     "ITM"
+    ],
+    "_coerced@1346": [
+     "INT"
+    ],
+    "_filled@1301": [
+     "REQ"
+    ],
+    "_filler@1483": [
+     "INT",
+     "MAXLEN",
+     "MIN"
+    ],
+    "_fits_kind@1099": [
+     "INT"
+    ],
+    "_merged@1262": [
+     "INT",
+     "MAX",
+     "MAXLEN",
+     "MIN",
+     "REQ"
+    ],
+    "_near_within@1010": [
+     "MIN"
+    ],
+    "_obs@1888": [
+     "OBSV"
+    ],
+    "_resolved@1228": [
+     "ITM",
+     "REQ"
+    ],
+    "_shape@1311": [
+     "MAX",
+     "MAXLEN",
+     "MIN"
+    ],
+    "_shape_inside@1365": [
+     "ITM",
+     "REQ"
+    ],
+    "agent_main@14910": [
+     "STP"
+    ]
+   },
+   "matched": 18556,
+   "new_uses": 821,
+   "unmatched": 0
+  }
+ }
+}

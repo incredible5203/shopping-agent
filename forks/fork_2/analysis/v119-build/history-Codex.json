@@ -1,0 +1,448 @@
+{
+ "builder": {
+  "agent_main": true,
+  "artifact": "forks/fork_2/dist/agent.py",
+  "artifact_bytes": 898914,
+  "artifact_sha256": "4387252547d3c2ce372137ecd7965df316f33390f2c238fad9070e891d696fc2",
+  "compared": 177,
+  "explanatory_text": [],
+  "identity_collisions_accepted": [
+   "identifier 'free' matches 'free' (line 11066)",
+   "identifier 'free' matches 'free' (line 11067)",
+   "identifier 'free' matches 'free' (line 11081)",
+   "identifier 'free' matches 'free' (line 11084)",
+   "identifier 'free' matches 'free' (line 11085)",
+   "identifier 'free' matches 'free' (line 11086)",
+   "identifier 'free' matches 'free' (line 11088)",
+   "identifier 'free' matches 'free' (line 1523)",
+   "identifier 'free' matches 'free' (line 1751)",
+   "identifier 'free' matches 'free' (line 1759)",
+   "identifier 'free' matches 'free' (line 2941)",
+   "identifier 'free' matches 'free' (line 2944)",
+   "identifier 'free' matches 'free' (line 2947)",
+   "identifier 'free' matches 'free' (line 7722)",
+   "identifier 'free' matches 'free' (line 7723)",
+   "identifier 'free' matches 'free' (line 7724)",
+   "identifier 'free' matches 'free' (line 7725)",
+   "identifier 'free' matches 'free' (line 8447)",
+   "string 'free' matches 'free' (line 7588)",
+   "string 'free' matches 'free' (line 7590)",
+   "string 'free' matches 'free' (line 7725)",
+   "string 'free' matches 'free' (line 8443)",
+   "string 'single' matches 'single' (line 43)"
+  ],
+  "identity_findings": [],
+  "identity_inherited_from_source": [
+   "identifier 'code_tally' matches 'tally'",
+   "identifier 'param' matches 'param'",
+   "identifier 'series_tally' matches 'tally'",
+   "identifier 'single' matches 'single'",
+   "identifier 'tally' matches 'tally'",
+   "identifier 'tally_order' matches 'tally'",
+   "identifier 'tally_text' matches 'tally'",
+   "string 's1' matches 's1'"
+  ],
+  "limit_bytes": 900000,
+  "ok": true,
+  "security_faults": [],
+  "similarity": [
+   {
+    "against": "source.sasu_v8",
+    "identical_functions": 285,
+    "prompt_jaccard": 0.727545,
+    "structural_jaccard": 0.318511
+   },
+   {
+    "against": "public.sasu_v1",
+    "identical_functions": 283,
+    "prompt_jaccard": 0.731089,
+    "structural_jaccard": 0.313607
+   },
+   {
+    "against": "other_fork.fork_4.agent_v0",
+    "identical_functions": 281,
+    "prompt_jaccard": 0.585069,
+    "structural_jaccard": 0.264507
+   },
+   {
+    "against": "other_fork.fork_4.agent_v2",
+    "identical_functions": 272,
+    "prompt_jaccard": 0.636585,
+    "structural_jaccard": 0.256359
+   },
+   {
+    "against": "other_fork.fork_4.agent_v5",
+    "identical_functions": 261,
+    "prompt_jaccard": 0.630322,
+    "structural_jaccard": 0.25154
+   },
+   {
+    "against": "other_fork.fork_4.agent_v1",
+    "identical_functions": 275,
+    "prompt_jaccard": 0.640055,
+    "structural_jaccard": 0.251122
+   },
+   {
+    "against": "other_fork.fork_4.agent_v7",
+    "identical_functions": 261,
+    "prompt_jaccard": 0.627372,
+    "structural_jaccard": 0.250024
+   },
+   {
+    "against": "other_fork.fork_4.agent_v8",
+    "identical_functions": 261,
+    "prompt_jaccard": 0.627372,
+    "structural_jaccard": 0.249655
+   },
+   {
+    "against": "other_fork.fork_4.agent_v9",
+    "identical_functions": 261,
+    "prompt_jaccard": 0.622609,
+    "structural_jaccard": 0.248561
+   },
+   {
+    "against": "other_fork.fork_4.agent_v10",
+    "identical_functions": 261,
+    "prompt_jaccard": 0.622609,
+    "structural_jaccard": 0.248422
+   },
+   {
+    "against": "other_fork.fork_4.agent_v11",
+    "identical_functions": 261,
+    "prompt_jaccard": 0.622609,
+    "structural_jaccard": 0.247842
+   },
+   {
+    "against": "other_fork.fork_4.agent_v12",
+    "identical_functions": 261,
+    "prompt_jaccard": 0.622609,
+    "structural_jaccard": 0.247292
+   }
+  ],
+  "similarity_ceiling_scope": "unpublished artifacts only (the team's and the other forks'); source and public values are measured, not binding",
+  "similarity_ok": true,
+  "similarity_worst_unpublished": {
+   "prompt_jaccard": 0.705113,
+   "structural_jaccard": 0.264507
+  },
+  "size_ok": true,
+  "source_bytes": 898914,
+  "team_identity": []
+ },
+ "independent": {
+  "bytes": 898914,
+  "current_passed": 49,
+  "duties": 67,
+  "historical": {
+   "approval_proof": [
+    0,
+    "passed 3 of 4"
+   ],
+   "interview": [
+    0,
+    "passed 1 of 4"
+   ],
+   "purchase_validation": [
+    0,
+    "passed 5 of 7"
+   ],
+   "review_v10_cases": [
+    0,
+    "passed 15 of 25"
+   ],
+   "v21_cases": [
+    1,
+    "passed 38 of 42"
+   ]
+  },
+  "holds": 56,
+  "independent_equal": true,
+  "pages": 21,
+  "recovery": {
+   "after_refusal_actions": 1855,
+   "cases": 672,
+   "changed_call_traces": 0,
+   "invalid_or_unfinished": 0,
+   "lost_orders": 0,
+   "min_steps_with_eligible_option": {
+    "joint": {
+     "none": 5,
+     "yes": 6
+    },
+    "reprice": {
+     "none": 4,
+     "yes": 5
+    },
+    "restock": {
+     "none": 3,
+     "yes": 3
+    },
+    "stock": {
+     "none": 5,
+     "yes": 6
+    },
+    "within": {
+     "none": 2,
+     "yes": 3
+    }
+   },
+   "new_orders": 0,
+   "orders": 156,
+   "over_cap_permission_requests": {
+    "joint": 54,
+    "reprice": 52
+   },
+   "stub_model_attempts_including_setup": 2462,
+   "switched_orders": 0
+  },
+  "resource_scenarios": 9,
+  "room": 1085,
+  "sha256": "4387252547d3c2ce372137ecd7965df316f33390f2c238fad9070e891d696fc2",
+  "static_findings": [],
+  "team": [
+   "artifact 4387252547d3c2ce372137ecd7965df316f33390f2c238fad9070e891d696fc2 functions 1242 paragraphs 279 public functions 292 public paragraphs 165 valid/public 354 354",
+   "worst 0"
+  ],
+  "transport_equal": true
+ },
+ "profiles": {
+  "owner_read_shift": 121,
+  "sha256": "bf60e78f9d927e58a5cbdf40337892e76befb07d3c575611c37a224ef75c5053"
+ },
+ "programs": {
+  "base": {
+   "bytes": 899708,
+   "room": 291,
+   "sha256": "940d252555b1a8d006c096ba86ba24e77bfa61db6336894da53b67ed5abc70a6"
+  },
+  "base110": {
+   "bytes": 899689,
+   "room": 310,
+   "sha256": "9be35dde69725042b2e8a665a91749a4b5bed3452a63072fb5c96023d3505b7f"
+  },
+  "blind": {
+   "bytes": 897961,
+   "room": 2038,
+   "sha256": "0b68b923648ed36e716ce4285d0f061e0e156d43962fdca1e0492de17d38af00"
+  },
+  "compact": {
+   "bytes": 898758,
+   "room": 1241,
+   "sha256": "2edbda786bc75d96c897335cc8787596588b350815f21b9be0c7128f7a7ec995"
+  },
+  "joined": {
+   "bytes": 899258,
+   "room": 741,
+   "sha256": "0b482f28a37aa5acd7f6376bc27bf75a45fdae06440b840b73baf774f37534ef"
+  },
+  "reference": {
+   "bytes": 899315,
+   "room": 684,
+   "sha256": "632a168245f37aa160f11db0cdead1961d0e1e9155629b210b51e2b3aa20994c"
+  },
+  "selected": {
+   "bytes": 898914,
+   "room": 1085,
+   "sha256": "4387252547d3c2ce372137ecd7965df316f33390f2c238fad9070e891d696fc2"
+  }
+ },
+ "team": [
+  "artifact 4387252547d3c2ce372137ecd7965df316f33390f2c238fad9070e891d696fc2 functions 1242 paragraphs 279 public functions 292 public paragraphs 165 valid/public 354 354",
+  "forks/fork_1/agent_v0.py 0 0 0 0",
+  "forks/fork_1/agent_v1.py 0 0 0 0",
+  "forks/fork_1/agent_v2.py 0 0 0 0",
+  "forks/fork_1/agent_v3.py 0 0 0 0",
+  "forks/fork_1/agent_v4.py 0 0 0 0",
+  "forks/fork_1/agent_v5.py 0 0 0 0",
+  "forks/fork_1/agent_v6.py 0 0 0 0",
+  "forks/fork_1/agent_v7.py 0 0 0 0",
+  "forks/fork_1/agent_v8.py 0 0 0 0",
+  "forks/fork_1/dist/agent.py 0 0 0 0",
+  "forks/fork_3/agent.py 19 79 0 0",
+  "forks/fork_3/agent_v0.py 19 79 0 0",
+  "forks/fork_3/agent_v4.py 19 79 0 0",
+  "forks/fork_3/agent_v5.py 19 79 0 0",
+  "forks/fork_3/agent_v6.py 19 79 0 0",
+  "forks/fork_3/agent_v7.py 19 79 0 0",
+  "forks/fork_3/analysis/v4-build/agent_v4c.py 19 79 0 0",
+  "forks/fork_3/analysis/v5-build/agent_v5c.py 19 79 0 0",
+  "forks/fork_3/analysis/v6-build/agent_v6c.py 19 79 0 0",
+  "forks/fork_3/dist/agent.py 19 79 0 0",
+  "forks/fork_4/agent_v0.py 281 150 0 0",
+  "forks/fork_4/agent_v1.py 275 150 0 0",
+  "forks/fork_4/agent_v10.py 260 150 0 0",
+  "forks/fork_4/agent_v100.py 260 150 0 0",
+  "forks/fork_4/agent_v101.py 260 150 0 0",
+  "forks/fork_4/agent_v102.py 260 150 0 0",
+  "forks/fork_4/agent_v11.py 260 150 0 0",
+  "forks/fork_4/agent_v12.py 260 150 0 0",
+  "forks/fork_4/agent_v13.py 260 150 0 0",
+  "forks/fork_4/agent_v16.py 260 150 0 0",
+  "forks/fork_4/agent_v17.py 260 150 0 0",
+  "forks/fork_4/agent_v18.py 260 150 0 0",
+  "forks/fork_4/agent_v19.py 260 150 0 0",
+  "forks/fork_4/agent_v2.py 272 150 0 0",
+  "forks/fork_4/agent_v20.py 260 150 0 0",
+  "forks/fork_4/agent_v21.py 260 150 0 0",
+  "forks/fork_4/agent_v22.py 260 150 0 0",
+  "forks/fork_4/agent_v23.py 260 150 0 0",
+  "forks/fork_4/agent_v24.py 260 150 0 0",
+  "forks/fork_4/agent_v25.py 260 150 0 0",
+  "forks/fork_4/agent_v26.py 260 150 0 0",
+  "forks/fork_4/agent_v27.py 260 150 0 0",
+  "forks/fork_4/agent_v28.py 260 150 0 0",
+  "forks/fork_4/agent_v29.py 260 150 0 0",
+  "forks/fork_4/agent_v30.py 260 150 0 0",
+  "forks/fork_4/agent_v31.py 260 150 0 0",
+  "forks/fork_4/agent_v32.py 260 150 0 0",
+  "forks/fork_4/agent_v33.py 260 150 0 0",
+  "forks/fork_4/agent_v34.py 260 150 0 0",
+  "forks/fork_4/agent_v35.py 260 150 0 0",
+  "forks/fork_4/agent_v36.py 260 150 0 0",
+  "forks/fork_4/agent_v37.py 260 150 0 0",
+  "forks/fork_4/agent_v38.py 260 150 0 0",
+  "forks/fork_4/agent_v39.py 260 150 0 0",
+  "forks/fork_4/agent_v40.py 260 150 0 0",
+  "forks/fork_4/agent_v41.py 260 150 0 0",
+  "forks/fork_4/agent_v42.py 260 150 0 0",
+  "forks/fork_4/agent_v43.py 260 150 0 0",
+  "forks/fork_4/agent_v44.py 260 150 0 0",
+  "forks/fork_4/agent_v45.py 260 150 0 0",
+  "forks/fork_4/agent_v46.py 260 150 0 0",
+  "forks/fork_4/agent_v47.py 260 150 0 0",
+  "forks/fork_4/agent_v48.py 260 150 0 0",
+  "forks/fork_4/agent_v49.py 260 150 0 0",
+  "forks/fork_4/agent_v5.py 260 150 0 0",
+  "forks/fork_4/agent_v50.py 260 150 0 0",
+  "forks/fork_4/agent_v51.py 260 150 0 0",
+  "forks/fork_4/agent_v52.py 260 150 0 0",
+  "forks/fork_4/agent_v53.py 260 150 0 0",
+  "forks/fork_4/agent_v54.py 260 150 0 0",
+  "forks/fork_4/agent_v55.py 260 150 0 0",
+  "forks/fork_4/agent_v56.py 260 150 0 0",
+  "forks/fork_4/agent_v57.py 260 150 0 0",
+  "forks/fork_4/agent_v58.py 260 150 0 0",
+  "forks/fork_4/agent_v59.py 260 150 0 0",
+  "forks/fork_4/agent_v60.py 260 150 0 0",
+  "forks/fork_4/agent_v61.py 260 150 0 0",
+  "forks/fork_4/agent_v62.py 260 150 0 0",
+  "forks/fork_4/agent_v63.py 260 150 0 0",
+  "forks/fork_4/agent_v64.py 260 150 0 0",
+  "forks/fork_4/agent_v65.py 260 150 0 0",
+  "forks/fork_4/agent_v66.py 260 150 0 0",
+  "forks/fork_4/agent_v67.py 260 150 0 0",
+  "forks/fork_4/agent_v68.py 260 150 0 0",
+  "forks/fork_4/agent_v69.py 260 150 0 0",
+  "forks/fork_4/agent_v7.py 260 150 0 0",
+  "forks/fork_4/agent_v70.py 260 150 0 0",
+  "forks/fork_4/agent_v71.py 260 150 0 0",
+  "forks/fork_4/agent_v72.py 260 150 0 0",
+  "forks/fork_4/agent_v73.py 260 150 0 0",
+  "forks/fork_4/agent_v74.py 260 150 0 0",
+  "forks/fork_4/agent_v75.py 260 150 0 0",
+  "forks/fork_4/agent_v76.py 260 150 0 0",
+  "forks/fork_4/agent_v77.py 260 150 0 0",
+  "forks/fork_4/agent_v78.py 260 150 0 0",
+  "forks/fork_4/agent_v79.py 260 150 0 0",
+  "forks/fork_4/agent_v8.py 260 150 0 0",
+  "forks/fork_4/agent_v80.py 260 150 0 0",
+  "forks/fork_4/agent_v81.py 260 150 0 0",
+  "forks/fork_4/agent_v82.py 260 150 0 0",
+  "forks/fork_4/agent_v83.py 260 150 0 0",
+  "forks/fork_4/agent_v84.py 260 150 0 0",
+  "forks/fork_4/agent_v85.py 260 150 0 0",
+  "forks/fork_4/agent_v86.py 260 150 0 0",
+  "forks/fork_4/agent_v87.py 260 150 0 0",
+  "forks/fork_4/agent_v88.py 260 150 0 0",
+  "forks/fork_4/agent_v89.py 260 150 0 0",
+  "forks/fork_4/agent_v9.py 260 150 0 0",
+  "forks/fork_4/agent_v90.py 260 150 0 0",
+  "forks/fork_4/agent_v91.py 260 150 0 0",
+  "forks/fork_4/agent_v92.py 260 150 0 0",
+  "forks/fork_4/agent_v93.py 260 150 0 0",
+  "forks/fork_4/agent_v94.py 260 150 0 0",
+  "forks/fork_4/agent_v95.py 260 150 0 0",
+  "forks/fork_4/agent_v96.py 260 150 0 0",
+  "forks/fork_4/agent_v97.py 260 150 0 0",
+  "forks/fork_4/agent_v98.py 260 150 0 0",
+  "forks/fork_4/agent_v99.py 260 150 0 0",
+  "forks/fork_4/dist/agent.py 260 150 0 0",
+  "forks/fork_5/agent_v0.py 229 154 0 0",
+  "forks/fork_5/agent_v1.py 227 153 0 0",
+  "forks/fork_5/agent_v10.py 223 152 0 0",
+  "forks/fork_5/agent_v11.py 223 152 0 0",
+  "forks/fork_5/agent_v12.py 223 152 0 0",
+  "forks/fork_5/agent_v13.py 223 152 0 0",
+  "forks/fork_5/agent_v14.py 223 152 0 0",
+  "forks/fork_5/agent_v15.py 223 152 0 0",
+  "forks/fork_5/agent_v16.py 222 152 0 0",
+  "forks/fork_5/agent_v17.py 222 152 0 0",
+  "forks/fork_5/agent_v18.py 222 152 0 0",
+  "forks/fork_5/agent_v19.py 222 152 0 0",
+  "forks/fork_5/agent_v2.py 223 152 0 0",
+  "forks/fork_5/agent_v20.py 222 152 0 0",
+  "forks/fork_5/agent_v21.py 222 152 0 0",
+  "forks/fork_5/agent_v22.py 222 152 0 0",
+  "forks/fork_5/agent_v23.py 222 152 0 0",
+  "forks/fork_5/agent_v24.py 222 152 0 0",
+  "forks/fork_5/agent_v25.py 222 152 0 0",
+  "forks/fork_5/agent_v26.py 222 152 0 0",
+  "forks/fork_5/agent_v27.py 222 152 0 0",
+  "forks/fork_5/agent_v28.py 222 152 0 0",
+  "forks/fork_5/agent_v29.py 222 152 0 0",
+  "forks/fork_5/agent_v3.py 223 152 0 0",
+  "forks/fork_5/agent_v30.py 222 152 0 0",
+  "forks/fork_5/agent_v31.py 222 152 0 0",
+  "forks/fork_5/agent_v32.py 222 152 0 0",
+  "forks/fork_5/agent_v33.py 222 152 0 0",
+  "forks/fork_5/agent_v34.py 222 152 0 0",
+  "forks/fork_5/agent_v35.py 222 152 0 0",
+  "forks/fork_5/agent_v36.py 222 152 0 0",
+  "forks/fork_5/agent_v37.py 222 152 0 0",
+  "forks/fork_5/agent_v38.py 222 152 0 0",
+  "forks/fork_5/agent_v39.py 222 152 0 0",
+  "forks/fork_5/agent_v4.py 223 152 0 0",
+  "forks/fork_5/agent_v40.py 222 152 0 0",
+  "forks/fork_5/agent_v41.py 222 152 0 0",
+  "forks/fork_5/agent_v42.py 222 152 0 0",
+  "forks/fork_5/agent_v43.py 222 152 0 0",
+  "forks/fork_5/agent_v44.py 222 152 0 0",
+  "forks/fork_5/agent_v45.py 222 152 0 0",
+  "forks/fork_5/agent_v46.py 222 152 0 0",
+  "forks/fork_5/agent_v47.py 222 152 0 0",
+  "forks/fork_5/agent_v48.py 222 152 0 0",
+  "forks/fork_5/agent_v49.py 222 152 0 0",
+  "forks/fork_5/agent_v5.py 223 152 0 0",
+  "forks/fork_5/agent_v50.py 222 152 0 0",
+  "forks/fork_5/agent_v51.py 222 152 0 0",
+  "forks/fork_5/agent_v52.py 222 152 0 0",
+  "forks/fork_5/agent_v6.py 223 152 0 0",
+  "forks/fork_5/agent_v7.py 223 152 0 0",
+  "forks/fork_5/agent_v8.py 223 152 0 0",
+  "forks/fork_5/agent_v9.py 223 152 0 0",
+  "forks/fork_5/dist/agent.py 222 152 0 0",
+  "implementations/mixed_adaptive/agent.py 0 0 0 0",
+  "implementations/mixed_adaptive/alternate.py 0 0 0 0",
+  "implementations/mixed_adaptive/x2.py 0 0 0 0",
+  "implementations/multi_optimizer/agent.py 0 0 0 0",
+  "implementations/multi_optimizer/alternate.py 0 0 0 0",
+  "implementations/single_precision/agent.py 0 0 0 0",
+  "implementations/single_precision/alternate.py 0 0 0 0",
+  "miners/01_single_precision/agent.py 0 0 0 0",
+  "miners/01_single_precision/agent_v1.py 0 0 0 0",
+  "miners/02_multi_optimizer/agent.py 0 0 0 0",
+  "miners/02_multi_optimizer/agent_v1.py 0 0 0 0",
+  "miners/03_mixed_adaptive/agent.py 0 0 0 0",
+  "miners/03_mixed_adaptive/agent_v1.py 0 0 0 0",
+  "release/x0/agent.py 0 0 0 0",
+  "release/x2/agent.py 0 0 0 0",
+  "xfamily/X0/agent_v0.py 0 0 0 0",
+  "xfamily/X2/agent_v0.py 0 0 0 0",
+  "submitted/hot1-S0v19 (free) 0 0 0 0",
+  "submitted/hot2-M0v19 0 0 0 0",
+  "submitted/hot3-X0v19 (mind) 0 0 0 0",
+  "submitted/hot2-M0v21 0 0 0 0",
+  "submitted/hot3-X0v33 (find_goods) 0 0 0 0",
+  "worst 0"
+ ]
+}
