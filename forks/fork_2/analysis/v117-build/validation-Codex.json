@@ -1,0 +1,272 @@
+{
+ "candidate": "bounded",
+ "compared": 175,
+ "contracts": [
+  "eaf7a070ee88d64672228c43fefc732632349b97b277379d60cc57bea8e1b32b",
+  "eaf7a070ee88d64672228c43fefc732632349b97b277379d60cc57bea8e1b32b",
+  "eaf7a070ee88d64672228c43fefc732632349b97b277379d60cc57bea8e1b32b"
+ ],
+ "control": "867be569cb8f66d11952b92420e816d74dc5ba63525f9c8980a840135b9a398d",
+ "coverage": {
+  "events": 3469351,
+  "examples": 40,
+  "extra": [],
+  "get": 179,
+  "initial": 263,
+  "observed": 312,
+  "set": 299,
+  "sites": 1350,
+  "unseen": [
+   "basket_choice",
+   "bindings",
+   "cancel_pair",
+   "card_ok",
+   "failed_scope",
+   "initial_read",
+   "list_free",
+   "loop_sent",
+   "overruled_lines",
+   "renew_at",
+   "status_start"
+  ]
+ },
+ "decision": "beb5efd27502caef321a835821294d115eac3fd66fd515203f2124d4dfd7aa87",
+ "files": {
+  "approval-Codex.json": "f9806b97605ad9e22df47d9751a1e461018c087bf7ec8d4b260ec9225b75c502",
+  "approval-Codex.json.xz": "99b86cd6cf7eb807b06874abbd62fe4e8a60489c0df6bab59bdf9135028cab14",
+  "baskets-Codex.json": "ba09ff888cd5cb221a3e6faaa2661597780241f4081f6b7d21ab4a3fa5a54a92",
+  "baskets-Codex.json.xz": "f31fa62eda32c2484f49b4fcbda9ee15294a216e971c8b58f5edfc92bda1a544",
+  "bindings-Codex.json": "1f26443a87c90117ef29779910e3be8a2b95fcc1608e5f6d8fe6f6c33029804b",
+  "bindings-Codex.json.xz": "a56e6d7583cbe7042ed34546cb5912fe1e7b547e8177fa77bf5f0248e908b1bb",
+  "build-Codex.py": "a4cc9997a16c5ebafad43bdc626d6ad5b20023770304272ea98a06ac84f3ef6b",
+  "cases-Codex.json.xz": "7f79d4e0e006c849aae646d668e74a0b29736592e70bbe5efc169622617f712f",
+  "combined-Codex.json": "9e7e16633c66074571dc6d715a68d986509e1c07ea7541cb66a61527a365e622",
+  "combined-Codex.json.xz": "9a41752752bbe66d446fb35e4679a9a8ab7a2063f7094fee0c11f037d9186322",
+  "components-Codex.json": "17fe0881443656685b878f9c08d2110a743618a07e45ce18832e761b1f0e06f9",
+  "conditional-Codex.tsv": "d818e9a4306a7396e5c435cb2380d1e2ac5674ef613514d6310989f54b534f38",
+  "constraints-Codex.json": "950f10b8c4d5586f5fa88fcdd95c34df7e2fb1afac00f3be3abb55fabcdeed75",
+  "constraints-Codex.json.xz": "a04e0d7c9bd54a136d191e3d8a11aff2207faf5a194476d34f88feff2a34eaac",
+  "development-Codex.json": "76bf9d1b42a7e2e057015f6598ca74c1ff0a5aae05af2a2cfb7790a0f5226a60",
+  "dialogue-Codex.json": "41e74464757b6961adcad00b7176599501d2a5bd32bf76f231953207b9ec65a5",
+  "dialogue-Codex.json.xz": "a9c6be46199fae58b3ed83f88bef626c20b11e5254692656b36fb6d6571b925f",
+  "flow-Codex.json": "ae4339e6a50c2b2e4f5a8892e522263d1f0802b12de483b8dfabaec4eeaf7139",
+  "flow-Codex.json.xz": "b64c47092073c30dd70c332e5f073f491017c02707dc484aae4dbaf8bc99e3ed",
+  "focus-Codex.json": "b7e12dadcf8b45a55bebfd17d7fed6682053bb94a06b13ff2e687cb0bc898012",
+  "focus-Codex.py": "14923d44a5cb7f8faedaedd6cae2a88ab9b8b34c818da948d8b7a3bb9ecd207e",
+  "freeze-Codex.py": "5ba4f3135fdf521687e3638affe5333906f6faeede0698fe774b1ed1c5fbe59e",
+  "full-selected-Codex.json": "79be9e13ce8407cd139da7d92f39114d72495b3337ff0835c2eb62ed0240ce5b",
+  "full-selected-Codex.json.xz": "3d4e449f30f88ac2be243155436dee4e6291dca24359605bcc032a623c9b7ef2",
+  "functions-Codex.tsv": "e0d3b10e5e65122b231917d8a289b364a32614f311b56b0a2b15d7a060053382",
+  "graph-Codex.json": "b59fdad432a65906a50dca255b038236322694b1b9b5d61ac22a76bf8ad62ac0",
+  "graph-Codex.json.xz": "b8a7503d7f7a2e5eababcce4aed5b83bef8df8e211cf5a5414c25c2e10ac85e5",
+  "history-Codex.json": "4ba429066975024cc7237d75c4fd1b4c5ab6a3ca016da35d98e927057e246b35",
+  "implement-Codex.py": "f94276b814b4056826352be63fe8fab22ea7e129af60895a8b79b9cfef2608a4",
+  "index-Codex.py": "81fc82ff2824db14ce7c714eddc296e9c0c1c451ef88630e6cd71b4ca0512fa6",
+  "order-Codex.json": "960b5a000855f427c8aa60731d70ec5b257ea9d41ef11bf508e5e4035b0cb747",
+  "owners-Codex.json": "91b216da47af030827fdf3cf0e4453abca018deea61507a7224db8adae303c19",
+  "owners-Codex.json.xz": "27d08e688a45da1915f69815603a97f6387230d9c18e8b99c1bfc8a82b855241",
+  "owners-Codex.py": "ff5fd7980c8da9015fe0f2a6ef877daad626ff22bc435a78eb994a7b67849ad4",
+  "partial-Codex.json": "719eac03b0ee1f34395dd2996abea8f5b81e4cf263754e0b10791e094f95acf3",
+  "patch-Codex.json": "4ad2e09059e8db7b1a2c27f998401e06acfba07acf2b66f0914b6e800bd6aae9",
+  "pricing-Codex.json": "5f9f148de88ce7952689e54c273ad5412c263cb41336e4d09b7c5a35044daccc",
+  "products-Codex.json": "816347031d038dc3b44fbedd70eb1c6168d27415570772909f9de62d8db5e930",
+  "products-Codex.json.xz": "34d3a1e19dbba6436fb9120ba377aa8ab2d763264461514a23c43664fecad4ea",
+  "profile-Codex.py": "31b318552c1718abf15bc834d2d06e487e60c4f9637441204150df3427cee407",
+  "residual-Codex.json": "22bc69fabcb300bca1ee15110b54850298c3a51e1220cdc38137943dac2508c5",
+  "residual-Codex.json.xz": "f338cc43ea132e1015488d32d3d7d8babf3227b177a801a4af7deb1be4ec02aa",
+  "screen-selected-Codex.json": "21177ccb60554714d8edc5b74b8d3e3a0defb609aef6115f89f4af3df7b7fbac",
+  "screen-selected-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "state-Codex.tsv": "433f0c2fd26d9d3109236bc59561fa296a1957ce1a464f1e24cc3b72b8fe07ef",
+  "trace-Codex.json": "87f57eafad2bb6ad4394b17ae7f2f6b8c2b26e19331500458c4063f6757c12a6",
+  "trace-Codex.json.xz": "a3597bedb0c6f966fd1033bd191b9084e7d843642f05ea1a95b94808ed998b49",
+  "variables-Codex.tsv.xz": "6411aab7090963ed7e0f0dd2d618929b51a3a13e62763ba755549a18be72f295",
+  "verify-Codex.py": "f953fdc5f10aaef1d4972b3c21ff0755b62f300de186a799a77507cdf3a74a8c"
+ },
+ "focus": {
+  "altered_contacts": 0,
+  "altered_model": 0,
+  "changed": 352,
+  "charged": 0,
+  "correct": 2384,
+  "edits": 0,
+  "extra_edit": 0,
+  "extra_read": 0,
+  "extra_step": 0,
+  "gain": 296,
+  "higher_cost": 0,
+  "lost": 0,
+  "miss": 56,
+  "n": 2440,
+  "new_charge": 0,
+  "new_edit": 0,
+  "new_error": 0,
+  "outcome": 296,
+  "over": 0,
+  "requests": 0,
+  "steps": 15760,
+  "unfinished": 0
+ },
+ "history": {
+  "approval": "99b86cd6cf7eb807b06874abbd62fe4e8a60489c0df6bab59bdf9135028cab14",
+  "constraints": "a04e0d7c9bd54a136d191e3d8a11aff2207faf5a194476d34f88feff2a34eaac",
+  "dialogue": "a9c6be46199fae58b3ed83f88bef626c20b11e5254692656b36fb6d6571b925f",
+  "full-selected": "3d4e449f30f88ac2be243155436dee4e6291dca24359605bcc032a623c9b7ef2",
+  "products": "34d3a1e19dbba6436fb9120ba377aa8ab2d763264461514a23c43664fecad4ea",
+  "screen-selected": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de"
+ },
+ "plan": "86669b0f5f110f7a0626652d2c35aa26aaa51c8d",
+ "program": {
+  "bytes": 899984,
+  "room": 15,
+  "sha256": "443608483b663620abac522cc8b841aede5de61b841e75874f266094277fe038"
+ },
+ "status": "evaluation only",
+ "team": 193,
+ "variables": {
+  "added": 42,
+  "changed": 75,
+  "changed_scopes": [
+   "CartCheck.active_review.<locals>.<genexpr>@11721",
+   "CartCheck.active_review@11714",
+   "CartCheck.check_cart.<locals>.<genexpr>@11953",
+   "CartCheck.check_cart@11899",
+   "CartCheck.check_points.<locals>.<lambda>@11850",
+   "CartCheck.review_facts@11675",
+   "CartCheck.review_objective@12138",
+   "CartCheck.review_price@12048",
+   "CartCheck.review_problem@11986",
+   "CartCheck.review_verdict.<locals>.<genexpr>@11775",
+   "CartCheck.review_verdict@11741",
+   "CartFill.carry_plan@12739",
+   "CartFill.complete_cart@12687",
+   "CatalogNotes.title_value@4231",
+   "CatalogRows.twins.<locals>.agree@3535",
+   "Chains.link_check.<locals>.<lambda>@8877",
+   "Chains.link_drops.<locals>.<genexpr>@8999",
+   "Chains.link_drops@8996",
+   "Chains.search_values@8958",
+   "Ending.assignments_fit.<locals>.<genexpr>@12988",
+   "Ending.assignments_fit.<locals>.<genexpr>@13000",
+   "Ending.assignments_fit@12981",
+   "Follow.ask_plan@9646",
+   "Interview.note_reply@7931",
+   "Loom.refuse_holds@14528",
+   "Request.described@3082",
+   "Request.own_condition.<locals>.<lambda>@3040",
+   "Request.untested@3122",
+   "_bare_need@1170",
+   "_m@1099",
+   "_t@699"
+  ],
+  "existing_uses": 64495,
+  "indirect_added": 2,
+  "indirect_removed": 0,
+  "introduced": {
+   "<module>@1": [
+    "ALNUM",
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.active_review.<locals>.<genexpr>@11721": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.active_review@11714": [
+    "PROOF"
+   ],
+   "CartCheck.check_cart.<locals>.<genexpr>@11953": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.check_points.<locals>.<lambda>@11850": [
+    "ALNUM"
+   ],
+   "CartCheck.named_improves@11794": [
+    "CONFIRMED"
+   ],
+   "CartCheck.review_facts@11675": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.review_objective@12138": [
+    "CONFIRMED"
+   ],
+   "CartCheck.review_price@12048": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.review_problem@11986": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.review_requirement@12015": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.review_verdict.<locals>.<genexpr>@11775": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartFill.carry_plan@12739": [
+    "CONFIRMED"
+   ],
+   "CartFill.complete_cart@12687": [
+    "CONFIRMED"
+   ],
+   "CatalogNotes.title_value@4231": [
+    "ALNUM"
+   ],
+   "CatalogRows.twins.<locals>.agree@3535": [
+    "ALNUM"
+   ],
+   "Chains.link_check.<locals>.<lambda>@8877": [
+    "ALNUM"
+   ],
+   "Chains.link_drops.<locals>.<genexpr>@8999": [
+    "ALNUM"
+   ],
+   "Chains.search_values@8958": [
+    "ALNUM"
+   ],
+   "Ending.assignments_fit.<locals>.<genexpr>@12988": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "Ending.assignments_fit.<locals>.<genexpr>@13000": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "Follow.ask_plan@9646": [
+    "ALNUM"
+   ],
+   "Interview.note_reply@7931": [
+    "recent",
+    "reported"
+   ],
+   "Loom.refuse_holds@14528": [
+    "CONFIRMED"
+   ],
+   "Request.described@3082": [
+    "ALNUM"
+   ],
+   "Request.own_condition.<locals>.<lambda>@3040": [
+    "ALNUM"
+   ],
+   "Request.untested@3122": [
+    "ALNUM"
+   ],
+   "_bare_need@1170": [
+    "ALNUM"
+   ],
+   "_m@1099": [
+    "ALNUM"
+   ],
+   "_t@699": [
+    "ALNUM"
+   ]
+  },
+  "matched": 19239,
+  "new_uses": 56,
+  "unmatched": 0
+ }
+}

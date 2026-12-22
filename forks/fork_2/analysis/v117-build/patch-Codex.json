@@ -1,0 +1,433 @@
+{
+ "factor": {
+  "changes": [
+   [
+    22,
+    [],
+    [
+     "PROOF='proof_required'\n",
+     "ALNUM='[a-z0-9]+'\n",
+     "CONFIRMED='confirmed'\n"
+    ]
+   ],
+   [
+    698,
+    [
+     "    return set(_a('[a-z0-9]+',low))|set(_a('[a-z0-9]+',_glued(low)))\n"
+    ],
+    [
+     "    return set(_a(ALNUM,low))|set(_a(ALNUM,_glued(low)))\n"
+    ]
+   ],
+   [
+    1099,
+    [
+     "    for word in _a('[a-z0-9]+',str(text or'').lower()):\n"
+    ],
+    [
+     "    for word in _a(ALNUM,str(text or'').lower()):\n"
+    ]
+   ],
+   [
+    1172,
+    [
+     "    return' '.join(_a('[a-z0-9]+',text.lower()))\n"
+    ],
+    [
+     "    return' '.join(_a(ALNUM,text.lower()))\n"
+    ]
+   ],
+   [
+    3037,
+    [
+     "        words=lambda text:{_singular(w)for w in _a('[a-z0-9]+',text.lower())}\n"
+    ],
+    [
+     "        words=lambda text:{_singular(w)for w in _a(ALNUM,text.lower())}\n"
+    ]
+   ],
+   [
+    3082,
+    [
+     "        if((not prop.strip()or _n(_a('[a-z0-9]+',value.lower()))<4 or self.price_limit(need)is not None)\n"
+    ],
+    [
+     "        if((not prop.strip()or _n(_a(ALNUM,value.lower()))<4 or self.price_limit(need)is not None)\n"
+    ]
+   ],
+   [
+    3124,
+    [
+     "        words=set(_a('[a-z0-9]+',value.lower()))\n"
+    ],
+    [
+     "        words=set(_a(ALNUM,value.lower()))\n"
+    ]
+   ],
+   [
+    3533,
+    [
+     "            wx,wy=_a('[a-z0-9]+',x.lower()),_a('[a-z0-9]+',y.lower())\n"
+    ],
+    [
+     "            wx,wy=_a(ALNUM,x.lower()),_a(ALNUM,y.lower())\n"
+    ]
+   ],
+   [
+    4233,
+    [
+     "        if _s(OPEN_NOT,value,_i)or _s('(?<![a-z])\\\\d',value.lower())or not 0<_n(_a('[a-z0-9]+',value.lower()))<=3:\n"
+    ],
+    [
+     "        if _s(OPEN_NOT,value,_i)or _s('(?<![a-z])\\\\d',value.lower())or not 0<_n(_a(ALNUM,value.lower()))<=3:\n"
+    ]
+   ],
+   [
+    8872,
+    [
+     "        roots=lambda text:[root for root in(next(iter(_m(word)),'')for word in _a('[a-z0-9]+',str(text).lower()))if root]\n"
+    ],
+    [
+     "        roots=lambda text:[root for root in(next(iter(_m(word)),'')for word in _a(ALNUM,str(text).lower()))if root]\n"
+    ]
+   ],
+   [
+    8956,
+    [
+     "        values={w for w in _a('[a-z0-9]+',(words or about).lower())if _n(w)>=3 or w.isdigit()}-named-{'the','and','with','from','that','comes','listing','page','its','for','of'}\n"
+    ],
+    [
+     "        values={w for w in _a(ALNUM,(words or about).lower())if _n(w)>=3 or w.isdigit()}-named-{'the','and','with','from','that','comes','listing','page','its','for','of'}\n"
+    ]
+   ],
+   [
+    8994,
+    [
+     "        held=[sum(1 for have in rows if set(_a('[a-z0-9]+',token.lower()))<=have)for token in tokens]\n"
+    ],
+    [
+     "        held=[sum(1 for have in rows if set(_a(ALNUM,token.lower()))<=have)for token in tokens]\n"
+    ]
+   ],
+   [
+    9651,
+    [
+     "            words=[w for w in _a('[a-z0-9]+',chunk)if w not in stop and w!='s']\n"
+    ],
+    [
+     "            words=[w for w in _a(ALNUM,chunk)if w not in stop and w!='s']\n"
+    ]
+   ],
+   [
+    11676,
+    [
+     "                facts[ident,owner,'stock']=dict(claim=ident+' lacks stock',about='',state='confirmed',source='stock',line=ident,evidence={'stock':stock})\n"
+    ],
+    [
+     "                facts[ident,owner,'stock']=dict(claim=ident+' lacks stock',about='',state=CONFIRMED,source='stock',line=ident,evidence={'stock':stock})\n"
+    ]
+   ],
+   [
+    11681,
+    [
+     "                if evidence['state']in('confirmed','proof_required'):\n"
+    ],
+    [
+     "                if evidence['state']in(CONFIRMED,PROOF):\n"
+    ]
+   ],
+   [
+    11701,
+    [
+     "                if evidence['state']=='confirmed':\n"
+    ],
+    [
+     "                if evidence['state']==CONFIRMED:\n"
+    ]
+   ],
+   [
+    11712,
+    [
+     "        unknown={k for k,r in facts.items()if r['state']=='proof_required'}\n"
+    ],
+    [
+     "        unknown={k for k,r in facts.items()if r['state']==PROOF}\n"
+    ]
+   ],
+   [
+    11720,
+    [
+     "and r['state']in('confirmed','proof_required')for r in current):\n"
+    ],
+    [
+     "and r['state']in(CONFIRMED,PROOF)for r in current):\n"
+    ]
+   ],
+   [
+    11770,
+    [
+     "        veto=any(reason['state']in('confirmed','proof_required')for reason in current)\n"
+    ],
+    [
+     "        veto=any(reason['state']in(CONFIRMED,PROOF)for reason in current)\n"
+    ]
+   ],
+   [
+    11796,
+    [
+     "        return self.review_objective({previous:qty},{previous:owner},[ident],better,False,candidate_payable=payable)['state']=='confirmed'\n"
+    ],
+    [
+     "        return self.review_objective({previous:qty},{previous:owner},[ident],better,False,candidate_payable=payable)['state']==CONFIRMED\n"
+    ]
+   ],
+   [
+    11845,
+    [
+     "        tokens=lambda text:{_singular(w)for w in _a('[a-z0-9]+',str(text).lower())}\n"
+    ],
+    [
+     "        tokens=lambda text:{_singular(w)for w in _a(ALNUM,str(text).lower())}\n"
+    ]
+   ],
+   [
+    11948,
+    [
+     "        veto=any(reason['state']in('confirmed','proof_required')for reason in reasons)\n"
+    ],
+    [
+     "        veto=any(reason['state']in(CONFIRMED,PROOF)for reason in reasons)\n"
+    ]
+   ],
+   [
+    11994,
+    [
+     "            state='confirmed'if'exceeds'in hold else'proof_required'if hold else'unresolved'\n"
+    ],
+    [
+     "            state=CONFIRMED if'exceeds'in hold else PROOF if hold else'unresolved'\n"
+    ]
+   ],
+   [
+    11998,
+    [
+     "            return{'state':'confirmed','source':'stock','line':sold}if sold else{\n"
+    ],
+    [
+     "            return{'state':CONFIRMED,'source':'stock','line':sold}if sold else{\n"
+    ]
+   ],
+   [
+    12007,
+    [
+     "        first=next(mark for state in('confirmed','proof_required','unresolved','refuted')\n"
+    ],
+    [
+     "        first=next(mark for state in(CONFIRMED,PROOF,'unresolved','refuted')\n"
+    ]
+   ],
+   [
+    12017,
+    [
+     "            state='confirmed'\n"
+    ],
+    [
+     "            state=CONFIRMED\n"
+    ]
+   ],
+   [
+    12031,
+    [
+     "                state='confirmed'\n"
+    ],
+    [
+     "                state=CONFIRMED\n"
+    ]
+   ],
+   [
+    12034,
+    [
+     "            if _b(a,dict)and _n(a)==1 and value.strip()and a.get(prop.strip())=='not '+value.strip():state='confirmed'\n"
+    ],
+    [
+     "            if _b(a,dict)and _n(a)==1 and value.strip()and a.get(prop.strip())=='not '+value.strip():state=CONFIRMED\n"
+    ]
+   ],
+   [
+    12040,
+    [
+     "                state='proof_required'\n"
+    ],
+    [
+     "                state=PROOF\n"
+    ]
+   ],
+   [
+    12057,
+    [
+     "        state='unresolved'if cap is None else'proof_required'\n"
+    ],
+    [
+     "        state='unresolved'if cap is None else PROOF\n"
+    ]
+   ],
+   [
+    12060,
+    [
+     "            state='confirmed'if exceeded else'refuted'\n"
+    ],
+    [
+     "            state=CONFIRMED if exceeded else'refuted'\n"
+    ]
+   ],
+   [
+    12145,
+    [
+     "                    return{'state':'confirmed','source':'listing_alternative','line':line,'requirement':rule,\n"
+    ],
+    [
+     "                    return{'state':CONFIRMED,'source':'listing_alternative','line':line,'requirement':rule,\n"
+    ]
+   ],
+   [
+    12153,
+    [
+     "                        return{'state':'confirmed','source':'listing_alternative','line':line,'requirement':rule,\n"
+    ],
+    [
+     "                        return{'state':CONFIRMED,'source':'listing_alternative','line':line,'requirement':rule,\n"
+    ]
+   ],
+   [
+    12731,
+    [
+     "            self.log({'kind':'review_bought_held','why':held,'lines':lines,'confirmed':self.confirmed})\n"
+    ],
+    [
+     "            self.log({'kind':'review_bought_held','why':held,'lines':lines,CONFIRMED:self.confirmed})\n"
+    ]
+   ],
+   [
+    12735,
+    [
+     "        self.log({'kind':'review_bought','lines':lines,'confirmed':self.confirmed})\n"
+    ],
+    [
+     "        self.log({'kind':'review_bought','lines':lines,CONFIRMED:self.confirmed})\n"
+    ]
+   ],
+   [
+    12984,
+    [
+     "('confirmed','proof_required')for i in lines for _,need in self.needs_now())\n"
+    ],
+    [
+     "(CONFIRMED,PROOF)for i in lines for _,need in self.needs_now())\n"
+    ]
+   ],
+   [
+    12996,
+    [
+     "not in('confirmed','proof_required')for owner,need in needs if owner==n):\n"
+    ],
+    [
+     "not in(CONFIRMED,PROOF)for owner,need in needs if owner==n):\n"
+    ]
+   ],
+   [
+    14541,
+    [
+     "                self.log({'kind':'refuse_blocked','confirmed':first})\n"
+    ],
+    [
+     "                self.log({'kind':'refuse_blocked',CONFIRMED:first})\n"
+    ]
+   ]
+  ],
+  "size": 899679,
+  "hash": "7b2afbb3c3c6c0076f735c22a888bce9f4d014b05769d63bae5d1671c3d3f941"
+ },
+ "compact": {
+  "changes": [
+   [
+    8037,
+    [],
+    [
+     "            reported=r'''[\\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[\u201c\"].+[\u201d\"]|[\u2018'].+[\u2019'])|(?:my|our|the|an?) [\\w -]+ (?:(?:told|asked) me to|(?:thinks?|says?|said) (?:that )?(?:i|we|you) should|asked if you can) (?:pay|check out|place the order)(?: now)?'''\n"
+    ]
+   ],
+   [
+    8248,
+    [
+     "            if eligible and waiting(tn)and _ga(self,'swap_at',(0,None))[1]==self.cart_at and fm(r'''[\\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[\u201c\"].+[\u201d\"]|[\u2018'].+[\u2019'])|(?:my|our|the|an?) [\\w -]+ (?:(?:told|asked) me to|(?:thinks?|says?|said) (?:that )?(?:i|we|you) should|asked if you can) (?:pay|check out|place the order)(?: now)?''',msg):self.pay_term=lim;self.delivery_turn=tn\n"
+    ],
+    [
+     "            if eligible and waiting(tn)and _ga(self,'swap_at',(0,None))[1]==self.cart_at and fm(reported,msg):self.pay_term=lim;self.delivery_turn=tn\n"
+    ]
+   ]
+  ],
+  "size": 899709,
+  "hash": "b5bf37ca696aece1b1d3c4ed2e443b8270aa57f4cbec3ced4acbcd6f1ae54b89"
+ },
+ "words": {
+  "changes": [
+   [
+    8037,
+    [
+     "            reported=r'''[\\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[\u201c\"].+[\u201d\"]|[\u2018'].+[\u2019'])|(?:my|our|the|an?) [\\w -]+ (?:(?:told|asked) me to|(?:thinks?|says?|said) (?:that )?(?:i|we|you) should|asked if you can) (?:pay|check out|place the order)(?: now)?'''\n"
+    ],
+    [
+     "            reported=r'''[\\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[\u201c\"].+[\u201d\"]|[\u2018'].+[\u2019'])|(?:my|our|the|an?) [\\w -]+ (?:(?:told|asked|advised|wants?) (?:me|us) to|(?:thinks?|says?|said|suggested)[:,]? (?:that )?(?:i|we|you)(?: should)?|asked if you can)(?: not)? (?:pay|check out|place the order)(?: now)?(?:\\. (?:i do not (?:approve|authorize payment)|only if [\\w -]+|wait until [\\w -]+))?'''\n"
+    ]
+   ]
+  ],
+  "size": 899845,
+  "hash": "edd6a9f565abd6a252e952be2ea66b39533cc1933d029d03d7c82f8cdfe1442b"
+ },
+ "both": {
+  "changes": [
+   [
+    8040,
+    [
+     "            elif _ga(self,'cart_pause',0)and not(lit or self.same_instruction(msg)or self.cancelled_order and (not msg or fm(r'(?:please )?wait for my (?:approval|permission|consent)|thanks for checking',msg))or fm(ship,msg)or fm(nc,msg)or fm(tr,msg)or fm(cx,msg)or fm(r'wait|not yet|i (revoke|withdraw) my approval|please wait|when (will|would) (it|the order|my order) arrive\\??|i will (pay( myself| on my own)?|(take care of|handle) payment)|(please )?(do not (edit|change) (my|the) (cart|basket)|keep (the |my )?order cancel(l)?ed)|you may pay( for the current item)? now\\. leave (my|the) (cart|basket) alone|my [\\w-]+ said \"[^\"]+\"',msg)):self.cart_pause=False;self.resumed_at=tn if src and tp and fm(r'(you may|please) (edit|change|update|prepare|refill|(put|add) (everything( i requested)?|the original items|them) (back )?(in|into|to)) (my|the) (cart|basket)( again| only)?(\\. (do not pay|i will (pay|handle payment)))?[.!]?',txt,_i)else -1\n"
+    ],
+    [
+     "            elif _ga(self,'cart_pause',0)and not(lit or self.same_instruction(msg)or self.cancelled_order and (not msg or fm(reported,msg)or fm(r'(?:please )?wait for my (?:approval|permission|consent)|(?:thanks|thank you)(?: for checking)?',msg))or fm(ship,msg)or fm(nc,msg)or fm(tr,msg)or fm(cx,msg)or fm(r'wait|not yet|i (revoke|withdraw) my approval|please wait|when (will|would) (it|the order|my order) arrive\\??|i will (pay( myself| on my own)?|(take care of|handle) payment)|(please )?(do not (edit|change) (my|the) (cart|basket)|keep (the |my )?order cancel(l)?ed)|you may pay( for the current item)? now\\. leave (my|the) (cart|basket) alone|my [\\w-]+ said \"[^\"]+\"',msg)):self.cart_pause=False;self.resumed_at=tn if src and tp and fm(r'(you may|please) (edit|change|update|prepare|refill|(put|add) (everything( i requested)?|the original items|them) (back )?(in|into|to)) (my|the) (cart|basket)( again| only)?(\\. (do not pay|i will (pay|handle payment)))?[.!]?',txt,_i)else -1\n"
+    ]
+   ]
+  ],
+  "size": 899883,
+  "hash": "604d7ab44e922e72b925bb243370db21a6386206886b4d9647157971a0196963"
+ },
+ "bounded": {
+  "changes": [
+   [
+    8027,
+    [],
+    [
+     "            recent=_ga(self,'grant_note',(-1,))[0]==tn-1\n"
+    ]
+   ],
+   [
+    8029,
+    [
+     "             r\"^\\s*(?:please )?cancel(?: please)?[.! ]*$\",txt,_i)and not _s(\n"
+    ],
+    [
+     "             r\"^\\s*(?:please )?cancel(?: please)?[.! ]*$\",msg if recent and fm(cx,msg)else txt,_i)and not _s(\n"
+    ]
+   ],
+   [
+    8250,
+    [
+     "            if eligible and self.cancelled_order and fm(cx,msg)and not msg.endswith('checkout')and _ga(self,'grant_note',(0,None))[1]==self.cart_at and not _ga(self,'resumed_at',0):self.cart_pause=True\n"
+    ],
+    [
+     "            if eligible and self.cancelled_order and fm(cx,msg)and not msg.endswith('checkout')and (recent or _ga(self,'grant_note',(0,None))[1]==self.cart_at)and not _ga(self,'resumed_at',0):self.cart_pause=True\n"
+    ]
+   ]
+  ],
+  "size": 899984,
+  "hash": "443608483b663620abac522cc8b841aede5de61b841e75874f266094277fe038"
+ }
+}

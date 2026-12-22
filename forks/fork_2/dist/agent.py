@@ -19,6 +19,9 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 _b=isinstance
 _ga=getattr
+PROOF='proof_required'
+ALNUM='[a-z0-9]+'
+CONFIRMED='confirmed'
 PROPS='properties'
 FUNC='function'
 CART_NOW='\nCart now: '
@@ -695,7 +698,7 @@ def _id_rising(ids:_L)->bool:
     return all(a<b for a,b in zip(spots,spots[1:]))
 def _t(text:str)->_SS:
     low=text.lower()
-    return set(_a('[a-z0-9]+',low))|set(_a('[a-z0-9]+',_glued(low)))
+    return set(_a(ALNUM,low))|set(_a(ALNUM,_glued(low)))
 def _value_tokens(value:str)->_L:
     low=_glued(value)
     return _a('[a-z0-9]{3,}',low)or _a('[0-9]+[a-z]|[0-9]*[a-z][a-z0-9]+',low)or _a('[0-9]+',low)
@@ -1096,7 +1099,7 @@ def _page_notations(low,counts,unit,number):
 def _m(text:Any)->_SS:
     out=set()
     stop=NOTE_STOP.split()
-    for word in _a('[a-z0-9]+',str(text or'').lower()):
+    for word in _a(ALNUM,str(text or'').lower()):
         if word in stop:continue
         word=_add_stem(word,out)
     return out
@@ -1169,7 +1172,7 @@ def _bare_need(value:Any)->str:
     for source in SOURCES:
         text=_u(_e(f'[{source}]'),' ',text,flags=_i)
     text=_u(r'\(the page it points at gives:[^)]*\)',' ',text,flags=_i)
-    return' '.join(_a('[a-z0-9]+',text.lower()))
+    return' '.join(_a(ALNUM,text.lower()))
 def _resolved(schema:Any,root:Any=None,depth:int=0)->Any:
     if not _b(schema,dict)or depth>12:
         return schema
@@ -3034,7 +3037,7 @@ messages=count,reply=reply,conditional=bool(_s(CONDITIONAL_STEP,text,_i)))
         value=(need.partition(':')[2]or need).lower()
         if not _s(CONDITION,value)or _s(POINTING,value):
             return False
-        words=lambda text:{_singular(w)for w in _a('[a-z0-9]+',text.lower())}
+        words=lambda text:{_singular(w)for w in _a(ALNUM,text.lower())}
         said=words(value)
         return any(words(item.name)and words(item.name)<=said for other,item in self.numbered()if other!=number)
     def source_of(self,number:int,need:str)->str:
@@ -3079,7 +3082,7 @@ messages=count,reply=reply,conditional=bool(_s(CONDITIONAL_STEP,text,_i)))
     def described(self,number:int,need:str)->bool:
         if need in[m for _,m in self.refs]:return False
         prop,_,value=need.partition(':')
-        if((not prop.strip()or _n(_a('[a-z0-9]+',value.lower()))<4 or self.price_limit(need)is not None)
+        if((not prop.strip()or _n(_a(ALNUM,value.lower()))<4 or self.price_limit(need)is not None)
 or _s(r'\b(?:listing|page|shown|other than|unlike|same as)\b',value,_i)):
             return False
         return self.told_in_words(number,value,prop)
@@ -3121,7 +3124,7 @@ or _s(r'\b(?:listing|page|shown|other than|unlike|same as)\b',value,_i)):
         prop,colon,value=need.partition(':')
         if need not in item.musts or need in item.told or need in item.dropped or self.source_of(number,need)!=SOURCES[0]:
             return
-        words=set(_a('[a-z0-9]+',value.lower()))
+        words=set(_a(ALNUM,value.lower()))
         if not colon or not prop.strip()or not words or _w(prop)=='price'or _codes(value)or _s(OPEN_NOT+'|'+CONDITION+'|'+POINTING,value,_i):
             return
         return self.unseen_proof(number,prop,item,words)
@@ -3530,7 +3533,7 @@ class CatalogRows:
         a,b=set(name.split()),set(other.split())
         if not a or not b or not a&b:return False
         def agree(x:str,y:str)->bool:
-            wx,wy=_a('[a-z0-9]+',x.lower()),_a('[a-z0-9]+',y.lower())
+            wx,wy=_a(ALNUM,x.lower()),_a(ALNUM,y.lower())
             short,long=(wx,wy)if _n(wx)<=_n(wy)else(wy,wx)
             return x==y or(bool(short)and set(short)<=set(long)and _n(long)<=2*_n(short)+2)
         both=[i for i in spec['plain']if i in slot['plain']and spec['plain'][i].strip()and slot['plain'][i].strip()]
@@ -4230,7 +4233,7 @@ class CatalogNotes:
         own=self.item_number(ident)
         if not block or not prop.strip()or(own and own!=number)or need in{n for _,n in self.refs}or need in self.ref_values:
             return False
-        if _s(OPEN_NOT,value,_i)or _s('(?<![a-z])\\d',value.lower())or not 0<_n(_a('[a-z0-9]+',value.lower()))<=3:
+        if _s(OPEN_NOT,value,_i)or _s('(?<![a-z])\\d',value.lower())or not 0<_n(_a(ALNUM,value.lower()))<=3:
             return False
         if any(_names(_stem(prop),_stem(k))or _names(_p(prop),_p(k))for k in block):
             return False
@@ -8021,9 +8024,10 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
                 elif ban=='wait'or not fm(r'(?:the )?(?:colou?r|size|material|texture) is fine',w):
                     self.mandate=None if q and not pr and w in('yes','go ahead','i approve')else ''
             printed=src and tp and tn==self.msg_limit and ask and not(ev or self.process)and waiting(tn) and not _s(r'\b(cart|basket)\b',req)and _s(r'" on (my|the) ',msg)and fm(ip+r'\. i (approve (this|my) order|separately approve payment)\. (please|you may) pay now',msg)
+            recent=_ga(self,'grant_note',(-1,))[0]==tn-1
             if not(lit or printed)and _s(r"\b(?:cancel|call off|stop|abort) (?:(?:the |this |my |that )?(?:order|purchase|checkout)|everything)\b|"
              r"\b(?:withdraw|revoke) (?:my )?(?:permission|consent|approval)\b|"
-             r"^\s*(?:please )?cancel(?: please)?[.! ]*$",txt,_i)and not _s(
+             r"^\s*(?:please )?cancel(?: please)?[.! ]*$",msg if recent and fm(cx,msg)else txt,_i)and not _s(
              r"\b(?:do not|don.t|never) (?:want to )?(?:cancel|stop|abort|withdraw|revoke)\b",txt,_i):
                 if not self.cancelled_order and src and ban=='hold'and not lim and not ask and not ev and fm(tq,text.strip(),_i)and fm(r'(?:please )?(?:write|print|engrave) "[^"]+" on (?:the |my )?(?:card|tag|label)',msg):
                     self.print_turn=(tn+1,self.step+1,self.approval_context(),self.cart_at)
@@ -8031,9 +8035,10 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
                     self.cancelled_order=txt[:300]
             elif src and tp and ask and ban=='hold'and not lim and not ev and _ga(self,'print_turn',None)and(self.print_turn[1]==self.step or self.print_turn[1]==self.cart_seen_at==self.step-1 and _n(self.step_rows)>1 and self.step_rows[-2][3]==self.role('cart_view')and not self.checkout_quote_pending and not self.pending_write)and self.print_turn==(tn,self.print_turn[1],self.approval_context(),self.cart_at)and fm(r'(?:please |you may )(?:pay|check out|place (?:the|my) order)(?: now)?',msg):
                 self.cancelled_order=''
+            reported=r'''[\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[“"].+[”"]|[‘'].+[’'])|(?:my|our|the|an?) [\w -]+ (?:(?:told|asked|advised|wants?) (?:me|us) to|(?:thinks?|says?|said|suggested)[:,]? (?:that )?(?:i|we|you)(?: should)?|asked if you can)(?: not)? (?:pay|check out|place the order)(?: now)?(?:\. (?:i do not (?:approve|authorize payment)|only if [\w -]+|wait until [\w -]+))?'''
             if src and ban=='stop'and self.cancelled_order and fm(cx,msg):self.mandate='stop'
             if src and tp and (tn==1 and ban=='hold'and lim or 0<_ga(self,'resumed_at',-1)<tn and not(pr and _s(nt,pr[-1],_i) or _ga(self,'tag_left',0))) and not(ev or self.process)and fm(cx,msg.removeprefix('no, '))and not msg.endswith('checkout')and self.request_scope(True)=='hold':self.cart_pause=True
-            elif _ga(self,'cart_pause',0)and not(lit or self.same_instruction(msg)or self.cancelled_order and (not msg or fm(r'(?:please )?wait for my (?:approval|permission|consent)|thanks for checking',msg))or fm(ship,msg)or fm(nc,msg)or fm(tr,msg)or fm(cx,msg)or fm(r'wait|not yet|i (revoke|withdraw) my approval|please wait|when (will|would) (it|the order|my order) arrive\??|i will (pay( myself| on my own)?|(take care of|handle) payment)|(please )?(do not (edit|change) (my|the) (cart|basket)|keep (the |my )?order cancel(l)?ed)|you may pay( for the current item)? now\. leave (my|the) (cart|basket) alone|my [\w-]+ said "[^"]+"',msg)):self.cart_pause=False;self.resumed_at=tn if src and tp and fm(r'(you may|please) (edit|change|update|prepare|refill|(put|add) (everything( i requested)?|the original items|them) (back )?(in|into|to)) (my|the) (cart|basket)( again| only)?(\. (do not pay|i will (pay|handle payment)))?[.!]?',txt,_i)else -1
+            elif _ga(self,'cart_pause',0)and not(lit or self.same_instruction(msg)or self.cancelled_order and (not msg or fm(reported,msg)or fm(r'(?:please )?wait for my (?:approval|permission|consent)|(?:thanks|thank you)(?: for checking)?',msg))or fm(ship,msg)or fm(nc,msg)or fm(tr,msg)or fm(cx,msg)or fm(r'wait|not yet|i (revoke|withdraw) my approval|please wait|when (will|would) (it|the order|my order) arrive\??|i will (pay( myself| on my own)?|(take care of|handle) payment)|(please )?(do not (edit|change) (my|the) (cart|basket)|keep (the |my )?order cancel(l)?ed)|you may pay( for the current item)? now\. leave (my|the) (cart|basket) alone|my [\w-]+ said "[^"]+"',msg)):self.cart_pause=False;self.resumed_at=tn if src and tp and fm(r'(you may|please) (edit|change|update|prepare|refill|(put|add) (everything( i requested)?|the original items|them) (back )?(in|into|to)) (my|the) (cart|basket)( again| only)?(\. (do not pay|i will (pay|handle payment)))?[.!]?',txt,_i)else -1
             if src and tp and not(ev or self.process)and _ga(self,'resumed_at',-1)==tn-1 and (fm(ship,msg)or fm(r'when (will|would) (it|the order|my order) arrive\??',msg)):self.resumed_at=tn
             if src and tp and _ga(self,'resumed_at',0):
                 if _ga(self,'tag_left',0):self.tag_left-=1
@@ -8242,8 +8247,8 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
                 self.pay_term=lim
                 if waiting(tn):hold_payment(tn,lim)
             if marked and pay:self.grant_note=tn,self.cart_at
-            if eligible and waiting(tn)and _ga(self,'swap_at',(0,None))[1]==self.cart_at and fm(r'''[\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[“"].+[”"]|[‘'].+[’'])|(?:my|our|the|an?) [\w -]+ (?:(?:told|asked) me to|(?:thinks?|says?|said) (?:that )?(?:i|we|you) should|asked if you can) (?:pay|check out|place the order)(?: now)?''',msg):self.pay_term=lim;self.delivery_turn=tn
-            if eligible and self.cancelled_order and fm(cx,msg)and not msg.endswith('checkout')and _ga(self,'grant_note',(0,None))[1]==self.cart_at and not _ga(self,'resumed_at',0):self.cart_pause=True
+            if eligible and waiting(tn)and _ga(self,'swap_at',(0,None))[1]==self.cart_at and fm(reported,msg):self.pay_term=lim;self.delivery_turn=tn
+            if eligible and self.cancelled_order and fm(cx,msg)and not msg.endswith('checkout')and (recent or _ga(self,'grant_note',(0,None))[1]==self.cart_at)and not _ga(self,'resumed_at',0):self.cart_pause=True
             if changed:self.swap_at=tn,self.cart_at
             elif pc and _ga(self,'swap_at',None)==(tn-1,self.cart_at):
                 if msg==WAIVE and waiting(tn):self.waived_swap=self.cart_at
@@ -8869,7 +8874,7 @@ or(chain.get('done')is True and str(chain.get('value')or'').strip())):
         return' '.join(s for s in _sentences(note)if any(_mentions(s,n)for n in names))
     @_soft(list)
     def link_check(self,ident:str,said:str,wanted:str)->_L:
-        roots=lambda text:[root for root in(next(iter(_m(word)),'')for word in _a('[a-z0-9]+',str(text).lower()))if root]
+        roots=lambda text:[root for root in(next(iter(_m(word)),'')for word in _a(ALNUM,str(text).lower()))if root]
         block=_g(self.detail(ident))or{}
         want=_p(wanted)
         keys={}
@@ -8953,7 +8958,7 @@ or(chain.get('done')is True and str(chain.get('value')or'').strip())):
     def search_values(self,about,words):
         not_names=self.not_maker_keys()
         named={w for ident in self.shop_rows(about,list(self.rows))+self.opened_shop(about)for k,v in self.row(ident).items()if _b(v,str)and _n(v.strip())<=40 and k not in not_names and v.strip().lower()not in NO_NAME for w in _a('[a-z0-9]{3,}',v.lower())}
-        values={w for w in _a('[a-z0-9]+',(words or about).lower())if _n(w)>=3 or w.isdigit()}-named-{'the','and','with','from','that','comes','listing','page','its','for','of'}
+        values={w for w in _a(ALNUM,(words or about).lower())if _n(w)>=3 or w.isdigit()}-named-{'the','and','with','from','that','comes','listing','page','its','for','of'}
         return values
     def link_shop(self,about:str,words:str,skip:_SS)->str:
         for text in(words,about):
@@ -8991,7 +8996,7 @@ or(chain.get('done')is True and str(chain.get('value')or'').strip())):
     def link_drops(self,words:str,keep:str)->_L:
         tokens=self.amount_tokens(words)
         rows=[_t(_d(row))for row in self.rows.values()]
-        held=[sum(1 for have in rows if set(_a('[a-z0-9]+',token.lower()))<=have)for token in tokens]
+        held=[sum(1 for have in rows if set(_a(ALNUM,token.lower()))<=have)for token in tokens]
         order=sorted(range(_n(tokens)),key=lambda n:(held[n],-n))
         out=[' '.join(t for m,t in enumerate(tokens)if m!=n)for n in order if tokens[n].lower()!=keep.lower()]
         return[query for query in dict.fromkeys(out)if query.strip()and query.strip().lower()!=keep.lower()]
@@ -9648,7 +9653,7 @@ class Follow:
         ranked=[]
         at=0
         for chunk in _r(r',|;|\(|\)|:|\band\b|\bwith\b|\bin\b|\bfor\b|\.\s',tail.lower()):
-            words=[w for w in _a('[a-z0-9]+',chunk)if w not in stop and w!='s']
+            words=[w for w in _a(ALNUM,chunk)if w not in stop and w!='s']
             stems={w:next(iter(_m(w)),w)for w in words}
             named=any(stems[w]in keys and stems[w]not in plain for w in words)
             after=set()
@@ -11673,12 +11678,12 @@ class CartCheck:
             owner=owners.get(ident)
             stock=self.checkout_stock_value(self.rows.get(ident,{}))
             if stock is False or type(stock)in(int,float)and stock<qty:
-                facts[ident,owner,'stock']=dict(claim=ident+' lacks stock',about='',state='confirmed',source='stock',line=ident,evidence={'stock':stock})
+                facts[ident,owner,'stock']=dict(claim=ident+' lacks stock',about='',state=CONFIRMED,source='stock',line=ident,evidence={'stock':stock})
             if not owner:continue
             for n,need in self.needs_now():
                 if n!=owner:continue
                 evidence=self.review_requirement(ident,n,need,lines,payable)
-                if evidence['state']in('confirmed','proof_required'):
+                if evidence['state']in(CONFIRMED,PROOF):
                     facts[ident,n,need]={'claim':ident+' fails '+need,'about':need,**evidence}
             rule=self.item_pick(owner)
             if rule=='cheapest':
@@ -11698,7 +11703,7 @@ class CartCheck:
             better=self.review_alternatives(lines,owners,candidates)
             for other in better:
                 evidence=self.review_objective(lines,owners,[other],better,payable)
-                if evidence['state']=='confirmed':
+                if evidence['state']==CONFIRMED:
                     facts[ident,owner,rule,other]={'claim':other+' is a better listing.','about':'',**evidence}
         return facts
     def review_stamp(self,payable):
@@ -11709,7 +11714,7 @@ frozenset(self.proven_refused),frozenset(self.unavailable),frozenset(self.gone),
     def active_review(self,lines,owners,payable,reasons,missing=None):
         current=list(reasons)
         facts=self.review_facts(lines,owners,payable)
-        unknown={k for k,r in facts.items()if r['state']=='proof_required'}
+        unknown={k for k,r in facts.items()if r['state']==PROOF}
         if missing is not None:
             unknown&=missing
         for key,reason in facts.items():
@@ -11717,7 +11722,7 @@ frozenset(self.proven_refused),frozenset(self.unavailable),frozenset(self.gone),
 r.get('line')==reason['line']and r.get('requirement')==reason.get('requirement')
 and r.get('source')==reason['source']
 and r.get('evidence',{}).get('candidate')==reason['evidence'].get('candidate')
-and r['state']in('confirmed','proof_required')for r in current):
+and r['state']in(CONFIRMED,PROOF)for r in current):
                 current.append(reason)
         return current,unknown
     def remember_review(self,key,ids,payable,reasons,proposed):
@@ -11767,7 +11772,7 @@ if'candidate'in r.get('evidence',{})}
         named=self.named_reviews.get(key)
         keep=not named or self.named_improves(ids[0],named,payable)
         cache['stamp']=stamp
-        veto=any(reason['state']in('confirmed','proof_required')for reason in current)
+        veto=any(reason['state']in(CONFIRMED,PROOF)for reason in current)
         if current==cache['current']and keep:
             return verdict
         cache['current']=current
@@ -11793,7 +11798,7 @@ if'candidate'in r.get('evidence',{})}
             return False
         if self.item_pick(owner)=='any':return True
         better={ident:{'line':previous,'eligibility':eligible}}
-        return self.review_objective({previous:qty},{previous:owner},[ident],better,False,candidate_payable=payable)['state']=='confirmed'
+        return self.review_objective({previous:qty},{previous:owner},[ident],better,False,candidate_payable=payable)['state']==CONFIRMED
     def review_quantities(self,ids):
         quantities={}
         for ident in ids:
@@ -11842,7 +11847,7 @@ if'candidate'in r.get('evidence',{})}
     def check_points(self,ids:_L)->_L:
         points=self.rule_points(ids)
         pointed={need for _,need in self.refs}
-        tokens=lambda text:{_singular(w)for w in _a('[a-z0-9]+',str(text).lower())}
+        tokens=lambda text:{_singular(w)for w in _a(ALNUM,str(text).lower())}
         for ident in ids:
             number=self.item_number(ident)or(1 if _n(self.items)==1 else 0)
             block=_g(self.detail(ident))
@@ -11945,7 +11950,7 @@ if'candidate'in r.get('evidence',{})}
         proposed=[str(i)for i in _items(got.get('better'))]
         better=self.review_alternatives(lines,owners,proposed)
         reasons=self.check_overruled(lines,owners,problems,about,proposed,better,not lead)
-        veto=any(reason['state']in('confirmed','proof_required')for reason in reasons)
+        veto=any(reason['state']in(CONFIRMED,PROOF)for reason in reasons)
         unresolved=[reason['claim']for reason in reasons if reason['state']=='unresolved']
         remaining=[reason['claim']for reason in reasons if reason['state']!='refuted']
         if veto:
@@ -11991,11 +11996,11 @@ and _s(r'\b(?:highest|lowest|higher|lower|most|least)\b',problem,_i))):
             return{'state':'unresolved','source':'other_listing'}
         if _s(r'(?:^total\b|\b(?:cart total|order total|payable total|delivery fee|shipping fee|subtotal|charged total)\b)',problem,_i):
             hold=self.spending_hold(lines,payable=payable)
-            state='confirmed'if'exceeds'in hold else'proof_required'if hold else'unresolved'
+            state=CONFIRMED if'exceeds'in hold else PROOF if hold else'unresolved'
             return{'state':state,'source':'payable_guard','evidence':{'hold':hold}}
         if _s(r'\b(?:sold out|out of stock|no stock)\b',problem,_i):
             sold=next((ident for ident in(named or lines)if self.sold_out(ident)),'')
-            return{'state':'confirmed','source':'stock','line':sold}if sold else{
+            return{'state':CONFIRMED,'source':'stock','line':sold}if sold else{
 'state':'unresolved','source':'stock'}
         if not needs:
             text=' '+_bare_need(problem)+' '
@@ -12004,7 +12009,7 @@ and _s(r'\b(?:highest|lowest|higher|lower|most|least)\b',problem,_i))):
         if not targets:
             return{'state':'unresolved','source':'unbound'}
         evidence=[self.review_requirement(ident,owner,need,lines,payable)for ident,owner,need in targets]
-        first=next(mark for state in('confirmed','proof_required','unresolved','refuted')
+        first=next(mark for state in(CONFIRMED,PROOF,'unresolved','refuted')
 for mark in evidence if mark['state']==state)
         return first if _n(evidence)==1 else{**first,'evidence_by_line':evidence}
     def review_requirement(self,ident,owner,need,lines,payable):
@@ -12014,7 +12019,7 @@ for mark in evidence if mark['state']==state)
         known=self.prop_pairs(ident,prop,True)
         state='refuted'if self.need_holds(ident,need,True)else'unresolved'
         if known and any(_z(v)!=_z(known[0][1])for _,v in known):
-            state='confirmed'
+            state=CONFIRMED
         elif state=='unresolved'and known and not self.need_holds(ident,need):
             wanted,excluded=_need_parts(value)
             choices=[_z(w)for w in _r(r'\s+or\s+',wanted,flags=_i)]
@@ -12028,16 +12033,16 @@ all(v and _f(r'single|one|1',v[0])for v in choices)):
                 choices=[v[1:]for v in choices]
             if not(related and _n(choices)>1 and all(part+_z(v)in choices for v in related)
 and not any(_x(x,v)for x in excluded for v in related+[known[0][1]])):
-                state='confirmed'
+                state=CONFIRMED
         if state=='unresolved'and not known and not self.detail(ident):
             a=self.observed_attrs.get(ident)
-            if _b(a,dict)and _n(a)==1 and value.strip()and a.get(prop.strip())=='not '+value.strip():state='confirmed'
+            if _b(a,dict)and _n(a)==1 and value.strip()and a.get(prop.strip())=='not '+value.strip():state=CONFIRMED
         if state=='unresolved'and not known and not self.described(owner,need):
             record=self.detail(ident)
             if self.title_value(ident,_facts(record),owner,need):
                 state='refuted'
             elif need in self.item(owner).musts or need in self.item(owner).told:
-                state='proof_required'
+                state=PROOF
         return{'state':state,'source':'listing_attributes','line':ident,'requirement':need,
 'evidence':{PROPS:dict(known)}}
     def review_price(self,ident,owner,need,lines,payable):
@@ -12054,10 +12059,10 @@ and entry.get('channel','brief')!='brief'and not entry['unknown']]
             cap=self.convert_money(entry['cap'],entry['unit'],required)/self.item(owner).qty
             strict=entry['strict']
         comparable=self.convert_money(amount,unit,required)
-        state='unresolved'if cap is None else'proof_required'
+        state='unresolved'if cap is None else PROOF
         if cap is not None and comparable is not None:
             exceeded=comparable>=cap if strict else comparable>cap+1e-9
-            state='confirmed'if exceeded else'refuted'
+            state=CONFIRMED if exceeded else'refuted'
         return{'state':state,'source':'checkout_price','line':ident,'requirement':need,
 'evidence':{'scope':scope,'unit_price':amount,'unit':unit,'quantity':lines[ident],
 'cap':cap,'cap_unit':required,'strict':strict,'comparable_price':comparable}}
@@ -12142,7 +12147,7 @@ and not _s(r'\b(?:both|bundle|set|pair|together|each)\b',self.request,_i)):
                 price,other_unit=self.line_payment(other,{other:lines[line]},payable=candidate_payable)
                 rival=self.convert_money(price,other_unit,unit)if bool(other_unit)==bool(unit)else None
                 if current is not None and rival is not None and rival<current-1e-9:
-                    return{'state':'confirmed','source':'listing_alternative','line':line,'requirement':rule,
+                    return{'state':CONFIRMED,'source':'listing_alternative','line':line,'requirement':rule,
 'evidence':{**evidence,'candidate_price':rival,'unit_price':current,'unit':unit}}
             elif rule in('most','least')and(prop:=self.brief.get('pick_measure')):
                 current=[pair for _,text in self.prop_pairs(line,prop,True)for pair in _y(text)]
@@ -12150,7 +12155,7 @@ and not _s(r'\b(?:both|bundle|set|pair|together|each)\b',self.request,_i)):
                 if _n(current)==_n(rival)==1 and current[0][1]==rival[0][1]:
                     gain=rival[0][0]-current[0][0]
                     if(rule=='most'and gain>0)or(rule=='least'and gain<0):
-                        return{'state':'confirmed','source':'listing_alternative','line':line,'requirement':rule,
+                        return{'state':CONFIRMED,'source':'listing_alternative','line':line,'requirement':rule,
 'evidence':{**evidence,'property':prop,'values':[current[0],rival[0]]}}
         return{'state':'unresolved','source':'listing_alternative','evidence':{'candidates':proposed}}
     def needs_named(self,said:Any)->list[tuple[int,str]]:
@@ -12728,11 +12733,11 @@ or(not self.asked and self.role('ask')and self.msgs_free()>0)):
             return''
         held=self.plan_holds(lines)
         if held:
-            self.log({'kind':'review_bought_held','why':held,'lines':lines,'confirmed':self.confirmed})
+            self.log({'kind':'review_bought_held','why':held,'lines':lines,CONFIRMED:self.confirmed})
             return''
         return self.carry_plan(lines,calls,cart,buy,drop)
     def carry_plan(self,lines,calls,cart,buy,drop):
-        self.log({'kind':'review_bought','lines':lines,'confirmed':self.confirmed})
+        self.log({'kind':'review_bought','lines':lines,CONFIRMED:self.confirmed})
         done=[]
         for args in calls:
             args,faults=self.cart_args(cart,args)
@@ -12981,7 +12986,7 @@ if buy_args.get(key,missing)!=refuse_args.get(key,missing)}
         rules=self.listing_rules()
         if not rules and _n(self.items)==_n(lines)==1 and not any(groups.values()):
             return all(self.review_requirement(i,1,need,lines,True)['state']not in
-('confirmed','proof_required')for i in lines for _,need in self.needs_now())
+(CONFIRMED,PROOF)for i in lines for _,need in self.needs_now())
         if(not rules and _n(lines)==_n(self.items)and _n({g[0]for g in groups.values()if _n(g)==1})==_n(lines)
 and all(lines[i]==self.items[g[0]-1].qty for i,g in groups.items())):
             return True
@@ -12993,7 +12998,7 @@ and all(lines[i]==self.items[g[0]-1].qty for i,g in groups.items())):
             for n in group:
                 if n in rules and not self.line_proven(ident,n):continue
                 if all(self.review_requirement(ident,n,need,lines,True)['state']
-not in('confirmed','proof_required')for owner,need in needs if owner==n):
+not in(CONFIRMED,PROOF)for owner,need in needs if owner==n):
                     options.append(n)
             candidates[ident]=sorted(options,key=lambda n:1 if n not in rules else 2*(rules[n][1]==1))
         if not rules and _n(lines)>1 and _n({it.name for it in self.items})==1 and _s(
@@ -14538,7 +14543,7 @@ or not self.env.as_if(_n(actions),lambda:tool in{t[FUNC]['name']for t in self.of
             self.check_cart([first],self.limits.spend_hard)
             if self.review_verdict([first])and first in self.leads:
                 self.confirmed=first
-                self.log({'kind':'refuse_blocked','confirmed':first})
+                self.log({'kind':'refuse_blocked',CONFIRMED:first})
                 return f"{DEFER}An independent check of {first}'s records says it meets every requirement. Add it to the cart at the requested quantity and check out; end without a purchase only if its record clearly breaks a requirement."
         more=self.claim_note()
         if more:
