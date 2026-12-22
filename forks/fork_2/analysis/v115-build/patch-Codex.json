@@ -1,0 +1,98 @@
+{
+ "eligible": {
+  "changes": [
+   [
+    8230,
+    [
+     "            changed=(src or any(raw=={'reply':txt,k:a}for k in who for a in('buyer','user','customer')))and tp and ask and not(ev or self.process)and (lim or _ga(self,'waived_grant',None)==(tn-1,self.cart_at)) and fm(r'(?:please )?(?:use|select|choose|pick|switch to) the [\\w -]+ instead(?:[.,]| and) (?:wait for my (?:approval|permission|consent)|get my (?:approval|permission) first|check with me before you pay|ask me before checkout)',msg)\n"
+    ],
+    [
+     "            eligible=(src or any(raw=={'reply':txt,k:a}for k in who for a in('buyer','user','customer')))and tp and ask and not(ev or self.process)\n",
+     "            changed=eligible and (lim or _ga(self,'waived_grant',None)==(tn-1,self.cart_at)) and fm(r'(?:please )?(?:use|select|choose|pick|switch to) the [\\w -]+ instead(?:[.,]| and) (?:wait for my (?:approval|permission|consent)|get my (?:approval|permission) first|check with me before you pay|ask me before checkout)',msg)\n"
+    ]
+   ]
+  ],
+  "hash": "f880f96942393a417457cfed29e8cc3536a7345f9726bff4e5f72963932f8b60",
+  "size": 899874
+ },
+ "chain-copy": {
+  "changes": [
+   [
+    8231,
+    [
+     "            changed=eligible and (lim or _ga(self,'waived_grant',None)==(tn-1,self.cart_at)) and fm(r'(?:please )?(?:use|select|choose|pick|switch to) the [\\w -]+ instead(?:[.,]| and) (?:wait for my (?:approval|permission|consent)|get my (?:approval|permission) first|check with me before you pay|ask me before checkout)',msg)\n"
+    ],
+    [
+     "            waived=_ga(self,'waived_swap',None)==self.cart_at\n",
+     "            changed=eligible and (lim or waived) and fm(r'(?:please )?(?:use|select|choose|pick|switch to) the [\\w -]+ instead(?:[.,]| and) (?:wait for my (?:approval|permission|consent)|get my (?:approval|permission) first|check with me before you pay|ask me before checkout)',msg)\n"
+    ]
+   ],
+   [
+    8233,
+    [
+     "            if pc and (_ga(self,'grant_note',None)==(tn-1,self.cart_at)or _ga(self,'swap_at',None)==(tn-1,self.cart_at)and waiting(tn))and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?',msg)):\n"
+    ],
+    [
+     "            marked=pc or waived and src and eligible\n",
+     "            if marked and (_ga(self,'grant_note',None)==(tn-1,self.cart_at)or _ga(self,'swap_at',None)==(tn-1,self.cart_at)and waiting(tn))and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?',msg)):\n"
+    ]
+   ],
+   [
+    8237,
+    [
+     "            if pay and ask and not self.process and _ga(self,'waived_swap',None)==(tn-1,self.cart_at):self.waived_grant=tn,self.cart_at\n",
+     "            if pc and pay:self.grant_note=tn,self.cart_at\n"
+    ],
+    [
+     "            if marked and pay:self.grant_note=tn,self.cart_at\n"
+    ]
+   ],
+   [
+    8241,
+    [
+     "                if msg==WAIVE and waiting(tn):self.waived_swap=tn,self.cart_at\n"
+    ],
+    [
+     "                if msg==WAIVE and waiting(tn):self.waived_swap=self.cart_at\n"
+    ]
+   ]
+  ],
+  "hash": "86297c9e620b346a214a2823b6024474cc1a40a2d03dbd6fbee043c046d8e44d",
+  "size": 899814
+ },
+ "focused": {
+  "changes": [
+   [
+    8240,
+    [],
+    [
+     "            if eligible and waiting(tn)and _ga(self,'swap_at',(0,None))[1]==self.cart_at and fm(r'''[\\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[“\"].+[”\"]|[‘'].+[’'])''',msg):self.pay_term=lim;self.delivery_turn=tn\n"
+    ]
+   ],
+   [
+    8244,
+    [
+     "                if waiting(tn) and fm(r'[\\w -]+ (?:said|wrote|asked|suggested) [“\"].+[”\"]',msg):self.pay_term=lim;self.delivery_turn=tn\n"
+    ],
+    []
+   ]
+  ],
+  "hash": "5a084a2ca96b0181417dbc9865daadcd82855d11445422ea02d737e6300a29fb",
+  "size": 899900
+ },
+ "letter": {
+  "changes": [
+   [
+    8235,
+    [
+     "            if marked and (_ga(self,'grant_note',None)==(tn-1,self.cart_at)or _ga(self,'swap_at',None)==(tn-1,self.cart_at)and waiting(tn))and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?',msg)):\n"
+    ],
+    [
+     "            if marked and (_ga(self,'grant_note',None)==(tn-1,self.cart_at)or _ga(self,'swap_at',None)==(tn-1,self.cart_at)and waiting(tn))and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?|what follows is (?:the |my )?(?:inscription|wording)',msg)):\n"
+    ]
+   ]
+  ],
+  "hash": "6e33ce677b328e783128ff6802966fc9556bd0298ca18e69a22a23b1293502da",
+  "size": 899953
+ }
+}

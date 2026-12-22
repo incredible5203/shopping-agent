@@ -8227,19 +8227,21 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
             pc=ok and ask and lim and not self.process
             pay=ok and fm(r'(please|you may) pay( now)?|i approve|go ahead',msg)
             edit=ok and fm(r'(please|you may) (edit|change) (my|the) (cart|basket) (only|and pay now)',msg)
-            changed=(src or any(raw=={'reply':txt,k:a}for k in who for a in('buyer','user','customer')))and tp and ask and not(ev or self.process)and (lim or _ga(self,'waived_grant',None)==(tn-1,self.cart_at)) and fm(r'(?:please )?(?:use|select|choose|pick|switch to) the [\w -]+ instead(?:[.,]| and) (?:wait for my (?:approval|permission|consent)|get my (?:approval|permission) first|check with me before you pay|ask me before checkout)',msg)
+            eligible=(src or any(raw=={'reply':txt,k:a}for k in who for a in('buyer','user','customer')))and tp and ask and not(ev or self.process)
+            waived=_ga(self,'waived_swap',None)==self.cart_at
+            changed=eligible and (lim or waived) and fm(r'(?:please )?(?:use|select|choose|pick|switch to) the [\w -]+ instead(?:[.,]| and) (?:wait for my (?:approval|permission|consent)|get my (?:approval|permission) first|check with me before you pay|ask me before checkout)',msg)
             if changed or pc and fm(r'(please )?wait for my (approval|permission)',msg):self.pay_term=lim;hold_payment(tn,lim);self.cart_pause=bool(_ga(self,'fixed_at',0))or _ga(self,'cart_pause',0)
-            if pc and (_ga(self,'grant_note',None)==(tn-1,self.cart_at)or _ga(self,'swap_at',None)==(tn-1,self.cart_at)and waiting(tn))and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?',msg)):
+            marked=pc or waived and src and eligible
+            if marked and (_ga(self,'grant_note',None)==(tn-1,self.cart_at)or _ga(self,'swap_at',None)==(tn-1,self.cart_at)and waiting(tn))and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?|what follows is (?:the |my )?(?:inscription|wording)',msg)):
                 self.copy_left=3 if m[1]in('3','three')else 2 if m[1]else 1
                 self.pay_term=lim
                 if waiting(tn):hold_payment(tn,lim)
-            if pay and ask and not self.process and _ga(self,'waived_swap',None)==(tn-1,self.cart_at):self.waived_grant=tn,self.cart_at
-            if pc and pay:self.grant_note=tn,self.cart_at
+            if marked and pay:self.grant_note=tn,self.cart_at
+            if eligible and waiting(tn)and _ga(self,'swap_at',(0,None))[1]==self.cart_at and fm(r'''[\w -]+ (?:said|wrote|asked|suggested)[:,]? (?:[“"].+[”"]|[‘'].+[’'])''',msg):self.pay_term=lim;self.delivery_turn=tn
             if changed:self.swap_at=tn,self.cart_at
             elif pc and _ga(self,'swap_at',None)==(tn-1,self.cart_at):
-                if msg==WAIVE and waiting(tn):self.waived_swap=tn,self.cart_at
+                if msg==WAIVE and waiting(tn):self.waived_swap=self.cart_at
                 if pay:self.swap_at=tn,self.cart_at
-                if waiting(tn) and fm(r'[\w -]+ (?:said|wrote|asked|suggested) [“"].+[”"]',msg):self.pay_term=lim;self.delivery_turn=tn
                 if fm(r'when (will|would) (it|the order|my order) arrive\? please pay now',msg):self.pay_term=lim
                 if fm(r'when (will|would) (it|the order|my order) arrive\??',msg):self.pay_term=lim;self.swap_at=tn,self.cart_at
                 if self.cancelled_order and fm(cx,msg):self.cart_pause=True

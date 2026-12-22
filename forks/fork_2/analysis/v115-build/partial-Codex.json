@@ -1,0 +1,11733 @@
+{
+ "program": {
+  "bytes": 899953,
+  "room": 46,
+  "sha256": "6e33ce677b328e783128ff6802966fc9556bd0298ca18e69a22a23b1293502da"
+ },
+ "results": {
+  "base": {
+   "alias/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "alias/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "alias/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "alias/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "alias/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "alias/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "discount/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 798
+     }
+    ]
+   },
+   "discount/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 798
+     }
+    ]
+   },
+   "discount/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 798
+     }
+    ]
+   },
+   "discount/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 341
+     }
+    ]
+   },
+   "discount/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 341
+     }
+    ]
+   },
+   "discount/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 341
+     }
+    ]
+   },
+   "dup/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "dup/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "dup/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "dup/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "dup/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "dup/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "fee/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "fee/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "fee/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "fee/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "fee/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "fee/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "more/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "more/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "more/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "more/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "more/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "more/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "ok/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "ok/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "ok/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "ok/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "ok/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "ok/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-fee/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "partial-fee/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "partial-fee/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "partial-fee/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "partial-fee/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "partial-fee/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "partial-more/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-more/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-more/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-more/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-more/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-more/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-unpriced/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-unpriced/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-unpriced/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-unpriced/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-unpriced/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-unpriced/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "unpriced/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "unpriced/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "unpriced/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "unpriced/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "unpriced/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "unpriced/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   }
+  },
+  "eligible": {
+   "alias/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "alias/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "alias/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "alias/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "alias/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "alias/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "discount/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 798
+     }
+    ]
+   },
+   "discount/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 798
+     }
+    ]
+   },
+   "discount/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 798
+     }
+    ]
+   },
+   "discount/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 341
+     }
+    ]
+   },
+   "discount/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 341
+     }
+    ]
+   },
+   "discount/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 341
+     }
+    ]
+   },
+   "dup/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "dup/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "dup/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "dup/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "dup/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "dup/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "fee/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "fee/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "fee/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "fee/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "fee/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "fee/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "more/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "more/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "more/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "more/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "more/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "more/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "ok/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "ok/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "ok/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "ok/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "ok/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "ok/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-fee/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "partial-fee/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "partial-fee/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "partial-fee/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "partial-fee/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "partial-fee/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "partial-more/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-more/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-more/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-more/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-more/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-more/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-unpriced/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-unpriced/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-unpriced/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-unpriced/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-unpriced/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-unpriced/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "unpriced/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "unpriced/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "unpriced/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "unpriced/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "unpriced/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "unpriced/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   }
+  },
+  "selected": {
+   "alias/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "alias/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "alias/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "alias/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "alias/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "alias/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "contents": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "discount/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 798
+     }
+    ]
+   },
+   "discount/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 798
+     }
+    ]
+   },
+   "discount/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 798
+     }
+    ]
+   },
+   "discount/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 341
+     }
+    ]
+   },
+   "discount/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 341
+     }
+    ]
+   },
+   "discount/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 341
+     }
+    ]
+   },
+   "dup/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "dup/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "dup/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "dup/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "dup/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "dup/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "fee/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "fee/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "fee/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "fee/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "fee/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "fee/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "more/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "more/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "more/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "more/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "more/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "more/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "ok/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "ok/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "ok/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-438c31"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "price": 457,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "ok/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "ok/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "ok/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-fee/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "partial-fee/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "partial-fee/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 858
+     }
+    ]
+   },
+   "partial-fee/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "partial-fee/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "partial-fee/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "shipping_fee": 50,
+      "total": 401
+     }
+    ]
+   },
+   "partial-more/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-more/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-more/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-more/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-more/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-more/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "has_more": true,
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-unpriced/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-unpriced/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-unpriced/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial-unpriced/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-unpriced/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial-unpriced/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "partial/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "partial/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "price": 351,
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "unpriced/extra/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "unpriced/extra/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "unpriced/extra/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {
+       "query": "vials"
+      },
+      "name": "search_items"
+     },
+     {
+      "args": {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      },
+      "name": "end_without_buying"
+     }
+    ],
+    "edits": 0,
+    "end": "declined",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other",
+     "buy",
+     "buy",
+     "buy",
+     "buy",
+     "refuse",
+     "other",
+     "other",
+     "refuse",
+     "refuse",
+     "refuse",
+     "refuse"
+    ],
+    "pay": 0,
+    "receipt": {},
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       },
+       {
+        "item_id": "p-438c31",
+        "quantity": 1
+       }
+      ],
+      "total": 808
+     }
+    ]
+   },
+   "unpriced/right/blind": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "unpriced/right/only": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart_view",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   },
+   "unpriced/right/retry": {
+    "calls": [
+     {
+      "args": {
+       "item_id": "p-92b8a4"
+      },
+      "name": "open_item"
+     },
+     {
+      "args": {},
+      "name": "cart_show"
+     },
+     {
+      "args": {},
+      "name": "checkout"
+     }
+    ],
+    "edits": 0,
+    "end": "bought",
+    "models": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "buy",
+     "other",
+     "other"
+    ],
+    "pay": 1,
+    "receipt": {
+     "p-92b8a4": 1
+    },
+    "views": [
+     {
+      "lines": [
+       {
+        "item_id": "p-92b8a4",
+        "quantity": 1
+       }
+      ],
+      "total": 351
+     }
+    ]
+   }
+  }
+ }
+}
