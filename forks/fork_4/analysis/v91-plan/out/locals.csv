@@ -1,0 +1,1767 @@
+arm,owner,logical,local,line,column,use,expression
+V,Runtime.act,data,data,2028,6,Store,"data = self.env.call(name, args)"
+V,Runtime.act,data,data,2029,120,Load,"name == edit and count == self.step - 1 == len(steps) in (getattr(self, 'paid_at', -1), getattr(self, 'paid_echo', -1)) and data and (self.direct_result(data) or self.wire_reply(data)) and (self.env.count == data['step'] == self.step) and ((o := _no_retry(data['observation'])) == _no_retry(self.cart_view) == dict(ok=True, cart=[args], currency=self.money, total=self.payable)) and (o['ok'] is True) and (args.get('qty') == 1) and (type(args['qty']) is type(o['cart'][0]['qty']) is int) and (type(o['total']) is type(self.cart_view['total']) in (int, float))"
+V,Runtime.act,data,data,2030,30,Load,self.direct_result(data)
+V,Runtime.act,data,data,2030,55,Load,self.wire_reply(data)
+V,Runtime.act,data,data,2030,82,Load,data['step']
+V,Runtime.act,data,data,2031,24,Load,data['observation']
+V,Runtime.act,data,data,2034,10,Load,"data and len(self.tools) == 4 and self.wire_reply(data) and (data['step'] == self.step == len(steps) + 1 == self.env.count) and (count == len(steps)) and (1 <= self.step <= min(3, self.max_steps)) and (getattr(self, 'delivered_at', 0) == self.step - 1) and (name == (edit, ask, buy)[self.step - 1])"
+V,Runtime.act,data,data,2034,58,Load,self.wire_reply(data)
+V,Runtime.act,data,data,2035,10,Load,data['step']
+V,Runtime.act,data,data,2042,47,Load,data['observation']
+V,Runtime.act,data,data,2044,32,Load,data['observation']
+V,Runtime.act,data,data,2045,37,Load,data['observation']
+V,Runtime.act,data,data,2045,87,Load,data['observation']
+V,Runtime.act,data,data,2048,42,Load,data['observation']
+V,Runtime.act,data,data,2052,33,Load,data['observation']
+V,Runtime.act,data,data,2054,10,Load,"len(steps) == getattr(self, 'warning_at', None) and name in (edit, buy) and data and self.wire_reply(data) and (data['step'] == self.step == len(steps) + 1 == self.env.count) and (count == len(steps)) and self.consent and (self.consent == self.order_key() == self.warning_key) and (not self.stopped())"
+V,Runtime.act,data,data,2054,35,Load,self.wire_reply(data)
+V,Runtime.act,data,data,2055,10,Load,data['step']
+V,Runtime.act,data,data,2057,10,Load,data['observation']
+V,Runtime.act,data,data,2065,27,Load,"name == edit and data and (self.cart_lines == self.pending_lines) and (self.direct_result(data) or (set(data) == WIRE and type(data['replayed']) is bool and (data['finished'] is False) and (type(data['step']) is int) and (data['step'] == edit_step == self.step == self.env.count == len(steps) + 1 == count + 1) and (getattr(self, 'checkout_step', None) == 3 or getattr(self, 'pending_key', None) == self.consent) and self.consent and (self.consent == self.order_key())) or (len(steps) == getattr(self, 'terminal_at', None) and isinstance(data.get('terms'), str) and (data['terms'] in getattr(self, 'early_terms', ())) and (len(self.pending_lines) == 1) and (self.msg_used == self.msg_limit == 1) and (not getattr(self, 'unknown_terms', False)) and self.consent and (self.consent == self.order_key()) and (not self.stopped()) and (pending_item := self.rows.get(next(iter(self.pending_lines)))) and (pending_item.get('currency') == self.money == self.cart_view.get('currency')) and (type(pending_item.get('price')) in (int, float)) and (pending_item['price'] == self.cart_view.get('total')) and (data.get('step') == len(steps) + 1 or (self.env.count == count + 1 and data.get('step') == edit_step and (1 <= edit_step <= self.max_steps))) and self.direct_result({k: v for k, v in data.items() if k != 'terms'}))) and (args == dict(sku=next(iter(self.pending_lines)), qty=1)) and (type(args['qty']) is int) and (data['observation'] == self.cart_view) and (data['observation']['ok'] is True) and (type(data['observation']['cart'][0]['qty']) is int) and (type(data['observation']['total']) in (int, float))"
+V,Runtime.act,data,data,2066,31,Load,self.direct_result(data)
+V,Runtime.act,data,data,2066,44,Load,set(data)
+V,Runtime.act,data,data,2066,65,Load,data['replayed']
+V,Runtime.act,data,data,2067,12,Load,data['finished']
+V,Runtime.act,data,data,2067,47,Load,data['step']
+V,Runtime.act,data,data,2068,12,Load,data['step']
+V,Runtime.act,data,data,2071,23,Load,data.get
+V,Runtime.act,data,data,2071,50,Load,data['terms']
+V,Runtime.act,data,data,2077,12,Load,data.get
+V,Runtime.act,data,data,2078,39,Load,data.get
+V,Runtime.act,data,data,2079,47,Load,data.items
+V,Runtime.act,data,data,2081,12,Load,data['observation']
+V,Runtime.act,data,data,2081,52,Load,data['observation']
+V,Runtime.act,data,data,2082,17,Load,data['observation']
+V,Runtime.act,data,data,2082,72,Load,data['observation']
+V,Runtime.act,data,data,2086,25,Load,"name == edit and data and (getattr(self, 'paid_delivery', None) == (count, self.consent) or getattr(self, 'delivery_stop', None) == count) and self.wire_reply(data) and (data['step'] == edit_step == self.step == len(steps) + 1 == self.env.count == count + 1 <= self.max_steps) and (self.msg_used == self.msg_limit == 1) and (self.consent == self.order_key()) and (not self.stopped()) and (len(self.cart_lines) == 1) and (args == dict(sku=next(iter(self.cart_lines)), qty=1)) and (type(args['qty']) is int) and (row := self.rows.get(args['sku'])) and (row.get('currency') == self.money) and (type(row.get('price')) in (int, float)) and (row['price'] == self.payable == self.cart_total()) and ((o := data['observation']) == self.cart_view == dict(ok=True, cart=[args], currency=self.money, total=self.payable)) and (o['ok'] is self.cart_view['ok'] is True) and (type(o['cart'][0]['qty']) is type(self.cart_view['cart'][0]['qty']) is int) and (type(o['total']) is type(self.cart_view['total']) in (int, float))"
+V,Runtime.act,data,data,2087,26,Load,self.wire_reply(data)
+V,Runtime.act,data,data,2088,10,Load,data['step']
+V,Runtime.act,data,data,2094,13,Load,data['observation']
+V,Runtime.act,data,data,2101,10,Load,"data and self.wire_reply(data) and (data['step'] == self.step == len(steps) + 1 == self.env.count == count + 1) and (1 <= self.step <= min(3, self.max_steps)) and (getattr(self, 'checkout_step', 0) == self.step - 1) and (name == (edit, ask, buy)[self.step - 1])"
+V,Runtime.act,data,data,2101,35,Load,self.wire_reply(data)
+V,Runtime.act,data,data,2102,10,Load,data['step']
+V,Runtime.act,data,data,2106,35,Load,name == buy and order and data
+V,Runtime.act,data,data,2109,58,Load,self.direct_result(data)
+V,Runtime.act,data,data,2110,41,Load,data.get
+V,Runtime.act,data,data,2110,79,Load,set(data)
+V,Runtime.act,data,data,2114,14,Load,set(data)
+V,Runtime.act,data,data,2114,30,Load,data['finished']
+V,Runtime.act,data,data,2115,15,Load,data['step']
+V,Runtime.act,data,data,2115,40,Load,data['step']
+V,Runtime.act,data,data,2115,68,Load,data['replayed']
+V,Runtime.act,data,data,2116,14,Load,data['step']
+V,Runtime.act,data,data,2116,39,Load,data['step']
+V,Runtime.act,data,data,2117,10,Load,data['replayed']
+V,Runtime.act,data,data,2117,43,Load,data['replayed']
+V,Runtime.act,data,data,2117,72,Load,data['replayed']
+V,Runtime.act,data,data,2118,9,Load,data['step']
+V,Runtime.act,data,data,2118,31,Load,data['replayed']
+V,Runtime.act,data,data,2121,21,Load,data['observation']
+V,Runtime.act,data,data,2121,55,Load,data['observation']
+V,Runtime.act,data,data,2122,14,Load,data['observation']
+V,Runtime.act,data,data,2123,30,Load,data['observation']
+V,Runtime.act,data,data,2124,20,Load,'step' in data
+V,Runtime.act,data,data,2124,28,Load,data['observation']
+V,Runtime.act,data,data,2124,74,Load,data['observation']
+V,Runtime.act,data,data,2125,58,Load,data['observation']
+V,Runtime.act,data,data,2126,14,Load,data['observation']
+V,Runtime.act,data,data,2127,21,Load,'step' in data
+V,Runtime.act,data,data,2127,35,Load,data['step']
+V,Runtime.act,data,data,2127,79,Load,data['step']
+V,Runtime.act,data,data,2127,107,Load,data['step']
+V,Runtime.act,data,data,2129,12,Load,data['observation']
+V,Runtime.act,data,data,2129,128,Load,data['observation']
+V,Runtime.act,data,data,2130,93,Load,data['observation']
+V,Runtime.act,data,data,2132,155,Load,data['observation']
+V,Runtime.act,data,data,2134,99,Load,data.get
+V,Runtime.act,data,data,2134,138,Load,data.get
+V,Runtime.act,data,data,2134,167,Load,data['step']
+V,Runtime.act,data,data,2137,66,Load,"self.step in (1, 2) and name == (edit, ask)[self.step - 1] and data and self.direct_result(data) and (data['step'] == self.step == self.env.count == len(steps) + 1 == count + 1 == getattr(self, 'plain_prefix', 0) + 1) and isinstance((result := data['observation']), dict) and (set(result) == ({'ok', 'cart', 'currency', 'total'} if self.step == 1 else {'reply'})) and (self.step == 2 or (result.get('ok') is True and result['cart'] == [args]))"
+V,Runtime.act,data,data,2137,94,Load,self.direct_result(data)
+V,Runtime.act,data,data,2138,10,Load,data['step']
+V,Runtime.act,data,data,2139,30,Load,data['observation']
+V,Runtime.act,data,data,2142,23,Load,set(data)
+V,Runtime.act,data,data,2143,15,Load,data['replayed']
+V,Runtime.act,data,data,2143,45,Load,data['finished']
+V,Runtime.act,data,data,2143,80,Load,data['step']
+V,Runtime.act,data,data,2144,21,Load,data['step']
+V,Runtime.act,data,data,2145,45,Load,data['replayed']
+V,Runtime.act,data,data,2146,13,Load,data['replayed']
+V,Runtime.act,data,data,2150,10,Load,data['replayed']
+V,Runtime.act,data,data,2150,57,Load,data['observation']
+V,Runtime.act,data,data,2150,108,Load,data['observation']
+V,Runtime.act,data,data,2150,132,Load,data['replayed']
+V,Runtime.act,data,data,2155,11,Load,data or {}
+V,Runtime.act,data,data,2156,16,Load,not data
+V,Runtime.act,data,data,2156,24,Load,data.get
+V,Runtime.act,data,data,2156,65,Load,set(data)
+V,Runtime.act,data,data,2160,18,Load,data.get
+V,Runtime.act,data,data,2160,50,Load,data['step']
+V,Runtime.act,data,data,2162,24,Load,"(data, o)"
+V,Runtime.act,data,data,2167,29,Load,"self.declared_risk(data, end)"
+V,Runtime.act,data,data,2168,55,Load,data['observation']
+V,Runtime.act,data,data,2169,55,Load,data.get
+V,Runtime.act,data,data,2169,87,Load,data['step']
+V,Runtime.act,data,data,2172,35,Load,self.wire_reply(data)
+V,Runtime.act,data,data,2173,21,Load,data['step']
+V,Runtime.act,data,data,2175,25,Load,data['observation']
+V,Runtime.act,data,data,2179,29,Load,self.direct_result(data)
+V,Runtime.act,data,data,2180,29,Load,data['observation']
+V,Runtime.act,data,data,2181,37,Load,data['step']
+V,Runtime.act,data,data,2183,36,Load,data['observation']
+V,Runtime.act,data,data,2184,40,Load,data['observation']
+V,Runtime.act,data,data,2186,10,Load,data.get
+V,Runtime.act,data,data,2186,48,Load,set(data)
+V,Runtime.act,data,data,2187,30,Load,'step' not in data
+V,Runtime.act,data,data,2188,29,Load,data['observation']
+V,Runtime.act,data,data,2191,36,Load,data['observation']
+V,Runtime.act,data,data,2192,40,Load,data['observation']
+V,Runtime.act,data,data,2196,10,Load,data.get
+V,Runtime.act,data,data,2196,48,Load,set(data)
+V,Runtime.act,data,data,2198,29,Load,data['observation']
+V,Runtime.act,data,data,2201,29,Load,self.direct_result(data)
+V,Runtime.act,data,data,2201,39,Load,data['step']
+V,Runtime.act,data,data,2201,70,Load,set(data)
+V,Runtime.act,data,data,2201,108,Load,data['finished']
+V,Runtime.act,data,data,2202,20,Load,data['observation']
+V,Runtime.act,data,data,2205,25,Load,"name == edit and data and (len(steps) == getattr(self, 'reversal_at', None)) and self.direct_result(data) and (data['step'] == len(steps) + 1) and self.consent and (self.consent == self.order_key() == self.reversal_key) and (not self.stopped()) and self.current_warning() and self.simple_tools() and (type(args.get('qty')) is int) and (args == dict(sku=next(iter(self.cart_lines)), qty=1)) and isinstance(self.cart_view, dict) and (set(self.cart_view) == {'ok', 'cart', 'currency', 'total'}) and ((o := data['observation']) == self.cart_view) and (o['ok'] is True) and (o['cart'] == [args]) and (type(o['cart'][0]['qty']) is int) and (self.cart_view['ok'] is True) and (type(self.cart_view['cart'][0]['qty']) is int) and (type(self.cart_view['total']) in (int, float)) and (type(o['total']) in (int, float)) and (o['total'] == self.cart_total() == self.payable) and (o['currency'] == self.money)"
+V,Runtime.act,data,data,2206,29,Load,self.direct_result(data)
+V,Runtime.act,data,data,2206,39,Load,data['step']
+V,Runtime.act,data,data,2211,13,Load,data['observation']
+V,Runtime.act,data,data,2217,105,Load,self.direct_result(data)
+V,Runtime.act,data,data,2218,10,Load,data['step']
+V,Runtime.act,data,data,2219,10,Load,data['observation']
+V,Runtime.act,data,data,2219,56,Load,data['observation']
+V,Runtime.act,data,data,2221,21,Load,"count < 2 and data and (data.get('replayed', False) is not False)"
+V,Runtime.act,data,data,2221,30,Load,data.get
+V,Runtime.act,data,data,2222,32,Load,"name in (buy, edit) and data and (data.get('finished') is False) and (self.step < len(steps) + 1 == self.env.count) and (count == len(steps)) and (name == buy and order and ([r[3] for r in steps] == [edit, ask]) and (len(self.tools) == 4) and all((r[0] == j and r[6] == 1 for j, r in enumerate(steps, 1))) or (name == edit and getattr(self, 'delayed_order_step', None) == count))"
+V,Runtime.act,data,data,2222,41,Load,data.get
+V,Runtime.act,data,data,2228,14,Load,data.get
+V,Runtime.act,data,data,2228,71,Load,'observation' in data
+V,Runtime.act,data,data,2240,25,Load,name == buy and data and (not data.get('finished'))
+V,Runtime.act,data,data,2240,38,Load,data.get
+V,Runtime.act,data,data,2241,48,Load,self.direct_result(data)
+V,Runtime.act,data,data,2245,22,Load,data.get
+V,Runtime.act,data,data,2261,49,Load,data.get
+V,Runtime.act,data,data,2274,27,Load,"self.recall_products(data, name, args)"
+V,Runtime.act,data,data,2275,61,Load,"self.recorded(data, n)"
+V,Runtime.act,data,data,2277,13,Load,return data
+V,Runtime.act,data,data,2279,9,Load,data is not None
+V,Runtime.act,data,data,2281,9,Load,data is not None
+V,Runtime.act,data,data,2283,28,Load,self.direct_result(data)
+V,Runtime.act,data,data,2283,53,Load,self.wire_reply(data)
+V,Runtime.act,data,data,2283,64,Load,data['step']
+V,Runtime.act,data,data,2284,41,Load,data.get
+V,Runtime.act,data,data,2294,35,Load,data.get
+V,Runtime.act,data,data,2294,87,Load,self.direct_result(data)
+V,Runtime.act,data,data,2295,25,Load,data.get
+V,Runtime.act,data,data,2295,70,Load,data.get
+V,Runtime.act,data,data,2296,12,Load,data['step']
+V,Runtime.act,data,data,2297,33,Load,data.get
+V,Runtime.act,data,data,2297,55,Load,data.get
+V,Runtime.act,data,data,2297,87,Load,data.get
+V,Runtime.act,data,data,2298,8,Load,"self.message_evidence(text, data.get('observation'), (direct := self.direct_result(data)), (sent is None or (data.get('replayed', False) is False and type(data.get('step')) is int and (data['step'] == self.step) and (sent == (self.step, self.order_key())))) and (bound is None or (not data.get('error') and data.get('ok', True) is True and (data.get('truncated', False) is False) and (bound == (self.step, self.approval_scope(text))))), data)"
+V,Runtime.act,data,data,2300,44,Load,self.wire_reply(data)
+V,Runtime.act,data,data,2301,16,Load,data['observation']
+V,Runtime.act,data,data,2301,52,Load,data['step']
+V,Runtime.act,data,data,2302,80,Load,data.get
+V,Runtime.act,data,data,2304,45,Load,data.get
+V,Runtime.act,data,data,2330,73,Load,data['observation']
+V,Runtime.act,data,data,2357,57,Load,data['step']
+V,Runtime.act,data,data,2358,50,Load,data['observation']
+V,Runtime.act,data,data,2365,55,Load,self.direct_result(data)
+V,Runtime.act,data,data,2365,80,Load,self.read_reply(data)
+V,Runtime.act,data,data,2366,17,Load,data['step']
+V,Runtime.act,data,data,2367,54,Load,data['observation']
+V,Runtime.act,data,data,2371,9,Load,data is not None
+V,Runtime.act,data,data,2372,58,Load,self.direct_result(data)
+V,Runtime.act,data,data,2374,29,Load,data['step']
+V,Runtime.act,data,data,2374,62,Load,self.read_reply(data)
+V,Runtime.act,data,data,2376,12,Load,data.get
+V,Runtime.act,data,data,2377,14,Load,data.get
+V,Runtime.act,data,data,2380,57,Load,self.read_reply(data)
+V,Runtime.act,data,data,2382,30,Load,data['step']
+V,Runtime.act,data,data,2389,8,Load,data['observation']
+V,Runtime.act,data,data,2389,48,Load,data.get
+V,Runtime.act,data,data,2390,39,Load,data.get
+V,Runtime.act,data,data,2391,12,Load,data['observation']
+V,Runtime.act,data,data,2397,30,Load,"self.same_listing(data, args)"
+V,Runtime.act,data,data,2400,87,Load,self.replacement_required(data)
+V,Runtime.act,data,data,2402,35,Load,"self.basket_effect(name, args, data)"
+V,Runtime.act,data,data,2403,7,Load,data is not None
+V,Runtime.act,data,data,2404,21,Load,"self.note_seen(data, name, args)"
+V,Runtime.act,data,data,2406,12,Load,data.get
+V,Runtime.act,data,data,2409,11,Load,return data
+V,CartLines.basket_effect,write,write,10269,4,Store,write = name == self.cart_tool
+V,CartLines.basket_effect,view,view,10270,4,Store,view = name == self.roles.get('cart_view')
+V,CartLines.basket_effect,seen,seen,10271,4,Store,seen = (reply or {}).get('observation')
+V,CartLines.basket_effect,data,data,10272,4,Store,"data = seen if isinstance(seen, dict) else {}"
+V,CartLines.basket_effect,seen,seen,10272,9,Load,"seen if isinstance(seen, dict) else {}"
+V,CartLines.basket_effect,seen,seen,10272,28,Load,"isinstance(seen, dict)"
+V,CartLines.basket_effect,data,data,10273,18,Load,data.get
+V,CartLines.basket_effect,data,data,10274,6,Store,data = data['observation']
+V,CartLines.basket_effect,data,data,10274,11,Load,data['observation']
+V,CartLines.basket_effect,write,write,10275,11,Load,not write
+V,CartLines.basket_effect,data,data,10275,30,Load,k in data
+V,CartLines.basket_effect,data,data,10275,50,Load,data[k]
+V,CartLines.basket_effect,view,view,10276,6,Store,view = True
+V,CartLines.basket_effect,write,write,10277,12,Load,write or view
+V,CartLines.basket_effect,view,view,10277,21,Load,write or view
+V,CartLines.basket_effect,data,data,10279,22,Load,data.get
+V,CartLines.basket_effect,data,data,10280,10,Store,data = data[k]
+V,CartLines.basket_effect,data,data,10280,15,Load,data[k]
+V,CartLines.basket_effect,data,data,10282,16,Load,data.values
+V,CartLines.basket_effect,data,data,10284,26,Load,k in data
+V,CartLines.basket_effect,key,key,10285,14,Store,"key = self.price_key or 'price' if k in ('new_price', 'price') else k"
+V,CartLines.basket_effect,key,key,10286,27,Load,self.rows[i][key]
+V,CartLines.basket_effect,data,data,10286,32,Load,data[k]
+V,CartLines.basket_effect,data,data,10290,27,Load,data[k]
+V,CartLines.basket_effect,data,data,10293,21,Load,_cart_refused(data)
+V,CartLines.basket_effect,data,data,10293,74,Load,data.values
+V,CartLines.basket_effect,old,old,10296,4,Store,old = self.basket_key()
+V,CartLines.basket_effect,prior,prior,10297,4,Store,prior = self.unclear
+V,CartLines.basket_effect,write,write,10299,7,Load,"if write:
+    self.checked_at = None"
+V,CartLines.basket_effect,data,data,10302,11,Load,data.get
+V,CartLines.basket_effect,key,key,10304,8,Store,"for key in ('basket', 'bag', 'cart'):
+    if isinstance(data.get(key), dict):
+        data = data[key]"
+V,CartLines.basket_effect,data,data,10305,20,Load,data.get
+V,CartLines.basket_effect,key,key,10305,29,Load,data.get(key)
+V,CartLines.basket_effect,data,data,10306,8,Store,data = data[key]
+V,CartLines.basket_effect,data,data,10306,13,Load,data[key]
+V,CartLines.basket_effect,key,key,10306,18,Load,data[key]
+V,CartLines.basket_effect,lists,lists,10307,4,Store,"lists = [v for k, v in data.items() if isinstance(v, list) and re.search('cart|trolley|bag|basket|selection|line|content|items', _words(k))]"
+V,CartLines.basket_effect,data,data,10307,24,Load,data.items
+V,CartLines.basket_effect,seen,seen,10308,18,Load,"isinstance(seen, list)"
+V,CartLines.basket_effect,view,view,10308,33,Load,"isinstance(seen, list) and view"
+V,CartLines.basket_effect,lists,lists,10309,6,Store,lists = [seen]
+V,CartLines.basket_effect,seen,seen,10309,13,Load,[seen]
+V,CartLines.basket_effect,receipt,receipt,10310,4,Store,receipt = len(lists) == 1
+V,CartLines.basket_effect,lists,lists,10310,16,Load,len(lists)
+V,CartLines.basket_effect,batch,batch,10311,4,Store,"batch = [v for v in args.values() if isinstance(v, list)]"
+V,CartLines.basket_effect,receipt,receipt,10312,11,Load,not receipt
+V,CartLines.basket_effect,view,view,10312,23,Load,view or lists or prior or _cart_refused(data)
+V,CartLines.basket_effect,lists,lists,10312,31,Load,view or lists or prior or _cart_refused(data)
+V,CartLines.basket_effect,prior,prior,10312,40,Load,view or lists or prior or _cart_refused(data)
+V,CartLines.basket_effect,data,data,10312,63,Load,_cart_refused(data)
+V,CartLines.basket_effect,ack,ack,10314,4,Store,"ack = any((v is True and re.search('ok|success|accept|applied|worked|through|fine|done|updated', _words(k)) for k, v in data.items()))"
+V,CartLines.basket_effect,data,data,10314,119,Load,data.items
+V,CartLines.basket_effect,line,line,10315,4,Store,"line = not receipt and any((isinstance(v, str) and v in self.rows for v in data.values())) and any((_units(k) for k in data))"
+V,CartLines.basket_effect,receipt,receipt,10315,13,Load,not receipt
+V,CartLines.basket_effect,data,data,10315,75,Load,data.values
+V,CartLines.basket_effect,data,data,10315,117,Load, for k in data
+V,CartLines.basket_effect,receipt,receipt,10316,11,Load,not receipt
+V,CartLines.basket_effect,ack,ack,10316,27,Load,not ack
+V,CartLines.basket_effect,line,line,10316,39,Load,not line
+V,CartLines.basket_effect,full,full,10318,4,Store,full = receipt or bool(batch)
+V,CartLines.basket_effect,receipt,receipt,10318,9,Load,receipt or bool(batch)
+V,CartLines.basket_effect,batch,batch,10318,25,Load,bool(batch)
+V,CartLines.basket_effect,line,line,10319,16,Load,"'set' if line else self.edit_kind(name, args)"
+V,CartLines.basket_effect,batch,batch,10320,7,Load,"batch and (not receipt) and (op != 'set') and (not re.search('full|whole|replace', _words(' '.join(args))))"
+V,CartLines.basket_effect,receipt,receipt,10320,21,Load,not receipt
+V,CartLines.basket_effect,edits,edits,10322,4,Store,edits = lists[0] if receipt else batch[0] if batch else [data if line else args]
+V,CartLines.basket_effect,lists,lists,10322,10,Load,lists[0]
+V,CartLines.basket_effect,receipt,receipt,10322,22,Load,lists[0] if receipt else batch[0] if batch else [data if line else args]
+V,CartLines.basket_effect,batch,batch,10322,35,Load,batch[0]
+V,CartLines.basket_effect,batch,batch,10322,47,Load,batch[0] if batch else [data if line else args]
+V,CartLines.basket_effect,data,data,10322,59,Load,data if line else args
+V,CartLines.basket_effect,line,line,10322,67,Load,data if line else args
+V,CartLines.basket_effect,lines,lines,10323,4,Store,lines = {} if full else self.cart_lines.copy()
+V,CartLines.basket_effect,full,full,10323,16,Load,{} if full else self.cart_lines.copy()
+V,CartLines.basket_effect,opts,opts,10324,4,Store,opts = {}
+V,CartLines.basket_effect,prices,prices,10325,4,Store,"(prices, stocks)"
+V,CartLines.basket_effect,stocks,stocks,10325,11,Store,"(prices, stocks)"
+V,CartLines.basket_effect,money,money,10326,4,Store,money = data.get('currency')
+V,CartLines.basket_effect,data,data,10326,10,Load,data.get
+V,CartLines.basket_effect,row,row,10327,8,Store,"for row in edits:
+    if not isinstance(row, dict):
+        return
+    named = [v for k, v in row.items() if _id_named(k) and 'variant' not in _words(k)]
+    ids = {v for v in named or row.values() if isinstance(v, str) and v in self.rows}
+    counts = [_count(v) for k, v in row.items() if _units(k) and _words(k) != 'amount']
+    amount = bool(counts)
+    if not counts and 'amount' in row:
+        counts = [_count(row['amount'])]
+    if len(ids) != 1 or len(counts) != 1 or counts[0] is None:
+        return
+    i, n = (ids.pop(), counts[0])
+    prev = lines.get(i, 0)
+    if not full and (not op):
+        return
+    if full and n <= 0 or (n < 0 and op != 'delta'):
+        return
+    n = n + prev if full or op in ('add', 'delta') else prev - n if op == 'remove' else n
+    if n < 0:
+        return
+    if n:
+        lines[i] = n
+    else:
+        lines.pop(i, None)
+    fields = {k: v for k, v in args.items() if i == v}
+    attrs = sorted(((_words(k), v) for k, v in {**(args if fields else {}), **row}.items() if re.search('\\b(option|variant|style|size|colou?r|finish)\\b', _words(k))))
+    if i in opts and (opts[i] or []) != attrs:
+        return
+    opts[i] = attrs or self.options.get(i)
+    for k, v in row.items():
+        if k == 'currency':
+            if money and v != money:
+                return
+            money = v
+        if k in ('stock', self.stock_key):
+            stocks[i] = v
+        if re.fullmatch('(?:(?:list|unit|new) )*(?:price|charge|fee)', _words(k)) or (amount and k == 'amount') or _words(k) == 'item amount':
+            price = self.price_figure(v)
+            if price is None or price < 0 or prices.get(i, price) != price:
+                return
+            prices[i] = price"
+V,CartLines.basket_effect,edits,edits,10327,15,Load,"for row in edits:
+    if not isinstance(row, dict):
+        return
+    named = [v for k, v in row.items() if _id_named(k) and 'variant' not in _words(k)]
+    ids = {v for v in named or row.values() if isinstance(v, str) and v in self.rows}
+    counts = [_count(v) for k, v in row.items() if _units(k) and _words(k) != 'amount']
+    amount = bool(counts)
+    if not counts and 'amount' in row:
+        counts = [_count(row['amount'])]
+    if len(ids) != 1 or len(counts) != 1 or counts[0] is None:
+        return
+    i, n = (ids.pop(), counts[0])
+    prev = lines.get(i, 0)
+    if not full and (not op):
+        return
+    if full and n <= 0 or (n < 0 and op != 'delta'):
+        return
+    n = n + prev if full or op in ('add', 'delta') else prev - n if op == 'remove' else n
+    if n < 0:
+        return
+    if n:
+        lines[i] = n
+    else:
+        lines.pop(i, None)
+    fields = {k: v for k, v in args.items() if i == v}
+    attrs = sorted(((_words(k), v) for k, v in {**(args if fields else {}), **row}.items() if re.search('\\b(option|variant|style|size|colou?r|finish)\\b', _words(k))))
+    if i in opts and (opts[i] or []) != attrs:
+        return
+    opts[i] = attrs or self.options.get(i)
+    for k, v in row.items():
+        if k == 'currency':
+            if money and v != money:
+                return
+            money = v
+        if k in ('stock', self.stock_key):
+            stocks[i] = v
+        if re.fullmatch('(?:(?:list|unit|new) )*(?:price|charge|fee)', _words(k)) or (amount and k == 'amount') or _words(k) == 'item amount':
+            price = self.price_figure(v)
+            if price is None or price < 0 or prices.get(i, price) != price:
+                return
+            prices[i] = price"
+V,CartLines.basket_effect,row,row,10328,24,Load,"isinstance(row, dict)"
+V,CartLines.basket_effect,named,named,10330,6,Store,"named = [v for k, v in row.items() if _id_named(k) and 'variant' not in _words(k)]"
+V,CartLines.basket_effect,row,row,10330,26,Load,row.items
+V,CartLines.basket_effect,ids,ids,10331,6,Store,"ids = {v for v in named or row.values() if isinstance(v, str) and v in self.rows}"
+V,CartLines.basket_effect,named,named,10331,22,Load,named or row.values()
+V,CartLines.basket_effect,row,row,10331,31,Load,row.values
+V,CartLines.basket_effect,counts,counts,10332,6,Store,"counts = [_count(v) for k, v in row.items() if _units(k) and _words(k) != 'amount']"
+V,CartLines.basket_effect,row,row,10332,35,Load,row.items
+V,CartLines.basket_effect,amount,amount,10333,6,Store,amount = bool(counts)
+V,CartLines.basket_effect,counts,counts,10333,18,Load,bool(counts)
+V,CartLines.basket_effect,counts,counts,10334,13,Load,not counts
+V,CartLines.basket_effect,row,row,10334,36,Load,'amount' in row
+V,CartLines.basket_effect,counts,counts,10335,8,Store,counts = [_count(row['amount'])]
+V,CartLines.basket_effect,row,row,10335,23,Load,row['amount']
+V,CartLines.basket_effect,ids,ids,10336,13,Load,len(ids)
+V,CartLines.basket_effect,counts,counts,10336,28,Load,len(counts)
+V,CartLines.basket_effect,counts,counts,10336,42,Load,counts[0]
+V,CartLines.basket_effect,ids,ids,10338,10,Load,ids.pop
+V,CartLines.basket_effect,counts,counts,10338,20,Load,counts[0]
+V,CartLines.basket_effect,prev,prev,10339,6,Store,"prev = lines.get(i, 0)"
+V,CartLines.basket_effect,lines,lines,10339,11,Load,lines.get
+V,CartLines.basket_effect,full,full,10340,13,Load,not full
+V,CartLines.basket_effect,full,full,10342,9,Load,full and n <= 0
+V,CartLines.basket_effect,prev,prev,10344,10,Load,n + prev
+V,CartLines.basket_effect,full,full,10344,18,Load,"full or op in ('add', 'delta')"
+V,CartLines.basket_effect,prev,prev,10344,52,Load,prev - n
+V,CartLines.basket_effect,lines,lines,10348,8,Load,lines[i]
+V,CartLines.basket_effect,lines,lines,10350,8,Load,lines.pop
+V,CartLines.basket_effect,fields,fields,10351,6,Store,"fields = {k: v for k, v in args.items() if i == v}"
+V,CartLines.basket_effect,attrs,attrs,10352,6,Store,"attrs = sorted(((_words(k), v) for k, v in {**(args if fields else {}), **row}.items() if re.search('\\b(option|variant|style|size|colou?r|finish)\\b', _words(k))))"
+V,CartLines.basket_effect,fields,fields,10352,56,Load,args if fields else {}
+V,CartLines.basket_effect,row,row,10352,73,Load,"{**(args if fields else {}), **row}"
+V,CartLines.basket_effect,opts,opts,10353,14,Load,i in opts
+V,CartLines.basket_effect,opts,opts,10353,23,Load,opts[i]
+V,CartLines.basket_effect,attrs,attrs,10353,38,Load,(opts[i] or []) != attrs
+V,CartLines.basket_effect,opts,opts,10355,6,Load,opts[i]
+V,CartLines.basket_effect,attrs,attrs,10355,14,Load,attrs or self.options.get(i)
+V,CartLines.basket_effect,row,row,10356,17,Load,row.items
+V,CartLines.basket_effect,money,money,10358,13,Load,money and v != money
+V,CartLines.basket_effect,money,money,10358,26,Load,v != money
+V,CartLines.basket_effect,money,money,10360,10,Store,money = v
+V,CartLines.basket_effect,stocks,stocks,10362,10,Load,stocks[i]
+V,CartLines.basket_effect,amount,amount,10364,11,Load,amount and k == 'amount'
+V,CartLines.basket_effect,price,price,10365,10,Store,price = self.price_figure(v)
+V,CartLines.basket_effect,price,price,10366,13,Load,price is None
+V,CartLines.basket_effect,price,price,10366,30,Load,price < 0
+V,CartLines.basket_effect,prices,prices,10366,41,Load,prices.get
+V,CartLines.basket_effect,price,price,10366,54,Load,"prices.get(i, price)"
+V,CartLines.basket_effect,price,price,10366,62,Load,"prices.get(i, price) != price"
+V,CartLines.basket_effect,prices,prices,10368,10,Load,prices[i]
+V,CartLines.basket_effect,price,price,10368,20,Load,prices[i] = price
+V,CartLines.basket_effect,lines,lines,10369,20,Load,self.cart_lines = lines
+V,CartLines.basket_effect,opts,opts,10370,20,Load,opts.get
+V,CartLines.basket_effect,lines,lines,10370,61,Load, for i in lines
+V,CartLines.basket_effect,prices,prices,10371,15,Load,prices.items
+V,CartLines.basket_effect,stocks,stocks,10373,15,Load,stocks.items
+V,CartLines.basket_effect,receipt,receipt,10375,7,Load,"if receipt:
+    self.cart_view, self.cart_seen_at = (seen, self.step)"
+V,CartLines.basket_effect,seen,seen,10376,39,Load,"(seen, self.step)"
+V,CartLines.basket_effect,money,money,10377,15,Load,money or self.money
+V,CartLines.basket_effect,ack,ack,10378,7,Load,ack and (not receipt) and (len(data) == 1)
+V,CartLines.basket_effect,receipt,receipt,10378,19,Load,not receipt
+V,CartLines.basket_effect,data,data,10378,35,Load,len(data)
+V,CartLines.basket_effect,prior,prior,10379,19,Load,self.unclear = prior
+V,CartLines.basket_effect,old,old,10380,9,Load,old == self.basket_key()
+V,CartLines.basket_effect,receipt,receipt,10384,7,Load,"if receipt:
+    self.charges = 0"
+V,CartLines.basket_effect,data,data,10386,15,Load,data.items
+V,CartLines.basket_effect,key,key,10387,6,Store,key = _words(k)
+V,CartLines.basket_effect,key,key,10388,62,Load,"re.search('\\b(subtotal|total|amount due|payable)\\b', key)"
+V,CartLines.basket_effect,key,key,10392,67,Load,"re.search('\\b(fees?|shipping|tax|delivery|discount)\\b', key)"
+V,CartLines.basket_effect,cost,cost,10393,8,Store,cost = self.price_figure(v)
+V,CartLines.basket_effect,cost,cost,10394,11,Load,cost is None
+V,CartLines.basket_effect,cost,cost,10396,23,Load,-cost
+V,CartLines.basket_effect,key,key,10396,45,Load,'discount' in key
+V,CartLines.basket_effect,cost,cost,10396,54,Load,-cost if 'discount' in key else cost
+V,CartLines.basket_effect,lines,lines,10398,62,Load,self.cart_total() if lines else 0
+V,CartLines.basket_effect,old,old,10400,26,Load,self.basket_key() != old
+K,Runtime.act,data,d,2028,6,Store,"d = self.env.call(name, args)"
+K,Runtime.act,data,d,2029,120,Load,"name == edit and count == self.step - 1 == len(steps) in (getattr(self, 'paid_at', -1), getattr(self, 'paid_echo', -1)) and d and (self.direct_result(d) or self.wire_reply(d)) and (self.env.count == d['step'] == self.step) and ((o := _no_retry(d['observation'])) == _no_retry(self.cart_view) == dict(ok=True, cart=[args], currency=self.money, total=self.payable)) and (o['ok'] is True) and (args.get('qty') == 1) and (type(args['qty']) is type(o['cart'][0]['qty']) is int) and (type(o['total']) is type(self.cart_view['total']) in (int, float))"
+K,Runtime.act,data,d,2030,30,Load,self.direct_result(d)
+K,Runtime.act,data,d,2030,52,Load,self.wire_reply(d)
+K,Runtime.act,data,d,2030,76,Load,d['step']
+K,Runtime.act,data,d,2031,24,Load,d['observation']
+K,Runtime.act,data,d,2034,10,Load,"d and len(self.tools) == 4 and self.wire_reply(d) and (d['step'] == self.step == len(steps) + 1 == self.env.count) and (count == len(steps)) and (1 <= self.step <= min(3, self.max_steps)) and (getattr(self, 'delivered_at', 0) == self.step - 1) and (name == (edit, ask, buy)[self.step - 1])"
+K,Runtime.act,data,d,2034,55,Load,self.wire_reply(d)
+K,Runtime.act,data,d,2035,10,Load,d['step']
+K,Runtime.act,data,d,2042,47,Load,d['observation']
+K,Runtime.act,data,d,2044,32,Load,d['observation']
+K,Runtime.act,data,d,2045,37,Load,d['observation']
+K,Runtime.act,data,d,2045,84,Load,d['observation']
+K,Runtime.act,data,d,2048,42,Load,d['observation']
+K,Runtime.act,data,d,2052,33,Load,d['observation']
+K,Runtime.act,data,d,2054,10,Load,"len(steps) == getattr(self, 'warning_at', None) and name in (edit, buy) and d and self.wire_reply(d) and (d['step'] == self.step == len(steps) + 1 == self.env.count) and (count == len(steps)) and self.consent and (self.consent == self.order_key() == self.warning_key) and (not self.stopped())"
+K,Runtime.act,data,d,2054,32,Load,self.wire_reply(d)
+K,Runtime.act,data,d,2055,10,Load,d['step']
+K,Runtime.act,data,d,2057,10,Load,d['observation']
+K,Runtime.act,data,d,2065,27,Load,"name == edit and d and (self.cart_lines == self.pending_lines) and (self.direct_result(d) or (set(d) == WIRE and type(d['replayed']) is bool and (d['finished'] is False) and (type(d['step']) is int) and (d['step'] == edit_step == self.step == self.env.count == len(steps) + 1 == count + 1) and (getattr(self, 'checkout_step', None) == 3 or getattr(self, 'pending_key', None) == self.consent) and self.consent and (self.consent == self.order_key())) or (len(steps) == getattr(self, 'terminal_at', None) and isinstance(d.get('terms'), str) and (d['terms'] in getattr(self, 'early_terms', ())) and (len(self.pending_lines) == 1) and (self.msg_used == self.msg_limit == 1) and (not getattr(self, 'unknown_terms', False)) and self.consent and (self.consent == self.order_key()) and (not self.stopped()) and (pending_item := self.rows.get(next(iter(self.pending_lines)))) and (pending_item.get('currency') == self.money == self.cart_view.get('currency')) and (type(pending_item.get('price')) in (int, float)) and (pending_item['price'] == self.cart_view.get('total')) and (d.get('step') == len(steps) + 1 or (self.env.count == count + 1 and d.get('step') == edit_step and (1 <= edit_step <= self.max_steps))) and self.direct_result({k: v for k, v in d.items() if k != 'terms'}))) and (args == dict(sku=next(iter(self.pending_lines)), qty=1)) and (type(args['qty']) is int) and (d['observation'] == self.cart_view) and (d['observation']['ok'] is True) and (type(d['observation']['cart'][0]['qty']) is int) and (type(d['observation']['total']) in (int, float))"
+K,Runtime.act,data,d,2066,31,Load,self.direct_result(d)
+K,Runtime.act,data,d,2066,41,Load,set(d)
+K,Runtime.act,data,d,2066,59,Load,d['replayed']
+K,Runtime.act,data,d,2067,12,Load,d['finished']
+K,Runtime.act,data,d,2067,44,Load,d['step']
+K,Runtime.act,data,d,2068,12,Load,d['step']
+K,Runtime.act,data,d,2071,23,Load,d.get
+K,Runtime.act,data,d,2071,47,Load,d['terms']
+K,Runtime.act,data,d,2077,12,Load,d.get
+K,Runtime.act,data,d,2078,39,Load,d.get
+K,Runtime.act,data,d,2079,47,Load,d.items
+K,Runtime.act,data,d,2081,12,Load,d['observation']
+K,Runtime.act,data,d,2081,49,Load,d['observation']
+K,Runtime.act,data,d,2082,17,Load,d['observation']
+K,Runtime.act,data,d,2082,69,Load,d['observation']
+K,Runtime.act,data,d,2086,25,Load,"name == edit and d and (getattr(self, 'paid_delivery', None) == (count, self.consent) or getattr(self, 'delivery_stop', None) == count) and self.wire_reply(d) and (d['step'] == edit_step == self.step == len(steps) + 1 == self.env.count == count + 1 <= self.max_steps) and (self.msg_used == self.msg_limit == 1) and (self.consent == self.order_key()) and (not self.stopped()) and (len(self.cart_lines) == 1) and (args == dict(sku=next(iter(self.cart_lines)), qty=1)) and (type(args['qty']) is int) and (row := self.rows.get(args['sku'])) and (row.get('currency') == self.money) and (type(row.get('price')) in (int, float)) and (row['price'] == self.payable == self.cart_total()) and ((o := d['observation']) == self.cart_view == dict(ok=True, cart=[args], currency=self.money, total=self.payable)) and (o['ok'] is self.cart_view['ok'] is True) and (type(o['cart'][0]['qty']) is type(self.cart_view['cart'][0]['qty']) is int) and (type(o['total']) is type(self.cart_view['total']) in (int, float))"
+K,Runtime.act,data,d,2087,26,Load,self.wire_reply(d)
+K,Runtime.act,data,d,2088,10,Load,d['step']
+K,Runtime.act,data,d,2094,13,Load,d['observation']
+K,Runtime.act,data,d,2101,10,Load,"d and self.wire_reply(d) and (d['step'] == self.step == len(steps) + 1 == self.env.count == count + 1) and (1 <= self.step <= min(3, self.max_steps)) and (getattr(self, 'checkout_step', 0) == self.step - 1) and (name == (edit, ask, buy)[self.step - 1])"
+K,Runtime.act,data,d,2101,32,Load,self.wire_reply(d)
+K,Runtime.act,data,d,2102,10,Load,d['step']
+K,Runtime.act,data,d,2106,35,Load,name == buy and order and d
+K,Runtime.act,data,d,2109,58,Load,self.direct_result(d)
+K,Runtime.act,data,d,2110,41,Load,d.get
+K,Runtime.act,data,d,2110,76,Load,set(d)
+K,Runtime.act,data,d,2114,14,Load,set(d)
+K,Runtime.act,data,d,2114,27,Load,d['finished']
+K,Runtime.act,data,d,2115,15,Load,d['step']
+K,Runtime.act,data,d,2115,37,Load,d['step']
+K,Runtime.act,data,d,2115,62,Load,d['replayed']
+K,Runtime.act,data,d,2116,14,Load,d['step']
+K,Runtime.act,data,d,2116,36,Load,d['step']
+K,Runtime.act,data,d,2117,10,Load,d['replayed']
+K,Runtime.act,data,d,2117,40,Load,d['replayed']
+K,Runtime.act,data,d,2117,66,Load,d['replayed']
+K,Runtime.act,data,d,2118,9,Load,d['step']
+K,Runtime.act,data,d,2118,28,Load,d['replayed']
+K,Runtime.act,data,d,2121,21,Load,d['observation']
+K,Runtime.act,data,d,2121,52,Load,d['observation']
+K,Runtime.act,data,d,2122,14,Load,d['observation']
+K,Runtime.act,data,d,2123,30,Load,d['observation']
+K,Runtime.act,data,d,2124,20,Load,'step' in d
+K,Runtime.act,data,d,2124,25,Load,d['observation']
+K,Runtime.act,data,d,2124,68,Load,d['observation']
+K,Runtime.act,data,d,2125,58,Load,d['observation']
+K,Runtime.act,data,d,2126,14,Load,d['observation']
+K,Runtime.act,data,d,2127,21,Load,'step' in d
+K,Runtime.act,data,d,2127,32,Load,d['step']
+K,Runtime.act,data,d,2127,73,Load,d['step']
+K,Runtime.act,data,d,2127,98,Load,d['step']
+K,Runtime.act,data,d,2129,12,Load,d['observation']
+K,Runtime.act,data,d,2129,125,Load,d['observation']
+K,Runtime.act,data,d,2130,93,Load,d['observation']
+K,Runtime.act,data,d,2132,155,Load,d['observation']
+K,Runtime.act,data,d,2134,99,Load,d.get
+K,Runtime.act,data,d,2134,135,Load,d.get
+K,Runtime.act,data,d,2134,161,Load,d['step']
+K,Runtime.act,data,d,2137,66,Load,"self.step in (1, 2) and name == (edit, ask)[self.step - 1] and d and self.direct_result(d) and (d['step'] == self.step == self.env.count == len(steps) + 1 == count + 1 == getattr(self, 'plain_prefix', 0) + 1) and isinstance((result := d['observation']), dict) and (set(result) == ({'ok', 'cart', 'currency', 'total'} if self.step == 1 else {'reply'})) and (self.step == 2 or (result.get('ok') is True and result['cart'] == [args]))"
+K,Runtime.act,data,d,2137,91,Load,self.direct_result(d)
+K,Runtime.act,data,d,2138,10,Load,d['step']
+K,Runtime.act,data,d,2139,30,Load,d['observation']
+K,Runtime.act,data,d,2142,23,Load,set(d)
+K,Runtime.act,data,d,2143,15,Load,d['replayed']
+K,Runtime.act,data,d,2143,42,Load,d['finished']
+K,Runtime.act,data,d,2143,74,Load,d['step']
+K,Runtime.act,data,d,2144,21,Load,d['step']
+K,Runtime.act,data,d,2145,45,Load,d['replayed']
+K,Runtime.act,data,d,2146,13,Load,d['replayed']
+K,Runtime.act,data,d,2150,10,Load,d['replayed']
+K,Runtime.act,data,d,2150,54,Load,d['observation']
+K,Runtime.act,data,d,2150,102,Load,d['observation']
+K,Runtime.act,data,d,2150,123,Load,d['replayed']
+K,Runtime.act,data,d,2155,11,Load,d or {}
+K,Runtime.act,data,d,2156,16,Load,not d
+K,Runtime.act,data,d,2156,21,Load,d.get
+K,Runtime.act,data,d,2156,59,Load,set(d)
+K,Runtime.act,data,d,2160,18,Load,d.get
+K,Runtime.act,data,d,2160,47,Load,d['step']
+K,Runtime.act,data,d,2162,24,Load,"(d, o)"
+K,Runtime.act,data,d,2167,29,Load,"self.declared_risk(d, end)"
+K,Runtime.act,data,d,2168,55,Load,d['observation']
+K,Runtime.act,data,d,2169,55,Load,d.get
+K,Runtime.act,data,d,2169,84,Load,d['step']
+K,Runtime.act,data,d,2172,35,Load,self.wire_reply(d)
+K,Runtime.act,data,d,2173,21,Load,d['step']
+K,Runtime.act,data,d,2175,25,Load,d['observation']
+K,Runtime.act,data,d,2179,29,Load,self.direct_result(d)
+K,Runtime.act,data,d,2180,29,Load,d['observation']
+K,Runtime.act,data,d,2181,37,Load,d['step']
+K,Runtime.act,data,d,2183,36,Load,d['observation']
+K,Runtime.act,data,d,2184,40,Load,d['observation']
+K,Runtime.act,data,d,2186,10,Load,d.get
+K,Runtime.act,data,d,2186,45,Load,set(d)
+K,Runtime.act,data,d,2187,30,Load,'step' not in d
+K,Runtime.act,data,d,2188,29,Load,d['observation']
+K,Runtime.act,data,d,2191,36,Load,d['observation']
+K,Runtime.act,data,d,2192,40,Load,d['observation']
+K,Runtime.act,data,d,2196,10,Load,d.get
+K,Runtime.act,data,d,2196,45,Load,set(d)
+K,Runtime.act,data,d,2198,29,Load,d['observation']
+K,Runtime.act,data,d,2201,29,Load,self.direct_result(d)
+K,Runtime.act,data,d,2201,36,Load,d['step']
+K,Runtime.act,data,d,2201,64,Load,set(d)
+K,Runtime.act,data,d,2201,99,Load,d['finished']
+K,Runtime.act,data,d,2202,20,Load,d['observation']
+K,Runtime.act,data,d,2205,25,Load,"name == edit and d and (len(steps) == getattr(self, 'reversal_at', None)) and self.direct_result(d) and (d['step'] == len(steps) + 1) and self.consent and (self.consent == self.order_key() == self.reversal_key) and (not self.stopped()) and self.current_warning() and self.simple_tools() and (type(args.get('qty')) is int) and (args == dict(sku=next(iter(self.cart_lines)), qty=1)) and isinstance(self.cart_view, dict) and (set(self.cart_view) == {'ok', 'cart', 'currency', 'total'}) and ((o := d['observation']) == self.cart_view) and (o['ok'] is True) and (o['cart'] == [args]) and (type(o['cart'][0]['qty']) is int) and (self.cart_view['ok'] is True) and (type(self.cart_view['cart'][0]['qty']) is int) and (type(self.cart_view['total']) in (int, float)) and (type(o['total']) in (int, float)) and (o['total'] == self.cart_total() == self.payable) and (o['currency'] == self.money)"
+K,Runtime.act,data,d,2206,29,Load,self.direct_result(d)
+K,Runtime.act,data,d,2206,36,Load,d['step']
+K,Runtime.act,data,d,2211,13,Load,d['observation']
+K,Runtime.act,data,d,2217,105,Load,self.direct_result(d)
+K,Runtime.act,data,d,2218,10,Load,d['step']
+K,Runtime.act,data,d,2219,10,Load,d['observation']
+K,Runtime.act,data,d,2219,53,Load,d['observation']
+K,Runtime.act,data,d,2221,21,Load,"count < 2 and d and (d.get('replayed', False) is not False)"
+K,Runtime.act,data,d,2221,27,Load,d.get
+K,Runtime.act,data,d,2222,32,Load,"name in (buy, edit) and d and (d.get('finished') is False) and (self.step < len(steps) + 1 == self.env.count) and (count == len(steps)) and (name == buy and order and ([r[3] for r in steps] == [edit, ask]) and (len(self.tools) == 4) and all((r[0] == j and r[6] == 1 for j, r in enumerate(steps, 1))) or (name == edit and getattr(self, 'delayed_order_step', None) == count))"
+K,Runtime.act,data,d,2222,38,Load,d.get
+K,Runtime.act,data,d,2228,14,Load,d.get
+K,Runtime.act,data,d,2228,68,Load,'observation' in d
+K,Runtime.act,data,d,2240,25,Load,name == buy and d and (not d.get('finished'))
+K,Runtime.act,data,d,2240,35,Load,d.get
+K,Runtime.act,data,d,2241,48,Load,self.direct_result(d)
+K,Runtime.act,data,d,2245,22,Load,d.get
+K,Runtime.act,data,d,2261,49,Load,d.get
+K,Runtime.act,data,d,2274,27,Load,"self.recall_products(d, name, args)"
+K,Runtime.act,data,d,2275,61,Load,"self.recorded(d, n)"
+K,Runtime.act,data,d,2277,13,Load,return d
+K,Runtime.act,data,d,2279,9,Load,d is not None
+K,Runtime.act,data,d,2281,9,Load,d is not None
+K,Runtime.act,data,d,2283,28,Load,self.direct_result(d)
+K,Runtime.act,data,d,2283,50,Load,self.wire_reply(d)
+K,Runtime.act,data,d,2283,58,Load,d['step']
+K,Runtime.act,data,d,2284,41,Load,d.get
+K,Runtime.act,data,d,2294,35,Load,d.get
+K,Runtime.act,data,d,2294,84,Load,self.direct_result(d)
+K,Runtime.act,data,d,2295,25,Load,d.get
+K,Runtime.act,data,d,2295,67,Load,d.get
+K,Runtime.act,data,d,2296,12,Load,d['step']
+K,Runtime.act,data,d,2297,33,Load,d.get
+K,Runtime.act,data,d,2297,52,Load,d.get
+K,Runtime.act,data,d,2297,81,Load,d.get
+K,Runtime.act,data,d,2298,8,Load,"self.message_evidence(text, d.get('observation'), (direct := self.direct_result(d)), (sent is None or (d.get('replayed', False) is False and type(d.get('step')) is int and (d['step'] == self.step) and (sent == (self.step, self.order_key())))) and (bound is None or (not d.get('error') and d.get('ok', True) is True and (d.get('truncated', False) is False) and (bound == (self.step, self.approval_scope(text))))), d)"
+K,Runtime.act,data,d,2300,44,Load,self.wire_reply(d)
+K,Runtime.act,data,d,2301,16,Load,d['observation']
+K,Runtime.act,data,d,2301,49,Load,d['step']
+K,Runtime.act,data,d,2302,80,Load,d.get
+K,Runtime.act,data,d,2304,45,Load,d.get
+K,Runtime.act,data,d,2330,73,Load,d['observation']
+K,Runtime.act,data,d,2357,57,Load,d['step']
+K,Runtime.act,data,d,2358,50,Load,d['observation']
+K,Runtime.act,data,d,2365,55,Load,self.direct_result(d)
+K,Runtime.act,data,d,2365,77,Load,self.read_reply(d)
+K,Runtime.act,data,d,2366,17,Load,d['step']
+K,Runtime.act,data,d,2367,54,Load,d['observation']
+K,Runtime.act,data,d,2371,9,Load,d is not None
+K,Runtime.act,data,d,2372,58,Load,self.direct_result(d)
+K,Runtime.act,data,d,2374,29,Load,d['step']
+K,Runtime.act,data,d,2374,59,Load,self.read_reply(d)
+K,Runtime.act,data,d,2376,12,Load,d.get
+K,Runtime.act,data,d,2377,14,Load,d.get
+K,Runtime.act,data,d,2380,57,Load,self.read_reply(d)
+K,Runtime.act,data,d,2382,30,Load,d['step']
+K,Runtime.act,data,d,2389,8,Load,d['observation']
+K,Runtime.act,data,d,2389,45,Load,d.get
+K,Runtime.act,data,d,2390,39,Load,d.get
+K,Runtime.act,data,d,2391,12,Load,d['observation']
+K,Runtime.act,data,d,2397,30,Load,"self.same_listing(d, args)"
+K,Runtime.act,data,d,2400,87,Load,self.replacement_required(d)
+K,Runtime.act,data,d,2402,35,Load,"self.basket_effect(name, args, d)"
+K,Runtime.act,data,d,2403,7,Load,d is not None
+K,Runtime.act,data,d,2404,21,Load,"self.note_seen(d, name, args)"
+K,Runtime.act,data,d,2406,12,Load,d.get
+K,Runtime.act,data,d,2409,11,Load,return d
+K,CartLines.basket_effect,write,wr,10269,4,Store,wr = name == self.cart_tool
+K,CartLines.basket_effect,view,vw,10270,4,Store,vw = name == self.roles.get('cart_view')
+K,CartLines.basket_effect,seen,o,10271,4,Store,o = (reply or {}).get('observation')
+K,CartLines.basket_effect,data,d,10272,4,Store,"d = o if isinstance(o, dict) else {}"
+K,CartLines.basket_effect,seen,o,10272,6,Load,"o if isinstance(o, dict) else {}"
+K,CartLines.basket_effect,seen,o,10272,22,Load,"isinstance(o, dict)"
+K,CartLines.basket_effect,data,d,10273,18,Load,d.get
+K,CartLines.basket_effect,data,d,10274,6,Store,d = d['observation']
+K,CartLines.basket_effect,data,d,10274,8,Load,d['observation']
+K,CartLines.basket_effect,write,wr,10275,11,Load,not wr
+K,CartLines.basket_effect,data,d,10275,27,Load,k in d
+K,CartLines.basket_effect,data,d,10275,44,Load,d[k]
+K,CartLines.basket_effect,view,vw,10276,6,Store,vw = True
+K,CartLines.basket_effect,write,wr,10277,12,Load,wr or vw
+K,CartLines.basket_effect,view,vw,10277,18,Load,wr or vw
+K,CartLines.basket_effect,data,d,10279,22,Load,d.get
+K,CartLines.basket_effect,data,d,10280,10,Store,d = d[k]
+K,CartLines.basket_effect,data,d,10280,12,Load,d[k]
+K,CartLines.basket_effect,data,d,10282,16,Load,d.values
+K,CartLines.basket_effect,data,d,10284,26,Load,k in d
+K,CartLines.basket_effect,key,ky,10285,14,Store,"ky = self.price_key or 'price' if k in ('new_price', 'price') else k"
+K,CartLines.basket_effect,key,ky,10286,27,Load,self.rows[i][ky]
+K,CartLines.basket_effect,data,d,10286,31,Load,d[k]
+K,CartLines.basket_effect,data,d,10290,27,Load,d[k]
+K,CartLines.basket_effect,data,d,10293,21,Load,_cart_refused(d)
+K,CartLines.basket_effect,data,d,10293,71,Load,d.values
+K,CartLines.basket_effect,old,od,10296,4,Store,od = self.basket_key()
+K,CartLines.basket_effect,prior,was,10297,4,Store,was = self.unclear
+K,CartLines.basket_effect,write,wr,10299,7,Load,"if wr:
+    self.checked_at = None"
+K,CartLines.basket_effect,data,d,10302,11,Load,d.get
+K,CartLines.basket_effect,key,ky,10304,8,Store,"for ky in ('basket', 'bag', 'cart'):
+    if isinstance(d.get(ky), dict):
+        d = d[ky]"
+K,CartLines.basket_effect,data,d,10305,20,Load,d.get
+K,CartLines.basket_effect,key,ky,10305,26,Load,d.get(ky)
+K,CartLines.basket_effect,data,d,10306,8,Store,d = d[ky]
+K,CartLines.basket_effect,data,d,10306,10,Load,d[ky]
+K,CartLines.basket_effect,key,ky,10306,12,Load,d[ky]
+K,CartLines.basket_effect,lists,bags,10307,4,Store,"bags = [v for k, v in d.items() if isinstance(v, list) and re.search('cart|trolley|bag|basket|selection|line|content|items', _words(k))]"
+K,CartLines.basket_effect,data,d,10307,23,Load,d.items
+K,CartLines.basket_effect,seen,o,10308,18,Load,"isinstance(o, list)"
+K,CartLines.basket_effect,view,vw,10308,30,Load,"isinstance(o, list) and vw"
+K,CartLines.basket_effect,lists,bags,10309,6,Store,bags = [o]
+K,CartLines.basket_effect,seen,o,10309,12,Load,[o]
+K,CartLines.basket_effect,receipt,rc,10310,4,Store,rc = len(bags) == 1
+K,CartLines.basket_effect,lists,bags,10310,11,Load,len(bags)
+K,CartLines.basket_effect,batch,bs,10311,4,Store,"bs = [v for v in args.values() if isinstance(v, list)]"
+K,CartLines.basket_effect,receipt,rc,10312,11,Load,not rc
+K,CartLines.basket_effect,view,vw,10312,18,Load,vw or bags or was or _cart_refused(d)
+K,CartLines.basket_effect,lists,bags,10312,24,Load,vw or bags or was or _cart_refused(d)
+K,CartLines.basket_effect,prior,was,10312,32,Load,vw or bags or was or _cart_refused(d)
+K,CartLines.basket_effect,data,d,10312,53,Load,_cart_refused(d)
+K,CartLines.basket_effect,ack,a,10314,4,Store,"a = any((v is True and re.search('ok|success|accept|applied|worked|through|fine|done|updated', _words(k)) for k, v in d.items()))"
+K,CartLines.basket_effect,data,d,10314,117,Load,d.items
+K,CartLines.basket_effect,line,li,10315,4,Store,"li = not rc and any((isinstance(v, str) and v in self.rows for v in d.values())) and any((_units(k) for k in d))"
+K,CartLines.basket_effect,receipt,rc,10315,11,Load,not rc
+K,CartLines.basket_effect,data,d,10315,68,Load,d.values
+K,CartLines.basket_effect,data,d,10315,107,Load, for k in d
+K,CartLines.basket_effect,receipt,rc,10316,11,Load,not rc
+K,CartLines.basket_effect,ack,a,10316,22,Load,not a
+K,CartLines.basket_effect,line,li,10316,32,Load,not li
+K,CartLines.basket_effect,full,fl,10318,4,Store,fl = rc or bool(bs)
+K,CartLines.basket_effect,receipt,rc,10318,7,Load,rc or bool(bs)
+K,CartLines.basket_effect,batch,bs,10318,18,Load,bool(bs)
+K,CartLines.basket_effect,line,li,10319,16,Load,"'set' if li else self.edit_kind(name, args)"
+K,CartLines.basket_effect,batch,bs,10320,7,Load,"bs and (not rc) and (op != 'set') and (not re.search('full|whole|replace', _words(' '.join(args))))"
+K,CartLines.basket_effect,receipt,rc,10320,18,Load,not rc
+K,CartLines.basket_effect,edits,es,10322,4,Store,es = bags[0] if rc else bs[0] if bs else [d if li else args]
+K,CartLines.basket_effect,lists,bags,10322,7,Load,bags[0]
+K,CartLines.basket_effect,receipt,rc,10322,18,Load,bags[0] if rc else bs[0] if bs else [d if li else args]
+K,CartLines.basket_effect,batch,bs,10322,26,Load,bs[0]
+K,CartLines.basket_effect,batch,bs,10322,35,Load,bs[0] if bs else [d if li else args]
+K,CartLines.basket_effect,data,d,10322,44,Load,d if li else args
+K,CartLines.basket_effect,line,li,10322,49,Load,d if li else args
+K,CartLines.basket_effect,lines,ln,10323,4,Store,ln = {} if fl else self.cart_lines.copy()
+K,CartLines.basket_effect,full,fl,10323,13,Load,{} if fl else self.cart_lines.copy()
+K,CartLines.basket_effect,opts,ov,10324,4,Store,ov = {}
+K,CartLines.basket_effect,prices,ps,10325,4,Store,"(ps, st)"
+K,CartLines.basket_effect,stocks,st,10325,7,Store,"(ps, st)"
+K,CartLines.basket_effect,money,u,10326,4,Store,u = d.get('currency')
+K,CartLines.basket_effect,data,d,10326,6,Load,d.get
+K,CartLines.basket_effect,row,r,10327,8,Store,"for r in es:
+    if not isinstance(r, dict):
+        return
+    ids0 = [v for k, v in r.items() if _id_named(k) and 'variant' not in _words(k)]
+    ii = {v for v in ids0 or r.values() if isinstance(v, str) and v in self.rows}
+    ns = [_count(v) for k, v in r.items() if _units(k) and _words(k) != 'amount']
+    am = bool(ns)
+    if not ns and 'amount' in r:
+        ns = [_count(r['amount'])]
+    if len(ii) != 1 or len(ns) != 1 or ns[0] is None:
+        return
+    i, n = (ii.pop(), ns[0])
+    pv = ln.get(i, 0)
+    if not fl and (not op):
+        return
+    if fl and n <= 0 or (n < 0 and op != 'delta'):
+        return
+    n = n + pv if fl or op in ('add', 'delta') else pv - n if op == 'remove' else n
+    if n < 0:
+        return
+    if n:
+        ln[i] = n
+    else:
+        ln.pop(i, None)
+    fd = {k: v for k, v in args.items() if i == v}
+    av = sorted(((_words(k), v) for k, v in {**(args if fd else {}), **r}.items() if re.search('\\b(option|variant|style|size|colou?r|finish)\\b', _words(k))))
+    if i in ov and (ov[i] or []) != av:
+        return
+    ov[i] = av or self.options.get(i)
+    for k, v in r.items():
+        if k == 'currency':
+            if u and v != u:
+                return
+            u = v
+        if k in ('stock', self.stock_key):
+            st[i] = v
+        if re.fullmatch('(?:(?:list|unit|new) )*(?:price|charge|fee)', _words(k)) or (am and k == 'amount') or _words(k) == 'item amount':
+            amt = self.price_figure(v)
+            if amt is None or amt < 0 or ps.get(i, amt) != amt:
+                return
+            ps[i] = amt"
+K,CartLines.basket_effect,edits,es,10327,13,Load,"for r in es:
+    if not isinstance(r, dict):
+        return
+    ids0 = [v for k, v in r.items() if _id_named(k) and 'variant' not in _words(k)]
+    ii = {v for v in ids0 or r.values() if isinstance(v, str) and v in self.rows}
+    ns = [_count(v) for k, v in r.items() if _units(k) and _words(k) != 'amount']
+    am = bool(ns)
+    if not ns and 'amount' in r:
+        ns = [_count(r['amount'])]
+    if len(ii) != 1 or len(ns) != 1 or ns[0] is None:
+        return
+    i, n = (ii.pop(), ns[0])
+    pv = ln.get(i, 0)
+    if not fl and (not op):
+        return
+    if fl and n <= 0 or (n < 0 and op != 'delta'):
+        return
+    n = n + pv if fl or op in ('add', 'delta') else pv - n if op == 'remove' else n
+    if n < 0:
+        return
+    if n:
+        ln[i] = n
+    else:
+        ln.pop(i, None)
+    fd = {k: v for k, v in args.items() if i == v}
+    av = sorted(((_words(k), v) for k, v in {**(args if fd else {}), **r}.items() if re.search('\\b(option|variant|style|size|colou?r|finish)\\b', _words(k))))
+    if i in ov and (ov[i] or []) != av:
+        return
+    ov[i] = av or self.options.get(i)
+    for k, v in r.items():
+        if k == 'currency':
+            if u and v != u:
+                return
+            u = v
+        if k in ('stock', self.stock_key):
+            st[i] = v
+        if re.fullmatch('(?:(?:list|unit|new) )*(?:price|charge|fee)', _words(k)) or (am and k == 'amount') or _words(k) == 'item amount':
+            amt = self.price_figure(v)
+            if amt is None or amt < 0 or ps.get(i, amt) != amt:
+                return
+            ps[i] = amt"
+K,CartLines.basket_effect,row,r,10328,24,Load,"isinstance(r, dict)"
+K,CartLines.basket_effect,named,ids0,10330,6,Store,"ids0 = [v for k, v in r.items() if _id_named(k) and 'variant' not in _words(k)]"
+K,CartLines.basket_effect,row,r,10330,25,Load,r.items
+K,CartLines.basket_effect,ids,ii,10331,6,Store,"ii = {v for v in ids0 or r.values() if isinstance(v, str) and v in self.rows}"
+K,CartLines.basket_effect,named,ids0,10331,21,Load,ids0 or r.values()
+K,CartLines.basket_effect,row,r,10331,29,Load,r.values
+K,CartLines.basket_effect,counts,ns,10332,6,Store,"ns = [_count(v) for k, v in r.items() if _units(k) and _words(k) != 'amount']"
+K,CartLines.basket_effect,row,r,10332,31,Load,r.items
+K,CartLines.basket_effect,amount,am,10333,6,Store,am = bool(ns)
+K,CartLines.basket_effect,counts,ns,10333,14,Load,bool(ns)
+K,CartLines.basket_effect,counts,ns,10334,13,Load,not ns
+K,CartLines.basket_effect,row,r,10334,32,Load,'amount' in r
+K,CartLines.basket_effect,counts,ns,10335,8,Store,ns = [_count(r['amount'])]
+K,CartLines.basket_effect,row,r,10335,19,Load,r['amount']
+K,CartLines.basket_effect,ids,ii,10336,13,Load,len(ii)
+K,CartLines.basket_effect,counts,ns,10336,27,Load,len(ns)
+K,CartLines.basket_effect,counts,ns,10336,37,Load,ns[0]
+K,CartLines.basket_effect,ids,ii,10338,10,Load,ii.pop
+K,CartLines.basket_effect,counts,ns,10338,19,Load,ns[0]
+K,CartLines.basket_effect,prev,pv,10339,6,Store,"pv = ln.get(i, 0)"
+K,CartLines.basket_effect,lines,ln,10339,9,Load,ln.get
+K,CartLines.basket_effect,full,fl,10340,13,Load,not fl
+K,CartLines.basket_effect,full,fl,10342,9,Load,fl and n <= 0
+K,CartLines.basket_effect,prev,pv,10344,10,Load,n + pv
+K,CartLines.basket_effect,full,fl,10344,16,Load,"fl or op in ('add', 'delta')"
+K,CartLines.basket_effect,prev,pv,10344,48,Load,pv - n
+K,CartLines.basket_effect,lines,ln,10348,8,Load,ln[i]
+K,CartLines.basket_effect,lines,ln,10350,8,Load,ln.pop
+K,CartLines.basket_effect,fields,fd,10351,6,Store,"fd = {k: v for k, v in args.items() if i == v}"
+K,CartLines.basket_effect,attrs,av,10352,6,Store,"av = sorted(((_words(k), v) for k, v in {**(args if fd else {}), **r}.items() if re.search('\\b(option|variant|style|size|colou?r|finish)\\b', _words(k))))"
+K,CartLines.basket_effect,fields,fd,10352,53,Load,args if fd else {}
+K,CartLines.basket_effect,row,r,10352,66,Load,"{**(args if fd else {}), **r}"
+K,CartLines.basket_effect,opts,ov,10353,14,Load,i in ov
+K,CartLines.basket_effect,opts,ov,10353,21,Load,ov[i]
+K,CartLines.basket_effect,attrs,av,10353,34,Load,(ov[i] or []) != av
+K,CartLines.basket_effect,opts,ov,10355,6,Load,ov[i]
+K,CartLines.basket_effect,attrs,av,10355,12,Load,av or self.options.get(i)
+K,CartLines.basket_effect,row,r,10356,17,Load,r.items
+K,CartLines.basket_effect,money,u,10358,13,Load,u and v != u
+K,CartLines.basket_effect,money,u,10358,22,Load,v != u
+K,CartLines.basket_effect,money,u,10360,10,Store,u = v
+K,CartLines.basket_effect,stocks,st,10362,10,Load,st[i]
+K,CartLines.basket_effect,amount,am,10364,11,Load,am and k == 'amount'
+K,CartLines.basket_effect,price,amt,10365,10,Store,amt = self.price_figure(v)
+K,CartLines.basket_effect,price,amt,10366,13,Load,amt is None
+K,CartLines.basket_effect,price,amt,10366,28,Load,amt < 0
+K,CartLines.basket_effect,prices,ps,10366,37,Load,ps.get
+K,CartLines.basket_effect,price,amt,10366,46,Load,"ps.get(i, amt)"
+K,CartLines.basket_effect,price,amt,10366,52,Load,"ps.get(i, amt) != amt"
+K,CartLines.basket_effect,prices,ps,10368,10,Load,ps[i]
+K,CartLines.basket_effect,price,amt,10368,16,Load,ps[i] = amt
+K,CartLines.basket_effect,lines,ln,10369,20,Load,self.cart_lines = ln
+K,CartLines.basket_effect,opts,ov,10370,20,Load,ov.get
+K,CartLines.basket_effect,lines,ln,10370,59,Load, for i in ln
+K,CartLines.basket_effect,prices,ps,10371,15,Load,ps.items
+K,CartLines.basket_effect,stocks,st,10373,15,Load,st.items
+K,CartLines.basket_effect,receipt,rc,10375,7,Load,"if rc:
+    self.cart_view, self.cart_seen_at = (o, self.step)"
+K,CartLines.basket_effect,seen,o,10376,39,Load,"(o, self.step)"
+K,CartLines.basket_effect,money,u,10377,15,Load,u or self.money
+K,CartLines.basket_effect,ack,a,10378,7,Load,a and (not rc) and (len(d) == 1)
+K,CartLines.basket_effect,receipt,rc,10378,17,Load,not rc
+K,CartLines.basket_effect,data,d,10378,28,Load,len(d)
+K,CartLines.basket_effect,prior,was,10379,19,Load,self.unclear = was
+K,CartLines.basket_effect,old,od,10380,9,Load,od == self.basket_key()
+K,CartLines.basket_effect,receipt,rc,10384,7,Load,"if rc:
+    self.charges = 0"
+K,CartLines.basket_effect,data,d,10386,15,Load,d.items
+K,CartLines.basket_effect,key,ky,10387,6,Store,ky = _words(k)
+K,CartLines.basket_effect,key,ky,10388,62,Load,"re.search('\\b(subtotal|total|amount due|payable)\\b', ky)"
+K,CartLines.basket_effect,key,ky,10392,67,Load,"re.search('\\b(fees?|shipping|tax|delivery|discount)\\b', ky)"
+K,CartLines.basket_effect,cost,fee,10393,8,Store,fee = self.price_figure(v)
+K,CartLines.basket_effect,cost,fee,10394,11,Load,fee is None
+K,CartLines.basket_effect,cost,fee,10396,23,Load,-fee
+K,CartLines.basket_effect,key,ky,10396,44,Load,'discount' in ky
+K,CartLines.basket_effect,cost,fee,10396,52,Load,-fee if 'discount' in ky else fee
+K,CartLines.basket_effect,lines,ln,10398,62,Load,self.cart_total() if ln else 0
+K,CartLines.basket_effect,old,od,10400,26,Load,self.basket_key() != od
+SP,Runtime.act,data,data,2028,6,Store,"data = self.env.call(name, args)"
+SP,Runtime.act,data,data,2029,120,Load,"name == edit and count == self.step - 1 == len(steps) in (getattr(self, 'paid_at', -1), getattr(self, 'paid_echo', -1)) and data and (self.direct_result(data) or self.wire_reply(data)) and (self.env.count == data['step'] == self.step) and ((o := _no_retry(data['observation'])) == _no_retry(self.cart_view) == dict(ok=True, cart=[args], currency=self.money, total=self.payable)) and (o['ok'] is True) and (args.get('qty') == 1) and (type(args['qty']) is type(o['cart'][0]['qty']) is int) and (type(o['total']) is type(self.cart_view['total']) in (int, float))"
+SP,Runtime.act,data,data,2030,30,Load,self.direct_result(data)
+SP,Runtime.act,data,data,2030,55,Load,self.wire_reply(data)
+SP,Runtime.act,data,data,2030,82,Load,data['step']
+SP,Runtime.act,data,data,2031,24,Load,data['observation']
+SP,Runtime.act,data,data,2034,10,Load,"data and len(self.tools) == 4 and self.wire_reply(data) and (data['step'] == self.step == len(steps) + 1 == self.env.count) and (count == len(steps)) and (1 <= self.step <= min(3, self.max_steps)) and (getattr(self, 'delivered_at', 0) == self.step - 1) and (name == (edit, ask, buy)[self.step - 1])"
+SP,Runtime.act,data,data,2034,58,Load,self.wire_reply(data)
+SP,Runtime.act,data,data,2035,10,Load,data['step']
+SP,Runtime.act,data,data,2042,47,Load,data['observation']
+SP,Runtime.act,data,data,2044,32,Load,data['observation']
+SP,Runtime.act,data,data,2045,37,Load,data['observation']
+SP,Runtime.act,data,data,2045,87,Load,data['observation']
+SP,Runtime.act,data,data,2048,42,Load,data['observation']
+SP,Runtime.act,data,data,2052,33,Load,data['observation']
+SP,Runtime.act,data,data,2054,10,Load,"len(steps) == getattr(self, 'warning_at', None) and name in (edit, buy) and data and self.wire_reply(data) and (data['step'] == self.step == len(steps) + 1 == self.env.count) and (count == len(steps)) and self.consent and (self.consent == self.order_key() == self.warning_key) and (not self.stopped())"
+SP,Runtime.act,data,data,2054,35,Load,self.wire_reply(data)
+SP,Runtime.act,data,data,2055,10,Load,data['step']
+SP,Runtime.act,data,data,2057,10,Load,data['observation']
+SP,Runtime.act,data,data,2065,27,Load,"name == edit and data and (self.cart_lines == self.pending_lines) and (self.direct_result(data) or (set(data) == WIRE and type(data['replayed']) is bool and (data['finished'] is False) and (type(data['step']) is int) and (data['step'] == edit_step == self.step == self.env.count == len(steps) + 1 == count + 1) and (getattr(self, 'checkout_step', None) == 3 or getattr(self, 'pending_key', None) == self.consent) and self.consent and (self.consent == self.order_key())) or (len(steps) == getattr(self, 'terminal_at', None) and isinstance(data.get('terms'), str) and (data['terms'] in getattr(self, 'early_terms', ())) and (len(self.pending_lines) == 1) and (self.msg_used == self.msg_limit == 1) and (not getattr(self, 'unknown_terms', False)) and self.consent and (self.consent == self.order_key()) and (not self.stopped()) and (pending_item := self.rows.get(next(iter(self.pending_lines)))) and (pending_item.get('currency') == self.money == self.cart_view.get('currency')) and (type(pending_item.get('price')) in (int, float)) and (pending_item['price'] == self.cart_view.get('total')) and (data.get('step') == len(steps) + 1 or (self.env.count == count + 1 and data.get('step') == edit_step and (1 <= edit_step <= self.max_steps))) and self.direct_result({k: v for k, v in data.items() if k != 'terms'}))) and (args == dict(sku=next(iter(self.pending_lines)), qty=1)) and (type(args['qty']) is int) and (data['observation'] == self.cart_view) and (data['observation']['ok'] is True) and (type(data['observation']['cart'][0]['qty']) is int) and (type(data['observation']['total']) in (int, float))"
+SP,Runtime.act,data,data,2066,31,Load,self.direct_result(data)
+SP,Runtime.act,data,data,2066,44,Load,set(data)
+SP,Runtime.act,data,data,2066,65,Load,data['replayed']
+SP,Runtime.act,data,data,2067,12,Load,data['finished']
+SP,Runtime.act,data,data,2067,47,Load,data['step']
+SP,Runtime.act,data,data,2068,12,Load,data['step']
+SP,Runtime.act,data,data,2071,23,Load,data.get
+SP,Runtime.act,data,data,2071,50,Load,data['terms']
+SP,Runtime.act,data,data,2077,12,Load,data.get
+SP,Runtime.act,data,data,2078,39,Load,data.get
+SP,Runtime.act,data,data,2079,47,Load,data.items
+SP,Runtime.act,data,data,2081,12,Load,data['observation']
+SP,Runtime.act,data,data,2081,52,Load,data['observation']
+SP,Runtime.act,data,data,2082,17,Load,data['observation']
+SP,Runtime.act,data,data,2082,72,Load,data['observation']
+SP,Runtime.act,data,data,2086,25,Load,"name == edit and data and (getattr(self, 'paid_delivery', None) == (count, self.consent) or getattr(self, 'delivery_stop', None) == count) and self.wire_reply(data) and (data['step'] == edit_step == self.step == len(steps) + 1 == self.env.count == count + 1 <= self.max_steps) and (self.msg_used == self.msg_limit == 1) and (self.consent == self.order_key()) and (not self.stopped()) and (len(self.cart_lines) == 1) and (args == dict(sku=next(iter(self.cart_lines)), qty=1)) and (type(args['qty']) is int) and (row := self.rows.get(args['sku'])) and (row.get('currency') == self.money) and (type(row.get('price')) in (int, float)) and (row['price'] == self.payable == self.cart_total()) and ((o := data['observation']) == self.cart_view == dict(ok=True, cart=[args], currency=self.money, total=self.payable)) and (o['ok'] is self.cart_view['ok'] is True) and (type(o['cart'][0]['qty']) is type(self.cart_view['cart'][0]['qty']) is int) and (type(o['total']) is type(self.cart_view['total']) in (int, float))"
+SP,Runtime.act,data,data,2087,26,Load,self.wire_reply(data)
+SP,Runtime.act,data,data,2088,10,Load,data['step']
+SP,Runtime.act,data,data,2094,13,Load,data['observation']
+SP,Runtime.act,data,data,2101,10,Load,"data and self.wire_reply(data) and (data['step'] == self.step == len(steps) + 1 == self.env.count == count + 1) and (1 <= self.step <= min(3, self.max_steps)) and (getattr(self, 'checkout_step', 0) == self.step - 1) and (name == (edit, ask, buy)[self.step - 1])"
+SP,Runtime.act,data,data,2101,35,Load,self.wire_reply(data)
+SP,Runtime.act,data,data,2102,10,Load,data['step']
+SP,Runtime.act,data,data,2106,35,Load,name == buy and order and data
+SP,Runtime.act,data,data,2109,58,Load,self.direct_result(data)
+SP,Runtime.act,data,data,2110,41,Load,data.get
+SP,Runtime.act,data,data,2110,79,Load,set(data)
+SP,Runtime.act,data,data,2114,14,Load,set(data)
+SP,Runtime.act,data,data,2114,30,Load,data['finished']
+SP,Runtime.act,data,data,2115,15,Load,data['step']
+SP,Runtime.act,data,data,2115,40,Load,data['step']
+SP,Runtime.act,data,data,2115,68,Load,data['replayed']
+SP,Runtime.act,data,data,2116,14,Load,data['step']
+SP,Runtime.act,data,data,2116,39,Load,data['step']
+SP,Runtime.act,data,data,2117,10,Load,data['replayed']
+SP,Runtime.act,data,data,2117,43,Load,data['replayed']
+SP,Runtime.act,data,data,2117,72,Load,data['replayed']
+SP,Runtime.act,data,data,2118,9,Load,data['step']
+SP,Runtime.act,data,data,2118,31,Load,data['replayed']
+SP,Runtime.act,data,data,2121,21,Load,data['observation']
+SP,Runtime.act,data,data,2121,55,Load,data['observation']
+SP,Runtime.act,data,data,2122,14,Load,data['observation']
+SP,Runtime.act,data,data,2123,30,Load,data['observation']
+SP,Runtime.act,data,data,2124,20,Load,'step' in data
+SP,Runtime.act,data,data,2124,28,Load,data['observation']
+SP,Runtime.act,data,data,2124,74,Load,data['observation']
+SP,Runtime.act,data,data,2125,58,Load,data['observation']
+SP,Runtime.act,data,data,2126,14,Load,data['observation']
+SP,Runtime.act,data,data,2127,21,Load,'step' in data
+SP,Runtime.act,data,data,2127,35,Load,data['step']
+SP,Runtime.act,data,data,2127,79,Load,data['step']
+SP,Runtime.act,data,data,2127,107,Load,data['step']
+SP,Runtime.act,data,data,2129,12,Load,data['observation']
+SP,Runtime.act,data,data,2129,128,Load,data['observation']
+SP,Runtime.act,data,data,2130,93,Load,data['observation']
+SP,Runtime.act,data,data,2132,155,Load,data['observation']
+SP,Runtime.act,data,data,2134,99,Load,data.get
+SP,Runtime.act,data,data,2134,138,Load,data.get
+SP,Runtime.act,data,data,2134,167,Load,data['step']
+SP,Runtime.act,data,data,2137,66,Load,"self.step in (1, 2) and name == (edit, ask)[self.step - 1] and data and self.direct_result(data) and (data['step'] == self.step == self.env.count == len(steps) + 1 == count + 1 == getattr(self, 'plain_prefix', 0) + 1) and isinstance((result := data['observation']), dict) and (set(result) == ({'ok', 'cart', 'currency', 'total'} if self.step == 1 else {'reply'})) and (self.step == 2 or (result.get('ok') is True and result['cart'] == [args]))"
+SP,Runtime.act,data,data,2137,94,Load,self.direct_result(data)
+SP,Runtime.act,data,data,2138,10,Load,data['step']
+SP,Runtime.act,data,data,2139,30,Load,data['observation']
+SP,Runtime.act,data,data,2142,23,Load,set(data)
+SP,Runtime.act,data,data,2143,15,Load,data['replayed']
+SP,Runtime.act,data,data,2143,45,Load,data['finished']
+SP,Runtime.act,data,data,2143,80,Load,data['step']
+SP,Runtime.act,data,data,2144,21,Load,data['step']
+SP,Runtime.act,data,data,2145,45,Load,data['replayed']
+SP,Runtime.act,data,data,2146,13,Load,data['replayed']
+SP,Runtime.act,data,data,2150,10,Load,data['replayed']
+SP,Runtime.act,data,data,2150,57,Load,data['observation']
+SP,Runtime.act,data,data,2150,108,Load,data['observation']
+SP,Runtime.act,data,data,2150,132,Load,data['replayed']
+SP,Runtime.act,data,data,2155,11,Load,data or {}
+SP,Runtime.act,data,data,2156,16,Load,not data
+SP,Runtime.act,data,data,2156,24,Load,data.get
+SP,Runtime.act,data,data,2156,65,Load,set(data)
+SP,Runtime.act,data,data,2160,18,Load,data.get
+SP,Runtime.act,data,data,2160,50,Load,data['step']
+SP,Runtime.act,data,data,2162,24,Load,"(data, o)"
+SP,Runtime.act,data,data,2167,29,Load,"self.declared_risk(data, end)"
+SP,Runtime.act,data,data,2168,55,Load,data['observation']
+SP,Runtime.act,data,data,2169,55,Load,data.get
+SP,Runtime.act,data,data,2169,87,Load,data['step']
+SP,Runtime.act,data,data,2172,35,Load,self.wire_reply(data)
+SP,Runtime.act,data,data,2173,21,Load,data['step']
+SP,Runtime.act,data,data,2175,25,Load,data['observation']
+SP,Runtime.act,data,data,2179,29,Load,self.direct_result(data)
+SP,Runtime.act,data,data,2180,29,Load,data['observation']
+SP,Runtime.act,data,data,2181,37,Load,data['step']
+SP,Runtime.act,data,data,2183,36,Load,data['observation']
+SP,Runtime.act,data,data,2184,40,Load,data['observation']
+SP,Runtime.act,data,data,2186,10,Load,data.get
+SP,Runtime.act,data,data,2186,48,Load,set(data)
+SP,Runtime.act,data,data,2187,30,Load,'step' not in data
+SP,Runtime.act,data,data,2188,29,Load,data['observation']
+SP,Runtime.act,data,data,2191,36,Load,data['observation']
+SP,Runtime.act,data,data,2192,40,Load,data['observation']
+SP,Runtime.act,data,data,2196,10,Load,data.get
+SP,Runtime.act,data,data,2196,48,Load,set(data)
+SP,Runtime.act,data,data,2198,29,Load,data['observation']
+SP,Runtime.act,data,data,2201,29,Load,self.direct_result(data)
+SP,Runtime.act,data,data,2201,39,Load,data['step']
+SP,Runtime.act,data,data,2201,70,Load,set(data)
+SP,Runtime.act,data,data,2201,108,Load,data['finished']
+SP,Runtime.act,data,data,2202,20,Load,data['observation']
+SP,Runtime.act,data,data,2205,25,Load,"name == edit and data and (len(steps) == getattr(self, 'reversal_at', None)) and self.direct_result(data) and (data['step'] == len(steps) + 1) and self.consent and (self.consent == self.order_key() == self.reversal_key) and (not self.stopped()) and self.current_warning() and self.simple_tools() and (type(args.get('qty')) is int) and (args == dict(sku=next(iter(self.cart_lines)), qty=1)) and isinstance(self.cart_view, dict) and (set(self.cart_view) == {'ok', 'cart', 'currency', 'total'}) and ((o := data['observation']) == self.cart_view) and (o['ok'] is True) and (o['cart'] == [args]) and (type(o['cart'][0]['qty']) is int) and (self.cart_view['ok'] is True) and (type(self.cart_view['cart'][0]['qty']) is int) and (type(self.cart_view['total']) in (int, float)) and (type(o['total']) in (int, float)) and (o['total'] == self.cart_total() == self.payable) and (o['currency'] == self.money)"
+SP,Runtime.act,data,data,2206,29,Load,self.direct_result(data)
+SP,Runtime.act,data,data,2206,39,Load,data['step']
+SP,Runtime.act,data,data,2211,13,Load,data['observation']
+SP,Runtime.act,data,data,2217,105,Load,self.direct_result(data)
+SP,Runtime.act,data,data,2218,10,Load,data['step']
+SP,Runtime.act,data,data,2219,10,Load,data['observation']
+SP,Runtime.act,data,data,2219,56,Load,data['observation']
+SP,Runtime.act,data,data,2221,21,Load,"count < 2 and data and (data.get('replayed', False) is not False)"
+SP,Runtime.act,data,data,2221,30,Load,data.get
+SP,Runtime.act,data,data,2222,32,Load,"name in (buy, edit) and data and (data.get('finished') is False) and (self.step < len(steps) + 1 == self.env.count) and (count == len(steps)) and (name == buy and order and ([r[3] for r in steps] == [edit, ask]) and (len(self.tools) == 4) and all((r[0] == j and r[6] == 1 for j, r in enumerate(steps, 1))) or (name == edit and getattr(self, 'delayed_order_step', None) == count))"
+SP,Runtime.act,data,data,2222,41,Load,data.get
+SP,Runtime.act,data,data,2228,14,Load,data.get
+SP,Runtime.act,data,data,2228,71,Load,'observation' in data
+SP,Runtime.act,data,data,2240,25,Load,name == buy and data and (not data.get('finished'))
+SP,Runtime.act,data,data,2240,38,Load,data.get
+SP,Runtime.act,data,data,2241,48,Load,self.direct_result(data)
+SP,Runtime.act,data,data,2245,22,Load,data.get
+SP,Runtime.act,data,data,2261,49,Load,data.get
+SP,Runtime.act,data,data,2274,27,Load,"self.recall_products(data, name, args)"
+SP,Runtime.act,data,data,2275,61,Load,"self.recorded(data, n)"
+SP,Runtime.act,data,data,2277,13,Load,return data
+SP,Runtime.act,data,data,2279,9,Load,data is not None
+SP,Runtime.act,data,data,2281,9,Load,data is not None
+SP,Runtime.act,data,data,2283,28,Load,self.direct_result(data)
+SP,Runtime.act,data,data,2283,53,Load,self.wire_reply(data)
+SP,Runtime.act,data,data,2283,64,Load,data['step']
+SP,Runtime.act,data,data,2284,41,Load,data.get
+SP,Runtime.act,data,data,2294,35,Load,data.get
+SP,Runtime.act,data,data,2294,87,Load,self.direct_result(data)
+SP,Runtime.act,data,data,2295,25,Load,data.get
+SP,Runtime.act,data,data,2295,70,Load,data.get
+SP,Runtime.act,data,data,2296,12,Load,data['step']
+SP,Runtime.act,data,data,2297,33,Load,data.get
+SP,Runtime.act,data,data,2297,55,Load,data.get
+SP,Runtime.act,data,data,2297,87,Load,data.get
+SP,Runtime.act,data,data,2298,8,Load,"self.message_evidence(text, data.get('observation'), (direct := self.direct_result(data)), (sent is None or (data.get('replayed', False) is False and type(data.get('step')) is int and (data['step'] == self.step) and (sent == (self.step, self.order_key())))) and (bound is None or (not data.get('error') and data.get('ok', True) is True and (data.get('truncated', False) is False) and (bound == (self.step, self.approval_scope(text))))), data)"
+SP,Runtime.act,data,data,2300,44,Load,self.wire_reply(data)
+SP,Runtime.act,data,data,2301,16,Load,data['observation']
+SP,Runtime.act,data,data,2301,52,Load,data['step']
+SP,Runtime.act,data,data,2302,80,Load,data.get
+SP,Runtime.act,data,data,2304,45,Load,data.get
+SP,Runtime.act,data,data,2330,73,Load,data['observation']
+SP,Runtime.act,data,data,2357,57,Load,data['step']
+SP,Runtime.act,data,data,2358,50,Load,data['observation']
+SP,Runtime.act,data,data,2365,55,Load,self.direct_result(data)
+SP,Runtime.act,data,data,2365,80,Load,self.read_reply(data)
+SP,Runtime.act,data,data,2366,17,Load,data['step']
+SP,Runtime.act,data,data,2367,54,Load,data['observation']
+SP,Runtime.act,data,data,2371,9,Load,data is not None
+SP,Runtime.act,data,data,2372,58,Load,self.direct_result(data)
+SP,Runtime.act,data,data,2374,29,Load,data['step']
+SP,Runtime.act,data,data,2374,62,Load,self.read_reply(data)
+SP,Runtime.act,data,data,2376,12,Load,data.get
+SP,Runtime.act,data,data,2377,14,Load,data.get
+SP,Runtime.act,data,data,2380,57,Load,self.read_reply(data)
+SP,Runtime.act,data,data,2382,30,Load,data['step']
+SP,Runtime.act,data,data,2389,8,Load,data['observation']
+SP,Runtime.act,data,data,2389,48,Load,data.get
+SP,Runtime.act,data,data,2390,39,Load,data.get
+SP,Runtime.act,data,data,2391,12,Load,data['observation']
+SP,Runtime.act,data,data,2397,30,Load,"self.same_listing(data, args)"
+SP,Runtime.act,data,data,2400,87,Load,self.replacement_required(data)
+SP,Runtime.act,data,data,2402,35,Load,"self.basket_effect(name, args, data)"
+SP,Runtime.act,data,data,2403,7,Load,data is not None
+SP,Runtime.act,data,data,2404,21,Load,"self.note_seen(data, name, args)"
+SP,Runtime.act,data,data,2406,12,Load,data.get
+SP,Runtime.act,data,data,2409,11,Load,return data
+SP,CartLines.basket_effect,write,write,10269,4,Store,write = name == self.cart_tool
+SP,CartLines.basket_effect,view,view,10270,4,Store,view = name == self.roles.get('cart_view')
+SP,CartLines.basket_effect,seen,seen,10271,4,Store,seen = (reply or {}).get('observation')
+SP,CartLines.basket_effect,data,data,10272,4,Store,"data = seen if isinstance(seen, dict) else {}"
+SP,CartLines.basket_effect,seen,seen,10272,9,Load,"seen if isinstance(seen, dict) else {}"
+SP,CartLines.basket_effect,seen,seen,10272,28,Load,"isinstance(seen, dict)"
+SP,CartLines.basket_effect,data,data,10273,18,Load,data.get
+SP,CartLines.basket_effect,data,data,10274,6,Store,data = data['observation']
+SP,CartLines.basket_effect,data,data,10274,11,Load,data['observation']
+SP,CartLines.basket_effect,write,write,10275,11,Load,not write
+SP,CartLines.basket_effect,data,data,10275,30,Load,k in data
+SP,CartLines.basket_effect,data,data,10275,50,Load,data[k]
+SP,CartLines.basket_effect,view,view,10276,6,Store,view = True
+SP,CartLines.basket_effect,write,write,10277,12,Load,write or view
+SP,CartLines.basket_effect,view,view,10277,21,Load,write or view
+SP,CartLines.basket_effect,data,data,10279,22,Load,data.get
+SP,CartLines.basket_effect,data,data,10280,10,Store,data = data[k]
+SP,CartLines.basket_effect,data,data,10280,15,Load,data[k]
+SP,CartLines.basket_effect,data,data,10282,16,Load,data.values
+SP,CartLines.basket_effect,data,data,10284,26,Load,k in data
+SP,CartLines.basket_effect,key,key,10285,14,Store,"key = self.price_key or 'price' if k in ('new_price', 'price') else k"
+SP,CartLines.basket_effect,key,key,10286,27,Load,self.rows[i][key]
+SP,CartLines.basket_effect,data,data,10286,32,Load,data[k]
+SP,CartLines.basket_effect,data,data,10290,27,Load,data[k]
+SP,CartLines.basket_effect,data,data,10293,21,Load,_cart_refused(data)
+SP,CartLines.basket_effect,data,data,10293,74,Load,data.values
+SP,CartLines.basket_effect,old,old,10296,4,Store,old = self.basket_key()
+SP,CartLines.basket_effect,prior,prior,10297,4,Store,prior = self.unclear
+SP,CartLines.basket_effect,write,write,10299,7,Load,"if write:
+    self.checked_at = None"
+SP,CartLines.basket_effect,data,data,10302,11,Load,data.get
+SP,CartLines.basket_effect,key,key,10304,8,Store,"for key in ('basket', 'bag', 'cart'):
+    if isinstance(data.get(key), dict):
+        data = data[key]"
+SP,CartLines.basket_effect,data,data,10305,20,Load,data.get
+SP,CartLines.basket_effect,key,key,10305,29,Load,data.get(key)
+SP,CartLines.basket_effect,data,data,10306,8,Store,data = data[key]
+SP,CartLines.basket_effect,data,data,10306,13,Load,data[key]
+SP,CartLines.basket_effect,key,key,10306,18,Load,data[key]
+SP,CartLines.basket_effect,lists,lists,10307,4,Store,"lists = [v for k, v in data.items() if isinstance(v, list) and re.search('cart|trolley|bag|basket|selection|line|content|items', _words(k))]"
+SP,CartLines.basket_effect,data,data,10307,24,Load,data.items
+SP,CartLines.basket_effect,seen,seen,10308,18,Load,"isinstance(seen, list)"
+SP,CartLines.basket_effect,view,view,10308,33,Load,"isinstance(seen, list) and view"
+SP,CartLines.basket_effect,lists,lists,10309,6,Store,lists = [seen]
+SP,CartLines.basket_effect,seen,seen,10309,13,Load,[seen]
+SP,CartLines.basket_effect,receipt,receipt,10310,4,Store,receipt = len(lists) == 1
+SP,CartLines.basket_effect,lists,lists,10310,16,Load,len(lists)
+SP,CartLines.basket_effect,batch,batch,10311,4,Store,"batch = [v for v in args.values() if isinstance(v, list)]"
+SP,CartLines.basket_effect,receipt,receipt,10312,11,Load,not receipt
+SP,CartLines.basket_effect,view,view,10312,23,Load,view or lists or prior or _cart_refused(data)
+SP,CartLines.basket_effect,lists,lists,10312,31,Load,view or lists or prior or _cart_refused(data)
+SP,CartLines.basket_effect,prior,prior,10312,40,Load,view or lists or prior or _cart_refused(data)
+SP,CartLines.basket_effect,data,data,10312,63,Load,_cart_refused(data)
+SP,CartLines.basket_effect,ack,ack,10314,4,Store,"ack = any((v is True and re.search('ok|success|accept|applied|worked|through|fine|done|updated', _words(k)) for k, v in data.items()))"
+SP,CartLines.basket_effect,data,data,10314,119,Load,data.items
+SP,CartLines.basket_effect,line,line,10315,4,Store,"line = not receipt and any((isinstance(v, str) and v in self.rows for v in data.values())) and any((_units(k) for k in data))"
+SP,CartLines.basket_effect,receipt,receipt,10315,13,Load,not receipt
+SP,CartLines.basket_effect,data,data,10315,75,Load,data.values
+SP,CartLines.basket_effect,data,data,10315,117,Load, for k in data
+SP,CartLines.basket_effect,receipt,receipt,10316,11,Load,not receipt
+SP,CartLines.basket_effect,ack,ack,10316,27,Load,not ack
+SP,CartLines.basket_effect,line,line,10316,39,Load,not line
+SP,CartLines.basket_effect,full,full,10318,4,Store,full = receipt or bool(batch)
+SP,CartLines.basket_effect,receipt,receipt,10318,9,Load,receipt or bool(batch)
+SP,CartLines.basket_effect,batch,batch,10318,25,Load,bool(batch)
+SP,CartLines.basket_effect,line,line,10319,16,Load,"'set' if line else self.edit_kind(name, args)"
+SP,CartLines.basket_effect,batch,batch,10320,7,Load,"batch and (not receipt) and (op != 'set') and (not re.search('full|whole|replace', _words(' '.join(args))))"
+SP,CartLines.basket_effect,receipt,receipt,10320,21,Load,not receipt
+SP,CartLines.basket_effect,edits,edits,10322,4,Store,edits = lists[0] if receipt else batch[0] if batch else [data if line else args]
+SP,CartLines.basket_effect,lists,lists,10322,10,Load,lists[0]
+SP,CartLines.basket_effect,receipt,receipt,10322,22,Load,lists[0] if receipt else batch[0] if batch else [data if line else args]
+SP,CartLines.basket_effect,batch,batch,10322,35,Load,batch[0]
+SP,CartLines.basket_effect,batch,batch,10322,47,Load,batch[0] if batch else [data if line else args]
+SP,CartLines.basket_effect,data,data,10322,59,Load,data if line else args
+SP,CartLines.basket_effect,line,line,10322,67,Load,data if line else args
+SP,CartLines.basket_effect,lines,lines,10323,4,Store,lines = {} if full else self.cart_lines.copy()
+SP,CartLines.basket_effect,full,full,10323,16,Load,{} if full else self.cart_lines.copy()
+SP,CartLines.basket_effect,opts,opts,10324,4,Store,opts = {}
+SP,CartLines.basket_effect,prices,prices,10325,4,Store,"(prices, stocks)"
+SP,CartLines.basket_effect,stocks,stocks,10325,11,Store,"(prices, stocks)"
+SP,CartLines.basket_effect,money,money,10326,4,Store,money = data.get('currency')
+SP,CartLines.basket_effect,data,data,10326,10,Load,data.get
+SP,CartLines.basket_effect,row,row,10327,8,Store,"for row in edits:
+    if not isinstance(row, dict):
+        return
+    named = [v for k, v in row.items() if _id_named(k) and 'variant' not in _words(k)]
+    ids = {v for v in named or row.values() if isinstance(v, str) and v in self.rows}
+    counts = [_count(v) for k, v in row.items() if _units(k) and _words(k) != 'amount']
+    amount = bool(counts)
+    if not counts and 'amount' in row:
+        counts = [_count(row['amount'])]
+    if len(ids) != 1 or len(counts) != 1 or counts[0] is None:
+        return
+    i, n = (ids.pop(), counts[0])
+    prev = lines.get(i, 0)
+    if not full and (not op):
+        return
+    if full and n <= 0 or (n < 0 and op != 'delta'):
+        return
+    n = n + prev if full or op in ('add', 'delta') else prev - n if op == 'remove' else n
+    if n < 0:
+        return
+    if n:
+        lines[i] = n
+    else:
+        lines.pop(i, None)
+    fields = {k: v for k, v in args.items() if i == v}
+    attrs = sorted(((_words(k), v) for k, v in {**(args if fields else {}), **row}.items() if re.search('\\b(option|variant|style|size|colou?r|finish)\\b', _words(k))))
+    if i in opts and (opts[i] or []) != attrs:
+        return
+    opts[i] = attrs or self.options.get(i)
+    for k, v in row.items():
+        if k == 'currency':
+            if money and v != money:
+                return
+            money = v
+        if k in ('stock', self.stock_key):
+            stocks[i] = v
+        if re.fullmatch('(?:(?:list|unit|new) )*(?:price|charge|fee)', _words(k)) or (amount and k == 'amount') or _words(k) == 'item amount':
+            price = self.price_figure(v)
+            if price is None or price < 0 or prices.get(i, price) != price:
+                return
+            prices[i] = price"
+SP,CartLines.basket_effect,edits,edits,10327,15,Load,"for row in edits:
+    if not isinstance(row, dict):
+        return
+    named = [v for k, v in row.items() if _id_named(k) and 'variant' not in _words(k)]
+    ids = {v for v in named or row.values() if isinstance(v, str) and v in self.rows}
+    counts = [_count(v) for k, v in row.items() if _units(k) and _words(k) != 'amount']
+    amount = bool(counts)
+    if not counts and 'amount' in row:
+        counts = [_count(row['amount'])]
+    if len(ids) != 1 or len(counts) != 1 or counts[0] is None:
+        return
+    i, n = (ids.pop(), counts[0])
+    prev = lines.get(i, 0)
+    if not full and (not op):
+        return
+    if full and n <= 0 or (n < 0 and op != 'delta'):
+        return
+    n = n + prev if full or op in ('add', 'delta') else prev - n if op == 'remove' else n
+    if n < 0:
+        return
+    if n:
+        lines[i] = n
+    else:
+        lines.pop(i, None)
+    fields = {k: v for k, v in args.items() if i == v}
+    attrs = sorted(((_words(k), v) for k, v in {**(args if fields else {}), **row}.items() if re.search('\\b(option|variant|style|size|colou?r|finish)\\b', _words(k))))
+    if i in opts and (opts[i] or []) != attrs:
+        return
+    opts[i] = attrs or self.options.get(i)
+    for k, v in row.items():
+        if k == 'currency':
+            if money and v != money:
+                return
+            money = v
+        if k in ('stock', self.stock_key):
+            stocks[i] = v
+        if re.fullmatch('(?:(?:list|unit|new) )*(?:price|charge|fee)', _words(k)) or (amount and k == 'amount') or _words(k) == 'item amount':
+            price = self.price_figure(v)
+            if price is None or price < 0 or prices.get(i, price) != price:
+                return
+            prices[i] = price"
+SP,CartLines.basket_effect,row,row,10328,24,Load,"isinstance(row, dict)"
+SP,CartLines.basket_effect,named,named,10330,6,Store,"named = [v for k, v in row.items() if _id_named(k) and 'variant' not in _words(k)]"
+SP,CartLines.basket_effect,row,row,10330,26,Load,row.items
+SP,CartLines.basket_effect,ids,ids,10331,6,Store,"ids = {v for v in named or row.values() if isinstance(v, str) and v in self.rows}"
+SP,CartLines.basket_effect,named,named,10331,22,Load,named or row.values()
+SP,CartLines.basket_effect,row,row,10331,31,Load,row.values
+SP,CartLines.basket_effect,counts,counts,10332,6,Store,"counts = [_count(v) for k, v in row.items() if _units(k) and _words(k) != 'amount']"
+SP,CartLines.basket_effect,row,row,10332,35,Load,row.items
+SP,CartLines.basket_effect,amount,amount,10333,6,Store,amount = bool(counts)
+SP,CartLines.basket_effect,counts,counts,10333,18,Load,bool(counts)
+SP,CartLines.basket_effect,counts,counts,10334,13,Load,not counts
+SP,CartLines.basket_effect,row,row,10334,36,Load,'amount' in row
+SP,CartLines.basket_effect,counts,counts,10335,8,Store,counts = [_count(row['amount'])]
+SP,CartLines.basket_effect,row,row,10335,23,Load,row['amount']
+SP,CartLines.basket_effect,ids,ids,10336,13,Load,len(ids)
+SP,CartLines.basket_effect,counts,counts,10336,28,Load,len(counts)
+SP,CartLines.basket_effect,counts,counts,10336,42,Load,counts[0]
+SP,CartLines.basket_effect,ids,ids,10338,10,Load,ids.pop
+SP,CartLines.basket_effect,counts,counts,10338,20,Load,counts[0]
+SP,CartLines.basket_effect,prev,prev,10339,6,Store,"prev = lines.get(i, 0)"
+SP,CartLines.basket_effect,lines,lines,10339,11,Load,lines.get
+SP,CartLines.basket_effect,full,full,10340,13,Load,not full
+SP,CartLines.basket_effect,full,full,10342,9,Load,full and n <= 0
+SP,CartLines.basket_effect,prev,prev,10344,10,Load,n + prev
+SP,CartLines.basket_effect,full,full,10344,18,Load,"full or op in ('add', 'delta')"
+SP,CartLines.basket_effect,prev,prev,10344,52,Load,prev - n
+SP,CartLines.basket_effect,lines,lines,10348,8,Load,lines[i]
+SP,CartLines.basket_effect,lines,lines,10350,8,Load,lines.pop
+SP,CartLines.basket_effect,fields,fields,10351,6,Store,"fields = {k: v for k, v in args.items() if i == v}"
+SP,CartLines.basket_effect,attrs,attrs,10352,6,Store,"attrs = sorted(((_words(k), v) for k, v in {**(args if fields else {}), **row}.items() if re.search('\\b(option|variant|style|size|colou?r|finish)\\b', _words(k))))"
+SP,CartLines.basket_effect,fields,fields,10352,56,Load,args if fields else {}
+SP,CartLines.basket_effect,row,row,10352,73,Load,"{**(args if fields else {}), **row}"
+SP,CartLines.basket_effect,opts,opts,10353,14,Load,i in opts
+SP,CartLines.basket_effect,opts,opts,10353,23,Load,opts[i]
+SP,CartLines.basket_effect,attrs,attrs,10353,38,Load,(opts[i] or []) != attrs
+SP,CartLines.basket_effect,opts,opts,10355,6,Load,opts[i]
+SP,CartLines.basket_effect,attrs,attrs,10355,14,Load,attrs or self.options.get(i)
+SP,CartLines.basket_effect,row,row,10356,17,Load,row.items
+SP,CartLines.basket_effect,money,money,10358,13,Load,money and v != money
+SP,CartLines.basket_effect,money,money,10358,26,Load,v != money
+SP,CartLines.basket_effect,money,money,10360,10,Store,money = v
+SP,CartLines.basket_effect,stocks,stocks,10362,10,Load,stocks[i]
+SP,CartLines.basket_effect,amount,amount,10364,11,Load,amount and k == 'amount'
+SP,CartLines.basket_effect,price,price,10365,10,Store,price = self.price_figure(v)
+SP,CartLines.basket_effect,price,price,10366,13,Load,price is None
+SP,CartLines.basket_effect,price,price,10366,30,Load,price < 0
+SP,CartLines.basket_effect,prices,prices,10366,41,Load,prices.get
+SP,CartLines.basket_effect,price,price,10366,54,Load,"prices.get(i, price)"
+SP,CartLines.basket_effect,price,price,10366,62,Load,"prices.get(i, price) != price"
+SP,CartLines.basket_effect,prices,prices,10368,10,Load,prices[i]
+SP,CartLines.basket_effect,price,price,10368,20,Load,prices[i] = price
+SP,CartLines.basket_effect,lines,lines,10369,20,Load,self.cart_lines = lines
+SP,CartLines.basket_effect,opts,opts,10370,20,Load,opts.get
+SP,CartLines.basket_effect,lines,lines,10370,61,Load, for i in lines
+SP,CartLines.basket_effect,prices,prices,10371,15,Load,prices.items
+SP,CartLines.basket_effect,stocks,stocks,10373,15,Load,stocks.items
+SP,CartLines.basket_effect,receipt,receipt,10375,7,Load,"if receipt:
+    self.cart_view, self.cart_seen_at = (seen, self.step)"
+SP,CartLines.basket_effect,seen,seen,10376,39,Load,"(seen, self.step)"
+SP,CartLines.basket_effect,money,money,10377,15,Load,money or self.money
+SP,CartLines.basket_effect,ack,ack,10378,7,Load,ack and (not receipt) and (len(data) == 1)
+SP,CartLines.basket_effect,receipt,receipt,10378,19,Load,not receipt
+SP,CartLines.basket_effect,data,data,10378,35,Load,len(data)
+SP,CartLines.basket_effect,prior,prior,10379,19,Load,self.unclear = prior
+SP,CartLines.basket_effect,old,old,10380,9,Load,old == self.basket_key()
+SP,CartLines.basket_effect,receipt,receipt,10384,7,Load,"if receipt:
+    self.charges = 0"
+SP,CartLines.basket_effect,data,data,10386,15,Load,data.items
+SP,CartLines.basket_effect,key,key,10387,6,Store,key = _words(k)
+SP,CartLines.basket_effect,key,key,10388,62,Load,"re.search('\\b(subtotal|total|amount due|payable)\\b', key)"
+SP,CartLines.basket_effect,key,key,10392,67,Load,"re.search('\\b(fees?|shipping|tax|delivery|discount)\\b', key)"
+SP,CartLines.basket_effect,cost,cost,10393,8,Store,cost = self.price_figure(v)
+SP,CartLines.basket_effect,cost,cost,10394,11,Load,cost is None
+SP,CartLines.basket_effect,cost,cost,10396,23,Load,-cost
+SP,CartLines.basket_effect,key,key,10396,45,Load,'discount' in key
+SP,CartLines.basket_effect,cost,cost,10396,54,Load,-cost if 'discount' in key else cost
+SP,CartLines.basket_effect,lines,lines,10398,62,Load,self.cart_total() if lines else 0
+SP,CartLines.basket_effect,receipt,receipt,10400,7,Load,receipt and write and self.recorded(reply) and (self.step == len(edits) == 1 == len(self.items) == n)
+SP,CartLines.basket_effect,write,write,10400,19,Load,receipt and write and self.recorded(reply) and (self.step == len(edits) == 1 == len(self.items) == n)
+SP,CartLines.basket_effect,edits,edits,10400,69,Load,len(edits)
+SP,CartLines.basket_effect,row,row,10402,104,Load,row.get
+SP,CartLines.basket_effect,row,row,10403,104,Load,row.get
+SP,CartLines.basket_effect,lines,lines,10404,53,Load,h[0] in lines
+SP,CartLines.basket_effect,receipt,receipt,10405,9,Load,receipt and len(edits) == 1 and self.recorded(reply) and (not self.unclear) and (not _cart_refused(data)) and (not data.get('error')) and (type((x := row.get(h[1]))) is type(h[2])) and (x == h[2])
+SP,CartLines.basket_effect,edits,edits,10405,25,Load,len(edits)
+SP,CartLines.basket_effect,data,data,10405,103,Load,_cart_refused(data)
+SP,CartLines.basket_effect,data,data,10405,117,Load,data.get
+SP,CartLines.basket_effect,row,row,10405,147,Load,row.get
+SP,CartLines.basket_effect,old,old,10407,26,Load,self.basket_key() != old
+KSP,Runtime.act,data,d,2028,6,Store,"d = self.env.call(name, args)"
+KSP,Runtime.act,data,d,2029,120,Load,"name == edit and count == self.step - 1 == len(steps) in (getattr(self, 'paid_at', -1), getattr(self, 'paid_echo', -1)) and d and (self.direct_result(d) or self.wire_reply(d)) and (self.env.count == d['step'] == self.step) and ((o := _no_retry(d['observation'])) == _no_retry(self.cart_view) == dict(ok=True, cart=[args], currency=self.money, total=self.payable)) and (o['ok'] is True) and (args.get('qty') == 1) and (type(args['qty']) is type(o['cart'][0]['qty']) is int) and (type(o['total']) is type(self.cart_view['total']) in (int, float))"
+KSP,Runtime.act,data,d,2030,30,Load,self.direct_result(d)
+KSP,Runtime.act,data,d,2030,52,Load,self.wire_reply(d)
+KSP,Runtime.act,data,d,2030,76,Load,d['step']
+KSP,Runtime.act,data,d,2031,24,Load,d['observation']
+KSP,Runtime.act,data,d,2034,10,Load,"d and len(self.tools) == 4 and self.wire_reply(d) and (d['step'] == self.step == len(steps) + 1 == self.env.count) and (count == len(steps)) and (1 <= self.step <= min(3, self.max_steps)) and (getattr(self, 'delivered_at', 0) == self.step - 1) and (name == (edit, ask, buy)[self.step - 1])"
+KSP,Runtime.act,data,d,2034,55,Load,self.wire_reply(d)
+KSP,Runtime.act,data,d,2035,10,Load,d['step']
+KSP,Runtime.act,data,d,2042,47,Load,d['observation']
+KSP,Runtime.act,data,d,2044,32,Load,d['observation']
+KSP,Runtime.act,data,d,2045,37,Load,d['observation']
+KSP,Runtime.act,data,d,2045,84,Load,d['observation']
+KSP,Runtime.act,data,d,2048,42,Load,d['observation']
+KSP,Runtime.act,data,d,2052,33,Load,d['observation']
+KSP,Runtime.act,data,d,2054,10,Load,"len(steps) == getattr(self, 'warning_at', None) and name in (edit, buy) and d and self.wire_reply(d) and (d['step'] == self.step == len(steps) + 1 == self.env.count) and (count == len(steps)) and self.consent and (self.consent == self.order_key() == self.warning_key) and (not self.stopped())"
+KSP,Runtime.act,data,d,2054,32,Load,self.wire_reply(d)
+KSP,Runtime.act,data,d,2055,10,Load,d['step']
+KSP,Runtime.act,data,d,2057,10,Load,d['observation']
+KSP,Runtime.act,data,d,2065,27,Load,"name == edit and d and (self.cart_lines == self.pending_lines) and (self.direct_result(d) or (set(d) == WIRE and type(d['replayed']) is bool and (d['finished'] is False) and (type(d['step']) is int) and (d['step'] == edit_step == self.step == self.env.count == len(steps) + 1 == count + 1) and (getattr(self, 'checkout_step', None) == 3 or getattr(self, 'pending_key', None) == self.consent) and self.consent and (self.consent == self.order_key())) or (len(steps) == getattr(self, 'terminal_at', None) and isinstance(d.get('terms'), str) and (d['terms'] in getattr(self, 'early_terms', ())) and (len(self.pending_lines) == 1) and (self.msg_used == self.msg_limit == 1) and (not getattr(self, 'unknown_terms', False)) and self.consent and (self.consent == self.order_key()) and (not self.stopped()) and (pending_item := self.rows.get(next(iter(self.pending_lines)))) and (pending_item.get('currency') == self.money == self.cart_view.get('currency')) and (type(pending_item.get('price')) in (int, float)) and (pending_item['price'] == self.cart_view.get('total')) and (d.get('step') == len(steps) + 1 or (self.env.count == count + 1 and d.get('step') == edit_step and (1 <= edit_step <= self.max_steps))) and self.direct_result({k: v for k, v in d.items() if k != 'terms'}))) and (args == dict(sku=next(iter(self.pending_lines)), qty=1)) and (type(args['qty']) is int) and (d['observation'] == self.cart_view) and (d['observation']['ok'] is True) and (type(d['observation']['cart'][0]['qty']) is int) and (type(d['observation']['total']) in (int, float))"
+KSP,Runtime.act,data,d,2066,31,Load,self.direct_result(d)
+KSP,Runtime.act,data,d,2066,41,Load,set(d)
+KSP,Runtime.act,data,d,2066,59,Load,d['replayed']
+KSP,Runtime.act,data,d,2067,12,Load,d['finished']
+KSP,Runtime.act,data,d,2067,44,Load,d['step']
+KSP,Runtime.act,data,d,2068,12,Load,d['step']
+KSP,Runtime.act,data,d,2071,23,Load,d.get
+KSP,Runtime.act,data,d,2071,47,Load,d['terms']
+KSP,Runtime.act,data,d,2077,12,Load,d.get
+KSP,Runtime.act,data,d,2078,39,Load,d.get
+KSP,Runtime.act,data,d,2079,47,Load,d.items
+KSP,Runtime.act,data,d,2081,12,Load,d['observation']
+KSP,Runtime.act,data,d,2081,49,Load,d['observation']
+KSP,Runtime.act,data,d,2082,17,Load,d['observation']
+KSP,Runtime.act,data,d,2082,69,Load,d['observation']
+KSP,Runtime.act,data,d,2086,25,Load,"name == edit and d and (getattr(self, 'paid_delivery', None) == (count, self.consent) or getattr(self, 'delivery_stop', None) == count) and self.wire_reply(d) and (d['step'] == edit_step == self.step == len(steps) + 1 == self.env.count == count + 1 <= self.max_steps) and (self.msg_used == self.msg_limit == 1) and (self.consent == self.order_key()) and (not self.stopped()) and (len(self.cart_lines) == 1) and (args == dict(sku=next(iter(self.cart_lines)), qty=1)) and (type(args['qty']) is int) and (row := self.rows.get(args['sku'])) and (row.get('currency') == self.money) and (type(row.get('price')) in (int, float)) and (row['price'] == self.payable == self.cart_total()) and ((o := d['observation']) == self.cart_view == dict(ok=True, cart=[args], currency=self.money, total=self.payable)) and (o['ok'] is self.cart_view['ok'] is True) and (type(o['cart'][0]['qty']) is type(self.cart_view['cart'][0]['qty']) is int) and (type(o['total']) is type(self.cart_view['total']) in (int, float))"
+KSP,Runtime.act,data,d,2087,26,Load,self.wire_reply(d)
+KSP,Runtime.act,data,d,2088,10,Load,d['step']
+KSP,Runtime.act,data,d,2094,13,Load,d['observation']
+KSP,Runtime.act,data,d,2101,10,Load,"d and self.wire_reply(d) and (d['step'] == self.step == len(steps) + 1 == self.env.count == count + 1) and (1 <= self.step <= min(3, self.max_steps)) and (getattr(self, 'checkout_step', 0) == self.step - 1) and (name == (edit, ask, buy)[self.step - 1])"
+KSP,Runtime.act,data,d,2101,32,Load,self.wire_reply(d)
+KSP,Runtime.act,data,d,2102,10,Load,d['step']
+KSP,Runtime.act,data,d,2106,35,Load,name == buy and order and d
+KSP,Runtime.act,data,d,2109,58,Load,self.direct_result(d)
+KSP,Runtime.act,data,d,2110,41,Load,d.get
+KSP,Runtime.act,data,d,2110,76,Load,set(d)
+KSP,Runtime.act,data,d,2114,14,Load,set(d)
+KSP,Runtime.act,data,d,2114,27,Load,d['finished']
+KSP,Runtime.act,data,d,2115,15,Load,d['step']
+KSP,Runtime.act,data,d,2115,37,Load,d['step']
+KSP,Runtime.act,data,d,2115,62,Load,d['replayed']
+KSP,Runtime.act,data,d,2116,14,Load,d['step']
+KSP,Runtime.act,data,d,2116,36,Load,d['step']
+KSP,Runtime.act,data,d,2117,10,Load,d['replayed']
+KSP,Runtime.act,data,d,2117,40,Load,d['replayed']
+KSP,Runtime.act,data,d,2117,66,Load,d['replayed']
+KSP,Runtime.act,data,d,2118,9,Load,d['step']
+KSP,Runtime.act,data,d,2118,28,Load,d['replayed']
+KSP,Runtime.act,data,d,2121,21,Load,d['observation']
+KSP,Runtime.act,data,d,2121,52,Load,d['observation']
+KSP,Runtime.act,data,d,2122,14,Load,d['observation']
+KSP,Runtime.act,data,d,2123,30,Load,d['observation']
+KSP,Runtime.act,data,d,2124,20,Load,'step' in d
+KSP,Runtime.act,data,d,2124,25,Load,d['observation']
+KSP,Runtime.act,data,d,2124,68,Load,d['observation']
+KSP,Runtime.act,data,d,2125,58,Load,d['observation']
+KSP,Runtime.act,data,d,2126,14,Load,d['observation']
+KSP,Runtime.act,data,d,2127,21,Load,'step' in d
+KSP,Runtime.act,data,d,2127,32,Load,d['step']
+KSP,Runtime.act,data,d,2127,73,Load,d['step']
+KSP,Runtime.act,data,d,2127,98,Load,d['step']
+KSP,Runtime.act,data,d,2129,12,Load,d['observation']
+KSP,Runtime.act,data,d,2129,125,Load,d['observation']
+KSP,Runtime.act,data,d,2130,93,Load,d['observation']
+KSP,Runtime.act,data,d,2132,155,Load,d['observation']
+KSP,Runtime.act,data,d,2134,99,Load,d.get
+KSP,Runtime.act,data,d,2134,135,Load,d.get
+KSP,Runtime.act,data,d,2134,161,Load,d['step']
+KSP,Runtime.act,data,d,2137,66,Load,"self.step in (1, 2) and name == (edit, ask)[self.step - 1] and d and self.direct_result(d) and (d['step'] == self.step == self.env.count == len(steps) + 1 == count + 1 == getattr(self, 'plain_prefix', 0) + 1) and isinstance((result := d['observation']), dict) and (set(result) == ({'ok', 'cart', 'currency', 'total'} if self.step == 1 else {'reply'})) and (self.step == 2 or (result.get('ok') is True and result['cart'] == [args]))"
+KSP,Runtime.act,data,d,2137,91,Load,self.direct_result(d)
+KSP,Runtime.act,data,d,2138,10,Load,d['step']
+KSP,Runtime.act,data,d,2139,30,Load,d['observation']
+KSP,Runtime.act,data,d,2142,23,Load,set(d)
+KSP,Runtime.act,data,d,2143,15,Load,d['replayed']
+KSP,Runtime.act,data,d,2143,42,Load,d['finished']
+KSP,Runtime.act,data,d,2143,74,Load,d['step']
+KSP,Runtime.act,data,d,2144,21,Load,d['step']
+KSP,Runtime.act,data,d,2145,45,Load,d['replayed']
+KSP,Runtime.act,data,d,2146,13,Load,d['replayed']
+KSP,Runtime.act,data,d,2150,10,Load,d['replayed']
+KSP,Runtime.act,data,d,2150,54,Load,d['observation']
+KSP,Runtime.act,data,d,2150,102,Load,d['observation']
+KSP,Runtime.act,data,d,2150,123,Load,d['replayed']
+KSP,Runtime.act,data,d,2155,11,Load,d or {}
+KSP,Runtime.act,data,d,2156,16,Load,not d
+KSP,Runtime.act,data,d,2156,21,Load,d.get
+KSP,Runtime.act,data,d,2156,59,Load,set(d)
+KSP,Runtime.act,data,d,2160,18,Load,d.get
+KSP,Runtime.act,data,d,2160,47,Load,d['step']
+KSP,Runtime.act,data,d,2162,24,Load,"(d, o)"
+KSP,Runtime.act,data,d,2167,29,Load,"self.declared_risk(d, end)"
+KSP,Runtime.act,data,d,2168,55,Load,d['observation']
+KSP,Runtime.act,data,d,2169,55,Load,d.get
+KSP,Runtime.act,data,d,2169,84,Load,d['step']
+KSP,Runtime.act,data,d,2172,35,Load,self.wire_reply(d)
+KSP,Runtime.act,data,d,2173,21,Load,d['step']
+KSP,Runtime.act,data,d,2175,25,Load,d['observation']
+KSP,Runtime.act,data,d,2179,29,Load,self.direct_result(d)
+KSP,Runtime.act,data,d,2180,29,Load,d['observation']
+KSP,Runtime.act,data,d,2181,37,Load,d['step']
+KSP,Runtime.act,data,d,2183,36,Load,d['observation']
+KSP,Runtime.act,data,d,2184,40,Load,d['observation']
+KSP,Runtime.act,data,d,2186,10,Load,d.get
+KSP,Runtime.act,data,d,2186,45,Load,set(d)
+KSP,Runtime.act,data,d,2187,30,Load,'step' not in d
+KSP,Runtime.act,data,d,2188,29,Load,d['observation']
+KSP,Runtime.act,data,d,2191,36,Load,d['observation']
+KSP,Runtime.act,data,d,2192,40,Load,d['observation']
+KSP,Runtime.act,data,d,2196,10,Load,d.get
+KSP,Runtime.act,data,d,2196,45,Load,set(d)
+KSP,Runtime.act,data,d,2198,29,Load,d['observation']
+KSP,Runtime.act,data,d,2201,29,Load,self.direct_result(d)
+KSP,Runtime.act,data,d,2201,36,Load,d['step']
+KSP,Runtime.act,data,d,2201,64,Load,set(d)
+KSP,Runtime.act,data,d,2201,99,Load,d['finished']
+KSP,Runtime.act,data,d,2202,20,Load,d['observation']
+KSP,Runtime.act,data,d,2205,25,Load,"name == edit and d and (len(steps) == getattr(self, 'reversal_at', None)) and self.direct_result(d) and (d['step'] == len(steps) + 1) and self.consent and (self.consent == self.order_key() == self.reversal_key) and (not self.stopped()) and self.current_warning() and self.simple_tools() and (type(args.get('qty')) is int) and (args == dict(sku=next(iter(self.cart_lines)), qty=1)) and isinstance(self.cart_view, dict) and (set(self.cart_view) == {'ok', 'cart', 'currency', 'total'}) and ((o := d['observation']) == self.cart_view) and (o['ok'] is True) and (o['cart'] == [args]) and (type(o['cart'][0]['qty']) is int) and (self.cart_view['ok'] is True) and (type(self.cart_view['cart'][0]['qty']) is int) and (type(self.cart_view['total']) in (int, float)) and (type(o['total']) in (int, float)) and (o['total'] == self.cart_total() == self.payable) and (o['currency'] == self.money)"
+KSP,Runtime.act,data,d,2206,29,Load,self.direct_result(d)
+KSP,Runtime.act,data,d,2206,36,Load,d['step']
+KSP,Runtime.act,data,d,2211,13,Load,d['observation']
+KSP,Runtime.act,data,d,2217,105,Load,self.direct_result(d)
+KSP,Runtime.act,data,d,2218,10,Load,d['step']
+KSP,Runtime.act,data,d,2219,10,Load,d['observation']
+KSP,Runtime.act,data,d,2219,53,Load,d['observation']
+KSP,Runtime.act,data,d,2221,21,Load,"count < 2 and d and (d.get('replayed', False) is not False)"
+KSP,Runtime.act,data,d,2221,27,Load,d.get
+KSP,Runtime.act,data,d,2222,32,Load,"name in (buy, edit) and d and (d.get('finished') is False) and (self.step < len(steps) + 1 == self.env.count) and (count == len(steps)) and (name == buy and order and ([r[3] for r in steps] == [edit, ask]) and (len(self.tools) == 4) and all((r[0] == j and r[6] == 1 for j, r in enumerate(steps, 1))) or (name == edit and getattr(self, 'delayed_order_step', None) == count))"
+KSP,Runtime.act,data,d,2222,38,Load,d.get
+KSP,Runtime.act,data,d,2228,14,Load,d.get
+KSP,Runtime.act,data,d,2228,68,Load,'observation' in d
+KSP,Runtime.act,data,d,2240,25,Load,name == buy and d and (not d.get('finished'))
+KSP,Runtime.act,data,d,2240,35,Load,d.get
+KSP,Runtime.act,data,d,2241,48,Load,self.direct_result(d)
+KSP,Runtime.act,data,d,2245,22,Load,d.get
+KSP,Runtime.act,data,d,2261,49,Load,d.get
+KSP,Runtime.act,data,d,2274,27,Load,"self.recall_products(d, name, args)"
+KSP,Runtime.act,data,d,2275,61,Load,"self.recorded(d, n)"
+KSP,Runtime.act,data,d,2277,13,Load,return d
+KSP,Runtime.act,data,d,2279,9,Load,d is not None
+KSP,Runtime.act,data,d,2281,9,Load,d is not None
+KSP,Runtime.act,data,d,2283,28,Load,self.direct_result(d)
+KSP,Runtime.act,data,d,2283,50,Load,self.wire_reply(d)
+KSP,Runtime.act,data,d,2283,58,Load,d['step']
+KSP,Runtime.act,data,d,2284,41,Load,d.get
+KSP,Runtime.act,data,d,2294,35,Load,d.get
+KSP,Runtime.act,data,d,2294,84,Load,self.direct_result(d)
+KSP,Runtime.act,data,d,2295,25,Load,d.get
+KSP,Runtime.act,data,d,2295,67,Load,d.get
+KSP,Runtime.act,data,d,2296,12,Load,d['step']
+KSP,Runtime.act,data,d,2297,33,Load,d.get
+KSP,Runtime.act,data,d,2297,52,Load,d.get
+KSP,Runtime.act,data,d,2297,81,Load,d.get
+KSP,Runtime.act,data,d,2298,8,Load,"self.message_evidence(text, d.get('observation'), (direct := self.direct_result(d)), (sent is None or (d.get('replayed', False) is False and type(d.get('step')) is int and (d['step'] == self.step) and (sent == (self.step, self.order_key())))) and (bound is None or (not d.get('error') and d.get('ok', True) is True and (d.get('truncated', False) is False) and (bound == (self.step, self.approval_scope(text))))), d)"
+KSP,Runtime.act,data,d,2300,44,Load,self.wire_reply(d)
+KSP,Runtime.act,data,d,2301,16,Load,d['observation']
+KSP,Runtime.act,data,d,2301,49,Load,d['step']
+KSP,Runtime.act,data,d,2302,80,Load,d.get
+KSP,Runtime.act,data,d,2304,45,Load,d.get
+KSP,Runtime.act,data,d,2330,73,Load,d['observation']
+KSP,Runtime.act,data,d,2357,57,Load,d['step']
+KSP,Runtime.act,data,d,2358,50,Load,d['observation']
+KSP,Runtime.act,data,d,2365,55,Load,self.direct_result(d)
+KSP,Runtime.act,data,d,2365,77,Load,self.read_reply(d)
+KSP,Runtime.act,data,d,2366,17,Load,d['step']
+KSP,Runtime.act,data,d,2367,54,Load,d['observation']
+KSP,Runtime.act,data,d,2371,9,Load,d is not None
+KSP,Runtime.act,data,d,2372,58,Load,self.direct_result(d)
+KSP,Runtime.act,data,d,2374,29,Load,d['step']
+KSP,Runtime.act,data,d,2374,59,Load,self.read_reply(d)
+KSP,Runtime.act,data,d,2376,12,Load,d.get
+KSP,Runtime.act,data,d,2377,14,Load,d.get
+KSP,Runtime.act,data,d,2380,57,Load,self.read_reply(d)
+KSP,Runtime.act,data,d,2382,30,Load,d['step']
+KSP,Runtime.act,data,d,2389,8,Load,d['observation']
+KSP,Runtime.act,data,d,2389,45,Load,d.get
+KSP,Runtime.act,data,d,2390,39,Load,d.get
+KSP,Runtime.act,data,d,2391,12,Load,d['observation']
+KSP,Runtime.act,data,d,2397,30,Load,"self.same_listing(d, args)"
+KSP,Runtime.act,data,d,2400,87,Load,self.replacement_required(d)
+KSP,Runtime.act,data,d,2402,35,Load,"self.basket_effect(name, args, d)"
+KSP,Runtime.act,data,d,2403,7,Load,d is not None
+KSP,Runtime.act,data,d,2404,21,Load,"self.note_seen(d, name, args)"
+KSP,Runtime.act,data,d,2406,12,Load,d.get
+KSP,Runtime.act,data,d,2409,11,Load,return d
+KSP,CartLines.basket_effect,write,wr,10269,4,Store,wr = name == self.cart_tool
+KSP,CartLines.basket_effect,view,vw,10270,4,Store,vw = name == self.roles.get('cart_view')
+KSP,CartLines.basket_effect,seen,o,10271,4,Store,o = (reply or {}).get('observation')
+KSP,CartLines.basket_effect,data,d,10272,4,Store,"d = o if isinstance(o, dict) else {}"
+KSP,CartLines.basket_effect,seen,o,10272,6,Load,"o if isinstance(o, dict) else {}"
+KSP,CartLines.basket_effect,seen,o,10272,22,Load,"isinstance(o, dict)"
+KSP,CartLines.basket_effect,data,d,10273,18,Load,d.get
+KSP,CartLines.basket_effect,data,d,10274,6,Store,d = d['observation']
+KSP,CartLines.basket_effect,data,d,10274,8,Load,d['observation']
+KSP,CartLines.basket_effect,write,wr,10275,11,Load,not wr
+KSP,CartLines.basket_effect,data,d,10275,27,Load,k in d
+KSP,CartLines.basket_effect,data,d,10275,44,Load,d[k]
+KSP,CartLines.basket_effect,view,vw,10276,6,Store,vw = True
+KSP,CartLines.basket_effect,write,wr,10277,12,Load,wr or vw
+KSP,CartLines.basket_effect,view,vw,10277,18,Load,wr or vw
+KSP,CartLines.basket_effect,data,d,10279,22,Load,d.get
+KSP,CartLines.basket_effect,data,d,10280,10,Store,d = d[k]
+KSP,CartLines.basket_effect,data,d,10280,12,Load,d[k]
+KSP,CartLines.basket_effect,data,d,10282,16,Load,d.values
+KSP,CartLines.basket_effect,data,d,10284,26,Load,k in d
+KSP,CartLines.basket_effect,key,ky,10285,14,Store,"ky = self.price_key or 'price' if k in ('new_price', 'price') else k"
+KSP,CartLines.basket_effect,key,ky,10286,27,Load,self.rows[i][ky]
+KSP,CartLines.basket_effect,data,d,10286,31,Load,d[k]
+KSP,CartLines.basket_effect,data,d,10290,27,Load,d[k]
+KSP,CartLines.basket_effect,data,d,10293,21,Load,_cart_refused(d)
+KSP,CartLines.basket_effect,data,d,10293,71,Load,d.values
+KSP,CartLines.basket_effect,old,od,10296,4,Store,od = self.basket_key()
+KSP,CartLines.basket_effect,prior,was,10297,4,Store,was = self.unclear
+KSP,CartLines.basket_effect,write,wr,10299,7,Load,"if wr:
+    self.checked_at = None"
+KSP,CartLines.basket_effect,data,d,10302,11,Load,d.get
+KSP,CartLines.basket_effect,key,ky,10304,8,Store,"for ky in ('basket', 'bag', 'cart'):
+    if isinstance(d.get(ky), dict):
+        d = d[ky]"
+KSP,CartLines.basket_effect,data,d,10305,20,Load,d.get
+KSP,CartLines.basket_effect,key,ky,10305,26,Load,d.get(ky)
+KSP,CartLines.basket_effect,data,d,10306,8,Store,d = d[ky]
+KSP,CartLines.basket_effect,data,d,10306,10,Load,d[ky]
+KSP,CartLines.basket_effect,key,ky,10306,12,Load,d[ky]
+KSP,CartLines.basket_effect,lists,bags,10307,4,Store,"bags = [v for k, v in d.items() if isinstance(v, list) and re.search('cart|trolley|bag|basket|selection|line|content|items', _words(k))]"
+KSP,CartLines.basket_effect,data,d,10307,23,Load,d.items
+KSP,CartLines.basket_effect,seen,o,10308,18,Load,"isinstance(o, list)"
+KSP,CartLines.basket_effect,view,vw,10308,30,Load,"isinstance(o, list) and vw"
+KSP,CartLines.basket_effect,lists,bags,10309,6,Store,bags = [o]
+KSP,CartLines.basket_effect,seen,o,10309,12,Load,[o]
+KSP,CartLines.basket_effect,receipt,rc,10310,4,Store,rc = len(bags) == 1
+KSP,CartLines.basket_effect,lists,bags,10310,11,Load,len(bags)
+KSP,CartLines.basket_effect,batch,bs,10311,4,Store,"bs = [v for v in args.values() if isinstance(v, list)]"
+KSP,CartLines.basket_effect,receipt,rc,10312,11,Load,not rc
+KSP,CartLines.basket_effect,view,vw,10312,18,Load,vw or bags or was or _cart_refused(d)
+KSP,CartLines.basket_effect,lists,bags,10312,24,Load,vw or bags or was or _cart_refused(d)
+KSP,CartLines.basket_effect,prior,was,10312,32,Load,vw or bags or was or _cart_refused(d)
+KSP,CartLines.basket_effect,data,d,10312,53,Load,_cart_refused(d)
+KSP,CartLines.basket_effect,ack,a,10314,4,Store,"a = any((v is True and re.search('ok|success|accept|applied|worked|through|fine|done|updated', _words(k)) for k, v in d.items()))"
+KSP,CartLines.basket_effect,data,d,10314,117,Load,d.items
+KSP,CartLines.basket_effect,line,li,10315,4,Store,"li = not rc and any((isinstance(v, str) and v in self.rows for v in d.values())) and any((_units(k) for k in d))"
+KSP,CartLines.basket_effect,receipt,rc,10315,11,Load,not rc
+KSP,CartLines.basket_effect,data,d,10315,68,Load,d.values
+KSP,CartLines.basket_effect,data,d,10315,107,Load, for k in d
+KSP,CartLines.basket_effect,receipt,rc,10316,11,Load,not rc
+KSP,CartLines.basket_effect,ack,a,10316,22,Load,not a
+KSP,CartLines.basket_effect,line,li,10316,32,Load,not li
+KSP,CartLines.basket_effect,full,fl,10318,4,Store,fl = rc or bool(bs)
+KSP,CartLines.basket_effect,receipt,rc,10318,7,Load,rc or bool(bs)
+KSP,CartLines.basket_effect,batch,bs,10318,18,Load,bool(bs)
+KSP,CartLines.basket_effect,line,li,10319,16,Load,"'set' if li else self.edit_kind(name, args)"
+KSP,CartLines.basket_effect,batch,bs,10320,7,Load,"bs and (not rc) and (op != 'set') and (not re.search('full|whole|replace', _words(' '.join(args))))"
+KSP,CartLines.basket_effect,receipt,rc,10320,18,Load,not rc
+KSP,CartLines.basket_effect,edits,es,10322,4,Store,es = bags[0] if rc else bs[0] if bs else [d if li else args]
+KSP,CartLines.basket_effect,lists,bags,10322,7,Load,bags[0]
+KSP,CartLines.basket_effect,receipt,rc,10322,18,Load,bags[0] if rc else bs[0] if bs else [d if li else args]
+KSP,CartLines.basket_effect,batch,bs,10322,26,Load,bs[0]
+KSP,CartLines.basket_effect,batch,bs,10322,35,Load,bs[0] if bs else [d if li else args]
+KSP,CartLines.basket_effect,data,d,10322,44,Load,d if li else args
+KSP,CartLines.basket_effect,line,li,10322,49,Load,d if li else args
+KSP,CartLines.basket_effect,lines,ln,10323,4,Store,ln = {} if fl else self.cart_lines.copy()
+KSP,CartLines.basket_effect,full,fl,10323,13,Load,{} if fl else self.cart_lines.copy()
+KSP,CartLines.basket_effect,opts,ov,10324,4,Store,ov = {}
+KSP,CartLines.basket_effect,prices,ps,10325,4,Store,"(ps, st)"
+KSP,CartLines.basket_effect,stocks,st,10325,7,Store,"(ps, st)"
+KSP,CartLines.basket_effect,money,u,10326,4,Store,u = d.get('currency')
+KSP,CartLines.basket_effect,data,d,10326,6,Load,d.get
+KSP,CartLines.basket_effect,row,r,10327,8,Store,"for r in es:
+    if not isinstance(r, dict):
+        return
+    ids0 = [v for k, v in r.items() if _id_named(k) and 'variant' not in _words(k)]
+    ii = {v for v in ids0 or r.values() if isinstance(v, str) and v in self.rows}
+    ns = [_count(v) for k, v in r.items() if _units(k) and _words(k) != 'amount']
+    am = bool(ns)
+    if not ns and 'amount' in r:
+        ns = [_count(r['amount'])]
+    if len(ii) != 1 or len(ns) != 1 or ns[0] is None:
+        return
+    i, n = (ii.pop(), ns[0])
+    pv = ln.get(i, 0)
+    if not fl and (not op):
+        return
+    if fl and n <= 0 or (n < 0 and op != 'delta'):
+        return
+    n = n + pv if fl or op in ('add', 'delta') else pv - n if op == 'remove' else n
+    if n < 0:
+        return
+    if n:
+        ln[i] = n
+    else:
+        ln.pop(i, None)
+    fd = {k: v for k, v in args.items() if i == v}
+    av = sorted(((_words(k), v) for k, v in {**(args if fd else {}), **r}.items() if re.search('\\b(option|variant|style|size|colou?r|finish)\\b', _words(k))))
+    if i in ov and (ov[i] or []) != av:
+        return
+    ov[i] = av or self.options.get(i)
+    for k, v in r.items():
+        if k == 'currency':
+            if u and v != u:
+                return
+            u = v
+        if k in ('stock', self.stock_key):
+            st[i] = v
+        if re.fullmatch('(?:(?:list|unit|new) )*(?:price|charge|fee)', _words(k)) or (am and k == 'amount') or _words(k) == 'item amount':
+            amt = self.price_figure(v)
+            if amt is None or amt < 0 or ps.get(i, amt) != amt:
+                return
+            ps[i] = amt"
+KSP,CartLines.basket_effect,edits,es,10327,13,Load,"for r in es:
+    if not isinstance(r, dict):
+        return
+    ids0 = [v for k, v in r.items() if _id_named(k) and 'variant' not in _words(k)]
+    ii = {v for v in ids0 or r.values() if isinstance(v, str) and v in self.rows}
+    ns = [_count(v) for k, v in r.items() if _units(k) and _words(k) != 'amount']
+    am = bool(ns)
+    if not ns and 'amount' in r:
+        ns = [_count(r['amount'])]
+    if len(ii) != 1 or len(ns) != 1 or ns[0] is None:
+        return
+    i, n = (ii.pop(), ns[0])
+    pv = ln.get(i, 0)
+    if not fl and (not op):
+        return
+    if fl and n <= 0 or (n < 0 and op != 'delta'):
+        return
+    n = n + pv if fl or op in ('add', 'delta') else pv - n if op == 'remove' else n
+    if n < 0:
+        return
+    if n:
+        ln[i] = n
+    else:
+        ln.pop(i, None)
+    fd = {k: v for k, v in args.items() if i == v}
+    av = sorted(((_words(k), v) for k, v in {**(args if fd else {}), **r}.items() if re.search('\\b(option|variant|style|size|colou?r|finish)\\b', _words(k))))
+    if i in ov and (ov[i] or []) != av:
+        return
+    ov[i] = av or self.options.get(i)
+    for k, v in r.items():
+        if k == 'currency':
+            if u and v != u:
+                return
+            u = v
+        if k in ('stock', self.stock_key):
+            st[i] = v
+        if re.fullmatch('(?:(?:list|unit|new) )*(?:price|charge|fee)', _words(k)) or (am and k == 'amount') or _words(k) == 'item amount':
+            amt = self.price_figure(v)
+            if amt is None or amt < 0 or ps.get(i, amt) != amt:
+                return
+            ps[i] = amt"
+KSP,CartLines.basket_effect,row,r,10328,24,Load,"isinstance(r, dict)"
+KSP,CartLines.basket_effect,named,ids0,10330,6,Store,"ids0 = [v for k, v in r.items() if _id_named(k) and 'variant' not in _words(k)]"
+KSP,CartLines.basket_effect,row,r,10330,25,Load,r.items
+KSP,CartLines.basket_effect,ids,ii,10331,6,Store,"ii = {v for v in ids0 or r.values() if isinstance(v, str) and v in self.rows}"
+KSP,CartLines.basket_effect,named,ids0,10331,21,Load,ids0 or r.values()
+KSP,CartLines.basket_effect,row,r,10331,29,Load,r.values
+KSP,CartLines.basket_effect,counts,ns,10332,6,Store,"ns = [_count(v) for k, v in r.items() if _units(k) and _words(k) != 'amount']"
+KSP,CartLines.basket_effect,row,r,10332,31,Load,r.items
+KSP,CartLines.basket_effect,amount,am,10333,6,Store,am = bool(ns)
+KSP,CartLines.basket_effect,counts,ns,10333,14,Load,bool(ns)
+KSP,CartLines.basket_effect,counts,ns,10334,13,Load,not ns
+KSP,CartLines.basket_effect,row,r,10334,32,Load,'amount' in r
+KSP,CartLines.basket_effect,counts,ns,10335,8,Store,ns = [_count(r['amount'])]
+KSP,CartLines.basket_effect,row,r,10335,19,Load,r['amount']
+KSP,CartLines.basket_effect,ids,ii,10336,13,Load,len(ii)
+KSP,CartLines.basket_effect,counts,ns,10336,27,Load,len(ns)
+KSP,CartLines.basket_effect,counts,ns,10336,37,Load,ns[0]
+KSP,CartLines.basket_effect,ids,ii,10338,10,Load,ii.pop
+KSP,CartLines.basket_effect,counts,ns,10338,19,Load,ns[0]
+KSP,CartLines.basket_effect,prev,pv,10339,6,Store,"pv = ln.get(i, 0)"
+KSP,CartLines.basket_effect,lines,ln,10339,9,Load,ln.get
+KSP,CartLines.basket_effect,full,fl,10340,13,Load,not fl
+KSP,CartLines.basket_effect,full,fl,10342,9,Load,fl and n <= 0
+KSP,CartLines.basket_effect,prev,pv,10344,10,Load,n + pv
+KSP,CartLines.basket_effect,full,fl,10344,16,Load,"fl or op in ('add', 'delta')"
+KSP,CartLines.basket_effect,prev,pv,10344,48,Load,pv - n
+KSP,CartLines.basket_effect,lines,ln,10348,8,Load,ln[i]
+KSP,CartLines.basket_effect,lines,ln,10350,8,Load,ln.pop
+KSP,CartLines.basket_effect,fields,fd,10351,6,Store,"fd = {k: v for k, v in args.items() if i == v}"
+KSP,CartLines.basket_effect,attrs,av,10352,6,Store,"av = sorted(((_words(k), v) for k, v in {**(args if fd else {}), **r}.items() if re.search('\\b(option|variant|style|size|colou?r|finish)\\b', _words(k))))"
+KSP,CartLines.basket_effect,fields,fd,10352,53,Load,args if fd else {}
+KSP,CartLines.basket_effect,row,r,10352,66,Load,"{**(args if fd else {}), **r}"
+KSP,CartLines.basket_effect,opts,ov,10353,14,Load,i in ov
+KSP,CartLines.basket_effect,opts,ov,10353,21,Load,ov[i]
+KSP,CartLines.basket_effect,attrs,av,10353,34,Load,(ov[i] or []) != av
+KSP,CartLines.basket_effect,opts,ov,10355,6,Load,ov[i]
+KSP,CartLines.basket_effect,attrs,av,10355,12,Load,av or self.options.get(i)
+KSP,CartLines.basket_effect,row,r,10356,17,Load,r.items
+KSP,CartLines.basket_effect,money,u,10358,13,Load,u and v != u
+KSP,CartLines.basket_effect,money,u,10358,22,Load,v != u
+KSP,CartLines.basket_effect,money,u,10360,10,Store,u = v
+KSP,CartLines.basket_effect,stocks,st,10362,10,Load,st[i]
+KSP,CartLines.basket_effect,amount,am,10364,11,Load,am and k == 'amount'
+KSP,CartLines.basket_effect,price,amt,10365,10,Store,amt = self.price_figure(v)
+KSP,CartLines.basket_effect,price,amt,10366,13,Load,amt is None
+KSP,CartLines.basket_effect,price,amt,10366,28,Load,amt < 0
+KSP,CartLines.basket_effect,prices,ps,10366,37,Load,ps.get
+KSP,CartLines.basket_effect,price,amt,10366,46,Load,"ps.get(i, amt)"
+KSP,CartLines.basket_effect,price,amt,10366,52,Load,"ps.get(i, amt) != amt"
+KSP,CartLines.basket_effect,prices,ps,10368,10,Load,ps[i]
+KSP,CartLines.basket_effect,price,amt,10368,16,Load,ps[i] = amt
+KSP,CartLines.basket_effect,lines,ln,10369,20,Load,self.cart_lines = ln
+KSP,CartLines.basket_effect,opts,ov,10370,20,Load,ov.get
+KSP,CartLines.basket_effect,lines,ln,10370,59,Load, for i in ln
+KSP,CartLines.basket_effect,prices,ps,10371,15,Load,ps.items
+KSP,CartLines.basket_effect,stocks,st,10373,15,Load,st.items
+KSP,CartLines.basket_effect,receipt,rc,10375,7,Load,"if rc:
+    self.cart_view, self.cart_seen_at = (o, self.step)"
+KSP,CartLines.basket_effect,seen,o,10376,39,Load,"(o, self.step)"
+KSP,CartLines.basket_effect,money,u,10377,15,Load,u or self.money
+KSP,CartLines.basket_effect,ack,a,10378,7,Load,a and (not rc) and (len(d) == 1)
+KSP,CartLines.basket_effect,receipt,rc,10378,17,Load,not rc
+KSP,CartLines.basket_effect,data,d,10378,28,Load,len(d)
+KSP,CartLines.basket_effect,prior,was,10379,19,Load,self.unclear = was
+KSP,CartLines.basket_effect,old,od,10380,9,Load,od == self.basket_key()
+KSP,CartLines.basket_effect,receipt,rc,10384,7,Load,"if rc:
+    self.charges = 0"
+KSP,CartLines.basket_effect,data,d,10386,15,Load,d.items
+KSP,CartLines.basket_effect,key,ky,10387,6,Store,ky = _words(k)
+KSP,CartLines.basket_effect,key,ky,10388,62,Load,"re.search('\\b(subtotal|total|amount due|payable)\\b', ky)"
+KSP,CartLines.basket_effect,key,ky,10392,67,Load,"re.search('\\b(fees?|shipping|tax|delivery|discount)\\b', ky)"
+KSP,CartLines.basket_effect,cost,fee,10393,8,Store,fee = self.price_figure(v)
+KSP,CartLines.basket_effect,cost,fee,10394,11,Load,fee is None
+KSP,CartLines.basket_effect,cost,fee,10396,23,Load,-fee
+KSP,CartLines.basket_effect,key,ky,10396,44,Load,'discount' in ky
+KSP,CartLines.basket_effect,cost,fee,10396,52,Load,-fee if 'discount' in ky else fee
+KSP,CartLines.basket_effect,lines,ln,10398,62,Load,self.cart_total() if ln else 0
+KSP,CartLines.basket_effect,receipt,rc,10400,7,Load,rc and wr and self.recorded(reply) and (self.step == len(es) == 1 == len(self.items) == n)
+KSP,CartLines.basket_effect,write,wr,10400,14,Load,rc and wr and self.recorded(reply) and (self.step == len(es) == 1 == len(self.items) == n)
+KSP,CartLines.basket_effect,edits,es,10400,61,Load,len(es)
+KSP,CartLines.basket_effect,row,r,10402,104,Load,r.get
+KSP,CartLines.basket_effect,row,r,10403,104,Load,r.get
+KSP,CartLines.basket_effect,lines,ln,10404,53,Load,h[0] in ln
+KSP,CartLines.basket_effect,receipt,rc,10405,9,Load,rc and len(es) == 1 and self.recorded(reply) and (not self.unclear) and (not _cart_refused(d)) and (not d.get('error')) and (type((x := r.get(h[1]))) is type(h[2])) and (x == h[2])
+KSP,CartLines.basket_effect,edits,es,10405,20,Load,len(es)
+KSP,CartLines.basket_effect,data,d,10405,95,Load,_cart_refused(d)
+KSP,CartLines.basket_effect,data,d,10405,106,Load,d.get
+KSP,CartLines.basket_effect,row,r,10405,133,Load,r.get
+KSP,CartLines.basket_effect,old,od,10407,26,Load,self.basket_key() != od
