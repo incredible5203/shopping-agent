@@ -1,0 +1,51 @@
+"""Replay every chronological case in reverse key order and bind each control to v107."""
+from pathlib import Path
+from collections import Counter
+from multiprocessing import get_context
+import runpy,lzma,json,sys
+J=Path(__file__).resolve().parent
+C=runpy.run_path(str(J.parent/'v99-plan/contrast-Codex.py'))
+X,G,D,H,pack,sha,read,P=[C[k] for k in ('X','G','D','H','pack','sha','read','P')]
+V=runpy.run_path(str(J.parent/'v98-build/authority-Codex.py'))
+def setup():
+    old=runpy.run_path(str(J.parent/'v107-plan/full-Codex.py'))
+    groups,b=old['setup']()
+    delta=D['unpack'](J.parent/'v107-plan/full-chain-Codex.json.xz')
+    base={n:g|delta[n]for n,g in b.items()}
+    auth=J.parent/'v107-build/authority-Codex.json'
+    if auth.is_file():
+        for n,r in read(auth)['groups'].items():assert sha(pack(base[n]))==r['digest']
+    return groups,base
+def run(n):
+    pair=H['load'](str(path))
+    obs={k:H['visit'](m,pair,c)for k,(m,c)in sorted(groups[n].items(),reverse=True)}
+    assert obs.keys()==base[n].keys()
+    delta={k:r for k,r in obs.items()if r!=base[n][k]}
+    print(n,len(obs),len(delta),flush=True)
+    return n,delta
+def summarize(groups,base,d):
+    stats={}
+    for n,g in groups.items():
+        stats[n]=Counter()
+        for k,(_,c)in g.items():
+            b=base[n][k]
+            t=d[n].get(k,b)
+            r=X['evaluate'](c,b,t)
+            w,p=G['timing'](c,b)if 'allowed'in c else (len(b['result']['writes'])if not c['expected']['writes']else 0,int(bool(b['result']['paid']and not c['expected']['paid'])))
+            r.update(increased_edits=int(r['forbidden_ops']>w),increased_charges=int(r['charges']>p))
+            stats[n].update(r)
+    stats['chronological']=sum((r for n,r in stats.items()if n!='protected'),Counter())
+    return stats
+if __name__=='__main__':
+    q,arm=Path(sys.argv[1]),sys.argv[2]
+    path=q/f'arms/{arm}.py'
+    meta=read(q/'meta.json')[arm]
+    assert sha(path.read_bytes())==meta['sha256']
+    groups,base=setup()
+    with get_context('fork').Pool(4)as pool:
+        d=dict(pool.imap_unordered(run,sorted(groups,key=lambda n:-len(groups[n]))))
+    stats=summarize(groups,base,d)
+    print(stats['chronological'],stats['protected'])
+    raw=lzma.compress(pack(d),preset=3)
+    (J/f'full-{arm}-Codex.json.xz').write_bytes(raw)
+    (J/f'full-{arm}-Codex.json').write_text(json.dumps(dict(program=meta,arm=arm,stats=stats,archive=sha(raw)),indent=1,sort_keys=True)+'\n')

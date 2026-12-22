@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** The [v107 analysis](analysis/v108-plan/review-Codex.md) follows earlier spending limits, conditional objections, premature cart edits, restarts and seller conflicts through actual calls. The [v108 plan](update-plan-agent-v108-Codex-2026-12-22.md) selects the trial that prevented 48 charges across 496 distinct priced cases and improved 168 extended conversations. [Reproduction and limits](analysis/v108-plan/README.md) include the unsuccessful alternatives. The installed version remains v107.
+
 **December 22, 2026.** [Frozen v107](freeze-agent-v107-Codex-2026-12-22.md) keeps the price and the protected cart across interrupted replies. The [implementation record](build-log-agent-v107-Codex.md) covers 704 more correct wording cases and 528 more correct long conversations, with remaining failures in edit timing and payment authority.
 
 **December 22, 2026.** The [v106 review](analysis/v107-plan/review-Codex.md) traces early cart edits, 32 payments triggered by reported speech and the loss of a live price across interruptions. The [v107 decision](update-plan-agent-v107-Codex-2026-12-22.md) selects two linked reply changes. [Reproduction and limits](analysis/v107-plan/README.md) include alternative designs that lost valid orders.
