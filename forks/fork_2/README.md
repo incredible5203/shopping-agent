@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** The [v112 failure analysis](analysis/v113-plan/review-Codex.md) separates unauthorized edits, incomplete cart views, missed approvals and prohibited payments. The [v113 plan](update-plan-agent-v113-Codex-2026-12-22.md) selects the initial cart veto and complete quote checks after [offline trials](analysis/v113-plan/design-Codex.md).
+
 **December 22, 2026.** [Frozen v112](freeze-agent-v112-Codex-2026-12-22.md) compares metric requirements and refreshes changed seller facts. The [build log](build-log-agent-v112-Codex.md) and [full dependency inventory](analysis/v112-build/README.md) record checks and remaining safety failures.
 
 **December 22, 2026.** The [v111 failure analysis](analysis/v112-plan/review-Codex.md) separates wrong product evidence, buyer restrictions and edits before checkout. The [v112 plan](update-plan-agent-v112-Codex-2026-12-22.md) selects metric comparisons, matching request recovery and selective cache invalidation. The [experiment guide](analysis/v112-plan/README-Codex.md) and [252 visit comparisons](analysis/v112-plan/coverage-Codex.tsv) record what improved and which safety checks still block release.

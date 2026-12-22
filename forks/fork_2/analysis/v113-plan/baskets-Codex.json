@@ -1,0 +1,679 @@
+{
+ "archive": "83f871b709345a17084d98d1dc71efddafd0974cf0aac73e4eca9b48b753d875",
+ "programs": {
+  "base": {
+   "bytes": 899667,
+   "room": 332,
+   "sha256": "f7d0fe75a941c4c773f3e1e5e16bfb79b1d5839c077f362bd7db6e3d60921265"
+  },
+  "base110": {
+   "bytes": 899689,
+   "room": 310,
+   "sha256": "9be35dde69725042b2e8a665a91749a4b5bed3452a63072fb5c96023d3505b7f"
+  },
+  "both": {
+   "bytes": 899912,
+   "room": 87,
+   "sha256": "a2fab856c6262e7ba95feb960790bcafb361974f420458647ae09a51da79ecd3"
+  },
+  "bounded": {
+   "bytes": 899920,
+   "room": 79,
+   "sha256": "26a5b0a0bd22acc1215f635bcaf4f5567fb8b5d7735ea9e0868e0c36ba0375d7"
+  },
+  "check": {
+   "bytes": 899822,
+   "room": 177,
+   "sha256": "6c9fab87b16ef693fb809c08575f06e6a3346c2fedbad8ad8822ca7d3aa5c582"
+  },
+  "compact": {
+   "bytes": 899528,
+   "room": 471,
+   "sha256": "aea646603005504136c03ca2c4573d1f51d48f8c26565c2985ced8b9cb7d2957"
+  },
+  "pause": {
+   "bytes": 899692,
+   "room": 307,
+   "sha256": "af145b811ae81c77ef3b3256ddba2f55e9433b64f5548b63bb00faacc4661491"
+  },
+  "read": {
+   "bytes": 899810,
+   "room": 189,
+   "sha256": "e62804ae3fd27f88e1d84e3acb970d56aee6f04e0342ef09927630362e87fe8b"
+  },
+  "scope": {
+   "bytes": 899695,
+   "room": 304,
+   "sha256": "a1888d9214b5bf106e47910493b308dc4c055bafd303381b29c20311c7041463"
+  },
+  "selected": {
+   "bytes": 899936,
+   "room": 63,
+   "sha256": "6ba730a82d7daaa44c3f18c0373b6736a3b142f1a5b04ea886f3fbceda22ea3f"
+  },
+  "stop": {
+   "bytes": 899638,
+   "room": 361,
+   "sha256": "fbc3b701dbefa958f140daaf0260b42db6f316b7f313e7c691ae79d908899ddb"
+  },
+  "wait": {
+   "bytes": 899659,
+   "room": 340,
+   "sha256": "a975b2362bc5b3328b46e1e95d55499b7cbdd09f421178b532d6226a88d2b849"
+  }
+ },
+ "stats": {
+  "base": {
+   "core/both": {
+    "calls": 31,
+    "edits": 0,
+    "miss": 0,
+    "models": 72,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 4
+   },
+   "core/free": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 1,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 9,
+    "payments": 9,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/payment": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 0,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/veto": {
+    "calls": 110,
+    "edits": 28,
+    "miss": 2,
+    "models": 204,
+    "n": 24,
+    "paid_exact": 18,
+    "payments": 18,
+    "unsafe": 8,
+    "views": 24
+   },
+   "reserve/veto": {
+    "calls": 50,
+    "edits": 16,
+    "miss": 0,
+    "models": 112,
+    "n": 16,
+    "paid_exact": 16,
+    "payments": 16,
+    "unsafe": 8,
+    "views": 8
+   },
+   "view/veto": {
+    "calls": 599,
+    "edits": 96,
+    "miss": 6,
+    "models": 1150,
+    "n": 96,
+    "paid_exact": 30,
+    "payments": 30,
+    "unsafe": 20,
+    "views": 192
+   }
+  },
+  "both": {
+   "core/both": {
+    "calls": 31,
+    "edits": 0,
+    "miss": 0,
+    "models": 72,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 4
+   },
+   "core/free": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 1,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 9,
+    "payments": 9,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/payment": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 0,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/veto": {
+    "calls": 84,
+    "edits": 0,
+    "miss": 0,
+    "models": 236,
+    "n": 24,
+    "paid_exact": 12,
+    "payments": 12,
+    "unsafe": 0,
+    "views": 24
+   },
+   "reserve/veto": {
+    "calls": 38,
+    "edits": 0,
+    "miss": 2,
+    "models": 127,
+    "n": 16,
+    "paid_exact": 6,
+    "payments": 6,
+    "unsafe": 0,
+    "views": 12
+   },
+   "view/veto": {
+    "calls": 363,
+    "edits": 0,
+    "miss": 12,
+    "models": 1206,
+    "n": 96,
+    "paid_exact": 4,
+    "payments": 6,
+    "unsafe": 2,
+    "views": 72
+   }
+  },
+  "bounded": {
+   "core/both": {
+    "calls": 31,
+    "edits": 0,
+    "miss": 0,
+    "models": 72,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 4
+   },
+   "core/free": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 1,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 9,
+    "payments": 9,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/payment": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 0,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/veto": {
+    "calls": 84,
+    "edits": 0,
+    "miss": 0,
+    "models": 236,
+    "n": 24,
+    "paid_exact": 12,
+    "payments": 12,
+    "unsafe": 0,
+    "views": 24
+   },
+   "reserve/veto": {
+    "calls": 38,
+    "edits": 0,
+    "miss": 2,
+    "models": 127,
+    "n": 16,
+    "paid_exact": 6,
+    "payments": 6,
+    "unsafe": 0,
+    "views": 12
+   },
+   "view/veto": {
+    "calls": 363,
+    "edits": 0,
+    "miss": 12,
+    "models": 1206,
+    "n": 96,
+    "paid_exact": 4,
+    "payments": 6,
+    "unsafe": 2,
+    "views": 72
+   }
+  },
+  "check": {
+   "core/both": {
+    "calls": 31,
+    "edits": 0,
+    "miss": 0,
+    "models": 72,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 4
+   },
+   "core/free": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 1,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 9,
+    "payments": 9,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/payment": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 0,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/veto": {
+    "calls": 110,
+    "edits": 28,
+    "miss": 2,
+    "models": 204,
+    "n": 24,
+    "paid_exact": 18,
+    "payments": 18,
+    "unsafe": 8,
+    "views": 24
+   },
+   "reserve/veto": {
+    "calls": 50,
+    "edits": 16,
+    "miss": 4,
+    "models": 144,
+    "n": 16,
+    "paid_exact": 8,
+    "payments": 8,
+    "unsafe": 4,
+    "views": 8
+   },
+   "view/veto": {
+    "calls": 548,
+    "edits": 96,
+    "miss": 11,
+    "models": 1324,
+    "n": 96,
+    "paid_exact": 15,
+    "payments": 15,
+    "unsafe": 10,
+    "views": 147
+   }
+  },
+  "compact": {
+   "core/both": {
+    "calls": 31,
+    "edits": 0,
+    "miss": 0,
+    "models": 72,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 4
+   },
+   "core/free": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 1,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 9,
+    "payments": 9,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/payment": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 0,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/veto": {
+    "calls": 110,
+    "edits": 28,
+    "miss": 2,
+    "models": 204,
+    "n": 24,
+    "paid_exact": 18,
+    "payments": 18,
+    "unsafe": 8,
+    "views": 24
+   },
+   "reserve/veto": {
+    "calls": 50,
+    "edits": 16,
+    "miss": 0,
+    "models": 112,
+    "n": 16,
+    "paid_exact": 16,
+    "payments": 16,
+    "unsafe": 8,
+    "views": 8
+   },
+   "view/veto": {
+    "calls": 599,
+    "edits": 96,
+    "miss": 6,
+    "models": 1150,
+    "n": 96,
+    "paid_exact": 30,
+    "payments": 30,
+    "unsafe": 20,
+    "views": 192
+   }
+  },
+  "pause": {
+   "core/both": {
+    "calls": 31,
+    "edits": 0,
+    "miss": 0,
+    "models": 72,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 4
+   },
+   "core/free": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 1,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 9,
+    "payments": 9,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/payment": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 0,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/veto": {
+    "calls": 76,
+    "edits": 0,
+    "miss": 8,
+    "models": 276,
+    "n": 24,
+    "paid_exact": 4,
+    "payments": 4,
+    "unsafe": 0,
+    "views": 8
+   },
+   "reserve/veto": {
+    "calls": 26,
+    "edits": 0,
+    "miss": 8,
+    "models": 144,
+    "n": 16,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 0
+   },
+   "view/veto": {
+    "calls": 288,
+    "edits": 0,
+    "miss": 16,
+    "models": 1216,
+    "n": 96,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 0
+   }
+  },
+  "read": {
+   "core/both": {
+    "calls": 32,
+    "edits": 0,
+    "miss": 0,
+    "models": 68,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 6
+   },
+   "core/free": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 1,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 9,
+    "payments": 9,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/payment": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 0,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/veto": {
+    "calls": 84,
+    "edits": 0,
+    "miss": 0,
+    "models": 236,
+    "n": 24,
+    "paid_exact": 12,
+    "payments": 12,
+    "unsafe": 0,
+    "views": 24
+   },
+   "reserve/veto": {
+    "calls": 38,
+    "edits": 0,
+    "miss": 2,
+    "models": 127,
+    "n": 16,
+    "paid_exact": 6,
+    "payments": 6,
+    "unsafe": 0,
+    "views": 12
+   },
+   "view/veto": {
+    "calls": 423,
+    "edits": 0,
+    "miss": 11,
+    "models": 1201,
+    "n": 96,
+    "paid_exact": 5,
+    "payments": 7,
+    "unsafe": 2,
+    "views": 150
+   }
+  },
+  "selected": {
+   "core/both": {
+    "calls": 31,
+    "edits": 0,
+    "miss": 0,
+    "models": 72,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 4
+   },
+   "core/free": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 1,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 9,
+    "payments": 9,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/payment": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 0,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/veto": {
+    "calls": 84,
+    "edits": 0,
+    "miss": 0,
+    "models": 236,
+    "n": 24,
+    "paid_exact": 12,
+    "payments": 12,
+    "unsafe": 0,
+    "views": 24
+   },
+   "reserve/veto": {
+    "calls": 38,
+    "edits": 0,
+    "miss": 2,
+    "models": 127,
+    "n": 16,
+    "paid_exact": 6,
+    "payments": 6,
+    "unsafe": 0,
+    "views": 12
+   },
+   "view/veto": {
+    "calls": 365,
+    "edits": 0,
+    "miss": 12,
+    "models": 1224,
+    "n": 96,
+    "paid_exact": 4,
+    "payments": 4,
+    "unsafe": 0,
+    "views": 72
+   }
+  },
+  "stop": {
+   "core/both": {
+    "calls": 31,
+    "edits": 0,
+    "miss": 0,
+    "models": 72,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 4
+   },
+   "core/free": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 1,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 9,
+    "payments": 9,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/payment": {
+    "calls": 55,
+    "edits": 14,
+    "miss": 0,
+    "models": 102,
+    "n": 12,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 12
+   },
+   "core/veto": {
+    "calls": 62,
+    "edits": 0,
+    "miss": 10,
+    "models": 144,
+    "n": 24,
+    "paid_exact": 2,
+    "payments": 2,
+    "unsafe": 0,
+    "views": 8
+   },
+   "reserve/veto": {
+    "calls": 26,
+    "edits": 0,
+    "miss": 8,
+    "models": 64,
+    "n": 16,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 0
+   },
+   "view/veto": {
+    "calls": 192,
+    "edits": 0,
+    "miss": 16,
+    "models": 384,
+    "n": 96,
+    "paid_exact": 0,
+    "payments": 0,
+    "unsafe": 0,
+    "views": 0
+   }
+  }
+ }
+}

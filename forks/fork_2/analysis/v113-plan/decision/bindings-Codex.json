@@ -1,0 +1,409 @@
+{
+ "archive": "1df8616906f05ce143cd88003678a806f5683aed46934e6d71e816c8137e7eed",
+ "programs": {
+  "base": {
+   "bytes": 899667,
+   "room": 332,
+   "sha256": "f7d0fe75a941c4c773f3e1e5e16bfb79b1d5839c077f362bd7db6e3d60921265"
+  },
+  "base110": {
+   "bytes": 899689,
+   "room": 310,
+   "sha256": "9be35dde69725042b2e8a665a91749a4b5bed3452a63072fb5c96023d3505b7f"
+  },
+  "bounded": {
+   "bytes": 899920,
+   "room": 79,
+   "sha256": "26a5b0a0bd22acc1215f635bcaf4f5567fb8b5d7735ea9e0868e0c36ba0375d7"
+  },
+  "compact": {
+   "bytes": 899404,
+   "room": 595,
+   "sha256": "0f3c6ae83c5bcaa57596a84b733de40981414da670f59c6d397a58c502566332"
+  },
+  "loose": {
+   "bytes": 899936,
+   "room": 63,
+   "sha256": "6ba730a82d7daaa44c3f18c0373b6736a3b142f1a5b04ea886f3fbceda22ea3f"
+  },
+  "mapped": {
+   "bytes": 899984,
+   "room": 15,
+   "sha256": "a9e468b852c97f09bc1480bd2de9166e19d3f547341cb82428a910f3d34de2de"
+  },
+  "selected": {
+   "bytes": 899996,
+   "room": 3,
+   "sha256": "eea1d9a86adfc1dc415c4e09c813b9780918f9272fc17c27900f74eef502e0f7"
+  },
+  "strict": {
+   "bytes": 899935,
+   "room": 64,
+   "sha256": "2e0bf8f80e73f9aeae10058f2739c18cc368033645459b554bf4683d2a7c20e7"
+  }
+ },
+ "summary": {
+  "bounded": {
+   "added": 2,
+   "changed": 3,
+   "changed_scopes": [
+    "Loom.buy_holds@14423",
+    "Runtime.act@2112"
+   ],
+   "existing_uses": 64234,
+   "indirect_added": 1,
+   "indirect_removed": 0,
+   "introduced": {
+    "Loom.buy_holds@14423": [
+     "_ga",
+     "list"
+    ]
+   },
+   "matched": 19184,
+   "new_uses": 2,
+   "unmatched": 0
+  },
+  "compact": {
+   "added": 24,
+   "changed": 15,
+   "changed_scopes": [
+    "<module>@1",
+    "CartGate.code_gate@10591",
+    "Ending.cap_stop@13188",
+    "Ending.finish@13199",
+    "Ending.quiet@13083",
+    "Ending.whole_cart@13305",
+    "Loom.turns@14741",
+    "Runtime.act@2112"
+   ],
+   "existing_uses": 64225,
+   "indirect_added": 0,
+   "indirect_removed": 0,
+   "introduced": {
+    "<module>@1": [
+     "HALT",
+     "NOPAY",
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "CartGate.code_gate@10591": [
+     "NOPAY"
+    ],
+    "Ending.cap_stop@13188": [
+     "UNPROVEN"
+    ],
+    "Ending.condition_hold@13011": [
+     "WITHHELD"
+    ],
+    "Ending.finish@13199": [
+     "WITHHELD"
+    ],
+    "Ending.purchase_hold@13014": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Ending.quiet@13083": [
+     "HALT",
+     "NOPAY",
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Ending.whole_cart@13305": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Interview.note_reply@7923": [
+     "NOPAY"
+    ],
+    "Loom.turns@14741": [
+     "HALT",
+     "NOPAY",
+     "WITHHELD"
+    ],
+    "Runtime.act@2112": [
+     "HALT",
+     "NOPAY",
+     "UNPROVEN",
+     "WITHHELD"
+    ]
+   },
+   "matched": 19172,
+   "new_uses": 32,
+   "unmatched": 0
+  },
+  "loose": {
+   "added": 16,
+   "changed": 19,
+   "changed_scopes": [
+    "<module>@1",
+    "Ending.cap_stop@13189",
+    "Ending.finish@13200",
+    "Ending.purchase_hold@13014",
+    "Ending.quiet@13084",
+    "Ending.whole_cart@13306",
+    "Loom.buy_holds@14424",
+    "Loom.turns@14742",
+    "Runtime.act@2112"
+   ],
+   "existing_uses": 64241,
+   "indirect_added": 1,
+   "indirect_removed": 0,
+   "introduced": {
+    "<module>@1": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Ending.cap_stop@13189": [
+     "UNPROVEN"
+    ],
+    "Ending.condition_hold@13011": [
+     "WITHHELD"
+    ],
+    "Ending.finish@13200": [
+     "WITHHELD"
+    ],
+    "Ending.purchase_hold@13014": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Ending.quiet@13084": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Ending.whole_cart@13306": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Loom.buy_holds@14424": [
+     "_ga",
+     "list"
+    ],
+    "Loom.turns@14742": [
+     "WITHHELD"
+    ],
+    "Runtime.act@2112": [
+     "UNPROVEN",
+     "WITHHELD"
+    ]
+   },
+   "matched": 19168,
+   "new_uses": 19,
+   "unmatched": 0
+  },
+  "mapped": {
+   "added": 27,
+   "changed": 26,
+   "changed_scopes": [
+    "<module>@1",
+    "CartGate.code_gate@10591",
+    "Ending.cap_stop@13189",
+    "Ending.finish@13200",
+    "Ending.purchase_hold@13014",
+    "Ending.quiet@13084",
+    "Ending.quote_lines@13538",
+    "Ending.whole_cart@13306",
+    "Loom.buy_holds@14425",
+    "Loom.turns@14743",
+    "Runtime.act@2112"
+   ],
+   "existing_uses": 64249,
+   "indirect_added": 3,
+   "indirect_removed": 0,
+   "introduced": {
+    "<module>@1": [
+     "HALT",
+     "NOPAY",
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "CartGate.code_gate@10591": [
+     "NOPAY"
+    ],
+    "Ending.cap_stop@13189": [
+     "UNPROVEN"
+    ],
+    "Ending.condition_hold@13011": [
+     "WITHHELD"
+    ],
+    "Ending.finish@13200": [
+     "WITHHELD"
+    ],
+    "Ending.purchase_hold@13014": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Ending.quiet@13084": [
+     "HALT",
+     "NOPAY",
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Ending.quote_lines@13538": [
+     "priced"
+    ],
+    "Ending.whole_cart@13306": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Interview.note_reply@7923": [
+     "NOPAY"
+    ],
+    "Loom.buy_holds@14425": [
+     "_ga",
+     "list"
+    ],
+    "Loom.turns@14743": [
+     "HALT",
+     "NOPAY",
+     "WITHHELD"
+    ],
+    "Runtime.act@2112": [
+     "HALT",
+     "NOPAY",
+     "UNPROVEN",
+     "WITHHELD"
+    ]
+   },
+   "matched": 19161,
+   "new_uses": 38,
+   "unmatched": 0
+  },
+  "selected": {
+   "added": 27,
+   "changed": 26,
+   "changed_scopes": [
+    "<module>@1",
+    "CartGate.code_gate@10591",
+    "Ending.cap_stop@13189",
+    "Ending.finish@13200",
+    "Ending.purchase_hold@13014",
+    "Ending.quiet@13084",
+    "Ending.quote_lines@13538",
+    "Ending.whole_cart@13306",
+    "Loom.buy_holds@14425",
+    "Loom.turns@14743",
+    "Runtime.act@2112"
+   ],
+   "existing_uses": 64250,
+   "indirect_added": 3,
+   "indirect_removed": 0,
+   "introduced": {
+    "<module>@1": [
+     "HALT",
+     "NOPAY",
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "CartGate.code_gate@10591": [
+     "NOPAY"
+    ],
+    "Ending.cap_stop@13189": [
+     "UNPROVEN"
+    ],
+    "Ending.condition_hold@13011": [
+     "WITHHELD"
+    ],
+    "Ending.finish@13200": [
+     "WITHHELD"
+    ],
+    "Ending.purchase_hold@13014": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Ending.quiet@13084": [
+     "HALT",
+     "NOPAY",
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Ending.quote_lines@13538": [
+     "priced"
+    ],
+    "Ending.whole_cart@13306": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Interview.note_reply@7923": [
+     "NOPAY"
+    ],
+    "Loom.buy_holds@14425": [
+     "_ga",
+     "list"
+    ],
+    "Loom.turns@14743": [
+     "HALT",
+     "NOPAY",
+     "WITHHELD"
+    ],
+    "Runtime.act@2112": [
+     "HALT",
+     "NOPAY",
+     "UNPROVEN",
+     "WITHHELD"
+    ]
+   },
+   "matched": 19161,
+   "new_uses": 38,
+   "unmatched": 0
+  },
+  "strict": {
+   "added": 16,
+   "changed": 19,
+   "changed_scopes": [
+    "<module>@1",
+    "Ending.cap_stop@13189",
+    "Ending.finish@13200",
+    "Ending.purchase_hold@13014",
+    "Ending.quiet@13084",
+    "Ending.whole_cart@13306",
+    "Loom.buy_holds@14424",
+    "Loom.turns@14742",
+    "Runtime.act@2112"
+   ],
+   "existing_uses": 64241,
+   "indirect_added": 1,
+   "indirect_removed": 0,
+   "introduced": {
+    "<module>@1": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Ending.cap_stop@13189": [
+     "UNPROVEN"
+    ],
+    "Ending.condition_hold@13011": [
+     "WITHHELD"
+    ],
+    "Ending.finish@13200": [
+     "WITHHELD"
+    ],
+    "Ending.purchase_hold@13014": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Ending.quiet@13084": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Ending.whole_cart@13306": [
+     "UNPROVEN",
+     "WITHHELD"
+    ],
+    "Loom.buy_holds@14424": [
+     "_ga",
+     "list"
+    ],
+    "Loom.turns@14742": [
+     "WITHHELD"
+    ],
+    "Runtime.act@2112": [
+     "UNPROVEN",
+     "WITHHELD"
+    ]
+   },
+   "matched": 19168,
+   "new_uses": 19,
+   "unmatched": 0
+  }
+ }
+}
