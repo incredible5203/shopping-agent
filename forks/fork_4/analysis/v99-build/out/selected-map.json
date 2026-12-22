@@ -1,0 +1,46 @@
+{
+ "AF": {
+  "bytes": 899828,
+  "diff": [
+   "--- ",
+   "+++ ",
+   "@@ -6742 +6742 @@",
+   "-    if named and not proven and told.get('field') in props:",
+   "+    if named and not proven and isinstance(told.get('field'),str) and told['field'] in props:",
+   "@@ -8060,4 +8060 @@",
+   "-    forms:Texts=[]",
+   "-    for text in texts:",
+   "-      forms+=[other for other,got in _amount_texts(text)if other!=written and _same_amount(amount,got) and(got[1]==amount[1] or _prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False)]",
+   "-    return forms",
+   "+    return[other for text in texts for other,got in _amount_texts(text)if other!=written and _same_amount(amount,got) and(got[1]==amount[1] or _prefix_apart(got[1],amount[1]) and self.unit_kin(got[1],amount[1]) is not False)]"
+  ],
+  "functions": [
+   "Chains.other_forms",
+   "SearchQuery.search_template"
+  ],
+  "mapping": {
+   "scopes": {
+    "moved": 1174,
+    "same": 1186
+   },
+   "sites": {
+    "added": 9,
+    "moved": 56503,
+    "removed": 10,
+    "same": 54557
+   },
+   "symbols": {
+    "moved": 16400,
+    "removed": 1,
+    "same": 15650
+   }
+  },
+  "names": 1441,
+  "sha": "d07b0da65c42230b5d6c72784a80d483987267d43007e3fda7f26a830ad37098",
+  "size": {
+   "scopes": 2360,
+   "sites": 111069,
+   "symbols": 32050
+  }
+ }
+}
