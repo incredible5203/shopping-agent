@@ -41,3 +41,6 @@ Both are in `calibration.json` with containment in both directions, measured by
 The current candidate v12 measures 0.801, 0.930 and 953, between those two accepted values. It is recorded in its
 [build log](../../forks/fork_2/build-log-agent-v12.md), not here, because it has not been submitted.
 
+## 22 December 2026 in Berlin
+
+[Train v10 (v97) and the v125 attempt](../../forks/fork_2/similarity-agent-v125-train-v10-Codex-2026-12-22.md) used the same hotkey. The operator reported a generic static integrity rejection for v125. Local whole-file structural Jaccard was 0.7533, prompt Jaccard 0.9454 and 789 of 1,214 normalized functions matched. The observed rejection does not calibrate a same-hotkey threshold.
