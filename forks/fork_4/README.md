@@ -1475,8 +1475,14 @@ Select ABCEFH for local implementation. Preserve a direct denial after an order 
 
 Keep a current direct purchase denial effective across order changes. Source and distribution each passed 53 checks. In 350 controlled question cases, unwanted order transmissions fell from 42 to six with all 61 positive controls preserved. All 3,128 fixed visit traces stayed identical. The comparisons covered 546 and 547 entries. The frozen artifact is 899,969 bytes. No paid evaluation or submission.
 
-## December 22 · v103 decision after the v102 freeze
+## December 22 · Earlier v103 proposal, superseded
 
 [Decision](update-plan-agent-v103-2026-12-22.md) · [Failure analysis](analysis/v103-plan/README.md) · [Coverage](analysis/v103-plan/out/coverage.csv) · [Evidence](analysis/v103-plan/out/verified.json) · [Replay](analysis/v103-plan/replay.md)
 
-Select ABCDKY for local implementation. Distinguish an emphasized checkout ban, a wait for fresh consent and a cancellation of the current single-item order. The study retains 1,218 supported purchases and reduces unsupported transmissions from 330 to 306 in 3,128 paired visits. It leaves 334 ungraded transmissions and 46 explicitly positive holds. Keep amount-bearing refusals, retry identity, catalog revisions and owner-specific eligibility separate. The working version remains v102.
+The initial study selected ABCDKY. It distinguished an emphasized checkout ban, a wait for fresh consent and a cancellation of the current single-item order. The study retains 1,218 supported purchases and reduces unsupported transmissions from 330 to 306 in 3,128 paired visits. It leaves 334 ungraded transmissions and 46 explicitly positive holds. Keep amount-bearing refusals, retry identity, catalog revisions and owner-specific eligibility separate. The working version remains v102.
+
+## December 22 · Current development plan after the v102 whole-agent review
+
+[Current decision](analysis/v103-reassessment/decision.md) · [Forward code review](analysis/v103-reassessment/README.md) · [Trade-offs](analysis/v103-reassessment/comparisons.md) · [Coverage](analysis/v103-reassessment/out/coverage.csv) · [Replay](analysis/v103-reassessment/replay.md) · [Manifest](analysis/v103-reassessment/out/verified.json)
+
+Withdraw the earlier candidate recommendation. Trace the shopper's request, offer revisions and actual effects across the entire v102 agent. Start development with effect reconciliation and request ownership. The controls reproduce repeated orders, missing lines and stale ranking, and reject broad rules that lose valid purchases. No source, distribution or frozen archive changed.

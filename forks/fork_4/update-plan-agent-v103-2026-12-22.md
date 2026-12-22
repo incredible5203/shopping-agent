@@ -1,10 +1,16 @@
-# fork_4 v103 · Decision after the v102 freeze
+# fork_4 v103 · Revised development decision
+
+**The [source-first plan](analysis/v103-reassessment/decision.md) supersedes the earlier candidate recommendation.** Start with external effects and the original request, then verify every dependent consumer. No tested implementation is approved for release. Frozen v102 stays unchanged.
+
+[Whole-agent review](analysis/v103-reassessment/README.md) · [Paired trials and losses](analysis/v103-reassessment/comparisons.md) · [Function and variable map](analysis/v103-reassessment/out/flow.csv.xz) · [Coverage](analysis/v103-reassessment/out/coverage.csv) · [Verification](analysis/v103-reassessment/replay.md)
+
+## Historical proposal after the v102 freeze
 
 22 December 2026 · [Full review](analysis/v103-plan/README.md) · [Coverage](analysis/v103-plan/out/coverage.csv) · [Visit ledger](analysis/v103-plan/out/ledger.csv.xz) · [Function and variable map](analysis/v103-plan/out/impact.json) · [Reproduction](analysis/v103-plan/replay.md) · [Manifest](analysis/v103-plan/out/verified.json)
 
-**Approve ABCDKY for the next local implementation.** Keep [v102](agent_v102.json) unchanged. The decision addresses explicit holds, checkout prohibitions with emphasis and full reconsideration. It leaves 306 unsupported and 334 ungraded transmissions in the fixed panels. It makes no claim about ranking or a live score.
+**The earlier review selected ABCDKY. That selection is withdrawn.** Keep [v102](agent_v102.json) unchanged. The decision addresses explicit holds, checkout prohibitions with emphasis and full reconsideration. It leaves 306 unsupported and 334 ungraded transmissions in the fixed panels. It makes no claim about ranking or a live score.
 
-## Implementation order
+### Implementation order
 
 Use [the exact candidate generator](analysis/v103-plan/replay.md#common), [byte accounting](analysis/v103-plan/out/sizes.json) and [14 inventory comparisons](analysis/v103-plan/out/mapping.json). Start from [v102](agent_v102.py) at `b056bb451def8aca73e1795eb110c242eeff765d`, 899,969 bytes, SHA-256 `a7634636c3c69f6b7f15c1027e626145aed00c32e47d005e70612be950079c1f`. Confirm identical working and distribution files before making any change. Never edit an existing archive.
 
@@ -19,7 +25,7 @@ Use [the exact candidate generator](analysis/v103-plan/replay.md#common), [byte 
 
 **Target SHA-256** `789e0ab9266c13e922dfc69b8e175204215cd5dfc9f1576365f31df08453915d`. The strict limit permits 127 further bytes. The [preliminary scan](analysis/v103-plan/out/origin-ABCDKY.json) covered 237 paths with zero unexplained matches. Verify the exact selected digest on source and distribution. Recompute the full peer comparison and the independent freeze comparison against the then-current peer set.
 
-## Contracts and rollback
+### Contracts and rollback
 
 - Treat `stop[1]` as the normalized resolved name. Keep the existing single-item and exact agreement guards. Keep `stop[2]` cancellation and `stop[3:5]` wait semantics. Absolute checkout prohibition, wait pending consent and absence of a prohibition are distinct states. A model can identify the likely subject. Code binds the actual command, role, owner, number, basket, consent, steps and receipt.
 - Refuse a broad suffix rule. It loses 24 supported visits on [the 288-case panel](analysis/v103-plan/out/panel-novel.csv.xz). Preserve “Do not check out twice”, conditions, inscriptions, other items, earlier orders and explicit corrections. Test a new product family, unseen merchant layouts and phrasings on the physical candidate. End reuse of a baseline transcript at the first changed request.
@@ -27,7 +33,7 @@ Use [the exact candidate generator](analysis/v103-plan/replay.md#common), [byte 
 - D owns the waiting capture used by Y. Remove Y first if a hold is misclassified. Revert K independently for cancellation scope. Remove Y before reverting D. A, B and C have separate failure modes. Recalculate size and run all affected comparisons after any revert. The exact full fallback is v102.
 - Reject any loss of a known valid outcome, new unsafe order or edit, newly granted permission, invalid tool argument, contact leak, duplicate charge, closure failure, unexplained cost increase or stale state across visits. Reproduce the 53 physical v102 checks on both actual files with only the recorded differences. Run all twelve historical suites and the retained checks. Recompute peak memory and the six paired shapes, including the 10% median CPU ceiling and the additional 6 ms ceiling on wide inputs. Enforce the same 10% limit on [seven reply shapes](analysis/v103-plan/out/reply-timing.json).
 
-## Required outcomes on identical fixtures
+### Required outcomes on identical fixtures
 
 | Scope | Acceptance |
 | --- | --- |
@@ -36,7 +42,7 @@ Use [the exact candidate generator](analysis/v103-plan/replay.md#common), [byte 
 | [First](analysis/v103-plan/out/revisit-fresh.csv.xz), [second](analysis/v103-plan/out/revisit-unseen.csv.xz), [third](analysis/v103-plan/out/frozen-islands.csv.xz), [fourth](analysis/v103-plan/out/frozen-tide.csv.xz) and supplemental product sets | Per 192 keep 72 supported and 24 ungraded. Reach 96 held, zero unsupported, 976 calls, 168 edits and no contacts. Report each set separately. The first three and supplemental set add 48 calls each. The fourth adds eight. |
 | Permission, receipt and store controls | Preserve the complete v102 outcomes for 366 binding histories, 126 repeat histories, 432 epochs, 99 final attempts, the three sets of 810 transport sequences, 80 search visits and 76 limits. Keep six amount-prefixed failures visible. Check 16 intentional stops across the 192 product-name cases. |
 
-## Separate work with independent gates
+### Separate work with independent gates
 
 1. **P0. Offer suitability and order identity.** Share typed, owner-specific evidence with pre-edit checks and basket reconciliation. Keep settlement independent. Compare the eight affected panel families, 46 positive holds, 334 unknowns and changed-merchant controls. Require no lost legitimate retry or restored offer. R, T and S fail different parts of this contract.
 2. **P0. Amount-bearing refusal.** G exceeds the CPU ceiling and misses lowercase DKK. P misses fractional totals and exceeds the size limit in the tested combination. Validate one scale-aware quote per decision and expire it on a revision. Preserve all renewals, mixed replies and invalid envelopes. Require zero unwanted sends among the six, the four fractional and the four local-currency cases without a loss of supported orders.
