@@ -1,0 +1,55 @@
+{
+ "bindings": 676,
+ "changes": {
+  "CartGate._state": {
+   "additional": [],
+   "dropped": []
+  },
+  "CartGate.charge_conflict": {
+   "additional": [],
+   "dropped": []
+  },
+  "CartGate.forbids_message": {
+   "additional": [],
+   "dropped": [
+    "getattr"
+   ]
+  },
+  "CartGate.message_evidence": {
+   "additional": [],
+   "dropped": []
+  },
+  "CartGate.simple_sale": {
+   "additional": [],
+   "dropped": []
+  },
+  "HrCore.check_duties": {
+   "additional": [],
+   "dropped": []
+  },
+  "HrCore.deferred_offer": {
+   "additional": [],
+   "dropped": []
+  },
+  "Request.read_request": {
+   "additional": [
+    "' '.join",
+    "self.items[0].name.casefold().split",
+    "self.request.replace",
+    "self.request.replace('’', \"'\").split"
+   ],
+   "dropped": [
+    "self.request.strip"
+   ]
+  },
+  "Runtime.act": {
+   "additional": [],
+   "dropped": []
+  }
+ },
+ "dispatch": 1181,
+ "fields": 698,
+ "functions": 1442,
+ "paths": 13405,
+ "roots": 40
+}
