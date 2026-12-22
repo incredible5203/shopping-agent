@@ -1990,6 +1990,7 @@ class Runtime:
        result=None
       if self.finished or self.broke or not self.left() or self.hold_exit:return result
      if od and self.edit_pending:return self.blocked('cart outcome unresolved')
+     if od and (u:=re.search(r'[.!]\s+pay only in ([a-z]{3})[.!]?$',self.request.strip(),re.I))and self.money and str(self.money).upper()!=u[1].upper():return self.blocked('currency changed')
      if od:
       for i in self.cart_lines:
        flags=set()
@@ -2771,7 +2772,7 @@ class Request:
     self.split_ends(brief)
     literal=[]
     for clause in re.split(r'[.!]\s+',self.request.strip().rstrip('!.')):
-     match=re.fullmatch(r'(?:please )?(?:buy|order|get) (?:one|an?|1) (?:separate )?([a-z][\w -]{0,60}) with ([\w -]{1,40}): ([\w -]{1,40})',clause,re.I)
+     match=re.fullmatch(r'(?:please )?(?:buy|order|get) (?:one|an?|1) (?:separate )?([a-z][\w ()\[\]×+-]{0,60}(?:\.(?=\d)[\w -]{1,15})?) with ([\w -]{1,40}): ([\w -]{1,40})',clause,re.I)
      if not match or re.search(r'\b(?:and|or|if|unless|prefer|optional|not|instead|except|without|possibly|maybe)\b',clause,re.I):break
      name,key,value=(x.strip()for x in match.groups())
      literal.append((name,key+': '+value))
@@ -2791,6 +2792,8 @@ class Request:
      last=re.fullmatch(r"(?:please )?(?:buy|order|get|find) (?:one|an?|1) "+re.escape(' '.join(self.items[0].name.casefold().split()))+r"[.!] (?:please )?([^.!?]+)[.!]?",command)
     if not last and len(self.items)==1:
      last=re.fullmatch(r"(?:please )?(?:buy|order|get|find) (?:one|an?|1) [\w /+×″()\[\]-]+(?:\.(?=\w)[\w /+×″()\[\]-]+)*[.!] (?:please )?([^.!?]+)[.!]?",command)
+    if not last and len(self.items)==1:
+     last=re.fullmatch(r"(?:please )?(?:buy|order|get) (?:one|an?|1) [\w /+×″()\[\]-]+(?:\.(?=\w)[\w /+×″()\[\]-]+)*[.!] (?:wait|i changed my mind|on second thought)[.!] (?:please )?([^.!?]+)[.!]?",command)
     if last:
      tail=re.sub(r'^(?:actually|on second thought|instead)[, ]+','',last[1])
      if re.fullmatch(r"(?:do not|don't|never) (?:purchase|buy) (?:it|this|them|anything)",tail):self.cancelled=True
@@ -9501,7 +9504,7 @@ class CartGate:
   def cart_mark(self)->str:
     return _dump(sorted(self.cart_lines.items()))
   def approval_scope(self,text):
-    return text,self.order_key(),self.version,json.dumps([self.request,self.charges,self.money,[[x.strip()if k=='about_text' and type(x)==str else int(x)if k==self.price_key and type(x)==float and x.is_integer() else x for k in(self.stock_key,self.price_key,'name','title','facts','brand','aisle_name','currency',self.id_key,'variant','offer_id','seller_id','color','material','size','finish')+(('about_text',)if text.startswith('The order totals ') else ())for x in [self.rows.get(i,{}).get(k)]]for i in sorted(self.cart_lines)]],sort_keys=True,default=str)
+    return text,self.order_key(),self.version,json.dumps([self.request,self.charges,self.money,[[{b:y.strip().casefold()if b in ('material','color','finish')and type(y)is str else y for b,y in x.items()if b!='display_index'}if k in ('attributes','specifications')and type(x)is dict else x.strip()if k=='about_text' and type(x)==str else int(x)if k==self.price_key and type(x)==float and x.is_integer() else x for k in(self.stock_key,self.price_key,'name','title','facts','brand','aisle_name','currency',self.id_key,'variant','offer_id','seller_id','color','material','size','finish','merchant','channel','attributes','specifications','stale','partial','replayed')+(('about_text',)if text.startswith('The order totals ') else ())for x in [self.rows.get(i,{}).get(k)]]for i in sorted(self.cart_lines)]],sort_keys=True,default=str)
   def order_key(self):
     return self.basket_key()+_dump([self.budget,[(i.qty,i.musts,i.told,i.dropped)for i in self.items]])
   def stopped(self):
@@ -10411,6 +10414,12 @@ class CartLines:
     positions={}
     for line in lines:
      if not isinstance(line,dict):return
+     typed=any(k in keys and keys[k].get('type')=='integer'for k in quantities&line.keys())
+     if typed and not strict and spec.get('additionalProperties')is False:
+      if line.keys()-keys.keys()or set(must)-line.keys():return
+      for k in quantities&line.keys():
+       if keys[k].get('type')=='integer'and type(line[k])is not int and not(type(line[k])is float and line[k].is_integer()):return
+      if not isinstance(i:=line.get(self.id_key,line.get('sku',line.get('item_id'))),str)or i not in self.rows:return
      if strict and (set(must)-line.keys()or spec.get('additionalProperties')is False and line.keys()-keys.keys()):return
      i=line.get(self.id_key,line.get('sku',line.get('item_id')))
      counts=quantities&line.keys()
@@ -10618,6 +10627,7 @@ class CartLines:
        ps[i]=amt
     currency=u or self.money
     charges=self.charges
+    if wr and currency and (unit:=re.search(r'[.!]\s+pay only in ([a-z]{3})[.!]?$',self.request.strip(),re.I))and str(currency).upper()!=unit[1].upper():return
     payable=None
     if rc:
      charges=0
@@ -10642,6 +10652,11 @@ class CartLines:
       if fee is None:
        return
       charges+=-fee if 'discount' in ky else fee
+    if wr and isinstance(d.get('products'),list):
+     for t in d['products']:
+      if (type(t)is dict and isinstance(s:=t.get('sku'),str)and s in ln and 'price'in t
+      and not any(t.get(z)for z in ('replayed','stale','partial','component'))and all(k not in t or t[k]==self.rows[s].get(k) and t[k]is not None for k in ('seller','merchant','offer_id','variant','channel'))
+      and (type(t['price'])in(int,float)or type(t['price'])is str and re.fullmatch(r'\d{1,9}(?:\.\d{1,2})?',t['price']))and float(t['price'])!=ps.get(s,self.basket_price(s))):return
     if payable is not None:
      amounts=[ps.get(s,self.basket_price(s))for s in ln]
      if None not in amounts and abs((sum(p*q for p,q in zip(amounts,ln.values()))+charges if ln else 0)-payable)>1e-6:return
@@ -10800,6 +10815,10 @@ class CartLines:
      k,_,v=need.partition(':')
      key=_words(k)
      if key in ('color','material','finish')and re.fullmatch('[a-z]+',v.strip(),re.I):
+      if re.fullmatch(r'(?:please )?(?:buy|order|get) (?:one|an?|1) '+re.escape(name)+r' with '+re.escape(need)+r'[.!]?',self.request.strip(),re.I):
+       if any(row.get(z)for z in ('replayed','stale','partial','packaging_only','component')):return True
+       values={y.strip().casefold()for t in (row,row.get('attributes'),row.get('specifications'),row.get('facts'),row.get('specs'))if type(t)is dict and (t is row or not t.keys()&{'scope','component','replayed','stale','partial','packaging_only'} and all(k not in t or t[k]is not None and (t[k]==row.get(k)or k=='seller'and 'seller'not in row and type(t[k])is str and t[k].strip()and t[k]==row.get('seller_id')) for k in ('sku','offer_id','variant','seller','merchant','channel')))for x,y in t.items()if _words(x)==key and type(y)is str}
+       if values!={v.strip().casefold()}:return True
       for r in (row,row.get('facts'),*(x for x in (row.get('specifications'),row.get('attributes'))if type(x)is dict and len(x)==1 and not any(row.get(z)for z in ('replayed','stale','partial','component','packaging_only')))):
        if isinstance(r,dict)and any(_words(a)==key and type(b)is str and re.fullmatch('[a-z]+',b,re.I)and b.casefold()!=v.strip().casefold() for a,b in r.items()):return True
     return False
