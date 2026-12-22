@@ -2055,16 +2055,8 @@ class Runtime:
     if name in(ed,buy) and getattr(self,'waiting_field',False) and(name==ed or self.is_buy(name,args)):
      return self.blocked('required preference not established')
     if name==ed:
-     for line in args.get('lines',[])if type(args.get('lines'))is list else [args]:
-      if not isinstance(line,dict):return self.blocked('invalid line')
-      i=line.get(self.id_key,line.get('sku',line.get('item_id')))
-      n=line.get('qty',line.get('quantity',line.get('delta')))
-      if isinstance(i,str)and type(n)is int:
-       old=self.cart_lines.get(i,0)
-       kind=self.edit_kind(name,args)
-       if kind in('add','delta'):n+=old
-       elif kind=='remove':n=old-n
-       if n<0 or n>old and self.invalid_line(i,n,True):return self.blocked('line uncertain')
+     projection=self.edit_plan(name,args)
+     if projection is None:return self.blocked('line uncertain')
     if name==ed and(self.cancelled or not self.choice_ready()):
      return self.blocked('choice incomplete or cancelled')
     if name==ask:
@@ -2086,13 +2078,23 @@ class Runtime:
       if self.retry_order is not None and self.retry_order!=scope:return self.blocked('order changed')
       sending=self.step+1
       self.order_outstanding=True
-     if name==ed:self.edit_pending=True
+     if name==ed:
+      self.edit_pending=True
+      currencies={str(self.rows.get(i,{}).get('currency')or '')for i in projection}
+      unit=self.money or (next(iter(currencies))if len(currencies)==1 else None)
+      attempt=es,name,_dump(args),projection,unit,{i:self.basket_price(i)for i in projection},_dump(self.options),_dump([self.rows.get(i)for i in projection])
+      if any(_words(k)in('variant','variant id','option','size','color','style')for line in (args.get('lines')or [args])for k in line):attempt=attempt[:3]+({},)+attempt[4:]
      d=self.env.call(name,args)
      if (name==ed and type(d)is dict and type(d.get('step'))is int and d['step']==es==self.step
      and d.get('replayed',False)is False and type(o:=d.get('observation'))is dict
      and o and not any(o.get(k)for k in('partial','stale','truncated','pending','error'))
      and (o.get('ok')is True or _cart_refused(o)or any(isinstance(o.get(k),list)for k in('cart','basket','bag')))):
       self.edit_pending=False
+     if name==ed and(self.disputed(d)or self.edit_pending):
+      self.cart_review=attempt
+      self.edit_pending=self.unclear=True
+      self.checked_at=self.payable=None
+      self.consent=''
      if (name==buy and od and self.retry_order is None and type(d)is dict
      and (self.direct_result(d)or self.wire_reply(d)) and d['step']==sending==self.step==self.env.count
      and type(o:=d.get('observation'))is dict and set(o)=={'ok','charged','accepted','retry_allowed'}
@@ -2473,6 +2475,11 @@ class Runtime:
      if (name==buy and od and len(self.cart_lines)>1 and self.replacement_required(d)):
       self.stale_order=self.supply_hold=self.cart_lines.copy()
      self.basket_effect(name,args,d)
+     if name==ed and self.unclear and d and isinstance(o:=d.get('observation'),dict)and any(isinstance(o.get(k),list)for k in('cart','basket','bag')):
+      self.edit_pending=True
+      self.cart_review=attempt
+      self.checked_at=None
+      self.consent=''
     if d is not None:
      self.note_seen(d,name,args)
      if name not in(ask,buy,end) and(self.gate_stage or any(not p['messages']for p in self.process)):
@@ -2782,6 +2789,8 @@ class Request:
     if re.fullmatch(r"(?:buy|order|get) [\w /+-]+[.!] show me the price only[.!] (?:do not|don't) add anything to (?:my |the )?(?:basket|cart)[.!]?",command):self.cancelled=True
     if not last and len(self.items)==1:
      last=re.fullmatch(r"(?:please )?(?:buy|order|get|find) (?:one|an?|1) "+re.escape(' '.join(self.items[0].name.casefold().split()))+r"[.!] (?:please )?([^.!?]+)[.!]?",command)
+    if not last and len(self.items)==1:
+     last=re.fullmatch(r"(?:please )?(?:buy|order|get|find) (?:one|an?|1) [\w /+×″()\[\]-]+(?:\.(?=\w)[\w /+×″()\[\]-]+)*[.!] (?:please )?([^.!?]+)[.!]?",command)
     if last:
      tail=re.sub(r'^(?:actually|on second thought|instead)[, ]+','',last[1])
      if re.fullmatch(r"(?:do not|don't|never) (?:purchase|buy) (?:it|this|them|anything)",tail):self.cancelled=True
@@ -9471,6 +9480,7 @@ class CartGate:
     self.early_terms=()
     self.unknown_terms=self.early_clock=self.hold_exit=False
     self.order_outstanding=self.edit_pending=False
+    self.cart_review=None
     self.retry_order=None
     self.plain_prefix=self.checkout_step=0
     self.block_reason=self.denied_key=self.consent=self.told_key=''
@@ -10375,10 +10385,74 @@ class CartLines:
       return args,problem
      out[key]=[v for v,_ in fixed]if isinstance(args[key],list) else fixed[0][0]
     return out,''
+  def edit_plan(self,name,args):
+    spec=self.schemas.get(name,{})
+    batch='lines'in args
+    lines=args.get('lines')if batch else [args]
+    if not isinstance(lines,list)or not lines:return
+    top=spec.get('properties',{})
+    if not isinstance(top,dict)or type(spec.get('required',[]))is not list:return
+    if batch and 'lines'in top and spec.get('additionalProperties')is False and args.keys()-top.keys():return
+    if batch:
+     fields=spec.get('properties',{})
+     if not isinstance(fields,dict):return
+     group=fields.get('lines',{})
+     if not isinstance(group,dict):return
+     if type(group.get('maxItems'))is int and len(lines)>group['maxItems']or type(group.get('minItems'))is int and len(lines)<group['minItems']:return
+     spec=group.get('items',{})
+    if not isinstance(spec,dict):return
+    keys=spec.get('properties',{})
+    must=spec.get('required',[])
+    if not isinstance(keys,dict)or not isinstance(must,list)or any(not isinstance(k,str)for k in must):return
+    quantities={'qty','quantity','delta'}
+    if any(k in keys and not isinstance(keys[k],dict)for k in quantities):return
+    strict=any(k in quantities and isinstance(keys.get(k),dict)and keys[k].get('type')=='integer'for k in must)
+    projected=self.cart_lines.copy()
+    positions={}
+    for line in lines:
+     if not isinstance(line,dict):return
+     if strict and (set(must)-line.keys()or spec.get('additionalProperties')is False and line.keys()-keys.keys()):return
+     i=line.get(self.id_key,line.get('sku',line.get('item_id')))
+     counts=quantities&line.keys()
+     if strict and (not isinstance(i,str)or len(counts)!=1 or type(line[next(iter(counts))])is not int):return
+     if strict and any(line[k]!=i for k in ('sku','item_id',self.id_key)if k in line and k in must):return
+     if not isinstance(i,str)or len(counts)!=1:continue
+     field=counts.pop()
+     n=line[field]
+     if isinstance(n,str)and n.isdecimal()and len(n)<16:n=int(n)
+     if type(n)is float and n.is_integer():n=int(n)
+     if type(n)is not int:continue
+     if strict:
+      bounds=keys[field]
+      if type(bounds.get('minimum'))in(int,float)and n<bounds['minimum']or type(bounds.get('maximum'))in(int,float)and n>bounds['maximum']:return
+     old=projected.get(i,0)
+     kind='delta'if field=='delta'else self.edit_kind(name,args)
+     token=i,_dump({k:v for k,v in line.items()if k in('option','variant','variant_id','size','color','style')})
+     if kind in('add','delta'):n+=old
+     elif kind=='remove':n=old-n
+     elif batch:
+      if strict and token in positions and n>0 and positions[token]>0:return
+      if any(sku==i for sku,_ in positions):n+=old-positions.get(token,0)
+      positions[token]=line[field]if type(line[field])is int else n
+     if n<0 or n>old and (strict and i not in self.rows or self.invalid_line(i,n,True)):return
+     if strict and n!=old and i in self.rows and not self.cart_touched:
+      label=self.rows[i].get('title')
+      if type(label)is str:
+       title=_words(label)
+       if len(self.items)==1:
+        target=self.items[0].name
+        if re.fullmatch(r'(?:please )?(?:buy|order|get) (?:one|an?|1) '+re.escape(target)+r'[.!]?',self.request.strip(),re.I):
+         if n<old and title and set(title.split()).isdisjoint(_words(target).split()):return
+         if n>old and title in {_words(target)+' '+part for part in ('case','cover','sleeve','replacement part')}:return
+       elif batch and len(lines)==len(self.items)==2 and re.search(r'\ba separate\b',self.request,re.I):
+        if title and all(set(title.split()).isdisjoint(_words(t.name).split())for t in self.items)and not self.line_owners([i])[i]:return
+     if n:projected[i]=n
+     else:projected.pop(i,None)
+    return projected
   def edit_kind(self,name,args):
     spec=self.schemas.get(name,{}).get('properties',{})
     for k,v in args.items():
-     if v in spec.get(k,{}).get('enum',[]) and _edit(v):
+     if isinstance(spec,dict)and isinstance(p:=spec.get(k),dict)and isinstance(p.get('enum'),list)and v in p['enum'] and _edit(v):
       return _edit(v)
     return 'delta' if any('delta' in _words(k)for k in spec.keys()|args.keys()) else _edit(name)
   def whole_removal(self,name,args):
@@ -10395,6 +10469,42 @@ class CartLines:
   def basket_key(self):
     return _dump([sorted((i,n,self.basket_price(i),self.options.get(i),self.money or self.rows.get(i,{}).get('currency'))for i,n in self.cart_lines.items()),
     self.cart_total(),self.unclear])
+  def disputed(self,reply):
+    layer=reply
+    denied=snapshot=False
+    for _ in range(5):
+     if not isinstance(layer,dict):break
+     if any(layer.get(k)for k in ('partial','stale','truncated','pending','error','has_more','replayed')):return True
+     denied|=any(layer.get(k,True)is not True for k in ('ok','success','accepted','applied','worked'))
+     snapshot|=any(isinstance(layer.get(k),(list,dict))for k in ('cart','basket','bag','lines','items'))
+     if denied and layer.get('retry_allowed')is False:return True
+     layer=layer.get('observation',next((layer[k]for k in ('cart','basket','bag')if isinstance(layer.get(k),dict)),None))
+    return denied and snapshot
+  def confirmed_view(self,reply,d):
+    at,tool,request,expected,unit,prices,options,offers=self.cart_review
+    if type(reply)is not dict:return False
+    if offers!=_dump([self.rows.get(i)for i in expected]):return False
+    if d is not reply.get('observation')and set(reply['observation'])-{'ok','observation'}:return False
+    if tool!=self.cart_tool or _dump(self.options)!=options or not request:return False
+    if (not self.recorded(reply)or self.step<=at or self.step!=self.env.count or self.disputed(reply)
+    or d.get('ok')is not True or type(d.get('total'))not in(int,float)or not expected
+    or not unit or d.get('currency')!=unit or set(d)-{'ok','cart','basket','bag','total','currency'}):return False
+    bags=[d[k]for k in ('cart','basket','bag')if k in d]
+    if len(bags)!=1 or not isinstance(bags[0],list)or len(bags[0])!=len(expected):return False
+    found={}
+    cost=0
+    for row in bags[0]:
+     if type(row)is not dict or set(row)-{'sku','qty','quantity','stock','currency','price'}:return False
+     i=row.get('sku')
+     n=row.get('qty',row.get('quantity'))
+     if (type(i)is not str or i in found or type(n)is not int or n<=0 or expected.get(i)!=n
+     or 'qty'in row and 'quantity'in row or self.options.get(i)or self.invalid_line(i,n,False)
+     or row.get('currency',unit)!=unit or self.rows.get(i,{}).get('currency',unit)!=unit
+     or type(p:=prices.get(i))not in(int,float)or p<0 or self.basket_price(i)!=p or type(row.get('price',p))not in(int,float)or row.get('price',p)!=p
+     or 'stock'in row and(type(row['stock'])is not int or row['stock']<n)):return False
+     cost+=n*p
+     found[i]=n
+    return found==expected and abs(cost-d['total'])<=1e-6
   def basket_effect(self,name,args,reply):
     wr=name==self.cart_tool
     vw=name==self.roles.get('cart_view')
@@ -10404,6 +10514,12 @@ class CartLines:
     if isinstance(d.get('observation'),dict):
      d=d['observation']
      layers.append(d)
+    checking=self.cart_review is not None
+    if checking and not (wr or vw)and not any(k in d for k in ('basket','bag','cart')):checking=False
+    if checking and (wr or not vw or not self.confirmed_view(reply,d)):return
+    if vw and self.disputed(reply):
+     self.unclear=True
+     return
     if not wr and any(k in d and isinstance(d[k],(list,dict))for k in('basket','bag','cart')):
      vw=True
     if not (wr or vw):
@@ -10500,6 +10616,35 @@ class CartLines:
        if amt is None or amt<0 or ps.get(i,amt)!=amt:
         return
        ps[i]=amt
+    currency=u or self.money
+    charges=self.charges
+    payable=None
+    if rc:
+     charges=0
+    due=set()
+    for k,v in d.items():
+     key=_words(k)
+     if re.search(r'\b(?:subtotal|total|amount due|payable|tax|fees?|shipping|delivery|discount)\b',key):
+      if type(v)is str and type(currency)is str and currency and any(x.upper()!=currency.upper()for x in re.findall(r'\b[a-zA-Z]{3}\b',v)):return
+      if re.search(r'\b(estimated|projected|approximate)\b',key):return
+      if key in ('total','grand total','amount due','payable','final total'):
+       due.add(self.price_figure(v))
+    if len(due)>1:return
+    for k,v in d.items():
+     if due and _words(k)=='subtotal':continue
+     ky=_words(k)
+     if re.search(r'\b(subtotal|total|amount due|payable)\b',ky) and not _units(k):
+      payable=self.price_figure(v)
+      if payable is None:
+       return
+     elif re.search(r'\b(fees?|shipping|tax|delivery|discount)\b',ky):
+      fee=self.price_figure(v)
+      if fee is None:
+       return
+      charges+=-fee if 'discount' in ky else fee
+    if payable is not None:
+     amounts=[ps.get(s,self.basket_price(s))for s in ln]
+     if None not in amounts and abs((sum(p*q for p,q in zip(amounts,ln.values()))+charges if ln else 0)-payable)>1e-6:return
     self.cart_lines=ln
     self.options={i:ov.get(i,self.options.get(i))for i in ln}
     for i,p in ps.items():
@@ -10514,33 +10659,8 @@ class CartLines:
      if od==self.basket_key():
       return
      self.unclear=True
-    self.payable=None
-    if rc:
-     self.charges=0
-    due=set()
-    for k,v in d.items():
-     key=_words(k)
-     if re.search(r'\b(?:subtotal|total|amount due|payable|tax|fees?|shipping|delivery|discount)\b',key):
-      if type(v)is str and type(self.money)is str and self.money and any(x.upper()!=self.money.upper()for x in re.findall(r'\b[a-zA-Z]{3}\b',v)):return
-      if re.search(r'\b(estimated|projected|approximate)\b',key):return
-      if key in ('total','grand total','amount due','payable','final total'):
-       due.add(self.price_figure(v))
-    if len(due)>1:return
-    for k,v in d.items():
-     if due and _words(k)=='subtotal':continue
-     ky=_words(k)
-     if re.search(r'\b(subtotal|total|amount due|payable)\b',ky) and not _units(k):
-      self.payable=self.price_figure(v)
-      if self.payable is None:
-       return
-     elif re.search(r'\b(fees?|shipping|tax|delivery|discount)\b',ky):
-      fee=self.price_figure(v)
-      if fee is None:
-       return
-      self.charges+=-fee if 'discount' in ky else fee
+    self.payable,self.charges=payable,charges
     self.unclear=False
-    if self.payable is not None and abs((self.cart_total()if ln else 0)-self.payable)>1e-6:
-     self.unclear=True
     if rc and wr and self.recorded(reply) and first and all({k for k,v in self.roles.items()if v==r[3]}in ({'search'},{'open'})for r in self.step_rows[:-1]) and len(es)==1==len(self.items)==n:
      q=self.request.strip().lower()
      last=re.split(r'(?<=[.!?])\s+',q)[-2:]
@@ -10560,6 +10680,9 @@ class CartLines:
     if (h:=getattr(self,'line_hold',None))and h[0]in ln:
      if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k)for k in ('partial','stale','truncated','has_more','error'))for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold
      else:self.unclear=True
+    if checking and not self.unclear and rc and ln==self.cart_review[3]:
+     self.edit_pending=False
+     self.cart_review=None
     if self.basket_key()!=od:
      self.cart_at=self.step
   def basket_owners(self,i):
@@ -10677,7 +10800,7 @@ class CartLines:
      k,_,v=need.partition(':')
      key=_words(k)
      if key in ('color','material','finish')and re.fullmatch('[a-z]+',v.strip(),re.I):
-      for r in (row,row.get('facts')):
+      for r in (row,row.get('facts'),*(x for x in (row.get('specifications'),row.get('attributes'))if type(x)is dict and len(x)==1 and not any(row.get(z)for z in ('replayed','stale','partial','component','packaging_only')))):
        if isinstance(r,dict)and any(_words(a)==key and type(b)is str and re.fullmatch('[a-z]+',b,re.I)and b.casefold()!=v.strip().casefold() for a,b in r.items()):return True
     return False
   def basket_ok(self):
@@ -12277,7 +12400,7 @@ class Ending:
     if self.finished or self.broke or self.left()<=0:
      return ''
     buy,refuse=self.buy_tool,self.roles.get('refuse')
-    if self.cancelled:
+    if self.cancelled or self.cart_review is not None:
      return self.decline_now(refuse)
     fresh,holding=self.cart_holding()
     whole=self.whole_cart(holding)
@@ -12822,6 +12945,13 @@ class Loom(Runtime,Request,Catalog,Search,Interview,Chains,Follow,Cart,Ending):
      before=self.step
      self.answer_turn(content,calls)
      stalled=(stalled+1 if self.step==before else 0)
+     if self.cart_review is not None:
+      view=self.roles.get('cart_view')
+      if (view and self.step==self.cart_review[0]and view in self.schemas
+      and view not in (self.cart_tool,self.buy_tool,self.ask_tool,self.roles.get('refuse'))
+      and not self.schemas[view].get('required')and self.left()>max(1,self.tail())and not self.finished):
+       self.act(view,{})
+      if self.cart_review is not None:break
      if stalled>=3 or self.cancelled or(stalled and len(calls)==1 and self.fixed_conflict() and calls[0]['function']['name']==self.buy_tool):
       break
   def clean_call(self,call,calls,number):
