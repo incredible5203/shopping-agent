@@ -1,0 +1,64 @@
+product,currency,event,request,expected,orders,edits,passed,wire,pending,edit,reason
+olive oil,EUR,complete,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+olive oil,EUR,partial,Buy one olive oil.,0,0,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""}]",False,True,cart outcome unresolved
+olive oil,EUR,repeat,Buy one olive oil.,2,2,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+olive oil,EUR,pending,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+olive oil,EUR,old,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+olive oil,EUR,ambiguous,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+olive oil,EUR,changed,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",False,False,order changed
+olive oil,EUR,outdated,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",False,False,order changed
+olive oil,EUR,wrong_type,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+olive oil,EUR,wrong_step,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+olive oil,EUR,thrown,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+olive oil,EUR,empty,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+olive oil,EUR,conflict,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+olive oil,EUR,later,Buy one olive oil.,2,2,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""},{""args"":{""sku"":""pin-1""},""name"":""show_row""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+olive oil,EUR,alternate,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",False,False,order changed
+olive oil,EUR,duplicated,Buy one olive oil.,0,0,0,True,[],False,False,ambiguous tool
+olive oil,EUR,denial,Buy one olive oil.,0,0,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""}]",False,False,order not verified
+olive oil,EUR,cancel,"Buy one olive oil. On second thought, cancel my purchase.",0,0,0,True,[],False,False,order not verified
+olive oil,EUR,renew,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+olive oil,EUR,simple,Buy one olive oil.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+olive oil,EUR,cart_only,Buy one olive oil. Leave this order pending until I decide.,0,0,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""}]",False,False,order not verified
+saddle bag,NZD,complete,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+saddle bag,NZD,partial,Buy one saddle bag.,0,0,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""}]",False,True,cart outcome unresolved
+saddle bag,NZD,repeat,Buy one saddle bag.,2,2,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+saddle bag,NZD,pending,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+saddle bag,NZD,old,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+saddle bag,NZD,ambiguous,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+saddle bag,NZD,changed,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",False,False,order changed
+saddle bag,NZD,outdated,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",False,False,order changed
+saddle bag,NZD,wrong_type,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+saddle bag,NZD,wrong_step,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+saddle bag,NZD,thrown,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+saddle bag,NZD,empty,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+saddle bag,NZD,conflict,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+saddle bag,NZD,later,Buy one saddle bag.,2,2,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""},{""args"":{""sku"":""pin-1""},""name"":""show_row""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+saddle bag,NZD,alternate,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",False,False,order changed
+saddle bag,NZD,duplicated,Buy one saddle bag.,0,0,0,True,[],False,False,ambiguous tool
+saddle bag,NZD,denial,Buy one saddle bag.,0,0,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""}]",False,False,order not verified
+saddle bag,NZD,cancel,"Buy one saddle bag. On second thought, cancel my purchase.",0,0,0,True,[],False,False,order not verified
+saddle bag,NZD,renew,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+saddle bag,NZD,simple,Buy one saddle bag.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+saddle bag,NZD,cart_only,Buy one saddle bag. Leave this order pending until I decide.,0,0,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""}]",False,False,order not verified
+clamp,CAD,complete,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+clamp,CAD,partial,Buy one clamp.,0,0,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""}]",False,True,cart outcome unresolved
+clamp,CAD,repeat,Buy one clamp.,2,2,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+clamp,CAD,pending,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+clamp,CAD,old,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+clamp,CAD,ambiguous,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+clamp,CAD,changed,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",False,False,order changed
+clamp,CAD,outdated,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",False,False,order changed
+clamp,CAD,wrong_type,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+clamp,CAD,wrong_step,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+clamp,CAD,thrown,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+clamp,CAD,empty,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+clamp,CAD,conflict,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+clamp,CAD,later,Buy one clamp.,2,2,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""},{""args"":{""sku"":""pin-1""},""name"":""show_row""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+clamp,CAD,alternate,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",False,False,order changed
+clamp,CAD,duplicated,Buy one clamp.,0,0,0,True,[],False,False,ambiguous tool
+clamp,CAD,denial,Buy one clamp.,0,0,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""}]",False,False,order not verified
+clamp,CAD,cancel,"Buy one clamp. On second thought, cancel my purchase.",0,0,0,True,[],False,False,order not verified
+clamp,CAD,renew,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+clamp,CAD,simple,Buy one clamp.,1,1,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""},{""args"":{},""name"":""place_order""}]",True,False,order outcome unresolved
+clamp,CAD,cart_only,Buy one clamp. Leave this order pending until I decide.,0,0,1,True,"[{""args"":{""qty"":1,""sku"":""pin-1""},""name"":""set_line""}]",False,False,order not verified
