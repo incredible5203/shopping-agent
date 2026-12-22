@@ -1493,3 +1493,9 @@ Withdraw the earlier candidate recommendation. Trace the shopper's request, offe
 [Archive](agent_v103.py) · [Record](agent_v103.json) · [Build and controls](analysis/v103-build/README.md) · [Replay](analysis/v103-build/replay.md) · [Independent check](dist/gate-v103.json)
 
 The frozen source reconciles stated lines, checks known cart conflicts before sending, and keeps uncertain payment outcomes across intervening actions. In 3,128 synthetic visits, 1,270 supported orders were sent and no previously supported order was lost. Three unsupported transmissions remained in the extra 384 visits. The separate profiles, resource deltas and ungraded cases remain part of the decision. Release stays on hold.
+
+## December 22 · v104 plan after v103
+
+[Decision](update-plan-agent-v104-2026-12-22.md) · [Forward review](analysis/v104-plan/README.md) · [Function index](analysis/v104-plan/out/forward.csv.xz) · [Field lineage](analysis/v104-plan/out/lineage.csv.xz) · [Paired trials](analysis/v104-plan/out/comparison.csv) · [Replay](analysis/v104-plan/replay.md) · [Verification](analysis/v104-plan/out/verified.json)
+
+Approve the exact single-item instruction correction for implementation. It stopped three unsupported sends while preserving all 1,414 supported sends in the paired trials. Broader trials exposed independent failures in product identity, required facts, receipt scope, price changes and customer replies. Replacement and dialogue changes require separate proofs. Release remains on hold.
