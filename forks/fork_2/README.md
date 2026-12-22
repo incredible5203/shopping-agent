@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** The [v115 review](analysis/v116-plan/review-Codex.md) traces unintended payments, edits and missed requirements. The [v116 plan](update-plan-agent-v116-Codex-2026-12-22.md) selects the tested pause and report rules. [Evidence and reproduction](analysis/v116-plan/README-Codex.md) include failures after a cart change and new wording.
+
 **December 22, 2026.** [Frozen v115](freeze-agent-v115-Codex-2026-12-22.md) keeps explicit waits across interruptions and recognizes additional quotations and inscriptions. The [build log](build-log-agent-v115-Codex.md) and [dependency inventory](analysis/v115-build/README.md) include repeated results and open risks.
 
 **December 22, 2026.** The [v114 review](analysis/v115-plan/review-Codex.md) traces payment, cart and ownership errors. The [v115 plan](update-plan-agent-v115-Codex-2026-12-22.md) keeps three related reply changes after [controlled trials](analysis/v115-plan/design-Codex.md) and [1,192 case comparisons](analysis/v115-plan/coverage-Codex.tsv). Broader cancellation and automatic approval remain excluded.
