@@ -1,0 +1,45 @@
+method,local,bound,line,column,kind,statement
+Runtime.act,r,1959,1959,4,bind,r=self.roles
+Runtime.act,r,1959,1960,20,read,"buy,end,ask,ed=(r.get(k) for k in('buy','refuse','ask','cart'))"
+Runtime.act,r,1959,1961,11,read,"reads={r.get(k) for k in('search','open','offer','compare','cart_view')}-{None,buy,end,ask,ed}"
+Runtime.act,r,1959,2375,38,read,"if (name in reads and name in(r.get('open'),r.get('offer'),r.get('compare'))"
+Runtime.act,r,1959,2375,52,read,"if (name in reads and name in(r.get('open'),r.get('offer'),r.get('compare'))"
+Runtime.act,r,1959,2375,67,read,"if (name in reads and name in(r.get('open'),r.get('offer'),r.get('compare'))"
+Runtime.act,r,1959,2378,24,read,"review=(name==r.get('open') and not self.field_terms() and getattr(self,'field_guard',None)"
+Runtime.act,r,1959,2380,23,read,fresh=(name==r.get('open') and self.read_reply(d)
+Runtime.act,r,1959,2396,74,read,if (self.supply_hold==self.cart_lines and name in reads and name==r.get('open')
+Ending.rescue_plan,r,11648,11648,4,bind,r=self.roles
+Ending.rescue_plan,r,11648,11653,33,read,"or any(t[3] in(self.buy_tool,r.get('refuse')) or not self.cart_lines and t[3]==self.cart_tool for t in self.step_rows)):return"
+Ending.rescue_plan,r,11648,11654,37,read,"search,detail,edit,view,buy,ask=(r.get(k) for k in('search','open','cart','cart_view','buy','ask'))"
+HrCore.hr_turn_args,roles,15981,15981,4,bind,roles=self.roles
+HrCore.hr_turn_args,roles,15981,15982,18,read,if turn.name==roles.get('ask'):
+HrCore.hr_turn_args,roles,15981,15988,18,read,if turn.name==roles.get('cart'):
+HrCore.hr_turn_args,roles,15981,15992,50,read,turn.many=self.compare_target() if turn.name==roles.get('compare') else None
+HrCore.hr_turn_targets,roles,16002,16002,4,bind,"roles,name,args,target=self.roles,turn.name,turn.args,turn.target"
+HrCore.hr_turn_targets,roles,16002,16003,26,read,"if target and name in(roles.get('open'),roles.get('offer')) and str(args.get(target)) in self.gone:"
+HrCore.hr_turn_targets,roles,16002,16003,44,read,"if target and name in(roles.get('open'),roles.get('offer')) and str(args.get(target)) in self.gone:"
+HrCore.hr_turn_targets,roles,16002,16006,13,read,"if name==roles.get('cart') and any((_count(v) or 0)<0 for v in args.values() if not isinstance(v,str)):"
+HrCore.hr_turn_targets,roles,16002,16013,37,read,"turn.plain={tool for job,tool in roles.items() if job!='search'}"
+HrCore.hr_turn_targets,roles,16002,16016,56,read,if not turn.ending and self.left()<=self.tail() and(roles.get('buy') or roles.get('refuse')):
+HrCore.hr_turn_targets,roles,16002,16016,76,read,if not turn.ending and self.left()<=self.tail() and(roles.get('buy') or roles.get('refuse')):
+HrCore.hr_turn_cache,roles,16041,16041,14,bind,"name,args,roles=turn.name,turn.args,self.roles"
+HrCore.hr_turn_cache,roles,16041,16043,33,read,if not turn.ending and name!=roles.get('cart') and turn.mark in self.recent:
+HrCore.hr_turn_cache,roles,16041,16045,18,read,"turn.readers={roles.get(r) for r in('search','open','offer','compare')}-{None}"
+HrCore.hr_turn_cache,roles,16041,16050,69,read,"self.known_result(name,args) if name not in turn.plain and(name==roles.get('search') or self.shapes.get(name)) else '')"
+HrCore.hr_turn_cache,roles,16041,16052,15,read,"if name==roles.get('search') and self.records_in(self.known_page(name,args)):"
+HrCore.hr_turn_cache,roles,16041,16056,49,read,if target and name in turn.readers and name!=roles.get('compare') and(
+HrCore.hr_carry_views,roles,16325,16325,14,bind,"name,seen,roles=job.name,job.seen,self.roles"
+HrCore.hr_carry_views,roles,16325,16328,9,read,"talk=roles.get('cart'),roles.get('buy'),roles.get('refuse'),roles.get('ask')"
+HrCore.hr_carry_views,roles,16325,16328,27,read,"talk=roles.get('cart'),roles.get('buy'),roles.get('refuse'),roles.get('ask')"
+HrCore.hr_carry_views,roles,16325,16328,44,read,"talk=roles.get('cart'),roles.get('buy'),roles.get('refuse'),roles.get('ask')"
+HrCore.hr_carry_views,roles,16325,16328,64,read,"talk=roles.get('cart'),roles.get('buy'),roles.get('refuse'),roles.get('ask')"
+HrCore.hr_carry_views,roles,16325,16335,13,read,if name==roles.get('open') and self.facts_from.get(name) is False:
+HrCore.hr_carry_views,roles,16325,16336,17,read,"skip=talk+(roles.get('search'),)"
+HrCore.hr_carry_views,roles,16325,16340,8,write,roles['open']=other
+HrCore.hr_carry_views,roles,16325,16341,52,read,if self.facts_from.get(name) is False and name!=roles.get('open') and not roles.get('offer'):
+HrCore.hr_carry_views,roles,16325,16341,78,read,if self.facts_from.get(name) is False and name!=roles.get('open') and not roles.get('offer'):
+HrCore.hr_carry_views,roles,16325,16342,6,write,roles['offer']=name
+HrCore.hr_carry_books,roles,16365,16365,19,bind,"name,args,seen,roles=job.name,job.args,job.seen,self.roles"
+HrCore.hr_carry_books,roles,16365,16366,13,read,if name==roles.get('search') and self.names_code(args):
+HrCore.hr_carry_books,roles,16365,16369,13,read,if name==roles.get('search') and self.records_in(seen):
+HrCore.hr_carry_books,roles,16365,16371,13,read,if name==roles.get('cart_view'):
