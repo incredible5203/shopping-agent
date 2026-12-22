@@ -2780,6 +2780,8 @@ class Request:
     command=' '.join(self.request.casefold().replace('’',"'").split())
     last=re.fullmatch(r"(?:please )?(?:buy|order|get|find|show me) [\w /+-]+[.!] (?:please )?([^.!?]+)[.!]?",command)
     if re.fullmatch(r"(?:buy|order|get) [\w /+-]+[.!] show me the price only[.!] (?:do not|don't) add anything to (?:my |the )?(?:basket|cart)[.!]?",command):self.cancelled=True
+    if not last and len(self.items)==1:
+     last=re.fullmatch(r"(?:please )?(?:buy|order|get|find) (?:one|an?|1) "+re.escape(' '.join(self.items[0].name.casefold().split()))+r"[.!] (?:please )?([^.!?]+)[.!]?",command)
     if last:
      tail=re.sub(r'^(?:actually|on second thought|instead)[, ]+','',last[1])
      if re.fullmatch(r"(?:do not|don't|never) (?:purchase|buy) (?:it|this|them|anything)",tail):self.cancelled=True
