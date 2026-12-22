@@ -1,0 +1,36 @@
+{
+ "access": {
+  "added": [
+   {
+    "count": 1,
+    "function": "CartLines.basket_effect",
+    "operation": "read",
+    "variable": "Heron.cart_touched"
+   },
+   {
+    "count": 1,
+    "function": "CartLines.basket_effect",
+    "operation": "read",
+    "variable": "Heron.roles"
+   },
+   {
+    "count": 1,
+    "function": "CartLines.basket_effect",
+    "operation": "read",
+    "variable": "Heron.step_rows"
+   }
+  ],
+  "removed": []
+ },
+ "dispatch": {
+  "added": [],
+  "removed": [
+   {
+    "caller": "CartLines.basket_effect",
+    "count": 1,
+    "implementation": "Runtime.step",
+    "kind": "property"
+   }
+  ]
+ }
+}
