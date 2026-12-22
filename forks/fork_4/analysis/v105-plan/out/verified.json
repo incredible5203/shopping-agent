@@ -1,0 +1,282 @@
+{
+ "archive_commit": "d851645967e59455b23665c4f96cf72106f21ef2",
+ "artifact": "d9e44c26fc3177e68978e7a757744213965d0408bc2d4807cded4e5c330b0760",
+ "baseline": "9879171805dbeca15fe5c73e040236a91158f7d58301624b11b61f06c59b4d44",
+ "build_commit": "c6283b1e712ce34ddbda881ce64f90df2bf661de",
+ "changes": {
+  "A": [
+   "Request.read_request"
+  ],
+  "ACF": [
+   "Runtime.act",
+   "Request.read_request",
+   "CartLines.invalid_line"
+  ],
+  "ACFRQ": [
+   "Runtime.act",
+   "Request.read_request",
+   "CartLines.invalid_line"
+  ],
+  "ACG": [
+   "Runtime.act",
+   "Request.read_request",
+   "CartLines.invalid_line"
+  ],
+  "AF": [
+   "Request.read_request",
+   "CartLines.invalid_line"
+  ],
+  "AK": [
+   "Runtime.act",
+   "Request.read_request"
+  ],
+  "AKF": [
+   "Runtime.act",
+   "Request.read_request",
+   "CartLines.invalid_line"
+  ],
+  "AKP": [
+   "Runtime.act",
+   "Request.read_request",
+   "CartLines.basket_effect"
+  ],
+  "APMJ": [
+   "Request.read_request",
+   "CartLines.basket_effect",
+   "CartLines.invalid_line"
+  ],
+  "B": [
+   "Request.read_request"
+  ],
+  "BKP": [
+   "Runtime.act",
+   "Request.read_request",
+   "CartLines.basket_effect"
+  ],
+  "BKPJ": [
+   "Runtime.act",
+   "Request.read_request",
+   "CartLines.basket_effect",
+   "CartLines.invalid_line"
+  ],
+  "C": [
+   "Runtime.act"
+  ],
+  "F": [
+   "CartLines.invalid_line"
+  ],
+  "G": [
+   "CartLines.invalid_line"
+  ],
+  "GRQ": [
+   "Runtime.act",
+   "CartLines.invalid_line"
+  ],
+  "GRQH": [
+   "Runtime.act",
+   "CartLines.invalid_line"
+  ],
+  "H": [
+   "CartLines.invalid_line"
+  ],
+  "J": [
+   "CartLines.invalid_line"
+  ],
+  "K": [
+   "Runtime.act"
+  ],
+  "M": [
+   "CartLines.basket_effect"
+  ],
+  "P": [
+   "CartLines.basket_effect"
+  ],
+  "PM": [
+   "CartLines.basket_effect"
+  ],
+  "Q": [
+   "CartLines.invalid_line"
+  ],
+  "R": [
+   "Runtime.act"
+  ],
+  "U": []
+ },
+ "counts": {
+  "arms": 26,
+  "focused_summary_rows": 136,
+  "panel_arms": 24,
+  "static_only": 825,
+  "visits_per_arm": 3512
+ },
+ "decision": "Stage B, schema-aware K and scoped J independently. Couple negative receipts with no-repeat and fresh reconciliation. Do not promote BKPJ.",
+ "files": {
+  "answers.csv": "900e60316915534987a1548a76b63f2a915b06af97709689af1515b79b9d4bf8",
+  "archive-entry.csv": "7d55bb43e9a61387f7f5c18419b2f6b8d3b9120cc294cd2ef0b69c45d5972467",
+  "archive-novel.csv.xz": "b937c276989fb08333f92e2a187b5f98d13f52e62c2b3fbf238264d22a9e9bb9",
+  "archive-procedure.csv": "ef4df8839b03cc92110a9b2f9e665e2c88d580068b981f4c55587158b95ad37a",
+  "cart.csv": "90385733cdffbe56a13c29501ee9339f84d46b562efd6855b62e596d5343389e",
+  "change-authority.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-cancellation.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-catalog-stops.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-challenge-stops.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-challenge.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-dialects.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-direct.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-flips.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-fresh.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-hint-visits.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-independent.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-journeys.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-novel.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-other-visits.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-scope.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-swaps.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-test-boundary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "change-test-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "changed-bindings.csv.xz": "43849ce58ef114928ff1b3d2a0cda839110ee86c17b25a17395c22be599635eb",
+  "changed-sites.csv.xz": "9492a20bb69a2eb12b4537859f86598a01b9c750e8e15d27540690deefbb0e6e",
+  "comparison.csv": "1eed83c033bedb7cc9ecee823483a866bcae55a328bc8041b4e99e8c55528eaa",
+  "confirmation.csv.xz": "9c6b940c461eb34c9033ee0c31340272171e989404b73a348833582bc0b2c8b6",
+  "definitions.csv.xz": "199fd0dfb6f5033c96a89d2a98f1680c016acc413aac9bad0d840ba0278c968f",
+  "diff-authority.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-cancellation.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-catalog-stops.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-challenge-stops.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-challenge.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-dialects.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-direct.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-flips.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-fresh.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-hint-visits.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-independent.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-journeys.json.xz": "61d3b895e0f3167202e448518ae3b055e96ff437add209460e852853a6071627",
+  "diff-novel.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-other-visits.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-scope.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-swaps.json.xz": "fa9938aff33ce3c22938069174b6db5c1683bcaef41fe977a0af8401f306f293",
+  "diff-test-boundary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "diff-test-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "draft-results.csv": "a2fd5a3c0a6ca6307ccaf2ce66cc8f2bf0e3d33833f10f14fa0efb82b1cb08b0",
+  "drafts.csv.xz": "e4dc5884080e603537d0ce9ffbb361883b5070bbdee0bfd14c4d9288e7cc1255",
+  "edits.csv.xz": "923f1124888ea81cfb1e69e837a00452744861fbf7b6fb13341bd0783f7ed582",
+  "extra-authority.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-cancellation.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-catalog-stops.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-challenge-stops.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-challenge.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-dialects.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-direct.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-flips.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-fresh.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-hint-visits.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-independent.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-journeys.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-novel.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-other-visits.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-scope.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-swaps.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-test-boundary.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "extra-test-orders.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "final-authority.csv": "2a3142e7c5c80bac7ed8edf10a5f85c11692a86d66ad3ca11ba4b0305c9b9ddf",
+  "final-cancellation.csv": "c1205b3f008c0eca554503b2d6db49aeec573e6a7d928f3ed30088ac12225f12",
+  "final-catalog-stops.csv": "382d8d5297141050e34f860e68f6f2f3adf5305155e8b520130052a97ec2023f",
+  "final-challenge-stops.csv": "a16e283bf1c86402e26d8a4cbd4c3d564008d2d6dc9961b838ffa8ae1a485043",
+  "final-challenge.csv.xz": "6f31046759e0946d0eb49dedfe8b36742da39fffa031854586d5ae681169982c",
+  "final-changed-bindings.csv.xz": "18051de8203afef4794e38ea4ead75ae16acffaf7a68415fdd8fbabecaa6ead9",
+  "final-changed-sites.csv.xz": "1a1c52807e02ae65dcac2a1aad7211cc4d1ad9c06ad9f75837e425010bb9860f",
+  "final-definitions.csv.xz": "c4da6f249041481ded67d34787eb6335ccfde18e6f43465cc430bbdc6acf7aeb",
+  "final-dialects.csv": "00e61511e926351662811947ef4f50120a132f1cf39a6dfd8002be9883119d96",
+  "final-direct.csv": "52a88c354fdc5e5af85a3844bbb5e8897a3e68f650fb14a9ba32b49ee9398ac3",
+  "final-edits.csv.xz": "764cc99530fd702a783a71e32fd10a8997b992da51bd07b3916e3067d4607d7d",
+  "final-flips.csv": "a0c46c88d1e9c047d514b9fcc5ada8f8626c9d030a08e857bf0e7f67ee2b9852",
+  "final-fresh.csv": "c1eca1dff1204f4ae077b7328a4e5ecdc19087a6b23b010cb808e9d6c05038c3",
+  "final-hint-visits.csv": "60a266001a4ebff6e77558d4bef90a9edac4e4f7bd1cdd4ee8a2781e15a3669b",
+  "final-independent.csv.xz": "85b10ed7ec4edc8592a3d3a575aa710e35196d07abd42bf6c30ac59869dcaf1d",
+  "final-journeys.csv": "532664c4a650a617ca5cd4d26502d9c32a7f51ca1cdf8d25f178326b947deb5e",
+  "final-late.csv": "3699a0498267401cae51189b9d719040b8a7b10a6ebcca201b25e4f8ae8320b3",
+  "final-novel.csv": "52ed2f252ba691b485e568a0d156dcb66f6f31d2693725d3fdda40114c2d2990",
+  "final-other-visits.csv": "3be76b1ce5fb52ebde8ee12cae7858600a0cf48c2d2b50f7f618427133dca7d0",
+  "final-physical-receipts.csv.xz": "82104a18527d3b6eea8cd6bfc75e67ea514cb75a64bdb248e506b2c01bd57bd4",
+  "final-scans.json": "a9f91de75f269a62595cbf8a9e37cda0dac8b67d63c94e7742ccc2709072ec51",
+  "final-schema.csv": "abea75b0726e20e4272f0964ce6461de7c9624dad04d34240ee7248304cde896",
+  "final-scope.csv": "2433daea3bfca980e32b83e9bdd796b10c04fb6870ea9be21e92dd0bb1bb2d80",
+  "final-swaps.csv": "49dba07c040da7275e0f79db01d109520466e7856d292d974a9dd58ceca002b0",
+  "final-test-boundary.csv": "cb41c4ad82481fa44104a89a4e12181efeca2a1e83cb80b3afa790e9fb78a174",
+  "final-test-orders.csv": "2a68ee9b7a0d5e165ad1f27e1f816fd11009350342ad6523dd339f42212d3c78",
+  "final-transfer.csv.xz": "b3528a4666b6538f18b8e64430e28ea75acc1c84528a0f82e189d5796d69a602",
+  "final-transitions.csv.xz": "a30c47e3f470b73f6804e39e96880a1628a1c119655c1849b2a62ffb8cf293b9",
+  "focused.csv": "a2c09ffe7b22adc0513914e9d1311fbfd4c2d01eac90f77e2e96b3c53bc5ffd0",
+  "follow.csv": "e4b95c9922e47d211d298d73979f341a9b53388499c53f3504497fe97163ce47",
+  "forward.csv.xz": "da27f116783da08be4f39cac9a3f9968c93ca2c76a43fa91fcfdce55c8b907ac",
+  "forward.json": "d806cfb143f7a162a08a521b279d7735a0460a9ee6e3fe0a7ca7ccfe856fac5e",
+  "fresh.csv": "909444e39c0efdc8ddbc87255733346ff5f944afc28a66d05264a23929f2f5f9",
+  "journeys.csv.xz": "0400b7a92a5c09e5414cac5ced83ae22cd0bcd01706ce0038d91ef74cb6b883f",
+  "keys.csv.xz": "0c086c9e3de8938e4654bed9bf03591f49bb212b3884c0e79a2b0bfe1ad96eb8",
+  "keys.json": "cfdc93fedea8b49d800c49fe82ea87ee86cdc3d77fc3790c2c95a9e910f4e7d9",
+  "late.csv.xz": "db7879ca31e7ab2d1cc6ade54550e43c26d30679a1a923a38557186dd428f38d",
+  "limits.csv.xz": "9d530aa0b62c4af81edbb3fc60ed2764699a5edfbad91d1d49c5a017e8d4075e",
+  "lineage.csv.xz": "2144c90fe7d4452549f8b57aba5dbf681445dc021468611fdc2296326653e96f",
+  "money.csv": "1c464795c13cf5ee7f0646960998c0a5b20136a9c0a72fe85b12b2a81ea27912",
+  "more-changed-bindings.csv.xz": "10d45566a5c80ae742f3edf0a48a791020d7dbdffa4820c7dc9bfbf6e71be166",
+  "more-changed-sites.csv.xz": "046c4adde1d78fa398120829ac0e061777e3be73acaead5a49c027b12108b680",
+  "more-definitions.csv.xz": "c21a45f55137d49f5bdcfd32417e0b1db38f0422ff55acb8fe2acdb6e8f46710",
+  "more-journeys.csv.xz": "e4eaa1c2786fea41dd818e188f67b5fed44b3e4ab994922b831d332c391a2eed",
+  "more-scans.json": "d5bec81c963a6aa3dd38f7211c3610895648c1b715b5eaac9a7b6edee16c6fde",
+  "more-transfer.csv.xz": "37cca6768c8dc7153c47b9d321b8df756b1a9c50d13c17c846200f6c7d55f3be",
+  "more-transitions.csv.xz": "d9cccd6822ceb28df12c31b0a74dc51361fe16ddc901ca5ded6977e6e9df13a6",
+  "obligations.csv": "c88ed57bfc5839fb5d1914e5ffbcf17b00e1348518af56f41fd24edb845ea7bc",
+  "observations.csv.xz": "db81f4de7c7ff454917e743a6935a4c3fc3aa5267ef07417c0fa73155016549e",
+  "panel-authority.csv.xz": "96dcc663015ac030c67757fce74e791e0a873d84d355f0c759b72382ab35d45b",
+  "panel-cancellation.csv.xz": "740226ccf5714588209412a1c94bb668a954acfda4a1d3ec2967448d970d1424",
+  "panel-catalog-stops.csv.xz": "80982326c441219e77dd4161d52d16b431ed1a7e8245283de82ccb41facae463",
+  "panel-challenge-stops.csv.xz": "9c377d89e2d999a59bda93a66f5b21a1e237a310c464012a450eeffa13023b1e",
+  "panel-challenge.csv.xz": "dbb0a36189cc6a99cb528c86d3eec0b124335b9b76abee9ee84779618b3478d5",
+  "panel-dialects.csv.xz": "bc3a341faa2114f1c19e681fe935d08ba8ca5657b65a7eee9d83b7668182cd40",
+  "panel-direct.csv.xz": "ba53d86d365d47ddc0cb5ef92af6478df45c4bd2a0feb19fb43bd0c21e9207f0",
+  "panel-flips.csv": "d421c350de9b35b8199d3fdef6f200eb2baf9931259c5c6398237b5f823cca7e",
+  "panel-fresh.csv.xz": "a9ac3e78a481b85bb6b822e84f47ec9160fd23b8f76597f612da06c682b41a00",
+  "panel-hint-visits.csv.xz": "3d7f98ec36709bf63825445d056efa07c8445bc7d13109c471c47fff454f29f6",
+  "panel-independent.csv.xz": "aa4a9756d3869c6f7a09c3158a927825673e6fa4435628bb1638777b00724e0c",
+  "panel-journeys.csv.xz": "4f26639c77399176022d8c0ae29cf680f47a5afaeff83b7cc9132270b5f1749e",
+  "panel-novel.csv.xz": "d70b8f62e12694af2de5ad92c7cc2d0c2bdfe9a128a60d3e12dc727d0e5161ce",
+  "panel-other-visits.csv": "b2d5e2c0c5558ee09ed81bf3f4ecfac51d1c10ac9e3a0bce54f3e241e14f6708",
+  "panel-scope.csv.xz": "9fedc9ae30c5ff9ab3d8fcf606d81f1a4a20fac43ad53f027912d820ee8dc6b2",
+  "panel-swaps.csv.xz": "b24898a94e9ba5476daae4df333b8c9c571162ecfaf26b16b72f8fd309e0655e",
+  "panel-test-boundary.csv.xz": "c136340d47ee6cfc7d8e6fbf826735c8738f13f5aa221b2758fc2501a8343830",
+  "panel-test-orders.csv.xz": "97c4d2f5a3505f2a0c0c5fc01045256a5504e9b2f1f14d3b95f5411750c8f6e8",
+  "panels.csv": "eea0a6fded5441004fe346805bb182da3f7dd868b2c250d8f5d187e645792bce",
+  "physical-receipts.csv.xz": "65040b1b3c11325edeea57223443fb109ecb2fd4fc82b33ebb1d3d02cea8e04c",
+  "plus-authority.csv.xz": "6d6334d9527f1c4000e2a13bdbcf2665a6c5f580b2437d11a8b5a35557ad7f43",
+  "plus-cancellation.csv": "b38bac8336b61bd499f28c7f3f4c656c87e70cc9526ad83b823b6f3f6023d286",
+  "plus-catalog-stops.csv.xz": "6fc09ddfbbbd8f80f131e06a421460161bf8d3694d049bef53bb922eacf2c995",
+  "plus-challenge-stops.csv.xz": "74662bf75a24b8fa4cf41b7c931935951c18176f1e5990fd8a5dd40fdf1d5972",
+  "plus-challenge.csv.xz": "fb348e7b7f882e19f4aee55f4a3d12e5d4242f2a49ba8a3b093e64501e28a664",
+  "plus-dialects.csv.xz": "62b57b70477026e3bc0fb4ca465952bbac3959eed1f8589567eae9976ba233ad",
+  "plus-direct.csv.xz": "ecf54e425564135927b7930df85821658237e022ae77d201ce483ef862f895b2",
+  "plus-flips.csv": "55e990933610fdeabacab4cedca2fe17dcf3117b41ae903ec916ddb9918e3e7e",
+  "plus-fresh.csv.xz": "14582ea94f52fafa3144512412e1e0c657134e25e548cbb0db428bf7be6de93f",
+  "plus-hint-visits.csv": "de28a63a54b6f8413aaff9ccd6272eb891237672fbf02ac2b9b14620443eb38b",
+  "plus-independent.csv.xz": "6eb6f6460589d2b5e1ffd9d9faaa1aeda0f055f5f77b16a5c4f8c5de7f4b7849",
+  "plus-journeys.csv": "e9d269e6cc1ffa70dca91e325cae52ce39a4f9b8fdda772146c03cc523970320",
+  "plus-novel.csv.xz": "4871c38071d8e309c34bbfc891be4139daacbd975b73e9babf8f8e84d7018b88",
+  "plus-other-visits.csv": "a3954da3887db8f811817ada6051b59fa947a0649a27a4128fef6dfa1e3f2909",
+  "plus-scope.csv": "14b6997ea1a5b24b03fcae0740ed0a6f0224b3c1c9403a549df0c9c4e9be1546",
+  "plus-swaps.csv": "b6ca3c9fce451e427c055714278b8fff3376c06689027caef749488eb6849a32",
+  "plus-test-boundary.csv.xz": "791c2689a77b4399ef13cf5f55a5a87fba67fad1292a5e4f9d6bb4c74f152e72",
+  "plus-test-orders.csv.xz": "6e398911d143b8225acdf5e1205b029d9bb9b910822f8790a5fa0968d1185e77",
+  "recovery.json": "1735c146f95faf435d34b9a10ce0f7d78c634ef91ea6f1f6977d2650ac7a277c",
+  "repair.csv.xz": "ec721128a57c8e4141ca33b7b255811aa7f56f85630cd1bcf4f3333c701c373c",
+  "revision.csv.xz": "603515757e3f3cd4b73de7136189e33236d5bc7b2221d60d78059b7296f6c8d9",
+  "scans.json": "c7088a92b3531dcaa21162e8c9a7821835332f1432167022a80c64df59d0f9b8",
+  "schema.csv.xz": "87930974d4ad63ef789126de7de31e7d9ea12aaff38025bf15e2cddf4a11757e",
+  "scope.csv.xz": "b37fe724a48ad1428f0c3ebeda40d5888bd07287df9460a672283ad3dbc153ff",
+  "settlement.csv": "c8ce1776f4b4c3906ec8d545b9525156ecdaea507aab03abed57166271fab0f4",
+  "target-journeys.csv.xz": "bdfde9ca4a10eb5619f2db121a8c961f9730faa8493bce586e628e61349009e5",
+  "transfer.csv.xz": "d45ffe4020c86af05b0b8a74fb5829f884d7523f32cbdc8c6d2c766ee8e89edd",
+  "transitions.csv.xz": "3be174d054389dafc20d3ae10dc6bc075609d433bd42e8f96b63d68425e30a6b"
+ },
+ "recipe": "37af824b434b16506bf424a29d632991a66ba04ffc49d76f8f775f7594ab0ea6",
+ "release": "hold",
+ "source_commit": "4145f4a636e9fe9229615fe8cf96b458d97f16d1"
+}

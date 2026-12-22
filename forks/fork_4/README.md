@@ -1505,3 +1505,9 @@ Approve the exact single-item instruction correction for implementation. It stop
 [Archive](agent_v104.py) · [Record](agent_v104.json) · [Build and controls](analysis/v104-build/README.md) · [Verification](analysis/v104-build/out/verified.json) · [Independent check](dist/gate-v104.json)
 
 An exact escaped product name now allows the original trailing instruction to reach the cancellation, cart-only and confirmation checks. In 3,512 paired visits, all 1,414 supported sends were preserved, three unsupported sends were held and 370 remain ungraded. Unknown or abbreviated product names, later reversals, price changes and incomplete product evidence remain unresolved. The local freeze does not authorize submission.
+
+## December 22 · v105 plan after v104
+
+[Decision](update-plan-agent-v105-2026-12-22.md) · [Forward review](analysis/v105-plan/README.md) · [Function map](analysis/v105-plan/out/forward.csv.xz) · [Field lineage](analysis/v105-plan/out/lineage.csv.xz) · [Key expressions](analysis/v105-plan/out/keys.csv.xz) · [Paired results](analysis/v105-plan/out/comparison.csv) · [Targeted effects](analysis/v105-plan/out/focused.csv) · [Recovery](analysis/v105-plan/out/recovery.json) · [Replay](analysis/v105-plan/replay.md) · [Verification](analysis/v105-plan/out/verified.json)
+
+Prioritize negative cart receipts, prohibited repeats and verified fresh reads as one change. Test instruction recovery, typed edits and scoped product contradictions independently. The proposed combination preserved all 1,414 supported sends on the general panels but retained wrong actions in new scenarios. It remains a comparison point. Release stays on hold.
