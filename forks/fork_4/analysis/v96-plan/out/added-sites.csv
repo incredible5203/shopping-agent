@@ -1,0 +1,54 @@
+scope,line,offset,kind,expression,value,value_type,against
+CatalogRows.absorb.walk,3083,10,Assign,node,"{k: v.copy() if type(v) is dict else v for k, v in node.items()}",DictComp,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3083,10,Name.Store,node,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,16,Name.Load,k,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,29,call,type,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,29,Name.Load,type,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,34,Name.Load,v,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,39,Name.Load,dict,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,18,call,v.copy,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,18,mapping.copy,v,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,18,Attribute.Load,v.copy,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,18,Name.Load,v,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,49,Name.Load,v,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,55,iterate,"(k, v)",node.items(),Call,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,55,Name.Store,k,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,57,Name.Store,v,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,62,call,node.items,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,62,Attribute.Load,node.items,,,cache + alias-cases + cache-work + recovery + retained-C
+"CatalogRows.absorb.walk.<DictComp@3083,15>",3083,62,Name.Load,node,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3084,10,Assign,z,"{**old, **node}",Dict,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3084,10,Name.Store,z,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3084,12,dict,,old,Name,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3084,12,dict,,node,Name,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3084,15,Name.Load,old,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3084,21,Name.Load,node,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3085,13,call,str,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3085,13,Name.Load,str,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3085,17,call,_fact_block,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3085,17,Name.Load,_fact_block,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3085,29,Name.Load,old,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3085,36,call,str,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3085,36,Name.Load,str,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3085,40,call,_fact_block,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3085,40,Name.Load,_fact_block,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3085,52,Name.Load,z,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3086,12,Assign,self.word_cache,"(-1, set())",Tuple,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3086,12,Attribute.Store,self.word_cache,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3086,12,Name.Load,self,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3086,32,call,set,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3086,32,Name.Load,set,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3087,12,Assign,self.unit_cache,"(-1, {})",Tuple,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3087,12,Attribute.Store,self.unit_cache,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3087,12,Name.Load,self,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3088,13,call,str,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3088,13,Name.Load,str,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3088,17,Name.Load,old,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3088,23,call,str,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3088,23,Name.Load,str,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3088,27,Name.Load,z,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3088,30,call,self.__dict__.pop,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3088,30,mapping.pop,self.__dict__,'hr_memo',str,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3088,30,Attribute.Load,self.__dict__.pop,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3088,30,Attribute.Load,self.__dict__,,,cache + alias-cases + cache-work + recovery + retained-C
+CatalogRows.absorb.walk,3088,30,Name.Load,self,,,cache + alias-cases + cache-work + recovery + retained-C

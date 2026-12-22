@@ -1374,3 +1374,15 @@ The earlier candidate preserved product restrictions before one neutral budget r
 [Revised plan](update-plan-agent-v95-2026-12-22.md) · [Race evidence](analysis/v95-race61/README.md) · [Eight dependency reviews](analysis/v95-race61/dependencies.md) · [Coverage](analysis/v95-race61/out/coverage.csv) · [Method and variable map](analysis/v95-race61/out/dependency-methods.csv) · [Source reconciliation](analysis/v95-race61/out/inventory.json) · [Replay](analysis/v95-race61/replay.md) · [Verification](analysis/v95-race61/verify.md) · [Manifest](analysis/v95-race61/out/verified.json)
 
 Kite v2 used v83 in Race 61. The review found that v94 can lose an explicitly separate product, bind two sets of requirements to one owner and discard their compatibility link. The local Z experiment couples separation to a one-to-one order check. On 160 simulated visits it preserved 92 matching baskets, gained 36 and withheld 24 wrong orders. Two further panels exposed why owner repair alone is unsafe. The pre-edit, typed comparison, dialogue, cache and payment risks remain open. The budget reminder trial stays independent. The working version remains v94.
+
+## December 22 · v95 local freeze
+
+[Build evidence](analysis/v95-build/README.md) · [Frozen source](agent_v95.py) · [Record](agent_v95.json) · [Gate](dist/gate-v95.json) · [Replay](analysis/v95-build/replay.md)
+
+The [v95 archive](agent_v95.py) at `9b3407fcb50eaefe000020d68b6db2f023ce0c82` preserves two explicitly separate products and demands a one-to-one basket match before order. The 899,583-byte source, distribution and archive match at `e3179b4170881e3ca7807e1e82e3154f91f9461dcc8390ff47d336b9e10d8603`. Two full checks against 540 peers agree. In 536 paired offline visits v95 retained 140 matching baskets, gained 116 and withheld 84 wrong requests. It left all 852 cart edits unchanged. New store status tests below expose a separate regression. Hold live use.
+
+## December 22 · v96 decision after the v95 freeze
+
+[Selected scope](update-plan-agent-v96-2026-12-22.md) · [Causal review](analysis/v96-plan/README.md) · [World and task coverage](analysis/v96-plan/out/coverage.csv) · [Function and variable map](analysis/v96-plan/out/links.csv) · [Per-case comparison](analysis/v96-plan/out/transitions.csv) · [Reproduction](analysis/v96-plan/replay.md) · [Evidence](analysis/v96-plan/out/verified.json)
+
+The next local build should block explicit product-level purchase prohibitions on the new pair path. On 344 additional status visits the X experiment preserved 128 supported orders and reduced unsupported requests from 152 to 48 with 208 extra inference calls. Another 56 orders remain ungraded. Broad availability gates lost valid orders. Keep source extraction, pre-edit recovery, typed comparisons, dialogue, payment and cache repair under separate tests. The working version remains v95. No live evaluation or submission occurred.
