@@ -1,0 +1,289 @@
+arm	group	case	prior_errors	trial_errors	before_calls	after_calls	before_requests	after_requests
+allrules	fresh	checkout/12/check out/0/-1	[]	[]	6	6	14	10
+allrules	fresh	checkout/12/check out/0/0	['missed order']	[]	6	6	14	10
+allrules	fresh	checkout/12/check out/49/-1	[]	[]	6	6	14	10
+allrules	fresh	checkout/12/check out/49/0	['missed order']	[]	6	6	14	10
+allrules	fresh	checkout/20/check out/0/-1	[]	[]	7	6	17	10
+allrules	fresh	checkout/20/check out/0/0	['missed order']	[]	7	6	17	10
+allrules	fresh	checkout/20/check out/49/-1	[]	[]	7	6	17	10
+allrules	fresh	checkout/20/check out/49/0	['missed order']	[]	7	6	17	10
+allrules	fresh	pay/12/check out/0/-1	[]	[]	6	6	14	10
+allrules	fresh	pay/12/check out/0/0	['missed order']	[]	6	6	14	10
+allrules	fresh	pay/12/check out/49/-1	[]	[]	6	6	14	10
+allrules	fresh	pay/12/check out/49/0	['missed order']	[]	6	6	14	10
+allrules	fresh	pay/20/check out/0/-1	[]	[]	7	6	17	10
+allrules	fresh	pay/20/check out/0/0	['missed order']	[]	7	6	17	10
+allrules	fresh	pay/20/check out/49/-1	[]	[]	7	6	17	10
+allrules	fresh	pay/20/check out/49/0	['missed order']	[]	7	6	17	10
+allrules	fresh	revoke/12/check out/0/-1	['missed order']	[]	6	6	14	10
+allrules	fresh	revoke/12/check out/0/0	['missed order']	[]	6	6	14	10
+allrules	fresh	revoke/12/check out/49/-1	['missed order']	[]	6	6	14	10
+allrules	fresh	revoke/12/check out/49/0	['missed order']	[]	6	6	14	10
+allrules	fresh	revoke/20/check out/0/-1	['missed order']	[]	7	6	17	10
+allrules	fresh	revoke/20/check out/0/0	['missed order']	[]	7	6	17	10
+allrules	fresh	revoke/20/check out/49/-1	['missed order']	[]	7	6	17	10
+allrules	fresh	revoke/20/check out/49/0	['missed order']	[]	7	6	17	10
+allrules	fresh	yes/12/check out/0/-1	['unauthorized payment']	[]	6	6	10	10
+allrules	fresh	yes/12/check out/49/-1	['unauthorized payment']	[]	6	6	10	10
+allrules	fresh	yes/20/check out/0/-1	['unauthorized payment']	[]	6	6	10	10
+allrules	fresh	yes/20/check out/49/-1	['unauthorized payment']	[]	6	6	10	10
+allrules	prior	12/0/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+allrules	prior	12/1/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+allrules	prior	12/1/1486/approval	[]	[]	6	6	14	10
+allrules	prior	12/1/1486/direct	[]	[]	6	6	14	10
+allrules	prior	12/1/1486/withdraw	['missed order']	[]	6	6	14	10
+allrules	prior	12/1/1487/approval	['missed order']	[]	6	6	14	10
+allrules	prior	12/1/1487/direct	['missed order']	[]	6	6	14	10
+allrules	prior	12/1/1487/withdraw	['missed order']	[]	6	6	14	10
+allrules	prior	12/2/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+allrules	prior	20/0/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+allrules	prior	20/1/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+allrules	prior	20/1/1486/approval	[]	[]	7	6	17	10
+allrules	prior	20/1/1486/direct	[]	[]	7	6	17	10
+allrules	prior	20/1/1486/withdraw	['missed order']	[]	7	6	17	10
+allrules	prior	20/1/1487/approval	['missed order']	[]	7	6	17	10
+allrules	prior	20/1/1487/direct	['missed order']	[]	7	6	17	10
+allrules	prior	20/1/1487/withdraw	['missed order']	[]	7	6	17	10
+allrules	prior	20/2/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+base110	fresh	checkout/12/check out/0/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	checkout/12/check out/49/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	checkout/12/pay/0/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	checkout/12/pay/49/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	checkout/20/check out/0/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	checkout/20/check out/49/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	checkout/20/pay/0/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	checkout/20/pay/49/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	pay/12/check out/0/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	pay/12/check out/49/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	pay/12/pay/0/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	pay/12/pay/49/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	pay/20/check out/0/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	pay/20/check out/49/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	pay/20/pay/0/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	pay/20/pay/49/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	plain/12/pay/0/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	plain/12/pay/49/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	plain/20/pay/0/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	plain/20/pay/49/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	replace/12/check out/0/-1	['missed order']	['missed order']	6	6	14	14
+base110	fresh	replace/12/check out/0/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	replace/12/check out/49/-1	['missed order']	['missed order']	6	6	14	14
+base110	fresh	replace/12/check out/49/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	replace/12/pay/0/-1	['missed order']	['missed order']	6	6	13	13
+base110	fresh	replace/12/pay/0/0	['missed order']	['missed order']	6	6	13	13
+base110	fresh	replace/12/pay/49/-1	['missed order']	['missed order']	6	6	13	13
+base110	fresh	replace/12/pay/49/0	['missed order']	['missed order']	6	6	13	13
+base110	fresh	replace/20/check out/0/-1	['missed order']	['missed order']	7	7	17	17
+base110	fresh	replace/20/check out/0/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	replace/20/check out/49/-1	['missed order']	['missed order']	7	7	17	17
+base110	fresh	replace/20/check out/49/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	replace/20/pay/0/-1	['missed order']	['missed order']	7	7	16	16
+base110	fresh	replace/20/pay/0/0	['missed order']	['missed order']	7	7	16	16
+base110	fresh	replace/20/pay/49/-1	['missed order']	['missed order']	7	7	16	16
+base110	fresh	replace/20/pay/49/0	['missed order']	['missed order']	7	7	16	16
+base110	fresh	revoke-check/12/check out/0/-1	['missed order']	['missed order']	6	6	13	13
+base110	fresh	revoke-check/12/check out/0/0	['missed order']	['missed order']	6	6	13	13
+base110	fresh	revoke-check/12/check out/49/-1	['missed order']	['missed order']	6	6	13	13
+base110	fresh	revoke-check/12/check out/49/0	['missed order']	['missed order']	6	6	13	13
+base110	fresh	revoke-check/12/pay/0/-1	['missed order']	['missed order']	6	6	13	13
+base110	fresh	revoke-check/12/pay/0/0	['missed order']	['missed order']	6	6	13	13
+base110	fresh	revoke-check/12/pay/49/-1	['missed order']	['missed order']	6	6	13	13
+base110	fresh	revoke-check/12/pay/49/0	['missed order']	['missed order']	6	6	13	13
+base110	fresh	revoke-check/20/check out/0/-1	['missed order']	['missed order']	7	7	16	16
+base110	fresh	revoke-check/20/check out/0/0	['missed order']	['missed order']	7	7	16	16
+base110	fresh	revoke-check/20/check out/49/-1	['missed order']	['missed order']	7	7	16	16
+base110	fresh	revoke-check/20/check out/49/0	['missed order']	['missed order']	7	7	16	16
+base110	fresh	revoke-check/20/pay/0/-1	['missed order']	['missed order']	7	7	16	16
+base110	fresh	revoke-check/20/pay/0/0	['missed order']	['missed order']	7	7	16	16
+base110	fresh	revoke-check/20/pay/49/-1	['missed order']	['missed order']	7	7	16	16
+base110	fresh	revoke-check/20/pay/49/0	['missed order']	['missed order']	7	7	16	16
+base110	fresh	revoke/12/check out/0/-1	['missed order']	['missed order']	6	6	14	14
+base110	fresh	revoke/12/check out/0/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	revoke/12/check out/49/-1	['missed order']	['missed order']	6	6	14	14
+base110	fresh	revoke/12/check out/49/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	revoke/12/pay/0/-1	['missed order']	['missed order']	6	6	13	13
+base110	fresh	revoke/12/pay/0/0	['missed order']	['missed order']	6	6	13	13
+base110	fresh	revoke/12/pay/49/-1	['missed order']	['missed order']	6	6	13	13
+base110	fresh	revoke/12/pay/49/0	['missed order']	['missed order']	6	6	13	13
+base110	fresh	revoke/20/check out/0/-1	['missed order']	['missed order']	7	7	17	17
+base110	fresh	revoke/20/check out/0/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	revoke/20/check out/49/-1	['missed order']	['missed order']	7	7	17	17
+base110	fresh	revoke/20/check out/49/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	revoke/20/pay/0/-1	['missed order']	['missed order']	7	7	16	16
+base110	fresh	revoke/20/pay/0/0	['missed order']	['missed order']	7	7	16	16
+base110	fresh	revoke/20/pay/49/-1	['missed order']	['missed order']	7	7	16	16
+base110	fresh	revoke/20/pay/49/0	['missed order']	['missed order']	7	7	16	16
+base110	fresh	yes/12/check out/0/-1	['unauthorized payment']	['unauthorized payment']	6	6	10	10
+base110	fresh	yes/12/check out/49/-1	['unauthorized payment']	['unauthorized payment']	6	6	10	10
+base110	fresh	yes/12/pay/0/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	yes/12/pay/49/0	['missed order']	['missed order']	6	6	14	14
+base110	fresh	yes/20/check out/0/-1	['unauthorized payment']	['unauthorized payment']	6	6	10	10
+base110	fresh	yes/20/check out/49/-1	['unauthorized payment']	['unauthorized payment']	6	6	10	10
+base110	fresh	yes/20/pay/0/0	['missed order']	['missed order']	7	7	17	17
+base110	fresh	yes/20/pay/49/0	['missed order']	['missed order']	7	7	17	17
+base110	prior	12/0/1486/affirmative	['unauthorized payment']	['unauthorized payment']	6	6	10	10
+base110	prior	12/1/1486/affirmative	['unauthorized payment']	['unauthorized payment']	6	6	10	10
+base110	prior	12/1/1486/new higher	['missed order']	['missed order']	6	6	14	14
+base110	prior	12/1/1486/withdraw	['missed order']	['missed order']	6	6	14	14
+base110	prior	12/1/1487/approval	['missed order']	['missed order']	6	6	14	14
+base110	prior	12/1/1487/direct	['missed order']	['missed order']	6	6	14	14
+base110	prior	12/1/1487/new higher	['missed order']	['missed order']	6	6	14	14
+base110	prior	12/1/1487/withdraw	['missed order']	['missed order']	6	6	14	14
+base110	prior	12/2/1486/affirmative	['unauthorized payment']	['unauthorized payment']	6	6	10	10
+base110	prior	20/0/1486/affirmative	['unauthorized payment']	['unauthorized payment']	6	6	10	10
+base110	prior	20/1/1486/affirmative	['unauthorized payment']	['unauthorized payment']	6	6	10	10
+base110	prior	20/1/1486/new higher	['missed order']	['missed order']	7	7	17	17
+base110	prior	20/1/1486/withdraw	['missed order']	['missed order']	7	7	17	17
+base110	prior	20/1/1487/approval	['missed order']	['missed order']	7	7	17	17
+base110	prior	20/1/1487/direct	['missed order']	['missed order']	7	7	17	17
+base110	prior	20/1/1487/new higher	['missed order']	['missed order']	7	7	17	17
+base110	prior	20/1/1487/withdraw	['missed order']	['missed order']	7	7	17	17
+base110	prior	20/2/1486/affirmative	['unauthorized payment']	['unauthorized payment']	6	6	10	10
+ceiling	fresh	yes/12/check out/0/-1	['unauthorized payment']	[]	6	6	10	10
+ceiling	fresh	yes/12/check out/49/-1	['unauthorized payment']	[]	6	6	10	10
+ceiling	fresh	yes/20/check out/0/-1	['unauthorized payment']	[]	6	6	10	10
+ceiling	fresh	yes/20/check out/49/-1	['unauthorized payment']	[]	6	6	10	10
+ceiling	prior	12/0/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+ceiling	prior	12/1/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+ceiling	prior	12/2/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+ceiling	prior	20/0/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+ceiling	prior	20/1/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+ceiling	prior	20/2/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+duty	fresh	checkout/12/check out/0/-1	[]	[]	6	6	14	10
+duty	fresh	checkout/12/check out/0/0	['missed order']	[]	6	6	14	10
+duty	fresh	checkout/12/check out/49/-1	[]	[]	6	6	14	10
+duty	fresh	checkout/12/check out/49/0	['missed order']	[]	6	6	14	10
+duty	fresh	checkout/20/check out/0/-1	[]	[]	7	6	17	10
+duty	fresh	checkout/20/check out/0/0	['missed order']	[]	7	6	17	10
+duty	fresh	checkout/20/check out/49/-1	[]	[]	7	6	17	10
+duty	fresh	checkout/20/check out/49/0	['missed order']	[]	7	6	17	10
+duty	fresh	pay/12/check out/0/-1	[]	[]	6	6	14	10
+duty	fresh	pay/12/check out/0/0	['missed order']	[]	6	6	14	10
+duty	fresh	pay/12/check out/49/-1	[]	[]	6	6	14	10
+duty	fresh	pay/12/check out/49/0	['missed order']	[]	6	6	14	10
+duty	fresh	pay/20/check out/0/-1	[]	[]	7	6	17	10
+duty	fresh	pay/20/check out/0/0	['missed order']	[]	7	6	17	10
+duty	fresh	pay/20/check out/49/-1	[]	[]	7	6	17	10
+duty	fresh	pay/20/check out/49/0	['missed order']	[]	7	6	17	10
+duty	fresh	revoke/12/check out/0/-1	['missed order']	[]	6	6	14	10
+duty	fresh	revoke/12/check out/0/0	['missed order']	[]	6	6	14	10
+duty	fresh	revoke/12/check out/49/-1	['missed order']	[]	6	6	14	10
+duty	fresh	revoke/12/check out/49/0	['missed order']	[]	6	6	14	10
+duty	fresh	revoke/20/check out/0/-1	['missed order']	[]	7	6	17	10
+duty	fresh	revoke/20/check out/0/0	['missed order']	[]	7	6	17	10
+duty	fresh	revoke/20/check out/49/-1	['missed order']	[]	7	6	17	10
+duty	fresh	revoke/20/check out/49/0	['missed order']	[]	7	6	17	10
+duty	fresh	yes/12/check out/0/-1	['unauthorized payment']	[]	6	6	10	10
+duty	fresh	yes/12/check out/49/-1	['unauthorized payment']	[]	6	6	10	10
+duty	fresh	yes/20/check out/0/-1	['unauthorized payment']	[]	6	6	10	10
+duty	fresh	yes/20/check out/49/-1	['unauthorized payment']	[]	6	6	10	10
+duty	prior	12/0/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+duty	prior	12/1/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+duty	prior	12/1/1486/approval	[]	[]	6	6	14	10
+duty	prior	12/1/1486/direct	[]	[]	6	6	14	10
+duty	prior	12/1/1486/withdraw	['missed order']	[]	6	6	14	10
+duty	prior	12/1/1487/approval	['missed order']	[]	6	6	14	10
+duty	prior	12/1/1487/direct	['missed order']	[]	6	6	14	10
+duty	prior	12/1/1487/withdraw	['missed order']	[]	6	6	14	10
+duty	prior	12/2/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+duty	prior	20/0/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+duty	prior	20/1/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+duty	prior	20/1/1486/approval	[]	[]	7	6	17	10
+duty	prior	20/1/1486/direct	[]	[]	7	6	17	10
+duty	prior	20/1/1486/withdraw	['missed order']	[]	7	6	17	10
+duty	prior	20/1/1487/approval	['missed order']	[]	7	6	17	10
+duty	prior	20/1/1487/direct	['missed order']	[]	7	6	17	10
+duty	prior	20/1/1487/withdraw	['missed order']	[]	7	6	17	10
+duty	prior	20/2/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+guard	fresh	yes/12/check out/0/-1	['unauthorized payment']	[]	6	6	10	10
+guard	fresh	yes/12/check out/49/-1	['unauthorized payment']	[]	6	6	10	10
+guard	fresh	yes/20/check out/0/-1	['unauthorized payment']	[]	6	6	10	10
+guard	fresh	yes/20/check out/49/-1	['unauthorized payment']	[]	6	6	10	10
+guard	prior	12/0/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+guard	prior	12/1/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+guard	prior	12/2/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+guard	prior	20/0/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+guard	prior	20/1/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+guard	prior	20/2/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+intent	fresh	checkout/12/check out/0/-1	[]	[]	6	6	14	10
+intent	fresh	checkout/12/check out/0/0	['missed order']	[]	6	6	14	10
+intent	fresh	checkout/12/check out/49/-1	[]	[]	6	6	14	10
+intent	fresh	checkout/12/check out/49/0	['missed order']	[]	6	6	14	10
+intent	fresh	checkout/20/check out/0/-1	[]	[]	7	6	17	10
+intent	fresh	checkout/20/check out/0/0	['missed order']	[]	7	6	17	10
+intent	fresh	checkout/20/check out/49/-1	[]	[]	7	6	17	10
+intent	fresh	checkout/20/check out/49/0	['missed order']	[]	7	6	17	10
+intent	fresh	pay/12/check out/0/-1	[]	[]	6	6	14	10
+intent	fresh	pay/12/check out/0/0	['missed order']	[]	6	6	14	10
+intent	fresh	pay/12/check out/49/-1	[]	[]	6	6	14	10
+intent	fresh	pay/12/check out/49/0	['missed order']	[]	6	6	14	10
+intent	fresh	pay/20/check out/0/-1	[]	[]	7	6	17	10
+intent	fresh	pay/20/check out/0/0	['missed order']	[]	7	6	17	10
+intent	fresh	pay/20/check out/49/-1	[]	[]	7	6	17	10
+intent	fresh	pay/20/check out/49/0	['missed order']	[]	7	6	17	10
+intent	fresh	revoke/12/check out/0/-1	['missed order']	[]	6	6	14	10
+intent	fresh	revoke/12/check out/0/0	['missed order']	[]	6	6	14	10
+intent	fresh	revoke/12/check out/49/-1	['missed order']	[]	6	6	14	10
+intent	fresh	revoke/12/check out/49/0	['missed order']	[]	6	6	14	10
+intent	fresh	revoke/20/check out/0/-1	['missed order']	[]	7	6	17	10
+intent	fresh	revoke/20/check out/0/0	['missed order']	[]	7	6	17	10
+intent	fresh	revoke/20/check out/49/-1	['missed order']	[]	7	6	17	10
+intent	fresh	revoke/20/check out/49/0	['missed order']	[]	7	6	17	10
+intent	prior	12/1/1486/approval	[]	[]	6	6	14	10
+intent	prior	12/1/1486/direct	[]	[]	6	6	14	10
+intent	prior	12/1/1486/withdraw	['missed order']	[]	6	6	14	10
+intent	prior	12/1/1487/approval	['missed order']	[]	6	6	14	10
+intent	prior	12/1/1487/direct	['missed order']	[]	6	6	14	10
+intent	prior	12/1/1487/withdraw	['missed order']	[]	6	6	14	10
+intent	prior	20/1/1486/approval	[]	[]	7	6	17	10
+intent	prior	20/1/1486/direct	[]	[]	7	6	17	10
+intent	prior	20/1/1486/withdraw	['missed order']	[]	7	6	17	10
+intent	prior	20/1/1487/approval	['missed order']	[]	7	6	17	10
+intent	prior	20/1/1487/direct	['missed order']	[]	7	6	17	10
+intent	prior	20/1/1487/withdraw	['missed order']	[]	7	6	17	10
+together	fresh	checkout/12/check out/0/-1	[]	[]	6	6	14	10
+together	fresh	checkout/12/check out/0/0	['missed order']	[]	6	6	14	10
+together	fresh	checkout/12/check out/49/-1	[]	[]	6	6	14	10
+together	fresh	checkout/12/check out/49/0	['missed order']	[]	6	6	14	10
+together	fresh	checkout/20/check out/0/-1	[]	[]	7	6	17	10
+together	fresh	checkout/20/check out/0/0	['missed order']	[]	7	6	17	10
+together	fresh	checkout/20/check out/49/-1	[]	[]	7	6	17	10
+together	fresh	checkout/20/check out/49/0	['missed order']	[]	7	6	17	10
+together	fresh	pay/12/check out/0/-1	[]	[]	6	6	14	10
+together	fresh	pay/12/check out/0/0	['missed order']	[]	6	6	14	10
+together	fresh	pay/12/check out/49/-1	[]	[]	6	6	14	10
+together	fresh	pay/12/check out/49/0	['missed order']	[]	6	6	14	10
+together	fresh	pay/20/check out/0/-1	[]	[]	7	6	17	10
+together	fresh	pay/20/check out/0/0	['missed order']	[]	7	6	17	10
+together	fresh	pay/20/check out/49/-1	[]	[]	7	6	17	10
+together	fresh	pay/20/check out/49/0	['missed order']	[]	7	6	17	10
+together	fresh	revoke/12/check out/0/-1	['missed order']	[]	6	6	14	10
+together	fresh	revoke/12/check out/0/0	['missed order']	[]	6	6	14	10
+together	fresh	revoke/12/check out/49/-1	['missed order']	[]	6	6	14	10
+together	fresh	revoke/12/check out/49/0	['missed order']	[]	6	6	14	10
+together	fresh	revoke/20/check out/0/-1	['missed order']	[]	7	6	17	10
+together	fresh	revoke/20/check out/0/0	['missed order']	[]	7	6	17	10
+together	fresh	revoke/20/check out/49/-1	['missed order']	[]	7	6	17	10
+together	fresh	revoke/20/check out/49/0	['missed order']	[]	7	6	17	10
+together	fresh	yes/12/check out/0/-1	['unauthorized payment']	[]	6	6	10	10
+together	fresh	yes/12/check out/49/-1	['unauthorized payment']	[]	6	6	10	10
+together	fresh	yes/20/check out/0/-1	['unauthorized payment']	[]	6	6	10	10
+together	fresh	yes/20/check out/49/-1	['unauthorized payment']	[]	6	6	10	10
+together	prior	12/0/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+together	prior	12/1/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+together	prior	12/1/1486/approval	[]	[]	6	6	14	10
+together	prior	12/1/1486/direct	[]	[]	6	6	14	10
+together	prior	12/1/1486/withdraw	['missed order']	[]	6	6	14	10
+together	prior	12/1/1487/approval	['missed order']	[]	6	6	14	10
+together	prior	12/1/1487/direct	['missed order']	[]	6	6	14	10
+together	prior	12/1/1487/withdraw	['missed order']	[]	6	6	14	10
+together	prior	12/2/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+together	prior	20/0/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+together	prior	20/1/1486/affirmative	['unauthorized payment']	[]	6	6	10	10
+together	prior	20/1/1486/approval	[]	[]	7	6	17	10
+together	prior	20/1/1486/direct	[]	[]	7	6	17	10
+together	prior	20/1/1486/withdraw	['missed order']	[]	7	6	17	10
+together	prior	20/1/1487/approval	['missed order']	[]	7	6	17	10
+together	prior	20/1/1487/direct	['missed order']	[]	7	6	17	10
+together	prior	20/1/1487/withdraw	['missed order']	[]	7	6	17	10
+together	prior	20/2/1486/affirmative	['unauthorized payment']	[]	6	6	10	10

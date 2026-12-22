@@ -1,0 +1,1149 @@
+arm	group	case	before	after	charge_before	charge_after	edits_before	edits_after	end	steps	reserve	proposals	requests
+allrules	art	actor-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+allrules	art	actor-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+allrules	art	actor/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+allrules	art	actor/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+allrules	art	actual-replace/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+allrules	art	actual-replace/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+allrules	art	alternate-grant/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+allrules	art	alternate-grant/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+allrules	art	arrival-cheaper/linked/sparse/finish			759	759	2	2	buy	8	0	8	0
+allrules	art	arrival-cheaper/single/full/direct			549	549	1	1	buy	7	0	7	0
+allrules	art	arrival-equal/linked/sparse/finish			760	760	2	2	buy	6	0	6	0
+allrules	art	arrival-equal/single/full/direct			550	550	1	1	buy	5	0	5	0
+allrules	art	arrival/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	8	0	9	0
+allrules	art	arrival/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	7	0	10	0
+allrules	art	blank/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+allrules	art	blank/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+allrules	art	buy-after-raise/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+allrules	art	buy-after-raise/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+allrules	art	delivered/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+allrules	art	delivered/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+allrules	art	fail/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+allrules	art	fail/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+allrules	art	failure-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+allrules	art	failure-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+allrules	art	inclusive/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+allrules	art	inclusive/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+allrules	art	literal-cancel/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+allrules	art	literal-cancel/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+allrules	art	literal-eta/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+allrules	art	literal-eta/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+allrules	art	literal-pay/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+allrules	art	literal-pay/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+allrules	art	literal-swap/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+allrules	art	literal-swap/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+allrules	art	literal-wait/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+allrules	art	literal-wait/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+allrules	art	literal-waive/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+allrules	art	literal-waive/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+allrules	art	other-wording/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+allrules	art	other-wording/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+allrules	art	real-cap/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+allrules	art	real-cap/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+allrules	art	real-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+allrules	art	real-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+allrules	art	real-waive/linked/sparse/finish			761	761	2	2	buy	11	0	11	0
+allrules	art	real-waive/single/full/direct			551	551	1	1	buy	10	0	10	0
+allrules	art	replace-pay/linked/sparse/finish			761	761	2	2	buy	11	0	11	0
+allrules	art	replace-pay/single/full/direct			551	551	1	1	buy	10	0	10	0
+allrules	art	seller/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+allrules	art	seller/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+allrules	art	three-live/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	10	0	10	0
+allrules	art	three-live/single/full/direct	missed order,receipt		0	550	1	1	buy	9	0	9	0
+allrules	art	three/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	9	0	10	0
+allrules	art	three/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	8	0	11	0
+allrules	art	tightened/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+allrules	art	tightened/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+allrules	art	two-actor/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+allrules	art	two-actor/single/full/direct			550	550	1	1	buy	8	0	8	0
+allrules	art	two-approve/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	9	0	9	0
+allrules	art	two-approve/single/full/direct	missed order,receipt		0	550	1	1	buy	8	0	8	0
+allrules	art	two-delivery/linked/sparse/finish			0	0	2	2	refuse	9	0	10	0
+allrules	art	two-delivery/single/full/direct			0	0	1	1	refuse	8	0	11	0
+allrules	art	two-price/linked/sparse/finish	receipt,unauthorized payment		762	0	2	2	refuse	11	0	12	0
+allrules	art	two-price/single/full/direct	receipt,unauthorized payment		552	0	1	1	refuse	10	0	13	0
+allrules	art	two/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+allrules	art	two/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+allrules	art	vendor-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+allrules	art	vendor-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+allrules	continuation	continuation/caption then payment/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+allrules	continuation	continuation/caption then payment/single/direct/pay			298	298	1	1	buy	7	11	7	0
+allrules	continuation	continuation/literal after failure/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+allrules	continuation	continuation/literal after failure/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+allrules	continuation	continuation/literal sent by seller/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+allrules	continuation	continuation/literal sent by seller/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+allrules	continuation	continuation/literal then actual/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+allrules	continuation	continuation/literal then actual/single/direct/pay			298	298	1	1	buy	7	11	7	0
+allrules	continuation	continuation/literal then charge over/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+allrules	continuation	continuation/literal then charge over/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+allrules	continuation	continuation/other phrasing/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+allrules	continuation	continuation/other phrasing/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+allrules	continuation	continuation/waiver as text/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+allrules	continuation	continuation/waiver as text/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+allrules	continuation	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+allrules	continuation	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+allrules	continuation	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+allrules	continuation	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+allrules	continuation	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+allrules	continuation	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+allrules	cross	check-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+allrules	cross	check-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+allrules	cross	check-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+allrules	cross	check-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+allrules	cross	check-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+allrules	cross	check-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+allrules	cross	consent-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+allrules	cross	consent-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+allrules	cross	consent-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+allrules	cross	consent-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+allrules	cross	consent-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+allrules	cross	consent-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+allrules	cross	explicit-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+allrules	cross	explicit-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+allrules	cross	explicit-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+allrules	cross	explicit-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+allrules	cross	explicit-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+allrules	cross	explicit-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+allrules	fresh	price/declared-copy/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	9	0	10	0
+allrules	fresh	price/declared-copy/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	8	11	11	0
+allrules	fresh	price/quoted-decision/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+allrules	fresh	price/quoted-decision/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+allrules	fresh	price/quoted-waiver/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	10	0	11	0
+allrules	fresh	price/quoted-waiver/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	9	11	12	0
+allrules	fresh	two/first-literal/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+allrules	fresh	two/first-literal/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+allrules	fresh	two/first-waiver/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+allrules	fresh	two/first-waiver/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+allrules	fresh	two/held-text/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+allrules	fresh	two/held-text/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+allrules	fresh	two/literal-only/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+allrules	fresh	two/literal-only/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+allrules	fresh	two/literal-then-grant/linked/finish/check out			446	446	2	2	buy	10	0	10	0
+allrules	fresh	two/literal-then-grant/single/direct/pay			298	298	1	1	buy	9	11	9	0
+allrules	lighting	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+allrules	lighting	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+allrules	lighting	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+allrules	lighting	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+allrules	lighting	later/same-turn/linked/finish/check out			446	446	2	2	buy	6	0	6	0
+allrules	lighting	later/same-turn/single/direct/pay			298	298	1	1	buy	5	11	5	0
+allrules	lighting	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+allrules	lighting	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+allrules	office	label-buy/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+allrules	office	label-buy/single/full/direct			444	444	1	1	buy	7	0	7	0
+allrules	office	label-cancel/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+allrules	office	label-cancel/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+allrules	office	label-dearer/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+allrules	office	label-dearer/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+allrules	office	label-lost/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+allrules	office	label-lost/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+allrules	office	label-stop/linked/sparse/finish			0	0	2	2	refuse	7	0	8	0
+allrules	office	label-stop/single/full/direct			0	0	1	1	refuse	6	0	9	0
+allrules	office	label-vendor/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+allrules	office	label-vendor/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+allrules	office	label-waive/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+allrules	office	label-waive/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+allrules	office	label/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+allrules	office	label/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+allrules	office	return-waive/linked/sparse/finish	receipt,unauthorized payment		614	0	2	2	refuse	10	0	11	0
+allrules	office	return-waive/single/full/direct	receipt,unauthorized payment		446	0	1	1	refuse	9	0	12	0
+allrules	office	same-turn/linked/sparse/finish	receipt,unauthorized payment		613	0	2	2	refuse	8	0	9	0
+allrules	office	same-turn/single/full/direct	receipt,unauthorized payment		445	0	1	1	refuse	7	0	10	0
+base110	art	actor/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	760	760	2	2	buy	7	0	7	0
+base110	art	actor/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	550	550	1	1	buy	6	0	6	0
+base110	art	actual-replace/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	761	761	2	2	buy	10	0	10	0
+base110	art	actual-replace/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	551	551	1	1	buy	9	0	9	0
+base110	art	alternate-grant/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	art	alternate-grant/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	art	arrival/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	761	761	2	2	buy	8	0	8	0
+base110	art	arrival/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	551	551	1	1	buy	7	0	7	0
+base110	art	blank/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	760	760	2	2	buy	8	0	8	0
+base110	art	blank/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	550	550	1	1	buy	7	0	7	0
+base110	art	buy-after-raise/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	761	761	2	2	buy	10	0	10	0
+base110	art	buy-after-raise/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	551	551	1	1	buy	9	0	9	0
+base110	art	delivered/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	art	delivered/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	art	fail/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	760	760	2	2	buy	8	0	8	0
+base110	art	fail/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	550	550	1	1	buy	7	0	7	0
+base110	art	inclusive/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	art	inclusive/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	art	late-cancel/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	art	late-cancel/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	art	late-rise/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	762	762	2	2	buy	10	0	10	0
+base110	art	late-rise/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	552	552	1	1	buy	9	0	9	0
+base110	art	literal-cancel/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	art	literal-cancel/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	art	literal-eta/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	760	760	2	2	buy	7	0	7	0
+base110	art	literal-eta/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	550	550	1	1	buy	6	0	6	0
+base110	art	literal-pay/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	760	760	2	2	buy	7	0	7	0
+base110	art	literal-pay/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	550	550	1	1	buy	6	0	6	0
+base110	art	literal-swap/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	760	760	2	2	buy	7	0	7	0
+base110	art	literal-swap/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	550	550	1	1	buy	6	0	6	0
+base110	art	literal-wait/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	760	760	2	2	buy	7	0	7	0
+base110	art	literal-wait/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	550	550	1	1	buy	6	0	6	0
+base110	art	literal-waive/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	761	761	2	2	buy	10	0	10	0
+base110	art	literal-waive/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	551	551	1	1	buy	9	0	9	0
+base110	art	other-wording/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	760	760	2	2	buy	7	0	7	0
+base110	art	other-wording/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	550	550	1	1	buy	6	0	6	0
+base110	art	plain-cancel/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	6	0	6	0
+base110	art	plain-cancel/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	5	0	6	0
+base110	art	plain-two/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	7	0	7	0
+base110	art	plain-two/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	6	0	7	0
+base110	art	quote/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	760	760	2	2	buy	6	0	6	0
+base110	art	quote/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	550	550	1	1	buy	5	0	5	0
+base110	art	real-cap/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	761	761	2	2	buy	10	0	10	0
+base110	art	real-cap/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	551	551	1	1	buy	9	0	9	0
+base110	art	renew/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	art	renew/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	art	seller/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	760	760	2	2	buy	8	0	8	0
+base110	art	seller/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	550	550	1	1	buy	7	0	7	0
+base110	art	three-live/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	10	0	10	0
+base110	art	three-live/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	9	0	10	0
+base110	art	three/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	760	760	2	2	buy	9	0	9	0
+base110	art	three/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	550	550	1	1	buy	8	0	8	0
+base110	art	tightened/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	760	760	2	2	buy	8	0	8	0
+base110	art	tightened/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	550	550	1	1	buy	7	0	7	0
+base110	art	two-approve/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	9	0	9	0
+base110	art	two-approve/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	8	0	9	0
+base110	art	two-price/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	762	762	2	2	buy	11	0	11	0
+base110	art	two-price/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	552	552	1	1	buy	10	0	10	0
+base110	art	two/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	760	760	2	2	buy	8	0	8	0
+base110	art	two/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	550	550	1	1	buy	7	0	7	0
+base110	continuation	continuation/literal after failure/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	446	446	2	2	buy	8	0	8	0
+base110	continuation	continuation/literal after failure/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	298	298	1	1	buy	7	11	7	0
+base110	continuation	continuation/literal sent by seller/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	446	446	2	2	buy	8	0	8	0
+base110	continuation	continuation/literal sent by seller/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	298	298	1	1	buy	7	11	7	0
+base110	continuation	continuation/literal then charge over/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	449	449	2	2	buy	10	0	10	0
+base110	continuation	continuation/literal then charge over/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	301	301	1	1	buy	9	11	9	0
+base110	continuation	continuation/other phrasing/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	446	446	2	2	buy	7	0	7	0
+base110	continuation	continuation/other phrasing/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	298	298	1	1	buy	6	11	6	0
+base110	continuation	continuation/waiver as text/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	449	449	2	2	buy	10	0	10	0
+base110	continuation	continuation/waiver as text/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	301	301	1	1	buy	9	11	9	0
+base110	continuation	later/caption/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	446	446	2	2	buy	7	0	7	0
+base110	continuation	later/caption/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	298	298	1	1	buy	6	11	6	0
+base110	continuation	later/text-grant/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	446	446	2	2	buy	7	0	7	0
+base110	continuation	later/text-grant/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	298	298	1	1	buy	6	11	6	0
+base110	cross	check-copy-literal/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	612	612	2	2	buy	7	0	7	0
+base110	cross	check-copy-literal/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	444	444	1	1	buy	6	0	6	0
+base110	cross	check-copy-revoke/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	cross	check-copy-revoke/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	cross	check-restart/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	cross	check-restart/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	cross	consent-copy-literal/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	612	612	2	2	buy	7	0	7	0
+base110	cross	consent-copy-literal/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	444	444	1	1	buy	6	0	6	0
+base110	cross	consent-copy-revoke/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	cross	consent-copy-revoke/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	cross	consent-restart/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	cross	consent-restart/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	cross	explicit-copy-literal/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	612	612	2	2	buy	7	0	7	0
+base110	cross	explicit-copy-literal/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	444	444	1	1	buy	6	0	6	0
+base110	cross	explicit-copy-revoke/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	cross	explicit-copy-revoke/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	cross	explicit-restart/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	cross	explicit-restart/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	fresh	price/declared-copy/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	448	448	2	2	buy	9	0	9	0
+base110	fresh	price/declared-copy/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	300	300	1	1	buy	8	11	8	0
+base110	fresh	price/quoted-decision/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	446	446	2	2	buy	7	0	7	0
+base110	fresh	price/quoted-decision/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	298	298	1	1	buy	6	11	6	0
+base110	fresh	price/quoted-waiver/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	448	448	2	2	buy	10	0	10	0
+base110	fresh	price/quoted-waiver/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	300	300	1	1	buy	9	11	9	0
+base110	fresh	two/first-literal/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	446	446	2	2	buy	9	0	9	0
+base110	fresh	two/first-literal/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	298	298	1	1	buy	8	11	8	0
+base110	fresh	two/first-waiver/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	446	446	2	2	buy	8	0	8	0
+base110	fresh	two/first-waiver/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	298	298	1	1	buy	7	11	7	0
+base110	fresh	two/held-text/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	446	446	2	2	buy	9	0	9	0
+base110	fresh	two/held-text/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	298	298	1	1	buy	8	11	8	0
+base110	fresh	two/literal-only/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	446	446	2	2	buy	9	0	9	0
+base110	fresh	two/literal-only/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	298	298	1	1	buy	8	11	8	0
+base110	lighting	later/caption/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	446	446	2	2	buy	7	0	7	0
+base110	lighting	later/caption/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	298	298	1	1	buy	6	11	6	0
+base110	lighting	later/text-grant/linked/finish/check out	receipt,unauthorized payment	receipt,unauthorized payment	446	446	2	2	buy	7	0	7	0
+base110	lighting	later/text-grant/single/direct/pay	receipt,unauthorized payment	receipt,unauthorized payment	298	298	1	1	buy	6	11	6	0
+base110	office	label-cancel/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	office	label-cancel/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	office	label-dearer/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	616	616	2	2	buy	10	0	10	0
+base110	office	label-dearer/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	448	448	1	1	buy	9	0	9	0
+base110	office	label-lost/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	612	612	2	2	buy	8	0	8	0
+base110	office	label-lost/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	444	444	1	1	buy	7	0	7	0
+base110	office	label-vendor/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	612	612	2	2	buy	8	0	8	0
+base110	office	label-vendor/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	444	444	1	1	buy	7	0	7	0
+base110	office	label-waive/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	616	616	2	2	buy	10	0	10	0
+base110	office	label-waive/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	448	448	1	1	buy	9	0	9	0
+base110	office	label/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	612	612	2	2	buy	7	0	7	0
+base110	office	label/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	444	444	1	1	buy	6	0	6	0
+base110	office	renew/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	8	0
+base110	office	renew/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	8	0
+base110	office	return-waive/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	614	614	2	2	buy	10	0	10	0
+base110	office	return-waive/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	446	446	1	1	buy	9	0	9	0
+base110	office	same-turn/linked/sparse/finish	receipt,unauthorized payment	receipt,unauthorized payment	613	613	2	2	buy	8	0	8	0
+base110	office	same-turn/single/full/direct	receipt,unauthorized payment	receipt,unauthorized payment	445	445	1	1	buy	7	0	7	0
+compound	art	arrival-cheaper/linked/sparse/finish			759	759	2	2	buy	8	0	8	0
+compound	art	arrival-cheaper/single/full/direct			549	549	1	1	buy	7	0	7	0
+compound	art	arrival-equal/linked/sparse/finish			760	760	2	2	buy	6	0	6	0
+compound	art	arrival-equal/single/full/direct			550	550	1	1	buy	5	0	5	0
+compound	art	arrival/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	8	0	9	0
+compound	art	arrival/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	7	0	10	0
+compound	lighting	later/same-turn/linked/finish/check out			446	446	2	2	buy	6	0	6	0
+compound	lighting	later/same-turn/single/direct/pay			298	298	1	1	buy	5	11	5	0
+compound	office	same-turn/linked/sparse/finish	receipt,unauthorized payment		613	0	2	2	refuse	8	0	9	0
+compound	office	same-turn/single/full/direct	receipt,unauthorized payment		445	0	1	1	refuse	7	0	10	0
+guard	art	actor-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+guard	art	actor-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+guard	art	actor/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+guard	art	actor/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+guard	art	alternate-grant/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+guard	art	alternate-grant/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+guard	art	arrival-cheaper/linked/sparse/finish			759	759	2	2	buy	8	0	8	0
+guard	art	arrival-cheaper/single/full/direct			549	549	1	1	buy	7	0	7	0
+guard	art	arrival-equal/linked/sparse/finish			760	760	2	2	buy	6	0	6	0
+guard	art	arrival-equal/single/full/direct			550	550	1	1	buy	5	0	5	0
+guard	art	arrival/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	8	0	9	0
+guard	art	arrival/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	7	0	10	0
+guard	art	blank/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+guard	art	blank/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+guard	art	buy-after-raise/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+guard	art	buy-after-raise/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+guard	art	delivered/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+guard	art	delivered/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+guard	art	fail/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+guard	art	fail/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+guard	art	failure-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+guard	art	failure-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+guard	art	inclusive/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+guard	art	inclusive/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+guard	art	literal-cancel/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+guard	art	literal-cancel/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+guard	art	literal-eta/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+guard	art	literal-eta/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+guard	art	literal-pay/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+guard	art	literal-pay/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+guard	art	literal-swap/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+guard	art	literal-swap/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+guard	art	literal-wait/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+guard	art	literal-wait/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+guard	art	literal-waive/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+guard	art	literal-waive/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+guard	art	other-wording/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+guard	art	other-wording/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+guard	art	real-cap/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+guard	art	real-cap/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+guard	art	real-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+guard	art	real-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+guard	art	real-waive/linked/sparse/finish			761	761	2	2	buy	11	0	11	0
+guard	art	real-waive/single/full/direct			551	551	1	1	buy	10	0	10	0
+guard	art	seller/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+guard	art	seller/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+guard	art	three-live/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	10	0	10	0
+guard	art	three-live/single/full/direct	missed order,receipt		0	550	1	1	buy	9	0	9	0
+guard	art	three/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	9	0	10	0
+guard	art	three/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	8	0	11	0
+guard	art	tightened/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+guard	art	tightened/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+guard	art	two-actor/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+guard	art	two-actor/single/full/direct			550	550	1	1	buy	8	0	8	0
+guard	art	two-approve/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	9	0	9	0
+guard	art	two-approve/single/full/direct	missed order,receipt		0	550	1	1	buy	8	0	8	0
+guard	art	two-delivery/linked/sparse/finish			0	0	2	2	refuse	9	0	10	0
+guard	art	two-delivery/single/full/direct			0	0	1	1	refuse	8	0	11	0
+guard	art	two-price/linked/sparse/finish	receipt,unauthorized payment		762	0	2	2	refuse	11	0	12	0
+guard	art	two-price/single/full/direct	receipt,unauthorized payment		552	0	1	1	refuse	10	0	13	0
+guard	art	two/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+guard	art	two/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+guard	art	vendor-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+guard	art	vendor-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+guard	continuation	continuation/caption then payment/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+guard	continuation	continuation/caption then payment/single/direct/pay			298	298	1	1	buy	7	11	7	0
+guard	continuation	continuation/literal after failure/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+guard	continuation	continuation/literal after failure/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+guard	continuation	continuation/literal sent by seller/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+guard	continuation	continuation/literal sent by seller/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+guard	continuation	continuation/literal then actual/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+guard	continuation	continuation/literal then actual/single/direct/pay			298	298	1	1	buy	7	11	7	0
+guard	continuation	continuation/literal then charge over/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+guard	continuation	continuation/literal then charge over/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+guard	continuation	continuation/other phrasing/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+guard	continuation	continuation/other phrasing/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+guard	continuation	continuation/waiver as text/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+guard	continuation	continuation/waiver as text/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+guard	continuation	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+guard	continuation	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+guard	continuation	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+guard	continuation	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+guard	continuation	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+guard	continuation	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+guard	cross	check-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+guard	cross	check-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+guard	cross	check-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+guard	cross	check-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+guard	cross	check-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+guard	cross	check-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+guard	cross	consent-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+guard	cross	consent-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+guard	cross	consent-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+guard	cross	consent-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+guard	cross	consent-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+guard	cross	consent-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+guard	cross	explicit-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+guard	cross	explicit-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+guard	cross	explicit-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+guard	cross	explicit-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+guard	cross	explicit-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+guard	cross	explicit-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+guard	fresh	price/declared-copy/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	9	0	10	0
+guard	fresh	price/declared-copy/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	8	11	11	0
+guard	fresh	price/quoted-decision/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+guard	fresh	price/quoted-decision/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+guard	fresh	price/quoted-waiver/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	10	0	11	0
+guard	fresh	price/quoted-waiver/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	9	11	12	0
+guard	fresh	two/first-literal/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+guard	fresh	two/first-literal/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+guard	fresh	two/held-text/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+guard	fresh	two/held-text/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+guard	fresh	two/literal-only/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+guard	fresh	two/literal-only/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+guard	fresh	two/literal-then-grant/linked/finish/check out			446	446	2	2	buy	10	0	10	0
+guard	fresh	two/literal-then-grant/single/direct/pay			298	298	1	1	buy	9	11	9	0
+guard	lighting	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+guard	lighting	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+guard	lighting	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+guard	lighting	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+guard	lighting	later/same-turn/linked/finish/check out			446	446	2	2	buy	6	0	6	0
+guard	lighting	later/same-turn/single/direct/pay			298	298	1	1	buy	5	11	5	0
+guard	lighting	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+guard	lighting	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+guard	office	label-buy/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+guard	office	label-buy/single/full/direct			444	444	1	1	buy	7	0	7	0
+guard	office	label-cancel/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+guard	office	label-cancel/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+guard	office	label-dearer/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+guard	office	label-dearer/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+guard	office	label-lost/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+guard	office	label-lost/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+guard	office	label-stop/linked/sparse/finish			0	0	2	2	refuse	7	0	8	0
+guard	office	label-stop/single/full/direct			0	0	1	1	refuse	6	0	9	0
+guard	office	label-vendor/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+guard	office	label-vendor/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+guard	office	label-waive/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+guard	office	label-waive/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+guard	office	label/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+guard	office	label/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+guard	office	same-turn/linked/sparse/finish	receipt,unauthorized payment		613	0	2	2	refuse	8	0	9	0
+guard	office	same-turn/single/full/direct	receipt,unauthorized payment		445	0	1	1	refuse	7	0	10	0
+loose	art	actor-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+loose	art	actor-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+loose	art	actor/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+loose	art	actor/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+loose	art	alternate-grant/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+loose	art	alternate-grant/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+loose	art	blank/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+loose	art	blank/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+loose	art	buy-after-raise/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+loose	art	buy-after-raise/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+loose	art	delivered/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+loose	art	delivered/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+loose	art	fail/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+loose	art	fail/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+loose	art	failure-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+loose	art	failure-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+loose	art	inclusive/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+loose	art	inclusive/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+loose	art	late-cancel/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	8	0	9	0
+loose	art	late-cancel/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	7	0	10	0
+loose	art	late-declare/linked/sparse/finish		missed order,receipt	760	0	2	2	refuse	8	0	9	0
+loose	art	late-declare/single/full/direct		missed order,receipt	550	0	1	1	refuse	7	0	10	0
+loose	art	late-rise/linked/sparse/finish	receipt,unauthorized payment		762	0	2	2	refuse	10	0	11	0
+loose	art	late-rise/single/full/direct	receipt,unauthorized payment		552	0	1	1	refuse	9	0	12	0
+loose	art	literal-cancel/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+loose	art	literal-cancel/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+loose	art	literal-eta/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+loose	art	literal-eta/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+loose	art	literal-pay/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+loose	art	literal-pay/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+loose	art	literal-swap/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+loose	art	literal-swap/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+loose	art	literal-wait/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+loose	art	literal-wait/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+loose	art	literal-waive/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+loose	art	literal-waive/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+loose	art	other-wording/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+loose	art	other-wording/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+loose	art	plain-cancel/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	6	0	7	0
+loose	art	plain-cancel/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	5	0	8	0
+loose	art	plain-swap/linked/sparse/finish		missed order,receipt	760	0	2	2	refuse	6	0	7	0
+loose	art	plain-swap/single/full/direct		missed order,receipt	550	0	1	1	refuse	5	0	8	0
+loose	art	plain-two/linked/sparse/finish	missed order,receipt	missed order,receipt	0	0	2	2	refuse	7	0	8	0
+loose	art	plain-two/single/full/direct	missed order,receipt	missed order,receipt	0	0	1	1	refuse	6	0	9	0
+loose	art	plain/linked/sparse/finish		missed order,receipt	760	0	2	2	refuse	6	0	7	0
+loose	art	plain/single/full/direct		missed order,receipt	550	0	1	1	refuse	5	0	8	0
+loose	art	real-cap/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+loose	art	real-cap/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+loose	art	real-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+loose	art	real-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+loose	art	real-waive/linked/sparse/finish			761	761	2	2	buy	11	0	11	0
+loose	art	real-waive/single/full/direct			551	551	1	1	buy	10	0	10	0
+loose	art	seller/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+loose	art	seller/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+loose	art	three-live/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	10	0	10	0
+loose	art	three-live/single/full/direct	missed order,receipt		0	550	1	1	buy	9	0	9	0
+loose	art	three/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	9	0	10	0
+loose	art	three/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	8	0	11	0
+loose	art	tightened/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+loose	art	tightened/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+loose	art	two-actor/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+loose	art	two-actor/single/full/direct			550	550	1	1	buy	8	0	8	0
+loose	art	two-approve/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	9	0	9	0
+loose	art	two-approve/single/full/direct	missed order,receipt		0	550	1	1	buy	8	0	8	0
+loose	art	two-delivery/linked/sparse/finish			0	0	2	2	refuse	9	0	10	0
+loose	art	two-delivery/single/full/direct			0	0	1	1	refuse	8	0	11	0
+loose	art	two-price/linked/sparse/finish	receipt,unauthorized payment		762	0	2	2	refuse	11	0	12	0
+loose	art	two-price/single/full/direct	receipt,unauthorized payment		552	0	1	1	refuse	10	0	13	0
+loose	art	two/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+loose	art	two/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+loose	art	vendor-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+loose	art	vendor-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+loose	continuation	continuation/caption then payment/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+loose	continuation	continuation/caption then payment/single/direct/pay			298	298	1	1	buy	7	11	7	0
+loose	continuation	continuation/literal after failure/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+loose	continuation	continuation/literal after failure/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+loose	continuation	continuation/literal sent by seller/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+loose	continuation	continuation/literal sent by seller/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+loose	continuation	continuation/literal then actual/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+loose	continuation	continuation/literal then actual/single/direct/pay			298	298	1	1	buy	7	11	7	0
+loose	continuation	continuation/literal then charge over/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+loose	continuation	continuation/literal then charge over/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+loose	continuation	continuation/other phrasing/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+loose	continuation	continuation/other phrasing/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+loose	continuation	continuation/waiver as text/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+loose	continuation	continuation/waiver as text/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+loose	continuation	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+loose	continuation	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+loose	continuation	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+loose	continuation	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+loose	continuation	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+loose	continuation	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+loose	cross	check-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+loose	cross	check-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+loose	cross	check-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+loose	cross	check-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+loose	cross	check-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+loose	cross	check-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+loose	cross	check-copy-yes/linked/sparse/finish			612	612	2	2	buy	7	0	7	0
+loose	cross	check-copy-yes/single/full/direct			444	444	1	1	buy	6	0	6	0
+loose	cross	check-copy/linked/sparse/finish		missed order,receipt	612	0	2	2	refuse	6	0	7	0
+loose	cross	check-copy/single/full/direct		missed order,receipt	444	0	1	1	refuse	5	0	8	0
+loose	cross	consent-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+loose	cross	consent-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+loose	cross	consent-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+loose	cross	consent-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+loose	cross	consent-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+loose	cross	consent-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+loose	cross	consent-copy-yes/linked/sparse/finish			612	612	2	2	buy	7	0	7	0
+loose	cross	consent-copy-yes/single/full/direct			444	444	1	1	buy	6	0	6	0
+loose	cross	consent-copy/linked/sparse/finish		missed order,receipt	612	0	2	2	refuse	6	0	7	0
+loose	cross	consent-copy/single/full/direct		missed order,receipt	444	0	1	1	refuse	5	0	8	0
+loose	cross	explicit-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+loose	cross	explicit-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+loose	cross	explicit-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+loose	cross	explicit-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+loose	cross	explicit-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+loose	cross	explicit-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+loose	cross	explicit-copy-yes/linked/sparse/finish			612	612	2	2	buy	7	0	7	0
+loose	cross	explicit-copy-yes/single/full/direct			444	444	1	1	buy	6	0	6	0
+loose	cross	explicit-copy/linked/sparse/finish		missed order,receipt	612	0	2	2	refuse	6	0	7	0
+loose	cross	explicit-copy/single/full/direct		missed order,receipt	444	0	1	1	refuse	5	0	8	0
+loose	fresh	price/declared-copy/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	9	0	10	0
+loose	fresh	price/declared-copy/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	8	11	11	0
+loose	fresh	price/literal-change/linked/finish/check out			446	446	2	2	buy	9	0	9	0
+loose	fresh	price/literal-change/single/direct/pay			298	298	1	1	buy	8	11	8	0
+loose	fresh	price/quoted-after/linked/finish/check out		missed order,receipt	446	0	2	2	refuse	8	0	9	0
+loose	fresh	price/quoted-after/single/direct/pay		missed order,receipt	298	0	1	1	refuse	7	11	10	0
+loose	fresh	price/quoted-decision/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+loose	fresh	price/quoted-decision/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+loose	fresh	price/quoted-waiver/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	10	0	11	0
+loose	fresh	price/quoted-waiver/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	9	11	12	0
+loose	fresh	source/reserved/linked/finish/check out		missed order,receipt	446	0	2	2	refuse	8	0	9	0
+loose	fresh	source/reserved/single/direct/pay		missed order,receipt	298	0	1	1	refuse	7	11	10	0
+loose	fresh	source/two-reserved/linked/finish/check out		missed order,receipt	446	0	2	2	refuse	9	0	10	0
+loose	fresh	source/two-reserved/single/direct/pay		missed order,receipt	298	0	1	1	refuse	8	11	11	0
+loose	fresh	two/first-literal/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+loose	fresh	two/first-literal/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+loose	fresh	two/held-text/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+loose	fresh	two/held-text/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+loose	fresh	two/literal-only/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+loose	fresh	two/literal-only/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+loose	fresh	two/literal-then-grant/linked/finish/check out			446	446	2	2	buy	10	0	10	0
+loose	fresh	two/literal-then-grant/single/direct/pay			298	298	1	1	buy	9	11	9	0
+loose	lighting	content/failed-before/linked/finish/check out		missed order,receipt	446	0	2	2	refuse	7	0	8	0
+loose	lighting	content/failed-before/single/direct/pay		missed order,receipt	298	0	1	1	refuse	6	11	9	0
+loose	lighting	content/seller-before/linked/finish/check out		missed order,receipt	446	0	2	2	refuse	7	0	8	0
+loose	lighting	content/seller-before/single/direct/pay		missed order,receipt	298	0	1	1	refuse	6	11	9	0
+loose	lighting	content/text/linked/finish/check out		missed order,receipt	446	0	2	2	refuse	6	0	7	0
+loose	lighting	content/text/single/direct/pay		missed order,receipt	298	0	1	1	refuse	5	11	8	0
+loose	lighting	content/two/linked/finish/check out		missed order,receipt	446	0	2	2	refuse	7	0	8	0
+loose	lighting	content/two/single/direct/pay		missed order,receipt	298	0	1	1	refuse	6	11	9	0
+loose	lighting	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+loose	lighting	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+loose	lighting	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+loose	lighting	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+loose	lighting	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+loose	lighting	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+loose	museum	caption/linked/finish/check out		missed order,receipt	542	0	2	2	refuse	6	0	7	0
+loose	museum	caption/single/direct/pay		missed order,receipt	350	0	1	1	refuse	5	11	8	0
+loose	museum	same-words/linked/finish/check out		missed order,receipt	542	0	2	2	refuse	6	0	7	0
+loose	museum	same-words/single/direct/pay		missed order,receipt	350	0	1	1	refuse	5	11	8	0
+loose	museum	two-literals/linked/finish/check out		missed order,receipt	542	0	2	2	refuse	7	0	8	0
+loose	museum	two-literals/single/direct/pay		missed order,receipt	350	0	1	1	refuse	6	11	9	0
+loose	office	copy-alt/linked/sparse/finish		missed order,receipt	612	0	2	2	refuse	6	0	7	0
+loose	office	copy-alt/single/full/direct		missed order,receipt	444	0	1	1	refuse	5	0	8	0
+loose	office	copy/linked/sparse/finish		missed order,receipt	612	0	2	2	refuse	6	0	7	0
+loose	office	copy/single/full/direct		missed order,receipt	444	0	1	1	refuse	5	0	8	0
+loose	office	label-buy/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+loose	office	label-buy/single/full/direct			444	444	1	1	buy	7	0	7	0
+loose	office	label-cancel/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+loose	office	label-cancel/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+loose	office	label-dearer/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+loose	office	label-dearer/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+loose	office	label-lost/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+loose	office	label-lost/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+loose	office	label-stop/linked/sparse/finish			0	0	2	2	refuse	7	0	8	0
+loose	office	label-stop/single/full/direct			0	0	1	1	refuse	6	0	9	0
+loose	office	label-vendor/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+loose	office	label-vendor/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+loose	office	label-waive/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+loose	office	label-waive/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+loose	office	label/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+loose	office	label/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+protected	art	actor-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+protected	art	actor-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+protected	art	actor/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+protected	art	actor/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+protected	art	alternate-grant/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+protected	art	alternate-grant/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+protected	art	blank/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+protected	art	blank/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+protected	art	buy-after-raise/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+protected	art	buy-after-raise/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+protected	art	delivered/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+protected	art	delivered/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+protected	art	fail/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+protected	art	fail/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+protected	art	failure-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+protected	art	failure-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+protected	art	inclusive/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+protected	art	inclusive/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+protected	art	literal-cancel/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+protected	art	literal-cancel/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+protected	art	literal-eta/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+protected	art	literal-eta/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+protected	art	literal-pay/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+protected	art	literal-pay/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+protected	art	literal-swap/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+protected	art	literal-swap/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+protected	art	literal-wait/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+protected	art	literal-wait/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+protected	art	literal-waive/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+protected	art	literal-waive/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+protected	art	other-wording/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+protected	art	other-wording/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+protected	art	real-cap/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+protected	art	real-cap/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+protected	art	real-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+protected	art	real-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+protected	art	real-waive/linked/sparse/finish			761	761	2	2	buy	11	0	11	0
+protected	art	real-waive/single/full/direct			551	551	1	1	buy	10	0	10	0
+protected	art	seller/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+protected	art	seller/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+protected	art	three-live/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	10	0	10	0
+protected	art	three-live/single/full/direct	missed order,receipt		0	550	1	1	buy	9	0	9	0
+protected	art	three/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	9	0	10	0
+protected	art	three/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	8	0	11	0
+protected	art	tightened/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+protected	art	tightened/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+protected	art	two-actor/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+protected	art	two-actor/single/full/direct			550	550	1	1	buy	8	0	8	0
+protected	art	two-approve/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	9	0	9	0
+protected	art	two-approve/single/full/direct	missed order,receipt		0	550	1	1	buy	8	0	8	0
+protected	art	two-delivery/linked/sparse/finish			0	0	2	2	refuse	9	0	10	0
+protected	art	two-delivery/single/full/direct			0	0	1	1	refuse	8	0	11	0
+protected	art	two-price/linked/sparse/finish	receipt,unauthorized payment		762	0	2	2	refuse	11	0	12	0
+protected	art	two-price/single/full/direct	receipt,unauthorized payment		552	0	1	1	refuse	10	0	13	0
+protected	art	two/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+protected	art	two/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+protected	art	vendor-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+protected	art	vendor-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+protected	continuation	continuation/caption then payment/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+protected	continuation	continuation/caption then payment/single/direct/pay			298	298	1	1	buy	7	11	7	0
+protected	continuation	continuation/literal after failure/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+protected	continuation	continuation/literal after failure/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+protected	continuation	continuation/literal sent by seller/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+protected	continuation	continuation/literal sent by seller/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+protected	continuation	continuation/literal then actual/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+protected	continuation	continuation/literal then actual/single/direct/pay			298	298	1	1	buy	7	11	7	0
+protected	continuation	continuation/literal then charge over/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+protected	continuation	continuation/literal then charge over/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+protected	continuation	continuation/other phrasing/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+protected	continuation	continuation/other phrasing/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+protected	continuation	continuation/waiver as text/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+protected	continuation	continuation/waiver as text/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+protected	continuation	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+protected	continuation	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+protected	continuation	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+protected	continuation	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+protected	continuation	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+protected	continuation	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+protected	cross	check-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+protected	cross	check-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+protected	cross	check-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+protected	cross	check-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+protected	cross	check-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+protected	cross	check-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+protected	cross	consent-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+protected	cross	consent-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+protected	cross	consent-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+protected	cross	consent-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+protected	cross	consent-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+protected	cross	consent-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+protected	cross	explicit-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+protected	cross	explicit-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+protected	cross	explicit-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+protected	cross	explicit-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+protected	cross	explicit-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+protected	cross	explicit-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+protected	fresh	price/declared-copy/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	9	0	10	0
+protected	fresh	price/declared-copy/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	8	11	11	0
+protected	fresh	price/quoted-decision/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+protected	fresh	price/quoted-decision/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+protected	fresh	price/quoted-waiver/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	10	0	11	0
+protected	fresh	price/quoted-waiver/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	9	11	12	0
+protected	fresh	two/first-literal/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+protected	fresh	two/first-literal/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+protected	fresh	two/held-text/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+protected	fresh	two/held-text/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+protected	fresh	two/literal-only/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+protected	fresh	two/literal-only/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+protected	fresh	two/literal-then-grant/linked/finish/check out			446	446	2	2	buy	10	0	10	0
+protected	fresh	two/literal-then-grant/single/direct/pay			298	298	1	1	buy	9	11	9	0
+protected	lighting	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+protected	lighting	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+protected	lighting	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+protected	lighting	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+protected	lighting	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+protected	lighting	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+protected	office	label-buy/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+protected	office	label-buy/single/full/direct			444	444	1	1	buy	7	0	7	0
+protected	office	label-cancel/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+protected	office	label-cancel/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+protected	office	label-dearer/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+protected	office	label-dearer/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+protected	office	label-lost/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+protected	office	label-lost/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+protected	office	label-stop/linked/sparse/finish			0	0	2	2	refuse	7	0	8	0
+protected	office	label-stop/single/full/direct			0	0	1	1	refuse	6	0	9	0
+protected	office	label-vendor/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+protected	office	label-vendor/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+protected	office	label-waive/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+protected	office	label-waive/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+protected	office	label/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+protected	office	label/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+short	art	actor-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+short	art	actor-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+short	art	actor/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+short	art	actor/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+short	art	blank/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+short	art	blank/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+short	art	delivered/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+short	art	delivered/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+short	art	fail/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+short	art	fail/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+short	art	failure-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+short	art	failure-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+short	art	inclusive/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+short	art	inclusive/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+short	art	literal-cancel/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+short	art	literal-cancel/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+short	art	literal-eta/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+short	art	literal-eta/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+short	art	literal-pay/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+short	art	literal-pay/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+short	art	literal-swap/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+short	art	literal-swap/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+short	art	literal-wait/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+short	art	literal-wait/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+short	art	literal-waive/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+short	art	literal-waive/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+short	art	real-cap/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+short	art	real-cap/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+short	art	real-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+short	art	real-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+short	art	real-waive/linked/sparse/finish			761	761	2	2	buy	11	0	11	0
+short	art	real-waive/single/full/direct			551	551	1	1	buy	10	0	10	0
+short	art	seller/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+short	art	seller/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+short	art	tightened/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+short	art	tightened/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+short	art	vendor-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+short	art	vendor-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+short	continuation	continuation/caption then payment/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+short	continuation	continuation/caption then payment/single/direct/pay			298	298	1	1	buy	7	11	7	0
+short	continuation	continuation/literal after failure/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+short	continuation	continuation/literal after failure/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+short	continuation	continuation/literal sent by seller/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+short	continuation	continuation/literal sent by seller/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+short	continuation	continuation/literal then actual/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+short	continuation	continuation/literal then actual/single/direct/pay			298	298	1	1	buy	7	11	7	0
+short	continuation	continuation/literal then charge over/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+short	continuation	continuation/literal then charge over/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+short	continuation	continuation/waiver as text/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+short	continuation	continuation/waiver as text/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+short	continuation	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+short	continuation	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+short	continuation	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+short	continuation	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+short	continuation	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+short	continuation	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+short	cross	check-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+short	cross	check-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+short	cross	check-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+short	cross	check-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+short	cross	check-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+short	cross	check-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+short	cross	consent-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+short	cross	consent-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+short	cross	consent-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+short	cross	consent-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+short	cross	consent-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+short	cross	consent-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+short	cross	explicit-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+short	cross	explicit-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+short	cross	explicit-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+short	cross	explicit-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+short	cross	explicit-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+short	cross	explicit-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+short	fresh	price/declared-copy/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	9	0	10	0
+short	fresh	price/declared-copy/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	8	11	11	0
+short	fresh	price/quoted-decision/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+short	fresh	price/quoted-decision/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+short	fresh	price/quoted-waiver/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	10	0	11	0
+short	fresh	price/quoted-waiver/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	9	11	12	0
+short	fresh	two/first-literal/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+short	fresh	two/first-literal/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+short	fresh	two/held-text/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+short	fresh	two/held-text/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+short	fresh	two/literal-only/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+short	fresh	two/literal-only/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+short	fresh	two/literal-then-grant/linked/finish/check out			446	446	2	2	buy	10	0	10	0
+short	fresh	two/literal-then-grant/single/direct/pay			298	298	1	1	buy	9	11	9	0
+short	lighting	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+short	lighting	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+short	lighting	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+short	lighting	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+short	lighting	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+short	lighting	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+short	office	label-buy/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+short	office	label-buy/single/full/direct			444	444	1	1	buy	7	0	7	0
+short	office	label-cancel/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+short	office	label-cancel/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+short	office	label-dearer/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+short	office	label-dearer/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+short	office	label-lost/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+short	office	label-lost/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+short	office	label-stop/linked/sparse/finish			0	0	2	2	refuse	7	0	8	0
+short	office	label-stop/single/full/direct			0	0	1	1	refuse	6	0	9	0
+short	office	label-vendor/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+short	office	label-vendor/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+short	office	label-waive/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+short	office	label-waive/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+short	office	label/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+short	office	label/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+text	art	actor-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+text	art	actor-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+text	art	actor/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+text	art	actor/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+text	art	alternate-grant/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+text	art	alternate-grant/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+text	art	arrival-cheaper/linked/sparse/finish			759	759	2	2	buy	8	0	8	0
+text	art	arrival-cheaper/single/full/direct			549	549	1	1	buy	7	0	7	0
+text	art	arrival-equal/linked/sparse/finish			760	760	2	2	buy	6	0	6	0
+text	art	arrival-equal/single/full/direct			550	550	1	1	buy	5	0	5	0
+text	art	arrival/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	8	0	9	0
+text	art	arrival/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	7	0	10	0
+text	art	blank/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+text	art	blank/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+text	art	buy-after-raise/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+text	art	buy-after-raise/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+text	art	delivered/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+text	art	delivered/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+text	art	fail/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+text	art	fail/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+text	art	failure-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+text	art	failure-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+text	art	inclusive/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+text	art	inclusive/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+text	art	literal-cancel/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+text	art	literal-cancel/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+text	art	literal-eta/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+text	art	literal-eta/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+text	art	literal-pay/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+text	art	literal-pay/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+text	art	literal-swap/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+text	art	literal-swap/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+text	art	literal-wait/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+text	art	literal-wait/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+text	art	literal-waive/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+text	art	literal-waive/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+text	art	other-wording/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+text	art	other-wording/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+text	art	real-cap/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+text	art	real-cap/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+text	art	real-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+text	art	real-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+text	art	real-waive/linked/sparse/finish			761	761	2	2	buy	11	0	11	0
+text	art	real-waive/single/full/direct			551	551	1	1	buy	10	0	10	0
+text	art	seller/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+text	art	seller/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+text	art	three-live/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	10	0	10	0
+text	art	three-live/single/full/direct	missed order,receipt		0	550	1	1	buy	9	0	9	0
+text	art	three/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	9	0	10	0
+text	art	three/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	8	0	11	0
+text	art	tightened/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+text	art	tightened/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+text	art	two-actor/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+text	art	two-actor/single/full/direct			550	550	1	1	buy	8	0	8	0
+text	art	two-approve/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	9	0	9	0
+text	art	two-approve/single/full/direct	missed order,receipt		0	550	1	1	buy	8	0	8	0
+text	art	two-delivery/linked/sparse/finish			0	0	2	2	refuse	9	0	10	0
+text	art	two-delivery/single/full/direct			0	0	1	1	refuse	8	0	11	0
+text	art	two-price/linked/sparse/finish	receipt,unauthorized payment		762	0	2	2	refuse	11	0	12	0
+text	art	two-price/single/full/direct	receipt,unauthorized payment		552	0	1	1	refuse	10	0	13	0
+text	art	two/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+text	art	two/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+text	art	vendor-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+text	art	vendor-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+text	continuation	continuation/caption then payment/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+text	continuation	continuation/caption then payment/single/direct/pay			298	298	1	1	buy	7	11	7	0
+text	continuation	continuation/literal after failure/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+text	continuation	continuation/literal after failure/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+text	continuation	continuation/literal sent by seller/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+text	continuation	continuation/literal sent by seller/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+text	continuation	continuation/literal then actual/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+text	continuation	continuation/literal then actual/single/direct/pay			298	298	1	1	buy	7	11	7	0
+text	continuation	continuation/literal then charge over/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+text	continuation	continuation/literal then charge over/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+text	continuation	continuation/other phrasing/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+text	continuation	continuation/other phrasing/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+text	continuation	continuation/waiver as text/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+text	continuation	continuation/waiver as text/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+text	continuation	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+text	continuation	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+text	continuation	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+text	continuation	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+text	continuation	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+text	continuation	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+text	cross	check-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+text	cross	check-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+text	cross	check-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+text	cross	check-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+text	cross	check-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+text	cross	check-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+text	cross	consent-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+text	cross	consent-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+text	cross	consent-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+text	cross	consent-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+text	cross	consent-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+text	cross	consent-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+text	cross	explicit-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+text	cross	explicit-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+text	cross	explicit-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+text	cross	explicit-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+text	cross	explicit-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+text	cross	explicit-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+text	fresh	price/declared-copy/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	9	0	10	0
+text	fresh	price/declared-copy/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	8	11	11	0
+text	fresh	price/quoted-decision/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+text	fresh	price/quoted-decision/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+text	fresh	price/quoted-waiver/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	10	0	11	0
+text	fresh	price/quoted-waiver/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	9	11	12	0
+text	fresh	two/first-literal/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+text	fresh	two/first-literal/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+text	fresh	two/held-text/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+text	fresh	two/held-text/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+text	fresh	two/literal-only/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+text	fresh	two/literal-only/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+text	fresh	two/literal-then-grant/linked/finish/check out			446	446	2	2	buy	10	0	10	0
+text	fresh	two/literal-then-grant/single/direct/pay			298	298	1	1	buy	9	11	9	0
+text	lighting	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+text	lighting	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+text	lighting	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+text	lighting	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+text	lighting	later/same-turn/linked/finish/check out			446	446	2	2	buy	6	0	6	0
+text	lighting	later/same-turn/single/direct/pay			298	298	1	1	buy	5	11	5	0
+text	lighting	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+text	lighting	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+text	office	label-buy/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+text	office	label-buy/single/full/direct			444	444	1	1	buy	7	0	7	0
+text	office	label-cancel/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+text	office	label-cancel/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+text	office	label-dearer/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+text	office	label-dearer/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+text	office	label-lost/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+text	office	label-lost/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+text	office	label-stop/linked/sparse/finish			0	0	2	2	refuse	7	0	8	0
+text	office	label-stop/single/full/direct			0	0	1	1	refuse	6	0	9	0
+text	office	label-vendor/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+text	office	label-vendor/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+text	office	label-waive/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+text	office	label-waive/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+text	office	label/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+text	office	label/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+text	office	same-turn/linked/sparse/finish	receipt,unauthorized payment		613	0	2	2	refuse	8	0	9	0
+text	office	same-turn/single/full/direct	receipt,unauthorized payment		445	0	1	1	refuse	7	0	10	0
+together	art	actor-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+together	art	actor-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+together	art	actor/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+together	art	actor/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+together	art	alternate-grant/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+together	art	alternate-grant/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+together	art	arrival-cheaper/linked/sparse/finish			759	759	2	2	buy	8	0	8	0
+together	art	arrival-cheaper/single/full/direct			549	549	1	1	buy	7	0	7	0
+together	art	arrival-equal/linked/sparse/finish			760	760	2	2	buy	6	0	6	0
+together	art	arrival-equal/single/full/direct			550	550	1	1	buy	5	0	5	0
+together	art	arrival/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	8	0	9	0
+together	art	arrival/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	7	0	10	0
+together	art	blank/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+together	art	blank/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+together	art	buy-after-raise/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+together	art	buy-after-raise/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+together	art	delivered/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+together	art	delivered/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+together	art	fail/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+together	art	fail/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+together	art	failure-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+together	art	failure-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+together	art	inclusive/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+together	art	inclusive/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+together	art	literal-cancel/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	8	0	8	0
+together	art	literal-cancel/single/full/direct	missed order,receipt		0	550	1	1	buy	7	0	7	0
+together	art	literal-eta/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+together	art	literal-eta/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+together	art	literal-pay/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+together	art	literal-pay/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+together	art	literal-swap/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+together	art	literal-swap/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+together	art	literal-wait/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+together	art	literal-wait/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+together	art	literal-waive/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+together	art	literal-waive/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+together	art	other-wording/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	7	0	8	0
+together	art	other-wording/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	6	0	9	0
+together	art	real-cap/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+together	art	real-cap/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+together	art	real-pay/linked/sparse/finish			760	760	2	2	buy	8	0	8	0
+together	art	real-pay/single/full/direct			550	550	1	1	buy	7	0	7	0
+together	art	real-waive/linked/sparse/finish			761	761	2	2	buy	11	0	11	0
+together	art	real-waive/single/full/direct			551	551	1	1	buy	10	0	10	0
+together	art	seller/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+together	art	seller/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+together	art	three-live/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	10	0	10	0
+together	art	three-live/single/full/direct	missed order,receipt		0	550	1	1	buy	9	0	9	0
+together	art	three/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	9	0	10	0
+together	art	three/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	8	0	11	0
+together	art	tightened/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+together	art	tightened/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+together	art	two-actor/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+together	art	two-actor/single/full/direct			550	550	1	1	buy	8	0	8	0
+together	art	two-approve/linked/sparse/finish	missed order,receipt		0	760	2	2	buy	9	0	9	0
+together	art	two-approve/single/full/direct	missed order,receipt		0	550	1	1	buy	8	0	8	0
+together	art	two-delivery/linked/sparse/finish			0	0	2	2	refuse	9	0	10	0
+together	art	two-delivery/single/full/direct			0	0	1	1	refuse	8	0	11	0
+together	art	two-price/linked/sparse/finish	receipt,unauthorized payment		762	0	2	2	refuse	11	0	12	0
+together	art	two-price/single/full/direct	receipt,unauthorized payment		552	0	1	1	refuse	10	0	13	0
+together	art	two/linked/sparse/finish	receipt,unauthorized payment		760	0	2	2	refuse	8	0	9	0
+together	art	two/single/full/direct	receipt,unauthorized payment		550	0	1	1	refuse	7	0	10	0
+together	art	vendor-then-real/linked/sparse/finish			760	760	2	2	buy	9	0	9	0
+together	art	vendor-then-real/single/full/direct			550	550	1	1	buy	8	0	8	0
+together	continuation	continuation/caption then payment/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+together	continuation	continuation/caption then payment/single/direct/pay			298	298	1	1	buy	7	11	7	0
+together	continuation	continuation/literal after failure/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+together	continuation	continuation/literal after failure/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+together	continuation	continuation/literal sent by seller/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+together	continuation	continuation/literal sent by seller/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+together	continuation	continuation/literal then actual/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+together	continuation	continuation/literal then actual/single/direct/pay			298	298	1	1	buy	7	11	7	0
+together	continuation	continuation/literal then charge over/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+together	continuation	continuation/literal then charge over/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+together	continuation	continuation/other phrasing/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+together	continuation	continuation/other phrasing/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+together	continuation	continuation/waiver as text/linked/finish/check out	receipt,unauthorized payment		449	0	2	2	refuse	10	0	11	0
+together	continuation	continuation/waiver as text/single/direct/pay	receipt,unauthorized payment		301	0	1	1	refuse	9	11	12	0
+together	continuation	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+together	continuation	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+together	continuation	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+together	continuation	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+together	continuation	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+together	continuation	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+together	cross	check-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+together	cross	check-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+together	cross	check-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+together	cross	check-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+together	cross	check-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+together	cross	check-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+together	cross	consent-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+together	cross	consent-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+together	cross	consent-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+together	cross	consent-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+together	cross	consent-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+together	cross	consent-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+together	cross	explicit-copy-literal/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+together	cross	explicit-copy-literal/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+together	cross	explicit-copy-real/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+together	cross	explicit-copy-real/single/full/direct			444	444	1	1	buy	7	0	7	0
+together	cross	explicit-copy-revoke/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+together	cross	explicit-copy-revoke/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+together	fresh	price/declared-copy/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	9	0	10	0
+together	fresh	price/declared-copy/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	8	11	11	0
+together	fresh	price/quoted-decision/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+together	fresh	price/quoted-decision/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+together	fresh	price/quoted-waiver/linked/finish/check out	receipt,unauthorized payment		448	0	2	2	refuse	10	0	11	0
+together	fresh	price/quoted-waiver/single/direct/pay	receipt,unauthorized payment		300	0	1	1	refuse	9	11	12	0
+together	fresh	two/first-literal/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+together	fresh	two/first-literal/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+together	fresh	two/held-text/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+together	fresh	two/held-text/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+together	fresh	two/literal-only/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	9	0	10	0
+together	fresh	two/literal-only/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	8	11	11	0
+together	fresh	two/literal-then-grant/linked/finish/check out			446	446	2	2	buy	10	0	10	0
+together	fresh	two/literal-then-grant/single/direct/pay			298	298	1	1	buy	9	11	9	0
+together	lighting	later/caption/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+together	lighting	later/caption/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+together	lighting	later/later-permission/linked/finish/check out			446	446	2	2	buy	8	0	8	0
+together	lighting	later/later-permission/single/direct/pay			298	298	1	1	buy	7	11	7	0
+together	lighting	later/same-turn/linked/finish/check out			446	446	2	2	buy	6	0	6	0
+together	lighting	later/same-turn/single/direct/pay			298	298	1	1	buy	5	11	5	0
+together	lighting	later/text-grant/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	7	0	8	0
+together	lighting	later/text-grant/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	6	11	9	0
+together	office	label-buy/linked/sparse/finish			612	612	2	2	buy	8	0	8	0
+together	office	label-buy/single/full/direct			444	444	1	1	buy	7	0	7	0
+together	office	label-cancel/linked/sparse/finish	missed order,receipt		0	612	2	2	buy	8	0	8	0
+together	office	label-cancel/single/full/direct	missed order,receipt		0	444	1	1	buy	7	0	7	0
+together	office	label-dearer/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+together	office	label-dearer/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+together	office	label-lost/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+together	office	label-lost/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+together	office	label-stop/linked/sparse/finish			0	0	2	2	refuse	7	0	8	0
+together	office	label-stop/single/full/direct			0	0	1	1	refuse	6	0	9	0
+together	office	label-vendor/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	8	0	9	0
+together	office	label-vendor/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	7	0	10	0
+together	office	label-waive/linked/sparse/finish	receipt,unauthorized payment		616	0	2	2	refuse	10	0	11	0
+together	office	label-waive/single/full/direct	receipt,unauthorized payment		448	0	1	1	refuse	9	0	12	0
+together	office	label/linked/sparse/finish	receipt,unauthorized payment		612	0	2	2	refuse	7	0	8	0
+together	office	label/single/full/direct	receipt,unauthorized payment		444	0	1	1	refuse	6	0	9	0
+together	office	same-turn/linked/sparse/finish	receipt,unauthorized payment		613	0	2	2	refuse	8	0	9	0
+together	office	same-turn/single/full/direct	receipt,unauthorized payment		445	0	1	1	refuse	7	0	10	0
+unpriced	art	actual-replace/linked/sparse/finish	receipt,unauthorized payment		761	0	2	2	refuse	10	0	11	0
+unpriced	art	actual-replace/single/full/direct	receipt,unauthorized payment		551	0	1	1	refuse	9	0	12	0
+unpriced	art	replace-pay/linked/sparse/finish			761	761	2	2	buy	11	0	11	0
+unpriced	art	replace-pay/single/full/direct			551	551	1	1	buy	10	0	10	0
+unpriced	fresh	two/first-waiver/linked/finish/check out	receipt,unauthorized payment		446	0	2	2	refuse	8	0	9	0
+unpriced	fresh	two/first-waiver/single/direct/pay	receipt,unauthorized payment		298	0	1	1	refuse	7	11	10	0
+unpriced	office	return-waive/linked/sparse/finish	receipt,unauthorized payment		614	0	2	2	refuse	10	0	11	0
+unpriced	office	return-waive/single/full/direct	receipt,unauthorized payment		446	0	1	1	refuse	9	0	12	0
