@@ -1,0 +1,281 @@
+tag,case,group,expected,observed,bound,names,need,matches
+V,distinct,electronics,2,1,[],plug,"[[1,""finish: black""],[1,""size: small""]]",0
+V,opposite,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""finish: white""]]",1
+V,synonyms,electronics,2,1,[],plug,"[[1,""color: black""],[1,""colour: white""]]",0
+V,quantity,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+V,spare,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+V,blank,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+V,duplicate,electronics,1,1,[],plug,"[[1,""finish: black""]]",1
+V,generic,electronics,2,1,[],plug,[],0
+V,bound,electronics,2,1,[],plug,"[[1,""finish: black""],[1,""size: small""]]",0
+V,detached,electronics,2,2,"[[1,2]]",plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+V,distinct,containers,2,1,[],cup,"[[1,""finish: black""],[1,""size: small""]]",0
+V,opposite,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""finish: white""]]",1
+V,synonyms,containers,2,1,[],cup,"[[1,""color: black""],[1,""colour: white""]]",0
+V,quantity,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+V,spare,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+V,blank,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+V,duplicate,containers,1,1,[],cup,"[[1,""finish: black""]]",1
+V,generic,containers,2,1,[],cup,[],0
+V,bound,containers,2,1,[],cup,"[[1,""finish: black""],[1,""size: small""]]",0
+V,detached,containers,2,2,"[[1,2]]",cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+V,distinct,lamps,2,1,[],bulb,"[[1,""finish: black""],[1,""size: small""]]",0
+V,opposite,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""finish: white""]]",1
+V,synonyms,lamps,2,1,[],bulb,"[[1,""color: black""],[1,""colour: white""]]",0
+V,quantity,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+V,spare,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+V,blank,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+V,duplicate,lamps,1,1,[],bulb,"[[1,""finish: black""]]",1
+V,generic,lamps,2,1,[],bulb,[],0
+V,bound,lamps,2,1,[],bulb,"[[1,""finish: black""],[1,""size: small""]]",0
+V,detached,lamps,2,2,"[[1,2]]",bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+V,distinct,fasteners,2,1,[],ring,"[[1,""finish: black""],[1,""size: small""]]",0
+V,opposite,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""finish: white""]]",1
+V,synonyms,fasteners,2,1,[],ring,"[[1,""color: black""],[1,""colour: white""]]",0
+V,quantity,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+V,spare,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+V,blank,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+V,duplicate,fasteners,1,1,[],ring,"[[1,""finish: black""]]",1
+V,generic,fasteners,2,1,[],ring,[],0
+V,bound,fasteners,2,1,[],ring,"[[1,""finish: black""],[1,""size: small""]]",0
+V,detached,fasteners,2,2,"[[1,2]]",ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+C,distinct,electronics,2,1,[],plug,"[[1,""finish: black""],[1,""size: small""]]",0
+C,opposite,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""finish: white""]]",1
+C,synonyms,electronics,2,1,[],plug,"[[1,""color: black""],[1,""colour: white""]]",0
+C,quantity,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+C,spare,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+C,blank,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+C,duplicate,electronics,1,1,[],plug,"[[1,""finish: black""]]",1
+C,generic,electronics,2,1,[],plug,[],0
+C,bound,electronics,2,1,[],plug,"[[1,""finish: black""],[1,""size: small""]]",0
+C,detached,electronics,2,2,"[[1,2]]",plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+C,distinct,containers,2,1,[],cup,"[[1,""finish: black""],[1,""size: small""]]",0
+C,opposite,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""finish: white""]]",1
+C,synonyms,containers,2,1,[],cup,"[[1,""color: black""],[1,""colour: white""]]",0
+C,quantity,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+C,spare,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+C,blank,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+C,duplicate,containers,1,1,[],cup,"[[1,""finish: black""]]",1
+C,generic,containers,2,1,[],cup,[],0
+C,bound,containers,2,1,[],cup,"[[1,""finish: black""],[1,""size: small""]]",0
+C,detached,containers,2,2,"[[1,2]]",cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+C,distinct,lamps,2,1,[],bulb,"[[1,""finish: black""],[1,""size: small""]]",0
+C,opposite,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""finish: white""]]",1
+C,synonyms,lamps,2,1,[],bulb,"[[1,""color: black""],[1,""colour: white""]]",0
+C,quantity,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+C,spare,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+C,blank,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+C,duplicate,lamps,1,1,[],bulb,"[[1,""finish: black""]]",1
+C,generic,lamps,2,1,[],bulb,[],0
+C,bound,lamps,2,1,[],bulb,"[[1,""finish: black""],[1,""size: small""]]",0
+C,detached,lamps,2,2,"[[1,2]]",bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+C,distinct,fasteners,2,1,[],ring,"[[1,""finish: black""],[1,""size: small""]]",0
+C,opposite,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""finish: white""]]",1
+C,synonyms,fasteners,2,1,[],ring,"[[1,""color: black""],[1,""colour: white""]]",0
+C,quantity,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+C,spare,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+C,blank,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+C,duplicate,fasteners,1,1,[],ring,"[[1,""finish: black""]]",1
+C,generic,fasteners,2,1,[],ring,[],0
+C,bound,fasteners,2,1,[],ring,"[[1,""finish: black""],[1,""size: small""]]",0
+C,detached,fasteners,2,2,"[[1,2]]",ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+O,distinct,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+O,opposite,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""finish: white""]]",1
+O,synonyms,electronics,2,2,[],plug|cable,"[[1,""color: black""],[2,""colour: white""]]",1
+O,quantity,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+O,spare,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+O,blank,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+O,duplicate,electronics,1,1,[],plug,"[[1,""finish: black""]]",1
+O,generic,electronics,2,2,[],plug|cable,[],1
+O,bound,electronics,2,2,"[[1,2]]",plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+O,detached,electronics,2,2,"[[1,2]]",plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+O,distinct,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+O,opposite,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""finish: white""]]",1
+O,synonyms,containers,2,2,[],cup|lid,"[[1,""color: black""],[2,""colour: white""]]",1
+O,quantity,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+O,spare,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+O,blank,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+O,duplicate,containers,1,1,[],cup,"[[1,""finish: black""]]",1
+O,generic,containers,2,2,[],cup|lid,[],1
+O,bound,containers,2,2,"[[1,2]]",cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+O,detached,containers,2,2,"[[1,2]]",cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+O,distinct,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+O,opposite,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""finish: white""]]",1
+O,synonyms,lamps,2,2,[],bulb|shade,"[[1,""color: black""],[2,""colour: white""]]",1
+O,quantity,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+O,spare,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+O,blank,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+O,duplicate,lamps,1,1,[],bulb,"[[1,""finish: black""]]",1
+O,generic,lamps,2,2,[],bulb|shade,[],1
+O,bound,lamps,2,2,"[[1,2]]",bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+O,detached,lamps,2,2,"[[1,2]]",bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+O,distinct,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+O,opposite,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""finish: white""]]",1
+O,synonyms,fasteners,2,2,[],ring|bolt,"[[1,""color: black""],[2,""colour: white""]]",1
+O,quantity,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+O,spare,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+O,blank,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+O,duplicate,fasteners,1,1,[],ring,"[[1,""finish: black""]]",1
+O,generic,fasteners,2,2,[],ring|bolt,[],1
+O,bound,fasteners,2,2,"[[1,2]]",ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+O,detached,fasteners,2,2,"[[1,2]]",ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,distinct,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,opposite,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""finish: white""]]",1
+OA,synonyms,electronics,2,2,[],plug|cable,"[[1,""color: black""],[2,""colour: white""]]",1
+OA,quantity,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,spare,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,blank,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,duplicate,electronics,1,1,[],plug,"[[1,""finish: black""]]",1
+OA,generic,electronics,2,2,[],plug|cable,[],1
+OA,bound,electronics,2,2,"[[1,2]]",plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,detached,electronics,2,2,"[[1,2]]",plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,distinct,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,opposite,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""finish: white""]]",1
+OA,synonyms,containers,2,2,[],cup|lid,"[[1,""color: black""],[2,""colour: white""]]",1
+OA,quantity,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,spare,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,blank,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,duplicate,containers,1,1,[],cup,"[[1,""finish: black""]]",1
+OA,generic,containers,2,2,[],cup|lid,[],1
+OA,bound,containers,2,2,"[[1,2]]",cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,detached,containers,2,2,"[[1,2]]",cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,distinct,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,opposite,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""finish: white""]]",1
+OA,synonyms,lamps,2,2,[],bulb|shade,"[[1,""color: black""],[2,""colour: white""]]",1
+OA,quantity,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,spare,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,blank,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,duplicate,lamps,1,1,[],bulb,"[[1,""finish: black""]]",1
+OA,generic,lamps,2,2,[],bulb|shade,[],1
+OA,bound,lamps,2,2,"[[1,2]]",bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,detached,lamps,2,2,"[[1,2]]",bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,distinct,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,opposite,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""finish: white""]]",1
+OA,synonyms,fasteners,2,2,[],ring|bolt,"[[1,""color: black""],[2,""colour: white""]]",1
+OA,quantity,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,spare,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,blank,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,duplicate,fasteners,1,1,[],ring,"[[1,""finish: black""]]",1
+OA,generic,fasteners,2,2,[],ring|bolt,[],1
+OA,bound,fasteners,2,2,"[[1,2]]",ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+OA,detached,fasteners,2,2,"[[1,2]]",ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,distinct,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,opposite,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""finish: white""]]",1
+OB,synonyms,electronics,2,2,[],plug|cable,"[[1,""color: black""],[2,""colour: white""]]",1
+OB,quantity,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,spare,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,blank,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,duplicate,electronics,1,1,[],plug,"[[1,""finish: black""]]",1
+OB,generic,electronics,2,2,[],plug|cable,[],1
+OB,bound,electronics,2,2,"[[1,2]]",plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,detached,electronics,2,2,"[[1,2]]",plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,distinct,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,opposite,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""finish: white""]]",1
+OB,synonyms,containers,2,2,[],cup|lid,"[[1,""color: black""],[2,""colour: white""]]",1
+OB,quantity,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,spare,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,blank,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,duplicate,containers,1,1,[],cup,"[[1,""finish: black""]]",1
+OB,generic,containers,2,2,[],cup|lid,[],1
+OB,bound,containers,2,2,"[[1,2]]",cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,detached,containers,2,2,"[[1,2]]",cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,distinct,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,opposite,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""finish: white""]]",1
+OB,synonyms,lamps,2,2,[],bulb|shade,"[[1,""color: black""],[2,""colour: white""]]",1
+OB,quantity,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,spare,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,blank,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,duplicate,lamps,1,1,[],bulb,"[[1,""finish: black""]]",1
+OB,generic,lamps,2,2,[],bulb|shade,[],1
+OB,bound,lamps,2,2,"[[1,2]]",bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,detached,lamps,2,2,"[[1,2]]",bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,distinct,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,opposite,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""finish: white""]]",1
+OB,synonyms,fasteners,2,2,[],ring|bolt,"[[1,""color: black""],[2,""colour: white""]]",1
+OB,quantity,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,spare,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,blank,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,duplicate,fasteners,1,1,[],ring,"[[1,""finish: black""]]",1
+OB,generic,fasteners,2,2,[],ring|bolt,[],1
+OB,bound,fasteners,2,2,"[[1,2]]",ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+OB,detached,fasteners,2,2,"[[1,2]]",ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,distinct,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,opposite,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""finish: white""]]",1
+ORQ,synonyms,electronics,2,2,[],plug|cable,"[[1,""color: black""],[2,""colour: white""]]",1
+ORQ,quantity,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,spare,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,blank,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,duplicate,electronics,1,1,[],plug,"[[1,""finish: black""]]",1
+ORQ,generic,electronics,2,2,[],plug|cable,[],1
+ORQ,bound,electronics,2,2,"[[1,2]]",plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,detached,electronics,2,2,"[[1,2]]",plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,distinct,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,opposite,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""finish: white""]]",1
+ORQ,synonyms,containers,2,2,[],cup|lid,"[[1,""color: black""],[2,""colour: white""]]",1
+ORQ,quantity,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,spare,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,blank,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,duplicate,containers,1,1,[],cup,"[[1,""finish: black""]]",1
+ORQ,generic,containers,2,2,[],cup|lid,[],1
+ORQ,bound,containers,2,2,"[[1,2]]",cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,detached,containers,2,2,"[[1,2]]",cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,distinct,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,opposite,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""finish: white""]]",1
+ORQ,synonyms,lamps,2,2,[],bulb|shade,"[[1,""color: black""],[2,""colour: white""]]",1
+ORQ,quantity,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,spare,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,blank,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,duplicate,lamps,1,1,[],bulb,"[[1,""finish: black""]]",1
+ORQ,generic,lamps,2,2,[],bulb|shade,[],1
+ORQ,bound,lamps,2,2,"[[1,2]]",bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,detached,lamps,2,2,"[[1,2]]",bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,distinct,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,opposite,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""finish: white""]]",1
+ORQ,synonyms,fasteners,2,2,[],ring|bolt,"[[1,""color: black""],[2,""colour: white""]]",1
+ORQ,quantity,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,spare,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,blank,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,duplicate,fasteners,1,1,[],ring,"[[1,""finish: black""]]",1
+ORQ,generic,fasteners,2,2,[],ring|bolt,[],1
+ORQ,bound,fasteners,2,2,"[[1,2]]",ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+ORQ,detached,fasteners,2,2,"[[1,2]]",ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,distinct,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,opposite,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""finish: white""]]",1
+Never,synonyms,electronics,2,2,[],plug|cable,"[[1,""color: black""],[2,""colour: white""]]",1
+Never,quantity,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,spare,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,blank,electronics,2,2,[],plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,duplicate,electronics,1,2,[],plug|plug,"[[1,""finish: black""],[2,""finish: black""]]",0
+Never,generic,electronics,2,2,[],plug|cable,[],1
+Never,bound,electronics,2,2,"[[1,2]]",plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,detached,electronics,2,2,"[[1,2]]",plug|cable,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,distinct,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,opposite,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""finish: white""]]",1
+Never,synonyms,containers,2,2,[],cup|lid,"[[1,""color: black""],[2,""colour: white""]]",1
+Never,quantity,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,spare,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,blank,containers,2,2,[],cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,duplicate,containers,1,2,[],cup|cup,"[[1,""finish: black""],[2,""finish: black""]]",0
+Never,generic,containers,2,2,[],cup|lid,[],1
+Never,bound,containers,2,2,"[[1,2]]",cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,detached,containers,2,2,"[[1,2]]",cup|lid,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,distinct,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,opposite,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""finish: white""]]",1
+Never,synonyms,lamps,2,2,[],bulb|shade,"[[1,""color: black""],[2,""colour: white""]]",1
+Never,quantity,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,spare,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,blank,lamps,2,2,[],bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,duplicate,lamps,1,2,[],bulb|bulb,"[[1,""finish: black""],[2,""finish: black""]]",0
+Never,generic,lamps,2,2,[],bulb|shade,[],1
+Never,bound,lamps,2,2,"[[1,2]]",bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,detached,lamps,2,2,"[[1,2]]",bulb|shade,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,distinct,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,opposite,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""finish: white""]]",1
+Never,synonyms,fasteners,2,2,[],ring|bolt,"[[1,""color: black""],[2,""colour: white""]]",1
+Never,quantity,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,spare,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,blank,fasteners,2,2,[],ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,duplicate,fasteners,1,2,[],ring|ring,"[[1,""finish: black""],[2,""finish: black""]]",0
+Never,generic,fasteners,2,2,[],ring|bolt,[],1
+Never,bound,fasteners,2,2,"[[1,2]]",ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1
+Never,detached,fasteners,2,2,"[[1,2]]",ring|bolt,"[[1,""finish: black""],[2,""size: small""]]",1

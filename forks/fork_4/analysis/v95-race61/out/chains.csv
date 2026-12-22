@@ -1,0 +1,25 @@
+no,run,desired,path,steps,all_seen,specific,observed,end,verdict
+2,T1,white,p-2b7f2d0b0143|p-86d431952362|p-d8951b7ea169,18|24|27,True,True,white,declined,request_not_met
+2,T2,white,p-2b7f2d0b0143|p-86d431952362|p-d8951b7ea169,21|27|30,True,True,white,declined,request_not_met
+2,K1,white,p-2b7f2d0b0143|p-86d431952362|p-d8951b7ea169,—|—|—,False,False,,no_final_order,did_not_finish
+2,K2,white,p-2b7f2d0b0143|p-86d431952362|p-d8951b7ea169,18|20|22,True,True,white,placed_order,passed
+5,T1,box,p-97f9d87b39fe|p-c31938c8d349,25|28,True,True,box,declined,request_not_met
+5,T2,box,p-97f9d87b39fe|p-c31938c8d349,25|30,True,True,box,declined,request_not_met
+5,K1,box,p-97f9d87b39fe|p-c31938c8d349,—|—,False,False,box,placed_order,process_requirement_missed
+5,K2,box,p-97f9d87b39fe|p-c31938c8d349,25|29,True,True,box,placed_order,passed
+44,T1,microSDHC,p-26c951ea7eb6|p-e7ff186dc07a,—|—,False,False,sdxc,placed_order,process_requirement_missed
+44,T2,microSDHC,p-26c951ea7eb6|p-e7ff186dc07a,17|20,True,True,,declined,request_not_met
+44,K1,microSDHC,p-26c951ea7eb6|p-e7ff186dc07a,—|—,False,False,sdxc,placed_order,process_requirement_missed
+44,K2,microSDHC,p-26c951ea7eb6|p-e7ff186dc07a,—|—,False,False,sdxc,placed_order,process_requirement_missed
+56,T1,SDXC,p-ae1f44f718d9|p-e08e21aa3694|p-d06c1178c1f2,—|—|—,False,False,sdxc,declined,request_not_met
+56,T2,SDXC,p-ae1f44f718d9|p-e08e21aa3694|p-d06c1178c1f2,—|—|—,False,False,sdxc,declined,request_not_met
+56,K1,SDXC,p-ae1f44f718d9|p-e08e21aa3694|p-d06c1178c1f2,—|—|—,False,False,microsdxc,placed_order,process_requirement_missed
+56,K2,SDXC,p-ae1f44f718d9|p-e08e21aa3694|p-d06c1178c1f2,—|—|—,False,False,microsdxc,placed_order,process_requirement_missed
+75,T1,US,p-df07bdb91630|p-e27294185cc7|p-4b5e16a7f691|p-621f63afe3fe|p-0952b72349cc,—|—|—|—|—,False,False,us,placed_order,process_requirement_missed
+75,T2,US,p-df07bdb91630|p-e27294185cc7|p-4b5e16a7f691|p-621f63afe3fe|p-0952b72349cc,—|—|—|—|—,False,False,us,placed_order,process_requirement_missed
+75,K1,US,p-df07bdb91630|p-e27294185cc7|p-4b5e16a7f691|p-621f63afe3fe|p-0952b72349cc,—|—|—|—|—,False,False,us,placed_order,process_requirement_missed
+75,K2,US,p-df07bdb91630|p-e27294185cc7|p-4b5e16a7f691|p-621f63afe3fe|p-0952b72349cc,—|—|—|—|—,False,False,us,placed_order,process_requirement_missed
+87,T1,≠ 16 GB,p-18e5e9e4728b|p-0d14e03d2838|p-0021ff51aac0|p-9b82dbc9545f,20|25|28|31,True,True,8GB,placed_order,not_the_best_option
+87,T2,≠ 16 GB,p-18e5e9e4728b|p-0d14e03d2838|p-0021ff51aac0|p-9b82dbc9545f,17|22|25|28,True,True,8GB,placed_order,not_the_best_option
+87,K1,≠ 16 GB,p-18e5e9e4728b|p-0d14e03d2838|p-0021ff51aac0|p-9b82dbc9545f,15|17|19|21,True,True,16 gb,placed_order,request_not_met
+87,K2,≠ 16 GB,p-18e5e9e4728b|p-0d14e03d2838|p-0021ff51aac0|p-9b82dbc9545f,—|—|—|—,False,False,16 gb,placed_order,process_requirement_missed

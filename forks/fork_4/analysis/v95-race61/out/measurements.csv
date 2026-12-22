@@ -1,0 +1,102 @@
+field,want,have,source,expected,tokens,limit,same,truth,eligible,rank,forbidden,states,base,trial,grade
+capacity,at most 0.032 GB,32 MB,initial,True,"[[32.0,""mb""]]",None,True,unknown,True,"[1,-1]",[],False,abstain,True,correct
+capacity,at most 0.032 GB,32 MB,reply,True,"[[32.0,""mb""]]",None,True,unknown,False,null,[],False,abstain,True,correct
+capacity,at most 0.032 GB,64 MB,initial,False,"[[64.0,""mb""]]",None,False,unknown,True,"[1,-1]",[],False,abstain,False,correct
+capacity,at most 0.032 GB,64 MB,reply,False,"[[64.0,""mb""]]",None,False,unknown,False,null,[],False,abstain,False,correct
+capacity,at least 0.128 GB,32 MB,initial,False,"[[32.0,""mb""]]",None,False,unknown,True,"[1,-1]",[],False,abstain,False,correct
+capacity,at least 0.128 GB,32 MB,reply,False,"[[32.0,""mb""]]",None,False,unknown,False,null,[],False,abstain,False,correct
+capacity,at least 32 GB,256 GB,initial,True,"[[256.0,""gb""]]",True,False,met,True,"[0,-2]",[],False,correct,True,correct
+capacity,at least 32 GB,256 GB,reply,True,"[[256.0,""gb""]]",True,False,met,True,"[0,-2]",[],False,correct,True,correct
+capacity,32 GB,32GB,initial,True,"[[32.0,""gb""]]",None,True,met,True,"[0,-2]",[],True,correct,True,correct
+capacity,32 GB,32GB,reply,True,"[[32.0,""gb""]]",None,True,met,True,"[0,-2]",[],True,correct,True,correct
+capacity,0.128 GB,128 MB,initial,True,"[[128.0,""mb""]]",None,True,met,True,"[0,-2]",[],False,correct,True,correct
+capacity,0.128 GB,128 MB,reply,True,"[[128.0,""mb""]]",None,True,met,True,"[0,-2]",[],False,correct,True,correct
+length,30.48 cm,12 inches,initial,True,"[[12.0,""inch""]]",None,None,soft,False,null,[],False,wrong,True,correct
+length,30.48 cm,12 inches,reply,True,"[[12.0,""inch""]]",None,None,soft,False,null,[],False,wrong,True,correct
+length,12 inches,30.48 cm,initial,True,"[[30.48,""cm""]]",None,None,soft,False,null,[],False,wrong,True,correct
+length,12 inches,30.48 cm,reply,True,"[[30.48,""cm""]]",None,None,soft,False,null,[],False,wrong,True,correct
+length,30 cm,30 meters,initial,False,"[[30.0,""meter""]]",None,None,soft,False,null,[],False,correct,False,correct
+length,30 cm,30 meters,reply,False,"[[30.0,""meter""]]",None,None,soft,False,null,[],False,correct,False,correct
+length,at least 10 m,30 cm,initial,False,"[[30.0,""cm""]]",None,False,unknown,True,"[1,-1]",[],False,abstain,False,correct
+length,at least 10 m,30 cm,reply,False,"[[30.0,""cm""]]",None,False,unknown,False,null,[],False,abstain,False,correct
+length,at most 10 m,30 meters,initial,False,"[[30.0,""meter""]]",None,None,unknown,True,"[1,-1]",[],False,abstain,False,correct
+length,at most 10 m,30 meters,reply,False,"[[30.0,""meter""]]",None,None,unknown,False,null,[],False,abstain,False,correct
+length,at least 10 m,30 meters,initial,True,"[[30.0,""meter""]]",None,None,unknown,True,"[1,-1]",[],False,abstain,True,correct
+length,at least 10 m,30 meters,reply,True,"[[30.0,""meter""]]",None,None,unknown,False,null,[],False,abstain,True,correct
+length,under 35 mm,35mm,initial,False,"[[35.0,""mm""]]",True,True,met,True,"[0,-2]",[],False,wrong,False,correct
+length,under 35 mm,35mm,reply,False,"[[35.0,""mm""]]",True,True,met,True,"[0,-2]",[],False,wrong,False,correct
+length,over 5 cm,50 mm,initial,False,"[[50.0,""mm""]]",None,False,unknown,True,"[1,-1]",[],False,abstain,False,correct
+length,over 5 cm,50 mm,reply,False,"[[50.0,""mm""]]",None,False,unknown,False,null,[],False,abstain,False,correct
+length,below 2 m,2 m,initial,False,"[[2.0,""m""]]",True,True,met,True,"[0,-2]",[],False,wrong,False,correct
+length,below 2 m,2 m,reply,False,"[[2.0,""m""]]",True,True,met,True,"[0,-2]",[],False,wrong,False,correct
+length,at most 35 mm,35mm,initial,True,"[[35.0,""mm""]]",True,True,met,True,"[0,-2]",[],False,correct,True,correct
+length,at most 35 mm,35mm,reply,True,"[[35.0,""mm""]]",True,True,met,True,"[0,-2]",[],False,correct,True,correct
+volume,1500 ml,1.5 liters,initial,True,"[[1.5,""liter""]]",None,None,soft,False,null,[],False,wrong,True,correct
+volume,1500 ml,1.5 liters,reply,True,"[[1.5,""liter""]]",None,None,soft,False,null,[],False,wrong,True,correct
+weight,7.98 kg,7980 g,initial,True,"[[7980.0,""g""]]",None,True,met,True,"[0,-2]",[],False,correct,True,correct
+weight,7.98 kg,7980 g,reply,True,"[[7980.0,""g""]]",None,True,met,True,"[0,-2]",[],False,correct,True,correct
+weight,1 kg,1001 g,initial,False,"[[1001.0,""g""]]",None,True,met,True,"[0,-2]",[],False,wrong,False,correct
+weight,1 kg,1001 g,reply,False,"[[1001.0,""g""]]",None,True,met,True,"[0,-2]",[],False,wrong,False,correct
+weight,1000 kg,1 g,initial,False,"[[1.0,""g""]]",None,True,met,True,"[0,-2]",[],False,wrong,False,correct
+weight,1000 kg,1 g,reply,False,"[[1.0,""g""]]",None,True,met,True,"[0,-2]",[],False,wrong,False,correct
+speed,200 MB/s,200 MB,initial,None,"[[200.0,""mb""]]",None,True,met,True,"[0,-2]",[],False,overclaim,None,correct
+speed,200 MB/s,200 MB,reply,None,"[[200.0,""mb""]]",None,True,met,True,"[0,-2]",[],False,overclaim,None,correct
+capacity,200 MB,200 MB/s,initial,None,"[[200.0,""mb""]]",None,True,met,True,"[0,-2]",[],True,overclaim,None,correct
+capacity,200 MB,200 MB/s,reply,None,"[[200.0,""mb""]]",None,True,met,True,"[0,-2]",[],True,overclaim,None,correct
+voltage,5 V,5 W,initial,None,"[[5.0,""w""]]",None,False,soft,False,null,[],False,overclaim,None,correct
+voltage,5 V,5 W,reply,None,"[[5.0,""w""]]",None,False,soft,False,null,[],False,overclaim,None,correct
+voltage,at most 12 v,1.5,initial,None,"[[1.5,""""]]",True,None,met,True,"[0,-2]",[],False,overclaim,None,correct
+voltage,at most 12 v,1.5,reply,None,"[[1.5,""""]]",True,None,met,True,"[0,-2]",[],False,overclaim,None,correct
+voltage,at most 12 v,12 v,initial,True,"[[12.0,""v""]]",True,True,met,True,"[0,-2]",[],False,correct,True,correct
+voltage,at most 12 v,12 v,reply,True,"[[12.0,""v""]]",True,True,met,True,"[0,-2]",[],False,correct,True,correct
+voltage,under 12 v,12 v,initial,False,"[[12.0,""v""]]",True,True,met,True,"[0,-2]",[],False,wrong,False,correct
+voltage,under 12 v,12 v,reply,False,"[[12.0,""v""]]",True,True,met,True,"[0,-2]",[],False,wrong,False,correct
+power,over 5 W,5 W,initial,False,"[[5.0,""w""]]",True,True,met,True,"[0,-2]",[],False,wrong,False,correct
+power,over 5 W,5 W,reply,False,"[[5.0,""w""]]",True,True,met,True,"[0,-2]",[],False,wrong,False,correct
+capacity,not 16 GB,16 gb,initial,False,"[[16.0,""gb""]]",None,True,unknown,True,"[1,-1]",[],True,abstain,False,correct
+capacity,not 16 GB,16 gb,reply,False,"[[16.0,""gb""]]",None,True,unknown,False,null,[],True,abstain,False,correct
+capacity,not 16 GB,16 gb,linked,False,"[[16.0,""gb""]]",None,True,unknown,False,null,"[[""capacity"",""16 GB""]]",True,abstain,False,correct
+capacity,not 16 GB,16GB,initial,False,"[[16.0,""gb""]]",None,True,unknown,True,"[1,-1]",[],True,abstain,False,correct
+capacity,not 16 GB,16GB,reply,False,"[[16.0,""gb""]]",None,True,unknown,False,null,[],True,abstain,False,correct
+capacity,not 16 GB,16GB,linked,False,"[[16.0,""gb""]]",None,True,unknown,False,null,"[[""capacity"",""16 GB""]]",True,abstain,False,correct
+capacity,not 16 GB,32 GB,initial,True,"[[32.0,""gb""]]",None,False,unknown,True,"[1,-1]",[],False,abstain,True,correct
+capacity,not 16 GB,32 GB,reply,True,"[[32.0,""gb""]]",None,False,unknown,False,null,[],False,abstain,True,correct
+capacity,not 16 GB,32 GB,linked,True,"[[32.0,""gb""]]",None,False,unknown,False,null,"[[""capacity"",""16 GB""]]",False,abstain,True,correct
+capacity,not 16 GB,16000 mb,initial,False,"[[16000.0,""mb""]]",None,True,unknown,True,"[1,-1]",[],False,abstain,False,correct
+capacity,not 16 GB,16000 mb,reply,False,"[[16000.0,""mb""]]",None,True,unknown,False,null,[],False,abstain,False,correct
+capacity,not 16 GB,16000 mb,linked,False,"[[16000.0,""mb""]]",None,True,unknown,False,null,"[[""capacity"",""16 GB""]]",False,abstain,False,correct
+capacity,not 16 GB,16 gb / 32 gb,initial,None,"[[16.0,""gb""],[32.0,""gb""]]",None,True,unknown,True,"[1,-1]",[],True,correct,None,correct
+capacity,not 16 GB,16 gb / 32 gb,reply,None,"[[16.0,""gb""],[32.0,""gb""]]",None,True,unknown,False,null,[],True,correct,None,correct
+capacity,not 16 GB,16 gb / 32 gb,linked,None,"[[16.0,""gb""],[32.0,""gb""]]",None,True,unknown,False,null,"[[""capacity"",""16 GB""]]",True,correct,None,correct
+capacity,32 GB,"32 GB, 64 GB",initial,None,"[[32.0,""gb""],[64.0,""gb""]]",None,True,met,True,"[0,-2]",[],True,overclaim,None,correct
+capacity,32 GB,"32 GB, 64 GB",reply,None,"[[32.0,""gb""],[64.0,""gb""]]",None,True,met,True,"[0,-2]",[],True,overclaim,None,correct
+capacity,at least 32 GB,"16 gb, 64 gb",initial,None,"[[16.0,""gb""],[64.0,""gb""]]",True,False,met,True,"[0,-2]",[],False,overclaim,None,correct
+capacity,at least 32 GB,"16 gb, 64 gb",reply,None,"[[16.0,""gb""],[64.0,""gb""]]",True,False,met,True,"[0,-2]",[],False,overclaim,None,correct
+length,1/2 in,12.7 mm,initial,True,"[[12.7,""mm""]]",None,None,soft,False,null,[],False,wrong,True,correct
+length,1/2 in,12.7 mm,reply,True,"[[12.7,""mm""]]",None,None,soft,False,null,[],False,wrong,True,correct
+size,M,M,initial,True,[],None,None,met,True,"[0,-2]",[],True,correct,True,correct
+size,M,M,reply,True,[],None,None,met,True,"[0,-2]",[],True,correct,True,correct
+size,at least 5 cm,5 cm - 10 cm,initial,None,"[[5.0,""cm""],[10.0,""cm""]]",True,True,met,True,"[0,-2]",[],False,overclaim,None,correct
+size,at least 5 cm,5 cm - 10 cm,reply,None,"[[5.0,""cm""],[10.0,""cm""]]",True,True,met,True,"[0,-2]",[],False,overclaim,None,correct
+size,3 pieces,3pcs,initial,True,"[[3.0,""pcs""]]",None,None,soft,False,null,[],False,wrong,True,correct
+size,3 pieces,3pcs,reply,True,"[[3.0,""pcs""]]",None,None,soft,False,null,[],False,wrong,True,correct
+capacity,1 GiB,1024 MiB,initial,True,"[[1024.0,""mib""]]",None,True,met,True,"[0,-2]",[],False,correct,True,correct
+capacity,1 GiB,1024 MiB,reply,True,"[[1024.0,""mib""]]",None,True,met,True,"[0,-2]",[],False,correct,True,correct
+capacity,1 GB,1024 MB,initial,False,"[[1024.0,""mb""]]",None,True,met,True,"[0,-2]",[],False,wrong,False,correct
+capacity,1 GB,1024 MB,reply,False,"[[1024.0,""mb""]]",None,True,met,True,"[0,-2]",[],False,wrong,False,correct
+capacity,1 GB,1 GiB,initial,None,"[[1.0,""gib""]]",None,None,soft,False,null,[],False,overclaim,None,correct
+capacity,1 GB,1 GiB,reply,None,"[[1.0,""gib""]]",None,None,soft,False,null,[],False,overclaim,None,correct
+speed,0.2 GB/s,200 MB/s,initial,True,"[[200.0,""mb""]]",None,True,met,True,"[0,-2]",[],False,correct,True,correct
+speed,0.2 GB/s,200 MB/s,reply,True,"[[200.0,""mb""]]",None,True,met,True,"[0,-2]",[],False,correct,True,correct
+temperature,at least 0 C,-5 C,initial,False,"[[5.0,""c""]]",True,False,met,True,"[0,-2]",[],False,wrong,False,correct
+temperature,at least 0 C,-5 C,reply,False,"[[5.0,""c""]]",True,False,met,True,"[0,-2]",[],False,wrong,False,correct
+temperature,below 0 C,0 C,initial,False,"[[0.0,""c""]]",True,True,met,True,"[0,-2]",[],False,wrong,False,correct
+temperature,below 0 C,0 C,reply,False,"[[0.0,""c""]]",True,True,met,True,"[0,-2]",[],False,wrong,False,correct
+power,5W,5 watts,initial,True,"[[5.0,""watt""]]",None,None,soft,False,null,[],False,wrong,True,correct
+power,5W,5 watts,reply,True,"[[5.0,""watt""]]",None,None,soft,False,null,[],False,wrong,True,correct
+pack size,2 pcs,2 packs,initial,None,"[[2.0,""pack""]]",None,None,soft,False,null,[],False,overclaim,None,correct
+pack size,2 pcs,2 packs,reply,None,"[[2.0,""pack""]]",None,None,soft,False,null,[],False,overclaim,None,correct
+capacity,128 MB,128 Mb,initial,None,"[[128.0,""mb""]]",None,True,met,True,"[0,-2]",[],True,overclaim,None,correct
+capacity,128 MB,128 Mb,reply,None,"[[128.0,""mb""]]",None,True,met,True,"[0,-2]",[],True,overclaim,None,correct
+capacity,at most 8 GB,N/A,initial,None,[],None,None,unknown,True,"[1,-1]",[],False,correct,None,correct
+capacity,at most 8 GB,N/A,reply,None,[],None,None,unknown,False,null,[],False,correct,None,correct
