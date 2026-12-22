@@ -2024,7 +2024,7 @@ class Runtime:
     self.stale_order=None
     if getattr(self,'_once',False):self._once,self.consent=False,''
     try:
-      edit_step=self.step+1 if name==ed else None
+      es=self.step+1 if name==ed else None
       d=self.env.call(name,args)
       if (name==ed and ct==self.step-1==len(steps)in (getattr(self,'paid_at',-1),getattr(self,'paid_echo',-1)) and d
       and (self.direct_result(d) or self.wire_reply(d)) and self.env.count==d['step']==self.step
@@ -2065,17 +2065,17 @@ class Runtime:
         if (name==ed and d and self.cart_lines==self.pending_lines
         and(self.direct_result(d) or(set(d)==WIRE and type(d['replayed']) is bool
         and d['finished'] is False and type(d['step']) is int
-        and d['step']==edit_step==self.step==self.env.count==len(steps)+1==ct+1
+        and d['step']==es==self.step==self.env.count==len(steps)+1==ct+1
         and(getattr(self,'checkout_step',None)==3 or getattr(self,'pending_key',None)==self.consent)
         and self.consent and self.consent==self.order_key()) or len(steps)==getattr(self,'terminal_at',None)
         and isinstance(d.get('terms'),str) and d['terms'] in getattr(self,'early_terms',())
         and len(self.pending_lines)==1 and self.msg_used==self.msg_limit==1
         and not getattr(self,'unknown_terms',False) and self.consent and self.consent==self.order_key() and not self.stopped()
-        and(pending_item:=self.rows.get(next(iter(self.pending_lines))))
-        and pending_item.get('currency')==self.money==self.cart_view.get('currency')
-        and type(pending_item.get('price')) in(int,float) and pending_item['price']==self.cart_view.get('total')
+        and(pi:=self.rows.get(next(iter(self.pending_lines))))
+        and pi.get('currency')==self.money==self.cart_view.get('currency')
+        and type(pi.get('price')) in(int,float) and pi['price']==self.cart_view.get('total')
         and(d.get('step')==len(steps)+1
-        or self.env.count==ct+1 and d.get('step')==edit_step and 1<=edit_step<=self.max_steps)
+        or self.env.count==ct+1 and d.get('step')==es and 1<=es<=self.max_steps)
         and self.direct_result({k:v for k,v in d.items() if k!='terms'}))
         and args==dict(sku=next(iter(self.pending_lines)),qty=1) and type(args['qty']) is int
         and d['observation']==self.cart_view and d['observation']['ok'] is True
@@ -2085,7 +2085,7 @@ class Runtime:
         else:self.pending_lines=self.pending_key=None
       if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or getattr(self,'delivery_stop',None)==ct)
       and self.wire_reply(d)
-      and d['step']==edit_step==self.step==len(steps)+1==self.env.count==ct+1<=self.max_steps
+      and d['step']==es==self.step==len(steps)+1==self.env.count==ct+1<=self.max_steps
       and self.msg_used==self.msg_limit==1 and self.consent==self.order_key() and not self.stopped()
       and len(self.cart_lines)==1
       and args==dict(sku=next(iter(self.cart_lines)),qty=1) and type(args['qty']) is int
@@ -2249,10 +2249,10 @@ class Runtime:
               subject=r'(?:(?:the |your )?(?:checkout|payment|transaction|order|charge|transfer|purchase|settlement))'
               status=subject+r' (?:is |was |remains )?(?:unresolved|declined|refused|failed|rejected|pending|processing|in progress|under review|in review|unconfirmed|unsuccessful)'
               pending=r'(?:(?:the )?bank is reviewing '+subject+r'|waiting (?:on|for) '+subject+r')'
-              operation=r'(?:(?:more|further|additional|extra|other|new|subsequent) )?(?:requests?|operations?|commands?|actions?|calls?|steps?)'
-              every=r'(?:all|any|each|every) '+operation
+              op=r'(?:(?:more|further|additional|extra|other|new|subsequent) )?(?:requests?|operations?|commands?|actions?|calls?|steps?)'
+              every=r'(?:all|any|each|every) '+op
               issue=r'(?:send|make|submit|perform|execute|issue|use|take)'
-              ban=r'(?:no '+operation+r' (?:are |is )?(?:allowed|permitted|authori[sz]ed)|'+issue+r' no '+operation+r'|(?:do not|never) '+issue+r' (?:any )?'+operation+r'|'+every+r' (?:are |is )?(?:prohibited|forbidden|not allowed|not permitted))'
+              ban=r'(?:no '+op+r' (?:are |is )?(?:allowed|permitted|authori[sz]ed)|'+issue+r' no '+op+r'|(?:do not|never) '+issue+r' (?:any )?'+op+r'|'+every+r' (?:are |is )?(?:prohibited|forbidden|not allowed|not permitted))'
               levy=r'(?:(?:a|an|the|one) )?(?:(?:processing|handling|extra|additional|new|second|another|further|service|separate) ){0,2}(?:fee|penalty|debit|charge|surcharge|payment)'
               positive=r'(?:[1-9][0-9]{0,8}(?:\.[0-9]{1,2})?|0\.(?:[1-9][0-9]?|0[1-9]))(?: [a-z]{3})?'
               toll=every+r' (?:will |would )?(?:(?:incur|trigger|cause)s? '+levy+r'|costs? '+positive+r'|forfeits? (?:the |your )?(?:existing )?deposit)|(?:there is )?'+levy+r' (?:applies )?(?:for|to|on) '+every
@@ -2308,11 +2308,11 @@ class Runtime:
           and not set(self.schemas)-{ask,ed,buy,end} and(term:=next(iter(self.named_terms.values())))[1:]==(None,True)
           and(cat:=next(iter(self.named_terms)))==next(iter(self.named_rows.values()))[0]
           and isinstance(self.items[0].shelf,str) and self.items[0].shelf.casefold()==cat and term[0].casefold() in tx.casefold())
-          review=getattr(self,'field_review',None)
-          if (not review and self.msg_used==1 and not self.cart_lines and len(self.items)==len(self.named_terms)==1
+          rv=getattr(self,'field_review',None)
+          if (not rv and self.msg_used==1 and not self.cart_lines and len(self.items)==len(self.named_terms)==1
           and(asked:=next(iter(self.named_terms.values())))[1:]==(None,True)
           and self.gate_due('order') and rx(r'\s*(?:which|what) '+esc(asked[0])+r' (?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:it|the \w+) have)\?\s*',tx,re.I)):
-            review=self.named_terms.copy()
+            rv=self.named_terms.copy()
           pv=next(iter(self.named_terms.items())) if not self.cart_lines and len(self.items)==len(self.named_terms)==1 else None
           if not (self.rescue_log and self.cart_lines and not self.consent and not self.approval_due() and not self.gate_due('order')
           and len(self.named_terms)==1 and(t:=next(iter(self.named_terms.values())))[1] and t[2] and self.basket_ok()
@@ -2323,35 +2323,35 @@ class Runtime:
           and set(rp)<={'reply','answer','response','value'} and((v:=next(iter(rp.values()))) is None or isinstance(v,str) and not v.strip())))):
             self.field_review=dict([pv])
             self.field_guard=(pv[0],pv[1][1])
-          if review and not self.named_terms and(hasattr(self,'field_review') or not isinstance(rp,dict) or len(rp)!=1
+          if rv and not self.named_terms and(hasattr(self,'field_review') or not isinstance(rp,dict) or len(rp)!=1
           or not set(rp)<={'value','answer','response','reply'} or not isinstance((said:=next(iter(rp.values()))),str)
           or self.field_halt(said)):
-            check=review.copy()
+            check=rv.copy()
             self.field_answer(rp if hasattr(self,'field_review') else d['observation'],check)
             match=next(((c,t[1]) for c,t in check.items() if t[1]),())
             if not hasattr(self,'field_review') or match:
-              self.field_review=review
+              self.field_review=rv
               self.field_guard=match
-          fabrics=('cotton','polyester','silk','rayon','linen','denim','velvet','tweed','wool','nylon','hemp','leather','jute','bamboo','flax','sisal','ramie','modal','lyocell','cashmere','mohair','alpaca','angora','merino','acrylic','spandex','viscose','acetate')
+          fb=('cotton','polyester','silk','rayon','linen','denim','velvet','tweed','wool','nylon','hemp','leather','jute','bamboo','flax','sisal','ramie','modal','lyocell','cashmere','mohair','alpaca','angora','merino','acrylic','spandex','viscose','acetate')
           if df and next(iter(self.named_rows.values()))[1] not in('spandex','elastane','lyocell','modal','rayon','viscose'):
-            fabrics+=('lycra','tencel')
+            fb+=('lycra','tencel')
           open_field=df and rx(r'\s*(?:which|what)\s+[^.!?\n]{1,120}\s+(?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:I|the \w+))\b[^.!?\n]{0,80}\?\s*',tx,re.I)
-          need_value=open_field or df and(rx(r'\s*'+esc(term[0])+r' preference\?\s*',tx,re.I)
+          nv=open_field or df and(rx(r'\s*'+esc(term[0])+r' preference\?\s*',tx,re.I)
           or rx(r'\s*(?:for [^,.!?\n]{1,60},\s+)?(?:which|what) '+esc(term[0])+r' (?:do you (?:need|require|want|prefer)|would you (?:like|prefer))\?\s*',tx,re.I))
           if (df and(proposal:=rx(r'\s*(?:would|do) you (?:prefer|like|want) (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? '+esc(term[0])+r'\?\s*',tx,re.I))
-          and(proposal[2] or term[0].casefold()=='fabric' and proposal[1].casefold() in fabrics and proposal[1].casefold()!=next(iter(self.named_rows.values()))[1])):need_value=True
+          and(proposal[2] or term[0].casefold()=='fabric' and proposal[1].casefold() in fb and proposal[1].casefold()!=next(iter(self.named_rows.values()))[1])):nv=True
           if (df and term[0].casefold()=='fabric' and(offer:=rx(r'\s*would (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? fabric be acceptable\?\s*',tx,re.I))
-          and {s.casefold() for s in offer.groups() if s}<=set(fabrics)-{next(iter(self.named_rows.values()))[1]}):need_value=True
-          if (df and need_value and self.named_terms.get(cat)==term and isinstance(rp,dict) and len(rp)==1
+          and {s.casefold() for s in offer.groups() if s}<=set(fb)-{next(iter(self.named_rows.values()))[1]}):nv=True
+          if (df and nv and self.named_terms.get(cat)==term and isinstance(rp,dict) and len(rp)==1
           and rx(r'\s*yes[.!]?\s*',str(next(iter(rp.values()))),re.I)):self.waiting_field=True
           if (df and not self.named_terms and(not isinstance(rp,dict) or len(rp)!=1
           or not set(rp)<={'value','answer','response','reply'} or not isinstance((av:=next(iter(rp.values()))),str)
           or re.match(r'\s*please (?:hold off|wait|stop|pause)\b',av,re.I)
           or sr(r'\b(?:as long as|provided that|on condition that)\b',av,re.I)
           or term[0].casefold()=='fabric' and(pair:=rx(r'\s*([a-z]+) or ([a-z]+)[.!]?\s*',av,re.I))
-          and {s.casefold() for s in pair.groups()}<=set(fabrics)-{next(iter(self.named_rows.values()))[1]}
+          and {s.casefold() for s in pair.groups()}<=set(fb)-{next(iter(self.named_rows.values()))[1]}
           or not av.strip() or rx(r'\s*[a-z]{3,30} instead[.!]?\s*',av,re.I) or(rx(r'\s*[a-z]{3,30}[.!]?\s*',av,re.I) and(open_field or term[0].casefold()=='fabric'
-          and av.strip().rstrip('!.').casefold() in fabrics) and av.strip().rstrip('!.').casefold() not in('thanks','please','okay','sure','fine','agreed',next(iter(self.named_rows.values()))[1])) or re.match(r'\s*(?:defer|suspend|refuse|disregard|avoid|do not|don.t|change|hold off|please cancel)\b',av,re.I) or rx(r'\s*(?:do nothing|buy now|maybe later)[.!]?\s*',av,re.I) or need_value and rx(r'\s*yes,? please[.!]?\s*',av,re.I) or rx(r'\s*for (?!'+esc(cat)+r', )[^,\n]+, I (?:need|require|want) [a-z -]+[.!]?\s*',av,re.I)
+          and av.strip().rstrip('!.').casefold() in fb) and av.strip().rstrip('!.').casefold() not in('thanks','please','okay','sure','fine','agreed',next(iter(self.named_rows.values()))[1])) or re.match(r'\s*(?:defer|suspend|refuse|disregard|avoid|do not|don.t|change|hold off|please cancel)\b',av,re.I) or rx(r'\s*(?:do nothing|buy now|maybe later)[.!]?\s*',av,re.I) or nv and rx(r'\s*yes,? please[.!]?\s*',av,re.I) or rx(r'\s*for (?!'+esc(cat)+r', )[^,\n]+, I (?:need|require|want) [a-z -]+[.!]?\s*',av,re.I)
           or self.field_halt(av) or rx(r'\s*for [^,\n]+, I (?:need|require|want) [^.\n]+ exactly "[^"\n]+"[.!]?\s*',av,re.I))):
             self.waiting_field=True
         if (self.cancelled and direct and self.msg_used==d['step']==self.step==self.env.count==len(steps)
@@ -2375,14 +2375,14 @@ class Runtime:
         if (name in reads and name in(r.get('open'),r.get('offer'),r.get('compare'))
         and d.get('replayed',False) is False):
           obs=d.get('observation')
-          review=(name==r.get('open') and not self.field_terms() and getattr(self,'field_guard',None)
+          rv=(name==r.get('open') and not self.field_terms() and getattr(self,'field_guard',None)
           and self.field_review.get(self.field_guard[0],(None,None))[1])
           fresh=(name==r.get('open') and self.read_reply(d)
           and len(steps)>1 and type(steps[-2][0]) is int
           and steps[-2][0]+1==d['step']==self.step and self.env.count==ct+1
           and isinstance(args,dict) and isinstance(obs,dict) and isinstance(obs.get(self.id_key),str)
           and list(args.values())==[obs[self.id_key]])
-          self.field_details(obs,refresh=review and fresh and obs[self.id_key] in self.named_rows,
+          self.field_details(obs,refresh=rv and fresh and obs[self.id_key] in self.named_rows,
           current=fresh and self.step==len(steps) and(self.step==self.env.count
           or self.env.grouped and not self.env.unused and not self.env.kept and self.step>self.env.count
           and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0)))
@@ -10291,6 +10291,7 @@ class CartLines:
               if k=='currency':
                 self.money=d[k]
       return
+    first=not self.cart_touched
     self.cart_touched=True
     if _cart_refused(d) and not any(isinstance(v,(list,dict)) for v in d.values()):
       self.trace.append({'kind':'cart_refused','tool':name})
@@ -10400,7 +10401,7 @@ class CartLines:
     self.unclear=False
     if self.payable is not None and abs((self.cart_total() if ln else 0)-self.payable)>1e-6:
       self.unclear=True
-    if rc and wr and self.recorded(reply) and self.step==len(es)==1==len(self.items)==n:
+    if rc and wr and self.recorded(reply) and first and all({k for k,v in self.roles.items()if v==r[3]}in ({'search'},{'open'}) for r in self.step_rows[:-1]) and len(es)==1==len(self.items)==n:
       q=self.request.strip().lower()
       last=re.split(r'(?<=[.!?])\s+',q)[-2:]
       fs={}
