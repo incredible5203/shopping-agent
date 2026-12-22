@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** [Train v119](freeze-agent-v119-Codex-2026-12-22.md) is frozen for local evaluation. [Build checks](build-log-agent-v119-Codex.md) show 120 recovered visits in 3,880 mixed cases, lower local request counts and 248 remaining failures. [Independent evidence](analysis/v119-build/README-Codex.md) includes the archived source map and paired actions. Release remains blocked.
+
 **December 22, 2026.** The [whole-agent review](analysis/v119-architecture/review-Codex.md) revises the [v119 plan](update-plan-agent-v119-Codex-2026-12-22.md). A local trial recovers 120 of 368 mixed failures. Missed purchases remain at 128 and simulated approval work increases. The [evidence guide](analysis/v119-architecture/README-Codex.md) includes the [case ledger](analysis/v119-architecture/failures-Codex.tsv), [adverse seller tests](analysis/v119-architecture/increase-Codex.tsv) and [earlier analysis](analysis/v119-plan/review-Codex.md). v118 remains frozen and installed. Release of the trial is blocked.
 
 **December 22, 2026.** [Frozen v118](freeze-agent-v118-Codex-2026-12-22.md) reads one literal property alongside the buyer's restrictions and preserves more waits and cancellations. The [build log](build-log-agent-v118-Codex.md) records 3,408/3,688 mixed visits and the independent line-order check. Local evaluation only.
