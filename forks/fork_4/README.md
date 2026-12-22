@@ -1511,3 +1511,9 @@ An exact escaped product name now allows the original trailing instruction to re
 [Decision](update-plan-agent-v105-2026-12-22.md) · [Forward review](analysis/v105-plan/README.md) · [Function map](analysis/v105-plan/out/forward.csv.xz) · [Field lineage](analysis/v105-plan/out/lineage.csv.xz) · [Key expressions](analysis/v105-plan/out/keys.csv.xz) · [Paired results](analysis/v105-plan/out/comparison.csv) · [Targeted effects](analysis/v105-plan/out/focused.csv) · [Recovery](analysis/v105-plan/out/recovery.json) · [Replay](analysis/v105-plan/replay.md) · [Verification](analysis/v105-plan/out/verified.json)
 
 Prioritize negative cart receipts, prohibited repeats and verified fresh reads as one change. Test instruction recovery, typed edits and scoped product contradictions independently. The proposed combination preserved all 1,414 supported sends on the general panels but retained wrong actions in new scenarios. It remains a comparison point. Release stays on hold.
+
+## December 22 · v105 local freeze
+
+[Archive](agent_v105.py) · [Record](agent_v105.json) · [Build and controls](analysis/v105-build/README.md) · [Verification](analysis/v105-build/out/verified.json) · [Independent check](dist/gate-v105.json)
+
+The frozen source checks projected changes, handles disputed cart results through a fresh read, recognizes additional direct instructions and checks narrow nested contradictions. Focused errors dropped from 84 to 52 orders and 54 to 22 edits across 216 entry visits. All 3,512 general histories retained the same recorded actions. Missing facts, changes to price, identity and authority and multi-clause instructions remain open. Local freeze only. Release stays on hold.
