@@ -1,0 +1,1005 @@
+function,variable,operation,line,column,statement
+Runtime.read_reply,d,Load,1953,22,"return isinstance(d,dict) and self.wire_reply(d)"
+Runtime.read_reply,d,Load,1953,50,"return isinstance(d,dict) and self.wire_reply(d)"
+Runtime.act,steps,Store,1955,4,steps=self.step_rows
+Runtime.act,r,Store,1959,4,r=self.roles
+Runtime.act,r,Load,1960,20,"buy,end,ask,ed=(r.get(k) for k in('buy','refuse','ask','cart'))"
+Runtime.act,r,Load,1961,11,"reads={r.get(k) for k in('search','open','offer','compare','cart_view')}-{None,buy,end,ask,ed}"
+Runtime.act,od,Store,1972,6,"od,decline=self.is_buy(name,args),self.is_refuse(name,args)"
+Runtime.act,args,Load,1972,34,"od,decline=self.is_buy(name,args),self.is_refuse(name,args)"
+Runtime.act,args,Load,1972,60,"od,decline=self.is_buy(name,args),self.is_refuse(name,args)"
+Runtime.act,od,Load,1973,9,if od==decline:
+Runtime.act,od,Load,1982,9,"if od and self.consent and getattr(self,'approved_scope',None) and self.approved_scope!=self.approval_scope(self.approved_scope[0]):"
+Runtime.act,od,Load,1985,9,if od and(self.stale_order==self.cart_lines or self.stopped() or not self.basket_ok() or not self.choice_ready() or self.gate_due('choose')):
+Runtime.act,od,Load,1987,9,"if od and getattr(self,'free_delivery',None):"
+Runtime.act,rc,Store,1988,8,rc=self.cart_view
+Runtime.act,steps,Load,1991,103,"or getattr(self,'cart_seen_at',None)!=self.step or self.step!=self.env.count or self.step!=len(steps)"
+Runtime.act,rc,Load,1992,26,"or not isinstance(rc,dict) or not isinstance(rc.get('cart'),list) or len(rc['cart'])!=1"
+Runtime.act,rc,Load,1992,53,"or not isinstance(rc,dict) or not isinstance(rc.get('cart'),list) or len(rc['cart'])!=1"
+Runtime.act,rc,Load,1992,81,"or not isinstance(rc,dict) or not isinstance(rc.get('cart'),list) or len(rc['cart'])!=1"
+Runtime.act,rc,Load,1993,26,"or not isinstance(rc['cart'][0],dict) or rc['cart'][0].get('sku')!=sku"
+Runtime.act,rc,Load,1993,49,"or not isinstance(rc['cart'][0],dict) or rc['cart'][0].get('sku')!=sku"
+Runtime.act,rc,Load,1994,15,"or set(rc['cart'][0])-{'sku','qty','quantity','price','stock','currency'}"
+Runtime.act,rc,Load,1995,15,"or set(rc)-{'ok','cart','total','currency','discount','tax','service_fee','platform_fee','shipping','delivery','shipping_fee','delivery_fee'}"
+Runtime.act,rc,Load,1996,23,"or not (fees:=[rc[k] for k in('shipping','delivery','shipping_fee','delivery_fee') if k in rc])"
+Runtime.act,rc,Load,1996,99,"or not (fees:=[rc[k] for k in('shipping','delivery','shipping_fee','delivery_fee') if k in rc])"
+Runtime.act,od,Load,1999,9,"if od and getattr(self,'choice_ceiling',None):"
+Runtime.act,od,Load,2005,34,if self.gate_due('order' if od else 'end'):
+Runtime.act,steps,Load,2007,13,"if len(steps)==getattr(self,'delivery_stop',None) or len(steps)==getattr(self,'terminal_at',None) or decline and len(steps)==getattr(self,'decline_at',None):"
+Runtime.act,steps,Load,2007,63,"if len(steps)==getattr(self,'delivery_stop',None) or len(steps)==getattr(self,'terminal_at',None) or decline and len(steps)==getattr(self,'decline_at',None):"
+Runtime.act,steps,Load,2007,123,"if len(steps)==getattr(self,'delivery_stop',None) or len(steps)==getattr(self,'terminal_at',None) or decline and len(steps)==getattr(self,'decline_at',None):"
+Runtime.act,args,Load,2009,96,"if name in(ed,buy) and getattr(self,'waiting_field',False) and(name==ed or self.is_buy(name,args)):"
+Runtime.act,args,Load,2014,22,"tx=max(_strings(args),key=len,default='')"
+Runtime.act,od,Load,2019,21,"if name==buy and od and (self.step==getattr(self,'paid_now',-1) or (paid:=getattr(self,'paid_at',None)) and paid<=self.step<=getattr(self,'paid_echo',paid)):"
+Runtime.act,es,Store,2027,6,es=self.step+1 if name==ed else None
+Runtime.act,d,Store,2028,6,"d=self.env.call(name,args)"
+Runtime.act,args,Load,2028,27,"d=self.env.call(name,args)"
+Runtime.act,steps,Load,2029,44,"if (name==ed and ct==self.step-1==len(steps)in (getattr(self,'paid_at',-1),getattr(self,'paid_echo',-1)) and d"
+Runtime.act,d,Load,2029,115,"if (name==ed and ct==self.step-1==len(steps)in (getattr(self,'paid_at',-1),getattr(self,'paid_echo',-1)) and d"
+Runtime.act,d,Load,2030,30,and (self.direct_result(d) or self.wire_reply(d)) and self.env.count==d['step']==self.step
+Runtime.act,d,Load,2030,52,and (self.direct_result(d) or self.wire_reply(d)) and self.env.count==d['step']==self.step
+Runtime.act,d,Load,2030,76,and (self.direct_result(d) or self.wire_reply(d)) and self.env.count==d['step']==self.step
+Runtime.act,o,Store,2031,11,"and (o:=_no_retry(d['observation']))==_no_retry(self.cart_view)==dict(ok=True,cart=[args],currency=self.money,total=self.payable)"
+Runtime.act,d,Load,2031,24,"and (o:=_no_retry(d['observation']))==_no_retry(self.cart_view)==dict(ok=True,cart=[args],currency=self.money,total=self.payable)"
+Runtime.act,args,Load,2031,90,"and (o:=_no_retry(d['observation']))==_no_retry(self.cart_view)==dict(ok=True,cart=[args],currency=self.money,total=self.payable)"
+Runtime.act,o,Load,2032,10,and o['ok'] is True and args.get('qty')==1 and type(args['qty']) is type(o['cart'][0]['qty']) is int
+Runtime.act,args,Load,2032,30,and o['ok'] is True and args.get('qty')==1 and type(args['qty']) is type(o['cart'][0]['qty']) is int
+Runtime.act,args,Load,2032,58,and o['ok'] is True and args.get('qty')==1 and type(args['qty']) is type(o['cart'][0]['qty']) is int
+Runtime.act,o,Load,2032,79,and o['ok'] is True and args.get('qty')==1 and type(args['qty']) is type(o['cart'][0]['qty']) is int
+Runtime.act,o,Load,2033,15,"and type(o['total']) is type(self.cart_view['total']) in(int,float)):self.paid_echo=self.step"
+Runtime.act,d,Load,2034,10,if (d and len(self.tools)==4 and self.wire_reply(d)
+Runtime.act,d,Load,2034,55,if (d and len(self.tools)==4 and self.wire_reply(d)
+Runtime.act,d,Load,2035,10,and d['step']==self.step==len(steps)+1==self.env.count and ct==len(steps)
+Runtime.act,steps,Load,2035,36,and d['step']==self.step==len(steps)+1==self.env.count and ct==len(steps)
+Runtime.act,steps,Load,2035,73,and d['step']==self.step==len(steps)+1==self.env.count and ct==len(steps)
+Runtime.act,od,Load,2039,29,"if (self.step==3 and od and ((prior:=getattr(self,'delivered_order',False)) or getattr(self,'sale_ok',False)) and self.consent"
+Runtime.act,d,Load,2042,47,if self.payment_recorded(_no_retry(d['observation'])):
+Runtime.act,d,Load,2044,32,elif 'order_id'in d['observation']:self.paid_now=self.step
+Runtime.act,d,Load,2045,37,elif self.payment_recorded(d['observation']) or self.permanent_stock_loss(d['observation']):
+Runtime.act,d,Load,2045,84,elif self.payment_recorded(d['observation']) or self.permanent_stock_loss(d['observation']):
+Runtime.act,d,Load,2048,42,elif self.required_payment_exit(d['observation']):
+Runtime.act,d,Load,2052,33,"self.payment_warning(d['observation'],financial=False,delivery=True)"
+Runtime.act,steps,Load,2053,14,"if (len(steps)==getattr(self,'warning_at',None) and name in(ed,buy)"
+Runtime.act,d,Load,2054,10,and d and self.wire_reply(d)
+Runtime.act,d,Load,2054,32,and d and self.wire_reply(d)
+Runtime.act,d,Load,2055,10,and d['step']==self.step==len(steps)+1==self.env.count and ct==len(steps)
+Runtime.act,steps,Load,2055,36,and d['step']==self.step==len(steps)+1==self.env.count and ct==len(steps)
+Runtime.act,steps,Load,2055,73,and d['step']==self.step==len(steps)+1==self.env.count and ct==len(steps)
+Runtime.act,o,Store,2057,8,o=d['observation']
+Runtime.act,d,Load,2057,10,o=d['observation']
+Runtime.act,args,Load,2058,30,"if (name==ed and type(args.get('qty')) is int and args==dict(sku=next(iter(self.cart_lines)),qty=1)"
+Runtime.act,args,Load,2058,58,"if (name==ed and type(args.get('qty')) is int and args==dict(sku=next(iter(self.cart_lines)),qty=1)"
+Runtime.act,o,Load,2059,12,and o==self.cart_view and o['ok'] is True and o['cart']==[args] and type(o['cart'][0]['qty']) is int
+Runtime.act,o,Load,2059,34,and o==self.cart_view and o['ok'] is True and o['cart']==[args] and type(o['cart'][0]['qty']) is int
+Runtime.act,o,Load,2059,54,and o==self.cart_view and o['ok'] is True and o['cart']==[args] and type(o['cart'][0]['qty']) is int
+Runtime.act,args,Load,2059,66,and o==self.cart_view and o['ok'] is True and o['cart']==[args] and type(o['cart'][0]['qty']) is int
+Runtime.act,o,Load,2059,81,and o==self.cart_view and o['ok'] is True and o['cart']==[args] and type(o['cart'][0]['qty']) is int
+Runtime.act,o,Load,2060,17,"and type(o['total']) in(int,float) and o['total']==self.payable==self.cart_total() and o['currency']==self.money):"
+Runtime.act,o,Load,2060,47,"and type(o['total']) in(int,float) and o['total']==self.payable==self.cart_total() and o['currency']==self.money):"
+Runtime.act,o,Load,2060,95,"and type(o['total']) in(int,float) and o['total']==self.payable==self.cart_total() and o['currency']==self.money):"
+Runtime.act,od,Load,2062,25,if name==buy and od and o==self.delivered_warning and o['pending'] is True:
+Runtime.act,o,Load,2062,32,if name==buy and od and o==self.delivered_warning and o['pending'] is True:
+Runtime.act,o,Load,2062,62,if name==buy and od and o==self.delivered_warning and o['pending'] is True:
+Runtime.act,d,Load,2065,25,if (name==ed and d and self.cart_lines==self.pending_lines
+Runtime.act,d,Load,2066,31,and(self.direct_result(d) or(set(d)==WIRE and type(d['replayed']) is bool
+Runtime.act,d,Load,2066,41,and(self.direct_result(d) or(set(d)==WIRE and type(d['replayed']) is bool
+Runtime.act,d,Load,2066,59,and(self.direct_result(d) or(set(d)==WIRE and type(d['replayed']) is bool
+Runtime.act,d,Load,2067,12,and d['finished'] is False and type(d['step']) is int
+Runtime.act,d,Load,2067,44,and d['finished'] is False and type(d['step']) is int
+Runtime.act,d,Load,2068,12,and d['step']==es==self.step==self.env.count==len(steps)+1==ct+1
+Runtime.act,es,Load,2068,23,and d['step']==es==self.step==self.env.count==len(steps)+1==ct+1
+Runtime.act,steps,Load,2068,58,and d['step']==es==self.step==self.env.count==len(steps)+1==ct+1
+Runtime.act,steps,Load,2070,68,"and self.consent and self.consent==self.order_key()) or len(steps)==getattr(self,'terminal_at',None)"
+Runtime.act,d,Load,2071,23,"and isinstance(d.get('terms'),str) and d['terms'] in getattr(self,'early_terms',())"
+Runtime.act,d,Load,2071,47,"and isinstance(d.get('terms'),str) and d['terms'] in getattr(self,'early_terms',())"
+Runtime.act,d,Load,2077,12,and(d.get('step')==len(steps)+1
+Runtime.act,steps,Load,2077,31,and(d.get('step')==len(steps)+1
+Runtime.act,d,Load,2078,36,or self.env.count==ct+1 and d.get('step')==es and 1<=es<=self.max_steps)
+Runtime.act,es,Load,2078,51,or self.env.count==ct+1 and d.get('step')==es and 1<=es<=self.max_steps)
+Runtime.act,es,Load,2078,61,or self.env.count==ct+1 and d.get('step')==es and 1<=es<=self.max_steps)
+Runtime.act,v,Load,2079,34,"and self.direct_result({k:v for k,v in d.items() if k!='terms'}))"
+Runtime.act,v,Store,2079,42,"and self.direct_result({k:v for k,v in d.items() if k!='terms'}))"
+Runtime.act,d,Load,2079,47,"and self.direct_result({k:v for k,v in d.items() if k!='terms'}))"
+Runtime.act,args,Load,2080,12,"and args==dict(sku=next(iter(self.pending_lines)),qty=1) and type(args['qty']) is int"
+Runtime.act,args,Load,2080,74,"and args==dict(sku=next(iter(self.pending_lines)),qty=1) and type(args['qty']) is int"
+Runtime.act,d,Load,2081,12,and d['observation']==self.cart_view and d['observation']['ok'] is True
+Runtime.act,d,Load,2081,49,and d['observation']==self.cart_view and d['observation']['ok'] is True
+Runtime.act,d,Load,2082,17,"and type(d['observation']['cart'][0]['qty']) is int and type(d['observation']['total']) in(int,float)):"
+Runtime.act,d,Load,2082,69,"and type(d['observation']['cart'][0]['qty']) is int and type(d['observation']['total']) in(int,float)):"
+Runtime.act,steps,Load,2084,17,"if len(steps)==getattr(self,'terminal_at',None):self.terminal_at+=1"
+Runtime.act,d,Load,2086,23,"if (name==ed and d and(getattr(self,'paid_delivery',None)==(ct,self.consent) or getattr(self,'delivery_stop',None)==ct)"
+Runtime.act,d,Load,2087,26,and self.wire_reply(d)
+Runtime.act,d,Load,2088,10,and d['step']==es==self.step==len(steps)+1==self.env.count==ct+1<=self.max_steps
+Runtime.act,es,Load,2088,21,and d['step']==es==self.step==len(steps)+1==self.env.count==ct+1<=self.max_steps
+Runtime.act,steps,Load,2088,40,and d['step']==es==self.step==len(steps)+1==self.env.count==ct+1<=self.max_steps
+Runtime.act,args,Load,2091,10,"and args==dict(sku=next(iter(self.cart_lines)),qty=1) and type(args['qty']) is int"
+Runtime.act,args,Load,2091,69,"and args==dict(sku=next(iter(self.cart_lines)),qty=1) and type(args['qty']) is int"
+Runtime.act,args,Load,2092,29,and(row:=self.rows.get(args['sku'])) and row.get('currency')==self.money
+Runtime.act,o,Store,2094,10,"and(o:=d['observation'])==self.cart_view==dict(ok=True,cart=[args],currency=self.money,total=self.payable)"
+Runtime.act,d,Load,2094,13,"and(o:=d['observation'])==self.cart_view==dict(ok=True,cart=[args],currency=self.money,total=self.payable)"
+Runtime.act,args,Load,2094,67,"and(o:=d['observation'])==self.cart_view==dict(ok=True,cart=[args],currency=self.money,total=self.payable)"
+Runtime.act,o,Load,2095,10,and o['ok'] is self.cart_view['ok'] is True and type(o['cart'][0]['qty']) is type(self.cart_view['cart'][0]['qty']) is int
+Runtime.act,o,Load,2095,59,and o['ok'] is self.cart_view['ok'] is True and type(o['cart'][0]['qty']) is type(self.cart_view['cart'][0]['qty']) is int
+Runtime.act,o,Load,2096,15,"and type(o['total']) is type(self.cart_view['total']) in(int,float)):"
+Runtime.act,d,Load,2101,10,if (d and self.wire_reply(d)
+Runtime.act,d,Load,2101,32,if (d and self.wire_reply(d)
+Runtime.act,d,Load,2102,10,and d['step']==self.step==len(steps)+1==self.env.count==ct+1
+Runtime.act,steps,Load,2102,36,and d['step']==self.step==len(steps)+1==self.env.count==ct+1
+Runtime.act,od,Load,2106,25,sale=name==buy and od and d
+Runtime.act,d,Load,2106,32,sale=name==buy and od and d
+Runtime.act,d,Load,2109,58,and(self.step==self.retry_at and self.direct_result(d)
+Runtime.act,steps,Load,2110,13,"or len(steps)+1==self.retry_at and d.get('finished') is False and set(d) in({'step','observation','finished'},{'observation','finished'})))"
+Runtime.act,d,Load,2110,41,"or len(steps)+1==self.retry_at and d.get('finished') is False and set(d) in({'step','observation','finished'},{'observation','finished'})))"
+Runtime.act,d,Load,2110,76,"or len(steps)+1==self.retry_at and d.get('finished') is False and set(d) in({'step','observation','finished'},{'observation','finished'})))"
+Runtime.act,steps,Load,2112,40,or self.step==self.env.count==len(steps)+1==ct+1==3
+Runtime.act,r,Load,2113,11,"and [r[3] for r in steps]==[ed,ask] and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))"
+Runtime.act,r,Store,2113,20,"and [r[3] for r in steps]==[ed,ask] and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))"
+Runtime.act,steps,Load,2113,25,"and [r[3] for r in steps]==[ed,ask] and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))"
+Runtime.act,r,Load,2113,50,"and [r[3] for r in steps]==[ed,ask] and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))"
+Runtime.act,r,Load,2113,62,"and [r[3] for r in steps]==[ed,ask] and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))"
+Runtime.act,r,Store,2113,76,"and [r[3] for r in steps]==[ed,ask] and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))"
+Runtime.act,steps,Load,2113,91,"and [r[3] for r in steps]==[ed,ask] and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))"
+Runtime.act,d,Load,2114,14,and set(d)==WIRE and d['finished'] is False
+Runtime.act,d,Load,2114,27,and set(d)==WIRE and d['finished'] is False
+Runtime.act,d,Load,2115,15,and(type(d['step']) is int and d['step']==self.step and d['replayed'] is False
+Runtime.act,d,Load,2115,37,and(type(d['step']) is int and d['step']==self.step and d['replayed'] is False
+Runtime.act,d,Load,2115,62,and(type(d['step']) is int and d['step']==self.step and d['replayed'] is False
+Runtime.act,d,Load,2116,14,"or type(d['step']) is int and d['step']==self.step and getattr(self,'checkout_step',0)==2"
+Runtime.act,d,Load,2116,36,"or type(d['step']) is int and d['step']==self.step and getattr(self,'checkout_step',0)==2"
+Runtime.act,d,Load,2117,10,and(d['replayed'] is True or type(d['replayed']) is int and d['replayed']==0)
+Runtime.act,d,Load,2117,40,and(d['replayed'] is True or type(d['replayed']) is int and d['replayed']==0)
+Runtime.act,d,Load,2117,66,and(d['replayed'] is True or type(d['replayed']) is int and d['replayed']==0)
+Runtime.act,d,Load,2118,9,"or d['step']=='3' and d['replayed'] is False and getattr(self,'checkout_step',0)==2"
+Runtime.act,d,Load,2118,28,"or d['step']=='3' and d['replayed'] is False and getattr(self,'checkout_step',0)==2"
+Runtime.act,d,Load,2121,21,"and isinstance(d['observation'],dict) and set(d['observation'])<={'status','notice','message','ok','pending'}"
+Runtime.act,d,Load,2121,52,"and isinstance(d['observation'],dict) and set(d['observation'])<={'status','notice','message','ok','pending'}"
+Runtime.act,d,Load,2122,14,"and set(d['observation'])&{'status','notice','message'})"
+Runtime.act,d,Load,2123,30,and self.stale_checkout(d['observation'])
+Runtime.act,d,Load,2124,20,and('step' in d or d['observation'].get('pending') is True or d['observation'].get('ok') is False
+Runtime.act,d,Load,2124,25,and('step' in d or d['observation'].get('pending') is True or d['observation'].get('ok') is False
+Runtime.act,d,Load,2124,68,and('step' in d or d['observation'].get('pending') is True or d['observation'].get('ok') is False
+Runtime.act,d,Load,2125,58,or self.retry_at==self.step==self.env.count and len(d['observation'])==1
+Runtime.act,d,Load,2126,14,"and set(d['observation'])<={'status','notice','message'})):"
+Runtime.act,d,Load,2127,21,"if 'step' in d and not (d['step']=='3' and due is None) and(type(d['step']) is not int or d['step']!=getattr(self,'retry_at',self.step)):self.hold_exit=True"
+Runtime.act,d,Load,2127,32,"if 'step' in d and not (d['step']=='3' and due is None) and(type(d['step']) is not int or d['step']!=getattr(self,'retry_at',self.step)):self.hold_exit=True"
+Runtime.act,d,Load,2127,73,"if 'step' in d and not (d['step']=='3' and due is None) and(type(d['step']) is not int or d['step']!=getattr(self,'retry_at',self.step)):self.hold_exit=True"
+Runtime.act,d,Load,2127,98,"if 'step' in d and not (d['step']=='3' and due is None) and(type(d['step']) is not int or d['step']!=getattr(self,'retry_at',self.step)):self.hold_exit=True"
+Runtime.act,d,Load,2129,12,"if (d['observation'].get('pending') is True or sr(r'\bno longer (?:available|for sale)[.!]?$',str(next((v for k,v in d['observation'].items() if k in('message','notice','status','error')),'')).strip(),re.I)"
+Runtime.act,v,Load,2129,112,"if (d['observation'].get('pending') is True or sr(r'\bno longer (?:available|for sale)[.!]?$',str(next((v for k,v in d['observation'].items() if k in('message','notice','status','error')),'')).strip(),re.I)"
+Runtime.act,v,Store,2129,120,"if (d['observation'].get('pending') is True or sr(r'\bno longer (?:available|for sale)[.!]?$',str(next((v for k,v in d['observation'].items() if k in('message','notice','status','error')),'')).strip(),re.I)"
+Runtime.act,d,Load,2129,125,"if (d['observation'].get('pending') is True or sr(r'\bno longer (?:available|for sale)[.!]?$',str(next((v for k,v in d['observation'].items() if k in('message','notice','status','error')),'')).strip(),re.I)"
+Runtime.act,v,Load,2130,80,"or(quote:=sr(r'\bnew total(?: is|:)? '+ORDER_AMOUNT+r'[.!]?$',str(next((v for k,v in d['observation'].items() if k in('message','status','notice','error')),'')).strip(),re.I))"
+Runtime.act,v,Store,2130,88,"or(quote:=sr(r'\bnew total(?: is|:)? '+ORDER_AMOUNT+r'[.!]?$',str(next((v for k,v in d['observation'].items() if k in('message','status','notice','error')),'')).strip(),re.I))"
+Runtime.act,d,Load,2130,93,"or(quote:=sr(r'\bnew total(?: is|:)? '+ORDER_AMOUNT+r'[.!]?$',str(next((v for k,v in d['observation'].items() if k in('message','status','notice','error')),'')).strip(),re.I))"
+Runtime.act,d,Load,2132,155,"or sr(r'\b(?:pending|processing|progress|review|awaiting|waiting|retry|resubmit|pay again|charge again|try again|submit a second payment)\b',_dump(d['observation']),re.I)):"
+Runtime.act,d,Load,2134,99,"self.pending_key=(self.consent if self.step==3 and(getattr(self,'checkout_step',0)==2 or d.get('replayed') is False and type(d.get('step')) is int and d['step']==3)"
+Runtime.act,d,Load,2134,135,"self.pending_key=(self.consent if self.step==3 and(getattr(self,'checkout_step',0)==2 or d.get('replayed') is False and type(d.get('step')) is int and d['step']==3)"
+Runtime.act,d,Load,2134,161,"self.pending_key=(self.consent if self.step==3 and(getattr(self,'checkout_step',0)==2 or d.get('replayed') is False and type(d.get('step')) is int and d['step']==3)"
+Runtime.act,steps,Load,2135,45,and self.step==self.env.count==len(steps)+1==ct+1
+Runtime.act,r,Load,2136,15,"and [r[3] for r in steps]==[ed,ask] and self.consent==self.order_key() else None)"
+Runtime.act,r,Store,2136,24,"and [r[3] for r in steps]==[ed,ask] and self.consent==self.order_key() else None)"
+Runtime.act,steps,Load,2136,29,"and [r[3] for r in steps]==[ed,ask] and self.consent==self.order_key() else None)"
+Runtime.act,d,Load,2137,64,"if (self.step in(1,2) and name==(ed,ask)[self.step-1] and d and self.direct_result(d)"
+Runtime.act,d,Load,2137,89,"if (self.step in(1,2) and name==(ed,ask)[self.step-1] and d and self.direct_result(d)"
+Runtime.act,d,Load,2138,10,"and d['step']==self.step==self.env.count==len(steps)+1==ct+1==getattr(self,'plain_prefix',0)+1"
+Runtime.act,steps,Load,2138,52,"and d['step']==self.step==self.env.count==len(steps)+1==ct+1==getattr(self,'plain_prefix',0)+1"
+Runtime.act,d,Load,2139,30,"and isinstance((result:=d['observation']),dict) and set(result)==({'ok','cart','currency','total'} if self.step==1 else {'reply'})"
+Runtime.act,args,Load,2140,72,and(self.step==2 or result.get('ok') is True and result['cart']==[args])):
+Runtime.act,d,Load,2142,23,if (sale and set(d)==WIRE
+Runtime.act,d,Load,2143,15,and type(d['replayed']) is bool and d['finished'] is False and type(d['step']) is int
+Runtime.act,d,Load,2143,42,and type(d['replayed']) is bool and d['finished'] is False and type(d['step']) is int
+Runtime.act,d,Load,2143,74,and type(d['replayed']) is bool and d['finished'] is False and type(d['step']) is int
+Runtime.act,d,Load,2144,21,and self.step==d['step']==self.env.count==len(steps)+1==ct+1==3 and(
+Runtime.act,steps,Load,2144,52,and self.step==d['step']==self.env.count==len(steps)+1==ct+1==3 and(
+Runtime.act,d,Load,2145,45,"getattr(self,'checkout_step',0)==(2 if d['replayed'] else 3)"
+Runtime.act,d,Load,2146,13,"or not d['replayed'] and getattr(self,'plain_prefix',0)==2 and self.current_warning()"
+Runtime.act,d,Load,2150,10,"and(d['replayed'] and self.permanent_stock_loss(d['observation']) or self.required_payment_exit(d['observation'],not d['replayed'] and getattr(self,'plain_prefix',0)==2))):"
+Runtime.act,d,Load,2150,54,"and(d['replayed'] and self.permanent_stock_loss(d['observation']) or self.required_payment_exit(d['observation'],not d['replayed'] and getattr(self,'plain_prefix',0)==2))):"
+Runtime.act,d,Load,2150,102,"and(d['replayed'] and self.permanent_stock_loss(d['observation']) or self.required_payment_exit(d['observation'],not d['replayed'] and getattr(self,'plain_prefix',0)==2))):"
+Runtime.act,d,Load,2150,123,"and(d['replayed'] and self.permanent_stock_loss(d['observation']) or self.required_payment_exit(d['observation'],not d['replayed'] and getattr(self,'plain_prefix',0)==2))):"
+Runtime.act,steps,Load,2153,56,"if len(self.tools)==4 and name in(ed,ask) and len(steps)<2:"
+Runtime.act,o,Store,2155,8,o=(d or{}).get('observation')
+Runtime.act,d,Load,2155,11,o=(d or{}).get('observation')
+Runtime.act,d,Load,2156,16,"if (not d or d.get('finished') is not False or set(d)-{'step','observation','finished','terms'} or not isinstance(o,dict)"
+Runtime.act,d,Load,2156,21,"if (not d or d.get('finished') is not False or set(d)-{'step','observation','finished','terms'} or not isinstance(o,dict)"
+Runtime.act,d,Load,2156,59,"if (not d or d.get('finished') is not False or set(d)-{'step','observation','finished','terms'} or not isinstance(o,dict)"
+Runtime.act,o,Load,2156,122,"if (not d or d.get('finished') is not False or set(d)-{'step','observation','finished','terms'} or not isinstance(o,dict)"
+Runtime.act,o,Load,2157,15,or set(o)-fields-{'terms'} or(name==ed and o.get('cart')!=[args])):
+Runtime.act,o,Load,2157,51,or set(o)-fields-{'terms'} or(name==ed and o.get('cart')!=[args])):
+Runtime.act,args,Load,2157,67,or set(o)-fields-{'terms'} or(name==ed and o.get('cart')!=[args])):
+Runtime.act,d,Load,2160,18,if type(d.get('step')) is not int or d['step']!=len(steps)+1:
+Runtime.act,d,Load,2160,47,if type(d.get('step')) is not int or d['step']!=len(steps)+1:
+Runtime.act,steps,Load,2160,62,if type(d.get('step')) is not int or d['step']!=len(steps)+1:
+Runtime.act,d,Load,2162,24,"for record in(d,o):"
+Runtime.act,o,Load,2162,26,"for record in(d,o):"
+Runtime.act,r,Load,2166,11,"and [r[3] for r in steps]==[ed,ask] and self.consent==self.order_key()"
+Runtime.act,r,Store,2166,20,"and [r[3] for r in steps]==[ed,ask] and self.consent==self.order_key()"
+Runtime.act,steps,Load,2166,25,"and [r[3] for r in steps]==[ed,ask] and self.consent==self.order_key()"
+Runtime.act,d,Load,2167,29,"and self.declared_risk(d,end)):"
+Runtime.act,d,Load,2168,55,if not self.prior_reply():self.reversal_notice=d['observation'].copy()
+Runtime.act,d,Load,2169,55,"elif getattr(self,'early_clock',False) or type(d.get('step')) is not int or d['step']!=3:"
+Runtime.act,d,Load,2169,84,"elif getattr(self,'early_clock',False) or type(d.get('step')) is not int or d['step']!=3:"
+Runtime.act,steps,Load,2170,31,self.terminal_at=len(steps)+1
+Runtime.act,d,Load,2172,35,if (sale and self.wire_reply(d)
+Runtime.act,d,Load,2173,21,and self.step==d['step']==due==self.env.count==len(steps)+1==ct+1
+Runtime.act,steps,Load,2173,57,and self.step==d['step']==due==self.env.count==len(steps)+1==ct+1
+Runtime.act,o,Store,2175,22,"and isinstance((o:=d['observation']),dict)):"
+Runtime.act,d,Load,2175,25,"and isinstance((o:=d['observation']),dict)):"
+Runtime.act,o,Load,2176,33,if self.payment_recorded(o):self.paid_at=self.step
+Runtime.act,o,Load,2177,13,"elif o.get('pending') is True:self.payment_warning(o,financial=False,stop_only=True)"
+Runtime.act,o,Load,2177,59,"elif o.get('pending') is True:self.payment_warning(o,financial=False,stop_only=True)"
+Runtime.act,d,Load,2179,29,and self.direct_result(d)):
+Runtime.act,d,Load,2180,29,self.payment_warning(d['observation'])
+Runtime.act,steps,Load,2181,16,"if (len(steps)+1==self.step==d['step'] and not getattr(self,'unknown_terms',False)"
+Runtime.act,d,Load,2181,37,"if (len(steps)+1==self.step==d['step'] and not getattr(self,'unknown_terms',False)"
+Runtime.act,d,Load,2183,36,if (self.payment_recorded(d['observation'])
+Runtime.act,d,Load,2184,40,"or self.required_payment_exit(d['observation'],True)):self.stale_order=self.pending_lines=self.cart_lines.copy()"
+Runtime.act,steps,Load,2185,25,elif (sale and len(steps)+1==due
+Runtime.act,d,Load,2186,10,"and d.get('finished') is False and set(d)-{'step'}=={'observation','finished'}):"
+Runtime.act,d,Load,2186,45,"and d.get('finished') is False and set(d)-{'step'}=={'observation','finished'}):"
+Runtime.act,d,Load,2187,30,omitted='step' not in d and self.step==self.retry_at
+Runtime.act,d,Load,2188,29,"self.payment_warning(d['observation'],financial=False,omitted=omitted)"
+Runtime.act,d,Load,2191,36,if (self.payment_recorded(d['observation'])
+Runtime.act,d,Load,2192,40,or self.required_payment_exit(d['observation'])):self.stale_order=self.pending_lines=self.cart_lines.copy()
+Runtime.act,r,Load,2195,11,"and [r[3] for r in steps]==[ed,ask] and self.simple_tools()"
+Runtime.act,r,Store,2195,20,"and [r[3] for r in steps]==[ed,ask] and self.simple_tools()"
+Runtime.act,steps,Load,2195,25,"and [r[3] for r in steps]==[ed,ask] and self.simple_tools()"
+Runtime.act,d,Load,2196,10,"and d.get('finished') is False and set(d)-{'step'}=={'observation','finished'}"
+Runtime.act,d,Load,2196,45,"and d.get('finished') is False and set(d)-{'step'}=={'observation','finished'}"
+Runtime.act,d,Load,2198,29,"self.payment_warning(d['observation'],financial=False,early=True)"
+Runtime.act,steps,Load,2199,36,"elif (sale and self.step==len(steps)+1==getattr(self,'receipt_at',None)"
+Runtime.act,d,Load,2201,29,"and(self.direct_result(d) and d['step']==self.step or set(d)=={'observation','finished'} and d['finished'] is False)):"
+Runtime.act,d,Load,2201,36,"and(self.direct_result(d) and d['step']==self.step or set(d)=={'observation','finished'} and d['finished'] is False)):"
+Runtime.act,d,Load,2201,64,"and(self.direct_result(d) and d['step']==self.step or set(d)=={'observation','finished'} and d['finished'] is False)):"
+Runtime.act,d,Load,2201,99,"and(self.direct_result(d) and d['step']==self.step or set(d)=={'observation','finished'} and d['finished'] is False)):"
+Runtime.act,d,Load,2202,11,ob=d['observation']
+Runtime.act,d,Load,2205,23,"if (name==ed and d and len(steps)==getattr(self,'reversal_at',None)"
+Runtime.act,steps,Load,2205,33,"if (name==ed and d and len(steps)==getattr(self,'reversal_at',None)"
+Runtime.act,d,Load,2206,29,and self.direct_result(d) and d['step']==len(steps)+1
+Runtime.act,d,Load,2206,36,and self.direct_result(d) and d['step']==len(steps)+1
+Runtime.act,steps,Load,2206,51,and self.direct_result(d) and d['step']==len(steps)+1
+Runtime.act,args,Load,2208,66,and self.current_warning() and self.simple_tools() and type(args.get('qty')) is int
+Runtime.act,args,Load,2209,10,"and args==dict(sku=next(iter(self.cart_lines)),qty=1)"
+Runtime.act,o,Store,2211,10,and(o:=d['observation'])==self.cart_view and o['ok'] is True
+Runtime.act,d,Load,2211,13,and(o:=d['observation'])==self.cart_view and o['ok'] is True
+Runtime.act,o,Load,2211,51,and(o:=d['observation'])==self.cart_view and o['ok'] is True
+Runtime.act,o,Load,2212,10,and o['cart']==[args] and type(o['cart'][0]['qty']) is int
+Runtime.act,args,Load,2212,22,and o['cart']==[args] and type(o['cart'][0]['qty']) is int
+Runtime.act,o,Load,2212,37,and o['cart']==[args] and type(o['cart'][0]['qty']) is int
+Runtime.act,o,Load,2214,63,"and type(self.cart_view['total']) in(int,float) and type(o['total']) in(int,float) and o['total']==self.cart_total()==self.payable"
+Runtime.act,o,Load,2214,93,"and type(self.cart_view['total']) in(int,float) and type(o['total']) in(int,float) and o['total']==self.cart_total()==self.payable"
+Runtime.act,o,Load,2215,10,and o['currency']==self.money):
+Runtime.act,steps,Load,2217,23,"if (sale and(len(steps)==3 or len(steps)==getattr(self,'reversal_at',None)) and self.direct_result(d)"
+Runtime.act,steps,Load,2217,40,"if (sale and(len(steps)==3 or len(steps)==getattr(self,'reversal_at',None)) and self.direct_result(d)"
+Runtime.act,d,Load,2217,105,"if (sale and(len(steps)==3 or len(steps)==getattr(self,'reversal_at',None)) and self.direct_result(d)"
+Runtime.act,d,Load,2218,10,"and d['step']==len(steps)+1 and getattr(self,'reversal_notice',None) is not None"
+Runtime.act,steps,Load,2218,25,"and d['step']==len(steps)+1 and getattr(self,'reversal_notice',None) is not None"
+Runtime.act,d,Load,2219,10,and d['observation']==self.reversal_notice and d['observation'].get('pending') is True):
+Runtime.act,d,Load,2219,53,and d['observation']==self.reversal_notice and d['observation'].get('pending') is True):
+Runtime.act,steps,Load,2220,28,self.decline_at=len(steps)+1
+Runtime.act,d,Load,2221,18,"if ct<2 and d and d.get('replayed',False) is not False:self.uncounted_prefix=True"
+Runtime.act,d,Load,2221,24,"if ct<2 and d and d.get('replayed',False) is not False:self.uncounted_prefix=True"
+Runtime.act,d,Load,2222,30,"if (name in(buy,ed) and d and d.get('finished') is False"
+Runtime.act,d,Load,2222,36,"if (name in(buy,ed) and d and d.get('finished') is False"
+Runtime.act,steps,Load,2223,24,and self.step<len(steps)+1==self.env.count and ct==len(steps)
+Runtime.act,steps,Load,2223,61,and self.step<len(steps)+1==self.env.count and ct==len(steps)
+Runtime.act,od,Load,2224,24,"and(name==buy and od and [r[3] for r in steps]==[ed,ask] and len(self.tools)==4"
+Runtime.act,r,Load,2224,32,"and(name==buy and od and [r[3] for r in steps]==[ed,ask] and len(self.tools)==4"
+Runtime.act,r,Store,2224,41,"and(name==buy and od and [r[3] for r in steps]==[ed,ask] and len(self.tools)==4"
+Runtime.act,steps,Load,2224,46,"and(name==buy and od and [r[3] for r in steps]==[ed,ask] and len(self.tools)==4"
+Runtime.act,r,Load,2225,14,"and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))"
+Runtime.act,r,Load,2225,26,"and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))"
+Runtime.act,r,Store,2225,40,"and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))"
+Runtime.act,steps,Load,2225,55,"and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))"
+Runtime.act,d,Load,2228,14,"elif (d.get('replayed',False) is False and 'observation' in d"
+Runtime.act,d,Load,2228,68,"elif (d.get('replayed',False) is False and 'observation' in d"
+Runtime.act,steps,Load,2232,28,"if (name==buy and len(steps)+1==getattr(self,'terminal_at',None)"
+Runtime.act,d,Load,2240,25,if name==buy and d and not d.get('finished'):
+Runtime.act,d,Load,2240,35,if name==buy and d and not d.get('finished'):
+Runtime.act,d,Load,2241,48,self.hold_exit=not self.direct_result(d)
+Runtime.act,d,Load,2245,13,ob=d.get('observation')
+Runtime.act,op,Store,2252,14,op=r'(?:(?:more|further|additional|extra|other|new|subsequent) )?(?:requests?|operations?|commands?|actions?|calls?|steps?)'
+Runtime.act,op,Load,2253,47,every=r'(?:all|any|each|every) '+op
+Runtime.act,op,Load,2255,28,ban=r'(?:no '+op+r' (?:are |is )?(?:allowed|permitted|authori[sz]ed)|'+issue+r' no '+op+r'|(?:do not|never) '+issue+r' (?:any )?'+op+r'|'+every+r' (?:are |is )?(?:prohibited|forbidden|not allowed|not permitted))'
+Runtime.act,op,Load,2255,99,ban=r'(?:no '+op+r' (?:are |is )?(?:allowed|permitted|authori[sz]ed)|'+issue+r' no '+op+r'|(?:do not|never) '+issue+r' (?:any )?'+op+r'|'+every+r' (?:are |is )?(?:prohibited|forbidden|not allowed|not permitted))'
+Runtime.act,op,Load,2255,144,ban=r'(?:no '+op+r' (?:are |is )?(?:allowed|permitted|authori[sz]ed)|'+issue+r' no '+op+r'|(?:do not|never) '+issue+r' (?:any )?'+op+r'|'+every+r' (?:are |is )?(?:prohibited|forbidden|not allowed|not permitted))'
+Runtime.act,d,Load,2261,49,"for part in re.split(r'[.!?;\n]',_dump(d.get('observation')).lower().replace('_',' ')):"
+Runtime.act,steps,Load,2270,4,"steps.append([self.env.step,round(at,1),self.where(),name,round(self.clock()-at,2),round(self.env.paused-paused,2),self.env.count-ct])"
+Runtime.act,d,Load,2274,27,"self.recall_products(d,name,args)"
+Runtime.act,args,Load,2274,34,"self.recall_products(d,name,args)"
+Runtime.act,n,Store,2275,8,"if (n:=getattr(self,'view_due',0)) and not self.recorded(d,n):"
+Runtime.act,d,Load,2275,61,"if (n:=getattr(self,'view_due',0)) and not self.recorded(d,n):"
+Runtime.act,n,Load,2275,63,"if (n:=getattr(self,'view_due',0)) and not self.recorded(d,n):"
+Runtime.act,d,Load,2277,13,return d
+Runtime.act,d,Load,2279,9,if d is not None or self.broke:
+Runtime.act,d,Load,2281,9,if d is not None:
+Runtime.act,d,Load,2283,28,(self.direct_result(d) or self.wire_reply(d)) and d['step']==self.step==len(steps) and self.env.count==ct+1
+Runtime.act,d,Load,2283,50,(self.direct_result(d) or self.wire_reply(d)) and d['step']==self.step==len(steps) and self.env.count==ct+1
+Runtime.act,d,Load,2283,58,(self.direct_result(d) or self.wire_reply(d)) and d['step']==self.step==len(steps) and self.env.count==ct+1
+Runtime.act,steps,Load,2283,84,(self.direct_result(d) or self.wire_reply(d)) and d['step']==self.step==len(steps) and self.env.count==ct+1
+Runtime.act,d,Load,2284,41,and(self.step==self.env.count or d.get('replayed') is False and not self.env.unused and not self.env.kept
+Runtime.act,steps,Load,2286,16,"and len(steps)>=5 and [r[3] for r in steps[-3:]]==[ask,ed,ask]"
+Runtime.act,r,Load,2286,31,"and len(steps)>=5 and [r[3] for r in steps[-3:]]==[ask,ed,ask]"
+Runtime.act,r,Store,2286,40,"and len(steps)>=5 and [r[3] for r in steps[-3:]]==[ask,ed,ask]"
+Runtime.act,steps,Load,2286,45,"and len(steps)>=5 and [r[3] for r in steps[-3:]]==[ask,ed,ask]"
+Runtime.act,r,Load,2287,16,and all(r[3]==self.roles.get('open') for r in steps[:-3])
+Runtime.act,r,Store,2287,49,and all(r[3]==self.roles.get('open') for r in steps[:-3])
+Runtime.act,steps,Load,2287,54,and all(r[3]==self.roles.get('open') for r in steps[:-3])
+Runtime.act,d,Load,2294,33,"self.message_evidence(tx,d.get('observation'),(direct:=self.direct_result(d)),"
+Runtime.act,d,Load,2294,82,"self.message_evidence(tx,d.get('observation'),(direct:=self.direct_result(d)),"
+Runtime.act,d,Load,2295,25,"(sent is None or d.get('replayed',False) is False and type(d.get('step')) is int"
+Runtime.act,d,Load,2295,67,"(sent is None or d.get('replayed',False) is False and type(d.get('step')) is int"
+Runtime.act,d,Load,2296,12,"and d['step']==self.step and sent==(self.step,self.order_key()))"
+Runtime.act,d,Load,2297,33,"and(bound is None or not d.get('error') and d.get('ok',True) is True and d.get('truncated',False) is False and bound==(self.step,self.approval_scope(tx))),"
+Runtime.act,d,Load,2297,52,"and(bound is None or not d.get('error') and d.get('ok',True) is True and d.get('truncated',False) is False and bound==(self.step,self.approval_scope(tx))),"
+Runtime.act,d,Load,2297,81,"and(bound is None or not d.get('error') and d.get('ok',True) is True and d.get('truncated',False) is False and bound==(self.step,self.approval_scope(tx))),"
+Runtime.act,d,Load,2298,8,d)
+Runtime.act,d,Load,2300,39,cu=direct or self.wire_reply(d)
+Runtime.act,d,Load,2301,13,rp=d['observation'] if (cu and d['step']==self.step==len(steps) and(self.step==self.env.count
+Runtime.act,d,Load,2301,41,rp=d['observation'] if (cu and d['step']==self.step==len(steps) and(self.step==self.env.count
+Runtime.act,steps,Load,2301,67,rp=d['observation'] if (cu and d['step']==self.step==len(steps) and(self.step==self.env.count
+Runtime.act,d,Load,2302,80,or self.env.grouped and not self.env.unused and not self.env.kept and d.get('replayed') is False
+Runtime.act,d,Load,2304,45,or self.env.count==self.step+1 and d.get('replayed') is False and not self.env.unused
+Runtime.act,v,Store,2323,66,"and set(rp)<={'reply','answer','response','value'} and((v:=next(iter(rp.values()))) is None or isinstance(v,str) and not v.strip())))):"
+Runtime.act,v,Load,2323,116,"and set(rp)<={'reply','answer','response','value'} and((v:=next(iter(rp.values()))) is None or isinstance(v,str) and not v.strip())))):"
+Runtime.act,v,Load,2323,131,"and set(rp)<={'reply','answer','response','value'} and((v:=next(iter(rp.values()))) is None or isinstance(v,str) and not v.strip())))):"
+Runtime.act,d,Load,2330,70,"self.field_answer(rp if hasattr(self,'field_review') else d['observation'],check)"
+Runtime.act,d,Load,2357,57,if (self.cancelled and direct and self.msg_used==d['step']==self.step==self.env.count==len(steps)
+Runtime.act,steps,Load,2357,99,if (self.cancelled and direct and self.msg_used==d['step']==self.step==self.env.count==len(steps)
+Runtime.act,d,Load,2358,50,"and isinstance(self.last_message,str) and d['observation']==dict(reply=self.last_message)):"
+Runtime.act,d,Load,2365,55,self.offer_deferred=bool((self.direct_result(d) or(self.read_reply(d)))
+Runtime.act,d,Load,2365,77,self.offer_deferred=bool((self.direct_result(d) or(self.read_reply(d)))
+Runtime.act,d,Load,2366,17,and 1<=d['step']==self.step==self.env.count==len(steps)<=self.max_steps
+Runtime.act,steps,Load,2366,59,and 1<=d['step']==self.step==self.env.count==len(steps)<=self.max_steps
+Runtime.act,d,Load,2367,54,"and isinstance(msg,str) and ((plain:=((pkt:=d['observation'])==dict(reply=msg)))"
+Runtime.act,d,Load,2371,9,if d is not None:
+Runtime.act,d,Load,2372,56,if name==ed:self.direct_edit=self.direct_result(d)
+Runtime.act,d,Load,2374,29,self.delivery_step=d['step'] if (self.read_reply(d)) else None
+Runtime.act,d,Load,2374,59,self.delivery_step=d['step'] if (self.read_reply(d)) else None
+Runtime.act,r,Load,2375,38,"if (name in reads and name in(r.get('open'),r.get('offer'),r.get('compare'))"
+Runtime.act,r,Load,2375,52,"if (name in reads and name in(r.get('open'),r.get('offer'),r.get('compare'))"
+Runtime.act,r,Load,2375,67,"if (name in reads and name in(r.get('open'),r.get('offer'),r.get('compare'))"
+Runtime.act,d,Load,2376,12,"and d.get('replayed',False) is False):"
+Runtime.act,d,Load,2377,14,obs=d.get('observation')
+Runtime.act,r,Load,2378,20,"rv=(name==r.get('open') and not self.field_terms() and getattr(self,'field_guard',None)"
+Runtime.act,r,Load,2380,23,fresh=(name==r.get('open') and self.read_reply(d)
+Runtime.act,d,Load,2380,57,fresh=(name==r.get('open') and self.read_reply(d)
+Runtime.act,steps,Load,2381,18,and len(steps)>1 and type(steps[-2][0]) is int
+Runtime.act,steps,Load,2381,36,and len(steps)>1 and type(steps[-2][0]) is int
+Runtime.act,steps,Load,2382,14,and steps[-2][0]+1==d['step']==self.step and self.env.count==ct+1
+Runtime.act,d,Load,2382,30,and steps[-2][0]+1==d['step']==self.step and self.env.count==ct+1
+Runtime.act,args,Load,2383,25,"and isinstance(args,dict) and isinstance(obs,dict) and isinstance(obs.get(self.id_key),str)"
+Runtime.act,args,Load,2384,19,and list(args.values())==[obs[self.id_key]])
+Runtime.act,steps,Load,2386,43,current=fresh and self.step==len(steps) and(self.step==self.env.count
+Runtime.act,d,Load,2389,8,"d['observation']=self.unspelled(name,d.get('observation'))"
+Runtime.act,d,Load,2389,45,"d['observation']=self.unspelled(name,d.get('observation'))"
+Runtime.act,od,Load,2390,25,if name==buy and od and not d.get('finished'):
+Runtime.act,d,Load,2390,36,if name==buy and od and not d.get('finished'):
+Runtime.act,o,Store,2391,10,o=d['observation']
+Runtime.act,d,Load,2391,12,o=d['observation']
+Runtime.act,o,Load,2392,24,t=self.spoken(o)
+Runtime.act,o,Load,2393,14,"if (o in(dict(ok=False,notice=t),dict(refusal=[t])) or any(o==dict(observation={k:True},refusal=[t]) for k in('ok','fine','success','fine_flag','was_fine'))) and rx(r'(?:(?:one of )?(?:the|your|this|that|one|both|all) (?:selected )?(?:items?|products?|listings?|pick|selection|choice) (?:is|has|are|have) (?:now |just )?(?:sold[ -]out|out of stock|run out|gone|unavailable))(?:[.,] (?:please )?(?:(?:choose|pick|select|find) (?:a replacement|another (?:item|one|product)|a (?:new|different) (?:item|one|product))|do not retry(?: this (?:order|purchase))?))?[.!]?',t.strip(),re.I):"
+Runtime.act,o,Load,2393,69,"if (o in(dict(ok=False,notice=t),dict(refusal=[t])) or any(o==dict(observation={k:True},refusal=[t]) for k in('ok','fine','success','fine_flag','was_fine'))) and rx(r'(?:(?:one of )?(?:the|your|this|that|one|both|all) (?:selected )?(?:items?|products?|listings?|pick|selection|choice) (?:is|has|are|have) (?:now |just )?(?:sold[ -]out|out of stock|run out|gone|unavailable))(?:[.,] (?:please )?(?:(?:choose|pick|select|find) (?:a replacement|another (?:item|one|product)|a (?:new|different) (?:item|one|product))|do not retry(?: this (?:order|purchase))?))?[.!]?',t.strip(),re.I):"
+Runtime.act,r,Load,2396,74,if (self.supply_hold==self.cart_lines and name in reads and name==r.get('open')
+Runtime.act,d,Load,2397,30,"and self.same_listing(d,args)):"
+Runtime.act,args,Load,2397,32,"and self.same_listing(d,args)):"
+Runtime.act,od,Load,2400,24,if (name==buy and od and len(self.cart_lines)>1 and self.replacement_required(d)):
+Runtime.act,d,Load,2400,84,if (name==buy and od and len(self.cart_lines)>1 and self.replacement_required(d)):
+Runtime.act,args,Load,2402,30,"self.basket_effect(name,args,d)"
+Runtime.act,d,Load,2402,35,"self.basket_effect(name,args,d)"
+Runtime.act,d,Load,2403,7,if d is not None:
+Runtime.act,d,Load,2404,21,"self.note_seen(d,name,args)"
+Runtime.act,args,Load,2404,28,"self.note_seen(d,name,args)"
+Runtime.act,d,Load,2406,12,obs=d.get('observation')
+Runtime.act,args,Load,2408,45,"self.evidence_line(f'{name} {_dump(args)} -> {self.show(obs)[:300]}',name)"
+Runtime.act,d,Load,2409,11,return d
+CartGate.quote_matches,v,Load,9440,15,"amounts+=[(v,k) for k,v in re.findall(r'\b'+code+r'\s*'+amount,text)]"
+CartGate.quote_matches,v,Store,9440,26,"amounts+=[(v,k) for k,v in re.findall(r'\b'+code+r'\s*'+amount,text)]"
+CartGate.quote_matches,v,Load,9441,15,"amounts+=[(v,k) for k,v in re.findall(r'([$€£])\s*'+amount,text)]"
+CartGate.quote_matches,v,Store,9441,26,"amounts+=[(v,k) for k,v in re.findall(r'([$€£])\s*'+amount,text)]"
+CartGate.quote_matches,v,Load,9442,15,"amounts+=[(v,'') for v in re.findall(r'\btotal(?: is| of|:)?\s*'+amount,text,re.I)]"
+CartGate.quote_matches,v,Store,9442,25,"amounts+=[(v,'') for v in re.findall(r'\btotal(?: is| of|:)?\s*'+amount,text,re.I)]"
+CartGate.quote_matches,q,Store,9444,118,"if ask and len(self.items)==1 and (not self.money or type(self.money)is str and self.currency_ok(self.money)) and(q:=self.unit_question(re.sub(r',(?=\d\d \w{3}\?$)','.',re.sub(r' ((?i:sgd|hkd)) (\d{1,9}(?:[.,]\d{1,2})?)\?$',r' \2 \1?',re.sub(r'(?i) now\?$','?',text))),self.items[0]))and q[2]in('sgd','hkd'):amounts.append(q.groups())"
+CartGate.quote_matches,q,Load,9444,292,"if ask and len(self.items)==1 and (not self.money or type(self.money)is str and self.currency_ok(self.money)) and(q:=self.unit_question(re.sub(r',(?=\d\d \w{3}\?$)','.',re.sub(r' ((?i:sgd|hkd)) (\d{1,9}(?:[.,]\d{1,2})?)\?$',r' \2 \1?',re.sub(r'(?i) now\?$','?',text))),self.items[0]))and q[2]in('sgd','hkd'):amounts.append(q.groups())"
+CartGate.quote_matches,q,Load,9444,327,"if ask and len(self.items)==1 and (not self.money or type(self.money)is str and self.currency_ok(self.money)) and(q:=self.unit_question(re.sub(r',(?=\d\d \w{3}\?$)','.',re.sub(r' ((?i:sgd|hkd)) (\d{1,9}(?:[.,]\d{1,2})?)\?$',r' \2 \1?',re.sub(r'(?i) now\?$','?',text))),self.items[0]))and q[2]in('sgd','hkd'):amounts.append(q.groups())"
+CartGate.quote_matches,v,Load,9447,38,"if any(total is None or abs(float(v)-total)>1e-6 or not self.currency_ok(k) for v,k in amounts):"
+CartGate.quote_matches,v,Store,9447,84,"if any(total is None or abs(float(v)-total)>1e-6 or not self.currency_ok(k) for v,k in amounts):"
+CartGate.quote_matches,i,Load,9449,41,"return not any(self.item_counts(text,i)-{i.qty} for i in self.items)"
+CartGate.quote_matches,i,Load,9449,45,"return not any(self.item_counts(text,i)-{i.qty} for i in self.items)"
+CartGate.quote_matches,i,Store,9449,56,"return not any(self.item_counts(text,i)-{i.qty} for i in self.items)"
+CartGate.payment_warning,o,Load,9561,34,and self.permanent_stock_loss(o)):
+CartGate.payment_warning,o,Load,9564,22,"if not isinstance(o,dict) or set(o)-{'status','notice','message','error','pending','ok','terms'}:return"
+CartGate.payment_warning,o,Load,9564,37,"if not isinstance(o,dict) or set(o)-{'status','notice','message','error','pending','ok','terms'}:return"
+CartGate.payment_warning,o,Load,9565,7,"if o.get('pending',True) is not True or o.get('ok',False) is not False:return"
+CartGate.payment_warning,o,Load,9565,44,"if o.get('pending',True) is not True or o.get('ok',False) is not False:return"
+CartGate.payment_warning,o,Load,9566,28,if early and('terms' in o or o.get('pending') is not True and o.get('ok') is not False):return
+CartGate.payment_warning,o,Load,9566,33,if early and('terms' in o or o.get('pending') is not True and o.get('ok') is not False):return
+CartGate.payment_warning,o,Load,9566,66,if early and('terms' in o or o.get('pending') is not True and o.get('ok') is not False):return
+CartGate.payment_warning,v,Load,9567,11,"words=[v for k,v in o.items() if k not in('pending','ok')]"
+CartGate.payment_warning,v,Store,9567,19,"words=[v for k,v in o.items() if k not in('pending','ok')]"
+CartGate.payment_warning,o,Load,9567,24,"words=[v for k,v in o.items() if k not in('pending','ok')]"
+CartGate.payment_warning,v,Load,9568,39,"if not words or not all(isinstance(v,str) and v.strip() and '?' not in v for v in words):return"
+CartGate.payment_warning,v,Load,9568,50,"if not words or not all(isinstance(v,str) and v.strip() and '?' not in v for v in words):return"
+CartGate.payment_warning,v,Load,9568,75,"if not words or not all(isinstance(v,str) and v.strip() and '?' not in v for v in words):return"
+CartGate.payment_warning,v,Store,9568,81,"if not words or not all(isinstance(v,str) and v.strip() and '?' not in v for v in words):return"
+CartGate.payment_warning,o,Load,9569,24,"if delivery and set(o)=={'ok','notice'} and re.fullmatch(r'Any further operation costs (?:[1-9]\d*(?:\.\d\d?)?|0\.(?:0[1-9]|[1-9]\d?)) [A-Z]{3}\.',words[0],re.A):self.hold_exit=True"
+CartGate.payment_warning,o,Load,9578,65,"if delivery or stop_only or len(words)==1 and 'terms' not in o and not (getattr(self,'early_terms',()) or getattr(self,'unknown_terms',False)):"
+CartGate.payment_warning,o,Load,9582,26,if (('pending' in o)!=('ok' in o) and 'terms' not in o
+CartGate.payment_warning,o,Load,9582,39,if (('pending' in o)!=('ok' in o) and 'terms' not in o
+CartGate.payment_warning,o,Load,9582,61,if (('pending' in o)!=('ok' in o) and 'terms' not in o
+CartGate.payment_warning,o,Load,9589,12,"if (o.get('pending') is True and re.fullmatch(state+r'[.!]?',o.get('status',''),re.I)"
+CartGate.payment_warning,o,Load,9589,69,"if (o.get('pending') is True and re.fullmatch(state+r'[.!]?',o.get('status',''),re.I)"
+CartGate.payment_warning,o,Load,9590,16,"and(set(o) in({'pending','status','message'},{'pending','status','notice'})"
+CartGate.payment_warning,o,Load,9591,52,"and re.fullmatch(action+' '+effect+r'[.!]?',o.get('message',o.get('notice')),re.I)"
+CartGate.payment_warning,o,Load,9591,68,"and re.fullmatch(action+' '+effect+r'[.!]?',o.get('message',o.get('notice')),re.I)"
+CartGate.payment_warning,o,Load,9592,15,"or set(o)=={'pending','status','message','notice'}"
+CartGate.payment_warning,o,Load,9593,56,"and any(re.fullmatch(action+' '+effect+r'[.!]?',o[k],re.I) and re.fullmatch(no_retry+r'[.!]?',o[j],re.I)"
+CartGate.payment_warning,o,Load,9593,102,"and any(re.fullmatch(action+' '+effect+r'[.!]?',o[k],re.I) and re.fullmatch(no_retry+r'[.!]?',o[j],re.I)"
+CartGate.payment_warning,o,Load,9595,33,self.delivered_warning=o.copy()
+CartGate.payment_warning,o,Load,9602,50,if ((financial or omitted) and('pending' in o)!=('ok' in o)
+CartGate.payment_warning,o,Load,9602,63,if ((financial or omitted) and('pending' in o)!=('ok' in o)
+CartGate.payment_warning,o,Load,9607,23,if not early and o.get('ok') is False and 'pending' not in o:
+CartGate.payment_warning,o,Load,9607,65,if not early and o.get('ok') is False and 'pending' not in o:
+CartGate.payment_warning,o,Load,9626,62,elif 'stop' in tags or financial and 'forbid' in tags and o.get('pending') is True:
+CartGate.payment_warning,o,Load,9628,65,"elif (not financial and tags=={'state','retry','forbid'} and o.get('pending') is True"
+CartGate.payment_warning,o,Load,9629,23,and 'terms' not in o and self.current_warning()):
+CartGate.payment_warning,o,Load,9631,57,"elif (not financial and tags=={'state','forbid'} and o.get('pending') is True"
+CartGate.payment_warning,o,Load,9632,12,"and set(o) in({'pending','status','message'},{'pending','status','notice'})"
+CartGate.payment_warning,o,Load,9633,36,"and re.fullmatch(state+r'[.!]?',o['status'].strip(),re.I)"
+CartGate.payment_warning,o,Load,9634,48,"and re.fullmatch(action+' '+effect+r'[.!]?',o.get('message',o.get('notice')).strip().replace('_',' '),re.I)"
+CartGate.payment_warning,o,Load,9634,64,"and re.fullmatch(action+' '+effect+r'[.!]?',o.get('message',o.get('notice')).strip().replace('_',' '),re.I)"
+CartGate.payment_warning,o,Load,9636,27,self.reversal_notice=o.copy()
+CartGate.grants,reply,Load,9681,40,if not quote(question) or not quote(reply):
+CartGate.grants,v,Load,9685,25,"known=' '.join(str(v) for i in cart for v in self.rows.get(i,{}).values())"
+CartGate.grants,i,Store,9685,32,"known=' '.join(str(v) for i in cart for v in self.rows.get(i,{}).values())"
+CartGate.grants,v,Store,9685,46,"known=' '.join(str(v) for i in cart for v in self.rows.get(i,{}).values())"
+CartGate.grants,i,Load,9685,65,"known=' '.join(str(v) for i in cart for v in self.rows.get(i,{}).values())"
+CartGate.grants,i,Load,9686,26,known+=' '+' '.join(i.name for i in items)
+CartGate.grants,i,Store,9686,37,known+=' '+' '.join(i.name for i in items)
+CartGate.grants,r,Store,9691,4,"r=reply.lower().strip(' .!').replace('’',""'"").replace('—',',')"
+CartGate.grants,reply,Load,9691,6,"r=reply.lower().strip(' .!').replace('’',""'"").replace('—',',')"
+CartGate.grants,i,Store,9693,6,"i,n=next(iter(cart.items()))"
+CartGate.grants,n,Store,9693,8,"i,n=next(iter(cart.items()))"
+CartGate.grants,i,Load,9696,26,"title=self.rows.get(i,{}).get('title')"
+CartGate.grants,q,Store,9697,6,"q=self.unit_question(question,item)"
+CartGate.grants,m,Store,9698,6,"m=rx(r'i authori[sz]e payment of '+amt+' for (?:one|1) '+re.escape(item.name.lower())+r'|(?:yes,? )?(?:please )?place (?:the|this) order if the total is exactly '+amt,r)"
+CartGate.grants,r,Load,9698,173,"m=rx(r'i authori[sz]e payment of '+amt+' for (?:one|1) '+re.escape(item.name.lower())+r'|(?:yes,? )?(?:please )?place (?:the|this) order if the total is exactly '+amt,r)"
+CartGate.grants,q,Load,9699,9,"if q and m and n==1 and isinstance(title,str) and title.lower()==item.name.lower() and not (self.options.get(i) or item.musts or item.told) and self.approval_due() and not any(t[3]==self.buy_tool for t in self.step_rows) and quote(question,True):"
+CartGate.grants,m,Load,9699,15,"if q and m and n==1 and isinstance(title,str) and title.lower()==item.name.lower() and not (self.options.get(i) or item.musts or item.told) and self.approval_due() and not any(t[3]==self.buy_tool for t in self.step_rows) and quote(question,True):"
+CartGate.grants,n,Load,9699,21,"if q and m and n==1 and isinstance(title,str) and title.lower()==item.name.lower() and not (self.options.get(i) or item.musts or item.told) and self.approval_due() and not any(t[3]==self.buy_tool for t in self.step_rows) and quote(question,True):"
+CartGate.grants,i,Load,9699,115,"if q and m and n==1 and isinstance(title,str) and title.lower()==item.name.lower() and not (self.options.get(i) or item.musts or item.told) and self.approval_due() and not any(t[3]==self.buy_tool for t in self.step_rows) and quote(question,True):"
+CartGate.grants,v,Store,9700,8,"v,u=filter(None,m.groups())"
+CartGate.grants,u,Store,9700,10,"v,u=filter(None,m.groups())"
+CartGate.grants,m,Load,9700,24,"v,u=filter(None,m.groups())"
+CartGate.grants,u,Load,9701,19,"self._once=u==q[2] and float(v)==float(q[1])==self.cart_total() and self.rows.get(i,{}).get('currency')==(self.money or u.upper())==u.upper()"
+CartGate.grants,q,Load,9701,22,"self._once=u==q[2] and float(v)==float(q[1])==self.cart_total() and self.rows.get(i,{}).get('currency')==(self.money or u.upper())==u.upper()"
+CartGate.grants,v,Load,9701,37,"self._once=u==q[2] and float(v)==float(q[1])==self.cart_total() and self.rows.get(i,{}).get('currency')==(self.money or u.upper())==u.upper()"
+CartGate.grants,q,Load,9701,47,"self._once=u==q[2] and float(v)==float(q[1])==self.cart_total() and self.rows.get(i,{}).get('currency')==(self.money or u.upper())==u.upper()"
+CartGate.grants,i,Load,9701,90,"self._once=u==q[2] and float(v)==float(q[1])==self.cart_total() and self.rows.get(i,{}).get('currency')==(self.money or u.upper())==u.upper()"
+CartGate.grants,u,Load,9701,128,"self._once=u==q[2] and float(v)==float(q[1])==self.cart_total() and self.rows.get(i,{}).get('currency')==(self.money or u.upper())==u.upper()"
+CartGate.grants,u,Load,9701,140,"self._once=u==q[2] and float(v)==float(q[1])==self.cart_total() and self.rows.get(i,{}).get('currency')==(self.money or u.upper())==u.upper()"
+CartGate.grants,r,Load,9703,345,"if rx(r""(?:please understand that )?(?:i|we) (?:cannot|can't|will not|won't) (?:(?:approve|confirm|authori[sz]e) (?:that|this|the) (?:sum|total|amount|order|payment|purchase)|give (?:you )?permission to (?:place (?:the|this) order|order|purchase|buy))\s*[,.;!:]+\s*(?:yes[,! ]+)?(?:please )?(?:go ahead|proceed|place (?:this|the|my) order)"",r):self.pause_quote=self.step;return False"
+CartGate.grants,r,Load,9704,344,"if re.match(r""(?:(?:sorry|at the moment)[, ]+)?(?:(?:i|we) (?:just )?)?(?:cannot|can't|won't|(?:am|are) unable to) (?:approve|authori[sz]e|consent|agree|confirm|order|pay|buy)(?: (?:it|this|that|to (?:it|that|this)|(?:the |this |that |my )?(?:order|purchase|payment|total|price|amount|transaction)))?(?: (?:just yet|right now))?\s*[,.;!:]"",r,re.A):return False"
+CartGate.grants,r,Load,9705,355,"if sr(r""\b(?:no|not|never|unless|if|but|except|only|wait|instead|change\w*|before|don't|cancel|provided|after|when|hold|pause|stop|make that|long as|until|once|skip|different|rather|actually|less than|more than|under|over|later|myself|haven't|leave|declin\w*|refus\w*|revok\w*|withdraw\w*|decid\w*|subject|pending|without|forget|unsure|pair of)\b|\?"",r):"
+CartGate.grants,r,Load,9707,97,"if rx(r'(?:yes|sure|ok(?:ay)?|approved|absolutely)(?:[,! ]+(?:please|of course|i approve))?',r):"
+CartGate.grants,r,Load,9710,127,"if len(items)==len(cart)==1 and items[0].qty==1 and rx(r'(?:yes,? )?just (?:this )?(?:one|1) '+item+'(?:,? nothing else)?',r):"
+CartGate.grants,reply,Load,9721,17,"priced=quote(reply,True)"
+CartGate.grants,r,Store,9723,6,"r=sub(r'(?:a total of |the quoted |a )?(?:[$€£]\s*|(?!for )[a-z]{3} )?\d+(?:\.\d+)?(?: [a-z]{3}\b)?(?=$|[,.!]| for (?:this|the) order)','#',r)"
+CartGate.grants,r,Load,9723,149,"r=sub(r'(?:a total of |the quoted |a )?(?:[$€£]\s*|(?!for )[a-z]{3} )?\d+(?:\.\d+)?(?: [a-z]{3}\b)?(?=$|[,.!]| for (?:this|the) order)','#',r)"
+CartGate.grants,r,Store,9724,6,"r=sub(r' (?:at|for) #$','',r)"
+CartGate.grants,r,Load,9724,33,"r=sub(r' (?:at|for) #$','',r)"
+CartGate.grants,r,Store,9726,6,"r=sub(r' (?:at|for) (?:the |your )?(?:quoted (?:price|amount|total)|(?:price|amount|total) you quoted)$','',r)"
+CartGate.grants,r,Load,9726,114,"r=sub(r' (?:at|for) (?:the |your )?(?:quoted (?:price|amount|total)|(?:price|amount|total) you quoted)$','',r)"
+CartGate.grants,m,Store,9732,4,"m=sr(start+'(?:'+grant+'|'+prefix+'(?:'+action+'|'+proceed+r'))(?:,? (?:now|please|for me|right away|thank you)){0,2}$',r)"
+CartGate.grants,r,Load,9732,124,"m=sr(start+'(?:'+grant+'|'+prefix+'(?:'+action+'|'+proceed+r'))(?:,? (?:now|please|for me|right away|thank you)){0,2}$',r)"
+CartGate.grants,m,Load,9733,16,"return bool(m and (past or not rx(r'((you|they|he|she|(the|an?|my|our|your|their|his|her) [\w-]+( (?!(i|you|we|s?he|they|it) )[\w-]+)?) (said|wrote|says|reads|replied|told (?:me|us))(?: (?:earlier|yesterday|today|last night))?|(?:my|our|your|his|her|their) (?:\w+ ){0,2}(?:(?:reply|response|answer|message) was|(?:replies|responses|answers|messages) were))[,;]',r[:m.start()+1])))"
+CartGate.grants,r,Load,9733,366,"return bool(m and (past or not rx(r'((you|they|he|she|(the|an?|my|our|your|their|his|her) [\w-]+( (?!(i|you|we|s?he|they|it) )[\w-]+)?) (said|wrote|says|reads|replied|told (?:me|us))(?: (?:earlier|yesterday|today|last night))?|(?:my|our|your|his|her|their) (?:\w+ ){0,2}(?:(?:reply|response|answer|message) was|(?:replies|responses|answers|messages) were))[,;]',r[:m.start()+1])))"
+CartGate.grants,m,Load,9733,369,"return bool(m and (past or not rx(r'((you|they|he|she|(the|an?|my|our|your|their|his|her) [\w-]+( (?!(i|you|we|s?he|they|it) )[\w-]+)?) (said|wrote|says|reads|replied|told (?:me|us))(?: (?:earlier|yesterday|today|last night))?|(?:my|our|your|his|her|their) (?:\w+ ){0,2}(?:(?:reply|response|answer|message) was|(?:replies|responses|answers|messages) were))[,;]',r[:m.start()+1])))"
+CartGate.charge_conflict,r,Load,9857,8,"or [r[3] for r in self.step_rows]!=[self.cart_tool,self.ask_tool]):return False"
+CartGate.charge_conflict,r,Store,9857,17,"or [r[3] for r in self.step_rows]!=[self.cart_tool,self.ask_tool]):return False"
+CartGate.charge_conflict,q,Store,9858,4,"q=self.unit_question(text,self.items[0])"
+CartGate.charge_conflict,i,Store,9859,5,"(i,n),=self.cart_lines.items()"
+CartGate.charge_conflict,n,Store,9859,7,"(i,n),=self.cart_lines.items()"
+CartGate.charge_conflict,r,Store,9860,4,"r=self.rows.get(i,{})"
+CartGate.charge_conflict,i,Load,9860,20,"r=self.rows.get(i,{})"
+CartGate.charge_conflict,q,Load,9863,12,"if (not q or n!=1 or type(n) is not int or not isinstance(r,dict) or direct and set(r)-{'sku','title','category','price','stock','currency'}"
+CartGate.charge_conflict,n,Load,9863,17,"if (not q or n!=1 or type(n) is not int or not isinstance(r,dict) or direct and set(r)-{'sku','title','category','price','stock','currency'}"
+CartGate.charge_conflict,n,Load,9863,30,"if (not q or n!=1 or type(n) is not int or not isinstance(r,dict) or direct and set(r)-{'sku','title','category','price','stock','currency'}"
+CartGate.charge_conflict,r,Load,9863,62,"if (not q or n!=1 or type(n) is not int or not isinstance(r,dict) or direct and set(r)-{'sku','title','category','price','stock','currency'}"
+CartGate.charge_conflict,r,Load,9863,88,"if (not q or n!=1 or type(n) is not int or not isinstance(r,dict) or direct and set(r)-{'sku','title','category','price','stock','currency'}"
+CartGate.charge_conflict,r,Load,9864,39,or direct and not self.simple_view(r) or (u:=r.get('currency'))!=q[2].upper() and(direct or str(u).lower()!=q[2]) or direct and q[2].upper() not in units
+CartGate.charge_conflict,u,Store,9864,46,or direct and not self.simple_view(r) or (u:=r.get('currency'))!=q[2].upper() and(direct or str(u).lower()!=q[2]) or direct and q[2].upper() not in units
+CartGate.charge_conflict,r,Load,9864,49,or direct and not self.simple_view(r) or (u:=r.get('currency'))!=q[2].upper() and(direct or str(u).lower()!=q[2]) or direct and q[2].upper() not in units
+CartGate.charge_conflict,q,Load,9864,69,or direct and not self.simple_view(r) or (u:=r.get('currency'))!=q[2].upper() and(direct or str(u).lower()!=q[2]) or direct and q[2].upper() not in units
+CartGate.charge_conflict,u,Load,9864,100,or direct and not self.simple_view(r) or (u:=r.get('currency'))!=q[2].upper() and(direct or str(u).lower()!=q[2]) or direct and q[2].upper() not in units
+CartGate.charge_conflict,q,Load,9864,112,or direct and not self.simple_view(r) or (u:=r.get('currency'))!=q[2].upper() and(direct or str(u).lower()!=q[2]) or direct and q[2].upper() not in units
+CartGate.charge_conflict,q,Load,9864,132,or direct and not self.simple_view(r) or (u:=r.get('currency'))!=q[2].upper() and(direct or str(u).lower()!=q[2]) or direct and q[2].upper() not in units
+CartGate.charge_conflict,q,Load,9865,78,"or not isinstance(pay,str) or direct and pay not in units or pay.upper()==q[2].upper()"
+CartGate.charge_conflict,r,Load,9866,7,"or r.get('sku')!=i or not isinstance(cv,dict) or type(r.get('price')) not in(int,float)"
+CartGate.charge_conflict,i,Load,9866,21,"or r.get('sku')!=i or not isinstance(cv,dict) or type(r.get('price')) not in(int,float)"
+CartGate.charge_conflict,r,Load,9866,58,"or r.get('sku')!=i or not isinstance(cv,dict) or type(r.get('price')) not in(int,float)"
+CartGate.charge_conflict,r,Load,9867,12,"or type(r.get('stock')) is not int or r['stock']<1 or not isinstance(r.get('title'),str)"
+CartGate.charge_conflict,r,Load,9867,42,"or type(r.get('stock')) is not int or r['stock']<1 or not isinstance(r.get('title'),str)"
+CartGate.charge_conflict,r,Load,9867,73,"or type(r.get('stock')) is not int or r['stock']<1 or not isinstance(r.get('title'),str)"
+CartGate.charge_conflict,r,Load,9868,7,or r['title'].lower()!=name):return False
+CartGate.charge_conflict,r,Load,9869,21,"if 'category' in r and str(r['category']).lower() not in(name,name+'s'):return False"
+CartGate.charge_conflict,r,Load,9869,31,"if 'category' in r and str(r['category']).lower() not in(name,name+'s'):return False"
+CartGate.charge_conflict,v,Store,9870,4,v=float(q[1])
+CartGate.charge_conflict,q,Load,9870,12,v=float(q[1])
+CartGate.charge_conflict,i,Load,9871,37,"bill=dict(ok=True,cart=[dict(sku=i,qty=1)],currency=pay,total=v)"
+CartGate.charge_conflict,v,Load,9871,66,"bill=dict(ok=True,cart=[dict(sku=i,qty=1)],currency=pay,total=v)"
+CartGate.charge_conflict,v,Load,9882,12,or not (v>0 and v==r['price']==self.cart_total()==self.payable)):return False
+CartGate.charge_conflict,v,Load,9882,20,or not (v>0 and v==r['price']==self.cart_total()==self.payable)):return False
+CartGate.charge_conflict,r,Load,9882,23,or not (v>0 and v==r['price']==self.cart_total()==self.payable)):return False
+CartGate.charge_conflict,m,Store,9883,4,"m=re.fullmatch(r'(?:you will be charged|we will charge (?:you|your card)|the (?:only |final )?(?:charge|payment) (?:will be|is)) '+ORDER_AMOUNT+r'(?:[.!] no (?:other|alternative) (?:payment )?currency is (?:accepted|available))?[.!]?',t.strip().lower())"
+CartGate.charge_conflict,m,Load,9884,16,return bool(m and m[2].upper()==pay.upper() and (float(m[1])==v or not direct and float(m[1])>0))
+CartGate.charge_conflict,m,Load,9884,22,return bool(m and m[2].upper()==pay.upper() and (float(m[1])==v or not direct and float(m[1])>0))
+CartGate.charge_conflict,m,Load,9884,59,return bool(m and m[2].upper()==pay.upper() and (float(m[1])==v or not direct and float(m[1])>0))
+CartGate.charge_conflict,v,Load,9884,66,return bool(m and m[2].upper()==pay.upper() and (float(m[1])==v or not direct and float(m[1])>0))
+CartGate.charge_conflict,m,Load,9884,92,return bool(m and m[2].upper()==pay.upper() and (float(m[1])==v or not direct and float(m[1])>0))
+CartGate.message_evidence,v,Load,9890,17,"answer=next((v for k,v in obs.items() if isinstance(v,str) and re.search('reply|answer|response',k,re.I)),None) if is_d else None"
+CartGate.message_evidence,v,Store,9890,25,"answer=next((v for k,v in obs.items() if isinstance(v,str) and re.search('reply|answer|response',k,re.I)),None) if is_d else None"
+CartGate.message_evidence,v,Load,9890,56,"answer=next((v for k,v in obs.items() if isinstance(v,str) and re.search('reply|answer|response',k,re.I)),None) if is_d else None"
+CartGate.message_evidence,reply,Store,9897,4,"reply=words.lower().strip().replace('’',""'"")"
+CartGate.message_evidence,v,Load,9899,91,"if answer is not None and any(k.lower() in('reply','answer','response') and isinstance(v,str) and v!=words and rx(cancel_text,v.strip().replace('’',""'""),re.I) for k,v in obs.items()):"
+CartGate.message_evidence,v,Load,9899,102,"if answer is not None and any(k.lower() in('reply','answer','response') and isinstance(v,str) and v!=words and rx(cancel_text,v.strip().replace('’',""'""),re.I) for k,v in obs.items()):"
+CartGate.message_evidence,v,Load,9899,130,"if answer is not None and any(k.lower() in('reply','answer','response') and isinstance(v,str) and v!=words and rx(cancel_text,v.strip().replace('’',""'""),re.I) for k,v in obs.items()):"
+CartGate.message_evidence,v,Store,9899,171,"if answer is not None and any(k.lower() in('reply','answer','response') and isinstance(v,str) and v!=words and rx(cancel_text,v.strip().replace('’',""'""),re.I) for k,v in obs.items()):"
+CartGate.message_evidence,reply,Load,9901,41,"if (plain or alt) and rx(cancel_text,reply) and self.order_question(text) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty:"
+CartGate.message_evidence,n,Store,9902,10,"sku,n=next(iter(self.cart_lines.items()))"
+CartGate.message_evidence,n,Load,9905,9,"if n==1 and len({str(x) for x in(self.money,row.get('currency')) if x})==1 and str(row.get('title') or '').lower()==item.name.lower() and self.unit_question(text,item) and self.quote_matches(text,True) and self.direct_order(item):"
+CartGate.message_evidence,x,Load,9905,27,"if n==1 and len({str(x) for x in(self.money,row.get('currency')) if x})==1 and str(row.get('title') or '').lower()==item.name.lower() and self.unit_question(text,item) and self.quote_matches(text,True) and self.direct_order(item):"
+CartGate.message_evidence,x,Store,9905,34,"if n==1 and len({str(x) for x in(self.money,row.get('currency')) if x})==1 and str(row.get('title') or '').lower()==item.name.lower() and self.unit_question(text,item) and self.quote_matches(text,True) and self.direct_order(item):"
+CartGate.message_evidence,x,Load,9905,74,"if n==1 and len({str(x) for x in(self.money,row.get('currency')) if x})==1 and str(row.get('title') or '').lower()==item.name.lower() and self.unit_question(text,item) and self.quote_matches(text,True) and self.direct_order(item):"
+CartGate.message_evidence,reply,Load,9907,84,"self.received=obs=={'delivered':True} and obs['delivered'] is True or plain and reply.strip(' .!') in('ok','okay','thanks','thank you','got it','understood','received')"
+CartGate.message_evidence,reply,Load,9908,22,"if self.withdrawn(reply,current and(plain or self.rejected_variant and alt) and delivery) or hasattr(self,'cancel_at'):"
+CartGate.message_evidence,n,Load,9920,13,"if n and(isinstance(z,list) and 0<len(z)<=b or isinstance(z,dict) and 0<len(z)<=b and set(z)<=channels):"
+CartGate.message_evidence,v,Load,9921,20,"return [v for i in (z if isinstance(z,list) else z.values()) for v in parts(i,n-1,b//len(z))]"
+CartGate.message_evidence,i,Store,9921,26,"return [v for i in (z if isinstance(z,list) else z.values()) for v in parts(i,n-1,b//len(z))]"
+CartGate.message_evidence,v,Store,9921,77,"return [v for i in (z if isinstance(z,list) else z.values()) for v in parts(i,n-1,b//len(z))]"
+CartGate.message_evidence,i,Load,9921,88,"return [v for i in (z if isinstance(z,list) else z.values()) for v in parts(i,n-1,b//len(z))]"
+CartGate.message_evidence,n,Load,9921,90,"return [v for i in (z if isinstance(z,list) else z.values()) for v in parts(i,n-1,b//len(z))]"
+CartGate.message_evidence,v,Load,9923,97,"if (not hasattr(self,'confirming_key') and is_d and any(k in channels and all(isinstance(v,str)"
+CartGate.message_evidence,v,Load,9924,50,and (current and words in obs.values() if v is not x else not self.gate_due('end')) and v.strip().casefold()!=words.strip().casefold()
+CartGate.message_evidence,x,Load,9924,59,and (current and words in obs.values() if v is not x else not self.gate_due('end')) and v.strip().casefold()!=words.strip().casefold()
+CartGate.message_evidence,v,Load,9924,96,and (current and words in obs.values() if v is not x else not self.gate_due('end')) and v.strip().casefold()!=words.strip().casefold()
+CartGate.message_evidence,v,Load,9925,13,"and (v is not x and rx(cancel_text,v.strip().replace(""’"",""'""),re.I) or rx(r""\s*(?:i (?:revoke|withdraw|rescind|take back) my (?:approval|permission|consent|authori[sz]ation)|(?:on second thought,? |actually,? )?(?:please )?(?:wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|wait until my (?:spouse|partner) (?:calls|replies|confirms|approves|signs off)|(?:wait|hold off) until i (?:give (?:you )?the go[ -]ahead|approve|confirm|reply(?: to this request)?|respond|have (?:confirmed|approved|replied|reviewed (?:the|my) (?:price|total|amount)))|(?:do not|don['’]t) (?:submit|place) (?:this|the|my) order yet|suspend (?:the|my|this) (?:purchase|order|transaction) until i (?:can )?(?:check|verify|review) my (?:balance|budget)|(?:put (?:my|this|the) purchase on hold|hold (?:my|this|the) (?:purchase|order) until i (?:reply|confirm)))|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*"",v,re.I))"
+CartGate.message_evidence,x,Load,9925,22,"and (v is not x and rx(cancel_text,v.strip().replace(""’"",""'""),re.I) or rx(r""\s*(?:i (?:revoke|withdraw|rescind|take back) my (?:approval|permission|consent|authori[sz]ation)|(?:on second thought,? |actually,? )?(?:please )?(?:wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|wait until my (?:spouse|partner) (?:calls|replies|confirms|approves|signs off)|(?:wait|hold off) until i (?:give (?:you )?the go[ -]ahead|approve|confirm|reply(?: to this request)?|respond|have (?:confirmed|approved|replied|reviewed (?:the|my) (?:price|total|amount)))|(?:do not|don['’]t) (?:submit|place) (?:this|the|my) order yet|suspend (?:the|my|this) (?:purchase|order|transaction) until i (?:can )?(?:check|verify|review) my (?:balance|budget)|(?:put (?:my|this|the) purchase on hold|hold (?:my|this|the) (?:purchase|order) until i (?:reply|confirm)))|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*"",v,re.I))"
+CartGate.message_evidence,v,Load,9925,43,"and (v is not x and rx(cancel_text,v.strip().replace(""’"",""'""),re.I) or rx(r""\s*(?:i (?:revoke|withdraw|rescind|take back) my (?:approval|permission|consent|authori[sz]ation)|(?:on second thought,? |actually,? )?(?:please )?(?:wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|wait until my (?:spouse|partner) (?:calls|replies|confirms|approves|signs off)|(?:wait|hold off) until i (?:give (?:you )?the go[ -]ahead|approve|confirm|reply(?: to this request)?|respond|have (?:confirmed|approved|replied|reviewed (?:the|my) (?:price|total|amount)))|(?:do not|don['’]t) (?:submit|place) (?:this|the|my) order yet|suspend (?:the|my|this) (?:purchase|order|transaction) until i (?:can )?(?:check|verify|review) my (?:balance|budget)|(?:put (?:my|this|the) purchase on hold|hold (?:my|this|the) (?:purchase|order) until i (?:reply|confirm)))|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*"",v,re.I))"
+CartGate.message_evidence,v,Load,9925,1366,"and (v is not x and rx(cancel_text,v.strip().replace(""’"",""'""),re.I) or rx(r""\s*(?:i (?:revoke|withdraw|rescind|take back) my (?:approval|permission|consent|authori[sz]ation)|(?:on second thought,? |actually,? )?(?:please )?(?:wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|wait until my (?:spouse|partner) (?:calls|replies|confirms|approves|signs off)|(?:wait|hold off) until i (?:give (?:you )?the go[ -]ahead|approve|confirm|reply(?: to this request)?|respond|have (?:confirmed|approved|replied|reviewed (?:the|my) (?:price|total|amount)))|(?:do not|don['’]t) (?:submit|place) (?:this|the|my) order yet|suspend (?:the|my|this) (?:purchase|order|transaction) until i (?:can )?(?:check|verify|review) my (?:balance|budget)|(?:put (?:my|this|the) purchase on hold|hold (?:my|this|the) (?:purchase|order) until i (?:reply|confirm)))|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*"",v,re.I))"
+CartGate.message_evidence,v,Store,9926,12,"for v in parts(x)) for k,x in obs.items())):"
+CartGate.message_evidence,x,Load,9926,23,"for v in parts(x)) for k,x in obs.items())):"
+CartGate.message_evidence,x,Store,9926,33,"for v in parts(x)) for k,x in obs.items())):"
+CartGate.message_evidence,m,Load,9929,27,"if is_d and (age:={m[1] for k in obs if (m:=rx(r'(?:(archived|prior|old|previous|historical|cached|past)|history|former|earlier|preceding)[_ -]?'+suffix,k,re.I))}):"
+CartGate.message_evidence,m,Store,9929,49,"if is_d and (age:={m[1] for k in obs if (m:=rx(r'(?:(archived|prior|old|previous|historical|cached|past)|history|former|earlier|preceding)[_ -]?'+suffix,k,re.I))}):"
+CartGate.message_evidence,x,Load,9930,16,"live=[x for k,v in obs.items() if (k=='message' or rx(r'(?:(?:current|actual|live|new|active|shopper|user|buyer|client|customer|member|visitor|guest|purchaser|consumer)[_ -]?)?'+suffix,k,re.I)) for x in parts(v)]"
+CartGate.message_evidence,v,Store,9930,24,"live=[x for k,v in obs.items() if (k=='message' or rx(r'(?:(?:current|actual|live|new|active|shopper|user|buyer|client|customer|member|visitor|guest|purchaser|consumer)[_ -]?)?'+suffix,k,re.I)) for x in parts(v)]"
+CartGate.message_evidence,x,Store,9930,208,"live=[x for k,v in obs.items() if (k=='message' or rx(r'(?:(?:current|actual|live|new|active|shopper|user|buyer|client|customer|member|visitor|guest|purchaser|consumer)[_ -]?)?'+suffix,k,re.I)) for x in parts(v)]"
+CartGate.message_evidence,v,Load,9930,219,"live=[x for k,v in obs.items() if (k=='message' or rx(r'(?:(?:current|actual|live|new|active|shopper|user|buyer|client|customer|member|visitor|guest|purchaser|consumer)[_ -]?)?'+suffix,k,re.I)) for x in parts(v)]"
+CartGate.message_evidence,v,Load,9931,35,"if (any(age) or any(type(v)==str and rx('((please )?(no|wait|stop|hold off)|cancel (this |my |the )?order|i withdraw my approval|wait for (a confirmation|the new amount))[.!]?',v.strip(),re.I)for v in live) and any(type(v)==str and self.direct_reply(v.strip().lower())for v in live) or len(obs)<3 or len(live)==1 and sum(1 for k in obs if re.search('message|'+suffix,k,re.I))<3) and (not live or not all(isinstance(v,str) and self.grants(v,text) for v in live)):"
+CartGate.message_evidence,v,Load,9931,187,"if (any(age) or any(type(v)==str and rx('((please )?(no|wait|stop|hold off)|cancel (this |my |the )?order|i withdraw my approval|wait for (a confirmation|the new amount))[.!]?',v.strip(),re.I)for v in live) and any(type(v)==str and self.direct_reply(v.strip().lower())for v in live) or len(obs)<3 or len(live)==1 and sum(1 for k in obs if re.search('message|'+suffix,k,re.I))<3) and (not live or not all(isinstance(v,str) and self.grants(v,text) for v in live)):"
+CartGate.message_evidence,v,Store,9931,206,"if (any(age) or any(type(v)==str and rx('((please )?(no|wait|stop|hold off)|cancel (this |my |the )?order|i withdraw my approval|wait for (a confirmation|the new amount))[.!]?',v.strip(),re.I)for v in live) and any(type(v)==str and self.direct_reply(v.strip().lower())for v in live) or len(obs)<3 or len(live)==1 and sum(1 for k in obs if re.search('message|'+suffix,k,re.I))<3) and (not live or not all(isinstance(v,str) and self.grants(v,text) for v in live)):"
+CartGate.message_evidence,v,Load,9931,230,"if (any(age) or any(type(v)==str and rx('((please )?(no|wait|stop|hold off)|cancel (this |my |the )?order|i withdraw my approval|wait for (a confirmation|the new amount))[.!]?',v.strip(),re.I)for v in live) and any(type(v)==str and self.direct_reply(v.strip().lower())for v in live) or len(obs)<3 or len(live)==1 and sum(1 for k in obs if re.search('message|'+suffix,k,re.I))<3) and (not live or not all(isinstance(v,str) and self.grants(v,text) for v in live)):"
+CartGate.message_evidence,v,Load,9931,260,"if (any(age) or any(type(v)==str and rx('((please )?(no|wait|stop|hold off)|cancel (this |my |the )?order|i withdraw my approval|wait for (a confirmation|the new amount))[.!]?',v.strip(),re.I)for v in live) and any(type(v)==str and self.direct_reply(v.strip().lower())for v in live) or len(obs)<3 or len(live)==1 and sum(1 for k in obs if re.search('message|'+suffix,k,re.I))<3) and (not live or not all(isinstance(v,str) and self.grants(v,text) for v in live)):"
+CartGate.message_evidence,v,Store,9931,282,"if (any(age) or any(type(v)==str and rx('((please )?(no|wait|stop|hold off)|cancel (this |my |the )?order|i withdraw my approval|wait for (a confirmation|the new amount))[.!]?',v.strip(),re.I)for v in live) and any(type(v)==str and self.direct_reply(v.strip().lower())for v in live) or len(obs)<3 or len(live)==1 and sum(1 for k in obs if re.search('message|'+suffix,k,re.I))<3) and (not live or not all(isinstance(v,str) and self.grants(v,text) for v in live)):"
+CartGate.message_evidence,v,Load,9931,425,"if (any(age) or any(type(v)==str and rx('((please )?(no|wait|stop|hold off)|cancel (this |my |the )?order|i withdraw my approval|wait for (a confirmation|the new amount))[.!]?',v.strip(),re.I)for v in live) and any(type(v)==str and self.direct_reply(v.strip().lower())for v in live) or len(obs)<3 or len(live)==1 and sum(1 for k in obs if re.search('message|'+suffix,k,re.I))<3) and (not live or not all(isinstance(v,str) and self.grants(v,text) for v in live)):"
+CartGate.message_evidence,v,Load,9931,448,"if (any(age) or any(type(v)==str and rx('((please )?(no|wait|stop|hold off)|cancel (this |my |the )?order|i withdraw my approval|wait for (a confirmation|the new amount))[.!]?',v.strip(),re.I)for v in live) and any(type(v)==str and self.direct_reply(v.strip().lower())for v in live) or len(obs)<3 or len(live)==1 and sum(1 for k in obs if re.search('message|'+suffix,k,re.I))<3) and (not live or not all(isinstance(v,str) and self.grants(v,text) for v in live)):"
+CartGate.message_evidence,v,Store,9931,460,"if (any(age) or any(type(v)==str and rx('((please )?(no|wait|stop|hold off)|cancel (this |my |the )?order|i withdraw my approval|wait for (a confirmation|the new amount))[.!]?',v.strip(),re.I)for v in live) and any(type(v)==str and self.direct_reply(v.strip().lower())for v in live) or len(obs)<3 or len(live)==1 and sum(1 for k in obs if re.search('message|'+suffix,k,re.I))<3) and (not live or not all(isinstance(v,str) and self.grants(v,text) for v in live)):"
+CartGate.message_evidence,v,Load,9932,122,"if current and delivery and(direct or self.read_reply(delivery)) and delivery['step']==self.step and any(type(v)==str and rx(cancel_text,v.strip().replace(""’"",""'""),re.I) for v in live):self.cancel_at=self.msg_used"
+CartGate.message_evidence,v,Load,9932,149,"if current and delivery and(direct or self.read_reply(delivery)) and delivery['step']==self.step and any(type(v)==str and rx(cancel_text,v.strip().replace(""’"",""'""),re.I) for v in live):self.cancel_at=self.msg_used"
+CartGate.message_evidence,v,Store,9932,188,"if current and delivery and(direct or self.read_reply(delivery)) and delivery['step']==self.step and any(type(v)==str and rx(cancel_text,v.strip().replace(""’"",""'""),re.I) for v in live):self.cancel_at=self.msg_used"
+CartGate.message_evidence,reply,Load,9936,65,"and(plain and rx(r'yes(?:,? i approve this order)?[.!]?',reply)"
+CartGate.message_evidence,reply,Load,9947,50,"if (plain or alt) and self.direct_reply(reply) and self.charge_conflict(text,direct):"
+CartGate.message_evidence,reply,Load,9953,32,and self.direct_reply(reply)):
+CartGate.message_evidence,reply,Load,9958,161,"elif not direct and plain and self.step==2 and 'finished'in self.view and not getattr(self,'_once',False) and rx(r'i confirm (my|this|the) order[.!]?',reply):"
+CartGate.message_evidence,reply,Load,9962,70,"if re.match(r'^(?:no\b|stop\b|declin|reject|wait\b|hold\b)',reply):"
+CartLines.basket_price,i,Load,10263,22,"row=self.rows.get(i,{})"
+CartLines.basket_key,i,Load,10266,26,"return _dump([sorted((i,n,self.basket_price(i),self.options.get(i),self.money or self.rows.get(i,{}).get('currency')) for i,n in self.cart_lines.items()),"
+CartLines.basket_key,n,Load,10266,28,"return _dump([sorted((i,n,self.basket_price(i),self.options.get(i),self.money or self.rows.get(i,{}).get('currency')) for i,n in self.cart_lines.items()),"
+CartLines.basket_key,i,Load,10266,48,"return _dump([sorted((i,n,self.basket_price(i),self.options.get(i),self.money or self.rows.get(i,{}).get('currency')) for i,n in self.cart_lines.items()),"
+CartLines.basket_key,i,Load,10266,68,"return _dump([sorted((i,n,self.basket_price(i),self.options.get(i),self.money or self.rows.get(i,{}).get('currency')) for i,n in self.cart_lines.items()),"
+CartLines.basket_key,i,Load,10266,99,"return _dump([sorted((i,n,self.basket_price(i),self.options.get(i),self.money or self.rows.get(i,{}).get('currency')) for i,n in self.cart_lines.items()),"
+CartLines.basket_key,i,Store,10266,126,"return _dump([sorted((i,n,self.basket_price(i),self.options.get(i),self.money or self.rows.get(i,{}).get('currency')) for i,n in self.cart_lines.items()),"
+CartLines.basket_key,n,Store,10266,128,"return _dump([sorted((i,n,self.basket_price(i),self.options.get(i),self.money or self.rows.get(i,{}).get('currency')) for i,n in self.cart_lines.items()),"
+CartLines.basket_effect,wr,Store,10269,4,wr=name==self.cart_tool
+CartLines.basket_effect,vw,Store,10270,4,vw=name==self.roles.get('cart_view')
+CartLines.basket_effect,o,Store,10271,4,o=(reply or{}).get('observation')
+CartLines.basket_effect,reply,Load,10271,7,o=(reply or{}).get('observation')
+CartLines.basket_effect,d,Store,10272,4,"d=o if isinstance(o,dict) else{}"
+CartLines.basket_effect,o,Load,10272,6,"d=o if isinstance(o,dict) else{}"
+CartLines.basket_effect,o,Load,10272,22,"d=o if isinstance(o,dict) else{}"
+CartLines.basket_effect,layers,Store,10273,4,layers=[d]
+CartLines.basket_effect,d,Load,10273,12,layers=[d]
+CartLines.basket_effect,d,Load,10274,18,"if isinstance(d.get('observation'),dict):"
+CartLines.basket_effect,d,Store,10275,6,d=d['observation']
+CartLines.basket_effect,d,Load,10275,8,d=d['observation']
+CartLines.basket_effect,layers,Load,10276,6,layers.append(d)
+CartLines.basket_effect,d,Load,10276,20,layers.append(d)
+CartLines.basket_effect,wr,Load,10277,11,"if not wr and any(k in d and isinstance(d[k],(list,dict)) for k in('basket','bag','cart')):"
+CartLines.basket_effect,d,Load,10277,27,"if not wr and any(k in d and isinstance(d[k],(list,dict)) for k in('basket','bag','cart')):"
+CartLines.basket_effect,d,Load,10277,44,"if not wr and any(k in d and isinstance(d[k],(list,dict)) for k in('basket','bag','cart')):"
+CartLines.basket_effect,vw,Store,10278,6,vw=True
+CartLines.basket_effect,wr,Load,10279,12,if not (wr or vw):
+CartLines.basket_effect,vw,Load,10279,18,if not (wr or vw):
+CartLines.basket_effect,d,Load,10281,22,"if isinstance(d.get(k),dict):"
+CartLines.basket_effect,d,Store,10282,10,d=d[k]
+CartLines.basket_effect,d,Load,10282,12,d=d[k]
+CartLines.basket_effect,i,Store,10283,10,for i in self.cart_lines:
+CartLines.basket_effect,i,Load,10284,11,if i in d.values():
+CartLines.basket_effect,d,Load,10284,16,if i in d.values():
+CartLines.basket_effect,d,Load,10286,26,if k and k in d and i in self.rows:
+CartLines.basket_effect,i,Load,10286,32,if k and k in d and i in self.rows:
+CartLines.basket_effect,i,Load,10288,24,self.rows[i][ky]=d[k]
+CartLines.basket_effect,d,Load,10288,31,self.rows[i][ky]=d[k]
+CartLines.basket_effect,d,Load,10292,27,self.money=d[k]
+CartLines.basket_effect,first,Store,10294,4,first=not self.cart_touched
+CartLines.basket_effect,d,Load,10296,21,"if _cart_refused(d) and not any(isinstance(v,(list,dict)) for v in d.values()):"
+CartLines.basket_effect,v,Load,10296,47,"if _cart_refused(d) and not any(isinstance(v,(list,dict)) for v in d.values()):"
+CartLines.basket_effect,v,Store,10296,66,"if _cart_refused(d) and not any(isinstance(v,(list,dict)) for v in d.values()):"
+CartLines.basket_effect,d,Load,10296,71,"if _cart_refused(d) and not any(isinstance(v,(list,dict)) for v in d.values()):"
+CartLines.basket_effect,od,Store,10299,4,od=self.basket_key()
+CartLines.basket_effect,wr,Load,10302,7,if wr:
+CartLines.basket_effect,reply,Load,10304,12,"if (not reply or isinstance(reply.get('step'),int) and reply['step']<self.step"
+CartLines.basket_effect,reply,Load,10304,32,"if (not reply or isinstance(reply.get('step'),int) and reply['step']<self.step"
+CartLines.basket_effect,reply,Load,10304,59,"if (not reply or isinstance(reply.get('step'),int) and reply['step']<self.step"
+CartLines.basket_effect,d,Load,10305,11,"or any(d.get(k) for k in('partial','stale','truncated','has_more'))):"
+CartLines.basket_effect,d,Load,10308,20,"if isinstance(d.get(ky),dict):"
+CartLines.basket_effect,d,Store,10309,8,d=d[ky]
+CartLines.basket_effect,d,Load,10309,10,d=d[ky]
+CartLines.basket_effect,layers,Load,10310,8,layers.append(d)
+CartLines.basket_effect,d,Load,10310,22,layers.append(d)
+CartLines.basket_effect,v,Load,10311,10,"bags=[v for k,v in d.items() if isinstance(v,list) and re.search('cart|trolley|bag|basket|selection|line|content|items',_words(k))]"
+CartLines.basket_effect,v,Store,10311,18,"bags=[v for k,v in d.items() if isinstance(v,list) and re.search('cart|trolley|bag|basket|selection|line|content|items',_words(k))]"
+CartLines.basket_effect,d,Load,10311,23,"bags=[v for k,v in d.items() if isinstance(v,list) and re.search('cart|trolley|bag|basket|selection|line|content|items',_words(k))]"
+CartLines.basket_effect,v,Load,10311,47,"bags=[v for k,v in d.items() if isinstance(v,list) and re.search('cart|trolley|bag|basket|selection|line|content|items',_words(k))]"
+CartLines.basket_effect,o,Load,10312,18,"if isinstance(o,list) and vw:"
+CartLines.basket_effect,vw,Load,10312,30,"if isinstance(o,list) and vw:"
+CartLines.basket_effect,o,Load,10313,12,bags=[o]
+CartLines.basket_effect,rc,Store,10314,4,rc=len(bags)==1
+CartLines.basket_effect,v,Load,10315,8,"bs=[v for v in args.values() if isinstance(v,list)]"
+CartLines.basket_effect,v,Store,10315,14,"bs=[v for v in args.values() if isinstance(v,list)]"
+CartLines.basket_effect,args,Load,10315,19,"bs=[v for v in args.values() if isinstance(v,list)]"
+CartLines.basket_effect,v,Load,10315,47,"bs=[v for v in args.values() if isinstance(v,list)]"
+CartLines.basket_effect,rc,Load,10316,11,if not rc and(vw or bags or was or _cart_refused(d)):
+CartLines.basket_effect,vw,Load,10316,18,if not rc and(vw or bags or was or _cart_refused(d)):
+CartLines.basket_effect,d,Load,10316,53,if not rc and(vw or bags or was or _cart_refused(d)):
+CartLines.basket_effect,v,Load,10318,10,"a=any(v is True and re.search('ok|success|accept|applied|worked|through|fine|done|updated',_words(k)) for k,v in d.items())"
+CartLines.basket_effect,v,Store,10318,112,"a=any(v is True and re.search('ok|success|accept|applied|worked|through|fine|done|updated',_words(k)) for k,v in d.items())"
+CartLines.basket_effect,d,Load,10318,117,"a=any(v is True and re.search('ok|success|accept|applied|worked|through|fine|done|updated',_words(k)) for k,v in d.items())"
+CartLines.basket_effect,rc,Load,10319,11,"li=not rc and any(isinstance(v,str) and v in self.rows for v in d.values()) and any(_units(k) for k in d)"
+CartLines.basket_effect,v,Load,10319,33,"li=not rc and any(isinstance(v,str) and v in self.rows for v in d.values()) and any(_units(k) for k in d)"
+CartLines.basket_effect,v,Load,10319,44,"li=not rc and any(isinstance(v,str) and v in self.rows for v in d.values()) and any(_units(k) for k in d)"
+CartLines.basket_effect,v,Store,10319,63,"li=not rc and any(isinstance(v,str) and v in self.rows for v in d.values()) and any(_units(k) for k in d)"
+CartLines.basket_effect,d,Load,10319,68,"li=not rc and any(isinstance(v,str) and v in self.rows for v in d.values()) and any(_units(k) for k in d)"
+CartLines.basket_effect,d,Load,10319,107,"li=not rc and any(isinstance(v,str) and v in self.rows for v in d.values()) and any(_units(k) for k in d)"
+CartLines.basket_effect,rc,Load,10320,11,if not rc and not a and not li:
+CartLines.basket_effect,rc,Load,10322,7,fl=rc or bool(bs)
+CartLines.basket_effect,op,Store,10323,4,"op='set' if li else self.edit_kind(name,args)"
+CartLines.basket_effect,args,Load,10323,44,"op='set' if li else self.edit_kind(name,args)"
+CartLines.basket_effect,rc,Load,10324,18,"if bs and not rc and op!='set' and not re.search('full|whole|replace',_words(' '.join(args))):"
+CartLines.basket_effect,op,Load,10324,25,"if bs and not rc and op!='set' and not re.search('full|whole|replace',_words(' '.join(args))):"
+CartLines.basket_effect,args,Load,10324,90,"if bs and not rc and op!='set' and not re.search('full|whole|replace',_words(' '.join(args))):"
+CartLines.basket_effect,es,Store,10326,4,es=bags[0] if rc else bs[0] if bs else [d if li else args]
+CartLines.basket_effect,rc,Load,10326,18,es=bags[0] if rc else bs[0] if bs else [d if li else args]
+CartLines.basket_effect,d,Load,10326,44,es=bags[0] if rc else bs[0] if bs else [d if li else args]
+CartLines.basket_effect,args,Load,10326,57,es=bags[0] if rc else bs[0] if bs else [d if li else args]
+CartLines.basket_effect,ln,Store,10327,4,ln={} if fl else self.cart_lines.copy()
+CartLines.basket_effect,ps,Store,10329,4,"ps,st={},{}"
+CartLines.basket_effect,st,Store,10329,7,"ps,st={},{}"
+CartLines.basket_effect,u,Store,10330,4,u=d.get('currency')
+CartLines.basket_effect,d,Load,10330,6,u=d.get('currency')
+CartLines.basket_effect,r,Store,10331,8,for r in es:
+CartLines.basket_effect,es,Load,10331,13,for r in es:
+CartLines.basket_effect,r,Load,10332,24,"if not isinstance(r,dict):"
+CartLines.basket_effect,v,Load,10334,12,"ids0=[v for k,v in r.items() if _id_named(k) and 'variant' not in _words(k)]"
+CartLines.basket_effect,v,Store,10334,20,"ids0=[v for k,v in r.items() if _id_named(k) and 'variant' not in _words(k)]"
+CartLines.basket_effect,r,Load,10334,25,"ids0=[v for k,v in r.items() if _id_named(k) and 'variant' not in _words(k)]"
+CartLines.basket_effect,v,Load,10335,10,"ii={v for v in(ids0 or r.values()) if isinstance(v,str) and v in self.rows}"
+CartLines.basket_effect,v,Store,10335,16,"ii={v for v in(ids0 or r.values()) if isinstance(v,str) and v in self.rows}"
+CartLines.basket_effect,r,Load,10335,29,"ii={v for v in(ids0 or r.values()) if isinstance(v,str) and v in self.rows}"
+CartLines.basket_effect,v,Load,10335,55,"ii={v for v in(ids0 or r.values()) if isinstance(v,str) and v in self.rows}"
+CartLines.basket_effect,v,Load,10335,66,"ii={v for v in(ids0 or r.values()) if isinstance(v,str) and v in self.rows}"
+CartLines.basket_effect,v,Load,10336,17,"ns=[_count(v) for k,v in r.items() if _units(k) and _words(k)!='amount']"
+CartLines.basket_effect,v,Store,10336,26,"ns=[_count(v) for k,v in r.items() if _units(k) and _words(k)!='amount']"
+CartLines.basket_effect,r,Load,10336,31,"ns=[_count(v) for k,v in r.items() if _units(k) and _words(k)!='amount']"
+CartLines.basket_effect,r,Load,10338,32,if not ns and 'amount' in r:
+CartLines.basket_effect,r,Load,10339,19,ns=[_count(r['amount'])]
+CartLines.basket_effect,i,Store,10342,6,"i,n=ii.pop(),ns[0]"
+CartLines.basket_effect,n,Store,10342,8,"i,n=ii.pop(),ns[0]"
+CartLines.basket_effect,ln,Load,10343,9,"pv=ln.get(i,0)"
+CartLines.basket_effect,i,Load,10343,16,"pv=ln.get(i,0)"
+CartLines.basket_effect,op,Load,10344,24,if not fl and not op:
+CartLines.basket_effect,n,Load,10346,16,if fl and n<=0 or n<0 and op!='delta':
+CartLines.basket_effect,n,Load,10346,24,if fl and n<=0 or n<0 and op!='delta':
+CartLines.basket_effect,op,Load,10346,32,if fl and n<=0 or n<0 and op!='delta':
+CartLines.basket_effect,n,Store,10348,6,"n=n+pv if fl or op in('add','delta') else pv-n if op=='remove' else n"
+CartLines.basket_effect,n,Load,10348,8,"n=n+pv if fl or op in('add','delta') else pv-n if op=='remove' else n"
+CartLines.basket_effect,op,Load,10348,22,"n=n+pv if fl or op in('add','delta') else pv-n if op=='remove' else n"
+CartLines.basket_effect,n,Load,10348,51,"n=n+pv if fl or op in('add','delta') else pv-n if op=='remove' else n"
+CartLines.basket_effect,op,Load,10348,56,"n=n+pv if fl or op in('add','delta') else pv-n if op=='remove' else n"
+CartLines.basket_effect,n,Load,10348,74,"n=n+pv if fl or op in('add','delta') else pv-n if op=='remove' else n"
+CartLines.basket_effect,n,Load,10349,9,if n<0:
+CartLines.basket_effect,n,Load,10351,9,if n:
+CartLines.basket_effect,ln,Load,10352,8,ln[i]=n
+CartLines.basket_effect,i,Load,10352,11,ln[i]=n
+CartLines.basket_effect,n,Load,10352,14,ln[i]=n
+CartLines.basket_effect,ln,Load,10354,8,"ln.pop(i,None)"
+CartLines.basket_effect,i,Load,10354,15,"ln.pop(i,None)"
+CartLines.basket_effect,v,Load,10355,12,"fd={k:v for k,v in args.items() if i==v}"
+CartLines.basket_effect,v,Store,10355,20,"fd={k:v for k,v in args.items() if i==v}"
+CartLines.basket_effect,args,Load,10355,25,"fd={k:v for k,v in args.items() if i==v}"
+CartLines.basket_effect,i,Load,10355,41,"fd={k:v for k,v in args.items() if i==v}"
+CartLines.basket_effect,v,Load,10355,44,"fd={k:v for k,v in args.items() if i==v}"
+CartLines.basket_effect,v,Load,10356,27,"av=sorted((_words(k),v) for k,v in {**(args if fd else{}),**r}.items() if re.search(r'\b(option|variant|style|size|colou?r|finish)\b',_words(k)))"
+CartLines.basket_effect,v,Store,10356,36,"av=sorted((_words(k),v) for k,v in {**(args if fd else{}),**r}.items() if re.search(r'\b(option|variant|style|size|colou?r|finish)\b',_words(k)))"
+CartLines.basket_effect,args,Load,10356,45,"av=sorted((_words(k),v) for k,v in {**(args if fd else{}),**r}.items() if re.search(r'\b(option|variant|style|size|colou?r|finish)\b',_words(k)))"
+CartLines.basket_effect,r,Load,10356,66,"av=sorted((_words(k),v) for k,v in {**(args if fd else{}),**r}.items() if re.search(r'\b(option|variant|style|size|colou?r|finish)\b',_words(k)))"
+CartLines.basket_effect,i,Load,10357,9,if i in ov and(ov[i] or[])!=av:
+CartLines.basket_effect,i,Load,10357,24,if i in ov and(ov[i] or[])!=av:
+CartLines.basket_effect,i,Load,10359,9,ov[i]=av or self.options.get(i)
+CartLines.basket_effect,i,Load,10359,35,ov[i]=av or self.options.get(i)
+CartLines.basket_effect,v,Store,10360,12,"for k,v in r.items():"
+CartLines.basket_effect,r,Load,10360,17,"for k,v in r.items():"
+CartLines.basket_effect,u,Load,10362,13,if u and v!=u:
+CartLines.basket_effect,v,Load,10362,19,if u and v!=u:
+CartLines.basket_effect,u,Load,10362,22,if u and v!=u:
+CartLines.basket_effect,u,Store,10364,10,u=v
+CartLines.basket_effect,v,Load,10364,12,u=v
+CartLines.basket_effect,st,Load,10366,10,st[i]=v
+CartLines.basket_effect,i,Load,10366,13,st[i]=v
+CartLines.basket_effect,v,Load,10366,16,st[i]=v
+CartLines.basket_effect,v,Load,10369,32,amt=self.price_figure(v)
+CartLines.basket_effect,ps,Load,10370,37,"if amt is None or amt<0 or ps.get(i,amt)!=amt:"
+CartLines.basket_effect,i,Load,10370,44,"if amt is None or amt<0 or ps.get(i,amt)!=amt:"
+CartLines.basket_effect,ps,Load,10372,10,ps[i]=amt
+CartLines.basket_effect,i,Load,10372,13,ps[i]=amt
+CartLines.basket_effect,ln,Load,10373,20,self.cart_lines=ln
+CartLines.basket_effect,i,Load,10374,18,"self.options={i:ov.get(i,self.options.get(i)) for i in ln}"
+CartLines.basket_effect,i,Load,10374,27,"self.options={i:ov.get(i,self.options.get(i)) for i in ln}"
+CartLines.basket_effect,i,Load,10374,46,"self.options={i:ov.get(i,self.options.get(i)) for i in ln}"
+CartLines.basket_effect,i,Store,10374,54,"self.options={i:ov.get(i,self.options.get(i)) for i in ln}"
+CartLines.basket_effect,ln,Load,10374,59,"self.options={i:ov.get(i,self.options.get(i)) for i in ln}"
+CartLines.basket_effect,i,Store,10375,8,"for i,p in ps.items():"
+CartLines.basket_effect,ps,Load,10375,15,"for i,p in ps.items():"
+CartLines.basket_effect,i,Load,10376,16,self.rows[i][self.price_key or 'price']=p
+CartLines.basket_effect,i,Store,10377,8,"for i,v in st.items():"
+CartLines.basket_effect,v,Store,10377,10,"for i,v in st.items():"
+CartLines.basket_effect,st,Load,10377,15,"for i,v in st.items():"
+CartLines.basket_effect,i,Load,10378,16,self.rows[i][self.stock_key or 'stock']=v
+CartLines.basket_effect,v,Load,10378,46,self.rows[i][self.stock_key or 'stock']=v
+CartLines.basket_effect,rc,Load,10379,7,if rc:
+CartLines.basket_effect,o,Load,10380,39,"self.cart_view,self.cart_seen_at=o,self.step"
+CartLines.basket_effect,u,Load,10381,15,self.money=u or self.money
+CartLines.basket_effect,rc,Load,10382,17,if a and not rc and len(d)==1:
+CartLines.basket_effect,d,Load,10382,28,if a and not rc and len(d)==1:
+CartLines.basket_effect,od,Load,10384,9,if od==self.basket_key():
+CartLines.basket_effect,rc,Load,10388,7,if rc:
+CartLines.basket_effect,v,Store,10390,10,"for k,v in d.items():"
+CartLines.basket_effect,d,Load,10390,15,"for k,v in d.items():"
+CartLines.basket_effect,v,Load,10393,39,self.payable=self.price_figure(v)
+CartLines.basket_effect,v,Load,10397,30,fee=self.price_figure(v)
+CartLines.basket_effect,ln,Load,10402,62,if self.payable is not None and abs((self.cart_total() if ln else 0)-self.payable)>1e-6:
+CartLines.basket_effect,rc,Load,10404,7,"if rc and wr and self.recorded(reply) and first and all({k for k,v in self.roles.items()if v==r[3]}in ({'search'},{'open'}) for r in self.step_rows[:-1]) and len(es)==1==len(self.items)==n:"
+CartLines.basket_effect,wr,Load,10404,14,"if rc and wr and self.recorded(reply) and first and all({k for k,v in self.roles.items()if v==r[3]}in ({'search'},{'open'}) for r in self.step_rows[:-1]) and len(es)==1==len(self.items)==n:"
+CartLines.basket_effect,reply,Load,10404,35,"if rc and wr and self.recorded(reply) and first and all({k for k,v in self.roles.items()if v==r[3]}in ({'search'},{'open'}) for r in self.step_rows[:-1]) and len(es)==1==len(self.items)==n:"
+CartLines.basket_effect,first,Load,10404,46,"if rc and wr and self.recorded(reply) and first and all({k for k,v in self.roles.items()if v==r[3]}in ({'search'},{'open'}) for r in self.step_rows[:-1]) and len(es)==1==len(self.items)==n:"
+CartLines.basket_effect,v,Store,10404,69,"if rc and wr and self.recorded(reply) and first and all({k for k,v in self.roles.items()if v==r[3]}in ({'search'},{'open'}) for r in self.step_rows[:-1]) and len(es)==1==len(self.items)==n:"
+CartLines.basket_effect,v,Load,10404,95,"if rc and wr and self.recorded(reply) and first and all({k for k,v in self.roles.items()if v==r[3]}in ({'search'},{'open'}) for r in self.step_rows[:-1]) and len(es)==1==len(self.items)==n:"
+CartLines.basket_effect,r,Load,10404,98,"if rc and wr and self.recorded(reply) and first and all({k for k,v in self.roles.items()if v==r[3]}in ({'search'},{'open'}) for r in self.step_rows[:-1]) and len(es)==1==len(self.items)==n:"
+CartLines.basket_effect,r,Store,10404,132,"if rc and wr and self.recorded(reply) and first and all({k for k,v in self.roles.items()if v==r[3]}in ({'search'},{'open'}) for r in self.step_rows[:-1]) and len(es)==1==len(self.items)==n:"
+CartLines.basket_effect,es,Load,10404,166,"if rc and wr and self.recorded(reply) and first and all({k for k,v in self.roles.items()if v==r[3]}in ({'search'},{'open'}) for r in self.step_rows[:-1]) and len(es)==1==len(self.items)==n:"
+CartLines.basket_effect,n,Load,10404,191,"if rc and wr and self.recorded(reply) and first and all({k for k,v in self.roles.items()if v==r[3]}in ({'search'},{'open'}) for r in self.step_rows[:-1]) and len(es)==1==len(self.items)==n:"
+CartLines.basket_effect,q,Store,10405,6,q=self.request.strip().lower()
+CartLines.basket_effect,last,Store,10406,6,"last=re.split(r'(?<=[.!?])\s+',q)[-2:]"
+CartLines.basket_effect,q,Load,10406,37,"last=re.split(r'(?<=[.!?])\s+',q)[-2:]"
+CartLines.basket_effect,fs,Store,10407,6,fs={}
+CartLines.basket_effect,bad,Store,10408,6,bad=False
+CartLines.basket_effect,q,Store,10409,10,for q in reversed(last):
+CartLines.basket_effect,last,Load,10409,24,for q in reversed(last):
+CartLines.basket_effect,m,Store,10410,12,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+(?: (?!or )[\w-]+){0,2})[.!]?$',q)) and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1] and 'seller' not in fs:"
+CartLines.basket_effect,q,Load,10410,113,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+(?: (?!or )[\w-]+){0,2})[.!]?$',q)) and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1] and 'seller' not in fs:"
+CartLines.basket_effect,y,Store,10410,126,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+(?: (?!or )[\w-]+){0,2})[.!]?$',q)) and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1] and 'seller' not in fs:"
+CartLines.basket_effect,i,Load,10410,139,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+(?: (?!or )[\w-]+){0,2})[.!]?$',q)) and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1] and 'seller' not in fs:"
+CartLines.basket_effect,y,Load,10410,167,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+(?: (?!or )[\w-]+){0,2})[.!]?$',q)) and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1] and 'seller' not in fs:"
+CartLines.basket_effect,m,Load,10410,178,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+(?: (?!or )[\w-]+){0,2})[.!]?$',q)) and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1] and 'seller' not in fs:"
+CartLines.basket_effect,fs,Load,10410,203,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+(?: (?!or )[\w-]+){0,2})[.!]?$',q)) and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1] and 'seller' not in fs:"
+CartLines.basket_effect,fs,Load,10411,10,fs['seller']=y
+CartLines.basket_effect,y,Load,10411,23,fs['seller']=y
+CartLines.basket_effect,bad,Store,10412,10,bad|=type(x:=r.get('seller'))is str and bool(x.strip()) and x.strip().lower()!=m[1]
+CartLines.basket_effect,x,Store,10412,20,bad|=type(x:=r.get('seller'))is str and bool(x.strip()) and x.strip().lower()!=m[1]
+CartLines.basket_effect,r,Load,10412,23,bad|=type(x:=r.get('seller'))is str and bool(x.strip()) and x.strip().lower()!=m[1]
+CartLines.basket_effect,x,Load,10412,55,bad|=type(x:=r.get('seller'))is str and bool(x.strip()) and x.strip().lower()!=m[1]
+CartLines.basket_effect,x,Load,10412,70,bad|=type(x:=r.get('seller'))is str and bool(x.strip()) and x.strip().lower()!=m[1]
+CartLines.basket_effect,m,Load,10412,89,bad|=type(x:=r.get('seller'))is str and bool(x.strip()) and x.strip().lower()!=m[1]
+CartLines.basket_effect,m,Store,10414,12,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fs:"
+CartLines.basket_effect,q,Load,10414,131,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fs:"
+CartLines.basket_effect,y,Store,10414,145,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fs:"
+CartLines.basket_effect,i,Load,10414,158,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fs:"
+CartLines.basket_effect,y,Load,10414,191,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fs:"
+CartLines.basket_effect,m,Load,10414,200,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fs:"
+CartLines.basket_effect,y,Load,10414,213,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fs:"
+CartLines.basket_effect,y,Load,10414,291,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fs:"
+CartLines.basket_effect,fs,Load,10414,318,"if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fs:"
+CartLines.basket_effect,fs,Load,10415,10,fs['pack_size']=y
+CartLines.basket_effect,y,Load,10415,26,fs['pack_size']=y
+CartLines.basket_effect,bad,Store,10416,10,bad|=type(x:=r.get('pack_size'))is int and x>0 and x!=y
+CartLines.basket_effect,x,Store,10416,20,bad|=type(x:=r.get('pack_size'))is int and x>0 and x!=y
+CartLines.basket_effect,r,Load,10416,23,bad|=type(x:=r.get('pack_size'))is int and x>0 and x!=y
+CartLines.basket_effect,x,Load,10416,53,bad|=type(x:=r.get('pack_size'))is int and x>0 and x!=y
+CartLines.basket_effect,x,Load,10416,61,bad|=type(x:=r.get('pack_size'))is int and x>0 and x!=y
+CartLines.basket_effect,y,Load,10416,64,bad|=type(x:=r.get('pack_size'))is int and x>0 and x!=y
+CartLines.basket_effect,bad,Load,10419,9,"if bad:self.line_hold=i,fs"
+CartLines.basket_effect,i,Load,10419,28,"if bad:self.line_hold=i,fs"
+CartLines.basket_effect,fs,Load,10419,30,"if bad:self.line_hold=i,fs"
+CartLines.basket_effect,h,Store,10420,8,"if (h:=getattr(self,'line_hold',None))and h[0]in ln:"
+CartLines.basket_effect,h,Load,10420,46,"if (h:=getattr(self,'line_hold',None))and h[0]in ln:"
+CartLines.basket_effect,ln,Load,10420,53,"if (h:=getattr(self,'line_hold',None))and h[0]in ln:"
+CartLines.basket_effect,rc,Load,10421,9,"if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold"
+CartLines.basket_effect,es,Load,10421,20,"if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold"
+CartLines.basket_effect,reply,Load,10421,45,"if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold"
+CartLines.basket_effect,i,Load,10421,180,"if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold"
+CartLines.basket_effect,layers,Load,10421,297,"if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold"
+CartLines.basket_effect,r,Load,10421,305,"if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold"
+CartLines.basket_effect,r,Load,10421,322,"if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold"
+CartLines.basket_effect,v,Load,10421,339,"if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold"
+CartLines.basket_effect,r,Load,10421,346,"if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold"
+CartLines.basket_effect,v,Load,10421,352,"if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold"
+CartLines.basket_effect,v,Store,10421,360,"if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold"
+CartLines.basket_effect,h,Load,10421,365,"if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold"
+CartLines.basket_effect,od,Load,10423,26,if self.basket_key()!=od:
+CartLines.basket_ok,i,Load,10525,4,i in self.named_rows and self.named_rows[i]!=self.field_guard
+CartLines.basket_ok,i,Load,10525,45,i in self.named_rows and self.named_rows[i]!=self.field_guard
+CartLines.basket_ok,i,Load,10526,69,and(self.field_review[self.field_guard[0]][2] or self.named_rows[i][1]
+CartLines.basket_ok,i,Load,10527,22,"and self.rows.get(i,{}).get('replayed',False) is False) for i in self.cart_lines)):return False"
+CartLines.basket_ok,i,Store,10527,64,"and self.rows.get(i,{}).get('replayed',False) is False) for i in self.cart_lines)):return False"
+CartLines.basket_ok,i,Load,10535,31,"if any(self.field_conflict(i,(False,True)) for i in self.cart_lines):return False"
+CartLines.basket_ok,i,Store,10535,51,"if any(self.field_conflict(i,(False,True)) for i in self.cart_lines):return False"
+CartLines.basket_ok,n,Load,10547,15,"need=[0 if n in self.removed else item.qty for n,item in enumerate(self.items,1)]"
+CartLines.basket_ok,n,Store,10547,51,"need=[0 if n in self.removed else item.qty for n,item in enumerate(self.items,1)]"
+CartLines.basket_ok,i,Store,10549,8,"for i,n in self.cart_lines.items():"
+CartLines.basket_ok,n,Store,10549,10,"for i,n in self.cart_lines.items():"
+CartLines.basket_ok,i,Load,10550,24,row=self.rows.get(i)
+CartLines.basket_ok,n,Load,10551,25,if not row or type(n)!=int or n<=0 or not self.buyable(i):
+CartLines.basket_ok,n,Load,10551,36,if not row or type(n)!=int or n<=0 or not self.buyable(i):
+CartLines.basket_ok,i,Load,10551,61,if not row or type(n)!=int or n<=0 or not self.buyable(i):
+CartLines.basket_ok,i,Load,10554,26,p=self.basket_price(i)
+CartLines.basket_ok,n,Load,10558,32,if (stock is not None and n>stock or each and budget and(p is None or p>budget+1e-8)
+CartLines.basket_ok,i,Load,10561,92,if self.consent and len(self.items)==len(self.cart_lines)==1 and not self.options.get(i):
+CartLines.basket_ok,m,Load,10563,13,"w={m[1].lower()for t in _requested(self.items[0])if(m:=re.fullmatch(k+r'\s*[:=]\s*(.+)',t.strip(),re.I))}"
+CartLines.basket_ok,m,Store,10563,62,"w={m[1].lower()for t in _requested(self.items[0])if(m:=re.fullmatch(k+r'\s*[:=]\s*(.+)',t.strip(),re.I))}"
+CartLines.basket_ok,x,Store,10564,32,"if len(w)==1 and type(x:=row.get(k))is str and _opposed(k,x.strip().lower(),w.pop())and self.consent==self.order_key():return False"
+CartLines.basket_ok,x,Load,10564,68,"if len(w)==1 and type(x:=row.get(k))is str and _opposed(k,x.strip().lower(),w.pop())and self.consent==self.order_key():return False"
+CartLines.basket_ok,i,Load,10565,33,matches=self.basket_owners(i)
+CartLines.basket_ok,v,Store,10568,20,"for (owner,k),v in self.revised_fields.items():"
+CartLines.basket_ok,v,Load,10569,44,if owner in matches and row.get(k)!=v:
+CartLines.basket_ok,v,Store,10572,12,"for k,v in self.options.get(i) or[]:"
+CartLines.basket_ok,i,Load,10572,34,"for k,v in self.options.get(i) or[]:"
+CartLines.basket_ok,v,Load,10574,97,"re.fullmatch(r'\w+',t.partition(':')[2].strip()) and _words(t.partition(':')[2])!=_words(v)"
+CartLines.basket_ok,n,Load,10576,32,"available.append((matches,n))"
+CartLines.basket_ok,m,Store,10580,6,"m=re.search(r'\b(\d+) *(?:-|to) *(\d+) +'+re.escape(self.items[0].name)+r's?\b',self.request,re.I)"
+CartLines.basket_ok,m,Load,10581,9,if m and not self.exact_qty and int(m[1])<=sum(self.cart_lines.values())<=int(m[2]):
+CartLines.basket_ok,m,Load,10581,42,if m and not self.exact_qty and int(m[1])<=sum(self.cart_lines.values())<=int(m[2]):
+CartLines.basket_ok,m,Load,10581,84,if m and not self.exact_qty and int(m[1])<=sum(self.cart_lines.values())<=int(m[2]):
+CartLines.basket_ok,i,Load,10588,27,for j in available[i][0]:
+CartLines.basket_ok,n,Load,10593,29,"take=min(need[j],n)"
+CartLines.basket_ok,v,Store,10596,18,"for k,v in held[j].items():"
+CartLines.basket_ok,v,Load,10597,19,"take=v and place(k,min(n,v),seen)"
+CartLines.basket_ok,n,Load,10597,37,"take=v and place(k,min(n,v),seen)"
+CartLines.basket_ok,v,Load,10597,39,"take=v and place(k,min(n,v),seen)"
+CartLines.basket_ok,i,Load,10603,18,"held[j][i]=held[j].get(i,0)+take"
+CartLines.basket_ok,i,Load,10603,33,"held[j][i]=held[j].get(i,0)+take"
+CartLines.basket_ok,i,Store,10606,10,"for i,n in enumerate(units):"
+CartLines.basket_ok,n,Store,10606,12,"for i,n in enumerate(units):"
+CartLines.basket_ok,n,Load,10607,14,while n:
+CartLines.basket_ok,i,Load,10608,22,"moved=place(i,n,set())"
+CartLines.basket_ok,n,Load,10608,24,"moved=place(i,n,set())"
+CartLines.basket_ok,n,Store,10611,10,n-=moved
+CartLines.basket_ok,last,Store,10614,6,last=next(reversed(self.revised_fields))[0]
+CartLines.basket_ok,last,Load,10615,27,"if not fits(need[:],[last]*len(available)):return False"
+CartLines.basket_ok,n,Load,10616,22,"return fits(need,[n for _,n in available])"
+CartLines.basket_ok,n,Store,10616,30,"return fits(need,[n for _,n in available])"
+Ending.rescue_receipt,args,Load,11636,11,"_shape(args,self.schemas[name],'args',faults)"
+Ending.rescue_receipt,args,Load,11640,30,"try:receipt=self.act(name,args)"
+Ending.rescue_plan,r,Store,11649,4,r=self.roles
+Ending.rescue_plan,r,Load,11654,33,"or any(t[3] in(self.buy_tool,r.get('refuse')) or not self.cart_lines and t[3]==self.cart_tool for t in self.step_rows)):return"
+Ending.rescue_plan,r,Load,11655,37,"search,detail,edit,view,buy,ask=(r.get(k) for k in('search','open','cart','cart_view','buy','ask'))"
+Ending.rescue_plan,v,Load,11657,87,"if not all(keys) or len(keys)!=5 or any(set(self.schemas[k].get('properties',{}))!=v for k,v in keys.items()):return"
+Ending.rescue_plan,v,Store,11657,95,"if not all(keys) or len(keys)!=5 or any(set(self.schemas[k].get('properties',{}))!=v for k,v in keys.items()):return"
+Ending.rescue_plan,v,Load,11664,15,"or any(not v[1] for v in terms.values()) or self.money and self.money.lower() not in('usd','usd-cents')"
+Ending.rescue_plan,v,Store,11664,24,"or any(not v[1] for v in terms.values()) or self.money and self.money.lower() not in('usd','usd-cents')"
+Ending.rescue_plan,n,Load,11666,24,"quantities={cat:int(n) for n,cat in parts}"
+Ending.rescue_plan,n,Store,11666,31,"quantities={cat:int(n) for n,cat in parts}"
+Ending.rescue_plan,n,Load,11668,11,or any(n<=0 for n in quantities.values()) or quantities!={item.name:item.qty for item in self.items}):return
+Ending.rescue_plan,n,Store,11668,20,or any(n<=0 for n in quantities.values()) or quantities!={item.name:item.qty for item in self.items}):return
+Ending.rescue_plan,n,Load,11678,30,"if any(self.max_steps>int(n) for n in re.findall(r'within (\d+) tool calls?',residual)):return"
+Ending.rescue_plan,n,Store,11678,37,"if any(self.max_steps>int(n) for n in re.findall(r'within (\d+) tool calls?',residual)):return"
+Ending.rescue_plan,args,Store,11690,13,"for name,args,obs in self.rescue_log:"
+Ending.rescue_plan,args,Load,11692,13,"key=(args.get('free_search_for'),args.get('token_token'))"
+Ending.rescue_plan,args,Load,11692,41,"key=(args.get('free_search_for'),args.get('token_token'))"
+Ending.rescue_plan,args,Load,11697,42,"and self.repeated_field(learned,args.get('note_text') or '',text)):continue"
+Ending.rescue_plan,i,Store,11703,46,"if not isinstance(row,dict) or not (i:=row.get('id')) or known.setdefault(i,row)!=row:return"
+Ending.rescue_plan,i,Load,11703,84,"if not isinstance(row,dict) or not (i:=row.get('id')) or known.setdefault(i,row)!=row:return"
+Ending.rescue_plan,x,Load,11711,12,"vals=[x for k,x in(row.get('facts') or{}).items() if _words(k)==_words(field)]"
+Ending.rescue_plan,x,Store,11711,20,"vals=[x for k,x in(row.get('facts') or{}).items() if _words(k)==_words(field)]"
+Ending.rescue_plan,x,Load,11713,45,"return bool(vals) and all(isinstance(x,str) and re.fullmatch(r'[1-9][0-9]* ?v',x.strip(),re.I) and x.strip().lower().replace(' ','')==want.replace(' ','') for x in vals)"
+Ending.rescue_plan,x,Load,11713,87,"return bool(vals) and all(isinstance(x,str) and re.fullmatch(r'[1-9][0-9]* ?v',x.strip(),re.I) and x.strip().lower().replace(' ','')==want.replace(' ','') for x in vals)"
+Ending.rescue_plan,x,Load,11713,107,"return bool(vals) and all(isinstance(x,str) and re.fullmatch(r'[1-9][0-9]* ?v',x.strip(),re.I) and x.strip().lower().replace(' ','')==want.replace(' ','') for x in vals)"
+Ending.rescue_plan,x,Store,11713,167,"return bool(vals) and all(isinstance(x,str) and re.fullmatch(r'[1-9][0-9]* ?v',x.strip(),re.I) and x.strip().lower().replace(' ','')==want.replace(' ','') for x in vals)"
+Ending.rescue_plan,x,Load,11714,43,"return bool(vals) and all(isinstance(x,str) and x.strip().casefold()==want for x in vals)"
+Ending.rescue_plan,x,Load,11714,54,"return bool(vals) and all(isinstance(x,str) and x.strip().casefold()==want for x in vals)"
+Ending.rescue_plan,x,Store,11714,85,"return bool(vals) and all(isinstance(x,str) and x.strip().casefold()==want for x in vals)"
+Ending.rescue_plan,i,Load,11720,66,"and actual.strip().casefold()==want and self.named_rows.get(i)==(cat.casefold(),want)"
+Ending.rescue_plan,i,Load,11721,28,and not self.sold_out(i) and i not in self.dropped)
+Ending.rescue_plan,i,Load,11721,35,and not self.sold_out(i) and i not in self.dropped)
+Ending.rescue_plan,n,Store,11723,12,"for cat,n in quantities.items():"
+Ending.rescue_plan,r,Load,11724,17,"best=min(((r['price'],i) for i,r in known.items() if eligible(i,r,cat)),default=None)"
+Ending.rescue_plan,i,Load,11724,28,"best=min(((r['price'],i) for i,r in known.items() if eligible(i,r,cat)),default=None)"
+Ending.rescue_plan,i,Store,11724,35,"best=min(((r['price'],i) for i,r in known.items() if eligible(i,r,cat)),default=None)"
+Ending.rescue_plan,r,Store,11724,37,"best=min(((r['price'],i) for i,r in known.items() if eligible(i,r,cat)),default=None)"
+Ending.rescue_plan,i,Load,11724,68,"best=min(((r['price'],i) for i,r in known.items() if eligible(i,r,cat)),default=None)"
+Ending.rescue_plan,r,Load,11724,70,"best=min(((r['price'],i) for i,r in known.items() if eligible(i,r,cat)),default=None)"
+Ending.rescue_plan,n,Load,11726,22,chosen[best[1]]=n
+Ending.rescue_plan,n,Load,11727,14,"total=sum(n*known[i]['price'] for i,n in chosen.items())"
+Ending.rescue_plan,i,Load,11727,22,"total=sum(n*known[i]['price'] for i,n in chosen.items())"
+Ending.rescue_plan,i,Store,11727,38,"total=sum(n*known[i]['price'] for i,n in chosen.items())"
+Ending.rescue_plan,n,Store,11727,40,"total=sum(n*known[i]['price'] for i,n in chosen.items())"
+Ending.rescue_plan,args,Store,11732,15,"for name,args,obs in self.rescue_log:"
+Ending.rescue_plan,v,Load,11735,41,"def stamp(v):return json.dumps(v,sort_keys=True)"
+Ending.rescue_plan,i,Load,11737,57,"or stamp(obs)!=stamp(dict(lines_lines=[dict(id=i,name=known[i].get('name'),price=known[i]['price'],qty=held[i]) for i in dict.fromkeys(t['id'] for t in lines)],grand_total_cost=sum(known[i]['price']*n for i,n in held.items())))):return"
+Ending.rescue_plan,i,Load,11737,70,"or stamp(obs)!=stamp(dict(lines_lines=[dict(id=i,name=known[i].get('name'),price=known[i]['price'],qty=held[i]) for i in dict.fromkeys(t['id'] for t in lines)],grand_total_cost=sum(known[i]['price']*n for i,n in held.items())))):return"
+Ending.rescue_plan,i,Load,11737,97,"or stamp(obs)!=stamp(dict(lines_lines=[dict(id=i,name=known[i].get('name'),price=known[i]['price'],qty=held[i]) for i in dict.fromkeys(t['id'] for t in lines)],grand_total_cost=sum(known[i]['price']*n for i,n in held.items())))):return"
+Ending.rescue_plan,i,Load,11737,118,"or stamp(obs)!=stamp(dict(lines_lines=[dict(id=i,name=known[i].get('name'),price=known[i]['price'],qty=held[i]) for i in dict.fromkeys(t['id'] for t in lines)],grand_total_cost=sum(known[i]['price']*n for i,n in held.items())))):return"
+Ending.rescue_plan,i,Store,11737,126,"or stamp(obs)!=stamp(dict(lines_lines=[dict(id=i,name=known[i].get('name'),price=known[i]['price'],qty=held[i]) for i in dict.fromkeys(t['id'] for t in lines)],grand_total_cost=sum(known[i]['price']*n for i,n in held.items())))):return"
+Ending.rescue_plan,i,Load,11737,197,"or stamp(obs)!=stamp(dict(lines_lines=[dict(id=i,name=known[i].get('name'),price=known[i]['price'],qty=held[i]) for i in dict.fromkeys(t['id'] for t in lines)],grand_total_cost=sum(known[i]['price']*n for i,n in held.items())))):return"
+Ending.rescue_plan,n,Load,11737,209,"or stamp(obs)!=stamp(dict(lines_lines=[dict(id=i,name=known[i].get('name'),price=known[i]['price'],qty=held[i]) for i in dict.fromkeys(t['id'] for t in lines)],grand_total_cost=sum(known[i]['price']*n for i,n in held.items())))):return"
+Ending.rescue_plan,i,Store,11737,215,"or stamp(obs)!=stamp(dict(lines_lines=[dict(id=i,name=known[i].get('name'),price=known[i]['price'],qty=held[i]) for i in dict.fromkeys(t['id'] for t in lines)],grand_total_cost=sum(known[i]['price']*n for i,n in held.items())))):return"
+Ending.rescue_plan,n,Store,11737,217,"or stamp(obs)!=stamp(dict(lines_lines=[dict(id=i,name=known[i].get('name'),price=known[i]['price'],qty=held[i]) for i in dict.fromkeys(t['id'] for t in lines)],grand_total_cost=sum(known[i]['price']*n for i,n in held.items())))):return"
+Ending.rescue_plan,i,Store,11739,8,i=args.get('article')
+Ending.rescue_plan,args,Load,11739,10,i=args.get('article')
+Ending.rescue_plan,n,Store,11740,8,n=args.get('count_needed')
+Ending.rescue_plan,args,Load,11740,10,n=args.get('count_needed')
+Ending.rescue_plan,n,Load,11741,17,"if (type(n)!=int or i not in chosen or i in held or args!={'article':i,'count_needed':n,'verb_type':'plus'}"
+Ending.rescue_plan,i,Load,11741,28,"if (type(n)!=int or i not in chosen or i in held or args!={'article':i,'count_needed':n,'verb_type':'plus'}"
+Ending.rescue_plan,i,Load,11741,47,"if (type(n)!=int or i not in chosen or i in held or args!={'article':i,'count_needed':n,'verb_type':'plus'}"
+Ending.rescue_plan,args,Load,11741,60,"if (type(n)!=int or i not in chosen or i in held or args!={'article':i,'count_needed':n,'verb_type':'plus'}"
+Ending.rescue_plan,i,Load,11741,77,"if (type(n)!=int or i not in chosen or i in held or args!={'article':i,'count_needed':n,'verb_type':'plus'}"
+Ending.rescue_plan,n,Load,11741,94,"if (type(n)!=int or i not in chosen or i in held or args!={'article':i,'count_needed':n,'verb_type':'plus'}"
+Ending.rescue_plan,i,Load,11742,22,"or obs!={'id':i,'qty':n} or type(obs['qty'])!=int):return"
+Ending.rescue_plan,n,Load,11742,30,"or obs!={'id':i,'qty':n} or type(obs['qty'])!=int):return"
+Ending.rescue_plan,i,Load,11743,13,held[i]=n
+Ending.rescue_plan,n,Load,11743,16,held[i]=n
+Ending.rescue_plan,i,Store,11745,8,"for i,n in chosen.items():"
+Ending.rescue_plan,n,Store,11745,10,"for i,n in chosen.items():"
+Ending.rescue_plan,i,Load,11746,16,cat=known[i]['aisle_name']
+Ending.rescue_plan,i,Load,11747,28,"if not coherent(known[i],*terms[cat.casefold()][:2]):return"
+Ending.rescue_plan,args,Store,11758,10,args={'free_search_for':cat}
+Ending.rescue_plan,args,Load,11759,19,if token:args['token_token']=token
+Ending.rescue_plan,args,Load,11760,42,"page=self.rescue_receipt(search,args)"
+Ending.rescue_plan,i,Load,11770,33,if len(listings)!=count or i not in listings:return
+Ending.rescue_plan,v,Load,11772,47,"if j in known and any(known[j].get(k)!=v for k,v in row.items()):return"
+Ending.rescue_plan,v,Store,11772,55,"if j in known and any(known[j].get(k)!=v for k,v in row.items()):return"
+Ending.rescue_plan,i,Load,11773,84,if row.get('aisle_name')!=cat or not row['stock_ok'] or row['price']>=known[i]['price']:continue
+Ending.rescue_plan,v,Load,11777,106,"if not fresh or not cost(fresh) or not isinstance(fresh.get('facts'),dict) or any(fresh.get(k)!=v for k,v in row.items()):return"
+Ending.rescue_plan,v,Store,11777,114,"if not fresh or not cost(fresh) or not isinstance(fresh.get('facts'),dict) or any(fresh.get(k)!=v for k,v in row.items()):return"
+Ending.rescue_plan,i,Load,11782,24,row=self.rows.get(i)
+Ending.rescue_plan,i,Load,11783,19,source=known[i]
+Ending.rescue_plan,i,Load,11786,34,"if row==source and eligible(i,row,cat):return True"
+Ending.rescue_plan,i,Load,11789,19,"and eligible(i,source,cat))"
+Ending.rescue_plan,n,Store,11790,8,"for n,i in enumerate(chosen,1):"
+Ending.rescue_plan,i,Store,11790,10,"for n,i in enumerate(chosen,1):"
+Ending.rescue_plan,i,Load,11791,32,if not self.basket_owners(i) and not self.revised_fields and not self.rejected_variant:
+Ending.rescue_plan,i,Load,11792,26,"self.exact_aisles[i]=(known[i]['aisle_name'],n)"
+Ending.rescue_plan,i,Load,11792,36,"self.exact_aisles[i]=(known[i]['aisle_name'],n)"
+Ending.rescue_plan,n,Load,11792,53,"self.exact_aisles[i]=(known[i]['aisle_name'],n)"
+Ending.rescue_plan,i,Load,11793,46,"if self.rescue_room(reserve) and all(same(i) and self.price_of(i)==known[i]['price'] and self.basket_owners(i)==[k] for k,i in enumerate(chosen,1)):"
+Ending.rescue_plan,i,Load,11793,67,"if self.rescue_room(reserve) and all(same(i) and self.price_of(i)==known[i]['price'] and self.basket_owners(i)==[k] for k,i in enumerate(chosen,1)):"
+Ending.rescue_plan,i,Load,11793,77,"if self.rescue_room(reserve) and all(same(i) and self.price_of(i)==known[i]['price'] and self.basket_owners(i)==[k] for k,i in enumerate(chosen,1)):"
+Ending.rescue_plan,i,Load,11793,112,"if self.rescue_room(reserve) and all(same(i) and self.price_of(i)==known[i]['price'] and self.basket_owners(i)==[k] for k,i in enumerate(chosen,1)):"
+Ending.rescue_plan,i,Store,11793,126,"if self.rescue_room(reserve) and all(same(i) and self.price_of(i)==known[i]['price'] and self.basket_owners(i)==[k] for k,i in enumerate(chosen,1)):"
+Ending.finish,args,Store,12127,6,"args=_buy_args(self,buy,faults)"
+Ending.finish,reply,Store,12140,8,"reply=self.act(buy,args)"
+Ending.finish,args,Load,12140,27,"reply=self.act(buy,args)"
+Ending.finish,reply,Load,12141,61,"self.trace.append({'kind':'forced_buy','reply':_clip(reply,200)})"
+Ending.finish,reply,Load,12144,11,if reply is not None and again:
+Ending.finish,reply,Load,12147,27,"self.observe(buy,reply.get('observation'))"
+Ending.finish,reply,Load,12148,56,return 'the checkout was refused: '+self.show(reply.get('observation'))

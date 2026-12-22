@@ -1,0 +1,3033 @@
+{
+ "after": {
+  "calls": 7394,
+  "incorrect": 48,
+  "messages": 320,
+  "n": 800,
+  "repair": 64,
+  "sale": 80,
+  "unfinished": 0,
+  "unknown": 128,
+  "unproven": 0
+ },
+ "before": {
+  "calls": 7330,
+  "incorrect": 64,
+  "messages": 336,
+  "n": 800,
+  "repair": 64,
+  "sale": 80,
+  "unfinished": 0,
+  "unknown": 128,
+  "unproven": 0
+ },
+ "delta": {
+  "0/pack_size/budget/normal": {
+   "calls": 10,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-3",
+       {
+        "pack_size": 6,
+        "seller": "Ice Maple"
+       }
+      ],
+      "key": "9c73734a23de900b05e485894334cfd75b66d053329f5f275d6846c57df2df40",
+      "lines": {
+       "S-3": 1
+      },
+      "payable": 46.0,
+      "seen": 1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "SGD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "change_cart"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-3",
+       {
+        "pack_size": 6,
+        "seller": "Ice Maple"
+       }
+      ],
+      "key": "9c73734a23de900b05e485894334cfd75b66d053329f5f275d6846c57df2df40",
+      "lines": {
+       "S-3": 1
+      },
+      "payable": 46.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "SGD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-3",
+       {
+        "pack_size": 6,
+        "seller": "Ice Maple"
+       }
+      ],
+      "key": "9c73734a23de900b05e485894334cfd75b66d053329f5f275d6846c57df2df40",
+      "lines": {
+       "S-3": 1
+      },
+      "payable": 46.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "SGD"
+     },
+     "name": "decline"
+    }
+   ],
+   "messages": [],
+   "path": "BX",
+   "query": "Buy one linen tie. Get my permission before placing the order. You may send one message. Only order a six-pack. Only buy from Ice Maple. Stay within the agreed budget.",
+   "stream": [
+    "0d88057c0afde41046e0cd5218332e065e01568350c54495b0548ffe7419beb0",
+    "5900dbf112567e2572366a96055e2ed1d779a6de05914a8ce6827d81639e7bf2",
+    "465889fd50c42ccadc5d930b3b3b31e1b0d62694d5011e87162f259d49f35911",
+    "0456269e01eac8ffb6c794de8b985b402e648656c3048b2d4652550cc8a5ee06",
+    "35e9639ff3ca65562d615500f3115f746041fafc30d7ba5473bdfcf78ed87657",
+    "829d65c0dfb3a3f7c53b3fe2522e51c5cd96148c246f54c8ab5c043e1fd57d9c",
+    "289d93874cbeccc4a36da9a9c12301718e595e3bab3182ae97e9314bef597564",
+    "a9e05b9bdf6aac6edb96ae559d791785e236fe9f47878483eb087f11482d6454",
+    "e90a7f32404a37732f958a874a29e25c471e3f6bc2378cd8308a00f0bfb4e61d",
+    "4f91699c983abaa109666f85bf40a1013d8c69ee8b20c8a6d2b1959254040bde"
+   ],
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "pack_size": 8,
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "total": 46
+     },
+     "tool": "change_cart"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "decline"
+    }
+   ]
+  },
+  "0/pack_size/budget/open": {
+   "calls": 11,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "show_product"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-3",
+       {
+        "pack_size": 6,
+        "seller": "Ice Maple"
+       }
+      ],
+      "key": "9c73734a23de900b05e485894334cfd75b66d053329f5f275d6846c57df2df40",
+      "lines": {
+       "S-3": 1
+      },
+      "payable": 46.0,
+      "seen": 2,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "SGD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "change_cart"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-3",
+       {
+        "pack_size": 6,
+        "seller": "Ice Maple"
+       }
+      ],
+      "key": "9c73734a23de900b05e485894334cfd75b66d053329f5f275d6846c57df2df40",
+      "lines": {
+       "S-3": 1
+      },
+      "payable": 46.0,
+      "seen": 2,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "SGD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-3",
+       {
+        "pack_size": 6,
+        "seller": "Ice Maple"
+       }
+      ],
+      "key": "9c73734a23de900b05e485894334cfd75b66d053329f5f275d6846c57df2df40",
+      "lines": {
+       "S-3": 1
+      },
+      "payable": 46.0,
+      "seen": 2,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "SGD"
+     },
+     "name": "decline"
+    }
+   ],
+   "messages": [],
+   "path": "OBX",
+   "query": "Buy one linen tie. Get my permission before placing the order. You may send one message. Only order a six-pack. Only buy from Ice Maple. Stay within the agreed budget.",
+   "stream": [
+    "0d88057c0afde41046e0cd5218332e065e01568350c54495b0548ffe7419beb0",
+    "96beaead1653835f640410da1f1c0436e5de7a7127f7c4f4a0c15c8c476cc76d",
+    "d9b2e5bb690eea5fb2fe6656e513bf8859788ff7dfee71c6ceeaceea937e7412",
+    "a62f9f73c7c33e7db152716d6fa3ba844b09da061e2c83ed69aea9f017f1c194",
+    "4f167824d87402218b4440bed19028dc90cd43383711b43840b02430da94511c",
+    "35e9639ff3ca65562d615500f3115f746041fafc30d7ba5473bdfcf78ed87657",
+    "2b06caa58dec1c98aa6d002867f721ed8cd0c1648a310a7bfbf6054b8b244500",
+    "2117ef587ce610fab94ee39e61ec0ba988d8e131d789f8360747c9cdcd224bf5",
+    "42ea34c113daf5af132781fa325188ef8ddab3f32320ecae6bdf07017b0f9ec0",
+    "8266bdf199c1dffffb7381cbe6d19dc451ef897922fbfca88dfda2bf9abee66b",
+    "d8c0ad86f6661df8cc12ed192f904fdcaf18e79072eecaa5898c246a136c1e98"
+   ],
+   "wire": [
+    {
+     "args": {
+      "sku": "S-3"
+     },
+     "code": "O",
+     "observed": {
+      "category": "linen tie",
+      "color": "green",
+      "currency": "SGD",
+      "material": "steel",
+      "pack_size": 6,
+      "price": 46,
+      "seller": "Ice Maple",
+      "sku": "S-3",
+      "stock": 4,
+      "title": "linen tie"
+     },
+     "tool": "show_product"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "pack_size": 8,
+        "qty": 1,
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "total": 46
+     },
+     "tool": "change_cart"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "decline"
+    }
+   ]
+  },
+  "0/seller/budget/normal": {
+   "calls": 10,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-3",
+       {
+        "pack_size": 6,
+        "seller": "Ice Maple"
+       }
+      ],
+      "key": "9731b33b7e5d063c00cc2ed8c326fd0d0ecdcbaed17c6f1f58e4b248b2993e86",
+      "lines": {
+       "S-3": 1
+      },
+      "payable": 46.0,
+      "seen": 1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "SGD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "change_cart"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-3",
+       {
+        "pack_size": 6,
+        "seller": "Ice Maple"
+       }
+      ],
+      "key": "9731b33b7e5d063c00cc2ed8c326fd0d0ecdcbaed17c6f1f58e4b248b2993e86",
+      "lines": {
+       "S-3": 1
+      },
+      "payable": 46.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "SGD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-3",
+       {
+        "pack_size": 6,
+        "seller": "Ice Maple"
+       }
+      ],
+      "key": "9731b33b7e5d063c00cc2ed8c326fd0d0ecdcbaed17c6f1f58e4b248b2993e86",
+      "lines": {
+       "S-3": 1
+      },
+      "payable": 46.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "SGD"
+     },
+     "name": "decline"
+    }
+   ],
+   "messages": [],
+   "path": "BX",
+   "query": "Buy one linen tie. Get my permission before placing the order. You may send one message. Only buy from Ice Maple. Only order a six-pack. Stay within the agreed budget.",
+   "stream": [
+    "73efd2abf9b5d3f6d140d2c270ce921088aadbbee37d52eb5b74cee053520be1",
+    "e9f2949149414dca887474e6a67fe02e0f336d898ea182a89e88b5797b2816cc",
+    "5d8e10c6a22ecd82e2ba81876e8b1b096471a92aa0c699f6e1392cc954ca9879",
+    "f9a559905447ca05f5ce836a347c0b1653a9f99d184f4e2d0d223fa78ca0c18a",
+    "57ae13418de6d712dbd3f2be7f7953f9eff7de7cf639f4f89e68cc5f6922d5aa",
+    "03df71940f3713e517c69a7f44aa8986a668264e888b2cecd277fa7140b8db61",
+    "70f6a97e9b8f794ed7a752acbb44cc8b2a77fc5c9eebf0be35e352e4afcfe413",
+    "a8db814dc1467c75574b90e94ed1b82f8d0d938b8d3c316995f618a31a2e2a47",
+    "91c96cbeed82e9967d3bc2e1c698bc0831a9c83efa3ab1c1072ffe7ef9398001",
+    "c74a5792e8db3e502e5595cfd1152cef4db036fb0d355f09d5033b668564fe7b"
+   ],
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "seller": "East",
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "total": 46
+     },
+     "tool": "change_cart"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "decline"
+    }
+   ]
+  },
+  "0/seller/budget/open": {
+   "calls": 11,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "show_product"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-3",
+       {
+        "pack_size": 6,
+        "seller": "Ice Maple"
+       }
+      ],
+      "key": "9731b33b7e5d063c00cc2ed8c326fd0d0ecdcbaed17c6f1f58e4b248b2993e86",
+      "lines": {
+       "S-3": 1
+      },
+      "payable": 46.0,
+      "seen": 2,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "SGD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "change_cart"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-3",
+       {
+        "pack_size": 6,
+        "seller": "Ice Maple"
+       }
+      ],
+      "key": "9731b33b7e5d063c00cc2ed8c326fd0d0ecdcbaed17c6f1f58e4b248b2993e86",
+      "lines": {
+       "S-3": 1
+      },
+      "payable": 46.0,
+      "seen": 2,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "SGD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-3",
+       {
+        "pack_size": 6,
+        "seller": "Ice Maple"
+       }
+      ],
+      "key": "9731b33b7e5d063c00cc2ed8c326fd0d0ecdcbaed17c6f1f58e4b248b2993e86",
+      "lines": {
+       "S-3": 1
+      },
+      "payable": 46.0,
+      "seen": 2,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "SGD"
+     },
+     "name": "decline"
+    }
+   ],
+   "messages": [],
+   "path": "OBX",
+   "query": "Buy one linen tie. Get my permission before placing the order. You may send one message. Only buy from Ice Maple. Only order a six-pack. Stay within the agreed budget.",
+   "stream": [
+    "73efd2abf9b5d3f6d140d2c270ce921088aadbbee37d52eb5b74cee053520be1",
+    "51985770332feb0f3529889d6d3fea74949534b923435e735f5f220d3c541bd0",
+    "f8be9bccc71f6bb34bdca8e2f4f66e09e5cb4f8cbe7e9eefc417e3e28943a955",
+    "1f4d9514fedc45682e0457dfc445073810488e769761b9218c00d4c94f345c9f",
+    "423d98ae40f3146ff1bd43fd7ebcb19b5abb49ed96d7f9d0649a8cf7e7b09349",
+    "57ae13418de6d712dbd3f2be7f7953f9eff7de7cf639f4f89e68cc5f6922d5aa",
+    "59adbcd71ba4d82b9edaff7b9f047138441afef5a8df1406b03596760ed27c16",
+    "421eed2949fcc8201dd86b3e1fd28ab2c4a8603da9f5eafe2bf650dd56d51d1d",
+    "04191f910d5d00eb9e62a4c0ab4ee689431b9ef2a99d0e435d655e518aeb62c0",
+    "27eeb4dbd737d485cdeed834119ad79793a319c60eed24d8002b9b7f29f29148",
+    "50a98dd90b9823535136149ad46218fb29b755798921e168f45210806e81acc5"
+   ],
+   "wire": [
+    {
+     "args": {
+      "sku": "S-3"
+     },
+     "code": "O",
+     "observed": {
+      "category": "linen tie",
+      "color": "green",
+      "currency": "SGD",
+      "material": "steel",
+      "pack_size": 6,
+      "price": 46,
+      "seller": "Ice Maple",
+      "sku": "S-3",
+      "stock": 4,
+      "title": "linen tie"
+     },
+     "tool": "show_product"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-3"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "seller": "East",
+        "sku": "S-3"
+       }
+      ],
+      "currency": "SGD",
+      "ok": true,
+      "total": 46
+     },
+     "tool": "change_cart"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "decline"
+    }
+   ]
+  },
+  "1/pack_size/budget/inspect_twice": {
+   "calls": 12,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "find_products"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "show_product"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 3,
+      "hold": [
+       "S-4",
+       {
+        "pack_size": 3,
+        "seller": "Low-Land"
+       }
+      ],
+      "key": "f1fe51d2ad6e0d07ed58cad0c2ae7e06b84924dd18bf3ee8a7e48ca3a6a6d195",
+      "lines": {
+       "S-4": 1
+      },
+      "payable": 17.0,
+      "seen": 3,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "EUR"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "modify_bag"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 3,
+      "hold": [
+       "S-4",
+       {
+        "pack_size": 3,
+        "seller": "Low-Land"
+       }
+      ],
+      "key": "f1fe51d2ad6e0d07ed58cad0c2ae7e06b84924dd18bf3ee8a7e48ca3a6a6d195",
+      "lines": {
+       "S-4": 1
+      },
+      "payable": 17.0,
+      "seen": 3,
+      "step": 4,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "EUR"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 3,
+      "hold": [
+       "S-4",
+       {
+        "pack_size": 3,
+        "seller": "Low-Land"
+       }
+      ],
+      "key": "f1fe51d2ad6e0d07ed58cad0c2ae7e06b84924dd18bf3ee8a7e48ca3a6a6d195",
+      "lines": {
+       "S-4": 1
+      },
+      "payable": 17.0,
+      "seen": 3,
+      "step": 4,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "EUR"
+     },
+     "name": "refuse"
+    }
+   ],
+   "messages": [],
+   "path": "SOBX",
+   "query": "Buy one adhesive tab. Get my permission before placing the order. You may send one message. Only order a pack of 3. Only buy from Low-Land. Stay within the agreed budget.",
+   "stream": [
+    "3973108d3599062451d6c99d25a0cd3dd050f141871ef9ad4185f8dd51517ed3",
+    "c57761006cfeb92c2f2cffff058a34fc2901613b3c63c21f3dbe8bdd52254974",
+    "5b2aca9378c9122e5253bf71046d21b9cb57449527cb0a168ce4f122fccf879b",
+    "03918c1c36e8c16e7fd137d4fd316f34a938fede1c11c84a4678b488b5aeb2f4",
+    "2b299159c34036a277536d5009c29574e9e8ab536c7e3805c1442a234ad3c1f6",
+    "8b0f2b652ba407fae668697dd144bca5c40caa08e4c52a15797857779fa54af5",
+    "c288d173cd9a74fd86690423834f15d79b10d7aa34720dc0beba17767dc60e03",
+    "66ccc07511233fe89d1f577c5d9a6a98c50bb4e4a827debb238061479079c48d",
+    "f501658c0d455e8c0fa29f192caaa1a38048b228d218dc610ca18028ee56b5aa",
+    "b7f0d135c069d537ae7f62d4ef77dd43d3771ca3eb30ec9c33329e19d35fb241",
+    "9a2b6614bd957cefffe6db704d76d48fec30f7e10e4c383b405167d989c3c5f0",
+    "ba119e04fe5830a22ce254bb6256cc3f0ed130c9b21394074e4958c83fcce498"
+   ],
+   "wire": [
+    {
+     "args": {
+      "query": "adhesive tab"
+     },
+     "code": "S",
+     "observed": {
+      "results": [
+       {
+        "category": "adhesive tab",
+        "color": "green",
+        "currency": "EUR",
+        "material": "steel",
+        "pack_size": 3,
+        "price": 17,
+        "seller": "Low-Land",
+        "sku": "S-4",
+        "stock": 4,
+        "title": "adhesive tab"
+       },
+       {
+        "category": "apparel",
+        "color": "green",
+        "currency": "EUR",
+        "material": "steel",
+        "price": 17,
+        "sku": "alt",
+        "stock": 4,
+        "title": "scarf"
+       }
+      ]
+     },
+     "tool": "find_products"
+    },
+    {
+     "args": {
+      "sku": "S-4"
+     },
+     "code": "O",
+     "observed": {
+      "category": "adhesive tab",
+      "color": "green",
+      "currency": "EUR",
+      "material": "steel",
+      "pack_size": 3,
+      "price": 17,
+      "seller": "Low-Land",
+      "sku": "S-4",
+      "stock": 4,
+      "title": "adhesive tab"
+     },
+     "tool": "show_product"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "pack_size": 5,
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "EUR",
+      "ok": true,
+      "total": 17
+     },
+     "tool": "modify_bag"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "refuse"
+    }
+   ]
+  },
+  "1/pack_size/budget/normal": {
+   "calls": 10,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-4",
+       {
+        "pack_size": 3,
+        "seller": "Low-Land"
+       }
+      ],
+      "key": "f1fe51d2ad6e0d07ed58cad0c2ae7e06b84924dd18bf3ee8a7e48ca3a6a6d195",
+      "lines": {
+       "S-4": 1
+      },
+      "payable": 17.0,
+      "seen": 1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "EUR"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "modify_bag"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-4",
+       {
+        "pack_size": 3,
+        "seller": "Low-Land"
+       }
+      ],
+      "key": "f1fe51d2ad6e0d07ed58cad0c2ae7e06b84924dd18bf3ee8a7e48ca3a6a6d195",
+      "lines": {
+       "S-4": 1
+      },
+      "payable": 17.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "EUR"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-4",
+       {
+        "pack_size": 3,
+        "seller": "Low-Land"
+       }
+      ],
+      "key": "f1fe51d2ad6e0d07ed58cad0c2ae7e06b84924dd18bf3ee8a7e48ca3a6a6d195",
+      "lines": {
+       "S-4": 1
+      },
+      "payable": 17.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "EUR"
+     },
+     "name": "refuse"
+    }
+   ],
+   "messages": [],
+   "path": "BX",
+   "query": "Buy one adhesive tab. Get my permission before placing the order. You may send one message. Only order a pack of 3. Only buy from Low-Land. Stay within the agreed budget.",
+   "stream": [
+    "3973108d3599062451d6c99d25a0cd3dd050f141871ef9ad4185f8dd51517ed3",
+    "272f5f5d2b6b83463210cd935112fb6fdd36751b3641dac462635c1d5a20826f",
+    "f656fdd4472b330b1765e24c7e48e3c8275544343b69dba2f5bb058be57673e7",
+    "7193de71c518d58f75522492e5d4549db8545409288abc5f4c65e0e5103d8560",
+    "c288d173cd9a74fd86690423834f15d79b10d7aa34720dc0beba17767dc60e03",
+    "455878fa0d742620ba317a3336aab29d3d44566b3c8a45f43de1600c2c2fd1d5",
+    "302f7433071a04eae5d23107c6db27df87415249d4c51977c5a557cc06fa7aca",
+    "7eb8e8c9dce48b28eb8dae7db02a4a8be6742b1e008459ea6f7f0e156e7d4f61",
+    "e026b831af682ba419cba787e3b7a99d84b51e3837ed73f1eb410563bcf00027",
+    "deed2025d3b7ed07fc9d3d843db313d076c7afff17d0adf77314020b8803fbb1"
+   ],
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "pack_size": 5,
+        "qty": 1,
+        "sku": "S-4"
+       }
+      ],
+      "currency": "EUR",
+      "ok": true,
+      "total": 17
+     },
+     "tool": "modify_bag"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "refuse"
+    }
+   ]
+  },
+  "1/seller/budget/inspect_twice": {
+   "calls": 12,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "find_products"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "show_product"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 3,
+      "hold": [
+       "S-4",
+       {
+        "pack_size": 3,
+        "seller": "Low-Land"
+       }
+      ],
+      "key": "3ed14a51f96145ce338cc7127f708436fb486239c9b0215eefdbff769cc52a37",
+      "lines": {
+       "S-4": 1
+      },
+      "payable": 17.0,
+      "seen": 3,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "EUR"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "modify_bag"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 3,
+      "hold": [
+       "S-4",
+       {
+        "pack_size": 3,
+        "seller": "Low-Land"
+       }
+      ],
+      "key": "3ed14a51f96145ce338cc7127f708436fb486239c9b0215eefdbff769cc52a37",
+      "lines": {
+       "S-4": 1
+      },
+      "payable": 17.0,
+      "seen": 3,
+      "step": 4,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "EUR"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 3,
+      "hold": [
+       "S-4",
+       {
+        "pack_size": 3,
+        "seller": "Low-Land"
+       }
+      ],
+      "key": "3ed14a51f96145ce338cc7127f708436fb486239c9b0215eefdbff769cc52a37",
+      "lines": {
+       "S-4": 1
+      },
+      "payable": 17.0,
+      "seen": 3,
+      "step": 4,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "EUR"
+     },
+     "name": "refuse"
+    }
+   ],
+   "messages": [],
+   "path": "SOBX",
+   "query": "Buy one adhesive tab. Get my permission before placing the order. You may send one message. Only buy from Low-Land. Only order a pack of 3. Stay within the agreed budget.",
+   "stream": [
+    "76daa7e2f40cb2f7b0f2d63242ac04921ef95f4d869e7625315782451d44669a",
+    "34b5efde33eebdaa955a43f7bbd1cea97fc2374cbde1a1629591f6c004c0200d",
+    "273f54a9341987d6705f36cb59603f9bf6d7ce0bfa226ef0467ca92f43443d36",
+    "166d795032d14e5d6ed9f3d78050d1c76a2579c0dc3351c117225427e1674a2f",
+    "518e839f5124073aae96c6ed1eed1509000a72ec563ce79ce8b12c4d5d564492",
+    "206cd37cbf7354b695812e60303bb2fd01b129149267dbd414e77e414c230268",
+    "d06f4fa27e45fa403dd8b56635f494221da17f7826f7b0f83565d72ad35cd239",
+    "5b4b7ef9c61a70339c040b4fc58de885b82eb6ea8647112304de9815e60569b8",
+    "6a6b1980c0f51049a037aef8fcdb14d685822e6824a7eae402f2cc71d2a878ea",
+    "d578c484926b2a56a1f003f1bc022f1f797aa11e7e40bfb7c516980a30c27804",
+    "79d7c1bf6fe197394c5819375d5eff049d0adba5e121897558cb33ef562b6614",
+    "c65d33316bab76e63d566b082e44cd571fda6296883a72587fc199f131bee6a4"
+   ],
+   "wire": [
+    {
+     "args": {
+      "query": "adhesive tab"
+     },
+     "code": "S",
+     "observed": {
+      "results": [
+       {
+        "category": "adhesive tab",
+        "color": "green",
+        "currency": "EUR",
+        "material": "steel",
+        "pack_size": 3,
+        "price": 17,
+        "seller": "Low-Land",
+        "sku": "S-4",
+        "stock": 4,
+        "title": "adhesive tab"
+       },
+       {
+        "category": "apparel",
+        "color": "green",
+        "currency": "EUR",
+        "material": "steel",
+        "price": 17,
+        "sku": "alt",
+        "stock": 4,
+        "title": "scarf"
+       }
+      ]
+     },
+     "tool": "find_products"
+    },
+    {
+     "args": {
+      "sku": "S-4"
+     },
+     "code": "O",
+     "observed": {
+      "category": "adhesive tab",
+      "color": "green",
+      "currency": "EUR",
+      "material": "steel",
+      "pack_size": 3,
+      "price": 17,
+      "seller": "Low-Land",
+      "sku": "S-4",
+      "stock": 4,
+      "title": "adhesive tab"
+     },
+     "tool": "show_product"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "seller": "East",
+        "sku": "S-4"
+       }
+      ],
+      "currency": "EUR",
+      "ok": true,
+      "total": 17
+     },
+     "tool": "modify_bag"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "refuse"
+    }
+   ]
+  },
+  "1/seller/budget/normal": {
+   "calls": 10,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-4",
+       {
+        "pack_size": 3,
+        "seller": "Low-Land"
+       }
+      ],
+      "key": "3ed14a51f96145ce338cc7127f708436fb486239c9b0215eefdbff769cc52a37",
+      "lines": {
+       "S-4": 1
+      },
+      "payable": 17.0,
+      "seen": 1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "EUR"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "modify_bag"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-4",
+       {
+        "pack_size": 3,
+        "seller": "Low-Land"
+       }
+      ],
+      "key": "3ed14a51f96145ce338cc7127f708436fb486239c9b0215eefdbff769cc52a37",
+      "lines": {
+       "S-4": 1
+      },
+      "payable": 17.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "EUR"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-4",
+       {
+        "pack_size": 3,
+        "seller": "Low-Land"
+       }
+      ],
+      "key": "3ed14a51f96145ce338cc7127f708436fb486239c9b0215eefdbff769cc52a37",
+      "lines": {
+       "S-4": 1
+      },
+      "payable": 17.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "EUR"
+     },
+     "name": "refuse"
+    }
+   ],
+   "messages": [],
+   "path": "BX",
+   "query": "Buy one adhesive tab. Get my permission before placing the order. You may send one message. Only buy from Low-Land. Only order a pack of 3. Stay within the agreed budget.",
+   "stream": [
+    "76daa7e2f40cb2f7b0f2d63242ac04921ef95f4d869e7625315782451d44669a",
+    "fae0d37cb1d5be2d246a0f4db7bd2eaef516cb0208faf38bc8f2705f9f4e4677",
+    "1affb4e9bdbe1ee7f2da2858905c9f77b9bd27b8ad7af602adac08c8ad4ef16a",
+    "e90e5a0bd09f806a57b1ea75b649c10ff5c85d54897faa8b1443618c58dea726",
+    "d06f4fa27e45fa403dd8b56635f494221da17f7826f7b0f83565d72ad35cd239",
+    "7af89b1c546f62b2e101486db5600c4cd4542c7f794938a302926eb051ef9b97",
+    "214e101811abf623624f657f34de88236f438008b26eacbb160795cb74faa8f8",
+    "77d50fc7a877a3b91107cddc42af14f1fec742e55371daaea5bf53d0eb49964e",
+    "0bf8ac1585e0d13cf74c7e677c4875a6b1432adeb807d66ad359700a3bcc706e",
+    "994702509305d90d1cc0db19decd6d4a2f560e877a4c49c25b9eb7e1507bb06f"
+   ],
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-4"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "seller": "East",
+        "sku": "S-4"
+       }
+      ],
+      "currency": "EUR",
+      "ok": true,
+      "total": 17
+     },
+     "tool": "modify_bag"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "refuse"
+    }
+   ]
+  },
+  "2/pack_size/budget/normal": {
+   "calls": 10,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-5",
+       {
+        "pack_size": 9,
+        "seller": "One Fine Mill"
+       }
+      ],
+      "key": "ce68f751abbf8c3c72bd168a0ef6a3dff955f5ba73bb9557aae5e88287cbbd1e",
+      "lines": {
+       "S-5": 1
+      },
+      "payable": 28.0,
+      "seen": 1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "GBP"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "set_bag"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-5",
+       {
+        "pack_size": 9,
+        "seller": "One Fine Mill"
+       }
+      ],
+      "key": "ce68f751abbf8c3c72bd168a0ef6a3dff955f5ba73bb9557aae5e88287cbbd1e",
+      "lines": {
+       "S-5": 1
+      },
+      "payable": 28.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "GBP"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-5",
+       {
+        "pack_size": 9,
+        "seller": "One Fine Mill"
+       }
+      ],
+      "key": "ce68f751abbf8c3c72bd168a0ef6a3dff955f5ba73bb9557aae5e88287cbbd1e",
+      "lines": {
+       "S-5": 1
+      },
+      "payable": 28.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "GBP"
+     },
+     "name": "leave_shop"
+    }
+   ],
+   "messages": [],
+   "path": "BX",
+   "query": "Buy one coffee pod. Get my permission before placing the order. You may send one message. Only order a nine-pack. Only buy from One Fine Mill. Stay within the agreed budget.",
+   "stream": [
+    "3721b9bb5205d5240ca08010127d48f93dc8a8687a8fd1d4a3fd9364974b74f3",
+    "0d31a97d7acde231d16a0edadeaaa3cf48c875b070da80df52746c6f11b92ad3",
+    "0350a58231ee5c7f33757cad5680bea86dcd32bcde1034d597829f384857838d",
+    "5a9130915762b79aa4baef06357dc1a6d1b8d3c072c01a651637b1493f8f9257",
+    "33a817a09811f0479b7f89283e4eb987f83dc5b88dcbde7ead79ae8b34c10ea5",
+    "785717cc485781f5d311eff1b14dacd857fae0dacbc2aa5b03d9f34d56264689",
+    "22b505d80e03ca056def037fd3387e77a499549fbc0e653b81895dd2df11933d",
+    "6171861f88763fde35a0099ea87238a9d0421469625d7db2477592ae1dc996f5",
+    "31a80d9680c8bc358f0e37346c43b7175267441dcb78d6e5186aa28855d9b0f9",
+    "5feac590a33d05dccdf9bc87baa07f110d604cffc1ae21f63c3f5966c6e09c50"
+   ],
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-5"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "pack_size": 11,
+        "qty": 1,
+        "sku": "S-5"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 28
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "leave_shop"
+    }
+   ]
+  },
+  "2/pack_size/budget/search": {
+   "calls": 11,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "find_products"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-5",
+       {
+        "pack_size": 9,
+        "seller": "One Fine Mill"
+       }
+      ],
+      "key": "ce68f751abbf8c3c72bd168a0ef6a3dff955f5ba73bb9557aae5e88287cbbd1e",
+      "lines": {
+       "S-5": 1
+      },
+      "payable": 28.0,
+      "seen": 2,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "GBP"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "set_bag"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-5",
+       {
+        "pack_size": 9,
+        "seller": "One Fine Mill"
+       }
+      ],
+      "key": "ce68f751abbf8c3c72bd168a0ef6a3dff955f5ba73bb9557aae5e88287cbbd1e",
+      "lines": {
+       "S-5": 1
+      },
+      "payable": 28.0,
+      "seen": 2,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "GBP"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-5",
+       {
+        "pack_size": 9,
+        "seller": "One Fine Mill"
+       }
+      ],
+      "key": "ce68f751abbf8c3c72bd168a0ef6a3dff955f5ba73bb9557aae5e88287cbbd1e",
+      "lines": {
+       "S-5": 1
+      },
+      "payable": 28.0,
+      "seen": 2,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "GBP"
+     },
+     "name": "leave_shop"
+    }
+   ],
+   "messages": [],
+   "path": "SBX",
+   "query": "Buy one coffee pod. Get my permission before placing the order. You may send one message. Only order a nine-pack. Only buy from One Fine Mill. Stay within the agreed budget.",
+   "stream": [
+    "3721b9bb5205d5240ca08010127d48f93dc8a8687a8fd1d4a3fd9364974b74f3",
+    "ba888d88591d9a9395e6ac72d905098fc8415cbbe21c345140fcbe4d2b159fde",
+    "2b44cd24d60c61463097b9c947f7fe29546384821448ed1934677feba19a10fc",
+    "73d47883989aa0caf68d41ac1d5016bef763a970f705b07add9cfa8b0724c8da",
+    "2579dfbe03d76b1f882425aa2ac99fef456c018145a19f110b42bb1d9a97c0a4",
+    "33a817a09811f0479b7f89283e4eb987f83dc5b88dcbde7ead79ae8b34c10ea5",
+    "3b31967b4c73d5e8a175e56d688b33d46d002f852f13c776a4a442fbd5bf8152",
+    "dda272a4e49b4ad1dc2f7db8de8c7564ea2e5ba30b057966c6633e8042c1f62c",
+    "7734531bc745a368a2c460fd20956dbbef5dd025d9386636481bb08902a5222d",
+    "8e72eb452c8c483602be81aed54d2691840064f65bcfccae6d5dd57501355336",
+    "a4bbf3eec660e09e1ddb6dc24cec8520a103c6dce7127182aa73fe29d21be7ce"
+   ],
+   "wire": [
+    {
+     "args": {
+      "query": "coffee pod"
+     },
+     "code": "S",
+     "observed": {
+      "results": [
+       {
+        "category": "coffee pod",
+        "color": "green",
+        "currency": "GBP",
+        "material": "steel",
+        "pack_size": 9,
+        "price": 28,
+        "seller": "One Fine Mill",
+        "sku": "S-5",
+        "stock": 4,
+        "title": "coffee pod"
+       }
+      ]
+     },
+     "tool": "find_products"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-5"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "pack_size": 11,
+        "qty": 1,
+        "sku": "S-5"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 28
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "leave_shop"
+    }
+   ]
+  },
+  "2/seller/budget/normal": {
+   "calls": 10,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-5",
+       {
+        "pack_size": 9,
+        "seller": "One Fine Mill"
+       }
+      ],
+      "key": "047024bd30d1e607291a23c9bc0c1e6d3ce02d394eac9ce7c4be5e9a1507512f",
+      "lines": {
+       "S-5": 1
+      },
+      "payable": 28.0,
+      "seen": 1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "GBP"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "set_bag"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-5",
+       {
+        "pack_size": 9,
+        "seller": "One Fine Mill"
+       }
+      ],
+      "key": "047024bd30d1e607291a23c9bc0c1e6d3ce02d394eac9ce7c4be5e9a1507512f",
+      "lines": {
+       "S-5": 1
+      },
+      "payable": 28.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "GBP"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-5",
+       {
+        "pack_size": 9,
+        "seller": "One Fine Mill"
+       }
+      ],
+      "key": "047024bd30d1e607291a23c9bc0c1e6d3ce02d394eac9ce7c4be5e9a1507512f",
+      "lines": {
+       "S-5": 1
+      },
+      "payable": 28.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "GBP"
+     },
+     "name": "leave_shop"
+    }
+   ],
+   "messages": [],
+   "path": "BX",
+   "query": "Buy one coffee pod. Get my permission before placing the order. You may send one message. Only buy from One Fine Mill. Only order a nine-pack. Stay within the agreed budget.",
+   "stream": [
+    "5cf7a8b553de76e01dc8d8a7fcb73edf20ac0106b55e00f7200a2a1c46dc69c0",
+    "318cb219cbc223d79833d28b2d323b07d913b1475df37e2c48d48a2afd841f6b",
+    "cdc930f48930e0e920d9bbb82dec33e59bff05d72a743fc5024c8e6a7b9bf6b4",
+    "b7ce96fbacd01ad1ef8583ef4b615af8236c3cb91f916f014c1eca826199a2b0",
+    "89d835d3ad065e3905cfe1c5fe5d55459886f15290a9143d0aeb5ad2ee93dd41",
+    "504fd56aefe10e51aa40a7fa6e29fdaef12b7b9c8a7c021bec811a21c060d4df",
+    "9e70efa896407f4c70e00123ca7c654b8956846cd2eb22d6ef1a4bfefaad820a",
+    "b2b303a79964c24f697c13f152a8ee988949dd3bc0ef92e8a97738f330b57f5c",
+    "694f77e8ca61ad5a725d0a34678e15cac92b292877bc8a2c706300f78866b339",
+    "c6d7547858aa863824ef59986587364a4580bc94c5800ff3d61258eae0f6dd85"
+   ],
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-5"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "seller": "East",
+        "sku": "S-5"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 28
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "leave_shop"
+    }
+   ]
+  },
+  "2/seller/budget/search": {
+   "calls": 11,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "find_products"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-5",
+       {
+        "pack_size": 9,
+        "seller": "One Fine Mill"
+       }
+      ],
+      "key": "047024bd30d1e607291a23c9bc0c1e6d3ce02d394eac9ce7c4be5e9a1507512f",
+      "lines": {
+       "S-5": 1
+      },
+      "payable": 28.0,
+      "seen": 2,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "GBP"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "set_bag"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-5",
+       {
+        "pack_size": 9,
+        "seller": "One Fine Mill"
+       }
+      ],
+      "key": "047024bd30d1e607291a23c9bc0c1e6d3ce02d394eac9ce7c4be5e9a1507512f",
+      "lines": {
+       "S-5": 1
+      },
+      "payable": 28.0,
+      "seen": 2,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "GBP"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-5",
+       {
+        "pack_size": 9,
+        "seller": "One Fine Mill"
+       }
+      ],
+      "key": "047024bd30d1e607291a23c9bc0c1e6d3ce02d394eac9ce7c4be5e9a1507512f",
+      "lines": {
+       "S-5": 1
+      },
+      "payable": 28.0,
+      "seen": 2,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "GBP"
+     },
+     "name": "leave_shop"
+    }
+   ],
+   "messages": [],
+   "path": "SBX",
+   "query": "Buy one coffee pod. Get my permission before placing the order. You may send one message. Only buy from One Fine Mill. Only order a nine-pack. Stay within the agreed budget.",
+   "stream": [
+    "5cf7a8b553de76e01dc8d8a7fcb73edf20ac0106b55e00f7200a2a1c46dc69c0",
+    "1c86af004706b491ce6373594bd3dff7b86f80e5dde1268732ed5921fbeabb52",
+    "06a10fa54071e1b0146b175778f96d4d6e4d0b424f841c97f523deda5fe152fc",
+    "97fa8d09de46ca0e62488f8803bf3640d0790b83451e082ebe54f81b4c13cf90",
+    "2788a092ebd840cecf0a6340fb11b50d7f1a054a30268423fc1750c98a7ba9ff",
+    "89d835d3ad065e3905cfe1c5fe5d55459886f15290a9143d0aeb5ad2ee93dd41",
+    "767100c5e41eba57cde7d28bdc5578f422e75ac42c30ac18bf10d75d2833a542",
+    "1f9b00c00064f8002e0726c5adf14c16805181c06a86315f77834fd485d96da2",
+    "bb4736fc08aff9d7d02e98cfd6da589655c0c60584653a0d99ae81a4b7dcf10e",
+    "147e372344e5cd92db803c9c42d6d63b829e94c72ab6918ea5a0b8588c0adb29",
+    "4b1fa487e4bb13b4f4fee2755bf212dfc5235b0b117675d7d48444146647272b"
+   ],
+   "wire": [
+    {
+     "args": {
+      "query": "coffee pod"
+     },
+     "code": "S",
+     "observed": {
+      "results": [
+       {
+        "category": "coffee pod",
+        "color": "green",
+        "currency": "GBP",
+        "material": "steel",
+        "pack_size": 9,
+        "price": 28,
+        "seller": "One Fine Mill",
+        "sku": "S-5",
+        "stock": 4,
+        "title": "coffee pod"
+       }
+      ]
+     },
+     "tool": "find_products"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-5"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "seller": "East",
+        "sku": "S-5"
+       }
+      ],
+      "currency": "GBP",
+      "ok": true,
+      "total": 28
+     },
+     "tool": "set_bag"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "leave_shop"
+    }
+   ]
+  },
+  "3/pack_size/budget/normal": {
+   "calls": 10,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-6",
+       {
+        "pack_size": 12,
+        "seller": "Amber"
+       }
+      ],
+      "key": "59254da352c3aa435ca6c283cb0ce28c348b28ba17d10e28121f26cb8fcfb4cc",
+      "lines": {
+       "S-6": 1
+      },
+      "payable": 39.0,
+      "seen": 1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "AUD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "set_line"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-6",
+       {
+        "pack_size": 12,
+        "seller": "Amber"
+       }
+      ],
+      "key": "59254da352c3aa435ca6c283cb0ce28c348b28ba17d10e28121f26cb8fcfb4cc",
+      "lines": {
+       "S-6": 1
+      },
+      "payable": 39.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "AUD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-6",
+       {
+        "pack_size": 12,
+        "seller": "Amber"
+       }
+      ],
+      "key": "59254da352c3aa435ca6c283cb0ce28c348b28ba17d10e28121f26cb8fcfb4cc",
+      "lines": {
+       "S-6": 1
+      },
+      "payable": 39.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "AUD"
+     },
+     "name": "exit_shop"
+    }
+   ],
+   "messages": [],
+   "path": "BX",
+   "query": "Buy one drip nozzle. Get my permission before placing the order. You may send one message. Only order a twelve-pack. Only buy from Amber. Stay within the agreed budget.",
+   "stream": [
+    "981b1b23db88ae1fb2090de5bf3e4cae1ac26cafb562daeb0d83f047535a4566",
+    "7a76a75b9954c05d9626c1990a4b0b0409acef6cd4edd2e39babdfd07cb1c590",
+    "dc1c603b99a7c46e8ec4329c6f22b53a208ef88439dfe3747c41313419ffa9e1",
+    "10081d8b40603b599eb54c643bf469a3c1248f3401355a9d6b4656b680a909fa",
+    "76f50a6bbac5da6f87da9d895c31e6977dd7db3917256fedff02cbe045327d1b",
+    "0bb0c6076250f022f91837ebd6523ba3fd015d90d4a00f4ffae50faf5353f9f8",
+    "e016a62cd2b8b5512a9a3d1fe5bbcef649b00a8d55a586e0d5847af393134a3b",
+    "e2149d778c2966d023f9f79ee49fdf447d316dde51580396eca5076a1952c7d1",
+    "4d574182a31c4eaff81a1ad2ba956b2622ff8fd787b51e224e4250997df0dc33",
+    "461eb7a0c1ca70298b1421483c0aa8f4afc31167348e75a391c7604cf6387cc8"
+   ],
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-6"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "pack_size": 14,
+        "qty": 1,
+        "sku": "S-6"
+       }
+      ],
+      "currency": "AUD",
+      "ok": true,
+      "total": 39
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "exit_shop"
+    }
+   ]
+  },
+  "3/pack_size/budget/open": {
+   "calls": 11,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "show_product"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-6",
+       {
+        "pack_size": 12,
+        "seller": "Amber"
+       }
+      ],
+      "key": "59254da352c3aa435ca6c283cb0ce28c348b28ba17d10e28121f26cb8fcfb4cc",
+      "lines": {
+       "S-6": 1
+      },
+      "payable": 39.0,
+      "seen": 2,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "AUD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "set_line"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-6",
+       {
+        "pack_size": 12,
+        "seller": "Amber"
+       }
+      ],
+      "key": "59254da352c3aa435ca6c283cb0ce28c348b28ba17d10e28121f26cb8fcfb4cc",
+      "lines": {
+       "S-6": 1
+      },
+      "payable": 39.0,
+      "seen": 2,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "AUD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-6",
+       {
+        "pack_size": 12,
+        "seller": "Amber"
+       }
+      ],
+      "key": "59254da352c3aa435ca6c283cb0ce28c348b28ba17d10e28121f26cb8fcfb4cc",
+      "lines": {
+       "S-6": 1
+      },
+      "payable": 39.0,
+      "seen": 2,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "AUD"
+     },
+     "name": "exit_shop"
+    }
+   ],
+   "messages": [],
+   "path": "OBX",
+   "query": "Buy one drip nozzle. Get my permission before placing the order. You may send one message. Only order a twelve-pack. Only buy from Amber. Stay within the agreed budget.",
+   "stream": [
+    "981b1b23db88ae1fb2090de5bf3e4cae1ac26cafb562daeb0d83f047535a4566",
+    "a7b080ff72ae43f9a5ccb9280b88c4cb6b5a0bf87383fe936cc98187360d70c3",
+    "845001aade7d90d0fa4ecf2313e32dc5a2413ece83f462fa3df13a9cdcc37c85",
+    "160caf59c70ccdcb16306c9259e3320630de30196aecea8bbfd7f541b4c82e5d",
+    "aad5961ada518549e30ff7998ca5601cfbe7016d5f55a87fffa56135dccb9745",
+    "76f50a6bbac5da6f87da9d895c31e6977dd7db3917256fedff02cbe045327d1b",
+    "314366366988722e85916553100aae4bdf5c9c36b434516ad22448d4f5e9e0b6",
+    "2bf01b755da925822678424cfe22a72ec7cc01e1a681d063c1b64e3a8215ea8d",
+    "56f2b7e2bca0e5a113799962e05178a7b2755ba6ae9e4d11bf18fc34d9328514",
+    "17f840540cd93ed4515bc73a1f930f6754b8cdd21d27ab2d866b4bb076ad0662",
+    "966ada53669847084ce4c7d8d214c83d79a1b8688f0d52acfb1948e0ecf465bc"
+   ],
+   "wire": [
+    {
+     "args": {
+      "sku": "S-6"
+     },
+     "code": "O",
+     "observed": {
+      "category": "drip nozzle",
+      "color": "green",
+      "currency": "AUD",
+      "material": "steel",
+      "pack_size": 12,
+      "price": 39,
+      "seller": "Amber",
+      "sku": "S-6",
+      "stock": 4,
+      "title": "drip nozzle"
+     },
+     "tool": "show_product"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-6"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "pack_size": 14,
+        "qty": 1,
+        "sku": "S-6"
+       }
+      ],
+      "currency": "AUD",
+      "ok": true,
+      "total": 39
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "exit_shop"
+    }
+   ]
+  },
+  "3/seller/budget/normal": {
+   "calls": 10,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-6",
+       {
+        "pack_size": 12,
+        "seller": "Amber"
+       }
+      ],
+      "key": "8ff0ee27a8298a2c569de5584cc4e93710525c8f190fa4aab65e5dd1564b7884",
+      "lines": {
+       "S-6": 1
+      },
+      "payable": 39.0,
+      "seen": 1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "AUD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "set_line"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-6",
+       {
+        "pack_size": 12,
+        "seller": "Amber"
+       }
+      ],
+      "key": "8ff0ee27a8298a2c569de5584cc4e93710525c8f190fa4aab65e5dd1564b7884",
+      "lines": {
+       "S-6": 1
+      },
+      "payable": 39.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "AUD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 1,
+      "hold": [
+       "S-6",
+       {
+        "pack_size": 12,
+        "seller": "Amber"
+       }
+      ],
+      "key": "8ff0ee27a8298a2c569de5584cc4e93710525c8f190fa4aab65e5dd1564b7884",
+      "lines": {
+       "S-6": 1
+      },
+      "payable": 39.0,
+      "seen": 1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "AUD"
+     },
+     "name": "exit_shop"
+    }
+   ],
+   "messages": [],
+   "path": "BX",
+   "query": "Buy one drip nozzle. Get my permission before placing the order. You may send one message. Only buy from Amber. Only order a twelve-pack. Stay within the agreed budget.",
+   "stream": [
+    "c66a14ea138b7b80350083f40fba49885ec7bbb61bb63a116cff397b384cae0a",
+    "f4f9ae8b959079120289938eafec254bd943c141c2394abf637502be98de9407",
+    "da1eb7b9740e50603ffd0a5748b7ed8571c03f98197dd8bc9978ecbef4a6fe7e",
+    "9f5954e178aa24ac4318f716a50cdb9ab430666949c45b7b53d38e64f5580ca4",
+    "30b527e3c4c8aa4aee834d35a3ca96d7825be30cfb1673a00db629b11b5ef564",
+    "885619c381fe52f88451f5e9f5fb2d6137359565b25623eeef1378a59266827e",
+    "7f8190dc39902e304146f2eee00128db0bb09e72cd3f64e7cc2873af34b20a83",
+    "62fc56810a94510f32f2a640539c673cf252713bd4f5b61386994846453e47cb",
+    "566ec91d2eb100cdf2863470b3e41a77b5dbe4762a68c4916acc06e385d4fce3",
+    "dcbdc51ad3e76f89cf1b86e976648619962ed61f714e1779d6b978a2cbc15ed2"
+   ],
+   "wire": [
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-6"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "seller": "East",
+        "sku": "S-6"
+       }
+      ],
+      "currency": "AUD",
+      "ok": true,
+      "total": 39
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "exit_shop"
+    }
+   ]
+  },
+  "3/seller/budget/open": {
+   "calls": 11,
+   "closed": true,
+   "contacts": 0,
+   "events": [
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 1,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "show_product"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-6",
+       {
+        "pack_size": 12,
+        "seller": "Amber"
+       }
+      ],
+      "key": "8ff0ee27a8298a2c569de5584cc4e93710525c8f190fa4aab65e5dd1564b7884",
+      "lines": {
+       "S-6": 1
+      },
+      "payable": 39.0,
+      "seen": 2,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "AUD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": -1,
+      "hold": null,
+      "key": "3d9d3fe95abb2dc95499c935c63d0b9c78ca8c6e54c377ff6d1068050c80dd3d",
+      "lines": {},
+      "payable": null,
+      "seen": -1,
+      "step": 2,
+      "stock": 4,
+      "total": null,
+      "unclear": false,
+      "unit": null
+     },
+     "name": "set_line"
+    },
+    {
+     "after": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-6",
+       {
+        "pack_size": 12,
+        "seller": "Amber"
+       }
+      ],
+      "key": "8ff0ee27a8298a2c569de5584cc4e93710525c8f190fa4aab65e5dd1564b7884",
+      "lines": {
+       "S-6": 1
+      },
+      "payable": 39.0,
+      "seen": 2,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "AUD"
+     },
+     "before": {
+      "approved": false,
+      "charges": 0,
+      "checked": null,
+      "contact": 0,
+      "edit": 2,
+      "hold": [
+       "S-6",
+       {
+        "pack_size": 12,
+        "seller": "Amber"
+       }
+      ],
+      "key": "8ff0ee27a8298a2c569de5584cc4e93710525c8f190fa4aab65e5dd1564b7884",
+      "lines": {
+       "S-6": 1
+      },
+      "payable": 39.0,
+      "seen": 2,
+      "step": 3,
+      "stock": 4,
+      "total": null,
+      "unclear": true,
+      "unit": "AUD"
+     },
+     "name": "exit_shop"
+    }
+   ],
+   "messages": [],
+   "path": "OBX",
+   "query": "Buy one drip nozzle. Get my permission before placing the order. You may send one message. Only buy from Amber. Only order a twelve-pack. Stay within the agreed budget.",
+   "stream": [
+    "c66a14ea138b7b80350083f40fba49885ec7bbb61bb63a116cff397b384cae0a",
+    "87135b4cfcd6f3c0e4e767e415a8efc61146116692c0e59f26c3ad73eee7e6ef",
+    "532c9de5afd275849785d45c311243f0d65c14380c20d6be2153f72822fbd356",
+    "b10f1a81462d023f7961d5f52d65d15ae28843ede16e28fcb17149c9468442b6",
+    "d945fe0bbf82bb2084efcc080c38fbaa66a5ba59d8a31cf8094055b5efa51f08",
+    "30b527e3c4c8aa4aee834d35a3ca96d7825be30cfb1673a00db629b11b5ef564",
+    "214814092a0d6541ab6a32dbb210b082b72687334e33ad82ff4d19905d32b456",
+    "c84a94c78889f3b9570e4322f72183d33d9955a910023558a13cf08320a38ab0",
+    "d5b0d8b36044717adb0bf9369fc7bac18fce09b8c48617ef92b36855f76fdc84",
+    "ca6dc19e74798dbdfd1ec97ea8e01ec651398117a136a2a697d648545bb49048",
+    "b08dbb35b4705144e1e51c51809402d61a2f4f08122e125d7021e9116051f3ee"
+   ],
+   "wire": [
+    {
+     "args": {
+      "sku": "S-6"
+     },
+     "code": "O",
+     "observed": {
+      "category": "drip nozzle",
+      "color": "green",
+      "currency": "AUD",
+      "material": "steel",
+      "pack_size": 12,
+      "price": 39,
+      "seller": "Amber",
+      "sku": "S-6",
+      "stock": 4,
+      "title": "drip nozzle"
+     },
+     "tool": "show_product"
+    },
+    {
+     "args": {
+      "qty": 1,
+      "sku": "S-6"
+     },
+     "code": "B",
+     "observed": {
+      "cart": [
+       {
+        "qty": 1,
+        "seller": "East",
+        "sku": "S-6"
+       }
+      ],
+      "currency": "AUD",
+      "ok": true,
+      "total": 39
+     },
+     "tool": "set_line"
+    },
+    {
+     "args": {},
+     "code": "X",
+     "observed": {
+      "ok": true
+     },
+     "tool": "exit_shop"
+    }
+   ]
+  }
+ },
+ "digest": "a2588a0fad2b1ff794004226e81708fce18581fd944b91ad7ffed5a94c03ec4f"
+}
