@@ -1,9 +1,6 @@
-# Private ORO miner — Bittensor subnet 15
+# Private ORO miner
 
-All miner development lives in this private repository. `../../public/oro` is
-the read-only upstream reference. Winner records and original downloaded code
-remain under [`winners/`](winners/README.md).
-
+All miner development lives in this private repository.
 The current delivery prepares **six review candidates across three families**.
 Each directory contains a repaired `agent.py` and an independently implemented
 `agent_v1.py`. The [six-candidate decision](notes/six-agent-delivery.md) explains
