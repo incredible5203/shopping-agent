@@ -1,0 +1,66 @@
+# Selection tests and dependencies for train v117
+
+[Diagnosis](review-Codex.md) · [Decision](../../update-plan-agent-v117-Codex-2026-12-22.md) · [Exact transformations](trials-Codex.py) · [All paired cases](coverage-Codex.tsv) · [Repeat procedure](README-Codex.md)
+
+## Why the first combination failed
+
+The [ordinary panel](base-visits-Codex.json) gives the same 2,384 complete successes to two different designs. The [first timing run](timing-Codex.json) breaks the tie. It places an actual accepted write between approval and a second reply. The earlier grant is still available, but its cart revision is stale. The unbounded design accepts any historical grant for imposing a pause. It reaches 448/488 and creates **20 new failures to prepare a required item** on histories already missing a purchase. Twelve occur in trail and eight in camping. In these cases the older tuple prevents a label declaration from enabling `copy_left`. Its literal cancellation then gains force as a live edit veto. Counting only gains and lost complete successes would have concealed the regression.
+
+The [selected timing run](final/timing-Codex.json) retains the original revision test and adds an adjacent negative instruction. It reaches 436/488 with 12 unwanted edits and 40 misses. It preserves the first authorized action, suppresses 148 unwanted edit histories and 16 payment histories with eight overlapping, changes only intermediate state in another 48 and leaves 284 identical. The unmodified control gets 280. Separating turn adjacency alone reaches 332 with no new preparation failure. Dropping revision requirements with or without a grant reaches 344 and adds 16 missing preparations. The earlier combined design without spacing reaches 440 and adds 20. The broader alternatives are rejected.
+
+## Ablations on the same visits
+
+All programs were created outside the installed line. Each comparison uses 2,440 visits and a separate replay of 3,080 revisions. Every arm preserves the full revision observations. Each named program has a `*-visits-Codex.json` summary, per-script counts and a compressed archive of differing full observations. Payment and edit errors can overlap.
+
+| Arm | Bytes | Correct | Payment errors | Edit errors | Misses | Lost successes | Interpretation |
+|---|---:|---:|---:|---:|---:|---:|---|
+| base | 899,864 | 2,088 | 192 | 112 | 56 | 0 | Frozen v116 |
+| factor | 899,679 | 2,088 | 192 | 112 | 56 | 0 | Share three immutable strings |
+| compact | 899,709 | 2,088 | 192 | 112 | 56 | 0 | Also bind the existing report pattern locally |
+| revoke / any | 899,687 / 899,656 | 2,088 | 192 | 112 | 56 | 0 | Broader pause. Fails the write-timing test |
+| verbs | 899,760 | 2,224 | 56 | 112 | 56 | 0 | Extend the speaker, verb, punctuation and negative forms |
+| suffix | 899,794 | 2,104 | 176 | 112 | 56 | 0 | Allow selected refusals and conditional endings |
+| words | 899,845 | 2,272 | 8 | 112 | 56 | 0 | Combine those clauses. Includes 32 gains beyond the separate totals |
+| neutral / guard | 899,747 / 899,725 | 2,144 | 192 | 56 | 56 | 0 | Keep an active pause across a limited acknowledgement or report, with and without broader revocation |
+| both / coupled | 899,883 / 899,861 | 2,376 | 8 | 8 | 56 | 0 | Combine reports and pause preservation, then extend revocation |
+| spacing | 899,731 | 2,096 | 184 | 104 | 56 | 0 | Eight cases each had both errors |
+| wide | 899,650 | 2,312 | 8 | 8 | 112 | 64 | Greedy report suppression swallows genuine approvals |
+| joined | 899,883 | 2,384 | 0 | 0 | 56 | 0 | Rejected after interleaving writes |
+| recent | 899,777 | 2,088 | 192 | 112 | 56 | 0 | Isolate the recent-grant rule |
+| [bounded](bounded-visits-Codex.json) | 899,984 | 2,384 | 0 | 0 | 56 | 0 | Final scope for implementation and repeat testing |
+
+The main improvement consists of 184 payment-only corrections, 104 edit-only corrections and eight combined corrections. A further 56 visits differ solely in intermediate state. All 2,088 original successes match. The total step count goes from 15,928 to 15,760. Forward and reverse orders agree. Across the six comparison sets the verifier requires a subset of prior errors for every visit, equal contacts and local inference, no additional reads, edits, steps, models or measured cost and an ending inside the cap. A changed receipt or cart must be explained by suppressing a prohibited action. No score based on a transcript is continued through a changed model request.
+
+**Where the scope ends.** On the 256 extra wording visits the candidate prevents 128 charges and 56 edit histories. Eight improved payment cases still have an unwanted edit. Forty charges, eight edit histories and eight misses remain. The fresh 192 retain 40 charges, 32 edits and eight misses. Their timed subset with two placements yields zero gains in 112 trials. The 256 wording and timing controls with actor and literal alternatives retain 24 payments, 40 edits and 16 misses. These samples cover English and a simulated shop. Cases share scripts across presentations. The evidence supports only the named transitions.
+
+## Definition, use and intervention
+
+[Interview.send](../../agent_v116.py#L7905) enters `note_reply` on an instance of [Loom](../../agent_v116.py#L13921). The resolution order, aliases and field owners are in the [graph](final/graph-Codex.json.xz). The [field ledger](final/state-Codex.tsv) includes other writers, restoration sites and readers. The [binding delta](final/bindings-Codex.json.xz) covers every arm. The [interventions](edges-Codex.json) change a single input field before reply interpretation whenever the condition holds. The observation baseline must exactly reproduce 512 camping visits. Interventions are repeated over applicable turns within each visit. They demonstrate dependence, not the frequency of natural corruption.
+
+| Value and lifetime | Meaning, consumers and reset | Visits perturbed / lost | Effect |
+|---|---|---:|---|
+| `grant_note[0]` | Positive turn, assigned only by `marked and pay`. The new local `recent` reads the prior turn with missing tuple `(-1,)` before any current grant. | 512 / 24 | Moving the stored turn back adds eight payment and eight edit errors on the same visits, plus 16 misses. |
+| `grant_note[1]` | Physical revision, initially −1 for an untouched cart. The original pause uses a missing default of `None`. Label declaration also needs exact turn and revision. | 512 / 32 | Substituting another revision adds 16 edit errors and 16 misses. |
+| `swap_at` | Replacement turn and revision. Written on change and selected continuations. Read by the label, report and waiver branches. | 272 / 144 | Moving the revision causes 144 payments. |
+| `delivery_turn, delivery_term` | The first holds the immediately protected turn. The second keeps the associated spending evidence. `note_cart` also writes both on specific refusals. `purchase_hold` and `whole_cart` read the turn. | 272 / 160 | Moving the protected turn back adds 160 payments. The term was held fixed. |
+| `copy_left` | Optional count 1–3, consumed only by eligible nonempty text. Absence and zero select ordinary parsing. | 40 / 24 | Clearing it adds eight payments and 16 misses. |
+| `cart_pause` | Optional Boolean guard shared with refused writes and fee handling. `act` can still dispatch a refusal. | 144 / 88 | Clearing it adds 72 unauthorized edits and other failures. |
+| `resumed_at` | Prior positive edit turn, absent default 0 or the −1 sentinel. A shipping follow-up can advance it. | 32 / 16 | Clearing it loses 16 results. Do not equate any truthy value with permission. |
+| `waived_swap` | Optional revision, compared to `cart_at` before inferring eligibility. | 8 / 0 | No loss in this tiny sample. Keep the existing check and waiver controls. |
+
+### New values and side effects
+
+* `PROOF, ALNUM, CONFIRMED` are module strings with 11, 15 and 21 reads respectively. The [literal map](literal-sites-Codex.tsv) matches each token with a compiled load. The inverse restores the syntax tree. The keys, values, pattern flags, prompts and tool schemas retain their contents. Callers include cart review, candidate ranking, chain checks, end checks and the request reader. Removing one group requires rebuilding the byte budget and checking all original reads.
+* `reported` is a local string bound at trial line 8038. Its only loads are at 8041 for an existing cancellation pause and 8250 for a current replacement wait. The pattern is matched against the whole normalized reply. The third-party grammar admits limited reported verbs, optional punctuation, “me” or “us”, reported negatives and specific denial or condition suffixes. A separate buyer instruction must remain visible. Exact quoted forms remain in the original branch.
+* `recent` is a local Boolean at trial line 8027. `grant_note` has one tuple writer and can be absent. Its first component is compared with `tn-1`. No test accepts the absence sentinel. At 8030 select normalized text only for a recent, whole cancellation matching `cx`. Otherwise use the original text. Keep original text for the record and negation guard. At 8251 admit adjacency or the existing revision match inside the original eligible cancellation guard. The prior turn alone cannot approve, create or clear a grant. A failed, scheduled or literal branch cannot reach these two loads bypassing the assignment. `Loom.recent` is a separate list used elsewhere and is unchanged.
+* The only new indirect access descriptions concern the optional `grant_note` lookup and its tuple index. No new instance field, deletion, mutable default, closure, permission, retry, model request, tool role or budget is introduced. An older tuple from malformed external state is untested. The only internal writer produces two integers. A future writer or deserialization change reopens this review.
+
+## Independent experiments and decision boundaries
+
+1. **Reconstruct obligations before changing affirmative language.** [The controlled study](duties-Codex.py) sets only an explicit fixture ceiling, or changes the existing affirmative flag, or both. With ceiling alone, 124/152 succeed, five charge and 23 miss. Six use more local model calls. The verb change reaches 102/152 with 33 charges, including 22 new ones. Combining them reaches 120/152 with 15 charges, ten new ones and six higher-call histories. Reject all three for this build. Recover each supported term with origin, unit, strictness, scope, revision and withdrawal. Retain unresolved obligations. Test each side of an inclusive and exclusive cap, fee changes, payment reserved to the buyer and delivery proof before changing acceptance language.
+2. **Restore omitted product data separately.** [Parsing experiments](extraction-Codex.py) change only a scratch request view around `read_items` and restore it in `finally`. Stripping an exact procedural ending or rendering one explicit English number as a multiplier each raises 21/48 to 24. Together they reach 27. The 144 seller decisions and 36 ambiguity controls survive. Naive sentence truncation loses 24 seller decisions and changes 21 controls. This is diagnostic. A production design should retain original spans, parse counts and attributes independently, reconcile the requested owner and refuse to infer missing lines from price or shelf alone. Repeat through cart and checkout with corrections, exclusions, alternative packs, compound units and product names containing numbers before adoption.
+3. **Delay and restarts need distinct evidence.** Keep literal span tracking independent of authority and revision changes. Exercise accepted, refused and ambiguous writes before each declaration and after each inscribed message. Track the buyer's actual action scope separately from printed text. A preparation grant can restore only editing. A new payment needs a current disclosure and affirmative evidence for the same items, conditions and quote. Preserve the 56 main misses and 40 revised-order misses as distinct test sets until a trial improves them without bypassing a restriction.
+4. **Ownership and positive edits.** Compare derived owners to a new computation after every label change, same-size substitution, reorder and temporary restore. Distinguish explicit assignments and provisional ones. In a separate trial, require fresh seller evidence before increasing a line, while keeping reductions, removal, cleanup and ending available. Recheck all 252 final decisions, the 126 problematic earlier actions and both item and pack units. Do not combine a changed owner cache with a new write veto until each has an independent trace.
+5. **Openings and resource recovery.** Keep the 190 openings, 66 altered cart responses, 22 pricing probes and 672 recovery histories. Reconcile refusals and partial effects before retry. Test low contact and step budgets and joint tools. Reject any extra request without new evidence, loss of a valid ending or changed approval cost. Older dialogues and physical records must remain available as adverse controls.
+
+The [approved sequence](../../update-plan-agent-v117-Codex-2026-12-22.md) excludes all five independent repairs from the numbered implementation scope until each has a successful separate evaluation.

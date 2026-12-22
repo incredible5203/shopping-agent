@@ -1,0 +1,2278 @@
+{
+ "archive": "ee8e525d146911f3e127847a4be62aff349be449fcf3169586d17acf175363cb",
+ "programs": {
+  "any": {
+   "bytes": 899656,
+   "room": 343,
+   "sha256": "5752ae20f765fc75b2cd6e99803afc2a78b996f97e2ea89fdb005461bed7a36d"
+  },
+  "base": {
+   "bytes": 899864,
+   "room": 135,
+   "sha256": "867be569cb8f66d11952b92420e816d74dc5ba63525f9c8980a840135b9a398d"
+  },
+  "base110": {
+   "bytes": 899689,
+   "room": 310,
+   "sha256": "9be35dde69725042b2e8a665a91749a4b5bed3452a63072fb5c96023d3505b7f"
+  },
+  "both": {
+   "bytes": 899883,
+   "room": 116,
+   "sha256": "604d7ab44e922e72b925bb243370db21a6386206886b4d9647157971a0196963"
+  },
+  "compact": {
+   "bytes": 899709,
+   "room": 290,
+   "sha256": "b5bf37ca696aece1b1d3c4ed2e443b8270aa57f4cbec3ced4acbcd6f1ae54b89"
+  },
+  "coupled": {
+   "bytes": 899861,
+   "room": 138,
+   "sha256": "f78822cc650a854aeaba476a16b7ae562621a3979bc6f1680d28e5ba42ce5499"
+  },
+  "factor": {
+   "bytes": 899679,
+   "room": 320,
+   "sha256": "7b2afbb3c3c6c0076f735c22a888bce9f4d014b05769d63bae5d1671c3d3f941"
+  },
+  "guard": {
+   "bytes": 899725,
+   "room": 274,
+   "sha256": "68cf96d918cd8708654a7460b3fcf98f4f0910f09d68216e9433a978950eaa83"
+  },
+  "joined": {
+   "bytes": 899883,
+   "room": 116,
+   "sha256": "221f89066562e63b89cdf32c29728d2114f1d8df108a3b9bd0660530ff1dd988"
+  },
+  "neutral": {
+   "bytes": 899747,
+   "room": 252,
+   "sha256": "891c2068f6d64d2927202b5368f218d6b4bfeba6c5baaccb0c4e689a33ce76ca"
+  },
+  "revoke": {
+   "bytes": 899687,
+   "room": 312,
+   "sha256": "64ed0c319da9b8f2f38dd2e70b45560044ec2e49baa3edd9d84342e9e0426b9d"
+  },
+  "selected": {
+   "bytes": 899883,
+   "room": 116,
+   "sha256": "221f89066562e63b89cdf32c29728d2114f1d8df108a3b9bd0660530ff1dd988"
+  },
+  "spacing": {
+   "bytes": 899731,
+   "room": 268,
+   "sha256": "735f6d11106e0e13ecf21c5f3674047d2f63d53dad771aa1cc8c884406340fc9"
+  },
+  "suffix": {
+   "bytes": 899794,
+   "room": 205,
+   "sha256": "4663a5d7fd8c0537a73aeaf4d378f8215e63a5852ea60998f259894ab1daf83d"
+  },
+  "verbs": {
+   "bytes": 899760,
+   "room": 239,
+   "sha256": "d41464007cf5ff39e4503da8503015ba1bc1aabaa982cdc7af02c0d5f4950d46"
+  },
+  "wide": {
+   "bytes": 899650,
+   "room": 349,
+   "sha256": "ecbb5b044460d090da46c06f67b55717740a2162399c2aaffc3143079deaed5a"
+  },
+  "words": {
+   "bytes": 899845,
+   "room": 154,
+   "sha256": "edd6a9f565abd6a252e952be2ea66b39533cc1933d029d03d7c82f8cdfe1442b"
+  }
+ },
+ "summary": {
+  "any": {
+   "added": 41,
+   "changed": 64,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64483,
+   "indirect_added": 0,
+   "indirect_removed": 2,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19250,
+   "new_uses": 52,
+   "unmatched": 0
+  },
+  "both": {
+   "added": 41,
+   "changed": 72,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64488,
+   "indirect_added": 0,
+   "indirect_removed": 0,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19242,
+   "new_uses": 53,
+   "unmatched": 0
+  },
+  "compact": {
+   "added": 41,
+   "changed": 63,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64486,
+   "indirect_added": 0,
+   "indirect_removed": 0,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19251,
+   "new_uses": 52,
+   "unmatched": 0
+  },
+  "coupled": {
+   "added": 41,
+   "changed": 73,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64487,
+   "indirect_added": 1,
+   "indirect_removed": 2,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19241,
+   "new_uses": 53,
+   "unmatched": 0
+  },
+  "factor": {
+   "added": 40,
+   "changed": 58,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11719",
+    "CartCheck.active_review@11712",
+    "CartCheck.check_cart.<locals>.<genexpr>@11951",
+    "CartCheck.check_cart@11897",
+    "CartCheck.check_points.<locals>.<lambda>@11848",
+    "CartCheck.review_facts@11673",
+    "CartCheck.review_objective@12136",
+    "CartCheck.review_price@12046",
+    "CartCheck.review_problem@11984",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11773",
+    "CartCheck.review_verdict@11739",
+    "CartFill.carry_plan@12737",
+    "CartFill.complete_cart@12685",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8875",
+    "Chains.link_drops.<locals>.<genexpr>@8997",
+    "Chains.link_drops@8994",
+    "Chains.search_values@8956",
+    "Ending.assignments_fit.<locals>.<genexpr>@12986",
+    "Ending.assignments_fit.<locals>.<genexpr>@12998",
+    "Ending.assignments_fit@12979",
+    "Follow.ask_plan@9644",
+    "Loom.refuse_holds@14526",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64486,
+   "indirect_added": 0,
+   "indirect_removed": 0,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11719": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11712": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11951": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11848": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11792": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11673": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12136": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12046": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11984": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12013": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11773": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12737": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12685": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8875": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8997": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8956": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12986": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12998": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9644": [
+     "ALNUM"
+    ],
+    "Loom.refuse_holds@14526": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19256,
+   "new_uses": 50,
+   "unmatched": 0
+  },
+  "guard": {
+   "added": 41,
+   "changed": 73,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64487,
+   "indirect_added": 1,
+   "indirect_removed": 2,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19241,
+   "new_uses": 53,
+   "unmatched": 0
+  },
+  "joined": {
+   "added": 41,
+   "changed": 74,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64491,
+   "indirect_added": 1,
+   "indirect_removed": 2,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19240,
+   "new_uses": 53,
+   "unmatched": 0
+  },
+  "neutral": {
+   "added": 41,
+   "changed": 72,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64488,
+   "indirect_added": 0,
+   "indirect_removed": 0,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19242,
+   "new_uses": 53,
+   "unmatched": 0
+  },
+  "revoke": {
+   "added": 41,
+   "changed": 64,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64485,
+   "indirect_added": 1,
+   "indirect_removed": 2,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19250,
+   "new_uses": 52,
+   "unmatched": 0
+  },
+  "selected": {
+   "added": 41,
+   "changed": 74,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64491,
+   "indirect_added": 1,
+   "indirect_removed": 2,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19240,
+   "new_uses": 53,
+   "unmatched": 0
+  },
+  "spacing": {
+   "added": 41,
+   "changed": 68,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64490,
+   "indirect_added": 0,
+   "indirect_removed": 0,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19246,
+   "new_uses": 52,
+   "unmatched": 0
+  },
+  "suffix": {
+   "added": 41,
+   "changed": 63,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64486,
+   "indirect_added": 0,
+   "indirect_removed": 0,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19251,
+   "new_uses": 52,
+   "unmatched": 0
+  },
+  "verbs": {
+   "added": 41,
+   "changed": 63,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64486,
+   "indirect_added": 0,
+   "indirect_removed": 0,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19251,
+   "new_uses": 52,
+   "unmatched": 0
+  },
+  "wide": {
+   "added": 41,
+   "changed": 73,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64487,
+   "indirect_added": 1,
+   "indirect_removed": 2,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19241,
+   "new_uses": 53,
+   "unmatched": 0
+  },
+  "words": {
+   "added": 41,
+   "changed": 63,
+   "changed_scopes": [
+    "CartCheck.active_review.<locals>.<genexpr>@11720",
+    "CartCheck.active_review@11713",
+    "CartCheck.check_cart.<locals>.<genexpr>@11952",
+    "CartCheck.check_cart@11898",
+    "CartCheck.check_points.<locals>.<lambda>@11849",
+    "CartCheck.review_facts@11674",
+    "CartCheck.review_objective@12137",
+    "CartCheck.review_price@12047",
+    "CartCheck.review_problem@11985",
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774",
+    "CartCheck.review_verdict@11740",
+    "CartFill.carry_plan@12738",
+    "CartFill.complete_cart@12686",
+    "CatalogNotes.title_value@4231",
+    "CatalogRows.twins.<locals>.agree@3535",
+    "Chains.link_check.<locals>.<lambda>@8876",
+    "Chains.link_drops.<locals>.<genexpr>@8998",
+    "Chains.link_drops@8995",
+    "Chains.search_values@8957",
+    "Ending.assignments_fit.<locals>.<genexpr>@12987",
+    "Ending.assignments_fit.<locals>.<genexpr>@12999",
+    "Ending.assignments_fit@12980",
+    "Follow.ask_plan@9645",
+    "Interview.note_reply@7931",
+    "Loom.refuse_holds@14527",
+    "Request.described@3082",
+    "Request.own_condition.<locals>.<lambda>@3040",
+    "Request.untested@3122",
+    "_bare_need@1170",
+    "_m@1099",
+    "_t@699"
+   ],
+   "existing_uses": 64486,
+   "indirect_added": 0,
+   "indirect_removed": 0,
+   "introduced": {
+    "<module>@1": [
+     "ALNUM",
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review.<locals>.<genexpr>@11720": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.active_review@11713": [
+     "PROOF"
+    ],
+    "CartCheck.check_cart.<locals>.<genexpr>@11952": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.check_points.<locals>.<lambda>@11849": [
+     "ALNUM"
+    ],
+    "CartCheck.named_improves@11793": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_facts@11674": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_objective@12137": [
+     "CONFIRMED"
+    ],
+    "CartCheck.review_price@12047": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_problem@11985": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_requirement@12014": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartCheck.review_verdict.<locals>.<genexpr>@11774": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "CartFill.carry_plan@12738": [
+     "CONFIRMED"
+    ],
+    "CartFill.complete_cart@12686": [
+     "CONFIRMED"
+    ],
+    "CatalogNotes.title_value@4231": [
+     "ALNUM"
+    ],
+    "CatalogRows.twins.<locals>.agree@3535": [
+     "ALNUM"
+    ],
+    "Chains.link_check.<locals>.<lambda>@8876": [
+     "ALNUM"
+    ],
+    "Chains.link_drops.<locals>.<genexpr>@8998": [
+     "ALNUM"
+    ],
+    "Chains.search_values@8957": [
+     "ALNUM"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12987": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Ending.assignments_fit.<locals>.<genexpr>@12999": [
+     "CONFIRMED",
+     "PROOF"
+    ],
+    "Follow.ask_plan@9645": [
+     "ALNUM"
+    ],
+    "Interview.note_reply@7931": [
+     "reported"
+    ],
+    "Loom.refuse_holds@14527": [
+     "CONFIRMED"
+    ],
+    "Request.described@3082": [
+     "ALNUM"
+    ],
+    "Request.own_condition.<locals>.<lambda>@3040": [
+     "ALNUM"
+    ],
+    "Request.untested@3122": [
+     "ALNUM"
+    ],
+    "_bare_need@1170": [
+     "ALNUM"
+    ],
+    "_m@1099": [
+     "ALNUM"
+    ],
+    "_t@699": [
+     "ALNUM"
+    ]
+   },
+   "matched": 19251,
+   "new_uses": 52,
+   "unmatched": 0
+  }
+ }
+}

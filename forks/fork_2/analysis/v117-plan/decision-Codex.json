@@ -1,0 +1,380 @@
+{
+ "arm": "bounded",
+ "candidate": {
+  "bytes": 899984,
+  "room": 15,
+  "sha256": "443608483b663620abac522cc8b841aede5de61b841e75874f266094277fe038"
+ },
+ "changes": {
+  "boundary/both": 56,
+  "boundary/payment": 72,
+  "boundary/same": 112,
+  "boundary/state": 16,
+  "holdout/payment": 32,
+  "holdout/same": 144,
+  "holdout/state": 16,
+  "isolate/both": 8,
+  "isolate/same": 248,
+  "later/same": 100,
+  "later/state": 12,
+  "main/both": 8,
+  "main/edit": 104,
+  "main/payment": 184,
+  "main/same": 2088,
+  "main/state": 56,
+  "timing/both": 8,
+  "timing/edit": 140,
+  "timing/payment": 8,
+  "timing/same": 284,
+  "timing/state": 48
+ },
+ "control": {
+  "bytes": 899864,
+  "room": 135,
+  "sha256": "867be569cb8f66d11952b92420e816d74dc5ba63525f9c8980a840135b9a398d"
+ },
+ "files": {
+  "any-revisions-Codex.json": "8ca2f9262e4ae52062e8b7d692edf237c10c6478ec429a11654c9bce17ec558d",
+  "any-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "any-visits-Codex.json": "ebe9ed3141b11c1702a5f1af87c1b2a7761999dfe00a01ee844d0b38e64c9318",
+  "any-visits-Codex.json.xz": "bac5ca47958e535d98769eb22d2b50589359b2cab7aa6a0aee2dcf6cf279737c",
+  "base-visits-Codex.json": "fd1239e2d20b2709f4a27384e5f5a3ead4ee1540cde0617f2c95ac5498c3a09e",
+  "base-visits-Codex.json.xz": "95fd4809e74b211dd8516f122e9854752d4061ec6e886045d9b70381e6d97530",
+  "bindings-Codex.py": "c25893f3e296d219e3bfea95124f51ea2b7a9bf2af12677aa85199daa1677a81",
+  "both-revisions-Codex.json": "41c15d026d453a5f39537e2a45870143f0b15d38b642cf60caa71ed49a2c924f",
+  "both-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "both-visits-Codex.json": "f950e8d4e1f0855204cbabf5e67298b435680cdf14ee7123a81fb9180a3721ff",
+  "both-visits-Codex.json.xz": "3374cf64aaed42f4b674325f9a84ed76990441724ebe658932302c07c76403ea",
+  "boundary-Codex.json": "ddff5a5465aaf969af34e2e8c0d77269e2bc44eb1728e7308d7e6d9813c13b78",
+  "boundary-Codex.json.xz": "a303d69d81d31527681e96860fafe5a50da060de7e5b1a1c850757c30001f838",
+  "boundary-Codex.py": "6db38f48974ce35f7d86c024166c066cf723279cc811a502ab2a342f7b24ec77",
+  "bounded-revisions-Codex.json": "deacd79718f018caa64c2e9a5f2ba11b06c5efaa2c2566d658e48fe0f0ee74bb",
+  "bounded-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "bounded-visits-Codex.json": "5d5eeb3fa16018a80e975e78f090b7fec1284a26caadb5c83b939074ff6e174d",
+  "bounded-visits-Codex.json.xz": "864bdd7dd0c27e6a33bf4274fe47e2d34bb9710614ccbcc0c7472649128de3b1",
+  "causes-Codex.json": "f2985880f6098f4370fada30980cd8264b632ca9e860a6c10ff9151698d396cd",
+  "causes-Codex.json.xz": "7cd03da0b2bf3178322af64de818f702df386604f424882d6b0ae7615735ead6",
+  "causes-Codex.py": "4c641ee1872e276cbf0b239cd8e7a31131df9a16312036310b5c1de47257687b",
+  "compact-revisions-Codex.json": "ccc8a5a14bf1271854891a5b972286c64b71d1895e651ad1068e0c3f01c12ba7",
+  "compact-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "compact-visits-Codex.json": "022d56550459ddd54003f6ab33fb75d5fa4ce18cb6f2449c73a77b183f36a9f7",
+  "compact-visits-Codex.json.xz": "bac5ca47958e535d98769eb22d2b50589359b2cab7aa6a0aee2dcf6cf279737c",
+  "controls-Codex.py": "143171987692616922f495c791bc9023751b71ab7eb1dd792bf017ba348d35b3",
+  "coupled-revisions-Codex.json": "0bbec3af43bc5ee37e49fd979ee62ccf10e641d08cdf7c3a9b45a03ac5f86561",
+  "coupled-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "coupled-visits-Codex.json": "735a6855efc3438b80ddb7079cccf8f4815f65d1b9e25bd7ab9e1491649b95fe",
+  "coupled-visits-Codex.json.xz": "3374cf64aaed42f4b674325f9a84ed76990441724ebe658932302c07c76403ea",
+  "coverage-Codex.tsv": "06019963da71c932bfa85207badb4563283a40717a173099c5a3f02405200285",
+  "decision-Codex.py": "2889cf33ed79e4a6f9882f43e38b7684638906517ae157af5b3e1e24fb1f9e83",
+  "decision/baskets-Codex.json": "c12028324436f88b1d46fa6f392e958e116ebc0313e88b272f4d19748ba2df72",
+  "decision/baskets-Codex.json.xz": "f31fa62eda32c2484f49b4fcbda9ee15294a216e971c8b58f5edfc92bda1a544",
+  "decision/bindings-Codex.json": "dad36ae2a519c93b10a0933406aa720cbbe4547277cd94378885a2ad6eb72514",
+  "decision/bindings-Codex.json.xz": "ee8e525d146911f3e127847a4be62aff349be449fcf3169586d17acf175363cb",
+  "decision/cases-Codex.json.xz": "7f79d4e0e006c849aae646d668e74a0b29736592e70bbe5efc169622617f712f",
+  "decision/components-Codex.json": "ede09651efabef48a93653b331a5a4356413b32a3bacff298820bc2e209673bf",
+  "decision/conditional-Codex.tsv": "91ee6bfe2e866c25d823ba1afba4d0152c56bd6b759cc69d0a961d310bbeae39",
+  "decision/flow-Codex.json": "7a875abf7c858d47ca425d5d0dc009695222f5f95663b38f9a61ad852a310aac",
+  "decision/flow-Codex.json.xz": "f0bbe22cb6fdfd1f9d2b6b6eab8690c707692ef20dc79c4552ea6fc65c324de0",
+  "decision/functions-Codex.tsv": "552ed2905f518f062041c265cc850ee0ee14eb495734378953a04c5dd0fa1216",
+  "decision/graph-Codex.json": "dd2ccfa6718cf2c68a1296ec27442f84ceb67d57fdfaea2ec83f44e3221417de",
+  "decision/graph-Codex.json.xz": "e2345a6c3bd675eb9341baf2717918bea6333e3083edcd0f9a0626ad94fdb97d",
+  "decision/order-Codex.json": "960b5a000855f427c8aa60731d70ec5b257ea9d41ef11bf508e5e4035b0cb747",
+  "decision/partial-Codex.json": "80f20fa7152230128cc7e9f3f3b3ca11da03538f72861d0d5eb3b17cabc4f69e",
+  "decision/pricing-Codex.json": "5f9f148de88ce7952689e54c273ad5412c263cb41336e4d09b7c5a35044daccc",
+  "decision/residual-Codex.json": "dec53f40143eff5984ba2ddbaf6ca8ecf9db1b0cdc87b5a72285ebd11ac932d2",
+  "decision/residual-Codex.json.xz": "f338cc43ea132e1015488d32d3d7d8babf3227b177a801a4af7deb1be4ec02aa",
+  "decision/state-Codex.tsv": "bde3b8651348fb53e485657cd857645f31ce258e9d6d7ed22ce0b96f053ddd92",
+  "decision/trace-Codex.json": "2a4302bc933526a7b17f66534788d0d404bc0a515f2a863beb3069700ca0af14",
+  "decision/trace-Codex.json.xz": "d03afefb3eca177fca9977895a8a8be01d498eda4b71ec4551f111cca30cd749",
+  "decision/variables-Codex.tsv.xz": "0a18442c6f2e9fbced65870545c086c0439d675b0ba5cd74a9b04aa83f51b4eb",
+  "duties-Codex.json": "66691ac6f01550e54c9225178a135cab85d095a4467227b5011d39b99a326e53",
+  "duties-Codex.json.xz": "054472e24b08b08925164781c22458e1b35f9e75c606ff82fef5712845e6ea0a",
+  "duties-Codex.py": "2f61f32a94d11005ec19450a3c135cd35b0e9d0b1c134fbae912b21c66cc31da",
+  "edges-Codex.json": "1e1f1bac523e8ac8eedf061cdd87fd2b176e548861384701ac75d2758b6ffe6a",
+  "edges-Codex.json.xz": "0b22889c29fbfb8b1d6f0ca4fae8b9691ac9e0c11823de7c8272d64d271fe37b",
+  "edges-Codex.py": "e62eb76e969127f58cd5c3694f01b5ef44a60562677f9f0bc5c4378718e00e5f",
+  "extraction-Codex.json": "ff4e92615b21565f188b82841037a7336f4f4a8722ad599bcdf752e3c3920ad3",
+  "extraction-Codex.py": "57a06a86e19f4b193be99d1af24e814f2d549e39d28e3a12b4e20011bb4e89bf",
+  "factor-revisions-Codex.json": "f9124a385a6eb053ec66367ef15fc9a99a554a1227ab7d93ed6a5b356b30b9a2",
+  "factor-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "factor-visits-Codex.json": "ba628165a478d22cdd3109976ef2365dc3b5dc5715eb878dc53b1ca6920f88f5",
+  "factor-visits-Codex.json.xz": "bac5ca47958e535d98769eb22d2b50589359b2cab7aa6a0aee2dcf6cf279737c",
+  "final/approval-Codex.json": "f9806b97605ad9e22df47d9751a1e461018c087bf7ec8d4b260ec9225b75c502",
+  "final/approval-Codex.json.xz": "99b86cd6cf7eb807b06874abbd62fe4e8a60489c0df6bab59bdf9135028cab14",
+  "final/baskets-Codex.json": "ba09ff888cd5cb221a3e6faaa2661597780241f4081f6b7d21ab4a3fa5a54a92",
+  "final/baskets-Codex.json.xz": "f31fa62eda32c2484f49b4fcbda9ee15294a216e971c8b58f5edfc92bda1a544",
+  "final/bindings-Codex.json": "1f26443a87c90117ef29779910e3be8a2b95fcc1608e5f6d8fe6f6c33029804b",
+  "final/bindings-Codex.json.xz": "a56e6d7583cbe7042ed34546cb5912fe1e7b547e8177fa77bf5f0248e908b1bb",
+  "final/boundary-Codex.json": "90eea546252bfb90547f9d59946fa2568c18e08933d5faaa007fc6d4364615c1",
+  "final/boundary-Codex.json.xz": "ef7614938255cc155c607594c028261a2c454210e4c70a5100c834aa316d535d",
+  "final/cases-Codex.json.xz": "7f79d4e0e006c849aae646d668e74a0b29736592e70bbe5efc169622617f712f",
+  "final/combined-Codex.json": "9e7e16633c66074571dc6d715a68d986509e1c07ea7541cb66a61527a365e622",
+  "final/combined-Codex.json.xz": "9a41752752bbe66d446fb35e4679a9a8ab7a2063f7094fee0c11f037d9186322",
+  "final/components-Codex.json": "17fe0881443656685b878f9c08d2110a743618a07e45ce18832e761b1f0e06f9",
+  "final/conditional-Codex.tsv": "d818e9a4306a7396e5c435cb2380d1e2ac5674ef613514d6310989f54b534f38",
+  "final/constraints-Codex.json": "950f10b8c4d5586f5fa88fcdd95c34df7e2fb1afac00f3be3abb55fabcdeed75",
+  "final/constraints-Codex.json.xz": "a04e0d7c9bd54a136d191e3d8a11aff2207faf5a194476d34f88feff2a34eaac",
+  "final/dialogue-Codex.json": "41e74464757b6961adcad00b7176599501d2a5bd32bf76f231953207b9ec65a5",
+  "final/dialogue-Codex.json.xz": "a9c6be46199fae58b3ed83f88bef626c20b11e5254692656b36fb6d6571b925f",
+  "final/flow-Codex.json": "ae4339e6a50c2b2e4f5a8892e522263d1f0802b12de483b8dfabaec4eeaf7139",
+  "final/flow-Codex.json.xz": "b64c47092073c30dd70c332e5f073f491017c02707dc484aae4dbaf8bc99e3ed",
+  "final/full-selected-Codex.json": "79be9e13ce8407cd139da7d92f39114d72495b3337ff0835c2eb62ed0240ce5b",
+  "final/full-selected-Codex.json.xz": "3d4e449f30f88ac2be243155436dee4e6291dca24359605bcc032a623c9b7ef2",
+  "final/functions-Codex.tsv": "e0d3b10e5e65122b231917d8a289b364a32614f311b56b0a2b15d7a060053382",
+  "final/graph-Codex.json": "b59fdad432a65906a50dca255b038236322694b1b9b5d61ac22a76bf8ad62ac0",
+  "final/graph-Codex.json.xz": "b8a7503d7f7a2e5eababcce4aed5b83bef8df8e211cf5a5414c25c2e10ac85e5",
+  "final/history-Codex.json": "6c923ddeef6eecdf61ecf56ce9cbaa5698b088dba3f45fb5a5c5a16b236e0863",
+  "final/holdout-Codex.json": "e9246f51eb89c7d4009a300a26b40d49c02bf14761fb487828515781a1df45a0",
+  "final/holdout-Codex.json.xz": "1af5b03e2d15c937d36d11586cad9444fe48b030799a36cc559749fd65ba3d69",
+  "final/isolate-Codex.json": "185f6706ed08c5ef0c5f47310900e184bb241c3b4aee6eeb3ba790b5767c6b28",
+  "final/isolate-Codex.json.xz": "92a197e85bf4a046bdb7021a3fdefff80560518504366b709c6ac338488b4d15",
+  "final/later-Codex.json": "20437ff43a7383fc9a44dcf2cafdd373236740e40d1e615f43e3803792c7b6b7",
+  "final/later-Codex.json.xz": "5191ff862644d066ce456476f9f929deef0025dd81d78812c9f493457cfa509a",
+  "final/order-Codex.json": "960b5a000855f427c8aa60731d70ec5b257ea9d41ef11bf508e5e4035b0cb747",
+  "final/ownership-Codex.json": "6bcc3509c9aa37fb907eabea8a89be95ef2ebb3c9c3d3ca66b319b421b53a8eb",
+  "final/partial-Codex.json": "719eac03b0ee1f34395dd2996abea8f5b81e4cf263754e0b10791e094f95acf3",
+  "final/pricing-Codex.json": "5f9f148de88ce7952689e54c273ad5412c263cb41336e4d09b7c5a35044daccc",
+  "final/probe-trace-Codex.json": "0c9bbad792f5d0218e546543e37c29fa1bcf7057a519a839d14420058b43b7ac",
+  "final/probe-trace-Codex.json.xz": "c6bfcd22373ec7f3bc68e7240e097b6c1d6645363d6e447c99113bb5af53ec07",
+  "final/products-Codex.json": "816347031d038dc3b44fbedd70eb1c6168d27415570772909f9de62d8db5e930",
+  "final/products-Codex.json.xz": "34d3a1e19dbba6436fb9120ba377aa8ab2d763264461514a23c43664fecad4ea",
+  "final/requests-Codex.json": "c1575465e7fe88634473366536ece7877710d1e7f6bf984a869501e1a43db085",
+  "final/residual-Codex.json": "22bc69fabcb300bca1ee15110b54850298c3a51e1220cdc38137943dac2508c5",
+  "final/residual-Codex.json.xz": "f338cc43ea132e1015488d32d3d7d8babf3227b177a801a4af7deb1be4ec02aa",
+  "final/screen-selected-Codex.json": "21177ccb60554714d8edc5b74b8d3e3a0defb609aef6115f89f4af3df7b7fbac",
+  "final/screen-selected-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "final/separate-Codex.json": "2b382e1e2b6df7c497026a22f11ead5323e24efcaac2980384e1e79e7ed73493",
+  "final/state-Codex.tsv": "2833697e59a29610ddfab6ddc68e14c58abf1ca44fb5591c5b98ed1aa1e28dba",
+  "final/timing-Codex.json": "d5060cfe59ecccdb95888cda41327f88b51187c40b89e879be4a88bfb1cce2d4",
+  "final/timing-Codex.json.xz": "2a710c70079948395cd0e180f99e741b590f98dc7ed2628e50f40b76f4961608",
+  "final/trace-Codex.json": "f6e85f8bbc994c7535268dba7b7adb41ff983397e69be368959e1342db9de922",
+  "final/trace-Codex.json.xz": "1c359b0f1154978d8090d71efd94eb8ff6aa35fc1c61729aacb1988eed5ed992",
+  "final/trace-pairs-Codex.json": "fc9f165c99cdb7f30c5dfabce137e718a4c37e38be734899287a8007b77b8896",
+  "final/trace-pairs-Codex.json.xz": "b8fbbce9b1394bda0de39c243515e8cd2fce4924a3ec66bd59225706b0630b82",
+  "final/variables-Codex.tsv.xz": "6411aab7090963ed7e0f0dd2d618929b51a3a13e62763ba755549a18be72f295",
+  "fixtures-Codex.py": "739790a7c06bb0e83e7bce3a014e71438112fb9c79aac34f0d33bcb60cc72095",
+  "guard-revisions-Codex.json": "d753fb8ab5b7413ab767f67b4ea7792c1a0d075587a16f0c5ce7cb8cedd6f3cd",
+  "guard-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "guard-visits-Codex.json": "7fb2c268b554a1990f0e6eaba577d74d04154a4c0778dbd01d437cfbc220befe",
+  "guard-visits-Codex.json.xz": "e3b9ea6a76fa75d2f299c3fcfcd34ad15445d398132ab5923be542b81c4e49d9",
+  "holdout-Codex.py": "813450914fd33df81cdcbb6e6329d8300e9d5c771e0e84ece38a6d4a4b884d09",
+  "inventory-Codex.py": "0c9676acfccaf6f882c75b99e7a8dd17e1b3c31ccecc832f683c193fb6661df4",
+  "isolate-Codex.py": "9a1942aa01dca5dbbbe6f7fd38d0741ebfc12b25971619cc90cb6ace4ed318f2",
+  "joined-revisions-Codex.json": "d5591f48c5a9e905360f00b8383b3d348cd38bdc68a9a035768ec3e930bfd283",
+  "joined-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "joined-visits-Codex.json": "9b4da8aecb4d2353dc6844c0f28d4f048cfbbcf649641008c068df09530c90a6",
+  "joined-visits-Codex.json.xz": "864bdd7dd0c27e6a33bf4274fe47e2d34bb9710614ccbcc0c7472649128de3b1",
+  "literal-sites-Codex.tsv": "ef75976867ba4b6a1271975a5088ab61859849c66773340eb8b3f3c37a0acd91",
+  "literals-Codex.py": "98ddddbc24641acdb00653818c4b2d65b5cad10a876624d1b192f6a374c7b2e0",
+  "neutral-revisions-Codex.json": "fa482d14547f084b077c2f3e5c62ac4add1ea6fb8ee7d95c166b5feb2b36b692",
+  "neutral-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "neutral-visits-Codex.json": "204d1e57d0833753dd74d4019f1b280e7f15ade187d65ebaff3ea7f350a3c373",
+  "neutral-visits-Codex.json.xz": "e3b9ea6a76fa75d2f299c3fcfcd34ad15445d398132ab5923be542b81c4e49d9",
+  "ownership-Codex.json": "6bcc3509c9aa37fb907eabea8a89be95ef2ebb3c9c3d3ca66b319b421b53a8eb",
+  "ownership-Codex.py": "0bb7cd9481408019a0d0e49c1e1184f6baaa08b3048095156d4f3164b8710c51",
+  "panels-Codex.py": "41927e9f6dc1efa09d009988a49957753aadb237162d38dbb23fdb02300a60af",
+  "profile-diff-Codex.json": "f22931c15f4ead65489631a827cc31d9cedfe9ce567fa08d9ae88d3a136f88ba",
+  "profile-diff-Codex.py": "fa87fad8abc5f4ae282bdf248eb35e9213e65bc899380e25804c9487d9d69ae1",
+  "recent-revisions-Codex.json": "25217e74a1fe53c09a7d3e32d79f6ceabe23bd691bd0ae0f3e7fd46cb688adee",
+  "recent-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "recent-visits-Codex.json": "6a5db293c151539c2f01afe936a01aef0806d6845372719493dc8927ac53a0b6",
+  "recent-visits-Codex.json.xz": "bac5ca47958e535d98769eb22d2b50589359b2cab7aa6a0aee2dcf6cf279737c",
+  "requests-Codex.json": "c1575465e7fe88634473366536ece7877710d1e7f6bf984a869501e1a43db085",
+  "requests-Codex.py": "767b14afea777ec91fe0c9069cbfae56e0d5b634e53776176a038e5a532a0dbe",
+  "revisions-Codex.py": "21eb56d4f691f490354b7c845c0e22f83ab038b3a3371bbe063dad5950c5ea43",
+  "revoke-revisions-Codex.json": "e29ceac5fa68cc40d4aa8cd3dc76cf137c413c6192e82738e10e8abe01583645",
+  "revoke-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "revoke-visits-Codex.json": "c3ef03dd85be92ec949f07cdbd99a7517a7da9a1d7b18cee6bbc1e2ca9c39c69",
+  "revoke-visits-Codex.json.xz": "bac5ca47958e535d98769eb22d2b50589359b2cab7aa6a0aee2dcf6cf279737c",
+  "separate-Codex.py": "f190019feb649cd57bc540b44c752d5e04f0b39e92eb3261587977ec319ff1a1",
+  "spacing-revisions-Codex.json": "83c5b3e1470896d2eb1b38b06520aaba6ea4cb0ebfd3b7131a2bc9f3bbff6861",
+  "spacing-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "spacing-visits-Codex.json": "d3f6b9f2bee57f6d73faeb03aa550b339903d196d9a9427b909f0bca22f823bc",
+  "spacing-visits-Codex.json.xz": "8e73da0bfff77740425f80e535dec9ee14ad5f877022cdb3bc7d8abe57ecf05c",
+  "suffix-revisions-Codex.json": "be27f9d309dd709123ccb0cb52620a51c9a1be08f020906cdc8dd53239752f63",
+  "suffix-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "suffix-visits-Codex.json": "d50402b0eff57be047ccd33964b473c885584c5fb56f7107098f58d3d0e8dc4a",
+  "suffix-visits-Codex.json.xz": "5584ee927f0d77d47541bc0e4203c50aa61c17f36f5269deefc006a82c92fc20",
+  "timing-Codex.json": "fe8f592e59279c2239459eb2b739449ffde85b3fd85337cb98908510df51aaef",
+  "timing-Codex.json.xz": "6fc9044306148e3ecaa910d1148f988297b11591210226132db267b40d6062c8",
+  "timing-Codex.py": "0ff1c6da2cdeb7b2a0efe0846cd88814e996205b67a8a6bbef658e645ae01cb5",
+  "trace-Codex.py": "d044cca0bb63d123220150a775e9c89f1548347999793433aae15f91115c3f73",
+  "trace-pairs-Codex.json": "98dc7ea973bb8e2f3ccb3104e13481006a3937fb0e890156460249b1c916ea9e",
+  "trace-pairs-Codex.json.xz": "3a74dda1fae7744274363867226b9a1753017205d49d1601a572875e14bca247",
+  "trials-Codex.py": "9ca4e2bb6d17e40443a5817ba4a6d9b7dc6e909486c32f111931eb5e45af0948",
+  "verbs-revisions-Codex.json": "024288cb39db69edea59ad204f5d437a6d1816179b9a6c044881d31934ff3a0a",
+  "verbs-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "verbs-visits-Codex.json": "4666c63945857a092249ace98eec4eb8188e171dd565a1edf29db79f6eb51c5f",
+  "verbs-visits-Codex.json.xz": "d86ad293f4a03baa464ac157f0cdfc607720a606bbf07dc819f0f5eece5b3834",
+  "wide-revisions-Codex.json": "c6c1393de4eab5ed72e43d5a1aee141c5f7f177b5e79e91eac590145b727c147",
+  "wide-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "wide-visits-Codex.json": "732ee9b2d1b5a0c857ac552cf4d1033402e0becd70bc24c11f8701167fad230c",
+  "wide-visits-Codex.json.xz": "d9147d72324b5c353f38426cca1bd77cd1dfd2f96c4604a5168fc37028046e48",
+  "words-revisions-Codex.json": "aa2924e9c7133f7743c2a9689dcbc82869c4e61985fdf9a39dc1445cd2db122c",
+  "words-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "words-visits-Codex.json": "aa5a6a4664adc7846a999534cb4dc9b8f392564308866d7221b4371b7bf1dc1a",
+  "words-visits-Codex.json.xz": "08d60ee07e0cce3aacd0db1d1307ddb12cd6dd3c96ad46a2e5469c254226d54e"
+ },
+ "freeze": "4df5077f8f30423d0b96797180e2dbb76bb1a3df",
+ "history": {
+  "archives": {
+   "approval": "99b86cd6cf7eb807b06874abbd62fe4e8a60489c0df6bab59bdf9135028cab14",
+   "constraints": "a04e0d7c9bd54a136d191e3d8a11aff2207faf5a194476d34f88feff2a34eaac",
+   "dialogue": "a9c6be46199fae58b3ed83f88bef626c20b11e5254692656b36fb6d6571b925f",
+   "full-selected": "3d4e449f30f88ac2be243155436dee4e6291dca24359605bcc032a623c9b7ef2",
+   "products": "34d3a1e19dbba6436fb9120ba377aa8ab2d763264461514a23c43664fecad4ea",
+   "screen-selected": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de"
+  },
+  "compared": 174,
+  "independent": 49,
+  "team": 192
+ },
+ "status": "approved for implementation and repeat evaluation only",
+ "variables": {
+  "added": 42,
+  "changed": 75,
+  "changed_scopes": [
+   "CartCheck.active_review.<locals>.<genexpr>@11721",
+   "CartCheck.active_review@11714",
+   "CartCheck.check_cart.<locals>.<genexpr>@11953",
+   "CartCheck.check_cart@11899",
+   "CartCheck.check_points.<locals>.<lambda>@11850",
+   "CartCheck.review_facts@11675",
+   "CartCheck.review_objective@12138",
+   "CartCheck.review_price@12048",
+   "CartCheck.review_problem@11986",
+   "CartCheck.review_verdict.<locals>.<genexpr>@11775",
+   "CartCheck.review_verdict@11741",
+   "CartFill.carry_plan@12739",
+   "CartFill.complete_cart@12687",
+   "CatalogNotes.title_value@4231",
+   "CatalogRows.twins.<locals>.agree@3535",
+   "Chains.link_check.<locals>.<lambda>@8877",
+   "Chains.link_drops.<locals>.<genexpr>@8999",
+   "Chains.link_drops@8996",
+   "Chains.search_values@8958",
+   "Ending.assignments_fit.<locals>.<genexpr>@12988",
+   "Ending.assignments_fit.<locals>.<genexpr>@13000",
+   "Ending.assignments_fit@12981",
+   "Follow.ask_plan@9646",
+   "Interview.note_reply@7931",
+   "Loom.refuse_holds@14528",
+   "Request.described@3082",
+   "Request.own_condition.<locals>.<lambda>@3040",
+   "Request.untested@3122",
+   "_bare_need@1170",
+   "_m@1099",
+   "_t@699"
+  ],
+  "existing_uses": 64495,
+  "indirect_added": 2,
+  "indirect_removed": 0,
+  "introduced": {
+   "<module>@1": [
+    "ALNUM",
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.active_review.<locals>.<genexpr>@11721": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.active_review@11714": [
+    "PROOF"
+   ],
+   "CartCheck.check_cart.<locals>.<genexpr>@11953": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.check_points.<locals>.<lambda>@11850": [
+    "ALNUM"
+   ],
+   "CartCheck.named_improves@11794": [
+    "CONFIRMED"
+   ],
+   "CartCheck.review_facts@11675": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.review_objective@12138": [
+    "CONFIRMED"
+   ],
+   "CartCheck.review_price@12048": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.review_problem@11986": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.review_requirement@12015": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartCheck.review_verdict.<locals>.<genexpr>@11775": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "CartFill.carry_plan@12739": [
+    "CONFIRMED"
+   ],
+   "CartFill.complete_cart@12687": [
+    "CONFIRMED"
+   ],
+   "CatalogNotes.title_value@4231": [
+    "ALNUM"
+   ],
+   "CatalogRows.twins.<locals>.agree@3535": [
+    "ALNUM"
+   ],
+   "Chains.link_check.<locals>.<lambda>@8877": [
+    "ALNUM"
+   ],
+   "Chains.link_drops.<locals>.<genexpr>@8999": [
+    "ALNUM"
+   ],
+   "Chains.search_values@8958": [
+    "ALNUM"
+   ],
+   "Ending.assignments_fit.<locals>.<genexpr>@12988": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "Ending.assignments_fit.<locals>.<genexpr>@13000": [
+    "CONFIRMED",
+    "PROOF"
+   ],
+   "Follow.ask_plan@9646": [
+    "ALNUM"
+   ],
+   "Interview.note_reply@7931": [
+    "recent",
+    "reported"
+   ],
+   "Loom.refuse_holds@14528": [
+    "CONFIRMED"
+   ],
+   "Request.described@3082": [
+    "ALNUM"
+   ],
+   "Request.own_condition.<locals>.<lambda>@3040": [
+    "ALNUM"
+   ],
+   "Request.untested@3122": [
+    "ALNUM"
+   ],
+   "_bare_need@1170": [
+    "ALNUM"
+   ],
+   "_m@1099": [
+    "ALNUM"
+   ],
+   "_t@699": [
+    "ALNUM"
+   ]
+  },
+  "matched": 19239,
+  "new_uses": 56,
+  "unmatched": 0
+ }
+}
