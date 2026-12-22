@@ -1969,8 +1969,8 @@ class Runtime:
     if self.finished or self.broke or self.left()<1 or getattr(self,'hold_exit',False):
       return self.blocked('closed')
     if name in(buy,end):
-      order,decline=self.is_buy(name,args),self.is_refuse(name,args)
-      if order==decline:
+      od,decline=self.is_buy(name,args),self.is_refuse(name,args)
+      if od==decline:
         return self.blocked('terminal mode')
       if decline and getattr(self,'rescue_log',None) and not self.gate_due('end'):
         try:result=self.rescue_empty()
@@ -1979,30 +1979,30 @@ class Runtime:
           self.rescue_log=None
           result=None
         if self.finished or self.broke or not self.left() or getattr(self,'hold_exit',False):return result
-      if order and self.consent and getattr(self,'approved_scope',None) and self.approved_scope!=self.approval_scope(self.approved_scope[0]):
+      if od and self.consent and getattr(self,'approved_scope',None) and self.approved_scope!=self.approval_scope(self.approved_scope[0]):
         self.consent=''
         return self.blocked('order not verified')
-      if order and(self.stale_order==self.cart_lines or self.stopped() or not self.basket_ok() or not self.choice_ready() or self.gate_due('choose')):
+      if od and(self.stale_order==self.cart_lines or self.stopped() or not self.basket_ok() or not self.choice_ready() or self.gate_due('choose')):
         return self.blocked('order not verified')
-      if order and getattr(self,'free_delivery',None):
-        receipt=self.cart_view
+      if od and getattr(self,'free_delivery',None):
+        rc=self.cart_view
         sku=self.free_delivery
         if (self.cart_lines!={sku:1} or not (getattr(self,'direct_edit',False) or getattr(self,'delivery_step',None)==self.step)
         or getattr(self,'cart_seen_at',None)!=self.step or self.step!=self.env.count or self.step!=len(steps)
-        or not isinstance(receipt,dict) or not isinstance(receipt.get('cart'),list) or len(receipt['cart'])!=1
-        or not isinstance(receipt['cart'][0],dict) or receipt['cart'][0].get('sku')!=sku
-        or set(receipt['cart'][0])-{'sku','qty','quantity','price','stock','currency'}
-        or set(receipt)-{'ok','cart','total','currency','discount','tax','service_fee','platform_fee','shipping','delivery','shipping_fee','delivery_fee'}
-        or not (fees:=[receipt[k] for k in('shipping','delivery','shipping_fee','delivery_fee') if k in receipt])
+        or not isinstance(rc,dict) or not isinstance(rc.get('cart'),list) or len(rc['cart'])!=1
+        or not isinstance(rc['cart'][0],dict) or rc['cart'][0].get('sku')!=sku
+        or set(rc['cart'][0])-{'sku','qty','quantity','price','stock','currency'}
+        or set(rc)-{'ok','cart','total','currency','discount','tax','service_fee','platform_fee','shipping','delivery','shipping_fee','delivery_fee'}
+        or not (fees:=[rc[k] for k in('shipping','delivery','shipping_fee','delivery_fee') if k in rc])
         or any(not (type(f) in(int,float) and f==0 or isinstance(f,str) and rx(r'0(?:[.]0+)?(?: '+self.rows[sku]['currency']+r')?',f.strip()) and self.price_figure(f)==0) for f in fees)):
           return self.blocked('delivery charge unverified')
-      if order and getattr(self,'choice_ceiling',None):
+      if od and getattr(self,'choice_ceiling',None):
         sku,unit,limit,inclusive=self.choice_ceiling
         cost=self.cart_total()
         if (self.cart_lines!={sku:1} or self.rows.get(sku,{}).get('currency')!=unit
         or self.money and self.money!=unit or cost is None or not 0<=cost<=limit or not inclusive and cost==limit):
           return self.blocked('choice total unverified')
-      if self.gate_due('order' if order else 'end'):
+      if self.gate_due('order' if od else 'end'):
         return self.blocked('required step pending')
       if len(steps)==getattr(self,'delivery_stop',None) or len(steps)==getattr(self,'terminal_at',None) or decline and len(steps)==getattr(self,'decline_at',None):
         return self.blocked('payment pending')
@@ -2011,12 +2011,12 @@ class Runtime:
     if name==ed and(self.cancelled or not self.choice_ready()):
       return self.blocked('choice incomplete or cancelled')
     if name==ask:
-      text=max(_strings(args),key=len,default='')
-      if not text or self.msg_used>=self.msg_limit or self.forbids_message(text) or not self.send_allowed(text):
+      tx=max(_strings(args),key=len,default='')
+      if not tx or self.msg_used>=self.msg_limit or self.forbids_message(tx) or not self.send_allowed(tx):
         return self.blocked('message unavailable')
-      bound=(self.step+1,self.approval_scope(text)) if self.cart_lines and self.order_question(text) else None
+      bound=(self.step+1,self.approval_scope(tx)) if self.cart_lines and self.order_question(tx) else None
       sent=(self.step+1,self.order_key()) if self.msg_used and self.cart_lines and not any(p['when']=='end' for p in self.process) else None
-    if name==buy and order and (self.step==getattr(self,'paid_now',-1) or (paid:=getattr(self,'paid_at',None)) and paid<=self.step<=getattr(self,'paid_echo',paid)):
+    if name==buy and od and (self.step==getattr(self,'paid_now',-1) or (paid:=getattr(self,'paid_at',None)) and paid<=self.step<=getattr(self,'paid_echo',paid)):
       self.hold_exit=True
       return self.blocked('payment recorded')
     at,paused,ct=self.clock(),self.env.paused,self.env.count
@@ -2036,7 +2036,7 @@ class Runtime:
       and 1<=self.step<=min(3,self.max_steps) and getattr(self,'delivered_at',0)==self.step-1
       and name==(ed,ask,buy)[self.step-1]):
         self.delivered_at=self.step
-        if (self.step==3 and order and ((prior:=getattr(self,'delivered_order',False)) or getattr(self,'sale_ok',False)) and self.consent
+        if (self.step==3 and od and ((prior:=getattr(self,'delivered_order',False)) or getattr(self,'sale_ok',False)) and self.consent
         and self.consent==self.order_key()):
           if 'finished' in self.view:
             if self.payment_recorded(_no_retry(d['observation'])):
@@ -2059,7 +2059,7 @@ class Runtime:
         and o==self.cart_view and o['ok'] is True and o['cart']==[args] and type(o['cart'][0]['qty']) is int
         and type(o['total']) in(int,float) and o['total']==self.payable==self.cart_total() and o['currency']==self.money):
           self.warning_at+=1
-        if name==buy and order and o==self.delivered_warning and o['pending'] is True:
+        if name==buy and od and o==self.delivered_warning and o['pending'] is True:
           self.decline_at=self.step
       if getattr(self,'pending_lines',None) is not None:
         if (name==ed and d and self.cart_lines==self.pending_lines
@@ -2103,7 +2103,7 @@ class Runtime:
       and 1<=self.step<=min(3,self.max_steps) and getattr(self,'checkout_step',0)==self.step-1
       and name==(ed,ask,buy)[self.step-1]):
         self.checkout_step=self.step
-      sale=name==buy and order and d
+      sale=name==buy and od and d
       due=getattr(self,'retry_at',None) if sale else None
       if (sale and((due is not None
       and(self.step==self.retry_at and self.direct_result(d)
@@ -2221,7 +2221,7 @@ class Runtime:
       if ct<2 and d and d.get('replayed',False) is not False:self.uncounted_prefix=True
       if (name in(buy,ed) and d and d.get('finished') is False
       and self.step<len(steps)+1==self.env.count and ct==len(steps)
-      and(name==buy and order and [r[3] for r in steps]==[ed,ask] and len(self.tools)==4
+      and(name==buy and od and [r[3] for r in steps]==[ed,ask] and len(self.tools)==4
       and all(r[0]==j and r[6]==1 for j,r in enumerate(steps,1))
       or name==ed and getattr(self,'delayed_order_step',None)==ct)):
         if name==buy and self.env.count==self.max_steps:self.order_budget_spent=True
@@ -2260,9 +2260,9 @@ class Runtime:
           linked=False
           for part in re.split(r'[.!?;\n]',_dump(d.get('observation')).lower().replace('_',' ')):
             part=re.sub(r'\bno further actions? (?:is |are )?(?:needed|required)\b|\b(?:no|without)(?: (?:a|any|additional|new|further))? (?:charge|payment|refund|debit|fee|cost|penalty)s?\b|\b(?:already|was|has been) (?:voided|cancelled|refunded)\b','',part)
-            current=sr(action,part)
-            if (linked or current) and sr(effect+'|'+forbidden,part):self.hold_exit=True
-            linked=current and(not part.startswith('closed',current.start()) or sr(r'\b(if|when|will|would|must|once)\b',part) or sr(action,part[current.end():]))
+            cu=sr(action,part)
+            if (linked or cu) and sr(effect+'|'+forbidden,part):self.hold_exit=True
+            linked=cu and(not part.startswith('closed',cu.start()) or sr(r'\b(if|when|will|would|must|once)\b',part) or sr(action,part[cu.end():]))
     except Exception:
       if name not in reads:
         self.env.broke=True
@@ -2291,68 +2291,68 @@ class Runtime:
         and(not self.env.grouped and 0<getattr(self.env,'rejected_read',0)<self.step and self.env.count==self.step+1 or
         self.env.grouped and self.step>self.env.count and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0)))):
           self.confirming_key=None
-        self.message_evidence(text,d.get('observation'),(direct:=self.direct_result(d)),
+        self.message_evidence(tx,d.get('observation'),(direct:=self.direct_result(d)),
         (sent is None or d.get('replayed',False) is False and type(d.get('step')) is int
         and d['step']==self.step and sent==(self.step,self.order_key()))
-        and(bound is None or not d.get('error') and d.get('ok',True) is True and d.get('truncated',False) is False and bound==(self.step,self.approval_scope(text))),
+        and(bound is None or not d.get('error') and d.get('ok',True) is True and d.get('truncated',False) is False and bound==(self.step,self.approval_scope(tx))),
         d)
         if self.field_terms() or hasattr(self,'field_review'):
-          current=direct or self.wire_reply(d)
-          reply=d['observation'] if (current and d['step']==self.step==len(steps) and(self.step==self.env.count
+          cu=direct or self.wire_reply(d)
+          rp=d['observation'] if (cu and d['step']==self.step==len(steps) and(self.step==self.env.count
           or self.env.grouped and not self.env.unused and not self.env.kept and d.get('replayed') is False
           and self.step>self.env.count and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0)
           or self.env.count==self.step+1 and d.get('replayed') is False and not self.env.unused
           and 0<getattr(self.env,'rejected_read',0)<self.step)) else None
-          deferred=(not hasattr(self,'waiting_field') and self.msg_used==self.msg_limit==1 and not self.process and not self.cart_lines
+          df=(not hasattr(self,'waiting_field') and self.msg_used==self.msg_limit==1 and not self.process and not self.cart_lines
           and len(self.items)==len(self.rows)==len(self.named_rows)==len(self.named_terms)==1
           and not set(self.schemas)-{ask,ed,buy,end} and(term:=next(iter(self.named_terms.values())))[1:]==(None,True)
           and(cat:=next(iter(self.named_terms)))==next(iter(self.named_rows.values()))[0]
-          and isinstance(self.items[0].shelf,str) and self.items[0].shelf.casefold()==cat and term[0].casefold() in text.casefold())
+          and isinstance(self.items[0].shelf,str) and self.items[0].shelf.casefold()==cat and term[0].casefold() in tx.casefold())
           review=getattr(self,'field_review',None)
           if (not review and self.msg_used==1 and not self.cart_lines and len(self.items)==len(self.named_terms)==1
           and(asked:=next(iter(self.named_terms.values())))[1:]==(None,True)
-          and self.gate_due('order') and rx(r'\s*(?:which|what) '+esc(asked[0])+r' (?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:it|the \w+) have)\?\s*',text,re.I)):
+          and self.gate_due('order') and rx(r'\s*(?:which|what) '+esc(asked[0])+r' (?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:it|the \w+) have)\?\s*',tx,re.I)):
             review=self.named_terms.copy()
-          previous=next(iter(self.named_terms.items())) if not self.cart_lines and len(self.items)==len(self.named_terms)==1 else None
+          pv=next(iter(self.named_terms.items())) if not self.cart_lines and len(self.items)==len(self.named_terms)==1 else None
           if not (self.rescue_log and self.cart_lines and not self.consent and not self.approval_due() and not self.gate_due('order')
           and len(self.named_terms)==1 and(t:=next(iter(self.named_terms.values())))[1] and t[2] and self.basket_ok()
-          and isinstance(reply,dict) and len(reply)==1 and set(reply)<={'reply','answer','response','value'}
-          and isinstance(w:=next(iter(reply.values())),str) and self.repeated_field(t[0],text,w)):self.field_answer(reply)
-          if (previous and previous[1][1] and(previous[1][2] or reply is None) and not self.named_terms and self.gate_due('order')
-          and(reply is None or isinstance(reply,dict) and(reply.get('truncated') is True or len(reply)==1
-          and set(reply)<={'reply','answer','response','value'} and((v:=next(iter(reply.values()))) is None or isinstance(v,str) and not v.strip())))):
-            self.field_review=dict([previous])
-            self.field_guard=(previous[0],previous[1][1])
-          if review and not self.named_terms and(hasattr(self,'field_review') or not isinstance(reply,dict) or len(reply)!=1
-          or not set(reply)<={'value','answer','response','reply'} or not isinstance((said:=next(iter(reply.values()))),str)
+          and isinstance(rp,dict) and len(rp)==1 and set(rp)<={'reply','answer','response','value'}
+          and isinstance(w:=next(iter(rp.values())),str) and self.repeated_field(t[0],tx,w)):self.field_answer(rp)
+          if (pv and pv[1][1] and(pv[1][2] or rp is None) and not self.named_terms and self.gate_due('order')
+          and(rp is None or isinstance(rp,dict) and(rp.get('truncated') is True or len(rp)==1
+          and set(rp)<={'reply','answer','response','value'} and((v:=next(iter(rp.values()))) is None or isinstance(v,str) and not v.strip())))):
+            self.field_review=dict([pv])
+            self.field_guard=(pv[0],pv[1][1])
+          if review and not self.named_terms and(hasattr(self,'field_review') or not isinstance(rp,dict) or len(rp)!=1
+          or not set(rp)<={'value','answer','response','reply'} or not isinstance((said:=next(iter(rp.values()))),str)
           or self.field_halt(said)):
             check=review.copy()
-            self.field_answer(reply if hasattr(self,'field_review') else d['observation'],check)
+            self.field_answer(rp if hasattr(self,'field_review') else d['observation'],check)
             match=next(((c,t[1]) for c,t in check.items() if t[1]),())
             if not hasattr(self,'field_review') or match:
               self.field_review=review
               self.field_guard=match
           fabrics=('cotton','polyester','silk','rayon','linen','denim','velvet','tweed','wool','nylon','hemp','leather','jute','bamboo','flax','sisal','ramie','modal','lyocell','cashmere','mohair','alpaca','angora','merino','acrylic','spandex','viscose','acetate')
-          if deferred and next(iter(self.named_rows.values()))[1] not in('spandex','elastane','lyocell','modal','rayon','viscose'):
+          if df and next(iter(self.named_rows.values()))[1] not in('spandex','elastane','lyocell','modal','rayon','viscose'):
             fabrics+=('lycra','tencel')
-          open_field=deferred and rx(r'\s*(?:which|what)\s+[^.!?\n]{1,120}\s+(?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:I|the \w+))\b[^.!?\n]{0,80}\?\s*',text,re.I)
-          need_value=open_field or deferred and(rx(r'\s*'+esc(term[0])+r' preference\?\s*',text,re.I)
-          or rx(r'\s*(?:for [^,.!?\n]{1,60},\s+)?(?:which|what) '+esc(term[0])+r' (?:do you (?:need|require|want|prefer)|would you (?:like|prefer))\?\s*',text,re.I))
-          if (deferred and(proposal:=rx(r'\s*(?:would|do) you (?:prefer|like|want) (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? '+esc(term[0])+r'\?\s*',text,re.I))
+          open_field=df and rx(r'\s*(?:which|what)\s+[^.!?\n]{1,120}\s+(?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:I|the \w+))\b[^.!?\n]{0,80}\?\s*',tx,re.I)
+          need_value=open_field or df and(rx(r'\s*'+esc(term[0])+r' preference\?\s*',tx,re.I)
+          or rx(r'\s*(?:for [^,.!?\n]{1,60},\s+)?(?:which|what) '+esc(term[0])+r' (?:do you (?:need|require|want|prefer)|would you (?:like|prefer))\?\s*',tx,re.I))
+          if (df and(proposal:=rx(r'\s*(?:would|do) you (?:prefer|like|want) (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? '+esc(term[0])+r'\?\s*',tx,re.I))
           and(proposal[2] or term[0].casefold()=='fabric' and proposal[1].casefold() in fabrics and proposal[1].casefold()!=next(iter(self.named_rows.values()))[1])):need_value=True
-          if (deferred and term[0].casefold()=='fabric' and(offer:=rx(r'\s*would (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? fabric be acceptable\?\s*',text,re.I))
+          if (df and term[0].casefold()=='fabric' and(offer:=rx(r'\s*would (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? fabric be acceptable\?\s*',tx,re.I))
           and {s.casefold() for s in offer.groups() if s}<=set(fabrics)-{next(iter(self.named_rows.values()))[1]}):need_value=True
-          if (deferred and need_value and self.named_terms.get(cat)==term and isinstance(reply,dict) and len(reply)==1
-          and rx(r'\s*yes[.!]?\s*',str(next(iter(reply.values()))),re.I)):self.waiting_field=True
-          if (deferred and not self.named_terms and(not isinstance(reply,dict) or len(reply)!=1
-          or not set(reply)<={'value','answer','response','reply'} or not isinstance((answer:=next(iter(reply.values()))),str)
-          or re.match(r'\s*please (?:hold off|wait|stop|pause)\b',answer,re.I)
-          or sr(r'\b(?:as long as|provided that|on condition that)\b',answer,re.I)
-          or term[0].casefold()=='fabric' and(pair:=rx(r'\s*([a-z]+) or ([a-z]+)[.!]?\s*',answer,re.I))
+          if (df and need_value and self.named_terms.get(cat)==term and isinstance(rp,dict) and len(rp)==1
+          and rx(r'\s*yes[.!]?\s*',str(next(iter(rp.values()))),re.I)):self.waiting_field=True
+          if (df and not self.named_terms and(not isinstance(rp,dict) or len(rp)!=1
+          or not set(rp)<={'value','answer','response','reply'} or not isinstance((av:=next(iter(rp.values()))),str)
+          or re.match(r'\s*please (?:hold off|wait|stop|pause)\b',av,re.I)
+          or sr(r'\b(?:as long as|provided that|on condition that)\b',av,re.I)
+          or term[0].casefold()=='fabric' and(pair:=rx(r'\s*([a-z]+) or ([a-z]+)[.!]?\s*',av,re.I))
           and {s.casefold() for s in pair.groups()}<=set(fabrics)-{next(iter(self.named_rows.values()))[1]}
-          or not answer.strip() or rx(r'\s*[a-z]{3,30} instead[.!]?\s*',answer,re.I) or(rx(r'\s*[a-z]{3,30}[.!]?\s*',answer,re.I) and(open_field or term[0].casefold()=='fabric'
-          and answer.strip().rstrip('!.').casefold() in fabrics) and answer.strip().rstrip('!.').casefold() not in('thanks','please','okay','sure','fine','agreed',next(iter(self.named_rows.values()))[1])) or re.match(r'\s*(?:defer|suspend|refuse|disregard|avoid|do not|don.t|change|hold off|please cancel)\b',answer,re.I) or rx(r'\s*(?:do nothing|buy now|maybe later)[.!]?\s*',answer,re.I) or need_value and rx(r'\s*yes,? please[.!]?\s*',answer,re.I) or rx(r'\s*for (?!'+esc(cat)+r', )[^,\n]+, I (?:need|require|want) [a-z -]+[.!]?\s*',answer,re.I)
-          or self.field_halt(answer) or rx(r'\s*for [^,\n]+, I (?:need|require|want) [^.\n]+ exactly "[^"\n]+"[.!]?\s*',answer,re.I))):
+          or not av.strip() or rx(r'\s*[a-z]{3,30} instead[.!]?\s*',av,re.I) or(rx(r'\s*[a-z]{3,30}[.!]?\s*',av,re.I) and(open_field or term[0].casefold()=='fabric'
+          and av.strip().rstrip('!.').casefold() in fabrics) and av.strip().rstrip('!.').casefold() not in('thanks','please','okay','sure','fine','agreed',next(iter(self.named_rows.values()))[1])) or re.match(r'\s*(?:defer|suspend|refuse|disregard|avoid|do not|don.t|change|hold off|please cancel)\b',av,re.I) or rx(r'\s*(?:do nothing|buy now|maybe later)[.!]?\s*',av,re.I) or need_value and rx(r'\s*yes,? please[.!]?\s*',av,re.I) or rx(r'\s*for (?!'+esc(cat)+r', )[^,\n]+, I (?:need|require|want) [a-z -]+[.!]?\s*',av,re.I)
+          or self.field_halt(av) or rx(r'\s*for [^,\n]+, I (?:need|require|want) [^.\n]+ exactly "[^"\n]+"[.!]?\s*',av,re.I))):
             self.waiting_field=True
         if (self.cancelled and direct and self.msg_used==d['step']==self.step==self.env.count==len(steps)
         and isinstance(self.last_message,str) and d['observation']==dict(reply=self.last_message)):
@@ -2366,7 +2366,7 @@ class Runtime:
           and 1<=d['step']==self.step==self.env.count==len(steps)<=self.max_steps
           and isinstance(msg,str) and ((plain:=((pkt:=d['observation'])==dict(reply=msg)))
           or isinstance(pkt,dict) and pkt.get('delivered',True)is True and any(pkt.get(k)==msg and set(pkt)<={k,'delivered'}for k in('reply','answer','response')))
-          and(row:=self.display_row()) and self.deferred_offer(text,row,msg.strip().lower(),plain))
+          and(row:=self.display_row()) and self.deferred_offer(tx,row,msg.strip().lower(),plain))
     else:
       if d is not None:
         if name==ed:self.direct_edit=self.direct_result(d)
@@ -2387,7 +2387,7 @@ class Runtime:
           or self.env.grouped and not self.env.unused and not self.env.kept and self.step>self.env.count
           and self.step==self.env.count+(getattr(self.env,'read_extra',0) or 0)))
         d['observation']=self.unspelled(name,d.get('observation'))
-        if name==buy and order and not d.get('finished'):
+        if name==buy and od and not d.get('finished'):
           o=d['observation']
           t=self.spoken(o)
           if (o in(dict(ok=False,notice=t),dict(refusal=[t])) or any(o==dict(observation={k:True},refusal=[t]) for k in('ok','fine','success','fine_flag','was_fine'))) and rx(r'(?:(?:one of )?(?:the|your|this|that|one|both|all) (?:selected )?(?:items?|products?|listings?|pick|selection|choice) (?:is|has|are|have) (?:now |just )?(?:sold[ -]out|out of stock|run out|gone|unavailable))(?:[.,] (?:please )?(?:(?:choose|pick|select|find) (?:a replacement|another (?:item|one|product)|a (?:new|different) (?:item|one|product))|do not retry(?: this (?:order|purchase))?))?[.!]?',t.strip(),re.I):
@@ -2397,7 +2397,7 @@ class Runtime:
         and self.same_listing(d,args)):
           self.stale_order=self.supply_hold
         else:self.supply_hold=None
-      if (name==buy and order and len(self.cart_lines)>1 and self.replacement_required(d)):
+      if (name==buy and od and len(self.cart_lines)>1 and self.replacement_required(d)):
         self.stale_order=self.supply_hold=self.cart_lines.copy()
       self.basket_effect(name,args,d)
     if d is not None:
@@ -10402,10 +10402,22 @@ class CartLines:
       self.unclear=True
     if rc and wr and self.recorded(reply) and self.step==len(es)==1==len(self.items)==n:
       q=self.request.strip().lower()
-      if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+)[.!]?$',q)) and type(x:=r.get('seller'))is str and x.strip() and x.strip().lower()!=m[1] and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1]:self.line_hold=i,'seller',y
-      if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',q)) and type(x:=r.get('pack_size'))is int and x>0 and type(y:=self.rows[i].get('pack_size'))is int and x!=y and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]):self.line_hold=i,'pack_size',y
+      last=re.split(r'(?<=[.!?])\s+',q)[-2:]
+      fs={}
+      bad=False
+      for q in reversed(last):
+        if (m:=re.search(r'(?:^|[.!?]\s+)only (?:buy|order|purchase) from ([\w-]+(?: (?!or )[\w-]+){0,2})[.!]?$',q)) and type(x:=r.get('seller'))is str and x.strip() and type(y:=self.rows[i].get('seller'))is str and y.lower()==m[1] and 'seller' not in fs:
+          fs['seller']=y
+          bad|=x.strip().lower()!=m[1]
+          continue
+        if (m:=re.search(r'(?:^|[.!?]\s+)only (?:accept|buy|order) a pack of (\w+)[.!]?$',re.sub(r'a (\w+)-pack\b',r'a pack of \1',q))) and type(x:=r.get('pack_size'))is int and x>0 and type(y:=self.rows[i].get('pack_size'))is int and 0<y<13 and m[1] in (str(y),'_ one two three four five six seven eight nine ten eleven twelve'.split()[y]) and 'pack_size' not in fs:
+          fs['pack_size']=y
+          bad|=x!=y
+          continue
+        break
+      if bad:self.line_hold=i,fs
     if (h:=getattr(self,'line_hold',None))and h[0]in ln:
-      if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and type(x:=r.get(h[1]))is type(h[2]) and x==h[2]:del self.line_hold
+      if rc and len(es)==1 and self.recorded(reply) and not self.unclear and not any(_cart_refused(z) or 'currency'in z and(type(c:=z['currency'])!=str or c.upper()!=str(self.rows[i].get('currency',c)).upper()) or any(z.get(k) for k in ('partial','stale','truncated','has_more','error')) for z in layers+[r]) and all(type(r.get(k))is type(v) and r[k]==v for k,v in h[1].items()):del self.line_hold
       else:self.unclear=True
     if self.basket_key()!=od:
       self.cart_at=self.step

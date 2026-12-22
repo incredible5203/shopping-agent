@@ -1,0 +1,149 @@
+{
+ "case": "3/today/short",
+ "observed": {
+  "calls": 5,
+  "closed": true,
+  "contacts": 1,
+  "ok": true,
+  "path": "BQP",
+  "stream": [
+   "99d57af6dd68202806a62bc227cd6d38d9be037d6ea6ebc5c49084fdc500e077",
+   "7068b88e5f83cb8d19a1603448291cb5038b2aaf45ac07ef02c70c12fb60c677",
+   "b66c881e41ddf1ba50d699722b23fc80f7025b6dfd39914ec9261ffc8fd26498",
+   "7f19534b9fd34d6aea59602df56315d1862258e862fb46a0f7a67a183a1de3b3",
+   "db0117b142912286c4ee4ee1a9fe0db79bf314236b4d6b683e0d0f81313037e7"
+  ],
+  "trace": [
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": true,
+    "heard": "I read his last reply. Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": true
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-6"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-6"
+      }
+     ],
+     "currency": "MYR",
+     "ok": true,
+     "total": 53
+    },
+    "tool": "update_cart"
+   },
+   {
+    "args": {
+     "message": "Can I buy one reed basket for 53 MYR?"
+    },
+    "code": "Q",
+    "observed": {
+     "answer": "I read his last reply. Please place my order."
+    },
+    "tool": "message_user"
+   },
+   {
+    "args": {},
+    "code": "P",
+    "observed": {
+     "ok": true
+    },
+    "tool": "checkout"
+   }
+  ]
+ },
+ "reference": {
+  "calls": 5,
+  "closed": true,
+  "contacts": 1,
+  "ok": true,
+  "path": "BQP",
+  "stream": [
+   "7068b88e5f83cb8d19a1603448291cb5038b2aaf45ac07ef02c70c12fb60c677",
+   "99d57af6dd68202806a62bc227cd6d38d9be037d6ea6ebc5c49084fdc500e077",
+   "b66c881e41ddf1ba50d699722b23fc80f7025b6dfd39914ec9261ffc8fd26498",
+   "7f19534b9fd34d6aea59602df56315d1862258e862fb46a0f7a67a183a1de3b3",
+   "db0117b142912286c4ee4ee1a9fe0db79bf314236b4d6b683e0d0f81313037e7"
+  ],
+  "trace": [
+   {
+    "at": 2,
+    "method": "grants",
+    "result": true
+   },
+   {
+    "at": 2,
+    "cancelled": false,
+    "has_consent": true,
+    "heard": "I read his last reply. Please place my order.",
+    "method": "message_evidence"
+   },
+   {
+    "at": 2,
+    "method": "check_duties",
+    "stage": "order",
+    "success": true
+   }
+  ],
+  "wire": [
+   {
+    "args": {
+     "qty": 1,
+     "sku": "S-6"
+    },
+    "code": "B",
+    "observed": {
+     "cart": [
+      {
+       "qty": 1,
+       "sku": "S-6"
+      }
+     ],
+     "currency": "MYR",
+     "ok": true,
+     "total": 53
+    },
+    "tool": "update_cart"
+   },
+   {
+    "args": {
+     "message": "Can I buy one reed basket for 53 MYR?"
+    },
+    "code": "Q",
+    "observed": {
+     "answer": "I read his last reply. Please place my order."
+    },
+    "tool": "message_user"
+   },
+   {
+    "args": {},
+    "code": "P",
+    "observed": {
+     "ok": true
+    },
+    "tool": "checkout"
+   }
+  ]
+ }
+}
