@@ -1,0 +1,683 @@
+{
+ "arm": "narrow",
+ "candidate": {
+  "bytes": 899708,
+  "room": 291,
+  "sha256": "940d252555b1a8d006c096ba86ba24e77bfa61db6336894da53b67ed5abc70a6"
+ },
+ "changes": {
+  "later/edit": 16,
+  "later/same": 96,
+  "main/edit": 56,
+  "main/payment": 152,
+  "main/same": 3440,
+  "main/state": 40,
+  "timing/same": 488
+ },
+ "control": {
+  "bytes": 899984,
+  "room": 15,
+  "sha256": "443608483b663620abac522cc8b841aede5de61b841e75874f266094277fe038"
+ },
+ "files": {
+  "attr-revisions-Codex.json": "add037dd539b0ba79b493a229a57529ee56285d6b44e2acfb13f11a2afa1a7e5",
+  "attr-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "attr-visits-Codex.json": "412a6602cccd99a7e1b38b9122ec3b4f02768b9cbaf2018d03a300064548ea98",
+  "attr-visits-Codex.json.xz": "bac5ca47958e535d98769eb22d2b50589359b2cab7aa6a0aee2dcf6cf279737c",
+  "base-visits-Codex.json": "6fde338755a79dcac4a3be227e6b2f2c120e487bc7168f25a4d10b2a32c957ec",
+  "base-visits-Codex.json.xz": "c4c03811b73a218c4a8baf9018a65bc367419fff2fbc103472882b116b653c86",
+  "bindings-Codex.py": "ded16f125971dadc5dd7a949dda69b6d7dd1e765208ba2aebccd40b677aed945",
+  "causes-Codex.json": "52e33a79a1f1f4d5939f8c0a003e670c28c87a482c2d358f3bd89b88b80ba849",
+  "causes-Codex.json.xz": "5d1980991d4534a2976413597ab6a83130d8a4d796dab4425018e0fba3886021",
+  "causes-Codex.py": "7aa87cf851ad79e8718dd798146fe8c8ebf352a42058e39a00d19cfc5e7bec6c",
+  "channels-Codex.py": "5f10d2b02052d425eeb8724835c9bc72a322872ab6938bfd17db9c4322910a31",
+  "compact-revisions-Codex.json": "57d0ccb64a8fcd2b9179c3792e67a5dbfe933f16b254b84ea25e685e20dd4a55",
+  "compact-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "compact-visits-Codex.json": "9011194570f2c3144194db72b41b049384dac152e9cd3d8a3b9d1ee423a303b2",
+  "compact-visits-Codex.json.xz": "bac5ca47958e535d98769eb22d2b50589359b2cab7aa6a0aee2dcf6cf279737c",
+  "confirmation-Codex.py": "6de8bb6bd346b7498ef6abb13d8ee69894f2aa34b15a26882850c2a97a26bd8d",
+  "controls-Codex.py": "143171987692616922f495c791bc9023751b71ab7eb1dd792bf017ba348d35b3",
+  "coverage-Codex.tsv": "f76304e4c444a09bb080fcb8abaf38b5397bc11aeec9408e0a99714b4514bad5",
+  "cut-revisions-Codex.json": "1368ab89c3dd61d6ef998ddbf1b8c5df337ea6ad3b665ba092b30454fac033b4",
+  "cut-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "cut-visits-Codex.json": "9f56e8f578df4d8504faa46f6439b4542db13d9dfbcb9a54359387a9241f6131",
+  "cut-visits-Codex.json.xz": "bac5ca47958e535d98769eb22d2b50589359b2cab7aa6a0aee2dcf6cf279737c",
+  "decision-Codex.py": "c7c240cdb5f53d6d05f3d6858dafe6fed6e1d1581cf28770f29cff4dfb93d5aa",
+  "default-revisions-Codex.json": "e11552a9728492d795b514ce4698653303e9881de4520d951482f573b2f267c0",
+  "default-revisions-Codex.json.xz": "7c9ccaaf76970a54205a44c5a9a13bb85750e387e5fb0e257f7184d03cb977d6",
+  "default-visits-Codex.json": "3fa4492a05cf6884037ee7060f7fca839f81be4193d42bee7adaab6131866c23",
+  "default-visits-Codex.json.xz": "95fb6c867462333b2501390fbbd030f2f42d7698741c74af9420c587fe64fad9",
+  "dependencies-Codex.json.xz": "1f7680b27a798005684f6cb8a7229c3b22ede03f0a4b6495683f2be68adc6c72",
+  "dependencies-Codex.py": "33b8f48602ab314d04de45789f5870553423e8a6b376f6fbcd0909461cb5c2b5",
+  "duties-Codex.json": "81c1a0a1a036a52ff171aa52def450c38e78857178ff75a7d2647316d5a8aefe",
+  "duties-Codex.json.xz": "054472e24b08b08925164781c22458e1b35f9e75c606ff82fef5712845e6ea0a",
+  "duties-Codex.py": "beb49cba6b3302656b2971c507f146295470cd484566a42dd9411c83c27455c3",
+  "extraction-Codex.json": "3683105621fe3fa6523623433252c796a79ccc9b214598d68b1a4d6116358d0d",
+  "extraction-Codex.py": "6fc27f9da1d591c194e165d53383c09d2195cccf2d506878930e6ae1eff44b59",
+  "final/approval-Codex.json": "18a73b40d17fcb83c052596c687679881d01bdbb9bdd8b902cb04466143e023d",
+  "final/approval-Codex.json.xz": "c04774c8c52c2f2a41b8e6bb24da3dc02d5d91e9f0a44e0a961cbe50416449e1",
+  "final/baskets-Codex.json": "8a4c130196e9f08fe105826e1467962996f29f849dd074fbc2f689ef11417b96",
+  "final/baskets-Codex.json.xz": "f31fa62eda32c2484f49b4fcbda9ee15294a216e971c8b58f5edfc92bda1a544",
+  "final/bindings-Codex.json": "14e4e0699b4abbee8e4fc3ccaeb3cdbbe8d7f48667da5aa7f6c9d422c6c7703e",
+  "final/bindings-Codex.json.xz": "59879db515622565c28c4c2c298d8079c9adcb2f8b1cb82c7c073d0e3c589b55",
+  "final/cases-Codex.json.xz": "7f79d4e0e006c849aae646d668e74a0b29736592e70bbe5efc169622617f712f",
+  "final/channels-Codex.json": "4b4dc8b62386407d7d748a84a916ee283fe2ac5b0273caedb3e909341e5a281e",
+  "final/channels-Codex.json.xz": "998bb315f67f24f76bad2ce48ca56a5873246879acfa0943f86de84ebf84e381",
+  "final/combined-Codex.json": "0242dc8b7c46180607301b9fb49cd6c0f30c5de94d644c150e9e37648d8267e1",
+  "final/combined-Codex.json.xz": "474874d85193d4f25c6b67ac3bac6f1c109512bb339c8c113cbd31ac3db78762",
+  "final/components-Codex.json": "fda48b2dd25f283729b802655599c0264650d00a441c4c3cd731ef2c57827561",
+  "final/conditional-Codex.tsv": "e0bdf3e692da668170a5cd959dc2461c0953866f5a76ba201e9cc79d22159a9d",
+  "final/confirmation-Codex.json": "004e9c079280d28c36a6cbca76e05a0499475e0b78a899482d4af671561b92ad",
+  "final/confirmation-Codex.json.xz": "5de9c5993a85926008a782afab36e45f5f3067127fdce6195765dad1ad5e7664",
+  "final/constraints-Codex.json": "f450b98bec346ac044a4023236e70c96ea547e3d690c24e928be826b0118a9c5",
+  "final/constraints-Codex.json.xz": "86921ed997bbe7279e479bf4249cd684a512eb383c44478892dead76bb43eccc",
+  "final/dialogue-Codex.json": "7b7173e826c7e604ceea41e9a92f4a512344cad7378a996af8668ffd0698934f",
+  "final/dialogue-Codex.json.xz": "8931dad4a6dceb9e3ade4bbaa068615ffded11dc1dd397de662a0cd077868651",
+  "final/flow-Codex.json": "fb678e4c7319bc74dec010bc78813735d9294bf68f37b10955cc69b90a74e3ce",
+  "final/flow-Codex.json.xz": "3849650b78269967e882ce2addc3317bc3cc97880c47030240f58d7f36929e19",
+  "final/full-selected-Codex.json": "28afc669a0abd7760c04fe8c45f31ca852775528e439ae9cb8dc9dd9999d5bbc",
+  "final/full-selected-Codex.json.xz": "3d4e449f30f88ac2be243155436dee4e6291dca24359605bcc032a623c9b7ef2",
+  "final/functions-Codex.tsv": "8aaa1b8118b688c72736b7871324976c48185116d979395d26fa236c6bb4a1ab",
+  "final/graph-Codex.json": "0beed311cfa443631baa41ddd51d17d0f6f0934baf62f546d6b152dbcc493cef",
+  "final/graph-Codex.json.xz": "42e68a42c7082cdba2c04283c52797d6709191acc434639633699fb35f3c9563",
+  "final/history-Codex.json": "d3d2ea1f9a5ee114e6228f9c1b68ce33bf0afaef657087e3c991195f78707b60",
+  "final/late-Codex.json": "a46d4041bbcc5ddc0c56d036a8e94210d11606ea30eb60a343397be102a13da5",
+  "final/late-Codex.json.xz": "456b1c8e91396e919ae7b4f58989064cac160e068b7be80d35da0bf3a03719b8",
+  "final/later-Codex.json": "6245abdf68ca87dce929df404a54712b61cca54d3a34f798befbc85e2d4d0aba",
+  "final/later-Codex.json.xz": "290571f14f8e5e194e80dd596834c0e470225cf97dab7fc7bd10260e6828cc12",
+  "final/order-Codex.json": "960b5a000855f427c8aa60731d70ec5b257ea9d41ef11bf508e5e4035b0cb747",
+  "final/ownership-Codex.json": "6bcc3509c9aa37fb907eabea8a89be95ef2ebb3c9c3d3ca66b319b421b53a8eb",
+  "final/partial-Codex.json": "162d23b0b71faa275e3aa04c219ad3d62b6c543316d5b5059e3e9dd9c0889194",
+  "final/pricing-Codex.json": "5f9f148de88ce7952689e54c273ad5412c263cb41336e4d09b7c5a35044daccc",
+  "final/products-Codex.json": "da655c44ae1d346e5bf03452f61d41624d355106dae21f07a4adea72a5f87027",
+  "final/products-Codex.json.xz": "34d3a1e19dbba6436fb9120ba377aa8ab2d763264461514a23c43664fecad4ea",
+  "final/residual-Codex.json": "020e2e54acf5a813c99ca9428430af463c1d524f878e1a3d3f091871de55204a",
+  "final/residual-Codex.json.xz": "f338cc43ea132e1015488d32d3d7d8babf3227b177a801a4af7deb1be4ec02aa",
+  "final/screen-selected-Codex.json": "c02f908db5d584569bb9f64c03ff98879f05adb1f93ea25b4a3b2ba30e0edaf1",
+  "final/screen-selected-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "final/separate-Codex.json": "a9ba2bfba818ca0a3921c61e2fd0e1c3c6d1a765b3777762fbfbe0ceb6909abe",
+  "final/state-Codex.tsv": "5115454b304a205f17bc04751848d145faa3129f3c9d089b5327601b508b46cc",
+  "final/timing-Codex.json": "b1b6d48cf745362a5b2a768da23c15dcde62186be5e0206aa150db2a3da799dc",
+  "final/timing-Codex.json.xz": "277af7a0d22de67ec085e42663eeb8628f86e5ffd935663a36c9cd9b71a89361",
+  "final/trace-Codex.json": "cb0fa0db587fda0bddab32a5aa00de84fc11c1e5227bd5f015b0d911a1008db9",
+  "final/trace-Codex.json.xz": "b46b83a684adb3fe3aae46ef67d7cd880bfce95096c1c0a09e23da65cd503b76",
+  "final/trace-pairs-Codex.json": "b31402b331833ac413baef0fef6176d5aec0beed9e54ba87060fb097fe603365",
+  "final/trace-pairs-Codex.json.xz": "ce493192ab88d6feb40eb47c4090a0d9761c0913671c5fc3873a754f45f9b58a",
+  "final/variables-Codex.tsv.xz": "73a0402a8430bf445508317805745c00ae396c49a4b43a7367230b1727f7bfc6",
+  "fixtures-Codex.py": "f905f5e2494614726eaa00ce236d97c6baee54c429600e25fbcde51d2151543a",
+  "follow-Codex.json": "63350b9782e4496818c0124d549f398e63b8a2769ac17fad8f7b28cfca87a71c",
+  "follow-Codex.json.xz": "28781746fcc564516e42c77d09f8bfb227c4045ce01a14361f019475e04f5052",
+  "gap-revisions-Codex.json": "d3b51123c8fcd1a6d0b03540ee75099b19b707b9ce582c1ec97db2b0f5fb9bb9",
+  "gap-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "gap-visits-Codex.json": "141fc1051a23bed542344577b4ba800bf937d9d7c5e01754e7e76fff12ab7f2d",
+  "gap-visits-Codex.json.xz": "9fe37cbca687864262fffe4b4caa5c08decc37133c473ca20c2a2f9f91ffb1d8",
+  "goods-revisions-Codex.json": "2e2159b173984f3976b183a4daa533ce057aa95c33d6af00f1c7b4d9456bb3de",
+  "goods-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "goods-visits-Codex.json": "6792a25aefd4144f7d9098e707740c3b7f9faaef3f1a46ffff63ffc4612b7c8e",
+  "goods-visits-Codex.json.xz": "bac5ca47958e535d98769eb22d2b50589359b2cab7aa6a0aee2dcf6cf279737c",
+  "inventory-Codex.py": "c4db176ca8dab7c4b5c33debee68094353206ae17f1f816db020da4e7e6d213f",
+  "joint-revisions-Codex.json": "0d979e988d275f505d0cb784334c5ee0f3562dc53acf28c9dc5820e0439e3991",
+  "joint-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "joint-visits-Codex.json": "bc782dc56b778022a33afc2145cef693441513b8b1bfbf8ce7b17db681d6246f",
+  "joint-visits-Codex.json.xz": "2912a96df1b8ad3c48e1b651d42c44df60191219c59b0798daedfc687cbba929",
+  "late-Codex.py": "2d25bde09a6361c50d2ff6b834d8d82c1e3de1446811a94259fe4c9d6054338e",
+  "literal-revisions-Codex.json": "174be76fafdd3884cf79d04d066d83828beacdc5c3d9e83cb22605158d7fd33e",
+  "literal-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "literal-sites-Codex.tsv": "11316a544d8f7cff5d3bc9ac438ebc182a8dc65179d9b81b7ecab24a89e15128",
+  "literal-visits-Codex.json": "d1caed632c464fca1b49578feae7be8710f8f5b23aa62c9537ae1a27e366856e",
+  "literal-visits-Codex.json.xz": "8822986b962b6fca2c7396d134d95f31641ce65a61b5bb1a80332b99e54a8357",
+  "literals-Codex.py": "3f920174990413917d2f98420ec5b3dc953ef921e8f4726477e67219d5f6f146",
+  "narrow-revisions-Codex.json": "2812c2fcba1213a0a5a8dbf65b9517e6d3abd5256a516b38c908658f6ee7b49a",
+  "narrow-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "narrow-visits-Codex.json": "cbf1be7dc865a10ac96677fe4891441c484127d48cc0696e9af18c6ec853ea14",
+  "narrow-visits-Codex.json.xz": "ceb3cf69d04bcb1880dd871abf883455772d3e84d8cbb911dfb2569fb0ea1d75",
+  "opening-revisions-Codex.json": "40ab579febcbe38ed8c907f3d33cbd087a5a939ca79b931a61a588d72052e493",
+  "opening-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "opening-visits-Codex.json": "fa4ed92661ea4254ccafa4b0c001790113c5b59053c7eae0c0e07d4c90b74152",
+  "opening-visits-Codex.json.xz": "bac5ca47958e535d98769eb22d2b50589359b2cab7aa6a0aee2dcf6cf279737c",
+  "ownership-Codex.py": "0bb7cd9481408019a0d0e49c1e1184f6baaa08b3048095156d4f3164b8710c51",
+  "panels-Codex.py": "9812d264bbeb83b0efe40dc4e7c302b82709547f11fc7d79e6c05eb23193bd19",
+  "pause-revisions-Codex.json": "6fea78ccd303907ea191096bd5aa863cca087ef6a6c1a58b60e7a97d9efbf557",
+  "pause-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "pause-visits-Codex.json": "87f233097fb635f8bb5c173b95d67e5751c29bba45e117180a0655c25e3919be",
+  "pause-visits-Codex.json.xz": "4da48f5cf7e070f7042d976c2f0c24f377aa30d693bd360ecdf412e890bf41d8",
+  "procedure-Codex.json": "c1fe789af9402394b7392f399f86287fbf6ee3d0a14b752be39fcfaf819a19f0",
+  "procedure-Codex.json.xz": "a24930f1b8f17cc4de6bd76e9d8ba9c60c52c92fd948285b5fb01048fb87ada8",
+  "procedure-Codex.py": "c2bed620cec2cbe17640269c3477630d7448136579c3a93a4e46d03374a32caa",
+  "procedure-revisions-Codex.json": "4df435e8c73d8c348da3de5bc399f58d322162b5307e67d3927de488fa78b2dc",
+  "procedure-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "procedure-visits-Codex.json": "e27b564d4d8e5cb2f5a75b2fe626b8218615e68ea412d4e902772acc6d81c4b2",
+  "procedure-visits-Codex.json.xz": "bac5ca47958e535d98769eb22d2b50589359b2cab7aa6a0aee2dcf6cf279737c",
+  "profile-diff-Codex.json": "bf4f53c64b16e6b4af6642c2e7f3240a9bf3586452c4a5a0bd634440a5615384",
+  "profile-diff-Codex.py": "2b6e665329f1e8151ddc32a7743dcbc9595eb8d5554b5406ff521676e75de7b2",
+  "reply-revisions-Codex.json": "403b33c4f0c9fac452cb62b9f6ae6023ece188d33520afdea667600bcd987433",
+  "reply-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "reply-visits-Codex.json": "30068273024fd6b2220bcc68976eb8673e50378ccfe6d037c6524fa5795b3e45",
+  "reply-visits-Codex.json.xz": "2912a96df1b8ad3c48e1b651d42c44df60191219c59b0798daedfc687cbba929",
+  "report-revisions-Codex.json": "8497a92ade3c93b78ddad3df049935c95c82c55930969e2bc4fcf4d4e9f304cc",
+  "report-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "report-visits-Codex.json": "094a8c113954608eb9b8fbdc244300aaa140bfbf329f8adecbccc1ea52afdcbb",
+  "report-visits-Codex.json.xz": "7edb9d69eaa1fe538c119040d018afe512fe715a1fcbef460bd7f496ec8dfc5f",
+  "restrict-revisions-Codex.json": "4c482ad407e04864dade322ca22240956d645640efb511d741986cf27d38f253",
+  "restrict-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "restrict-visits-Codex.json": "3dd46da2792706fa27404ea161993ae3898163e030dd4ef89fd5869d30ca70f8",
+  "restrict-visits-Codex.json.xz": "2912a96df1b8ad3c48e1b651d42c44df60191219c59b0798daedfc687cbba929",
+  "revisions-Codex.py": "dc8682284abe8a8783d579f1600ff4e8e3d3af67b7953df210d4bb462c656ff2",
+  "safe-revisions-Codex.json": "eb860c71c47217bd1e9466a2c41a1332b2f6dce0526e227576294326b03429e9",
+  "safe-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "safe-visits-Codex.json": "faca867cc18434ee59ebf1c80d182c28e5b05576c18c8edbd5b9c26220c91cb9",
+  "safe-visits-Codex.json.xz": "ceb3cf69d04bcb1880dd871abf883455772d3e84d8cbb911dfb2569fb0ea1d75",
+  "scope-revisions-Codex.json": "b2fb8dc710bf1c7521f6ecd6d5ff0c020897a206bd9c9163ab12b440950d354f",
+  "scope-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "scope-visits-Codex.json": "2be1865f6acffdae870ff32033183e482da630f25b336bd22d5e92ea69abefa2",
+  "scope-visits-Codex.json.xz": "bac5ca47958e535d98769eb22d2b50589359b2cab7aa6a0aee2dcf6cf279737c",
+  "scoped-revisions-Codex.json": "ed9e87a230c8c7c488a55ee6d0d5445fc2492b9795e06020c5ee65b69b7a1003",
+  "scoped-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "scoped-visits-Codex.json": "dc5f8ffc8403c9bf6ecd5a69c9e3e963e002c4951a413d95f6f88c2491ec2323",
+  "scoped-visits-Codex.json.xz": "bac5ca47958e535d98769eb22d2b50589359b2cab7aa6a0aee2dcf6cf279737c",
+  "separate-Codex.py": "509eb73896354e077e71fab828b70e1b0e8fda4129497a984ed5f69c280ac8a2",
+  "simple-revisions-Codex.json": "2d358e0cc47baba623f5f23afff18535dc35c828fb4415a33065e175fd32a361",
+  "simple-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "simple-visits-Codex.json": "21afca06f0e12fe69fddec1adf6d1cc8fa917697162376b5dec246cd5f875315",
+  "simple-visits-Codex.json.xz": "2912a96df1b8ad3c48e1b651d42c44df60191219c59b0798daedfc687cbba929",
+  "stop-revisions-Codex.json": "3c47404e907e9964b136a9b79604d249a3d5fd837524c3174e2e87e16de0a787",
+  "stop-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "stop-visits-Codex.json": "6a3f421cca141351fb25eac004a7042e9f5d3ee4001a72919646c0ddd462d408",
+  "stop-visits-Codex.json.xz": "4a0ead7ae9bf35cfa956ce117ee699b632d3f2bc9d45190eb1a869caf82576aa",
+  "sweep-Codex.py": "bad84ef32573242e9a48e017e77c8126fd57667bb6c0a049e44f4f22d39c070a",
+  "timing-Codex.py": "302fece8f9f79b2deefc0de3e2cee84379123a76c8962cf1992a234b328d33bc",
+  "trace-Codex.py": "7ec44a24cb5bfa495422938f4d2f9a5274b0a0f35a47b71a775535e1395433a9",
+  "trials-Codex.py": "9c777efc39bf2af28730aa4d95fc5ce0869115d38e5db7f8168312824959be39",
+  "uncertain-revisions-Codex.json": "dacad4763aacbb9075da8ce9e4cbc919c6f96f2ff9cf6bc08b717c0e6ccddbd7",
+  "uncertain-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "uncertain-visits-Codex.json": "ee74139258fc62ae5ef459103ee9e033fff6d7d4fd8caa24abb0c63b3a117929",
+  "uncertain-visits-Codex.json.xz": "6e15388c664e4ddbfbeb599b36a096e53be50e6ee33367f4501cdb9696cb473b",
+  "words-revisions-Codex.json": "6d8ff88ad98cf928d19968bc523332ab084eda6cace7266caa7b8176e680230a",
+  "words-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "words-visits-Codex.json": "4ceed8fd16177de72f2e3bc47ea9e349edfe07487d530d717da8d20cc2a8e898",
+  "words-visits-Codex.json.xz": "ceb3cf69d04bcb1880dd871abf883455772d3e84d8cbb911dfb2569fb0ea1d75",
+  "write-revisions-Codex.json": "53de6ba09ea1d008c3d676cd58899d2e66f0f2eae676892cc7ac935db31bb1cd",
+  "write-revisions-Codex.json.xz": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de",
+  "write-visits-Codex.json": "da3e242315bf7b4b8bc0206ac37e3c4d4a974d8095833f1613b2160401b25044",
+  "write-visits-Codex.json.xz": "bcb3c55d72a18d0e6e57b1a889ad16b1d89dfc34c4d19c4f2aac07037db43ac4"
+ },
+ "freeze": "38efd5afb73468a6893d1497b44d9e7042a6e7bf",
+ "history": {
+  "archives": {
+   "approval": "c04774c8c52c2f2a41b8e6bb24da3dc02d5d91e9f0a44e0a961cbe50416449e1",
+   "constraints": "86921ed997bbe7279e479bf4249cd684a512eb383c44478892dead76bb43eccc",
+   "dialogue": "8931dad4a6dceb9e3ade4bbaa068615ffded11dc1dd397de662a0cd077868651",
+   "full-selected": "3d4e449f30f88ac2be243155436dee4e6291dca24359605bcc032a623c9b7ef2",
+   "products": "34d3a1e19dbba6436fb9120ba377aa8ab2d763264461514a23c43664fecad4ea",
+   "screen-selected": "6987cf345e90d7cb14f09393819048797b537b89543233e4eec8f177180096de"
+  },
+  "compared": 175,
+  "independent": 49,
+  "team": 193
+ },
+ "status": "approved for implementation and repeat evaluation only",
+ "variables": {
+  "added": 130,
+  "changed": 280,
+  "changed_scopes": [
+   "CartCheck.replacements@12383",
+   "CartCheck.verdict_listings@12224",
+   "CartFill.carry_plan@12745",
+   "CartFill.early_line@12595",
+   "CartGate.after_total.<locals>.<genexpr>@10673",
+   "CartGate.after_total@10672",
+   "CartGate.approval_due.<locals>.<genexpr>@10278",
+   "CartGate.approval_due@10277",
+   "CartGate.cart_total@10295",
+   "CartGate.code_gate.<locals>.<genexpr>@10648",
+   "CartGate.code_gate@10617",
+   "CartGate.gate@10479",
+   "CartGate.inactive_notice.<locals>.<genexpr>@10676",
+   "CartGate.inactive_notice.<locals>.<genexpr>@10676+",
+   "CartGate.inactive_notice@10674",
+   "CartGate.order_approval_steps@10406",
+   "CartGate.order_reserve.<locals>.<genexpr>@10411",
+   "CartGate.order_reserve@10408",
+   "CartGate.total_label@10302",
+   "CartGate.total_steps@10293",
+   "CartGate.unproven_steps.<locals>.<genexpr>@10749",
+   "CartGate.unproven_steps@10747",
+   "CartLines.note_cart@11056",
+   "CatalogNotes.take_note.<locals>.<genexpr>@4128",
+   "CatalogNotes.take_note@4111",
+   "Ending.bare_finish@13201",
+   "Ending.can_refuse@13195",
+   "Ending.cap_stop@13215",
+   "Ending.cart_basket@13844",
+   "Ending.decline_now@13918",
+   "Ending.finish@13226",
+   "Ending.swap_line@13377",
+   "Interview.choice_due@7228",
+   "Interview.note_reply.<locals>.<genexpr>@7975",
+   "Interview.note_reply.<locals>.<genexpr>@7981",
+   "Interview.note_reply.<locals>.<genexpr>@8213",
+   "Interview.note_reply.<locals>.<genexpr>@8237",
+   "Interview.note_reply.<locals>.<genexpr>@8238",
+   "Interview.note_reply.<locals>.<genexpr>@8241",
+   "Interview.note_reply.<locals>.<genexpr>@8246",
+   "Interview.note_reply.<locals>.<genexpr>@8294",
+   "Interview.note_reply.<locals>.<genexpr>@8319",
+   "Interview.note_reply.<locals>.<genexpr>@8342",
+   "Interview.note_reply.<locals>.<genexpr>@8352",
+   "Interview.note_reply.<locals>.<genexpr>@8352+",
+   "Interview.note_reply.<locals>.<genexpr>@8352++",
+   "Interview.note_reply.<locals>.<genexpr>@8352+++",
+   "Interview.note_reply.<locals>.<genexpr>@8352++++",
+   "Interview.note_reply@7937",
+   "Interview.spoken@8499",
+   "Loom.answer_open_calls@14753",
+   "Loom.answer_turn@14837",
+   "Loom.call_reply@14306",
+   "Loom.context@14026",
+   "Loom.end_episode@14736",
+   "Loom.late_fit@14193",
+   "Loom.run@14690",
+   "Loom.turns@14769",
+   "Request.choice_steps.<locals>.<genexpr>@2756",
+   "Request.choice_steps@2749",
+   "Request.item_pick@3206",
+   "Request.keep_messages.<locals>.<genexpr>@2808",
+   "Request.keep_messages@2803",
+   "Request.money_unit@2343",
+   "Request.read_budget.<locals>.<genexpr>@2325",
+   "Request.read_budget@2297",
+   "Request.read_forbidden@2944",
+   "Request.read_items@2811",
+   "Request.request_scope@2981",
+   "Request.resolve_money_unit@2358",
+   "Request.split_ends@3013",
+   "Request.start_forbid@2938",
+   "Runtime.account@2032",
+   "Runtime.ask_models@2092",
+   "Runtime.heavy_guess@1919",
+   "Runtime.heavy_plan_fits@1941",
+   "Runtime.shorten_older@2220",
+   "Runtime.think@1961",
+   "SearchCaps.cheapest_here@5284",
+   "SearchCaps.probe_shelf@5322",
+   "SearchCaps.wider_hold@5293",
+   "SearchDepth.change_any@5070",
+   "SearchDepth.judged_repair_plan@4627",
+   "SearchDepth.more_pages@4857",
+   "SearchDepth.read_next_pages@4889",
+   "SearchDepth.repair_plan@4615",
+   "SearchHunt.hunt_cheaper@6218",
+   "SearchOpening.early_pages@6853",
+   "SearchOpening.edge_budget@6797",
+   "SearchRank.change_walk@5647",
+   "SearchRank.first_lines@5624",
+   "SearchRank.rank_unstated@5927",
+   "_cache_marked@1659",
+   "_chars.<locals>.<genexpr>@934",
+   "_chars@933",
+   "_request@1649",
+   "_sized.<locals>.<genexpr>@1684",
+   "_sized@1683"
+  ],
+  "existing_uses": 64559,
+  "indirect_added": 98,
+  "indirect_removed": 98,
+  "introduced": {
+   "<module>@1": [
+    "BODY",
+    "CENTS",
+    "CHEAP",
+    "MSGS",
+    "NO_ARGS",
+    "REPLY"
+   ],
+   "CartCheck.judged_check@12270": [
+    "CHEAP"
+   ],
+   "CartCheck.replacements@12383": [
+    "CHEAP"
+   ],
+   "CartCheck.review_facts@11681": [
+    "CHEAP"
+   ],
+   "CartCheck.review_objective@12144": [
+    "CHEAP"
+   ],
+   "CartCheck.swap_text@12370": [
+    "CHEAP"
+   ],
+   "CartCheck.verdict_listings@12224": [
+    "CHEAP"
+   ],
+   "CartFill.carry_plan@12745": [
+    "REPLY"
+   ],
+   "CartFill.complete_cart@12693": [
+    "CHEAP"
+   ],
+   "CartFill.early_line@12595": [
+    "CHEAP"
+   ],
+   "CartFill.ranked_fits@12494": [
+    "CHEAP"
+   ],
+   "CartFit.fit_plan@11321": [
+    "CHEAP"
+   ],
+   "CartGate.after_total.<locals>.<genexpr>@10673": [
+    "MSGS",
+    "REPLY"
+   ],
+   "CartGate.approval_due.<locals>.<genexpr>@10278": [
+    "MSGS"
+   ],
+   "CartGate.cart_total@10295": [
+    "CENTS"
+   ],
+   "CartGate.code_gate.<locals>.<genexpr>@10648": [
+    "REPLY"
+   ],
+   "CartGate.code_gate@10617": [
+    "MSGS",
+    "REPLY"
+   ],
+   "CartGate.gate@10479": [
+    "REPLY"
+   ],
+   "CartGate.inactive_notice.<locals>.<genexpr>@10676": [
+    "MSGS"
+   ],
+   "CartGate.inactive_notice.<locals>.<genexpr>@10676+": [
+    "REPLY"
+   ],
+   "CartGate.order_approval_steps@10406": [
+    "MSGS",
+    "REPLY"
+   ],
+   "CartGate.order_reserve.<locals>.<genexpr>@10411": [
+    "MSGS"
+   ],
+   "CartGate.order_reserve@10408": [
+    "MSGS"
+   ],
+   "CartGate.tell_total@10343": [
+    "CENTS"
+   ],
+   "CartGate.total_label@10302": [
+    "CENTS"
+   ],
+   "CartGate.total_steps@10293": [
+    "MSGS",
+    "REPLY"
+   ],
+   "CartGate.unproven_steps.<locals>.<genexpr>@10749": [
+    "MSGS"
+   ],
+   "CartLines.note_cart@11056": [
+    "REPLY"
+   ],
+   "CatalogNotes.take_note@4111": [
+    "CHEAP"
+   ],
+   "Ending.bare_finish@13201": [
+    "NO_ARGS",
+    "REPLY"
+   ],
+   "Ending.can_refuse@13195": [
+    "NO_ARGS"
+   ],
+   "Ending.cap_stop@13215": [
+    "CENTS",
+    "NO_ARGS"
+   ],
+   "Ending.cart_basket@13844": [
+    "REPLY"
+   ],
+   "Ending.decline_now@13918": [
+    "NO_ARGS",
+    "REPLY"
+   ],
+   "Ending.ending_action@12974": [
+    "NO_ARGS"
+   ],
+   "Ending.finish@13226": [
+    "NO_ARGS",
+    "REPLY"
+   ],
+   "Ending.purchase_hold@13040": [
+    "CENTS"
+   ],
+   "Ending.swap_line@13377": [
+    "REPLY"
+   ],
+   "Interview.choice_due@7228": [
+    "MSGS"
+   ],
+   "Interview.note_reply.<locals>.<genexpr>@7975": [
+    "BODY",
+    "MSGS",
+    "REPLY"
+   ],
+   "Interview.note_reply.<locals>.<genexpr>@7981": [
+    "REPLY"
+   ],
+   "Interview.note_reply.<locals>.<genexpr>@8213": [
+    "REPLY"
+   ],
+   "Interview.note_reply.<locals>.<genexpr>@8237": [
+    "REPLY"
+   ],
+   "Interview.note_reply.<locals>.<genexpr>@8238": [
+    "REPLY"
+   ],
+   "Interview.note_reply.<locals>.<genexpr>@8241": [
+    "REPLY"
+   ],
+   "Interview.note_reply.<locals>.<genexpr>@8246": [
+    "REPLY"
+   ],
+   "Interview.note_reply.<locals>.<genexpr>@8294": [
+    "CENTS"
+   ],
+   "Interview.note_reply.<locals>.<genexpr>@8319": [
+    "REPLY"
+   ],
+   "Interview.note_reply.<locals>.<genexpr>@8342": [
+    "REPLY"
+   ],
+   "Interview.note_reply@7937": [
+    "CENTS",
+    "MSGS",
+    "REPLY"
+   ],
+   "Interview.offer_choices@7236": [
+    "REPLY"
+   ],
+   "Interview.spoken@8499": [
+    "REPLY"
+   ],
+   "Loom.answer_open_calls@14753": [
+    "BODY"
+   ],
+   "Loom.answer_turn@14837": [
+    "BODY"
+   ],
+   "Loom.call_reply@14306": [
+    "REPLY"
+   ],
+   "Loom.context@14026": [
+    "BODY"
+   ],
+   "Loom.end_episode@14736": [
+    "BODY"
+   ],
+   "Loom.last_state@14763": [
+    "NO_ARGS"
+   ],
+   "Loom.late_fit@14193": [
+    "CHEAP"
+   ],
+   "Loom.run@14690": [
+    "BODY"
+   ],
+   "Loom.turns@14769": [
+    "BODY",
+    "NO_ARGS"
+   ],
+   "Request.brief_entries@3220": [
+    "CHEAP"
+   ],
+   "Request.choice_steps.<locals>.<genexpr>@2756": [
+    "MSGS"
+   ],
+   "Request.convert_money@2364": [
+    "CENTS"
+   ],
+   "Request.item_pick@3206": [
+    "CHEAP"
+   ],
+   "Request.keep_messages.<locals>.<genexpr>@2808": [
+    "MSGS",
+    "REPLY"
+   ],
+   "Request.keep_messages@2803": [
+    "MSGS"
+   ],
+   "Request.money_unit@2343": [
+    "CENTS"
+   ],
+   "Request.pick_text@3214": [
+    "CHEAP"
+   ],
+   "Request.read_budget.<locals>.<genexpr>@2325": [
+    "CENTS"
+   ],
+   "Request.read_budget@2297": [
+    "MSGS"
+   ],
+   "Request.read_forbidden@2944": [
+    "BODY"
+   ],
+   "Request.read_items@2811": [
+    "_u"
+   ],
+   "Request.read_limits@2283": [
+    "MSGS"
+   ],
+   "Request.read_process@2785": [
+    "MSGS"
+   ],
+   "Request.read_request@2952": [
+    "NO_ARGS"
+   ],
+   "Request.request_scope@2981": [
+    "_n"
+   ],
+   "Request.resolve_money_unit@2358": [
+    "CENTS"
+   ],
+   "Request.split_ends@3013": [
+    "NO_ARGS"
+   ],
+   "Request.start_forbid@2938": [
+    "BODY"
+   ],
+   "Runtime.account@2032": [
+    "BODY"
+   ],
+   "Runtime.ask_models@2092": [
+    "BODY"
+   ],
+   "Runtime.heavy_guess@1919": [
+    "BODY"
+   ],
+   "Runtime.heavy_plan_fits@1941": [
+    "BODY"
+   ],
+   "Runtime.shorten_older@2220": [
+    "BODY"
+   ],
+   "Runtime.think@1961": [
+    "BODY"
+   ],
+   "SearchCaps.cheapest_here@5284": [
+    "CHEAP"
+   ],
+   "SearchCaps.claim_sets@5542": [
+    "CHEAP"
+   ],
+   "SearchCaps.probe_shelf@5322": [
+    "CHEAP"
+   ],
+   "SearchCaps.wider_hold@5293": [
+    "CHEAP"
+   ],
+   "SearchDepth.change_any@5070": [
+    "CHEAP"
+   ],
+   "SearchDepth.judged_repair_plan@4627": [
+    "CHEAP"
+   ],
+   "SearchDepth.more_pages@4857": [
+    "CHEAP"
+   ],
+   "SearchDepth.read_next_pages@4889": [
+    "CHEAP"
+   ],
+   "SearchDepth.repair_plan@4615": [
+    "CHEAP"
+   ],
+   "SearchHunt.hunt_cheaper@6218": [
+    "CHEAP"
+   ],
+   "SearchOpening.early_pages@6853": [
+    "CHEAP"
+   ],
+   "SearchOpening.edge_budget@6797": [
+    "CHEAP"
+   ],
+   "SearchOpening.widen_lanes@6944": [
+    "CHEAP"
+   ],
+   "SearchQuery.value_search@7108": [
+    "CHEAP"
+   ],
+   "SearchRank.change_walk@5647": [
+    "CHEAP"
+   ],
+   "SearchRank.cheaper_rows@5677": [
+    "CHEAP"
+   ],
+   "SearchRank.first_lines@5624": [
+    "CHEAP"
+   ],
+   "SearchRank.rank_unstated@5927": [
+    "CHEAP"
+   ],
+   "SearchRank.unopened_claims@6002": [
+    "CHEAP"
+   ],
+   "SearchStore.single_moves@4393": [
+    "CHEAP"
+   ],
+   "SearchStore.single_ranked@4537": [
+    "CHEAP"
+   ],
+   "_cache_marked@1659": [
+    "BODY"
+   ],
+   "_chars.<locals>.<genexpr>@934": [
+    "BODY"
+   ],
+   "_request@1649": [
+    "MSGS"
+   ],
+   "_sized.<locals>.<genexpr>@1684": [
+    "BODY"
+   ]
+  },
+  "matched": 19076,
+  "new_uses": 223,
+  "unmatched": 0
+ }
+}
