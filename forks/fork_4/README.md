@@ -1499,3 +1499,9 @@ The frozen source reconciles stated lines, checks known cart conflicts before se
 [Decision](update-plan-agent-v104-2026-12-22.md) · [Forward review](analysis/v104-plan/README.md) · [Function index](analysis/v104-plan/out/forward.csv.xz) · [Field lineage](analysis/v104-plan/out/lineage.csv.xz) · [Paired trials](analysis/v104-plan/out/comparison.csv) · [Replay](analysis/v104-plan/replay.md) · [Verification](analysis/v104-plan/out/verified.json)
 
 Approve the exact single-item instruction correction for implementation. It stopped three unsupported sends while preserving all 1,414 supported sends in the paired trials. Broader trials exposed independent failures in product identity, required facts, receipt scope, price changes and customer replies. Replacement and dialogue changes require separate proofs. Release remains on hold.
+
+## December 22 · v104 local freeze
+
+[Archive](agent_v104.py) · [Record](agent_v104.json) · [Build and controls](analysis/v104-build/README.md) · [Verification](analysis/v104-build/out/verified.json) · [Independent check](dist/gate-v104.json)
+
+An exact escaped product name now allows the original trailing instruction to reach the cancellation, cart-only and confirmation checks. In 3,512 paired visits, all 1,414 supported sends were preserved, three unsupported sends were held and 370 remain ungraded. Unknown or abbreviated product names, later reversals, price changes and incomplete product evidence remain unresolved. The local freeze does not authorize submission.
