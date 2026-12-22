@@ -1,0 +1,7 @@
+method,before,after,added,removed
+CartLines.edit_plan,10400,10407,qv|qv.is_integer,
+CartLines.invalid_line,10828,10839,k.strip,
+CatalogRows.absorb,3182,3188,self.id_key|str(v).strip|str(v).strip().lower,
+CatalogRows.absorb.walk,3183,3189,self.id_key|str(v).strip|str(v).strip().lower,
+Request.read_request,2762,2762,b|b[0].get|one|one[0].get|plain|plain[2].lower|source|source.strip|source.strip().rstrip,
+Runtime.act,1959,1959,str(line.get('checkout_allowed')).strip|str(line.get('checkout_allowed')).strip().casefold,

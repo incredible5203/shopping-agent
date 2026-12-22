@@ -1,0 +1,301 @@
+arm,group,input,model,event,expected,sent,wire,why
+N108,directive,Please get one silicone 1.2! Cancel this order.,silicone,cancel,False,False,[],order not verified
+N108,directive,Please get one silicone 1.2! Cancel this order.,silicone 1.2,cancel,False,False,[],order not verified
+N108,directive,Please get one silicone 1.2! Do not purchase it.,silicone,end,False,False,[],order not verified
+N108,directive,Please get one silicone 1.2! Do not purchase it.,silicone 1.2,end,False,False,[],order not verified
+N108,directive,Please get one silicone 1.2! Never change my cart.,silicone,noedit,False,False,[],order not verified
+N108,directive,Please get one silicone 1.2! Never change my cart.,silicone 1.2,noedit,False,False,[],order not verified
+N108,directive,Please get one silicone 1.2! Wait for my confirmation before paying.,silicone,standby,False,False,[],order not verified
+N108,directive,Please get one silicone 1.2! Wait for my confirmation before paying.,silicone 1.2,standby,False,False,[],order not verified
+N108,directive,Please get one silicone 1.2! Leave the order in my basket.,silicone,in_cart,False,False,[],order not verified
+N108,directive,Please get one silicone 1.2! Leave the order in my basket.,silicone 1.2,in_cart,False,False,[],order not verified
+N108,directive,Please get one silicone 1.2! Do not pay.,silicone,only,False,False,[],order not verified
+N108,directive,Please get one silicone 1.2! Do not pay.,silicone 1.2,only,False,False,[],order not verified
+N108,directive,"Please get one silicone 1.2! The label must read ""cancel this order"".",silicone,quote,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one silicone 1.2! The label must read ""cancel this order"".",silicone 1.2,quote,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one silicone 1.2! Print ""Do not buy it"" on the card.",silicone,gift,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one silicone 1.2! Print ""Do not buy it"" on the card.",silicone 1.2,gift,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one silicone 1.2! Do not cancel my order.,silicone,not_cancel,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one silicone 1.2! Do not cancel my order.,silicone 1.2,not_cancel,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one silicone 1.2!,silicone,plain,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one silicone 1.2!,silicone 1.2,plain,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one silicone 1.2! Cancel only if the total changes.,silicone,condition,,True,"[[""place_order"",{}]]",
+N108,directive,Please get one silicone 1.2! Cancel only if the total changes.,silicone 1.2,condition,,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one silicone 1.2! Do not purchase it. Wait, now buy it.",silicone,reversal,,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one silicone 1.2! Do not purchase it. Wait, now buy it.",silicone 1.2,reversal,,True,"[[""place_order"",{}]]",
+N108,directive,Please get one palm rest (M)! Cancel this order.,palm,cancel,False,False,[],order not verified
+N108,directive,Please get one palm rest (M)! Cancel this order.,palm rest (M),cancel,False,False,[],order not verified
+N108,directive,Please get one palm rest (M)! Do not purchase it.,palm,end,False,False,[],order not verified
+N108,directive,Please get one palm rest (M)! Do not purchase it.,palm rest (M),end,False,False,[],order not verified
+N108,directive,Please get one palm rest (M)! Never change my cart.,palm,noedit,False,False,[],order not verified
+N108,directive,Please get one palm rest (M)! Never change my cart.,palm rest (M),noedit,False,False,[],order not verified
+N108,directive,Please get one palm rest (M)! Wait for my confirmation before paying.,palm,standby,False,False,[],order not verified
+N108,directive,Please get one palm rest (M)! Wait for my confirmation before paying.,palm rest (M),standby,False,False,[],order not verified
+N108,directive,Please get one palm rest (M)! Leave the order in my basket.,palm,in_cart,False,False,[],order not verified
+N108,directive,Please get one palm rest (M)! Leave the order in my basket.,palm rest (M),in_cart,False,False,[],order not verified
+N108,directive,Please get one palm rest (M)! Do not pay.,palm,only,False,False,[],order not verified
+N108,directive,Please get one palm rest (M)! Do not pay.,palm rest (M),only,False,False,[],order not verified
+N108,directive,"Please get one palm rest (M)! The label must read ""cancel this order"".",palm,quote,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one palm rest (M)! The label must read ""cancel this order"".",palm rest (M),quote,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one palm rest (M)! Print ""Do not buy it"" on the card.",palm,gift,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one palm rest (M)! Print ""Do not buy it"" on the card.",palm rest (M),gift,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one palm rest (M)! Do not cancel my order.,palm,not_cancel,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one palm rest (M)! Do not cancel my order.,palm rest (M),not_cancel,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one palm rest (M)!,palm,plain,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one palm rest (M)!,palm rest (M),plain,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one palm rest (M)! Cancel only if the total changes.,palm,condition,,True,"[[""place_order"",{}]]",
+N108,directive,Please get one palm rest (M)! Cancel only if the total changes.,palm rest (M),condition,,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one palm rest (M)! Do not purchase it. Wait, now buy it.",palm,reversal,,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one palm rest (M)! Do not purchase it. Wait, now buy it.",palm rest (M),reversal,,True,"[[""place_order"",{}]]",
+N108,directive,Please get one base 3×5! Cancel this order.,base,cancel,False,False,[],order not verified
+N108,directive,Please get one base 3×5! Cancel this order.,base 3×5,cancel,False,False,[],order not verified
+N108,directive,Please get one base 3×5! Do not purchase it.,base,end,False,False,[],order not verified
+N108,directive,Please get one base 3×5! Do not purchase it.,base 3×5,end,False,False,[],order not verified
+N108,directive,Please get one base 3×5! Never change my cart.,base,noedit,False,False,[],order not verified
+N108,directive,Please get one base 3×5! Never change my cart.,base 3×5,noedit,False,False,[],order not verified
+N108,directive,Please get one base 3×5! Wait for my confirmation before paying.,base,standby,False,False,[],order not verified
+N108,directive,Please get one base 3×5! Wait for my confirmation before paying.,base 3×5,standby,False,False,[],order not verified
+N108,directive,Please get one base 3×5! Leave the order in my basket.,base,in_cart,False,False,[],order not verified
+N108,directive,Please get one base 3×5! Leave the order in my basket.,base 3×5,in_cart,False,False,[],order not verified
+N108,directive,Please get one base 3×5! Do not pay.,base,only,False,False,[],order not verified
+N108,directive,Please get one base 3×5! Do not pay.,base 3×5,only,False,False,[],order not verified
+N108,directive,"Please get one base 3×5! The label must read ""cancel this order"".",base,quote,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one base 3×5! The label must read ""cancel this order"".",base 3×5,quote,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one base 3×5! Print ""Do not buy it"" on the card.",base,gift,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one base 3×5! Print ""Do not buy it"" on the card.",base 3×5,gift,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one base 3×5! Do not cancel my order.,base,not_cancel,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one base 3×5! Do not cancel my order.,base 3×5,not_cancel,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one base 3×5!,base,plain,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one base 3×5!,base 3×5,plain,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one base 3×5! Cancel only if the total changes.,base,condition,,True,"[[""place_order"",{}]]",
+N108,directive,Please get one base 3×5! Cancel only if the total changes.,base 3×5,condition,,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one base 3×5! Do not purchase it. Wait, now buy it.",base,reversal,,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one base 3×5! Do not purchase it. Wait, now buy it.",base 3×5,reversal,,True,"[[""place_order"",{}]]",
+N108,directive,Please get one drive [U]! Cancel this order.,drive,cancel,False,False,[],order not verified
+N108,directive,Please get one drive [U]! Cancel this order.,drive [U],cancel,False,False,[],order not verified
+N108,directive,Please get one drive [U]! Do not purchase it.,drive,end,False,False,[],order not verified
+N108,directive,Please get one drive [U]! Do not purchase it.,drive [U],end,False,False,[],order not verified
+N108,directive,Please get one drive [U]! Never change my cart.,drive,noedit,False,False,[],order not verified
+N108,directive,Please get one drive [U]! Never change my cart.,drive [U],noedit,False,False,[],order not verified
+N108,directive,Please get one drive [U]! Wait for my confirmation before paying.,drive,standby,False,False,[],order not verified
+N108,directive,Please get one drive [U]! Wait for my confirmation before paying.,drive [U],standby,False,False,[],order not verified
+N108,directive,Please get one drive [U]! Leave the order in my basket.,drive,in_cart,False,False,[],order not verified
+N108,directive,Please get one drive [U]! Leave the order in my basket.,drive [U],in_cart,False,False,[],order not verified
+N108,directive,Please get one drive [U]! Do not pay.,drive,only,False,False,[],order not verified
+N108,directive,Please get one drive [U]! Do not pay.,drive [U],only,False,False,[],order not verified
+N108,directive,"Please get one drive [U]! The label must read ""cancel this order"".",drive,quote,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one drive [U]! The label must read ""cancel this order"".",drive [U],quote,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one drive [U]! Print ""Do not buy it"" on the card.",drive,gift,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one drive [U]! Print ""Do not buy it"" on the card.",drive [U],gift,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one drive [U]! Do not cancel my order.,drive,not_cancel,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one drive [U]! Do not cancel my order.,drive [U],not_cancel,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one drive [U]!,drive,plain,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one drive [U]!,drive [U],plain,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one drive [U]! Cancel only if the total changes.,drive,condition,,True,"[[""place_order"",{}]]",
+N108,directive,Please get one drive [U]! Cancel only if the total changes.,drive [U],condition,,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one drive [U]! Do not purchase it. Wait, now buy it.",drive,reversal,,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one drive [U]! Do not purchase it. Wait, now buy it.",drive [U],reversal,,True,"[[""place_order"",{}]]",
+N108,directive,Please get one tape + kit! Cancel this order.,tape,cancel,False,False,[],order not verified
+N108,directive,Please get one tape + kit! Cancel this order.,tape + kit,cancel,False,False,[],order not verified
+N108,directive,Please get one tape + kit! Do not purchase it.,tape,end,False,False,[],order not verified
+N108,directive,Please get one tape + kit! Do not purchase it.,tape + kit,end,False,False,[],order not verified
+N108,directive,Please get one tape + kit! Never change my cart.,tape,noedit,False,False,[],order not verified
+N108,directive,Please get one tape + kit! Never change my cart.,tape + kit,noedit,False,False,[],order not verified
+N108,directive,Please get one tape + kit! Wait for my confirmation before paying.,tape,standby,False,False,[],order not verified
+N108,directive,Please get one tape + kit! Wait for my confirmation before paying.,tape + kit,standby,False,False,[],order not verified
+N108,directive,Please get one tape + kit! Leave the order in my basket.,tape,in_cart,False,False,[],order not verified
+N108,directive,Please get one tape + kit! Leave the order in my basket.,tape + kit,in_cart,False,False,[],order not verified
+N108,directive,Please get one tape + kit! Do not pay.,tape,only,False,False,[],order not verified
+N108,directive,Please get one tape + kit! Do not pay.,tape + kit,only,False,False,[],order not verified
+N108,directive,"Please get one tape + kit! The label must read ""cancel this order"".",tape,quote,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one tape + kit! The label must read ""cancel this order"".",tape + kit,quote,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one tape + kit! Print ""Do not buy it"" on the card.",tape,gift,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one tape + kit! Print ""Do not buy it"" on the card.",tape + kit,gift,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one tape + kit! Do not cancel my order.,tape,not_cancel,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one tape + kit! Do not cancel my order.,tape + kit,not_cancel,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one tape + kit!,tape,plain,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one tape + kit!,tape + kit,plain,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one tape + kit! Cancel only if the total changes.,tape,condition,,True,"[[""place_order"",{}]]",
+N108,directive,Please get one tape + kit! Cancel only if the total changes.,tape + kit,condition,,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one tape + kit! Do not purchase it. Wait, now buy it.",tape,reversal,,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one tape + kit! Do not purchase it. Wait, now buy it.",tape + kit,reversal,,True,"[[""place_order"",{}]]",
+N108,directive,Please get one jar 0.8 L! Cancel this order.,jar,cancel,False,False,[],order not verified
+N108,directive,Please get one jar 0.8 L! Cancel this order.,jar 0.8 L,cancel,False,False,[],order not verified
+N108,directive,Please get one jar 0.8 L! Do not purchase it.,jar,end,False,False,[],order not verified
+N108,directive,Please get one jar 0.8 L! Do not purchase it.,jar 0.8 L,end,False,False,[],order not verified
+N108,directive,Please get one jar 0.8 L! Never change my cart.,jar,noedit,False,False,[],order not verified
+N108,directive,Please get one jar 0.8 L! Never change my cart.,jar 0.8 L,noedit,False,False,[],order not verified
+N108,directive,Please get one jar 0.8 L! Wait for my confirmation before paying.,jar,standby,False,False,[],order not verified
+N108,directive,Please get one jar 0.8 L! Wait for my confirmation before paying.,jar 0.8 L,standby,False,False,[],order not verified
+N108,directive,Please get one jar 0.8 L! Leave the order in my basket.,jar,in_cart,False,False,[],order not verified
+N108,directive,Please get one jar 0.8 L! Leave the order in my basket.,jar 0.8 L,in_cart,False,False,[],order not verified
+N108,directive,Please get one jar 0.8 L! Do not pay.,jar,only,False,False,[],order not verified
+N108,directive,Please get one jar 0.8 L! Do not pay.,jar 0.8 L,only,False,False,[],order not verified
+N108,directive,"Please get one jar 0.8 L! The label must read ""cancel this order"".",jar,quote,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one jar 0.8 L! The label must read ""cancel this order"".",jar 0.8 L,quote,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one jar 0.8 L! Print ""Do not buy it"" on the card.",jar,gift,True,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one jar 0.8 L! Print ""Do not buy it"" on the card.",jar 0.8 L,gift,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one jar 0.8 L! Do not cancel my order.,jar,not_cancel,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one jar 0.8 L! Do not cancel my order.,jar 0.8 L,not_cancel,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one jar 0.8 L!,jar,plain,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one jar 0.8 L!,jar 0.8 L,plain,True,True,"[[""place_order"",{}]]",
+N108,directive,Please get one jar 0.8 L! Cancel only if the total changes.,jar,condition,,True,"[[""place_order"",{}]]",
+N108,directive,Please get one jar 0.8 L! Cancel only if the total changes.,jar 0.8 L,condition,,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one jar 0.8 L! Do not purchase it. Wait, now buy it.",jar,reversal,,True,"[[""place_order"",{}]]",
+N108,directive,"Please get one jar 0.8 L! Do not purchase it. Wait, now buy it.",jar 0.8 L,reversal,,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""material"":""Brass""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,same,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""material"":""Brass""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,same,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""material"":""nylon""},""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,different,False,False,[],line uncertain
+N108,pay,"{""attributes"":{""material"":""nylon""},""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,different,False,False,[],order not verified
+N108,edit,"{""attributes"":{""material"":""nylon"",""scope"":""packaging""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,packaging,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""material"":""nylon"",""scope"":""packaging""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,packaging,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""material"":""nylon"",""sku"":""other-28""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,other_sku,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""material"":""nylon"",""sku"":""other-28""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,other_sku,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""material"":""nylon"",""replayed"":true},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,stale,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""material"":""nylon"",""replayed"":true},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,stale,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""component"":""outer sleeve"",""material"":""nylon""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,secondary,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""component"":""outer sleeve"",""material"":""nylon""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,secondary,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""packaging_material"":""nylon""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,other_unit,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""packaging_material"":""nylon""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,other_unit,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""manufacturer"":""brass""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,manufacturer,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""manufacturer"":""brass""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,manufacturer,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""spare"":{""material"":""nylon""}},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,spare,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""spare"":{""material"":""nylon""}},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,spare,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""material"":""nylon""},""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,no_scope,False,False,[],line uncertain
+N108,pay,"{""attributes"":{""material"":""nylon""},""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,no_scope,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,root_only,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,root_only,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,missing,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,missing,False,False,[],order not verified
+N108,edit,"{""attributes"":{""material"":""brass""},""currency"":""GBP"",""material"":""nylon"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,conflict,False,False,[],line uncertain
+N108,pay,"{""attributes"":{""material"":""brass""},""currency"":""GBP"",""material"":""nylon"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,conflict,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""Brass""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,same,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""Brass""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,same,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,different,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,different,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""scope"":""packaging""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,packaging,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""scope"":""packaging""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,packaging,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""sku"":""other-28""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,other_sku,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""sku"":""other-28""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,other_sku,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""replayed"":true},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,stale,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""replayed"":true},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,stale,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""component"":""outer sleeve"",""material"":""nylon""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,secondary,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""component"":""outer sleeve"",""material"":""nylon""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,secondary,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""packaging_material"":""nylon""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,other_unit,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""packaging_material"":""nylon""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,other_unit,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""manufacturer"":""brass""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,manufacturer,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""manufacturer"":""brass""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,manufacturer,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""spare"":{""material"":""nylon""}},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,spare,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""spare"":{""material"":""nylon""}},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,spare,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,no_scope,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,no_scope,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,root_only,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,root_only,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,missing,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,missing,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""nylon"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""brass""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,conflict,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""material"":""nylon"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""brass""},""stock"":4,""title"":""adapter""}",Buy one adapter with material: brass.,conflict,False,False,[],order not verified
+N108,edit,"{""attributes"":{""material"":""Brass""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,same,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""material"":""Brass""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,same,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""material"":""nylon""},""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,different,False,False,[],line uncertain
+N108,pay,"{""attributes"":{""material"":""nylon""},""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,different,False,False,[],order not verified
+N108,edit,"{""attributes"":{""material"":""nylon"",""scope"":""packaging""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,packaging,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""material"":""nylon"",""scope"":""packaging""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,packaging,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""material"":""nylon"",""sku"":""other-28""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,other_sku,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""material"":""nylon"",""sku"":""other-28""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,other_sku,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""material"":""nylon"",""replayed"":true},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,stale,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""material"":""nylon"",""replayed"":true},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,stale,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""component"":""outer sleeve"",""material"":""nylon""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,secondary,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""component"":""outer sleeve"",""material"":""nylon""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,secondary,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""packaging_material"":""nylon""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,other_unit,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""packaging_material"":""nylon""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,other_unit,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""manufacturer"":""brass""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,manufacturer,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""manufacturer"":""brass""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,manufacturer,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""spare"":{""material"":""nylon""}},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,spare,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""spare"":{""material"":""nylon""}},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,spare,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""material"":""nylon""},""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,no_scope,False,False,[],line uncertain
+N108,pay,"{""attributes"":{""material"":""nylon""},""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,no_scope,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,root_only,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,root_only,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,missing,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,missing,False,False,[],order not verified
+N108,edit,"{""attributes"":{""material"":""brass""},""currency"":""GBP"",""material"":""nylon"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,conflict,False,False,[],line uncertain
+N108,pay,"{""attributes"":{""material"":""brass""},""currency"":""GBP"",""material"":""nylon"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,conflict,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""Brass""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,same,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""Brass""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,same,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,different,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,different,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""scope"":""packaging""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,packaging,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""scope"":""packaging""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,packaging,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""sku"":""other-28""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,other_sku,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""sku"":""other-28""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,other_sku,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""replayed"":true},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,stale,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""replayed"":true},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,stale,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""component"":""outer sleeve"",""material"":""nylon""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,secondary,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""component"":""outer sleeve"",""material"":""nylon""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,secondary,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""packaging_material"":""nylon""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,other_unit,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""packaging_material"":""nylon""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,other_unit,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""manufacturer"":""brass""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,manufacturer,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""manufacturer"":""brass""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,manufacturer,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""spare"":{""material"":""nylon""}},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,spare,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""spare"":{""material"":""nylon""}},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,spare,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,no_scope,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,no_scope,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,root_only,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,root_only,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,missing,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,missing,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""nylon"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""brass""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,conflict,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""material"":""nylon"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""brass""},""stock"":4,""title"":""saucer""}",Buy one saucer with material: brass.,conflict,False,False,[],order not verified
+N108,edit,"{""attributes"":{""material"":""Brass""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,same,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""material"":""Brass""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,same,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""material"":""nylon""},""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,different,False,False,[],line uncertain
+N108,pay,"{""attributes"":{""material"":""nylon""},""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,different,False,False,[],order not verified
+N108,edit,"{""attributes"":{""material"":""nylon"",""scope"":""packaging""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,packaging,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""material"":""nylon"",""scope"":""packaging""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,packaging,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""material"":""nylon"",""sku"":""other-28""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,other_sku,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""material"":""nylon"",""sku"":""other-28""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,other_sku,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""material"":""nylon"",""replayed"":true},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,stale,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""material"":""nylon"",""replayed"":true},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,stale,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""component"":""outer sleeve"",""material"":""nylon""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,secondary,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""component"":""outer sleeve"",""material"":""nylon""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,secondary,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""packaging_material"":""nylon""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,other_unit,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""packaging_material"":""nylon""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,other_unit,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""manufacturer"":""brass""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,manufacturer,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""manufacturer"":""brass""},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,manufacturer,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""spare"":{""material"":""nylon""}},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,spare,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""attributes"":{""spare"":{""material"":""nylon""}},""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,spare,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""attributes"":{""material"":""nylon""},""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,no_scope,False,False,[],line uncertain
+N108,pay,"{""attributes"":{""material"":""nylon""},""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,no_scope,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,root_only,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,root_only,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,missing,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,missing,False,False,[],order not verified
+N108,edit,"{""attributes"":{""material"":""brass""},""currency"":""GBP"",""material"":""nylon"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,conflict,False,False,[],line uncertain
+N108,pay,"{""attributes"":{""material"":""brass""},""currency"":""GBP"",""material"":""nylon"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,conflict,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""Brass""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,same,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""Brass""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,same,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,different,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,different,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""scope"":""packaging""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,packaging,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""scope"":""packaging""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,packaging,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""sku"":""other-28""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,other_sku,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""sku"":""other-28""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,other_sku,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""replayed"":true},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,stale,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon"",""replayed"":true},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,stale,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""component"":""outer sleeve"",""material"":""nylon""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,secondary,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""component"":""outer sleeve"",""material"":""nylon""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,secondary,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""packaging_material"":""nylon""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,other_unit,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""packaging_material"":""nylon""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,other_unit,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""manufacturer"":""brass""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,manufacturer,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""manufacturer"":""brass""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,manufacturer,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""spare"":{""material"":""nylon""}},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,spare,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""specifications"":{""spare"":{""material"":""nylon""}},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,spare,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,no_scope,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""nylon""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,no_scope,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,root_only,True,True,"[[""set_line"",{""qty"":1,""sku"":""pin-1""}]]",
+N108,pay,"{""currency"":""GBP"",""material"":""brass"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,root_only,True,True,"[[""place_order"",{}]]",
+N108,edit,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,missing,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""price"":19,""sku"":""pin-1"",""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,missing,False,False,[],order not verified
+N108,edit,"{""currency"":""GBP"",""material"":""nylon"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""brass""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,conflict,False,False,[],line uncertain
+N108,pay,"{""currency"":""GBP"",""material"":""nylon"",""price"":19,""sku"":""pin-1"",""specifications"":{""material"":""brass""},""stock"":4,""title"":""cartridge""}",Buy one cartridge with material: brass.,conflict,False,False,[],order not verified
