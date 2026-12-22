@@ -1529,3 +1529,9 @@ Approve staged development of instruction and fact recovery, optional cart quant
 [Archive](agent_v106.py) · [Record](agent_v106.json) · [Build and controls](analysis/v106-build/README.md) · [Verification](analysis/v106-build/out/verified.json) · [Independent check](dist/gate-v106.json)
 
 Six methods now check literal buyer restrictions, scoped evidence, typed cart quantities, current offer approval and currency and price changes. Wrong order and edit sends moved from 52 and 22 to 24 and zero on 216 local entries. The 3,512 general histories retained the same recorded paths and call counts. Both 550-comparison reports agree. The first loaded timing overrun and the full passing repeat remain in the build evidence. Release is held.
+
+## December 22 · v107 decision after frozen v106
+
+[Plan](update-plan-agent-v107-2026-12-22.md) · [Entry-to-exit investigation](analysis/v107-plan/README.md) · [Bindings](analysis/v107-plan/out/all-bindings.csv.xz) · [Field lineage](analysis/v107-plan/out/lineage.csv.xz) · [Trials](analysis/v107-plan/out/comparisons.csv) · [General visits](analysis/v107-plan/out/selection/comparison.csv) · [Replay](analysis/v107-plan/replay.md) · [Verification](analysis/v107-plan/out/verified.json)
+
+Approve staged development of Q for offer permission, product identity, missing unit prices and literal request recovery. Wrong orders on 216 controlled visits fell from 24 to zero with 126 extra simulated requests. All 1,414 supported orders survived on 3,512 general histories. Four ungraded orders moved to holds. Natural wording, equal-quantity edits, revised catalog evidence, customer interpretation and constrained recovery remain open. The local archive stays at v106. Release remains on hold.
