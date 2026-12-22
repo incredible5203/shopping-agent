@@ -10,6 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 22, 2026.** The [v108 review](analysis/v109-plan/review-Codex.md) traces quantity wording, old approvals, early edits and missed payments. The [verified v109 plan](update-plan-agent-v109-Codex-2026-12-22.md) selects shared quantity recognition, a protected wait and scoped price replies. [Local trials](analysis/v109-plan/README.md) identify 240 restored product outcomes, 144 more correct dialogues and 82 recovered purchases in separate panels. v108 remains the frozen version.
+
 **December 22, 2026.** [Frozen v108](freeze-agent-v108-Codex-2026-12-22.md) retains spending ceilings and keeps questions and objections separate from approval. The [implementation record](build-log-agent-v108-Codex.md) and [replay checks](analysis/v108-build/README.md) document 48 prevented charges and 168 additional correct conversations, alongside outstanding early edits and missed orders.
 
 **December 22, 2026.** The [v107 analysis](analysis/v108-plan/review-Codex.md) follows earlier spending limits, conditional objections, premature cart edits, restarts and seller conflicts through actual calls. The [v108 plan](update-plan-agent-v108-Codex-2026-12-22.md) selects the trial that prevented 48 charges across 496 distinct priced cases and improved 168 extended conversations. [Reproduction and limits](analysis/v108-plan/README.md) include the unsuccessful alternatives. The installed version remains v107.
