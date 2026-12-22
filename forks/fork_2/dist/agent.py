@@ -8030,6 +8030,7 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
             if not self.reply_failed and txt.strip()and (raw in(txt,{REPLY:txt},{VAL:txt},{REPLY:txt,SENT:True})or any(raw=={REPLY:txt,k:a}for k in who for a in('buyer','user',BUYER))):self.copy_left-=1
         elif not self.reply_failed:
             lim=_ga(self,'pay_term',None)
+            paused=_ga(self,'cart_pause',False)
             self.record_spending(txt,'shopper reply')
             src=(raw in(txt,{REPLY:txt},{VAL:txt})or _b(raw,dict)
              and raw.get(SENT)is True and raw=={REPLY:txt,SENT:True})
@@ -8080,7 +8081,9 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
                     self.mandate=None if q and not pr and w in('yes','go ahead',YES)else ''
             printed=src and tp and tn==self.msg_limit and ask and not(ev or self.process)and waiting(tn) and not _s(r'\b(cart|basket)\b',req)and _s(r'" on (my|the) ',msg)and fm(ip+r'\. i (approve (this|my) order|separately approve payment)\. (please|you may) pay now',msg)
             recent=_ga(self,'grant_note',(-1,))[0]==tn-1
-            if not(lit or printed)and _s(r"\b(?:cancel|call off|stop|abort) (?:(?:the |this |my |that )?(?:order|purchase|checkout)|everything)\b|"
+            negated=src and tp and not(ev or self.process)and fm(r'(?:please )?do not (?:cancel|stop|abort) (?:my|this|the) (?:order|purchase)',msg)
+            if negated:self.pay_term=lim;self.mandate=ban
+            if not(lit or printed or negated)and _s(r"\b(?:cancel|call off|stop|abort) (?:(?:the |this |my |that )?(?:order|purchase|checkout)|everything)\b|"
              r"\b(?:withdraw|revoke) (?:my )?(?:permission|consent|approval)\b|"
              r"^\s*(?:please )?cancel(?: please)?[.! ]*$",msg if recent and fm(cx,msg)else txt,_i)and not _s(
              r"\b(?:do not|don.t|never) (?:want to )?(?:cancel|stop|abort|withdraw|revoke)\b",txt,_i):
@@ -8300,11 +8303,17 @@ or any(_names(own,_p(name))or _names(_p(name),own)for own in settled)):
             changed=eligible and (lim or waived) and fm(r'(?:please )?(?:use|select|choose|pick|switch to) the [\w -]+ instead(?:[.,]| and) (?:wait for my (?:approval|permission|consent)|get my (?:approval|permission) first|check with me before you pay|ask me before checkout)',msg)
             if changed or pc and fm(r'(please )?wait for my (approval|permission)',msg):self.pay_term=lim;hold_payment(tn,lim);self.cart_pause=bool(_ga(self,'fixed_at',0))or _ga(self,'cart_pause',0)
             marked=pc or waived and src and eligible
-            if marked and (_ga(self,'grant_note',None)==(tn-1,self.cart_at)or _ga(self,'swap_at',None)==(tn-1,self.cart_at)and waiting(tn))and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?|what follows is (?:the |my )?(?:inscription|wording)',msg)):
+            if eligible and not _ga(self,'tag_left',0)and(m:=fm(r'(?:my |the )?(?:next|following) (?:(two|2|three|3) )?(?:repl(?:y|ies)|answers?|messages?) (?:is|are|will be) (?:only |the exact |the )?(?:text|wording|inscriptions?)(?: (?:for printing|to print|(?:for|on) (?:my |the )?(?:tickets?|tags?|labels?|cards?|signs?|plaques?)))?|what follows is (?:the |my )?(?:inscription|wording)',msg)):
+                self.mandate=ban;self.cart_pause=paused
                 self.copy_left=3 if m[1]in('3','three')else 2 if m[1]else 1
                 self.pay_term=lim
                 if waiting(tn):hold_payment(tn,lim)
             if marked and pay:self.grant_note=tn,self.cart_at
+            if eligible and lim and not self.pay_term and (m:=fm(yc,msg)):
+                self.pay_term=min(lim,(int(m[2]),m[1]in('under',LES)),key=lambda z:(z[0],not z[1]));self.term_turn=tn
+            if eligible and lim and not self.pay_term and (fm(er,msg)or fm(reported,msg)or fm(r'yes,? go ahead|i (?:approve|authorize this purchase|am (?:still )?deciding)|please wait',msg)):self.pay_term=lim
+            if eligible and ban=='hold'and msg in('i never said yes','i never approved','i never agreed','i have not given permission','i have not agreed','i do not approve',"i haven't approved"):
+                self.mandate=ban;self.pay_term=lim
             if ban=='hold'and eligible and not self.mandate and (fm(reported,msg)or fm(r'(?:please )?(?:wait(?: for my (?:approval|permission|consent))?|ask me again|do not charge me)|i (?:have not approved|am (?:still )?deciding|decline|object|disagree|need (?:a moment|time) to think)|hold on|not yet',msg)):self.mandate=ban
             if eligible and waiting(tn)and _ga(self,'swap_at',(0,None))[1]==self.cart_at and (fm(reported,msg)or fm(r'i (?:am (?:still )?deciding|decline|object|disagree|need (?:a moment|time) to think)|not yet',msg)):self.pay_term=lim;self.delivery_turn=tn
             if eligible and self.cancelled_order and fm(cx,msg)and not msg.endswith('checkout')and (ban=='hold'or recent or _ga(self,'grant_note',(0,None))[1]==self.cart_at)and not _ga(self,'resumed_at',0):self.cart_pause=True
@@ -10856,6 +10865,7 @@ def _allocate(lines,demand,candidates,separate,rules=None):
                 n=back[i]
                 flow[i][n]-=amount
     return all(not count or sum(any(row.get(n)for n in group)for row in flow.values())==count for group,count in set((rules or{}).values()))
+def _movement(v):return v[::-1]if _l(v)and _n(v)==2 and [str(x).lower()for x in v]==['remove','add']else v
 class CartLines:
     def held_cart(self):
         return{ident:qty for ident in self.cart_ids()if(qty:=self.held_units(ident))}
@@ -11044,7 +11054,7 @@ and self.buyable(i)and(cost:=self.review_cost(i,unit))is not None and cost<price
         for ident in drop:
             have=self.cart_lines.get(ident,1)
             if mode:
-                calls.append({target:ident,mode:props[mode]['enum'][1],**({count:have}if count else{})})
+                calls.append({target:ident,mode:_movement(props[mode]['enum'])[1],**({count:have}if count else{})})
             elif count and self.cart_sets(name):
                 calls.append({target:ident,count:0})
             elif count and _b(props[count].get(MIN),int)and props[count][MIN]<=-have:
@@ -11058,7 +11068,7 @@ and self.buyable(i)and(cost:=self.review_cost(i,unit))is not None and cost<price
             have=self.cart_lines.get(ident,0)if ident in self.cart_ids()else 0
             if have==want:continue
             if have and not self.cart_sets(name):return
-            calls.append({target:ident,**({mode:props[mode]['enum'][0]}if mode else{}),**({count:want}if count else{})})
+            calls.append({target:ident,**({mode:_movement(props[mode]['enum'])[0]}if mode else{}),**({count:want}if count else{})})
         return calls
     def resolve_ids(self,name:str,args:_D)->tuple[_D,str]:
         if name not in{self.role(r)for r in('cart','open',OFF,CMP)}-{None}or not self.id_key:
@@ -11101,7 +11111,7 @@ and self.buyable(i)and(cost:=self.review_cost(i,unit))is not None and cost<price
     def whole_removal(self,name:str,args:_D)->_D:
         spec=self.schemas.get(name,{}).get(PROPS)or{}
         count=next((k for k,v in spec.items()if _b(v,dict)and INT in _kinds(v)),None)
-        removal=any(_b((spec.get(k)or{}).get('enum'),list)and v in spec[k]['enum'][1:]for k,v in args.items())
+        removal=any(_b((spec.get(k)or{}).get('enum'),list)and v in _movement(spec[k]['enum'])[1:]for k,v in args.items())
         ident=next((v for v in args.values()if _b(v,str)and v in self.cart_lines),None)
         return{**args,count:min(self.cart_lines[ident],spec[count].get(MAX,self.cart_lines[ident]))}if count and removal and ident and count not in args else args
     def cart_matches(self,plan):
@@ -11123,7 +11133,7 @@ and self.buyable(i)and(cost:=self.review_cost(i,unit))is not None and cost<price
         removal=False
         for key,value in args.items():
             options=(spec.get(key)or{}).get('enum')
-            if _l(options)and _n(options)>=2 and value in options[1:]:
+            if _l(options)and _n(options)>=2 and value in _movement(options)[1:]:
                 removal=True
         loose_count=next((_count(v)for v in args.values()if _count(v)is not None and not _b(v,str)),None)
         lines=[]
@@ -14147,7 +14157,7 @@ or not self.env.as_if(_n(actions),lambda:tool in{t[FUNC]['name']for t in self.of
         return actions
     def cart_moves(self,cart:str,args:_D)->list[tuple[str,bool]]:
         spec=(self.schemas.get(cart)or{}).get(PROPS)or{}
-        off=any(_b((spec.get(k)or{}).get('enum'),list)and v in spec[k]['enum'][1:]for k,v in args.items())
+        off=any(_b((spec.get(k)or{}).get('enum'),list)and v in _movement(spec[k]['enum'])[1:]for k,v in args.items())
         out=[]
         def walk(node:Any,off:bool)->None:
             if _b(node,dict):
