@@ -1535,3 +1535,9 @@ Six methods now check literal buyer restrictions, scoped evidence, typed cart qu
 [Plan](update-plan-agent-v107-2026-12-22.md) · [Entry-to-exit investigation](analysis/v107-plan/README.md) · [Bindings](analysis/v107-plan/out/all-bindings.csv.xz) · [Field lineage](analysis/v107-plan/out/lineage.csv.xz) · [Trials](analysis/v107-plan/out/comparisons.csv) · [General visits](analysis/v107-plan/out/selection/comparison.csv) · [Replay](analysis/v107-plan/replay.md) · [Verification](analysis/v107-plan/out/verified.json)
 
 Approve staged development of Q for offer permission, product identity, missing unit prices and literal request recovery. Wrong orders on 216 controlled visits fell from 24 to zero with 126 extra simulated requests. All 1,414 supported orders survived on 3,512 general histories. Four ungraded orders moved to holds. Natural wording, equal-quantity edits, revised catalog evidence, customer interpretation and constrained recovery remain open. The local archive stays at v106. Release remains on hold.
+
+## December 22 · v107 local freeze
+
+[Source archive](agent_v107.py) · [Record](agent_v107.json) · [Checks and limits](analysis/v107-build/README.md) · [Verification](analysis/v107-build/out/verified.json) · [Independent report](dist/gate-v107.json)
+
+The frozen offer, quote and request changes retained 72 valid orders and 126 valid edits on 216 controlled visits. Wrong orders fell from 24 to zero, with 126 extra simulated model requests. Four ungraded general orders became holds. Six newly tested texture mismatches still reached the wire. Both 551-comparison reports agree. No paid evaluation or submission. Release remains on hold.
