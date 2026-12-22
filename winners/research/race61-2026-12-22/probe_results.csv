@@ -1,0 +1,43 @@
+﻿agent,comparison,requested,observed,expected,result,classification
+train,same,0.032 gb,32 mb,True,True,match
+train,same,0.128 gb,128 mb,True,True,match
+train,same,1500 ml,1.5 liters,True,False,mismatch
+train,same,30.48 cm,12 inches,True,False,mismatch
+train,same,30 cm,30 meters,False,True,mismatch
+train,same,200 mb/s,200 mb,False,True,mismatch
+train,same,5v,5 w,False,False,match
+train,same,35mm,35 mm,True,True,match
+train,same,32gb,32 gb,True,True,match
+train,same,7.98 kg,7980 g,True,True,match
+train,same,3 pieces,3pcs,True,True,match
+train,limit,at most 0.032 gb,32 mb,True,None,unknown
+train,limit,at most 0.032 gb,64MB,False,None,unknown
+train,limit,at least 0.128 gb,32 mb,False,None,unknown
+train,limit,at least 10 m,30 meters,True,None,unknown
+train,limit,at least 10 m,30 cm,False,None,unknown
+train,limit,at most 35 mm,35mm,True,True,match
+train,limit,at most 32 gb,2 gb,True,True,match
+train,limit,at most 12 v,1.5,True,True,match
+train,limit,at most 10 m,30 meters,False,None,unknown
+train,limit,at least 4 gb,2 gb,False,False,match
+kite,same,0.032 gb,32 mb,True,True,match
+kite,same,0.128 gb,128 mb,True,True,match
+kite,same,1500 ml,1.5 liters,True,False,mismatch
+kite,same,30.48 cm,12 inches,True,False,mismatch
+kite,same,30 cm,30 meters,False,True,mismatch
+kite,same,200 mb/s,200 mb,False,True,mismatch
+kite,same,5v,5 w,False,False,match
+kite,same,35mm,35 mm,True,True,match
+kite,same,32gb,32 gb,True,True,match
+kite,same,7.98 kg,7980 g,True,True,match
+kite,same,3 pieces,3pcs,True,True,match
+kite,limit,at most 0.032 gb,32 mb,True,None,unknown
+kite,limit,at most 0.032 gb,64MB,False,None,unknown
+kite,limit,at least 0.128 gb,32 mb,False,None,unknown
+kite,limit,at least 10 m,30 meters,True,None,unknown
+kite,limit,at least 10 m,30 cm,False,None,unknown
+kite,limit,at most 35 mm,35mm,True,True,match
+kite,limit,at most 32 gb,2 gb,True,True,match
+kite,limit,at most 12 v,1.5,True,True,match
+kite,limit,at most 10 m,30 meters,False,None,unknown
+kite,limit,at least 4 gb,2 gb,False,False,match
